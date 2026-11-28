@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-29 02:59",
-"rot": 75,
+"updated_kst": "2026-11-29 03:14",
+"rot": 135,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,62 @@
 "CNBC": "63건",
 "Bloomberg": "31건",
 "WSJ": "60건",
-"Reuters": "실패 HTTPError",
+"Reuters": "100건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "f905d3e5f76e",
+"t": "MU",
+"title": "Huawei is coming for the chip that made three giants rich",
+"url": "https://www.thestreet.com/technology/huawei-coming-for-hbm-memory-giants",
+"pub": "2026-11-28T18:07:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-28T18:14:40+00:00"
+},
+{
+"id": "d1e69b9c2e54",
+"t": "NVDA",
+"title": "Walmart and Costco Are Beating the S&P 500 and Nasdaq This Year. Here's the Better Buy for 2027.",
+"url": "https://www.fool.com/investing/2026/11/28/walmart-and-costco-are-beating-the-sp-500-and-nasdaq-this-year-heres-the-better-buy-for-2027/",
+"pub": "2026-11-28T18:05:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-28T18:14:40+00:00"
+},
+{
+"id": "f19b904f21f3",
+"t": "CAT",
+"title": "Caterpillar vs. Corning: Which Industrials Stock Is a Better Buy for 2027?",
+"url": "https://www.fool.com/coverage/better-buy/2026/11/28/caterpillar-vs-corning-which-industrials-stock-is-a-better-buy-for-2027/",
+"pub": "2026-11-28T18:01:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-28T18:14:40+00:00"
+},
+{
+"id": "8d035b4c381e",
+"t": "SPCX",
+"title": "Musk’s SpaceX plan could ruin the night sky, warns Royal Astronomical Society",
+"url": "https://uk.finance.yahoo.com/news/musk-spacex-plan-could-ruin-180000289.html",
+"pub": "2026-11-28T18:00:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-28T18:14:40+00:00"
+},
+{
+"id": "9b1c665b2ed7",
+"t": "NVDA",
+"title": "CoreWeave Is Down 40% This Year. Is This a Once-in-a-Lifetime Buying Opportunity?",
+"url": "https://www.fool.com/investing/2026/11/28/coreweave-is-down-40-this-year-is-this-a-once-in-a-lifetime-buying-opportunity/",
+"pub": "2026-11-28T17:50:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-28T18:14:40+00:00"
+},
 {
 "id": "c5ec86f8512a",
 "t": "NVDA",
@@ -75,6 +125,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-28T17:44:04+00:00"
+},
+{
+"id": "8add513dd16d",
+"t": "WMT",
+"title": "Walmart Is Now a $1 Trillion Stock at 51 Times Earnings. Time to Take Profits?",
+"url": "https://247wallst.com/investing/2026/11/28/walmart-is-now-a-1-trillion-stock-at-51-times-earnings-time-to-take-profits/",
+"pub": "2026-11-28T17:22:03+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-28T18:14:40+00:00"
 },
 {
 "id": "402375440971",
@@ -2485,6 +2545,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-28T17:59:18+00:00"
+},
+{
+"id": "614fa06a50d7",
+"t": "DELL",
+"title": "How NVIDIA’s new export restrictions could impact neoclouds like CoreWeave, Nebius",
+"url": "https://blockspace.media/short/how-nvidias-new-export-restrictions-could-impact-neoclouds-like-coreweave-nebius/",
+"pub": "2026-11-27T21:03:59+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-28T18:14:40+00:00"
 },
 {
 "id": "5523f6068054",
@@ -7949,74 +8019,14 @@
 "seen": "2026-11-27T12:44:24+00:00"
 },
 {
-"id": "22e486340712",
-"t": "AVGO",
-"title": "The Next Phase of AI Spending Could Put This Overlooked Stock in the Spotlight",
-"url": "https://247wallst.com/investing/2026/11/27/the-next-phase-of-ai-spending-could-put-this-overlooked-stock-in-the-spotlight/",
-"pub": "2026-11-27T12:17:49+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T12:44:24+00:00"
-},
-{
-"id": "d4bf4d979d0c",
-"t": "VST",
-"title": "Which Gives You More Power Demand, Exelon Or Vistra?",
-"url": "https://www.trefis.com/stock/exc/articles/629337/which-gives-you-more-power-demand-exelon-or-vistra/2026-11-27",
-"pub": "2026-11-27T12:16:06+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T12:44:24+00:00"
-},
-{
-"id": "41a60301e7d9",
-"t": "AAPL",
-"title": "Will Rising AI Capex Alter the Free Cash Flow Outlook for Apple Stock?",
-"url": "https://finance.yahoo.com/technology/ai/articles/rising-ai-capex-alter-free-121600152.html",
-"pub": "2026-11-27T12:16:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T13:44:11+00:00"
-},
-{
-"id": "d7cc8b768635",
-"t": "VRTX",
-"title": "Vertex (VRTX) Stock Falls 7.3% Premarket Without Company News",
-"url": "https://finance.yahoo.com/markets/stocks/articles/vertex-vrtx-stock-falls-7-121533478.html",
-"pub": "2026-11-27T12:15:33+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T12:44:24+00:00"
-},
-{
-"id": "1726d922515b",
-"t": "AVGO",
-"title": "Broadcom’s 2027 Bull Case: AI Revenue Doubles to $115B and $230B—Here’s What Finally Unlocks the Stock",
-"url": "https://247wallst.com/investing/2026/11/27/broadcoms-2027-bull-case-ai-revenue-doubles-to-115b-and-230b-heres-what-finally-unlocks-the-stock/",
-"pub": "2026-11-27T12:15:25+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T12:44:24+00:00"
-},
-{
-"id": "660ef35d4cc3",
-"t": "AVGO",
-"title": "Broadcom Makes More AI Money Than AMD—So Why Is AMD’s Stock Crushing It?",
-"url": "https://247wallst.com/investing/2026/11/27/broadcom-makes-more-ai-money-than-amd-so-why-is-amds-stock-crushing-it/",
-"pub": "2026-11-27T12:15:06+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T12:44:24+00:00"
-},
-{
-"id": "159e20293d1a",
-"t": "SPCX",
-"title": "SpaceX Cratered 13.5% This Month: Near 300% Returns to Materialize at Today’s Price According to this Pro Analyst",
-"url": "https://247wallst.com/investing/2026/11/27/spacex-cratered-13-5-this-month-near-300-returns-to-materialize-at-todays-price-according-to-this-pro-analyst/",
-"pub": "2026-11-27T12:15:02+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T12:44:24+00:00"
+"id": "22d0294d4508",
+"t": "",
+"title": "Feds shut down $6B bank in largest financial shuttering in 3 years",
+"url": "https://www.foxbusiness.com/economy/feds-shut-down-6b-bank-largest-financial-shuttering-3-years",
+"pub": "2026-11-28T17:57:48+00:00",
+"src": "Fox Business",
+"kind": "market",
+"seen": "2026-11-28T18:14:40+00:00"
 },
 {
 "id": "e575831d2ae1",
@@ -8037,6 +8047,16 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-11-28T15:44:43+00:00"
+},
+{
+"id": "f277c6404bc6",
+"t": "",
+"title": "UTC.DG - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBLbU5oWlQ2TW1BcUJ1NWZNbUxNT2ppcWgwcjJlNU1BZnVrRE85dzZfZ0FtS2JTQjlzZ3FGYUo0MUR1LWNsX0d0bm5fN2RGdXhNRlVjZVVDTmg0UEsyNHJxbVpGTFdXVy0tZGM0UkkyVm1TN1FHSW1n?oc=5",
+"pub": "2026-11-28T15:36:42+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-28T18:14:40+00:00"
 },
 {
 "id": "4c9faefb8c22",
@@ -8149,6 +8169,16 @@
 "seen": "2026-11-28T17:44:04+00:00"
 },
 {
+"id": "3f1f5383c433",
+"t": "",
+"title": "Avantis Core Fixed Income Fund;G (AVBNX.O) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1BWDZHOC1lRDBuQzZUWFZZTXBIRXdSazdYUzl0ZEJUUk1rcWpWSnhuUGxScmVkV3QyVVN3MGVuU3F6dzBPUVVPXzdKZVozZlFSYzJtckNpaHc1eGVxVFBz?oc=5",
+"pub": "2026-11-28T13:43:33+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-28T18:14:40+00:00"
+},
+{
 "id": "67783605da01",
 "t": "",
 "title": "State Street SPDR Nuveen ICE Municipal Bond ETF (TFI.N) | Stock Price & Latest News - Reuters",
@@ -8187,6 +8217,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-28T17:12:14+00:00"
+},
+{
+"id": "1651d23df386",
+"t": "",
+"title": "Webtoon Entertainment Inc (WBTN.O) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9aUVVSSW5ONTlqUmx4XzNlbkxwMjhSaTEzXzExWkhmdVA2RWhjeVBPNlcxVEdNM0dHMV9MdnZsOGNEVjZYVl84ZmxnbHJ5WlFKYnFVVm5tMmhjQmUzeG52NG1ZQzU0LXNhSGVN?oc=5",
+"pub": "2026-11-28T13:23:50+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-28T18:14:40+00:00"
 },
 {
 "id": "63c1f264e426",
@@ -8237,6 +8277,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-28T14:24:45+00:00"
+},
+{
+"id": "83c659931cc4",
+"t": "",
+"title": "ANL.PH - Reuters",
+"url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxObHZMNDdJTDU4VGZTTHgyZTF3cUJlUDVIa1lXbDlkWVRKdDNPYXBxMzkyX3NOSG9qOHVQNzlaTy1mUFNTQmhxTlBjMnBfSXl2cXJ3VU1xc29RUUxqMmdSQWZNRFA1WURGWTJySHp6aTZpQW0zcE9LbHFOOEV1VEwybmg3QklhVTg?oc=5",
+"pub": "2026-11-28T12:38:38+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-28T18:14:40+00:00"
 },
 {
 "id": "a2d3ddc5bf8a",
@@ -10965,56 +11015,6 @@
 "url": "https://www.bloomberg.com/news/videos/2026-11-27/ai-can-level-playing-field-for-travelers-kelly-says-video",
 "pub": "2026-11-27T15:07:24+00:00",
 "src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-27T15:14:26+00:00"
-},
-{
-"id": "9a1c1f42eff0",
-"t": "",
-"title": "Are tech founders 'too big to fail?' Jensen Huang’s Nvidia return sparks debate",
-"url": "https://www.foxbusiness.com/markets/tech-founders-too-big-fail-jensen-huangs-nvidia-return-sparks-debate",
-"pub": "2026-11-27T15:06:33+00:00",
-"src": "Fox Business",
-"kind": "market",
-"seen": "2026-11-27T15:14:26+00:00"
-},
-{
-"id": "e875a2f6a9f3",
-"t": "",
-"title": "Ukraine's FM: Oil could only be part of a bigger energy ceasefire deal.",
-"url": "https://www.financialjuice.com/News/9870748/Ukraines-FM-Oil-could-only-be-part-of-a-bigger-energy-ceasefire-deal.aspx?xy=rss",
-"pub": "2026-11-27T15:03:41+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-27T15:14:26+00:00"
-},
-{
-"id": "f977ea63c27b",
-"t": "",
-"title": "Ukraine's FM: Russia wants to include oil transportation in the ceasefire deal.",
-"url": "https://www.financialjuice.com/News/9870747/Ukraines-FM-Russia-wants-to-include-oil-transportation-in-the-ceasefire-deal.aspx?xy=rss",
-"pub": "2026-11-27T15:03:21+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-27T15:14:26+00:00"
-},
-{
-"id": "446acbf1812e",
-"t": "",
-"title": "No Quick Legal Relief for Patriarch in Lawsuit Against Tata Sons",
-"url": "https://www.bloomberg.com/news/articles/2026-11-27/no-quick-legal-relief-for-patriarch-in-lawsuit-against-tata-sons",
-"pub": "2026-11-27T15:03:16+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-27T15:14:26+00:00"
-},
-{
-"id": "4244894f84e2",
-"t": "",
-"title": "Ukraine's FM: Ukraine Submitted Black Sea ceasefire for food export offer to international allies.",
-"url": "https://www.financialjuice.com/News/9870746/Ukraines-FM-Ukraine-Submitted-Black-Sea-ceasefire-for-food-export-offer-to-international-allies.aspx?xy=rss",
-"pub": "2026-11-27T15:03:02+00:00",
-"src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-11-27T15:14:26+00:00"
 }
