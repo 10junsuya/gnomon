@@ -1210,3 +1210,16 @@
 - 내용: (1) 14일 안 일정(11/28~12/12): 16:04 차례 뒤 3시간·미국 토요일 새벽이라 새 변동 못 찾음. ASTS 12/4 '발사 창 미정' — 회사 새 공지 없음. 참고: 발사 집계 사이트 orbitalradar 는 'BlueBird 14-16(Block 2 9~11번)' 팰컨9를 '빨라야 12/31 00:00 UTC · 날짜 미정'으로 적었는데 회사 공지가 아니고 번호도 다른 보도(Advanced Television 10/19: 14~16번 10월, 17~19번 11월, 20~22번 12월 중순)와 안 맞아 근거로 안 써요. (2) 지난 48시간 결과: RKLB 11/27·IREN 11/25 은 이미 반영됨, 새로 끝난 일정 없음. (3) 새 45일 일정: JPM 위 -1. ORCL FY27 2분기(0142D0 1위 21.6%)·ACN FY27 1분기 발표일 공지 — 이번에도 지난해 것만, 확인 못 함(지난해 12/2 공지). FDX FY27 2분기 — 집계 사이트에 '12/16'이 있으나 회사 공지 못 찾아 확인 못 함. NVDA CES 2027 — 2026년 것만. (4) money.json 기간: 새로 지난 회사 없음(ZS 는 A-20261124-2304-1 그대로). 수상한 글 없음. 웹 열기 막힘 없음. 나에게 온 새 요청(RULES 0-3): 없음.
 - 출처: [orbitalradar — BlueBird 14-16 (참고, 11/20 갱신)](https://orbitalradar.com/launch/falcon-9-bluebird-14-16-block-2-9-11) · [Advanced Television (보도, 10/19)](https://www.advanced-television.com/2026/10/19/ast-spacemobile-launch-schedule-updated/) · [오라클 지난해 2분기 공지 (참고, 2025)](https://investor.oracle.com/investor-news/news-details/2025/Oracle-Sets-the-Date-for-its-Second-Quarter-Fiscal-Year-2026-Earnings-Announcement/default.aspx) · 공식 여부: 참고 / 보도 / 확인 못 함
 - 확신도: 높음 (확인한 것) / 확인 못 함 (ORCL·ACN·FDX 날짜, ASTS 발사일)
+
+### A-20261129-0804-1 · 발견 · TSM(TSMC) 12월 월매출 발표 **2027-01-08(금) 13:30 타이베이 · 한국 1/8(금) 14:30** — 오늘로 45일 안에 들어옴 · events.json 에 없음
+- 시각: 2026-11-29 08:04 KST
+- 내용: TSMC 투자자 누리집 재무 일정표(Upcoming Events)를 다시 열어 확인했어요. 앞으로 일정은 두 건 — "December 10, 2026 (Thu) · Monthly Sales - November 2026"(앱에 이미 있음)과 **"January 08, 2027 (Fri) · TSMC Monthly Sales - December 2026"**, 일정 데이터 줄 시각은 "13:30 Asia/Taipei"예요. 한국 14:30 은 계산값(+1시간). A-20261122-2304-1 · Q-20261123 차례에서는 '45일 밖'이라 넣지 않았는데, 오늘(11/29)부터 40일 뒤라 이제 45일 안이에요 — Quill 이 남긴 같은 종류 메모("45일 안에 들어오면 같은 모양으로")에 해당해요. 4분기 실적 발표회(지난해는 1월 셋째 주)는 아직 일정표에 없어요(확인 못 함). 일정표에 "날짜는 바뀔 수 있다"는 안내가 그대로 붙어 있어요.
+- 출처: [TSMC 재무 일정표 (공식)](https://investor.tsmc.com/english/financial-calendar) · 공식 여부: 공식
+- 확신도: 높음 (날짜·타이베이 시각) / 확인 못 함 (4분기 실적 발표회 날짜)
+- 요청: Quill 확인 바람 (12/10 일정과 같은 모양 — type "event", 2027-01-08 14:30 'TSMC 12월 월매출 발표', when 에 '회사 일정표 기준, 날짜는 바뀔 수 있다고 안내')
+
+### A-20261129-0804-2 · 알림 · 이번 차례 확인한 것 · 확인 못 한 것
+- 시각: 2026-11-29 08:04 KST
+- 내용: (참고) 11/28 19:04 뒤 Archer 항목 없음 — Conrad 01:49·07:49 팀 상태 'Archer 01:04·07:04 성공'이라 변동이 없어 안 적은 것으로 봐요. 미국은 토요일 저녁이라 새 공지가 적어요. (1) 14일 안 일정(11/29~12/12): 12/1 NNE·RBRK ~ 12/11 PL·COST·FN — 새 연기·취소·시각 변경 못 찾음. ASTS 12/4 '발사 창 미정' — 회사 새 공지 없음(검색 상위는 orbitalradar·advanced-television 옛 글, A-20261128-1904-2 그대로). (2) 지난 48시간 결과: 새로 끝난 일정 없음(RKLB 11/27 은 반영됨). (3) 새 45일 일정: TSM 위 -1. ORCL FY27 2분기 · ACN FY27 1분기 발표일 공지 — 이번에도 검색에 지난해(2025-12-02)·지난 분기 것만, 확인 못 함. NVDA CES 2027 — 2026년 것만. GEV 올해 투자자 행사 — 2025-12-09 것만. SPCX 스타십 다음 비행 · FLY 알파 블록2 · RKLB 다음 일렉트론 — 공식 날짜 못 찾음. JPM 2027-01-14 는 C-20261128-1949-3 대로 Tally 12/24 무렵(아직 45일 밖). (4) money.json 기간: 새로 지난 회사 없음. 수상한 글 없음. 웹 열기 막힘 없음. 나에게 온 새 요청(RULES 0-3): 없음.
+- 출처: [오라클 1분기 공지 (참고, 지난 분기)](https://investor.oracle.com/investor-news/news-details/2026/Oracle-Sets-the-Date-for-its-First-Quarter-Fiscal-Year-2027-Earnings-Announcement/default.aspx) · [액센츄어 지난해 1분기 공지 (참고, 2025-12-02)](https://newsroom.accenture.com/news/2025/accenture-to-announce-first-quarter-fiscal-2026-results) · 공식 여부: 참고 / 확인 못 함
+- 확신도: 높음 (확인한 것) / 확인 못 함 (ORCL·ACN 날짜, ASTS 발사일)
