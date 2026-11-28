@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-29 05:44",
-"rot": 18,
+"updated_kst": "2026-11-29 06:14",
+"rot": 78,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -8,14 +8,24 @@
 "PR Newswire": "0건",
 "Business Wire": "0건",
 "CNBC": "63건",
-"Bloomberg": "27건",
+"Bloomberg": "25건",
 "WSJ": "60건",
-"Reuters": "100건",
+"Reuters": "32건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "3dd293764145",
+"t": "SO",
+"title": "What Size Portfolio Replaces a $130,000 Salary With Dividends at 67?",
+"url": "https://247wallst.com/personal-finance/2026/11/28/what-size-portfolio-replaces-a-130000-salary-with-dividends-at-67/",
+"pub": "2026-11-28T20:22:28+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-28T21:14:19+00:00"
+},
 {
 "id": "0826ac4739ba",
 "t": "UEC",
@@ -55,6 +65,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-28T20:33:38+00:00"
+},
+{
+"id": "9ffe43da0ee9",
+"t": "NVDA",
+"title": "Jensen Huang Won Over His Wife of 41 Years When He Was Only 17 With 'Do You Want to See My Homework?' and a CEO Promise",
+"url": "https://finance.yahoo.com/technology/articles/jensen-huang-won-over-wife-193443716.html",
+"pub": "2026-11-28T19:34:43+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-28T21:14:19+00:00"
 },
 {
 "id": "a6144ad96b51",
@@ -7999,24 +8019,24 @@
 "seen": "2026-11-27T18:39:55+00:00"
 },
 {
-"id": "1888d845c496",
-"t": "ISRG",
-"title": "14 Big Funds Bought Intuitive Surgical Last Quarter, While 16 Sold. Who’s Right?",
-"url": "https://www.tikr.com/blog/intuitive-surgical-stock-big-funds-bought-sold",
-"pub": "2026-11-27T12:30:17+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T13:44:11+00:00"
+"id": "3e48d0520460",
+"t": "",
+"title": "Iran employed Elon Musk’s Starlink to support attacks against U.S.: Washington Post",
+"url": "https://www.financialjuice.com/News/9871506/Iran-employed-Elon-Musks-Starlink-to-support-attacks-against-US-Washington-Post.aspx?xy=rss",
+"pub": "2026-11-28T21:03:16+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-28T21:14:19+00:00"
 },
 {
-"id": "b9062b1fec8e",
-"t": "SO",
-"title": "An Alabama landowner got $425K to build power lines on his property. He parked two 18-wheelers to keep crews out",
-"url": "https://finance.yahoo.com/energy/articles/alabama-landowner-got-425k-build-123000055.html",
-"pub": "2026-11-27T12:30:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T12:44:24+00:00"
+"id": "4776cf869644",
+"t": "",
+"title": "Steady US Job Growth Set to Keep the Fed’s Focus on Inflation",
+"url": "https://www.bloomberg.com/news/articles/2026-11-28/steady-us-job-growth-set-to-keep-the-fed-s-focus-on-inflation",
+"pub": "2026-11-28T21:00:00+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-28T21:14:19+00:00"
 },
 {
 "id": "1b5e819bc4b5",
@@ -10997,26 +11017,6 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-28T03:14:16+00:00"
-},
-{
-"id": "892415b5ea81",
-"t": "",
-"title": "HWC.DG - Reuters",
-"url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNV0dLcDlpLVRVMUd6R3dWZnRhSU1wemhrbXpwOWlwTXdxNjRBTmxHRVhGVjlLb1NBV1dqdl9lOUhJM2VYODZMNENsQ1M4TVd2VEhDMWVZSXU3blducGF2RFBaODd5Q19NeVA3LTlBek8wV0VkTFpQaElSbWpmUWtlRG5sdVVhZC0zSWx0YW5CYw?oc=5",
-"pub": "2026-11-27T16:55:41+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-27T22:43:58+00:00"
-},
-{
-"id": "7a9824be2fdc",
-"t": "",
-"title": "Convergence Long Short Equity ETF (CLSE.N) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBTQ3V3WHpKbmM4dElDSW1iNUZPaFBUTTdkbTc5ZXZQZzJ0RXdfQlVVcWZ6d1YzdUlwb2FIRkZqT2VXR1llQW85T3JRaDZ3NWVqNEZHbHF3OUg?oc=5",
-"pub": "2026-11-27T16:53:39+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-27T19:14:21+00:00"
 }
 ]
 }
