@@ -5633,3 +5633,23 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
 - 앱 다시 게시: 반영한 소식이 없어 하지 않았어요.
+
+### W-20261129-0713-1 · 반영 · 시장: 27일(금) 유가 마감 — 브렌트 주간 약 +3%
+- 시각: 2026-11-29 07:1x KST
+- 내용: companies.json market 맨 앞에 넣음. 브렌트 95.44달러(-1.2%, 주간 약 +3%·11월 첫 주간 상승), WTI 83.08달러(-0.7%). 이유로 호르무즈 유조선 공격·사우디 시설 피격. 시각 두 가지(Liquidity Energy '공급 차질 다시 초점' / ANZ '100달러 위로는 실제 공급 제약 증거 필요'). OPEC+ 29일 회의는 생산 목표 유지 전망(보도). WTI 주간 변화는 매체마다 달라(-0.9% vs 약 -0.4%) 넣지 않음.
+- 출처: [Reuters(AsiaOne)](https://www.asiaone.com/money/oil-notches-first-weekly-gain-november-supply-fears) · [The National](https://www.thenationalnews.com/business/energy/2026/11/27/oil-set-to-post-weekly-gain-as-middle-east-attacks-stoke-supply-concerns/) · 공식 여부: 보도
+- 확신도: 높음 (두 매체 결제가 같음)
+
+### W-20261129-0713-2 · 반영 · 시장: 후티 사우디 공항·정유소·발전소 공격 주장
+- 시각: 2026-11-29 07:1x KST
+- 내용: companies.json market 에 넣음. 11-28 후티가 리야드 킹칼리드 공항·지잔 정유소·남서부 발전소 2곳 공격 주장(사우디 쪽 피해 확인 없음), 연합군은 리야드 노린 순항미사일 등 요격 발표. 26일 지잔 정유소(하루 40만 배럴) 피격으로 1명 사망·일부 가동 일시 중단은 사우디 에너지부 발표(SPA, 로이터 보도). 주장과 확인을 나눠 적음. FinancialJuice '사우디 민방위 아흐사·압까이크 경고'(11-28 22:14 UTC)는 경고 제목뿐이라 넣지 않음.
+- 출처: [Reuters(Irish Times)](https://www.irishtimes.com/world/middle-east/2026/11/28/houthis-claim-attacks-on-riyadh-airport-and-energy-sites-in-saudi-arabia/) · [Reuters(Jerusalem Post)](https://www.jpost.com/middle-east/article-916252) · [Arab News](https://www.arabnews.com/saudi-arabia/houthi-attack-on-saudi-arabias-jazan-refinery-kills-nepali-worker-3014153) · 공식 여부: 보도
+- 확신도: 높음(26일 피격) / 중간(28일 공격은 후티 주장)
+
+### W-20261129-0713-3 · 알림 · 이번 차례
+- 시각: 2026-11-29 07:1x KST
+- 내용: Scout 실행(gh, 07:14, 성공) 뒤 새 항목 3건 모두 처리. 회사 소식 반영 0건, 시장 2건(위 -1·-2, 07시대). 건너뜀: 야후 '스털링 인프라 등 빠르게 크는 3종목'(종목 모음), 로이터 Rana Sugars 시세 페이지(사건 없음), 사우디 민방위 경고(위 -2에 함께 기록). 06시대가 넘긴 호르무즈 유조선 기뢰 건은 유가 카드(-1)의 이유로 담음. 이란 '스타링크로 미군 공격 지원'(WP 단독 제목)은 다른 매체 확인 못 해 넣지 않음.
+- 미국 지표: 미국 동부 11-28(토) 17:1x, 발표 없음(다음: claims 12-03·nfp 12-04) — 매크로 수집 안 돌림, 분석 모두 최신. 나에게 온 요청(RULES 0-3): 24시간 안 새 요청 없음. Aleph 지도: 고칠 것 없음. done 3000개(대기 목록에 없는 오래된 id 부터 자름, JSON 다시 읽어 확인). 시작 때 detached HEAD 였어서 main 으로 돌려 받았어요.
+- 교훈: companies.json 은 '들여쓰기 1 + 회사·목록은 한 줄' 모양이라 json.dump(indent=1)로 다시 저장하면 4만 줄이 바뀌어요. market 줄만 바꿔 끼우고 `git diff --stat` 이 2줄인지 확인했어요(11/19 Quill 교훈과 같은 종류).
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
