@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-29 04:44",
-"rot": 17,
+"updated_kst": "2026-11-29 05:13",
+"rot": 77,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -8,14 +8,24 @@
 "PR Newswire": "0건",
 "Business Wire": "0건",
 "CNBC": "63건",
-"Bloomberg": "29건",
+"Bloomberg": "28건",
 "WSJ": "60건",
-"Reuters": "26건",
+"Reuters": "100건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "a6144ad96b51",
+"t": "DUK",
+"title": "How Much Does a 64-Year-Old Need Invested to Replace an $85,000 Salary With Dividends?",
+"url": "https://247wallst.com/personal-finance/2026/11/28/how-much-does-a-64-year-old-need-invested-to-replace-an-85000-salary-with-dividends/",
+"pub": "2026-11-28T19:08:12+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-28T20:13:56+00:00"
+},
 {
 "id": "fe37eb94413c",
 "t": "V",
@@ -8009,16 +8019,6 @@
 "seen": "2026-11-27T14:14:40+00:00"
 },
 {
-"id": "9e8fba299222",
-"t": "NVDA",
-"title": "President Donald Trump Just Floated the Idea of the U.S. Government Buying a Stake in Nvidia -- but It Wouldn't Fix the Company's Biggest Flaw",
-"url": "https://www.fool.com/investing/2026/11/27/donald-trump-just-floated-idea-government-buy-stake-in-nvidia-wouldnt-fix-biggest-flaw/",
-"pub": "2026-11-27T12:26:02+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T12:44:24+00:00"
-},
-{
 "id": "1b5e819bc4b5",
 "t": "",
 "title": "Yemen's Houthis: attacked two power plants in southern Saudi Arabia",
@@ -8079,6 +8079,16 @@
 "seen": "2026-11-28T19:44:48+00:00"
 },
 {
+"id": "06615bb6b049",
+"t": "",
+"title": "Arkadian Strategic Metals PLC (ALBAF.PK) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE8wRktBemJfWEFyOGRkMk1xSUZxVDhPSExqa1R1SjJlN0gwVUdfeFFablVWR285aXN0THdGR181Z1hRQXVrLU9KTEJmcUJpZXRESFZFbnVZNGNIM1BsblVpRXR1VVdKWDlaS1lKSHl3?oc=5",
+"pub": "2026-11-28T17:09:19+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-28T20:13:56+00:00"
+},
+{
 "id": "4ecedcb4e873",
 "t": "",
 "title": "TD Short Term Bond Fund - ETF Series (TSTB.TO) | Stock Price & Latest News - Reuters",
@@ -8089,6 +8099,36 @@
 "seen": "2026-11-28T19:14:15+00:00"
 },
 {
+"id": "1e50d3ac58ce",
+"t": "",
+"title": "9605JPY.JPx - Reuters",
+"url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9LZFhJQ0pZZS1QVm0xZzdXVWVETFNhSlJsblpvSzNQY05DSEQ5MUNIWVdWdnFQSjVBYXlhRlhPRnZibjJ2dnl2dlhyTDVRMmEtMlpKbXN6Nl9kWEUyMWV0a2lDUGVvVUx5MWZkU0JkUHRQUC10YllOZERTSzRKNEU?oc=5",
+"pub": "2026-11-28T17:05:20+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-28T20:13:56+00:00"
+},
+{
+"id": "18e96d8e534f",
+"t": "",
+"title": "MSI.DF - Reuters",
+"url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPVHl0Sk9NSE1fQ1dNdFRfZHR5a3A1aERTVUdPTVhxa0lxRkpmbmJ2UHZYSXB0am9VMEhDai1wMGItdEo2Z0tjbVU0VVZmX2tZZmZtOGJ2OFBEQUFHWVEyeDFrd3ZqOUhLLWp1YW1jQjFfVXJ0XzlFdnlLQVNKdWI4MDM5dzI3NjZ4OHMxejF4cw?oc=5",
+"pub": "2026-11-28T16:49:23+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-28T20:13:56+00:00"
+},
+{
+"id": "d5b0480cd1a6",
+"t": "",
+"title": "Russell Investments Global Equity Fund;Y (RLGYX.O) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBic0JNUk9YWkNGQXhWVk5lTlhGVVN4V3JlMEdPcTUwdHgwODFLQlM3eEZEUGRzbHlJVDJoQjNldS1Rc0V2cTBTQnZ0bzVlSElPTUtNcEs4MnJfZmdienE5bG1oaDVvc0tGd3ktdXV3?oc=5",
+"pub": "2026-11-28T16:17:59+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-28T20:13:56+00:00"
+},
+{
 "id": "e575831d2ae1",
 "t": "",
 "title": "Busiest Weekend For Holiday Shopping",
@@ -8097,6 +8137,16 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-11-28T17:12:14+00:00"
+},
+{
+"id": "1adc8f3f662f",
+"t": "",
+"title": "285A.JSA - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPN3d6X0lYQnNILUdYc2c4R1c1WVZyUHIwZi1wWk5KN3kzbGpSUFZndUF3UjBXSk44Z29iMHRiaWlHUWVUU0pzc2g3UGlkY2lrb28xSzdLUDNCYWgtOXNocFNmUVZ2UzJnWHFDREhRUjBNSXJUSVJqdlY4cXRVMzBNRVpoR2lPYW8?oc=5",
+"pub": "2026-11-28T16:13:46+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-28T20:13:56+00:00"
 },
 {
 "id": "8a05669e4741",
@@ -8117,6 +8167,26 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-28T18:14:40+00:00"
+},
+{
+"id": "5401f7e7edb2",
+"t": "",
+"title": "0464ta.HK - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE52VHhsT1Zzd0pxUGlIbFFGRzBFSzhKSnFfWF9NX2ZjYUZ3VExobFF1dzhtR2ZSZmVkUnZ4dWVobDlnTzZSMVM0Zms4RFlGVTQ2NExTV0pJeUotLVE1akl3ZXIyUDhiNDByenpZVFZVX0NmV1dyTWZXRExjbVo?oc=5",
+"pub": "2026-11-28T15:12:13+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-28T20:13:56+00:00"
+},
+{
+"id": "7dedb108e716",
+"t": "",
+"title": "2915.JSF - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9MYVFray1IZjNqVVVhSk1XdlJHb3JTbW5JRUVyZW5ld181S2ZsSTFOWXJvMF84dUZ5MWtmVW1helM5WWdWMnhHdUV5eVJUTnRUXzdOLXlPZDBLSGgwaTRIZzNZN1NPYzdBSzZIYnVwRGE?oc=5",
+"pub": "2026-11-28T15:11:50+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-28T20:13:56+00:00"
 },
 {
 "id": "4c9faefb8c22",
@@ -8389,6 +8459,16 @@
 "seen": "2026-11-28T19:14:15+00:00"
 },
 {
+"id": "39341398e1c7",
+"t": "",
+"title": "Electric Car Company Inc (ELCR.PK) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5yY1NIR3Y2Q2RkblZCTGpCeGo1TlZoa1lBbm9lVElkcWM2cTk3SmgtTjZGR3BqZW1CNkVqUFEwMV9SZ19XVGNCWHdaZDcxRjdvYnJCc0ZuRnpaTWN3Zy1BMEhKZEVMemVJNnBsUDhuWQ?oc=5",
+"pub": "2026-11-28T12:16:20+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-28T20:13:56+00:00"
+},
+{
 "id": "a2d3ddc5bf8a",
 "t": "",
 "title": "FECl.BS%5EG21 - | Stock Price & Latest News - Reuters",
@@ -8447,6 +8527,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-28T14:14:13+00:00"
+},
+{
+"id": "0dbe22ed1544",
+"t": "",
+"title": "Shenzhen Senior Technology Material Co Ltd (7SBq.F) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFA3TVVKU3lLZWdTYWpHSllCZjJ1YXFqRFEwYTA0TWd3elNWaG1xc2VFOG4wMHRXS1VaUDU2ejVHSExhOXB3N0FHdUZta2RNQXR6UDJ3V090YTl3bkZJakczRnZLZjNKTU53NXZN?oc=5",
+"pub": "2026-11-28T11:37:43+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-28T20:13:56+00:00"
 },
 {
 "id": "f5af426060db",
@@ -10927,96 +11017,6 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-28T04:14:05+00:00"
-},
-{
-"id": "d37a903891bd",
-"t": "",
-"title": "The Big Pressures Facing the Fed",
-"url": "https://www.bloomberg.com/news/newsletters/2026-11-27/the-big-pressures-facing-the-fed",
-"pub": "2026-11-27T15:53:26+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-27T16:14:06+00:00"
-},
-{
-"id": "c0418dad840f",
-"t": "",
-"title": "James River Group Holdings Inc (JRVR.OQ) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9LWnFoaWZub3hHOG5LandpNGhBcTJFUnhPWk9aU1pVdFZPRmJ2Mm5NVUdPZjNxYUlSdy12OF80Q0hOZlNNclFsZHNDdWI4MVFFUVdPRjUzc093N1hULVFwbURweklheFMtUFdNXw?oc=5",
-"pub": "2026-11-27T15:53:10+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-27T20:14:46+00:00"
-},
-{
-"id": "1065ce320ef2",
-"t": "",
-"title": "Resideo Technologies, Inc. (REZI.P) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBOZzRTZFZ0a1NMNk1QWFNxWDBvY3k4N2p1Tk9qOHRxS1paX0dFUVlZejVsM0dPY2EwUEJGWmpQQXc2UVRqeXlPcWRQTG1PUEUtT1BiX0wyeml0Yms2c2hiQjE0bGd4U0dvTU5DNnpn?oc=5",
-"pub": "2026-11-27T15:52:42+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T14:44:30+00:00"
-},
-{
-"id": "6cffdffed478",
-"t": "",
-"title": "Explainer: What is China's 'national team' and can it stop the stock market slide? - Reuters",
-"url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPYkEtbWk2dlI5cGMzU1dJM09xeERqNWMzbVlHdVlqQzRwMFFkOVotb0lrU3hkXzZjTjZ2dndJTEN3eTI4c0Y1ZEN1VV9feW01ZlkxSXlWVmVyUVNKc3RNNmdTOHR3bXVDZTNjQktKdWthaExOazJxeU40SGFwTy1zMEtlVXJsZlI3eThOLUk5QlZGZWpVLU9JeXYtRXgxWGJTQmFYZU9ScFFxNW13RU1Z?oc=5",
-"pub": "2026-11-27T15:52:25+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T13:14:06+00:00"
-},
-{
-"id": "77b7e54808cb",
-"t": "",
-"title": "HARta.AX - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5YeU9TT3A2YmVDMmd4b3JXYW5QbE1WRExIa1dyODB4eU5RUUx6X1lrbWVoUEVCMlJWMmFDV3k1Nmstd2pzOEc4Q0pGeHR6dVBMY3JHVUlPTXFIdklCcTFQUVZuX1JFYVd1TzlQMDJpUHlFb3BUWFVySmppZG1aUQ?oc=5",
-"pub": "2026-11-27T15:51:18+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T03:14:16+00:00"
-},
-{
-"id": "dbda8a520c73",
-"t": "",
-"title": "Ares Commercial Real Estate Corp (ACRE.P) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5FeC03QWphamJVUFlmZmJQU0gtaW5FQnZ0aTNEM01GdXRxb1lLTTZrUF9TOUk4VVJiaGxGenVfTWdpeFlhdE9IVTlseVoxMTRqZXkza3RkN0cwTnI0OHNKTjNfcHh0Y3BrX0xQSVln?oc=5",
-"pub": "2026-11-27T15:48:58+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T01:44:42+00:00"
-},
-{
-"id": "4bf425ad0331",
-"t": "",
-"title": "BRST.PK - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5tb1p1MzBMWkp0Z0lVQnFuT1FYU2tNa2JUb216MEp3a0RXVF81RFlPMEtDNTBfck4xOVdDTmdfdEk1ZUhxbWRKVWNUcDk0VXR6M2EwZF9CUHZvOE02MUxrYWdrR1lwNTFZLUx3ZnAxdC1WWWVHYTFpWm5B?oc=5",
-"pub": "2026-11-27T15:48:52+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T02:14:55+00:00"
-},
-{
-"id": "7d1acae510aa",
-"t": "",
-"title": "The Shopping Mall Experience Is Coming Back, Telsey Says",
-"url": "https://www.bloomberg.com/news/videos/2026-11-27/the-shopping-mall-experience-is-coming-back-telsey-says-video",
-"pub": "2026-11-27T15:44:46+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-27T16:14:06+00:00"
-},
-{
-"id": "7d5842d87536",
-"t": "",
-"title": "Brick-and-Mortar Making a Comeback on Experience, Says Dana Telsey",
-"url": "https://www.bloomberg.com/news/videos/2026-11-27/brick-and-mortar-making-a-comeback-says-dana-telsey-video",
-"pub": "2026-11-27T15:42:25+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-27T16:14:06+00:00"
 }
 ]
 }
