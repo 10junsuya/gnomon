@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-29 05:13",
-"rot": 77,
+"updated_kst": "2026-11-29 05:33",
+"rot": 137,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -8,14 +8,44 @@
 "PR Newswire": "0건",
 "Business Wire": "0건",
 "CNBC": "63건",
-"Bloomberg": "28건",
+"Bloomberg": "27건",
 "WSJ": "60건",
-"Reuters": "100건",
+"Reuters": "31건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "0eabc383e60a",
+"t": "RBC",
+"title": "RBC Bearings (RBC) Stock Trades At A Premium After Its 143% Run",
+"url": "https://finance.yahoo.com/markets/stocks/articles/rbc-bearings-rbc-stock-trades-200804227.html",
+"pub": "2026-11-28T20:08:04+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-28T20:33:38+00:00"
+},
+{
+"id": "fdc87ccb8b4f",
+"t": "NFLX",
+"title": "Netflix (NFLX) Faces An Earnings Test On A Narrative That Still Looks Undervalued",
+"url": "https://finance.yahoo.com/markets/stocks/articles/netflix-nflx-faces-earnings-test-200735576.html",
+"pub": "2026-11-28T20:07:35+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-28T20:33:38+00:00"
+},
+{
+"id": "142fb12a685e",
+"t": "SPCX",
+"title": "Billionaire Izzy Englander’s Millennium Cut Its SpaceX Shares 89% to 1.9 Million",
+"url": "https://247wallst.com/investing/2026/11/28/billionaire-izzy-englanders-millennium-cut-its-spacex-shares-89-to-1-9-million/",
+"pub": "2026-11-28T20:07:29+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-28T20:33:38+00:00"
+},
 {
 "id": "a6144ad96b51",
 "t": "DUK",
@@ -25,6 +55,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-28T20:13:56+00:00"
+},
+{
+"id": "479b1f06a413",
+"t": "DELL",
+"title": "Dell Technologies (DELL) Pauses AI Server Shipments To Southeast Asia",
+"url": "https://finance.yahoo.com/technology/ai/articles/dell-technologies-dell-pauses-ai-190714581.html",
+"pub": "2026-11-28T19:07:14+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-28T20:33:38+00:00"
 },
 {
 "id": "fe37eb94413c",
@@ -7979,46 +8019,6 @@
 "seen": "2026-11-27T12:44:24+00:00"
 },
 {
-"id": "c3c26bbfec83",
-"t": "NVDA",
-"title": "Nvidia Stock Looks to Be Finding a Floor With Huang 2.0",
-"url": "https://finance.yahoo.com/m/0d471144-6b84-377d-b9f4-c11d9bb92ead/nvidia-stock-looks-to-be.html",
-"pub": "2026-11-27T12:30:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T13:28:07+00:00"
-},
-{
-"id": "712e6fea731d",
-"t": "COST",
-"title": "Hormel Foods Q4 Earnings on the Horizon: Key Factors to Note",
-"url": "https://finance.yahoo.com/markets/stocks/articles/hormel-foods-q4-earnings-horizon-123000409.html",
-"pub": "2026-11-27T12:30:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T14:14:40+00:00"
-},
-{
-"id": "7a348743de51",
-"t": "CEG",
-"title": "What Would A Credit Squeeze Do To Constellation Energy Stock?",
-"url": "https://www.trefis.com/stock/ceg/articles/629348/what-would-a-credit-squeeze-do-to-constellation-energy-stock/2026-11-27",
-"pub": "2026-11-27T12:28:39+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T13:15:35+00:00"
-},
-{
-"id": "bec7910e1d16",
-"t": "META",
-"title": "Brad Gerstner and 8 Other Big Funds Sold Synopsys Last Quarter, While 13 Bought. Who’s Right?",
-"url": "https://www.tikr.com/blog/synopsys-stock-brad-gerstner-big-funds-sold-bought",
-"pub": "2026-11-27T12:27:22+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T14:14:40+00:00"
-},
-{
 "id": "1b5e819bc4b5",
 "t": "",
 "title": "Yemen's Houthis: attacked two power plants in southern Saudi Arabia",
@@ -9437,6 +9437,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-28T11:14:21+00:00"
+},
+{
+"id": "aa75a7aeced5",
+"t": "",
+"title": "Unique Mining Services PCL (UMSm.BK) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBoZGkzSnQxQnBSMmdEYVhPRElCVVpCbVF0eFF5VUVCUDdiRDVGcjdJUk1SLWxOQ284azE1YjV6cXJMUG5Gd0lrLUdlM2EzbUZOcHF3ZjI2alB6UzZmRHI2TjBzQWlyalZBZkcwZg?oc=5",
+"pub": "2026-11-28T02:01:47+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-28T20:33:38+00:00"
 },
 {
 "id": "92d22ad309eb",
@@ -11007,16 +11017,6 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-28T01:44:42+00:00"
-},
-{
-"id": "eb4b5c1b106d",
-"t": "",
-"title": "Voith Paper Fabrics India Ltd (VOIT.BO) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE00Mmh4eHNUVi1ES21DdGpRemcxSEdOWC1PcUlzbnZ3bmw1cDJHSW1Zekg1NnRPRHp1eFlmNFVlSTQwLS1JZTB0c2ZQZ3U3T1RhMzlpeXNhVVd2b2taeml3UDU1d0NXc05TR1JKQw?oc=5",
-"pub": "2026-11-27T15:53:30+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T04:14:05+00:00"
 }
 ]
 }
