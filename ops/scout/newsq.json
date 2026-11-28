@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-29 01:44",
-"rot": 14,
+"updated_kst": "2026-11-29 02:12",
+"rot": 74,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,52 @@
 "CNBC": "63건",
 "Bloomberg": "31건",
 "WSJ": "60건",
-"Reuters": "40건",
+"Reuters": "100건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "c5a3d5ab873a",
+"t": "HD",
+"title": "Florida man got Home Depot to refund him $149K for hundreds of products he never sent back — faces 20 years in prison",
+"url": "https://finance.yahoo.com/small-business/articles/florida-man-got-home-depot-170000595.html",
+"pub": "2026-11-28T17:00:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-28T17:12:14+00:00"
+},
+{
+"id": "afb353a3990c",
+"t": "NVDA",
+"title": "What Nvidia Investors Should Watch During Jensen Huang's Senate Hearing",
+"url": "https://www.fool.com/investing/2026/11/28/what-nvidia-investors-should-watch-during-jensen-huang-s-senate-hearing/",
+"pub": "2026-11-28T16:55:06+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-28T17:12:14+00:00"
+},
+{
+"id": "86129714085c",
+"t": "GOOGL",
+"title": "Alphabet Stock Is Near a 52-Week Low. Here's Why I'd Buy the Dip.",
+"url": "https://www.fool.com/investing/2026/11/28/alphabet-stock-near-52-week-low-why-i-d-buy-the-dip/",
+"pub": "2026-11-28T16:55:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-28T17:12:14+00:00"
+},
+{
+"id": "6d697c93006f",
+"t": "LLY",
+"title": "The Bull Case for Eli Lilly Stock Goes Beyond Zepbound and Mounjaro",
+"url": "https://247wallst.com/investing/2026/11/28/the-bull-case-for-eli-lilly-stock-goes-beyond-zepbound-and-mounjaro/",
+"pub": "2026-11-28T16:37:42+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-28T17:12:14+00:00"
+},
 {
 "id": "8d273bc9144a",
 "t": "NVDA",
@@ -57,6 +97,16 @@
 "seen": "2026-11-28T16:44:37+00:00"
 },
 {
+"id": "bc2c8d025492",
+"t": "QCOM",
+"title": "Qualcomm Is Betting Its Stock Can Nearly Triple. Its CEO Gets Paid If It Does",
+"url": "https://247wallst.com/investing/2026/11/28/qualcomm-is-betting-its-stock-can-nearly-triple-its-ceo-gets-paid-if-it-does/",
+"pub": "2026-11-28T16:27:08+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-28T17:12:14+00:00"
+},
+{
 "id": "0ac882700bc2",
 "t": "SPCX",
 "title": "Fantastic News for SpaceX Stock Investors!",
@@ -75,6 +125,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-28T16:44:37+00:00"
+},
+{
+"id": "3b0a50384690",
+"t": "CVX",
+"title": "Exxon Stock Is on Pace for Its Worst Month Since March 2020",
+"url": "https://247wallst.com/investing/2026/11/28/exxon-stock-is-on-pace-for-its-worst-month-since-march-2020/",
+"pub": "2026-11-28T16:07:33+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-28T17:12:14+00:00"
 },
 {
 "id": "18961b0c4ce1",
@@ -7959,64 +8019,14 @@
 "seen": "2026-11-27T12:15:02+00:00"
 },
 {
-"id": "d6190febf40a",
-"t": "MU",
-"title": "He was right about AI and still lost $35 billion",
-"url": "https://finance.yahoo.com/video/ai-still-lost-35-billion-120000023.html",
-"pub": "2026-11-27T12:00:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T12:06:59+00:00"
-},
-{
-"id": "b6e54ca38985",
-"t": "AAPL",
-"title": "Railtown AI Introduces Model Evaluation Technology to Help Reduce Inference Costs and Expand Model Choice",
-"url": "https://finance.yahoo.com/technology/ai/articles/railtown-ai-introduces-model-evaluation-120000938.html",
-"pub": "2026-11-27T12:00:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T12:15:02+00:00"
-},
-{
-"id": "78545a5bb120",
-"t": "AMZN",
-"title": "Black Friday Deals, Record Online Sales Put These ETFs in Focus",
-"url": "https://finance.yahoo.com/markets/stocks/articles/black-friday-deals-record-online-120000267.html",
-"pub": "2026-11-27T12:00:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T13:15:35+00:00"
-},
-{
-"id": "7edd344c9299",
-"t": "INTC",
-"title": "How Much More Could You Lose In Intel Stock?",
-"url": "https://www.trefis.com/stock/intc/articles/629327/how-much-more-could-you-lose-in-intel-stock/2026-11-27",
-"pub": "2026-11-27T11:59:07+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T12:15:02+00:00"
-},
-{
-"id": "03589cebc397",
-"t": "AMD",
-"title": "Why Is Advanced Micro Devices Stock Rallying Today?",
-"url": "https://investorshub.advfn.com/market-news/article/40798/why-is-advanced-micro-devices-stock-rallying-today",
-"pub": "2026-11-27T11:58:49+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T12:15:02+00:00"
-},
-{
-"id": "24a0e20033af",
-"t": "TXN",
-"title": "Why Is Texas Instruments Stock Climbing Today?",
-"url": "https://investorshub.advfn.com/market-news/article/40796/why-is-texas-instruments-stock-climbing-today",
-"pub": "2026-11-27T11:57:22+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T12:15:02+00:00"
+"id": "e575831d2ae1",
+"t": "",
+"title": "Busiest Weekend For Holiday Shopping",
+"url": "https://www.bloomberg.com/news/videos/2026-11-28/bloomberg-this-weekend-11-28-2026-video",
+"pub": "2026-11-28T16:16:58+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-28T17:12:14+00:00"
 },
 {
 "id": "8a05669e4741",
@@ -8027,6 +8037,16 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-11-28T15:44:43+00:00"
+},
+{
+"id": "ab2ed2366dd4",
+"t": "",
+"title": "PRI.B - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBlRVYwTHJoQ3g3X1h1WkdBUldWajhYcDdJRkoxR3JIaTN2V2drcUpJV2NWSW9aMlZYakFHelpvalVSTkx1eUg4MXJ5VThJSnFockIteWdjRUk2TDFPX2xDa1JfTTNVY2NacTNJaENEV3k1Sk1NUjh3?oc=5",
+"pub": "2026-11-28T15:05:48+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-28T17:12:14+00:00"
 },
 {
 "id": "bbb348cc29ff",
@@ -8117,6 +8137,36 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-28T16:16:18+00:00"
+},
+{
+"id": "04512033cf5f",
+"t": "",
+"title": "First Trust NASDAQ Cybersecurity ETF (CIBR.OQ) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1wQktOQUViUDBjQVd6R0VrTU52ZWd2NTlkOWxVNXVkOUFWbDN3LWFKMWxRNXg2YThaeWtNdkZkUVM3eVNIaWtvNEtKYmJUN2hkNkVXS1J1OElOcGo1RGNHd09ySWt5Qk1SSG9xdA?oc=5",
+"pub": "2026-11-28T13:41:26+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-28T17:12:14+00:00"
+},
+{
+"id": "61fa6a23e686",
+"t": "",
+"title": "Sonic Healthcare Limited (SHLT.D) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9jYzVOWlhLcnVHNExhaU5hdTdrbjZHajdOWllFTnFySG9iQnQtUUVMSGZpSVEyRUc3MmxURUZlcHNfOGJNX0FFY2dKeUl5R3p4RkxoaTUyQW1BbldjeWVZZlVJQ0Fya24tYVJ3?oc=5",
+"pub": "2026-11-28T13:40:44+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-28T17:12:14+00:00"
+},
+{
+"id": "616a76ff1cc3",
+"t": "",
+"title": "Allfunds Group PLC (ALLFGN.MX) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5DMU8tZGdDX01JTGVibDF2eXhRRk12WXJ2ZHplLTJYWHlCNzhZRmVWc1lkN09Jak1NeVNldy1JLWF1ajJjSHFSdjhEMG9pODh4Z001T0ljSEVQSFpyRTJMM2hn?oc=5",
+"pub": "2026-11-28T13:39:53+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-28T17:12:14+00:00"
 },
 {
 "id": "63c1f264e426",
@@ -10967,56 +11017,6 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-27T17:14:37+00:00"
-},
-{
-"id": "b9cab496ee69",
-"t": "",
-"title": "Can Russia Ever Change From Within",
-"url": "https://www.bloomberg.com/news/videos/2026-11-27/can-russia-ever-change-from-within-video",
-"pub": "2026-11-27T14:54:25+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-27T15:14:26+00:00"
-},
-{
-"id": "02dbc055113a",
-"t": "",
-"title": "Oil Futures Mixed in Shortened U.S. Trading Day",
-"url": "https://www.wsj.com/finance/commodities-futures/oil-mixed-as-markets-track-mideast-developments-u-s-inventories-6daf3fb1",
-"pub": "2026-11-27T14:54:00+00:00",
-"src": "WSJ",
-"kind": "market",
-"seen": "2026-11-27T18:15:20+00:00"
-},
-{
-"id": "ff75e9b1a0bb",
-"t": "",
-"title": "CI U.S. Enhanced Momentum Index ETF Hedged (CMOM.TO) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5qZWhQSDdzd2FxSF8tMVltZzFlSWFjRVhQb0dnSjBDT0VHbGthUlJJZXkycUNKbEF6YWc1R1VEemh2QnFMam8zNlRCMWNvVzJlM25TeXdLLVQwU2RwVU5F?oc=5",
-"pub": "2026-11-27T14:51:09+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-27T20:14:46+00:00"
-},
-{
-"id": "86f8f12a2ffd",
-"t": "",
-"title": "Allcargo Logistics Ltd (ACLL.M3) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9xUlgwRi00c3lWY3lwTWIzakUzVkFUSTlKT1dWLWE3LWdpSzZjQ3Y2blNDeG1SSzROU0N2SUxSLTFZUjAwZzNVclVHOVQ3WDJqV1pyZHNXZS1BaFRCb2FEMnJZblVLZHhx?oc=5",
-"pub": "2026-11-27T14:49:56+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T12:15:24+00:00"
-},
-{
-"id": "1c0729417f14",
-"t": "",
-"title": "US Storm Triggers East Coast Power Outages",
-"url": "https://www.bloomberg.com/news/videos/2026-11-27/us-storm-triggers-east-coast-power-outages-video",
-"pub": "2026-11-27T14:47:10+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-27T15:14:26+00:00"
 }
 ]
 }
