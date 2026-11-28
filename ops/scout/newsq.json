@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-29 07:19",
-"rot": 139,
+"updated_kst": "2026-11-29 07:44",
+"rot": 20,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -8,14 +8,34 @@
 "PR Newswire": "0건",
 "Business Wire": "0건",
 "CNBC": "63건",
-"Bloomberg": "18건",
+"Bloomberg": "19건",
 "WSJ": "60건",
-"Reuters": "32건",
+"Reuters": "23건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "c2b3f297b0e3",
+"t": "AAPL",
+"title": "Apple (AAPL) Faces Trade Secret And Supplier Interference Countersuit",
+"url": "https://finance.yahoo.com/technology/ai/articles/apple-aapl-faces-trade-secret-220807321.html",
+"pub": "2026-11-28T22:08:07+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-28T22:44:46+00:00"
+},
+{
+"id": "f08a147ce2c7",
+"t": "SPCX",
+"title": "Space Exploration Technologies (SPCX) Plans Annual Share Grants For Every American Child",
+"url": "https://finance.yahoo.com/markets/stocks/articles/space-exploration-technologies-spcx-plans-220656697.html",
+"pub": "2026-11-28T22:06:56+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-28T22:44:46+00:00"
+},
 {
 "id": "58a4cf4a75a9",
 "t": "STRL",
@@ -7999,24 +8019,14 @@
 "seen": "2026-11-27T14:14:40+00:00"
 },
 {
-"id": "3fd840637299",
-"t": "CEG",
-"title": "Constellation Energy Sinks 10% in a Week, NuScale 17%, as “the Jensen Huang Stock Put Is Fading”",
-"url": "https://www.tikr.com/blog/constellation-energy-sinks-10-in-a-week-nuscale-17-as-the-jensen-huang-stock-put-is-fading",
-"pub": "2026-11-27T12:33:40+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T12:44:24+00:00"
-},
-{
-"id": "5bf05961a36b",
-"t": "CAT",
-"title": "How Bad Would A Data Center Slowdown Be For Caterpillar Stock?",
-"url": "https://www.trefis.com/stock/cat/articles/629352/how-bad-would-a-data-center-slowdown-be-for-caterpillar-stock/2026-11-27",
-"pub": "2026-11-27T12:32:53+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T13:44:11+00:00"
+"id": "0e06f5ece114",
+"t": "",
+"title": "Saudi civil defense: danger has passed in Al Ahsa and Abqaiq governorates",
+"url": "https://www.financialjuice.com/News/9871525/Saudi-civil-defense-danger-has-passed-in-Al-Ahsa-and-Abqaiq-governorates.aspx?xy=rss",
+"pub": "2026-11-28T22:21:05+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-28T22:44:46+00:00"
 },
 {
 "id": "7ff2e10bc065",
@@ -8027,6 +8037,16 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-11-28T22:14:28+00:00"
+},
+{
+"id": "347d1fcca6a3",
+"t": "",
+"title": "Israeli-Arab Leader Indicates He Sees Hamas as a Terrorist Group",
+"url": "https://www.bloomberg.com/news/articles/2026-11-28/israeli-arab-leader-indicates-he-sees-hamas-as-a-terrorist-group",
+"pub": "2026-11-28T21:37:26+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-28T22:44:46+00:00"
 },
 {
 "id": "15deeaa72448",
@@ -10997,26 +11017,6 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-11-27T17:45:35+00:00"
-},
-{
-"id": "645b2c50c1b6",
-"t": "",
-"title": "European shares log strong weekly gains; markets await Spanish election - Reuters",
-"url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNWXZKd0Q0TmVVTkRGN3RGNS1HckVpbzlmWC11Vl9BWXBibU9LVEJOY2o5TFVGNlQ2WDRWWHRIaUxqZkN0RlV4MTBtbEVLRlBjTG4xMi0zNHZKYUJmMUZxWmtXSVRvUGZ1OHk5dVpIZVlLbklER3VqTm5RWklhTFJDR0NkckpOaVhHYlh1LU1jZmJfQ1RadG04T0lrVHEzdE5YUXdLWA?oc=5",
-"pub": "2026-11-27T17:23:14+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T08:26:14+00:00"
-},
-{
-"id": "186754fbd7b5",
-"t": "",
-"title": "URZ3 Energy Corp (URZ.V) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE52OHdFNXBqYks0LUFCci15Mm9PeE5Da0p2X1R3cEYwalpTNEY0elh0OWRrNEIxbDViZWdSaS1uZmJNd1l5RENobldJZXhwZ0paNV83NjNvWUlsLXlWanotcmxENWxCNzdvR1RUag?oc=5",
-"pub": "2026-11-27T17:21:49+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T02:14:55+00:00"
 }
 ]
 }
