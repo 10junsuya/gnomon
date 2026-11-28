@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-29 03:51",
-"rot": 76,
+"updated_kst": "2026-11-29 04:14",
+"rot": 136,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,32 @@
 "CNBC": "63건",
 "Bloomberg": "31건",
 "WSJ": "60건",
-"Reuters": "34건",
+"Reuters": "100건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "fe37eb94413c",
+"t": "V",
+"title": "ValueAct Capital Sold Out of Roblox and CBRE and Opened a $182 Million Agilent Stake",
+"url": "https://247wallst.com/investing/2026/11/28/valueact-capital-sold-out-of-roblox-and-cbre-and-opened-a-182-million-agilent-stake/",
+"pub": "2026-11-28T18:56:54+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-28T19:14:15+00:00"
+},
+{
+"id": "bdd731f70974",
+"t": "NVDA",
+"title": "Prediction: This Will Be Anthropic Stock's Price in 1 Year",
+"url": "https://www.fool.com/investing/2026/11/28/prediction-this-will-be-anthropic-stock-s-price-in-1-year/",
+"pub": "2026-11-28T18:50:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-28T19:14:15+00:00"
+},
 {
 "id": "de6d41393ef9",
 "t": "NVDA",
@@ -95,6 +115,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-28T18:44:37+00:00"
+},
+{
+"id": "f3bc3e69a3d5",
+"t": "ALB",
+"title": "Albemarle Stock And Rare Earth Shares Tied To Supply Chain Shifts",
+"url": "https://finance.yahoo.com/markets/stocks/articles/albemarle-stock-rare-earth-shares-180911790.html",
+"pub": "2026-11-28T18:09:11+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-28T19:14:15+00:00"
 },
 {
 "id": "f905d3e5f76e",
@@ -7989,36 +8019,6 @@
 "seen": "2026-11-27T12:44:24+00:00"
 },
 {
-"id": "634688b3dd1a",
-"t": "MU",
-"title": "David Tepper, George Soros and 2 Other Famous Investors Own Micron. Here’s Who Bought and Sold Recently",
-"url": "https://www.tikr.com/blog/micron-stock-david-tepper-george-soros-investors",
-"pub": "2026-11-27T12:25:49+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T14:14:40+00:00"
-},
-{
-"id": "3e5f03731a5e",
-"t": "VZ",
-"title": "Should You Buy Verizon Stock For Its Cash?",
-"url": "https://www.trefis.com/stock/vz/articles/629343/should-you-buy-verizon-stock-for-its-cash/2026-11-27",
-"pub": "2026-11-27T12:24:27+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T13:44:11+00:00"
-},
-{
-"id": "dcde04218185",
-"t": "ANET",
-"title": "6 Big Funds Bought Boeing Last Quarter, While 14 Sold. Who’s Right?",
-"url": "https://www.tikr.com/blog/boeing-stock-big-funds-buying-selling",
-"pub": "2026-11-27T12:22:18+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T14:34:12+00:00"
-},
-{
 "id": "22d0294d4508",
 "t": "",
 "title": "Feds shut down $6B bank in largest financial shuttering in 3 years",
@@ -8027,6 +8027,16 @@
 "src": "Fox Business",
 "kind": "market",
 "seen": "2026-11-28T18:14:40+00:00"
+},
+{
+"id": "4ecedcb4e873",
+"t": "",
+"title": "TD Short Term Bond Fund - ETF Series (TSTB.TO) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBKc1lRWVZRQko3cVZmdWtlRGtSRU9SUGhPdFkxY0RsbkpLT25tR3pPVVh1NzVYcVAwYkdKUGh4MDFJaC1ZVllaQ2FuaHNpSUZCdGhiRG1hVFkxQ01CZmhja01wYUJsdGdzZTlJcA?oc=5",
+"pub": "2026-11-28T17:07:56+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-28T19:14:15+00:00"
 },
 {
 "id": "e575831d2ae1",
@@ -8067,6 +8077,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-28T17:14:21+00:00"
+},
+{
+"id": "a1a9a9302a84",
+"t": "",
+"title": "BCG.OQ - Reuters",
+"url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQeklSTzJOSlB6ZnZubTV1c3l1dE5heGVmUnhfRUxfSUdWX3JicnFxMUlLeXBHRXhpX2NjdnpvRVNzUXZMVEJxRDFEaHlTNmU5ZktYb0sxb2Jud3E2VW14clRkZ1FMWUlIc2lPRVFHU1NRcS1oakpOUDNRMjRpN1BNSU4zT00?oc=5",
+"pub": "2026-11-28T15:08:33+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-28T19:14:15+00:00"
 },
 {
 "id": "ab2ed2366dd4",
@@ -8117,6 +8137,16 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-11-28T14:14:13+00:00"
+},
+{
+"id": "1da44cfffdfb",
+"t": "",
+"title": "000656.SZh - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQVThiQ2JDTTdoX1RhTksxWFBnbVZtQmI0Y0NXbG52OGp0b3hYUXhPOV9GbTVtM3R1cWlPVHU4ZUZfMnpodFpBTE1JWUhLUlNMalh5QWRkZzQ3UXhCYm5aSlhNenhBN09TbUR4NWM2U2t1dTNVUEFHcTRnT1FmZHhSQTNKa0lzX21K?oc=5",
+"pub": "2026-11-28T14:09:53+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-28T19:14:15+00:00"
 },
 {
 "id": "b303e5a6e91a",
@@ -8239,6 +8269,16 @@
 "seen": "2026-11-28T16:16:18+00:00"
 },
 {
+"id": "7344ad6c4e5c",
+"t": "",
+"title": "Fomento de Construcciones y Contratas, S.A. (FMOCY.PK) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE44TEhQSUFUcjVteFE0LVNLZ2htVDFPMUQyaTJkbFVjYXF6UDV5bGt4UDFwLVRVc1VZajRGUi0zc3Foc0lhX2FEdTB1cnN3UVN4dFhxRzhOV2FRaTljOUMtWVlYYjJVWGRaUFd5blpR?oc=5",
+"pub": "2026-11-28T13:09:26+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-28T19:14:15+00:00"
+},
+{
 "id": "89df906a8992",
 "t": "",
 "title": "Higher Prices Test Holiday Shoppers",
@@ -8287,6 +8327,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-28T18:14:40+00:00"
+},
+{
+"id": "a80d21474007",
+"t": "",
+"title": "3682JPY.JPx - Reuters",
+"url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPRXRkU2Q5bVIyLVMyZFhzQnYxOHc4WS1ZNnQ2bF8tQzBsQUdoZDFfblpkaFhNT0gtZ2R6bi1BZzhZZnFIWFRDZ3FPVExtTXlPQTNCN0NvZmE5d1ZEVE9zd3pEV0VXc3dQRXpMTk9SenpIcmRmVEFGZkdTaWx1N05obQ?oc=5",
+"pub": "2026-11-28T12:38:38+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-28T19:14:15+00:00"
 },
 {
 "id": "a2d3ddc5bf8a",
@@ -8367,6 +8417,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-28T16:14:24+00:00"
+},
+{
+"id": "14f9eab356b1",
+"t": "",
+"title": "First Trust NASDAQ-100 Ex-Technology Sector Idx Fd (QQXT.O) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9rTEVRTFJQNlpvTFB2dUt3VG9KVTJPaUkzNUZhTU1KamJ0Z09DYnpIdlhyQ2ZQY2pWX3ZUWlduZXlZR1MybE5MXzI1X18tOTNRYk53ZTk4N1JURS1mSUdpLUpKTXUzakdPT0tB?oc=5",
+"pub": "2026-11-28T11:32:19+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-28T19:14:15+00:00"
 },
 {
 "id": "2f2b021692a7",
@@ -10957,66 +11017,6 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-27T22:14:19+00:00"
-},
-{
-"id": "e51b0966944a",
-"t": "",
-"title": "Putin will hold a meeting on the development of the Navy's multi-purpose nuclear submarine group today in Severodvinsk - RIA News",
-"url": "https://www.financialjuice.com/News/9870768/Putin-will-hold-a-meeting-on-the-development-of-the-Navys-multi-purpose-nuclear-submarine-group-today-in-Severodvinsk---RIA-News.aspx?xy=rss",
-"pub": "2026-11-27T15:27:13+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-27T15:40:28+00:00"
-},
-{
-"id": "e1b05498f923",
-"t": "",
-"title": "NETX.KL - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNalFCVFotN2s4b2w1Yy1uWWl0ck5meVc3cUNEZ1lLMWtjdDU0YlIyQ1ZPQ2Qzdmc4WGxmNGcyYnJrT2FtWGYzMTZBYWpJSlpMa1VWakxvdWJyVlVuYnk0SXJucl9XTGROdy00cUM2NlJWRXhwRmRPcTZzOXBTdERMd2FEQVFFeWM1TzlnLXpROWE?oc=5",
-"pub": "2026-11-27T15:27:07+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-27T19:14:21+00:00"
-},
-{
-"id": "dbdfee8f3ab0",
-"t": "",
-"title": "BSY.OQ - Reuters",
-"url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQV0NoZjZaNWtjQi1fbHRMeXVuVUtITDFPSGRXWDRxUkRaTDdBT3U2dUJNdHVsWG9KcHpRaVZtZkl3OHZ6ZXBVb1p3aXV0OC1IYm81QXlQZkxCbjNtekkySzdPUXhnOTg3RVc2ZjlQVWJvVHBLYnlxRXRHdzM4LU5aNTd1SUc?oc=5",
-"pub": "2026-11-27T15:26:06+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T02:14:55+00:00"
-},
-{
-"id": "5488cba06508",
-"t": "",
-"title": "Fear & Greed Index: 21/100 - Extreme Fear",
-"url": "https://www.financialjuice.com/News/9870766/Fear--Greed-Index-21100---Extreme-Fear.aspx?xy=rss",
-"pub": "2026-11-27T15:19:26+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-27T15:40:28+00:00"
-},
-{
-"id": "6beded7c1045",
-"t": "",
-"title": "Crypto Fear & Greed Index: 12/100 - Extreme Fear",
-"url": "https://www.financialjuice.com/News/9870765/Crypto-Fear--Greed-Index-12100---Extreme-Fear.aspx?xy=rss",
-"pub": "2026-11-27T15:17:46+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-27T15:40:28+00:00"
-},
-{
-"id": "b884ffffafde",
-"t": "",
-"title": "AI Can Level Playing Field for Travelers, Kelly Says",
-"url": "https://www.bloomberg.com/news/videos/2026-11-27/ai-can-level-playing-field-for-travelers-kelly-says-video",
-"pub": "2026-11-27T15:07:24+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-27T15:14:26+00:00"
 }
 ]
 }
