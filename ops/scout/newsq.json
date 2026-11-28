@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-29 02:14",
-"rot": 134,
+"updated_kst": "2026-11-29 02:44",
+"rot": 15,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,112 @@
 "CNBC": "63건",
 "Bloomberg": "31건",
 "WSJ": "60건",
-"Reuters": "39건",
+"Reuters": "37건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "c5ec86f8512a",
+"t": "NVDA",
+"title": "4 ETFs I'm Holding for the Next 20 Years -- Even If the Market Crashes",
+"url": "https://www.fool.com/investing/2026/11/28/4-etfs-holding-for-next-20-years-even-if-market-crashes/",
+"pub": "2026-11-28T17:35:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-28T17:44:04+00:00"
+},
+{
+"id": "714e2284ae7a",
+"t": "NVDA",
+"title": "Jensen Is Back: 5 AI Stocks Poised to Soar After Nvidia’s Shocking Reversal",
+"url": "https://finance.yahoo.com/technology/ai/articles/jensen-back-5-ai-stocks-173347195.html",
+"pub": "2026-11-28T17:33:47+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-28T17:44:04+00:00"
+},
+{
+"id": "773b4066322d",
+"t": "SPCX",
+"title": "Tesla Stock Price Prediction: Is a 30% Rally Possible in 2027?",
+"url": "https://247wallst.com/investing/2026/11/28/tesla-stock-price-prediction-is-a-30-rally-possible-in-2027/",
+"pub": "2026-11-28T17:33:26+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-28T17:44:04+00:00"
+},
+{
+"id": "9cc7fa4ee0bd",
+"t": "AVGO",
+"title": "Broadcom vs. Intel: Which Technology Stock Is a Better Buy for 2027?",
+"url": "https://www.fool.com/coverage/better-buy/2026/11/28/broadcom-vs-intel-which-technology-stock-is-a-better-buy-for-2027/",
+"pub": "2026-11-28T17:32:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-28T17:44:04+00:00"
+},
+{
+"id": "a0de3f061fd2",
+"t": "MU",
+"title": "Jensen Is Back: These 10 AI Stocks Are Riding Nvidia’s Rebound",
+"url": "https://finance.yahoo.com/technology/ai/articles/jensen-back-10-ai-stocks-172943500.html",
+"pub": "2026-11-28T17:29:43+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-28T17:44:04+00:00"
+},
+{
+"id": "c27f66050cee",
+"t": "VOO",
+"title": "Warren Buffett Told His Trustee to Put 90% of His Wife’s Inheritance in One S&P 500 Fund and Named Vanguard. On $500,000, VOO Costs $150 a Year and SPY Costs $472.50",
+"url": "https://247wallst.com/investing/etf/2026/11/28/warren-buffett-told-his-trustee-to-put-90-of-his-wifes-inheritance-in-one-sp-500-fund-and-named-vanguard-on-500000-voo-costs-150-a-year-and-spy-costs-472-50/",
+"pub": "2026-11-28T17:23:21+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-28T17:44:04+00:00"
+},
+{
+"id": "ecd7b94448d4",
+"t": "GOOGL",
+"title": "Spelling Out Intrinsic Value Using the Alphabet",
+"url": "https://www.fool.com/investing/2026/11/28/spelling-out-intrinsic-value-using-the-alphabet/",
+"pub": "2026-11-28T17:20:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-28T17:44:04+00:00"
+},
+{
+"id": "85bda3fb8450",
+"t": "AMZN",
+"title": "Does Retailer Deals Change The Bull Case For Meta (META)?",
+"url": "https://finance.yahoo.com/markets/stocks/articles/does-retailer-deals-change-bull-170936205.html",
+"pub": "2026-11-28T17:09:36+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-28T17:44:04+00:00"
+},
+{
+"id": "6813bc607041",
+"t": "NVDA",
+"title": "Meta Soars 12% in a Week as Talks With Amazon Could Reopen Its Store to Muse. Time to Buy?",
+"url": "https://www.tikr.com/blog/meta-soars-12-in-a-week-as-talks-with-amazon-could-reopen-its-store-to-muse-time-to-buy",
+"pub": "2026-11-28T17:06:05+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-28T17:44:04+00:00"
+},
+{
+"id": "e76882932669",
+"t": "NVDA",
+"title": "Tech Stock Sell-Off: Down 13%, Is Amazon a Buy Now?",
+"url": "https://www.fool.com/investing/2026/11/28/tech-stock-sell-off-down-13-is-amazon-a-buy-now/",
+"pub": "2026-11-28T17:05:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-28T17:44:04+00:00"
+},
 {
 "id": "c5a3d5ab873a",
 "t": "HD",
@@ -1555,6 +1655,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-28T06:14:56+00:00"
+},
+{
+"id": "3cdf66ae9c40",
+"t": "META",
+"title": "AI agents are coming for big business",
+"url": "https://finance.yahoo.com/technology/ai/articles/ai-agents-coming-big-business-050014785.html",
+"pub": "2026-11-28T05:00:14+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-28T17:44:04+00:00"
 },
 {
 "id": "0113d00c3c2b",
@@ -7909,116 +8019,6 @@
 "seen": "2026-11-27T13:28:07+00:00"
 },
 {
-"id": "f6c20f5bab5a",
-"t": "AMZN",
-"title": "How Does Capex-Led Margin Pressure Shape Alibaba Group Stock's Future?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/does-capex-led-margin-pressure-121000807.html",
-"pub": "2026-11-27T12:10:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T13:28:07+00:00"
-},
-{
-"id": "ae8486766db9",
-"t": "LLY",
-"title": "How GLP 1 Coverage Could Send You Beyond XLV",
-"url": "https://finance.yahoo.com/healthcare/articles/glp-1-coverage-could-send-120946100.html",
-"pub": "2026-11-27T12:09:46+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T13:28:07+00:00"
-},
-{
-"id": "8e7d491284f2",
-"t": "V",
-"title": "What Is Visa (V) Doing With Stablecoin Payments In Europe And Asia?",
-"url": "https://finance.yahoo.com/markets/crypto/articles/visa-v-doing-stablecoin-payments-120939492.html",
-"pub": "2026-11-27T12:09:39+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T12:44:24+00:00"
-},
-{
-"id": "fba639bc4d4a",
-"t": "INFQ",
-"title": "Infleqtion Q3 Earnings Call Points to a Bigger Computing Business",
-"url": "https://finance.yahoo.com/technology/ai/articles/infleqtion-q3-earnings-call-points-120800671.html",
-"pub": "2026-11-27T12:08:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T13:28:07+00:00"
-},
-{
-"id": "12384dcba83a",
-"t": "FN",
-"title": "Are Options Traders Betting on a Big Move in Fabrinet Stock?",
-"url": "https://finance.yahoo.com/markets/options/articles/options-traders-betting-big-move-120800584.html",
-"pub": "2026-11-27T12:08:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T13:28:07+00:00"
-},
-{
-"id": "7eb0eb2d72de",
-"t": "REGN",
-"title": "SNY Up Almost 29% in a Month: Should You Buy, Hold or Sell the Stock?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/sny-almost-29-month-buy-120600409.html",
-"pub": "2026-11-27T12:06:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T13:28:07+00:00"
-},
-{
-"id": "d4645be452e0",
-"t": "GOOGL",
-"title": "What Will Decide Reddit Stock Over The Next Six Months?",
-"url": "https://www.trefis.com/stock/rddt/articles/629331/what-will-decide-reddit-stock-over-the-next-six-months/2026-11-27",
-"pub": "2026-11-27T12:05:31+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T12:44:24+00:00"
-},
-{
-"id": "a60ba66c277c",
-"t": "NVDA",
-"title": "3 Fintech Stocks to Buy for Long-Term Investors",
-"url": "https://www.fool.com/investing/2026/11/27/3-fintech-stocks-to-buy-for-long-term-investors/",
-"pub": "2026-11-27T12:05:02+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T12:15:02+00:00"
-},
-{
-"id": "758fc3dbee24",
-"t": "PG",
-"title": "The Dates That Matter Most For Procter & Gamble Stock",
-"url": "https://www.trefis.com/stock/pg/articles/629330/the-dates-that-matter-most-for-procter-gamble-stock/2026-11-27",
-"pub": "2026-11-27T12:03:26+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T13:28:07+00:00"
-},
-{
-"id": "e1c836e29e09",
-"t": "GOOGL",
-"title": "Can Microsoft Stock Sustain Margins as AI Data Center Spending Climbs?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/microsoft-stock-sustain-margins-ai-120300650.html",
-"pub": "2026-11-27T12:03:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T13:15:35+00:00"
-},
-{
-"id": "93c372b3754b",
-"t": "NVDA",
-"title": "Stock Futures Rip on Thanksgiving Night as S&P 500 Futures Top 7,300",
-"url": "https://247wallst.com/investing/2026/11/27/stock-futures-rip-on-thanksgiving-night-as-sp-500-futures-top-7300/",
-"pub": "2026-11-27T12:02:38+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T12:15:02+00:00"
-},
-{
 "id": "e575831d2ae1",
 "t": "",
 "title": "Busiest Weekend For Holiday Shopping",
@@ -8137,6 +8137,16 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-11-28T14:14:13+00:00"
+},
+{
+"id": "0f5899d15ce2",
+"t": "",
+"title": "NV Gold Corp (NVGLF.PK) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5UV3dZWEU0U3ZyVTVHYU9vUWU2TmVZLVBZbmR5dlVaRXR4azBORUpfZnRqZVBKa1psaWU0WktocUVib0FjTUVkU3NiMXZ6ak9VWHJqWTcyM2NhSGtMWm1jQWgxd1ZOZDdFa2h1VEtB?oc=5",
+"pub": "2026-11-28T13:46:24+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-28T17:44:04+00:00"
 },
 {
 "id": "67783605da01",
@@ -8267,6 +8277,16 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-11-28T12:15:24+00:00"
+},
+{
+"id": "e58f10879976",
+"t": "",
+"title": "Synchrony Financial (SYF.Z) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9ieUhoOUVZWGk0TE5Ndk43Zm5hS05kTDZSYmdwc3dTRHR3YU96NWt1djBiQ1dSOVBpbm9PQkV6WlVqdDFpMzlyN2I4MTFFRkVoekIxbUowS2hEcHg5bWJ0RkFBcFJUSU11c0E?oc=5",
+"pub": "2026-11-28T11:42:51+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-28T17:44:04+00:00"
 },
 {
 "id": "bdc51267e125",
@@ -10994,26 +11014,6 @@
 "title": "Ukraine's FM: Ukraine Submitted Black Sea ceasefire for food export offer to international allies.",
 "url": "https://www.financialjuice.com/News/9870746/Ukraines-FM-Ukraine-Submitted-Black-Sea-ceasefire-for-food-export-offer-to-international-allies.aspx?xy=rss",
 "pub": "2026-11-27T15:03:02+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-27T15:14:26+00:00"
-},
-{
-"id": "9372a375c03d",
-"t": "",
-"title": "How an Aluminum Squeeze Brought the LME to the Brink of Crisis Again",
-"url": "https://www.bloomberg.com/news/articles/2026-11-27/how-an-aluminum-squeeze-brought-the-lme-to-the-brink-of-crisis-again",
-"pub": "2026-11-27T15:01:52+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-27T15:40:28+00:00"
-},
-{
-"id": "eef891b8b032",
-"t": "",
-"title": "Iran's IRGC Aerospace Force Commander Mousavi: The enemy should expect action in the air and at sea.",
-"url": "https://www.financialjuice.com/News/9870730/Irans-IRGC-Aerospace-Force-Commander-Mousavi-The-enemy-should-expect-action-in-the-air-and-at-sea.aspx?xy=rss",
-"pub": "2026-11-27T15:01:10+00:00",
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-11-27T15:14:26+00:00"
