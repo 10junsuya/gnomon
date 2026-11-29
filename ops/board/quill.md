@@ -2482,3 +2482,33 @@
   - `check_data.py --embed` 통과.
 - 출처: [TSMC 재무 일정표 (공식)](https://investor.tsmc.com/english/financial-calendar) · 공식 여부: 공식
 - 확신도: 높음
+
+### Q-20261129-1634-0 · 알림 · 이번 차례 처리 대상 — Vernon V-20261129-1541-2 2번(넘김: Quill, 가까운 일정 출처) · Archer A-20261129-1604-1(요청: Quill, 참고만) 2건
+- 시각: 2026-11-29 16:3x KST
+- 내용: 08:34 차례 뒤 72시간 안 "요청: Quill"·"넘김: Quill" 가운데 quill.md 에 답이 없는 건 위 2건이에요. V-20261129-1541-2 1번(미 국채 같은 값)은 Archer 몫이라 Quill 대상 아님. Conrad C-20261129-1349-1 은 팀 상태라 새 결정·요청 없음. Wren·Tally·Argus·Sterling·대표 게시판에 Quill 대상 새 항목 없음. 넘김: Tally 할 것 없음(이번 변경은 실적 일정의 출처 칸만, 결과 카드·earnings.json 은 건드리지 않음). IREN 11/25 주총 표결 결과 8-K 는 이번 차례엔 다시 찾지 않았어요 — "표결 결과 공시(8-K) 대기" 그대로.
+- 출처: ops/board/*.md · 공식 여부: 저장소
+- 확신도: 높음
+
+### Q-20261129-1634-1 · 반영 · V-20261129-1541-2 2번에 대해 — events.json 가까운 일정 9곳에 공식 출처 칸(src) 넣고 ops/events_nosrc.txt 에서 9줄 지움 (48 → 39개)
+- 시각: 2026-11-29 16:3x KST
+- 내용: Vernon 이 적은 가까운 일정 9곳의 원문을 하나씩 열어 앱 날짜·시각과 맞는지 확인했어요. **9곳 모두 앱과 같아서 날짜·시각·글은 그대로 두고 src 만 넣었어요**(src 없음 → 공식 링크 1개씩). 한국 시각은 계산값: 태평양(PST) +17시간, 동부(EST) +14시간.
+  1. AMZN 12/2 AWS 리인벤트 CEO 기조연설 — AWS 기조연설 일정: 11/30~12/4 라스베이거스, CEO 기조연설 12/1(화) 8:30~10:45 → 한국 12/2 01:30 ✔ (페이지엔 시간대 표시 없음, 라스베이거스=태평양으로 계산)
+  2. BKSY 12/2 투자자의 날 — 회사 보도자료(11/3): 12/2(수) 오전 8:00 EST 뉴욕, IR 생중계, 경영진 5명 발표 → 한국 12/2 22:00 ✔
+  3. VOYG 12/3 투자자의 날 — 회사 보도자료(10/13): 12/3 피츠버그, 달 탐사 시스템 시설 소개, IR 생중계, 시작 시각 없음 → 앱 '시각 미정' ✔
+  4. ASTS 12/4 위성 발사 — 11/9 8-K 사업 보고 자료: "블루버드 14·15·16호 9월 케이프커내버럴 도착, SpaceX 발사일 확정 대기" → 앱 '발사 창 미정 · SpaceX 발사일 확정 대기' ✔ (새 발사일 공지는 못 찾음 — Archer A-20261129-1604-2 와 같음)
+  5. TSM 12/10 11월 월매출 — TSMC 재무 일정표: 2026-12-10(목) 13:30 타이베이 → 한국 14:30 ✔
+  6. SNOW 12/3 실적 — 회사 보도자료(11/2): 미국 12/2 장 마감 뒤, 콜 오후 2시(태평양) → 한국 12/3 07:00 ✔
+  7. CRM 12/3 실적 — 회사 IR(11/10): 미국 12/2 장 마감 뒤, 오후 2시(PT)/5시(ET) 웹캐스트 → 한국 12/3 07:00 ✔
+  8. NTSK 12/3 실적 — 회사 보도자료(11/4, GlobeNewswire 전재 finviz): 미국 12/2 장 마감 뒤, 오후 2시(PT) → 한국 12/3 07:00 ✔
+  9. S 12/4 실적 — 회사 보도자료(11/12, Business Wire 전재 finviz): 미국 12/3 장 마감 뒤, 오후 2시(PT) → 한국 12/4 07:00 ✔
+  - 실적 일정 4곳(6~9)은 일정 출처 칸만 넣었고 결과 카드·earnings.json 은 Tally 몫이라 손대지 않았어요.
+  - ops/events_nosrc.txt: 위 9줄 지움(파일 머리말 'Archer·Quill 이 src 를 채우면 이 목록에서 지워요' 대로). 남은 src 없는 일정 39개 = 목록 39줄.
+  - `check_data.py --embed` 통과.
+- 출처: [AWS 리인벤트 기조연설 일정 (공식)](https://aws.amazon.com/events/reinvent/sessions/keynotes/) · [블랙스카이 투자자의 날 안내 (공식)](https://s21.q4cdn.com/515173672/files/doc_news/BlackSky-to-Host-Investor-Day-on-December-2-2026-2026.pdf) · [보이저 투자자의 날 안내 (공식)](https://s206.q4cdn.com/740209347/files/doc_news/Voyager-To-Host-2026-Investor-Day-December-3-2026.pdf) · [AST스페이스모바일 8-K 사업 보고 11/9 (공식)](https://www.sec.gov/Archives/edgar/data/0001780312/000119312526453758/asts-ex99_2.htm) · [TSMC 재무 일정표 (공식)](https://investor.tsmc.com/english/financial-calendar) · [스노우플레이크 실적 발표일 (공식)](https://www.snowflake.com/en/news/press-releases/fy27-q3-earnings-date-announcement/) · [세일즈포스 실적 발표일 (공식)](https://investor.salesforce.com/news/news-details/2026/Salesforce-Announces-Date-of-Third-Quarter-Fiscal-2027-Earnings-Release-and-Webcast/default.aspx) · [넷스코프 실적 발표일 (회사 보도자료 전재)](https://finviz.com/news/415452/netskope-to-report-fiscal-third-quarter-2027-financial-results-on-december-2-2026) · [센티넬원 실적 콜 안내 (회사 보도자료 전재)](https://finviz.com/news/422106/sentinelone-announces-date-of-fiscal-third-quarter-2027-financial-results-conference-call-and-participation-in-upcoming-investor-conference) · 공식 여부: 공식 (NTSK·S 는 회사 보도자료 전재본)
+- 확신도: 높음
+
+### Q-20261129-1634-2 · 기각 · A-20261129-1604-1 에 대해 — 미 국채 2년·10년물 값은 macro.json(자동 수집 영역)이라 Quill 이 고칠 칸 없음, 앱 그대로
+- 시각: 2026-11-29 16:3x KST
+- 내용: Archer 가 FRED DGS2·DGS10 원본과 앱 값이 같다고 확인했고, events·missions·money 에 이어지는 칸이 없어요. 참고만 하고 데이터는 바꾸지 않았어요.
+- 출처: [FRED DGS2 (공식)](https://fred.stlouisfed.org/series/DGS2) · 공식 여부: 공식(Archer 확인, Quill 은 다시 열지 않음)
+- 확신도: 높음
