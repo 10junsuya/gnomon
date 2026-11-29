@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-29 09:47",
-"rot": 82,
+"updated_kst": "2026-11-29 10:14",
+"rot": 142,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -8,14 +8,34 @@
 "PR Newswire": "0건",
 "Business Wire": "0건",
 "CNBC": "63건",
-"Bloomberg": "20건",
+"Bloomberg": "21건",
 "WSJ": "60건",
-"Reuters": "100건",
+"Reuters": "27건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "797ee16f0eed",
+"t": "NVDA",
+"title": "Nvidia faces a troubling new threat in four countries",
+"url": "https://www.thestreet.com/investing/nvidia-faces-a-troubling-new-threat-in-four-countries",
+"pub": "2026-11-29T01:03:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T01:14:51+00:00"
+},
+{
+"id": "4dabe684e7ed",
+"t": "MU",
+"title": "Micron's Dec. 17 Report Matters Less Than Its Forecast for the Next Quarter",
+"url": "https://www.fool.com/investing/2026/11/28/microns-dec-17-report-matters-less-than-its-forecast-for-the-next-quarter/",
+"pub": "2026-11-29T00:57:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T01:14:51+00:00"
+},
 {
 "id": "fb71a00c2c79",
 "t": "NVDA",
@@ -27,6 +47,16 @@
 "seen": "2026-11-29T00:44:39+00:00"
 },
 {
+"id": "f4659b1bc52b",
+"t": "COST",
+"title": "Costco's generous return policy has a major catch",
+"url": "https://www.thestreet.com/retail/costcos-liberal-return-policy-causes-a-major-problem",
+"pub": "2026-11-29T00:17:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T01:14:51+00:00"
+},
+{
 "id": "7172565f3b52",
 "t": "NVDA",
 "title": "Nvidia Is Headed for Its Worst Month Since April 2022. History Says What the Stock Usually Did Next.",
@@ -35,6 +65,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-29T00:44:39+00:00"
+},
+{
+"id": "d45248de9586",
+"t": "GS",
+"title": "Goldman Sachs just flagged a worrying divide in the market",
+"url": "https://www.thestreet.com/investing/goldman-sachs-just-flagged-a-worrying-divide-in-the-market",
+"pub": "2026-11-29T00:07:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T01:14:51+00:00"
 },
 {
 "id": "c056b22b211f",
@@ -7979,44 +8019,14 @@
 "seen": "2026-11-27T14:14:40+00:00"
 },
 {
-"id": "9a3c71bd3ab7",
-"t": "JOBY",
-"title": "What Could Derail Joby Aviation Stock?",
-"url": "https://www.trefis.com/stock/joby/articles/629358/what-could-derail-joby-aviation-stock/2026-11-27",
-"pub": "2026-11-27T12:41:16+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T13:15:35+00:00"
-},
-{
-"id": "4419599b8004",
-"t": "NVDA",
-"title": "Nvidia Blackwell chips found in Shanghai data center tied to Alice Huang",
-"url": "https://finance.yahoo.com/technology/ai/articles/nvidia-blackwell-chips-found-shanghai-124008621.html",
-"pub": "2026-11-27T12:40:08+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T13:15:35+00:00"
-},
-{
-"id": "60636ef981ab",
-"t": "NVDA",
-"title": "Trump Wants a GDP Investigation Over the “Fake” Pre-Election Number",
-"url": "https://247wallst.com/investing/2026/11/27/trump-wants-a-gdp-investigation-over-the-fake-pre-election-number/",
-"pub": "2026-11-27T12:38:55+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T13:15:35+00:00"
-},
-{
-"id": "2834d9a2af23",
-"t": "ECHO",
-"title": "Are Wall Street Analysts Bullish on EchoStar Stock?",
-"url": "https://www.barchart.com/story/news/9031393/are-wall-street-analysts-bullish-on-echostar-stock",
-"pub": "2026-11-27T12:38:28+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T19:14:21+00:00"
+"id": "73d86fad5a12",
+"t": "",
+"title": "Options Show Skepticism in World’s Best Stock Market This Month",
+"url": "https://www.bloomberg.com/news/articles/2026-11-29/options-show-skepticism-in-world-s-best-stock-market-this-month",
+"pub": "2026-11-29T01:00:00+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-29T01:14:51+00:00"
 },
 {
 "id": "3aec32d3c102",
@@ -8227,6 +8237,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-28T23:53:00+00:00"
+},
+{
+"id": "a289609bfb75",
+"t": "",
+"title": "R4Q.LAS - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOWk9EcnFQTjVKYU9hUDI5U1dtQ0xpMkZXRllOSEVka0RJNDdMczlhSWFrTEpZWXJHZ2d3dWNhN0lGemFOaDZ3VWJNV0c0eERKTHpKU2R4TE51ZTlDMl9QTFJNUHpsMjVfemFBUW9mMGdDVVZIWWdNNUdQakRTTXhsZ0dIdXFrazQ?oc=5",
+"pub": "2026-11-28T19:37:07+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T01:14:51+00:00"
 },
 {
 "id": "472a101b71db",
@@ -10997,26 +11017,6 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-28T05:44:27+00:00"
-},
-{
-"id": "8406771760ad",
-"t": "",
-"title": "LyondellBasell Industries N.V. (LYB.Z) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE45RVMzU2RTdjhoQVZUa0d5d1hWYTlsRWtLaFlfeDkwNExZdGRvclBFVy1uekRaR2NOTUNrV0JnbE14Z0NlY0oycWFBZnM2ekV4Mm5rQjh5NTVNWFU4ZUFIY1BMLVdfYkxiUVBfeA?oc=5",
-"pub": "2026-11-27T18:51:11+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T03:55:50+00:00"
-},
-{
-"id": "e9cf0d49ebba",
-"t": "",
-"title": "ARK Blockchain & Fintech Innovation ETF (ARKF.N) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE44Um5zUlZvRV9KbF9jaTVCQi1raUVKOHF4elB4Q21OMFFjUWtUWV9iYm1xeXIxVUpibzBkeHBvWWpnc1BaSm9oR0E3UVpqVzJ6M1B1MGp5aFozVGdRZzhQNTJXYk9lNmZxd2hn?oc=5",
-"pub": "2026-11-27T18:51:02+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T01:44:42+00:00"
 }
 ]
 }
