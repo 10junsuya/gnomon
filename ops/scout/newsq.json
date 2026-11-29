@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-29 14:14",
-"rot": 146,
+"updated_kst": "2026-11-29 14:44",
+"rot": 27,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,32 @@
 "CNBC": "63건",
 "Bloomberg": "24건",
 "WSJ": "60건",
-"Reuters": "100건",
+"Reuters": "24건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "8e0e7e18d145",
+"t": "NVDA",
+"title": "Nvidia’s Turbulent Week Exposes Bigger Risks For Markets, El-Erian Warns — ‘Incredible Volatility’",
+"url": "https://stocktwits.com/news-articles/markets/equity/nvidia-turbulent-week-exposes-bigger-risks-el-erian-warns/cNRPD2XR9nX",
+"pub": "2026-11-29T05:15:12+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T05:44:37+00:00"
+},
+{
+"id": "677f1fc2e597",
+"t": "AMZN",
+"title": "Amazon Stock And AI Infrastructure Names Investors Should Watch Now",
+"url": "https://finance.yahoo.com/technology/ai/articles/amazon-stock-ai-infrastructure-names-051114255.html",
+"pub": "2026-11-29T05:11:14+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T05:44:37+00:00"
+},
 {
 "id": "154b550a318d",
 "t": "NVDA",
@@ -7999,26 +8019,6 @@
 "seen": "2026-11-27T14:34:12+00:00"
 },
 {
-"id": "7aa13d5400c5",
-"t": "CAT",
-"title": "Here is What to Know Beyond Why Caterpillar Inc. (CAT) is a Trending Stock",
-"url": "https://finance.yahoo.com/markets/stocks/articles/know-beyond-why-caterpillar-inc-130003327.html",
-"pub": "2026-11-27T13:00:03+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T14:44:45+00:00"
-},
-{
-"id": "7d1ea9ad1b4b",
-"t": "ZS",
-"title": "Zscaler, Inc. (ZS) Is a Trending Stock: Facts to Know Before Betting on It",
-"url": "https://finance.yahoo.com/markets/stocks/articles/zscaler-inc-zs-trending-stock-130002354.html",
-"pub": "2026-11-27T13:00:02+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T14:34:12+00:00"
-},
-{
 "id": "7349624d7528",
 "t": "",
 "title": "Rwanda Plans Motorsport Academy, Bets on F1 for Jobs",
@@ -8059,6 +8059,16 @@
 "seen": "2026-11-29T04:44:44+00:00"
 },
 {
+"id": "1363349f0376",
+"t": "",
+"title": "GISIf.BO%5EF18 - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBYbjhzaFFPTDJnSW11MmcteUFJWEExcktzT1ZueEhESjVVNzlGUndvSWhZSENibGJWbTNkOGY1cFFNVnBsYnZkX1I0TzRYVG9LS3FnUl90YWlqalJuODB4THQyYk8zSExUVzU0RXYyV2t6ZUtKQTZV?oc=5",
+"pub": "2026-11-29T03:56:37+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T05:44:37+00:00"
+},
+{
 "id": "1780cea55f22",
 "t": "",
 "title": "DRAGON GOLD MINING LIMITED (1712.HK) | Stock Price & Latest News - Reuters",
@@ -8097,6 +8107,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-29T05:06:01+00:00"
+},
+{
+"id": "476cdb0ccecd",
+"t": "",
+"title": "TTKHol.M3 - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5ZcmJIQ3pyXzZmb3llV3FNQmViZmZVVGpHZHc3UVJ2X3hZRHJfZUVjQWI1RWIwSmZBWVdxajFSSDY5ajNYZTJiZ2QwUTVGcE9xczBqSVB6cTVTbUJPR0hQMjFWTkJ6WkVVZVZ3ZjZNZWotc3VpcE1zRHlwZVJ5UWM?oc=5",
+"pub": "2026-11-29T01:28:43+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T05:44:37+00:00"
 },
 {
 "id": "32cda2f637db",
@@ -10997,26 +11017,6 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-11-27T22:40:36+00:00"
-},
-{
-"id": "540bb9e88d18",
-"t": "",
-"title": "CaixaBank SA (CABK.MC) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE82UUNRanB6bERuVXJ1dm9nOFA4YVYyajY2d2l5bDRMdkZFU1VkUW85dFhoQ2tLYUpRel9WbUtlcWNLanEtc0VfTWN3TFhmZUtQemtuTU9rV1FtVUkxdmN5M3dPNHVEd2VESjcxQw?oc=5",
-"pub": "2026-11-27T22:16:04+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T00:14:13+00:00"
-},
-{
-"id": "f4567f833c45",
-"t": "",
-"title": "Managing $300B for Ultra Wealthy Families: Masters in Business with Holly MacDonald",
-"url": "https://www.bloomberg.com/news/videos/2026-11-27/masters-in-business-with-holly-macdonald-video",
-"pub": "2026-11-27T22:14:41+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-27T23:14:15+00:00"
 }
 ]
 }
