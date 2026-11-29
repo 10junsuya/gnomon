@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-29 20:14",
-"rot": 92,
+"updated_kst": "2026-11-29 20:25",
+"rot": 152,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -8,14 +8,44 @@
 "PR Newswire": "0건",
 "Business Wire": "0건",
 "CNBC": "63건",
-"Bloomberg": "19건",
+"Bloomberg": "18건",
 "WSJ": "60건",
-"Reuters": "18건",
+"Reuters": "19건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "0e1aefd72f2e",
+"t": "SPCX",
+"title": "SharpLink CEO Expects Ethereum, Bitcoin Rally After Anthropic IPO, Points To 40% ETH Jump That Followed SpaceX Listing",
+"url": "https://stocktwits.com/news-articles/markets/cryptocurrency/sharp-link-ceo-expects-ethereum-bitcoin-rally-after-anthropic-ipo-points-to-40-eth-jump-that-followed-space-x-listing/cNR5dmAR9nk",
+"pub": "2026-11-29T11:10:56+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T11:25:41+00:00"
+},
+{
+"id": "62d2149eceb5",
+"t": "NVDA",
+"title": "The Best 3 Dividend ETFs to Buy for Income in 2027",
+"url": "https://www.fool.com/investing/2026/11/29/the-best-3-dividend-etfs-to-buy-for-income-in-2027/",
+"pub": "2026-11-29T11:09:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T11:25:41+00:00"
+},
+{
+"id": "6cd64a1de4e1",
+"t": "NVDA",
+"title": "Prediction: Dec. 1 Will Be a Big Day for the Stock Market (for 2 Reasons Related to Nvidia)",
+"url": "https://www.fool.com/investing/2026/11/29/prediction-dec-1-will-be-a-big-day-for-the-stock-market-for-2-reasons-related-to-nvidia/",
+"pub": "2026-11-29T11:05:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T11:25:41+00:00"
+},
 {
 "id": "765ffaf2974b",
 "t": "NVDA",
@@ -295,6 +325,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-29T07:44:58+00:00"
+},
+{
+"id": "eb27882a0b1d",
+"t": "ILMN",
+"title": "Cathie Wood Just Sold $19 Million of Illumina",
+"url": "https://www.tikr.com/blog/cathie-wood-just-sold-19-million-of-illumina",
+"pub": "2026-11-29T07:22:57+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T11:25:41+00:00"
 },
 {
 "id": "36c43cb1ec5c",
@@ -7979,44 +8019,14 @@
 "seen": "2026-11-27T15:14:26+00:00"
 },
 {
-"id": "dbfe8732d0d0",
-"t": "AAPL",
-"title": "Apple gains smartphone share as memory crunch squeezes budget Android phones",
-"url": "https://finance.yahoo.com/technology/article/apple-gains-smartphone-share-as-memory-crunch-squeezes-budget-android-phones-134124966.html",
-"pub": "2026-11-27T13:41:24+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T13:44:11+00:00"
-},
-{
-"id": "a52acc5257c8",
-"t": "AAPL",
-"title": "Trump’s New Tariffs Hit Taiwan but Spare Its Chips. That’s Good News for TSMC and Apple",
-"url": "https://www.tikr.com/blog/trumps-new-tariffs-hit-taiwan-but-spare-its-chips-thats-good-news-for-tsmc-and-apple",
-"pub": "2026-11-27T13:40:36+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T15:14:26+00:00"
-},
-{
-"id": "bda5e3c189c9",
-"t": "KEYS",
-"title": "Is Arrow Electronics (ARW) Stock Outpacing Its Computer and Technology Peers This Year?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/arrow-electronics-arw-stock-outpacing-134003936.html",
-"pub": "2026-11-27T13:40:03+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T15:14:26+00:00"
-},
-{
-"id": "473fea3c598c",
-"t": "AAPL",
-"title": "Apple Now Ships 57% of U.S. Smartphones as Memory Costs Crush Cheap Android Phones",
-"url": "https://247wallst.com/investing/2026/11/27/apple-now-ships-57-of-u-s-smartphones-as-memory-costs-crush-cheap-android-phones/",
-"pub": "2026-11-27T13:37:59+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T13:44:11+00:00"
+"id": "ddc30f85196c",
+"t": "",
+"title": "Russia’s Fuel Shortage Not ‘Being Felt’ Yet, Novak Tells Vesti",
+"url": "https://www.bloomberg.com/news/articles/2026-11-29/russia-s-fuel-shortage-not-being-felt-yet-novak-tells-vesti",
+"pub": "2026-11-29T10:41:43+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-29T11:25:41+00:00"
 },
 {
 "id": "2d8917853529",
@@ -11007,16 +11017,6 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-28T12:15:24+00:00"
-},
-{
-"id": "ca81ba58c827",
-"t": "",
-"title": "5253JPY.JPx - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNUnlybkljZ2RLbnRaLUR6WFRmRldHMk9hUlJnczRTNEYyQWl2U0xYVnpROHo5UjVZUlItYUduRl9xaXl4OHVmYnF4OUtOcHg4RWJOazdXWWFDYnlVX3FKa3NNZVhzWkE4NVJ4NjF2WXZGWlltNW0tcmVZZnAwS01uTW5nOUJvMERhYm5B?oc=5",
-"pub": "2026-11-28T02:24:10+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T05:44:27+00:00"
 }
 ]
 }
