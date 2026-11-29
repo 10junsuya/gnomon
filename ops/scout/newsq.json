@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-29 09:44",
-"rot": 22,
+"updated_kst": "2026-11-29 09:47",
+"rot": 82,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,7 +10,7 @@
 "CNBC": "63건",
 "Bloomberg": "20건",
 "WSJ": "60건",
-"Reuters": "23건",
+"Reuters": "100건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
@@ -45,6 +45,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-29T00:14:17+00:00"
+},
+{
+"id": "7056302454c6",
+"t": "SKHY",
+"title": "Binance to reinvest dividends on SK hynix, Goldman Sachs and Zoom bStocks",
+"url": "https://www.coinspeaker.com/binance-bstocks-dividends-reinvestment/",
+"pub": "2026-11-28T23:21:22+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T00:47:41+00:00"
 },
 {
 "id": "9ca199f12a33",
@@ -8009,16 +8019,6 @@
 "seen": "2026-11-27T19:14:21+00:00"
 },
 {
-"id": "03d594b3cc06",
-"t": "GOOGL",
-"title": "Latest News In Cloud AI - Cloudera Advances Data Control With Digital Sovereignty Solution",
-"url": "https://finance.yahoo.com/technology/ai/articles/latest-news-cloud-ai-cloudera-123749135.html",
-"pub": "2026-11-27T12:37:49+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T13:15:35+00:00"
-},
-{
 "id": "3aec32d3c102",
 "t": "",
 "title": "Saudi-led coalition: intercepts and destroys ballistic missile launched by Yemen's Houthis toward Riyadh",
@@ -8117,6 +8117,16 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-11-28T22:14:28+00:00"
+},
+{
+"id": "44c449719978",
+"t": "",
+"title": "Metall Zug AG (METN.SG) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE4yUG9zcHExRjM5RExhbm84Y21Fa0g0MmFuQW44SndQZVYxYkNhZGpqVTJTUkdNTXIwTk5MOFBaLUw2TlZ5NGUxRnZvaEpOOGF2d3RRZGV0MERJN091TVJr?oc=5",
+"pub": "2026-11-28T21:42:05+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T00:47:41+00:00"
 },
 {
 "id": "347d1fcca6a3",
@@ -8289,6 +8299,16 @@
 "seen": "2026-11-28T18:14:40+00:00"
 },
 {
+"id": "05432277161d",
+"t": "",
+"title": "Dynamic Active Mining Opportunities ETF (DXMO.TO) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5nb2laOGF5cUZUUHRqaFE4TDlsZzZXM3RhNUptVFpzVU5WeU1oRXhOM213YlRYaUVnTXBBNTUtdzFnSGZiZUtKQmJjQjhtNW4zdWJHaUJrTEozcHBZS1BJ?oc=5",
+"pub": "2026-11-28T17:43:44+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T00:47:41+00:00"
+},
+{
 "id": "e109e29b475b",
 "t": "",
 "title": "Rapid Synergy Bhd (RAPD.KL) | Stock Price & Latest News - Reuters",
@@ -8357,6 +8377,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-28T20:13:56+00:00"
+},
+{
+"id": "20db35d87e38",
+"t": "",
+"title": "Goldman Sachs Alpha Enhanced World Equity Active UCITS - Class USD (Dist) ETF (GQDW.DE) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE83Z3hKMGhwNkR3MENrUjlrVThQY3lVQkJUcm5ObjczZTNWbEpGa0tmbllGdjNxOHZMcS1iT1JhSGVZNFlnbnN6b3dwdm95SlJxU1JpYXRhTkVaRFRuQ0hz?oc=5",
+"pub": "2026-11-28T16:40:20+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T00:47:41+00:00"
 },
 {
 "id": "ac2951ce4b8b",
@@ -10987,36 +11017,6 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-28T01:44:42+00:00"
-},
-{
-"id": "17cc1862eac5",
-"t": "",
-"title": "ZEOX.PK - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQNmJpWWpYTmZ3Qm5lemY1dXpUWjNfWm1aOERFa1hubWEySWZGd0R4OTFDQXJqUVZxZ0Z2dWl1TzBZWG1oeENZNmotSWdJUnZJSXR2M2h5bGlUaWU0OUkwOVRTcF9hYnBPcHdZWjZXNjhRLWxMbi0zWXhWTHZpYzFTSXVqZ3dDdnJJ?oc=5",
-"pub": "2026-11-27T18:49:56+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T04:14:05+00:00"
-},
-{
-"id": "2badeefeb8fb",
-"t": "",
-"title": "012790ta.KQ - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOUFBhbk1CZloyN01GT3Q1clNXbElhYnFydFRPaXdkamZTRC13b0NJRGFHUEVMOGlIQnpicXhGcmNRRTFhaHZVUHU3OGZDekdJUlJWTmhnVk9hY1paQXUxQnJ4V1J5UXJiMmRQZUZaamZUWWZMY1hDRURzRU9DU2ZCZA?oc=5",
-"pub": "2026-11-27T18:48:49+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T02:14:55+00:00"
-},
-{
-"id": "9167f9651ab5",
-"t": "",
-"title": "Trump’s AI Gambit Fuels Wild Thanksgiving Week on Wall Street",
-"url": "https://www.bloomberg.com/news/articles/2026-11-27/trump-s-ai-gambit-fuels-wild-thanksgiving-week-on-wall-street",
-"pub": "2026-11-27T18:43:36+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-27T19:14:21+00:00"
 }
 ]
 }
