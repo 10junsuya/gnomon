@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-29 11:14",
-"rot": 143,
+"updated_kst": "2026-11-29 11:44",
+"rot": 24,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,32 @@
 "CNBC": "63건",
 "Bloomberg": "21건",
 "WSJ": "60건",
-"Reuters": "25건",
+"Reuters": "24건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "79bd7ccf095b",
+"t": "NVDA",
+"title": "The S&P 500 Index Recently Fell to Its Lowest Level Since the 2022 Bear Market. Here's What History Says About Whether You Should Buy Stocks Right Now.",
+"url": "https://www.fool.com/investing/2026/11/28/the-s-and-p-500-index-recently-fell-to-its-lowest-level-since-the-2022-bear-market-here-s-what-history-says-about-whether-you-should-buy-stocks-right-now/",
+"pub": "2026-11-29T02:26:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T02:44:39+00:00"
+},
+{
+"id": "68ad2e467ac2",
+"t": "NTAP",
+"title": "Will Q2 Earnings Change NetApp (NTAP) Narrative",
+"url": "https://finance.yahoo.com/markets/stocks/articles/q2-earnings-change-netapp-ntap-020944185.html",
+"pub": "2026-11-29T02:09:44+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T02:44:39+00:00"
+},
 {
 "id": "58ed0799f319",
 "t": "SPCX",
@@ -7999,26 +8019,6 @@
 "seen": "2026-11-27T13:28:07+00:00"
 },
 {
-"id": "73007eca3111",
-"t": "ASML",
-"title": "Europe Is Ready to Write Big Checks to Build Its Own Tech Giant",
-"url": "https://app.moby.co/home/news/news-europe-is-ready-to-write-big-checks-to-build-its-own-tech-giant",
-"pub": "2026-11-27T12:50:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T13:15:35+00:00"
-},
-{
-"id": "95c5c181a356",
-"t": "NVDA",
-"title": "Nvidia stock is still paying the price for the Jensen Huang CEO drama",
-"url": "https://finance.yahoo.com/markets/stocks/article/nvidia-stock-is-still-paying-the-price-for-the-jensen-huang-ceo-drama-124902053.html",
-"pub": "2026-11-27T12:49:02+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T13:15:35+00:00"
-},
-{
 "id": "73d86fad5a12",
 "t": "",
 "title": "Options Show Skepticism in World’s Best Stock Market This Month",
@@ -8047,6 +8047,16 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-11-29T00:14:17+00:00"
+},
+{
+"id": "8ae028798bf9",
+"t": "",
+"title": "MNMDl.TRU - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9aOFA1Mnl0ZE1nQlZqcnhDemhHS2x0aHNjTzh2TG5HTHI0ZmlJOElrblBHQ2FlaHhVNUlQb3NYZ3pfanM1V2pzcHppYU5sdURJOXI2amd5X2c4ZHFHU09qNmRHdF95YmVRUWxGSGFfSndKSkpaTG1aSG0tRV8?oc=5",
+"pub": "2026-11-28T23:58:30+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T02:44:39+00:00"
 },
 {
 "id": "9963d466c635",
@@ -8487,6 +8497,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-28T20:44:35+00:00"
+},
+{
+"id": "14847f9f8696",
+"t": "",
+"title": "Colony Bankcorp Inc (CBAN.A) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9VY0VRRERlUmJ2ZEE5bjcyUzhKMGVPV29yT1ZSMS1NdjJJRHZGNkV4ZnNtVVRlazVkQmttQjBVRHFTalN4WG5Ea1RSbnMycC1hZk5pWlVlQ09FUmJocXl2VTUwZEVkb2FOUmpj?oc=5",
+"pub": "2026-11-28T16:07:12+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T02:44:39+00:00"
 },
 {
 "id": "8a05669e4741",
@@ -10997,26 +11017,6 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-28T08:44:41+00:00"
-},
-{
-"id": "cea7eef603e2",
-"t": "",
-"title": "Why buying a home is harder today than in the 1980s",
-"url": "https://www.foxbusiness.com/economy/why-buying-home-harder-today-than-1980s",
-"pub": "2026-11-27T19:20:02+00:00",
-"src": "Fox Business",
-"kind": "market",
-"seen": "2026-11-27T19:44:43+00:00"
-},
-{
-"id": "0e824d65872d",
-"t": "",
-"title": "1072.F - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQVUc4aERteDFfejJ3amp6SzI2aGk0UVVzQlRsblFqTXZZV3hOY1RkOW9OLWpXZE5WOUZXaTBMT3FxUDl2VXFSRllUY1R5VWJMY0E5dnBsZndqSXZkTy01M0c1OHJTLWo4QVRqcU5nRGxIamdTOVN5anNDVGlCMUtQNVFEYlM?oc=5",
-"pub": "2026-11-27T18:58:00+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T04:14:05+00:00"
 }
 ]
 }
