@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-29 16:26",
-"rot": 148,
+"updated_kst": "2026-11-29 16:44",
+"rot": 29,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,52 @@
 "CNBC": "63건",
 "Bloomberg": "24건",
 "WSJ": "60건",
-"Reuters": "24건",
+"Reuters": "실패 HTTPError",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "dfeabf152107",
+"t": "NVDA",
+"title": "AMD Versus NVDA Stock: AMD Is Coming For Nvidia’s AI Crown In 2027, Says Beth Kindig — Analyst Sees Two Chipmakers Heading For A Showdown",
+"url": "https://stocktwits.com/news-articles/markets/equity/amd-stock-versus-nvda-stock-2027/cNRPCA6R9nL",
+"pub": "2026-11-29T07:33:13+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T07:44:58+00:00"
+},
+{
+"id": "c5805f4926d9",
+"t": "NVDA",
+"title": "Oklo Wants to Make Nuclear Fuel for Other Companies. Could That Be Its First Real Revenue?",
+"url": "https://www.fool.com/investing/2026/11/29/oklo-wants-to-make-nuclear-fuel-for-other-companies-could-that-be-its-first-real-revenue/",
+"pub": "2026-11-29T07:25:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T07:44:58+00:00"
+},
+{
+"id": "c56c8b7adb42",
+"t": "GOOGL",
+"title": "Magnite's 2027 Outlook: Connected TV Platform Solidifies Leadership in Streaming Ads",
+"url": "https://www.fool.com/coverage/moneyball/2026/11/29/magnite-s-2027-outlook-connected-tv-platform-solidifies-leadership-in-streaming-ads/",
+"pub": "2026-11-29T07:23:37+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T07:44:58+00:00"
+},
+{
+"id": "36c43cb1ec5c",
+"t": "OKLO",
+"title": "Does Oklo (OKLO) Stock Trade Below Fair Value After AI Power Deals?",
+"url": "https://finance.yahoo.com/markets/stocks/articles/does-oklo-oklo-stock-trade-070844629.html",
+"pub": "2026-11-29T07:08:44+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T07:44:58+00:00"
+},
 {
 "id": "0e949846e7ff",
 "t": "SPCX",
@@ -7977,46 +8017,6 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-27T13:15:35+00:00"
-},
-{
-"id": "0f9f28d527d3",
-"t": "LLY",
-"title": "Prediction: Eli Lilly’s $92 Billion Revenue Outlook Could Be Just the Beginning",
-"url": "https://247wallst.com/investing/2026/11/27/prediction-eli-lillys-92-billion-revenue-outlook-could-be-just-the-beginning/",
-"pub": "2026-11-27T13:03:42+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T13:28:07+00:00"
-},
-{
-"id": "1ffd4138281f",
-"t": "AMD",
-"title": "Is Buying AMD Stock Now Too Early?",
-"url": "https://www.trefis.com/stock/amd/articles/629402/is-buying-amd-stock-now-too-early/2026-11-27",
-"pub": "2026-11-27T13:02:19+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T13:28:07+00:00"
-},
-{
-"id": "08eaf232e0a8",
-"t": "CEG",
-"title": "Constellation Energy Corporation (CEG) Is a Trending Stock: Facts to Know Before Betting on It",
-"url": "https://finance.yahoo.com/markets/stocks/articles/constellation-energy-corporation-ceg-trending-130005720.html",
-"pub": "2026-11-27T13:00:05+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T14:14:40+00:00"
-},
-{
-"id": "e8890ae5500f",
-"t": "LLY",
-"title": "Is Most-Watched Stock Eli Lilly and Company (LLY) Worth Betting on Now?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/most-watched-stock-eli-lilly-130005156.html",
-"pub": "2026-11-27T13:00:05+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T14:34:12+00:00"
 },
 {
 "id": "4ac79fe63233",
