@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-30 07:44",
-"rot": 44,
+"updated_kst": "2026-11-30 08:14",
+"rot": 104,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,42 @@
 "CNBC": "63건",
 "Bloomberg": "23건",
 "WSJ": "60건",
-"Reuters": "20건",
+"Reuters": "100건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "f8bb9209b5dd",
+"t": "SNDK",
+"title": "SanDisk rebounds 16%. Is the worst over?",
+"url": "https://www.thestreet.com/investing/stocks/sndk-sandisk-stock-jumps-16-as-memory-stocks-rebound-from-the-ai-selloff-and-off-a-key-support-level",
+"pub": "2026-11-29T22:47:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T23:14:45+00:00"
+},
+{
+"id": "f80864847579",
+"t": "NVDA",
+"title": "How to Size Up Nvidia as GTC Opens in Washington",
+"url": "https://www.fool.com/investing/2026/11/29/how-to-size-up-nvidia-as-gtc-opens-in-washington/",
+"pub": "2026-11-29T22:46:01+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T23:14:45+00:00"
+},
+{
+"id": "42fa9b2dfe18",
+"t": "NVDA",
+"title": "Instead of Rushing to Buy Nvidia, Here Are 3 Artificial Intelligence (AI) Stocks Down More Than 50% to Buy Instead",
+"url": "https://www.fool.com/investing/2026/11/29/rush-buy-nvidia-artificial-intelligence-ai-stocks-down-to-buy-nvts-crdo-cls/",
+"pub": "2026-11-29T22:44:55+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T23:14:45+00:00"
+},
 {
 "id": "71170b0dfc0a",
 "t": "AMZN",
@@ -7989,36 +8019,6 @@
 "seen": "2026-11-27T17:14:37+00:00"
 },
 {
-"id": "19529bc10407",
-"t": "MO",
-"title": "America’s Best Dividend Company May Get Bigger",
-"url": "https://247wallst.com/investing/2026/11/27/americas-best-dividend-company-may-get-bigger/",
-"pub": "2026-11-27T15:58:57+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T16:49:37+00:00"
-},
-{
-"id": "19264800722c",
-"t": "NVDA",
-"title": "ServiceNow vs. Synopsys: Which Technology Stock Is a Better Buy for 2027?",
-"url": "https://www.fool.com/coverage/better-buy/2026/11/27/servicenow-vs-synopsys-which-technology-stock-is-a-better-buy-for-2027/",
-"pub": "2026-11-27T15:56:04+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T16:14:06+00:00"
-},
-{
-"id": "392d68d296b6",
-"t": "MP",
-"title": "USA Rare Earth Is Down 27% in a Month. Can USAR Stock Get Back to Canaccord’s $10 Target?",
-"url": "https://247wallst.com/investing/2026/11/27/usa-rare-earth-is-down-27-in-a-month-can-usar-stock-get-back-to-canaccords-10-target/",
-"pub": "2026-11-27T15:56:04+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T16:49:37+00:00"
-},
-{
 "id": "0ae0ec007fb5",
 "t": "",
 "title": "Spain's PM Pedro Sanchez calls PP leader Feijoo to concede defeat in Sunday's election - EFE",
@@ -8189,6 +8189,16 @@
 "seen": "2026-11-29T18:14:54+00:00"
 },
 {
+"id": "4d929edafda3",
+"t": "",
+"title": "Dimerix Ltd (DXB.AX) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9ZMXIyNVJ4MEpOWTRsVExORW1zYUk4S2hkT1h6ZldVbEFHQm1IbjNnTGM3UFpKaUVqUFRhV28xLVl6R19mTVFxdWJDZ09pRUJWNzZkOXRzS3ljNVd5Z3o3dlFyUndpVXlfeHBZ?oc=5",
+"pub": "2026-11-29T17:48:37+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T23:14:45+00:00"
+},
+{
 "id": "ef09250015f0",
 "t": "",
 "title": "Holiday Box Office, Leadership In Time of AI",
@@ -8257,6 +8267,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-29T21:44:37+00:00"
+},
+{
+"id": "e74308eb6eee",
+"t": "",
+"title": "2628ta.HK - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPTWxiMFkyRHFqLTF1Q3FUTXJ5ZGJ5YjB3ZGp0bTJ2c3hHWjBSdVFOUzRLY0FBdXhqYnFCdmg0X2N4REV6djRUVG1jSTUyWFV5aFU4MUVZVDBfa09HV19BZHJEVndiTGlXVHkxZkVpMzVUVjI0aEdEQnVUOE8ySlY0WWJWTm5NX1dyWHFXanp2OS12TVk?oc=5",
+"pub": "2026-11-29T15:29:04+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T23:14:45+00:00"
 },
 {
 "id": "6899d43b394f",
@@ -10997,26 +11017,6 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-29T05:14:04+00:00"
-},
-{
-"id": "e10d534b3663",
-"t": "",
-"title": "Franklin New Jersey Municipal Income ETF (FTNJ.N) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9WenZNc1hCRUVsc2RURVFSVmtMVkFsbDRjWXl6SVIxSmtVN0NCWU5rYWtlY3BLWnJoZXcwb1loNE5ES2VUTUh4MTc0MGt3RUlVS2VHWVpaNU0?oc=5",
-"pub": "2026-11-28T12:42:40+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T14:14:13+00:00"
-},
-{
-"id": "9bf40ac217be",
-"t": "",
-"title": "Sun Summit Minerals Corp (SMREF.PK) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9sS1VYS2dZNzg1RXVhOXFtMkI3YkRkMGhCQXRKMlloNFdRT1V6OUwzZkh1VDlTU2NRdzBjNDA2bFhjb3BSd2pQOVdmel9wcXRWYXNINUtmLXdrSnBLYjZrbmlzMGVXa1NQTjBtd1l3?oc=5",
-"pub": "2026-11-28T12:41:35+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T16:16:18+00:00"
 }
 ]
 }
