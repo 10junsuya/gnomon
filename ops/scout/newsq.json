@@ -1,10 +1,10 @@
 {
-"updated_kst": "2026-11-29 18:27",
-"rot": 150,
+"updated_kst": "2026-11-29 18:44",
+"rot": 31,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
-"GlobeNewswire": "0건",
+"GlobeNewswire": "실패 HTTPError",
 "PR Newswire": "0건",
 "Business Wire": "0건",
 "CNBC": "63건",
@@ -16,6 +16,36 @@
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "16a1b9104a23",
+"t": "MU",
+"title": "Billionaire Stanley Druckenmiller Sells Alphabet Stock and Buys an AI Storage Stock That Could Soar 112% (Hint: Not Micron)",
+"url": "https://www.fool.com/investing/2026/11/29/stanley-druckenmiller-sell-alphabet-stock-buy-ai-stock-soar-112/",
+"pub": "2026-11-29T09:32:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T09:44:03+00:00"
+},
+{
+"id": "c356f898b30f",
+"t": "NVDA",
+"title": "President Donald Trump Recently Proclaimed That \"Inflation Is Solved\" -- but Economists and Several Economic Data Points Strongly Disagree",
+"url": "https://www.fool.com/investing/2026/11/29/donald-trump-recently-proclaimed-inflation-is-solved-economists-several-economic-data-points-strongly-disagree/",
+"pub": "2026-11-29T09:26:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T09:44:03+00:00"
+},
+{
+"id": "f11948cc83fe",
+"t": "NVDA",
+"title": "Stock Market Correction: History Says Investors Who Make This 1 Decision Will Win.",
+"url": "https://www.fool.com/investing/2026/11/29/stock-market-correction-history-says-investors-who-make-this-1-decision-will-win/",
+"pub": "2026-11-29T09:22:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T09:44:03+00:00"
+},
 {
 "id": "b173cea40fab",
 "t": "MU",
@@ -35,6 +65,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-29T09:27:53+00:00"
+},
+{
+"id": "0efe11c8bc97",
+"t": "AVGO",
+"title": "Anthropic’s Run Rate Is “Plausibly Approaching $1T” by 2027’s End, per Leopold Aschenbrenner. The Stock Just Reclaimed Its IPO Price",
+"url": "https://www.tikr.com/blog/anthropics-run-rate-is-plausibly-approaching-1t-by-2027s-end-per-leopold-aschenbrenner-the-stock-just-reclaimed-its-ipo-price",
+"pub": "2026-11-29T09:05:20+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T09:44:03+00:00"
 },
 {
 "id": "49617f208b81",
@@ -7979,46 +8019,6 @@
 "seen": "2026-11-27T13:44:11+00:00"
 },
 {
-"id": "f450d4d5ee06",
-"t": "MO",
-"title": "Altria Has Until Christmas Eve to Bid for $34 Billion Imperial Brands",
-"url": "https://247wallst.com/investing/2026/11/27/altria-has-until-christmas-eve-to-bid-for-34-billion-imperial-brands/",
-"pub": "2026-11-27T13:17:57+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T13:44:11+00:00"
-},
-{
-"id": "4d7212d077a0",
-"t": "BE",
-"title": "Can FuelCell Energy's 99.873% PJM Rating Win Data Center Deals?",
-"url": "https://finance.yahoo.com/energy/articles/fuelcell-energys-99-873-pjm-131700940.html",
-"pub": "2026-11-27T13:17:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T14:34:12+00:00"
-},
-{
-"id": "c91bff9335f0",
-"t": "NVDA",
-"title": "5 Low-Cost Vanguard Mutual Funds With Strong Return Potential",
-"url": "https://finance.yahoo.com/markets/stocks/articles/5-low-cost-vanguard-mutual-131600227.html",
-"pub": "2026-11-27T13:16:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T14:34:12+00:00"
-},
-{
-"id": "f0a8d255c554",
-"t": "CVX",
-"title": "Venezuela's Oil Production Push: 3 Energy Stocks to Watch Now",
-"url": "https://finance.yahoo.com/energy/articles/venezuelas-oil-production-push-3-131600278.html",
-"pub": "2026-11-27T13:16:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T14:44:45+00:00"
-},
-{
 "id": "8fb9d4d26cd8",
 "t": "",
 "title": "Northern Trust Disciplined Duration MBS ETF (MBSD.N) | Stock Price & Latest News - Reuters",
@@ -8207,6 +8207,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-29T05:44:37+00:00"
+},
+{
+"id": "4aa11f682b90",
+"t": "",
+"title": "BGLAG.SG - Reuters",
+"url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQTk5ZWlQ2RWtYMmU4TkFaeS1nNUFKLWxfcEliUXlxWTJnSnNBYVQweVRBbHhfTGNVaWlXMXc2eFV0bUFFcEhxV2dlUUJJc2ZNX0RMdEd6cEVzS1J6Y3ZCMWlsdWFsSmNSUW1zTEJGTlp0Ujl4Ukd4UEY0eFZKVjZWcHk1ZHRwWUU?oc=5",
+"pub": "2026-11-29T03:52:06+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T09:44:03+00:00"
 },
 {
 "id": "1780cea55f22",
@@ -11007,16 +11017,6 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-28T13:14:06+00:00"
-},
-{
-"id": "9f586a8981d5",
-"t": "",
-"title": "7823.JAX - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOSWZqTEl0OXdsdllkbzcxVzhkTjhCZFUyRUIzaHFOeHJrTVVzWGJ1eHFIZVBpcGtEa1cxWXBkeENHLUlhOW1HMW9pVW13MFBnRmpVNGFrN0x6YkQ2LVR5VmVoZnNSeHprZHhSNkkxcEFQRDBjYUllcUNIeVNZekNKLVlhTjNxLTYxNlE?oc=5",
-"pub": "2026-11-28T01:50:08+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T09:14:13+00:00"
 }
 ]
 }
