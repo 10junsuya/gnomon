@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-30 06:30",
-"rot": 162,
+"updated_kst": "2026-11-30 06:44",
+"rot": 43,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,22 @@
 "CNBC": "63건",
 "Bloomberg": "23건",
 "WSJ": "60건",
-"Reuters": "실패 HTTPError",
+"Reuters": "91건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "3f7f29cf1424",
+"t": "GOOGL",
+"title": "3 Reasons to Buy and Hold Alphabet Stock Right Now",
+"url": "https://www.fool.com/investing/2026/11/29/3-reasons-to-buy-and-hold-alphabet-stock-right-now/",
+"pub": "2026-11-29T21:20:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T21:44:37+00:00"
+},
 {
 "id": "f4c23c7794ea",
 "t": "MCHP",
@@ -25,6 +35,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-29T21:30:03+00:00"
+},
+{
+"id": "aa35893aad74",
+"t": "NVDA",
+"title": "3 US Software Stocks Built for Rising Compliance Demand",
+"url": "https://finance.yahoo.com/markets/stocks/articles/3-us-software-stocks-built-210941626.html",
+"pub": "2026-11-29T21:09:41+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T21:44:37+00:00"
 },
 {
 "id": "9ec1f93fd0fa",
@@ -7999,26 +8019,6 @@
 "seen": "2026-11-27T16:14:06+00:00"
 },
 {
-"id": "e0d82fcb4031",
-"t": "GEV",
-"title": "GE Vernova Dropped Another 11% This Month: It Will Gain 95% Within 12 Months Predicts One Wall Street Pro",
-"url": "https://247wallst.com/investing/2026/11/27/ge-vernova-dropped-another-11-this-month-it-will-gain-95-within-12-months-predicts-one-wall-street-pro/",
-"pub": "2026-11-27T15:45:04+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T16:14:06+00:00"
-},
-{
-"id": "a52b10103b98",
-"t": "NVDA",
-"title": "PacSun CEO talks brand resurgence, holiday shopping season boom",
-"url": "https://finance.yahoo.com/video/pacsun-ceo-talks-brand-resurgence-holiday-shopping-season-boom-154316985.html",
-"pub": "2026-11-27T15:43:16+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T16:14:06+00:00"
-},
-{
 "id": "c5dd78b15726",
 "t": "",
 "title": "Opinion | Huang 2.0, AI Stocks Yo-Yo, Oh My",
@@ -8107,6 +8107,16 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-11-29T20:14:04+00:00"
+},
+{
+"id": "f42be4fb386b",
+"t": "",
+"title": "Corgi SK hynix 2x Daily ETF (SK.N) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5iTnBHWDVDS3JUZF9xN0haOWJfZkpHTnpHS0FJN3EwZWZNcTZiR185cm1LRGhQXzY0bzl5TXlZSXhxNWlYczI4QzEwbW9kc0d0eE1fQk13?oc=5",
+"pub": "2026-11-29T19:57:36+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T21:44:37+00:00"
 },
 {
 "id": "07a34ee9ba1e",
@@ -8199,6 +8209,16 @@
 "seen": "2026-11-29T19:45:40+00:00"
 },
 {
+"id": "9ef62d9744bd",
+"t": "",
+"title": "AOCAm.BA - Reuters",
+"url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1mdzBOUDdWU2lJNTI0djZQSDJ4WEZlQlItckhBU3hYODU5cVE1a3dwazNKZDBoaGRlczAzZUtfN2o4ekhnRElmbTFldF9IY1ZIN2RSWmFhT3VMdDBfSTZtUjFHNHVFMDVVbjNhMTZGVmdpcUNkQVNIT2RzS2NnQQ?oc=5",
+"pub": "2026-11-29T15:35:02+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T21:44:37+00:00"
+},
+{
 "id": "6899d43b394f",
 "t": "",
 "title": "SS7Af.TRE - | Stock Price & Latest News - Reuters",
@@ -8207,6 +8227,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-29T19:45:40+00:00"
+},
+{
+"id": "47b350a550ac",
+"t": "",
+"title": "SUIFF.PK - Reuters",
+"url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPV19XTmZseUpjOWdHWWJyMFdsQ0FvemtsSUhiUXpKbzhUTVBxNC1hazFvSVdkdlRyS2ZkSmhRQThKTk1rNGtMbHMtTGlVaFFjc09QcXpXd1VYUHUwd3pvRGpaVmxNZ0NXeDdWX29zMjlVbHlaT0dMZzhWTHhiLXJiNVN1ZUhXcE0?oc=5",
+"pub": "2026-11-29T15:27:11+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T21:44:37+00:00"
 },
 {
 "id": "c1f98dc3e3b6",
@@ -8389,6 +8419,16 @@
 "seen": "2026-11-29T19:14:19+00:00"
 },
 {
+"id": "318b25a6d1f5",
+"t": "",
+"title": "PRGS.ZY - Reuters",
+"url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQdkxyX1Vja1dtNUJySFNRN2JSTmU0bEFOR3FFeEYzczl1OWh0RHpMU1JEMzFXR1FhNm9TWjZVVGJJdnozTTVtWU04Ry0zYXd6RU5sQzlvMy1pZ2tsdWN2eGhhSzBuR3NOZ01jVFJYWU9USV9IeU1QOGlYZFVLM2xRTmotaExNZw?oc=5",
+"pub": "2026-11-29T13:21:43+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T21:44:37+00:00"
+},
+{
 "id": "7e1f595378e0",
 "t": "",
 "title": "600425.SHh - | Stock Price & Latest News - Reuters",
@@ -8477,6 +8517,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-29T14:14:42+00:00"
+},
+{
+"id": "3498b6758105",
+"t": "",
+"title": "1301.SE - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOMVJZLTVEOGVXSWUyNHUwVWhLallqWkMwaWwtY01NallTZUNINDQ4Vi1pbTBPSGltekVyX3hMR3NXc2Z1OGlSN2dQc2FueDB1NktPVllidUllVnZuaVB6RzNLZC0tZVJoYjFhVHdRdjlHX3o2ZGhzMXdrWmc4NktaMWZ5ZVhiUQ?oc=5",
+"pub": "2026-11-29T12:27:59+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T21:44:37+00:00"
 },
 {
 "id": "bffa09feeeba",
@@ -8797,6 +8847,26 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-11-29T10:14:13+00:00"
+},
+{
+"id": "8897b0aeedd2",
+"t": "",
+"title": "Prudential Financial Inc (PRU.P) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE91YldOd2loZjlWRUIxRGJGQUtCRlROQXNIMFJLX0c0aWNvUllNbVNBZUlGT2VRaVhBa2pET24xdG83NlA4MTJMOVBnRlh6UWJCUDFfQm5Ea2VNR0dDM1RhV250VzhacEJpMUJZVQ?oc=5",
+"pub": "2026-11-29T09:28:49+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T21:44:37+00:00"
+},
+{
+"id": "098ecfa4a277",
+"t": "",
+"title": "CTRM.O - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9kN09HUThDakJpTW5qNWNELXBVMWViRDdTNVA1MnlYVDh1X1A1WXZ2LXlNLVlHUTNjV19welFPOFcwS3JRSG9DMUdERV9ERnZNWWVFVVF6NkJWaHRrb19IelNxRVhBMlpW?oc=5",
+"pub": "2026-11-29T09:20:56+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T21:44:37+00:00"
 },
 {
 "id": "5443eeb4825f",
@@ -10947,76 +11017,6 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-28T19:14:15+00:00"
-},
-{
-"id": "39341398e1c7",
-"t": "",
-"title": "Electric Car Company Inc (ELCR.PK) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5yY1NIR3Y2Q2RkblZCTGpCeGo1TlZoa1lBbm9lVElkcWM2cTk3SmgtTjZGR3BqZW1CNkVqUFEwMV9SZ19XVGNCWHdaZDcxRjdvYnJCc0ZuRnpaTWN3Zy1BMEhKZEVMemVJNnBsUDhuWQ?oc=5",
-"pub": "2026-11-28T12:16:20+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T20:13:56+00:00"
-},
-{
-"id": "97b1f2aeaa6a",
-"t": "",
-"title": "Mobileye Global Inc (MBLY.N) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5QSlYwUk83Skd6YUpWS19xQ21SeThmQ0x4VXM2YWFOUHhsUGYtTGJMNzJSOVJ3UTZ3aW1uQVdtMG5fSngyeVhibTMwSy1tNzZWQURyUlNpRGphckxXMGpLMDhTaFhYeE1uRVdYazdR?oc=5",
-"pub": "2026-11-28T12:11:49+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T23:44:39+00:00"
-},
-{
-"id": "a2d3ddc5bf8a",
-"t": "",
-"title": "FECl.BS%5EG21 - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOWjdRQ282ai15V0owYm9uOW1OVk00NWhTMXZ3dlAyaDU1U0lWVGtaOV9KaHR2UTd2VkhsZXZtZ0pNYi1IRU52Z1k2SldKcW9iNE1vRXc2N2YwckZTb19jNFJ2YlF4UUZNNDlKYnhLbzVhWEk4Z21WcldMZzhCd0pBTg?oc=5",
-"pub": "2026-11-28T12:07:22+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T16:16:18+00:00"
-},
-{
-"id": "5db79f3b1c74",
-"t": "",
-"title": "Americans Have More Riding on the Stock Market Than Ever",
-"url": "https://www.wsj.com/world/americans-have-more-riding-on-the-stock-market-than-ever-69846861",
-"pub": "2026-11-28T12:02:00+00:00",
-"src": "WSJ",
-"kind": "market",
-"seen": "2026-11-28T12:15:24+00:00"
-},
-{
-"id": "0eefb7e97aaf",
-"t": "",
-"title": "India’s SEBI Weighs Exchange Platform for Pre-IPO Shares",
-"url": "https://www.bloomberg.com/news/articles/2026-11-28/india-s-sebi-weighs-exchange-platform-for-pre-ipo-shares",
-"pub": "2026-11-28T11:56:38+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-28T12:45:14+00:00"
-},
-{
-"id": "a5f7ff31995e",
-"t": "",
-"title": "The West’s Impossible Choice With China’s Exports: New Economy",
-"url": "https://www.bloomberg.com/news/newsletters/2026-11-28/the-west-s-impossible-choice-with-china-s-exports-new-economy",
-"pub": "2026-11-28T11:45:01+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-28T12:15:24+00:00"
-},
-{
-"id": "e58f10879976",
-"t": "",
-"title": "Synchrony Financial (SYF.Z) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9ieUhoOUVZWGk0TE5Ndk43Zm5hS05kTDZSYmdwc3dTRHR3YU96NWt1djBiQ1dSOVBpbm9PQkV6WlVqdDFpMzlyN2I4MTFFRkVoekIxbUowS2hEcHg5bWJ0RkFBcFJUSU11c0E?oc=5",
-"pub": "2026-11-28T11:42:51+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T17:44:04+00:00"
 }
 ]
 }
