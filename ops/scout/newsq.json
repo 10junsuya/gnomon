@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-30 05:14",
-"rot": 101,
+"updated_kst": "2026-11-30 05:35",
+"rot": 161,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,32 @@
 "CNBC": "63건",
 "Bloomberg": "23건",
 "WSJ": "60건",
-"Reuters": "22건",
+"Reuters": "100건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "8d2b46621371",
+"t": "XEL",
+"title": "Xcel Energy (XEL) Stock Could Be 14% Stretched Despite $70b Spending Plans",
+"url": "https://finance.yahoo.com/markets/stocks/articles/xcel-energy-xel-stock-could-200519125.html",
+"pub": "2026-11-29T20:05:19+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T20:35:53+00:00"
+},
+{
+"id": "5b70a4465296",
+"t": "NVDA",
+"title": "Meet the Dividend Stock That Warren Buffett Backed for Decades. Here's Why Greg Abel Is Still Holding.",
+"url": "https://www.fool.com/investing/2026/11/29/meet-the-dividend-stock-that-warren-buffett-backed-for-decades-heres-why-greg-abel-is-still-holding/",
+"pub": "2026-11-29T20:03:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T20:35:53+00:00"
+},
 {
 "id": "1ff95a16c243",
 "t": "NVDA",
@@ -7998,24 +8018,54 @@
 "seen": "2026-11-27T16:49:37+00:00"
 },
 {
-"id": "0e7a3d198e22",
-"t": "FTNT",
-"title": "Why Is Fortinet (FTNT) Down 3% Since Last Earnings Report?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/why-fortinet-ftnt-down-3-153025204.html",
-"pub": "2026-11-27T15:30:25+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T16:44:40+00:00"
+"id": "c5dd78b15726",
+"t": "",
+"title": "Opinion | Huang 2.0, AI Stocks Yo-Yo, Oh My",
+"url": "https://www.wsj.com/opinion/huang-2-0-ai-stocks-yo-yo-oh-my-55c48e0f",
+"pub": "2026-11-29T20:27:00+00:00",
+"src": "WSJ",
+"kind": "market",
+"seen": "2026-11-29T20:35:53+00:00"
 },
 {
-"id": "964f4f8ff4bc",
-"t": "FORM",
-"title": "FormFactor (FORM) Down 25.8% Since Last Earnings Report: Can It Rebound?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/formfactor-form-down-25-8-153025924.html",
-"pub": "2026-11-27T15:30:25+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T16:49:37+00:00"
+"id": "82a075d94109",
+"t": "",
+"title": "Opinion | Jensen Huang Bails Out Zohran Mamdani",
+"url": "https://www.wsj.com/opinion/jensen-huang-bails-out-zohran-mamdani-6ea0aa7d",
+"pub": "2026-11-29T20:23:00+00:00",
+"src": "WSJ",
+"kind": "market",
+"seen": "2026-11-29T20:35:53+00:00"
+},
+{
+"id": "07b697ef17a1",
+"t": "",
+"title": "Opinion | Capping Credit-Card Interest Rates Will Hurt the Poor Most",
+"url": "https://www.wsj.com/opinion/capping-credit-card-interest-rates-will-hurt-the-poor-most-63368a84",
+"pub": "2026-11-29T20:18:00+00:00",
+"src": "WSJ",
+"kind": "market",
+"seen": "2026-11-29T20:35:53+00:00"
+},
+{
+"id": "011a74bc2d96",
+"t": "",
+"title": "Iran's Revolutionary Guards: 'Violating' oil tanker ignites after striking naval mine off Strait of Hormuz - Press TV",
+"url": "https://www.financialjuice.com/News/9871851/Irans-Revolutionary-Guards-Violating-oil-tanker-ignites-after-striking-naval-mine-off-Strait-of-Hormuz---Press-TV.aspx?xy=rss",
+"pub": "2026-11-29T20:17:47+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-29T20:35:53+00:00"
+},
+{
+"id": "ec695770c3d6",
+"t": "",
+"title": "Saudi-led coalition: intercepts and destroys three cruise missiles launched by Yemen's Houthis toward western province",
+"url": "https://www.financialjuice.com/News/9871841/Saudi-led-coalition-intercepts-and-destroys-three-cruise-missiles-launched-by-Yemens-Houthis-toward-western-province.aspx?xy=rss",
+"pub": "2026-11-29T20:16:17+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-29T20:35:53+00:00"
 },
 {
 "id": "5e2f54e28e26",
@@ -8128,6 +8178,16 @@
 "seen": "2026-11-29T17:14:04+00:00"
 },
 {
+"id": "e5ff095ad833",
+"t": "",
+"title": "AST.NBC - Reuters",
+"url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOQk5wR1lDNFhsTmZKYTQxN0NZV3VYaUVwLS1kcFBlMi1PMkRqRWVVeTJOZjc4MXM5R0RkZjdhVFp6djUxTHZxOUZSOV9mZEhLSWpHb2FCd19QOVE2N2ozVmhqY0NtUlU1dDAzVE56VjBDREVFbDd3Wml2RXA3N3RDa25JQzFEVUNCWkZETWhuRQ?oc=5",
+"pub": "2026-11-29T15:53:00+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T20:35:53+00:00"
+},
+{
 "id": "73fb5eb9fc63",
 "t": "",
 "title": "0948.HZ - | Stock Price & Latest News - Reuters",
@@ -8156,6 +8216,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-29T19:45:40+00:00"
+},
+{
+"id": "1351e7bde78e",
+"t": "",
+"title": "CXDO.OQ - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOekdnWkNBRDFIUkxzMHBTLW53LVd6SV9aMGZkLVE1Sm5EOFprdGlNQk5vM01VQWp5bmN1M1NkVG9mY1g0Yk1uUVQ1SzdrQ2FDSWQyZmFfa0h6WnE4dHhCYkd0TWhPN29QZG9XdEVkcW5EMmpIYjlPYlhqNDYwOVRjSlk0cFhXUGxn?oc=5",
+"pub": "2026-11-29T15:20:15+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T20:35:53+00:00"
 },
 {
 "id": "af8e6acd6d10",
@@ -10946,76 +11016,6 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-28T17:44:04+00:00"
-},
-{
-"id": "bdc51267e125",
-"t": "",
-"title": "KZPC.CA - Reuters",
-"url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPSnotS29vU3V2WGFqLXp6TVJVN3NBeWh0SEJSazM4X2s0allLTUZ2WFlFSWtCTXcyVk1jWDhYZllOaEJuUWdIM1F0TXl4MmlYSFVZaXg1c1ozb0pIU3lvT21WM1pvN0hhQlVlcHZOV2twdnNQSElyQmFOUnpVTURxWGE4d1Zpdw?oc=5",
-"pub": "2026-11-28T11:41:27+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T14:14:13+00:00"
-},
-{
-"id": "0dbe22ed1544",
-"t": "",
-"title": "Shenzhen Senior Technology Material Co Ltd (7SBq.F) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFA3TVVKU3lLZWdTYWpHSllCZjJ1YXFqRFEwYTA0TWd3elNWaG1xc2VFOG4wMHRXS1VaUDU2ejVHSExhOXB3N0FHdUZta2RNQXR6UDJ3V090YTl3bkZJakczRnZLZjNKTU53NXZN?oc=5",
-"pub": "2026-11-28T11:37:43+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T20:13:56+00:00"
-},
-{
-"id": "f5af426060db",
-"t": "",
-"title": "REGI U S Inc (RGUS.PK) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9Bb1NQUHpGUlVfRjVtcXM2WFpoS2ctY0w4ZEZwMm9sMW1NYW9PdUEtM0FqWjhtb2w2REx0Zk02TXowd2pabjZ6R0VRS3VTbHdZalFMQjBpR2hhRmdxODc5LWNsaE5RenFPNWhuYUg3QQ?oc=5",
-"pub": "2026-11-28T11:35:42+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T14:24:45+00:00"
-},
-{
-"id": "45db8bb89daf",
-"t": "",
-"title": "Super League Enterprise Inc (SLE.O) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE85OFJDZGN5R1JjMXJtNmExUjZ6QUdtbU9ucW1ySzNiemRXb2lpUl80MEVsNzF1QkJTcFpfTEpSV0R1eDVWVGU3a0hmYWhjMEpUVkdGcjNHejI1Rmx5Ni0wMXE2WFJkcWxSS0E?oc=5",
-"pub": "2026-11-28T11:35:25+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T16:14:24+00:00"
-},
-{
-"id": "14f9eab356b1",
-"t": "",
-"title": "First Trust NASDAQ-100 Ex-Technology Sector Idx Fd (QQXT.O) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9rTEVRTFJQNlpvTFB2dUt3VG9KVTJPaUkzNUZhTU1KamJ0Z09DYnpIdlhyQ2ZQY2pWX3ZUWlduZXlZR1MybE5MXzI1X18tOTNRYk53ZTk4N1JURS1mSUdpLUpKTXUzakdPT0tB?oc=5",
-"pub": "2026-11-28T11:32:19+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T19:14:15+00:00"
-},
-{
-"id": "2f2b021692a7",
-"t": "",
-"title": "India Sees Robust Growth Momentum, Flags El Nino, Mideast Risks",
-"url": "https://www.bloomberg.com/news/articles/2026-11-28/india-sees-robust-growth-momentum-flags-el-nino-mideast-risks",
-"pub": "2026-11-28T11:23:11+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-28T12:15:24+00:00"
-},
-{
-"id": "ad84d38bf03b",
-"t": "",
-"title": "Adviser to Iran's supreme leader warns Iraq against becoming ‘Trump’s tool’ after border crossings closed - post on X",
-"url": "https://www.financialjuice.com/News/9871361/Adviser-to-Irans-supreme-leader-warns-Iraq-against-becoming-Trumps-tool-after-border-crossings-closed---post-on-X.aspx?xy=rss",
-"pub": "2026-11-28T11:19:45+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-28T11:23:03+00:00"
 }
 ]
 }
