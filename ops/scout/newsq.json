@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-29 10:14",
-"rot": 142,
+"updated_kst": "2026-11-29 10:44",
+"rot": 23,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,32 @@
 "CNBC": "63건",
 "Bloomberg": "21건",
 "WSJ": "60건",
-"Reuters": "27건",
+"Reuters": "28건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "58ed0799f319",
+"t": "SPCX",
+"title": "Elon Musk sends SpaceX stock investors a blunt verdict for 2027",
+"url": "https://www.thestreet.com/investing/stocks/elon-musk-sends-spacex-stock-investors-a-blunt-signal-for-2027",
+"pub": "2026-11-29T01:37:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T01:44:30+00:00"
+},
+{
+"id": "3508f85b71ab",
+"t": "NVDA",
+"title": "Huge Market Rebound Shows Why It Pays to Stay Invested",
+"url": "https://www.fool.com/investing/2026/11/28/huge-market-rebound-shows-why-it-pays-to-stay-invested/",
+"pub": "2026-11-29T01:22:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T01:44:30+00:00"
+},
 {
 "id": "797ee16f0eed",
 "t": "NVDA",
@@ -7999,26 +8019,6 @@
 "seen": "2026-11-27T13:28:07+00:00"
 },
 {
-"id": "75c331fabf75",
-"t": "NVDA",
-"title": "Nvidia Chips Turn Up at China Site Linked to Alice Huang",
-"url": "https://finance.yahoo.com/video/nvidia-chips-turn-china-linked-124500841.html",
-"pub": "2026-11-27T12:45:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T13:15:35+00:00"
-},
-{
-"id": "6ff4af53d5aa",
-"t": "LRCX",
-"title": "ACMR's Wafer Cleaning Business Rebounds: Can New Products Fuel Growth?",
-"url": "https://finance.yahoo.com/technology/articles/acmrs-wafer-cleaning-business-rebounds-124300101.html",
-"pub": "2026-11-27T12:43:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T14:14:40+00:00"
-},
-{
 "id": "73d86fad5a12",
 "t": "",
 "title": "Options Show Skepticism in World’s Best Stock Market This Month",
@@ -8277,6 +8277,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-28T23:53:00+00:00"
+},
+{
+"id": "4a1f041b2943",
+"t": "",
+"title": "Eureka Acquisition Corp (EURKR.O) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE45bGFRZVBITXl6LVVoRFoxeHRwZjRXVm5PUFVDaEJYcTlTOEZlVllJQllwTGRhZDRMNTVCdktIbmZWQ1plMVJWLV9BWE5jMDdvZnd4OGNwdlUwa1FCQnlR?oc=5",
+"pub": "2026-11-28T18:45:09+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T01:44:30+00:00"
 },
 {
 "id": "6a32772cf46f",
@@ -11007,16 +11017,6 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-28T14:44:30+00:00"
-},
-{
-"id": "b713a9dfb412",
-"t": "",
-"title": "Proshares Decline Of The Retail Store ETF (EMTY.N) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5FNFJOblFuV3pON3JsaXBSTTB4NGYwLTJfWkJhWDM4WGM2a0F2Nkc0eXk4cDA2WFRkQlRSOXE0R1ljeTRJdlFqTVlFSHF3U25JTTBXZFF3WTZEdWhwRlc1b0pSYi1yb2ZjMExNOFZ3?oc=5",
-"pub": "2026-11-27T18:51:13+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T05:44:27+00:00"
 }
 ]
 }
