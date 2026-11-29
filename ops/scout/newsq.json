@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-30 01:44",
-"rot": 38,
+"updated_kst": "2026-11-30 02:05",
+"rot": 98,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,62 @@
 "CNBC": "63건",
 "Bloomberg": "22건",
 "WSJ": "60건",
-"Reuters": "23건",
+"Reuters": "26건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "c267e537b6fb",
+"t": "AMZN",
+"title": "Amazon, Walmart, and Costco launch huge Cyber Monday sales",
+"url": "https://www.thestreet.com/retail/amazon-walmart-and-costco-launch-huge-cyber-monday-sales",
+"pub": "2026-11-29T17:03:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T17:05:19+00:00"
+},
+{
+"id": "12a9fb0b944b",
+"t": "NVDA",
+"title": "Microsoft CEO Satya Nadella Says Jensen Huang Is a Unique Talent, but Founders Are ‘Not Gods’",
+"url": "https://247wallst.com/investing/2026/11/29/microsoft-ceo-satya-nadella-says-jensen-huang-is-a-unique-talent-but-founders-are-not-gods/",
+"pub": "2026-11-29T16:57:36+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T17:05:19+00:00"
+},
+{
+"id": "5586cb788c4c",
+"t": "NVDA",
+"title": "A Bear Market in AI Stocks Could Be Good News for International ETFs -- For This 1 Big Reason",
+"url": "https://www.fool.com/investing/2026/11/29/a-bear-market-in-ai-stocks-could-be-good-news-for-international-etfs-for-this-1-big-reason/",
+"pub": "2026-11-29T16:50:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T17:05:19+00:00"
+},
+{
+"id": "cb70580b3efc",
+"t": "NVDA",
+"title": "Vertiv Just Dropped 27% in a Month and Sits 53% Below Its May High. Time to Sell, or Load Up?",
+"url": "https://www.tikr.com/blog/vertiv-just-dropped-12-in-a-week-and-sits-51-below-its-may-high-time-to-sell-or-load-up",
+"pub": "2026-11-29T16:45:33+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T17:05:19+00:00"
+},
+{
+"id": "4b7c24059333",
+"t": "NVDA",
+"title": "Nvidia Stock Fell Nearly 33% Without Jensen Huang, Then Jumped 35% on His Return",
+"url": "https://www.fool.com/investing/2026/11/29/nvidia-stock-fell-nearly-33-without-jensen-huang-then-jumped-35-on-his-return/",
+"pub": "2026-11-29T16:43:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T17:05:19+00:00"
+},
 {
 "id": "3edb6f88a330",
 "t": "AAPL",
@@ -7969,56 +8019,6 @@
 "seen": "2026-11-27T15:44:21+00:00"
 },
 {
-"id": "3c22b57d6dc3",
-"t": "LMT",
-"title": "Global Hypersonic Defense Market Report 2026: Trends and Forecast to 2030 | Capitalize on 17.9% CAGR as Lockheed Martin, RTX, Northrop Grumman, and Boeing Scale AI Defense",
-"url": "https://finance.yahoo.com/technology/articles/global-hypersonic-defense-market-report-144500994.html",
-"pub": "2026-11-27T14:45:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T15:40:28+00:00"
-},
-{
-"id": "538909b29e0c",
-"t": "LLY",
-"title": "Mental Health Clinical Trials - Global Strategic Business Report 2026: Capitalize on the $5.2 Billion Market with IQVIA, ICON, Eli Lilly, and COMPASS Pathways",
-"url": "https://finance.yahoo.com/healthcare/articles/mental-health-clinical-trials-global-144200503.html",
-"pub": "2026-11-27T14:42:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T15:40:28+00:00"
-},
-{
-"id": "3947f4969bf8",
-"t": "GOOGL",
-"title": "Google Faces Growing Backlash Over Major AI Push",
-"url": "https://finance.yahoo.com/technology/ai/articles/google-faces-growing-backlash-over-144037030.html",
-"pub": "2026-11-27T14:40:37+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T15:14:26+00:00"
-},
-{
-"id": "5371d0e2a4af",
-"t": "ORCL",
-"title": "What you should expect from the November jobs report",
-"url": "https://finance.yahoo.com/video/what-you-should-expect-from-the-november-jobs-report-143947303.html",
-"pub": "2026-11-27T14:39:47+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T14:44:45+00:00"
-},
-{
-"id": "43a34fa0c30a",
-"t": "PLTR",
-"title": "Palantir Stock Jumps. It Could Land a Major Poland Defense Deal",
-"url": "https://finance.yahoo.com/markets/stocks/articles/palantir-stock-jumps-could-land-143921179.html",
-"pub": "2026-11-27T14:39:21+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T15:14:26+00:00"
-},
-{
 "id": "217f84b3476d",
 "t": "",
 "title": "Baked by Melissa Expands Beyond the Bakery",
@@ -8039,6 +8039,26 @@
 "seen": "2026-11-29T16:44:13+00:00"
 },
 {
+"id": "fe15dca2173b",
+"t": "",
+"title": "6506ta.TWO - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOdm8xWkpxUlprMHFKdmdIc2tZYjcyWEpQcnRVSzg0MFZidkVReUVrTUhKSE9NZUUzb3p6OXZqVTV4Q0FuVjZxYnNLNTM4U1I0QjEwTGIzNEtZUllNc3ZmU1FuNjBVVG5yU2NwRlVvekg2VmhfeDl2NC1uemRxV3RiSUl5My1pY1dfTnc?oc=5",
+"pub": "2026-11-29T14:00:29+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T17:05:19+00:00"
+},
+{
+"id": "f2803041949b",
+"t": "",
+"title": "600151.SSh - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBnWl84R0c4LWhtXy1yX2lhSTgxSkZxTHVoRlJ3QXdBTlNKY2hDUHZaakp5VHlUSzlMS0h2QTZjdTdsVlFBczVjaGJGNUVOMW1QUmF5TmotdEt1SGlEVXpOd1M2MGVnSE80WHZjMXhOa04wbHFXVHJPQWpYelF1elk?oc=5",
+"pub": "2026-11-29T13:55:38+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T17:05:19+00:00"
+},
+{
 "id": "3829753bc82f",
 "t": "",
 "title": "FBMS.SI%5EK98 - | Stock Price & Latest News - Reuters",
@@ -8057,6 +8077,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-29T16:44:13+00:00"
+},
+{
+"id": "7e1f595378e0",
+"t": "",
+"title": "600425.SHh - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1pYUFCeTZGbmg1a3BOT0hiazk1bk44c3NLV2VDNWJNZG9oNlFtTmxRSi1lNVNubzZQQ0phTDdla0k4eDNISnVISEZnNmc1U3ZDTGgtcFEtUXFJUFlCQ1p0LWtpRjRvMTIyUDcyajdBcUt1aEtRR1NHdmZ3ei0?oc=5",
+"pub": "2026-11-29T13:21:30+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T17:05:19+00:00"
 },
 {
 "id": "6c3831c6e5c6",
@@ -10987,36 +11017,6 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-11-28T07:14:27+00:00"
-},
-{
-"id": "31840fd48965",
-"t": "",
-"title": "6653.JSFx - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1rbEtBV2d0clRuQzg1VDVBVFdDUmZDaFhNd0MtTF90ZERxb2RtdjhGTUdycUh5MU9GaVJmQlZrQXA3eTJZZHVldElQMDdRcGVZSUszN1J0WWkzSDNUc3lwYjY4NnU5TTRPc2pJRWdDQkM3UQ?oc=5",
-"pub": "2026-11-28T06:43:57+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T20:44:35+00:00"
-},
-{
-"id": "55b22bd348de",
-"t": "",
-"title": "RCPl.SIG - Reuters",
-"url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQTi1lTXRMMlhwQkl4c1hScEExUS1NOGo1aDNHNVU0ampzQ1hPa3B1Y1otYlpEN2FfcDRaUXJSelAwb0ctd3JFUzZaeVhCcUR1Z2gtanJZNVJVWHN3cGxDeUFPaHBOOFBOeWFKZjRTZV9PQ3JJV19fLURtMVpiUEFtMnNCOEsyMGJKX0lXekE2S09yZw?oc=5",
-"pub": "2026-11-28T06:42:34+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T13:44:03+00:00"
-},
-{
-"id": "07762f4e93d4",
-"t": "",
-"title": "Cerebra Integrated Technologies Ltd (CEIT.NS) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE43ZkwzbWx6SFI2Z2t4VTdZU1RvdG9BR0M0ZFhPeEJOMDdyLWRWS2ZtMWhmZk1SN25Va2lHVTlnNDgzRGUyVWdGYUh0OHU3NW1makx2QzdJTGhSMmtqZDJPQWlIMGlBem44aE1idEJudw?oc=5",
-"pub": "2026-11-28T06:40:35+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T05:14:04+00:00"
 }
 ]
 }
