@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-29 10:58",
-"rot": 83,
+"updated_kst": "2026-11-29 11:14",
+"rot": 143,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,7 +10,7 @@
 "CNBC": "63건",
 "Bloomberg": "21건",
 "WSJ": "60건",
-"Reuters": "실패 HTTPError",
+"Reuters": "25건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
@@ -35,6 +35,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-29T01:44:30+00:00"
+},
+{
+"id": "0daf49cf100e",
+"t": "JPM",
+"title": "Hexagon (OM:HEXA B) Stock Sees Modest Fair Value Lift As Analysts Raise Targets",
+"url": "https://finance.yahoo.com/markets/stocks/articles/hexagon-om-hexa-b-stock-011311926.html",
+"pub": "2026-11-29T01:13:11+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T02:14:30+00:00"
 },
 {
 "id": "797ee16f0eed",
@@ -227,6 +237,16 @@
 "seen": "2026-11-28T20:33:38+00:00"
 },
 {
+"id": "91e3131e5927",
+"t": "AVGO",
+"title": "Jensen Huang Is Back as Nvidia CEO. His $500 Billion AI Financing Plan Still Hasn’t Deployed a Single Dollar. What It Means for NVDA Stock.",
+"url": "https://www.barchart.com/story/news/9045493/jensen-huang-is-back-as-nvidia-ceo-his-500-billion-ai-financing-plan-still-hasnt-deployed-a-single-dollar-what-it-means-for-nvda-stock",
+"pub": "2026-11-28T19:55:40+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T02:14:30+00:00"
+},
+{
 "id": "9ffe43da0ee9",
 "t": "NVDA",
 "title": "Jensen Huang Won Over His Wife of 41 Years When He Was Only 17 With 'Do You Want to See My Homework?' and a CEO Promise",
@@ -235,6 +255,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-28T21:14:19+00:00"
+},
+{
+"id": "811a49c8195f",
+"t": "JPM",
+"title": "Is JP Morgan Chase & Company Stock Underperforming the S&P 500?",
+"url": "https://www.barchart.com/story/news/9045410/is-jp-morgan-chase-company-stock-underperforming-the-s-p-500",
+"pub": "2026-11-28T19:20:11+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T02:14:30+00:00"
 },
 {
 "id": "a6144ad96b51",
@@ -7989,36 +8019,6 @@
 "seen": "2026-11-27T13:15:35+00:00"
 },
 {
-"id": "8a08a5f098fa",
-"t": "MRVL",
-"title": "MaxLinear's 3.2T Push: Can it Unlock a New Growth Opportunity?",
-"url": "https://finance.yahoo.com/technology/articles/maxlinears-3-2t-push-unlock-124900100.html",
-"pub": "2026-11-27T12:49:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T14:14:40+00:00"
-},
-{
-"id": "f51e2784a8f0",
-"t": "SPCX",
-"title": "Berenberg Just Cut Its AST SpaceMobile Target From $92 to $30",
-"url": "https://www.tikr.com/blog/berenberg-just-cut-its-ast-spacemobile-target-from-92-to-30",
-"pub": "2026-11-27T12:45:49+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T13:15:35+00:00"
-},
-{
-"id": "311f0d27aa68",
-"t": "AMZN",
-"title": "Does Qualcomm Stock Have A Future?",
-"url": "https://www.trefis.com/stock/qcom/articles/629363/does-qualcomm-stock-have-a-future/2026-11-27",
-"pub": "2026-11-27T12:45:29+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T13:15:35+00:00"
-},
-{
 "id": "73d86fad5a12",
 "t": "",
 "title": "Options Show Skepticism in World’s Best Stock Market This Month",
@@ -8297,6 +8297,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-28T20:44:35+00:00"
+},
+{
+"id": "cab7e224b9f8",
+"t": "",
+"title": "Bending Spoons SpA (BSP.O) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1HTUstSWkzWEVvczFpTjhYNW44bUNPWWI5UUtkQmhzLTJLcnRyQW9JNy16Mnl5QjRLNkJfZlFLYXpmZ2pXdjdZZHNIaFFrWXNyc1B6QWhUMHNrU09r?oc=5",
+"pub": "2026-11-28T18:23:36+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T02:14:30+00:00"
 },
 {
 "id": "59964dec8fa9",
@@ -11007,16 +11017,6 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-28T04:14:05+00:00"
-},
-{
-"id": "dc656c53feb0",
-"t": "",
-"title": "InnSuites Hospitality Trust (IHT.N) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBqMnE5N3p2MTNQSURpaV85NjFYeERTQUhqSDRaSzY3cl9xVExyaDQyWVR4R0t3bUpaM05JVG9CR01reTVFcEtJU2lsYmxfdDgwYnVlUWdpMVNuczVrNXozUkJRV1J4Zw?oc=5",
-"pub": "2026-11-27T18:56:52+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T14:44:30+00:00"
 }
 ]
 }
