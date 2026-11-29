@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-29 17:44",
-"rot": 30,
+"updated_kst": "2026-11-29 18:14",
+"rot": 90,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -8,14 +8,34 @@
 "PR Newswire": "0건",
 "Business Wire": "0건",
 "CNBC": "63건",
-"Bloomberg": "24건",
+"Bloomberg": "20건",
 "WSJ": "60건",
-"Reuters": "24건",
+"Reuters": "100건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "b173cea40fab",
+"t": "MU",
+"title": "Micron Stock Has Fallen About 47% Since June. Here's My Price Target for the End of 2030.",
+"url": "https://www.fool.com/investing/2026/11/29/micron-stock-has-fallen-about-47-since-june-here-s-my-price-target-for-the-end-of-2030/",
+"pub": "2026-11-29T09:07:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T09:14:12+00:00"
+},
+{
+"id": "49617f208b81",
+"t": "MRVL",
+"title": "What To Expect In Markets This Week: MRVL, OKTA, MDB, CRM, AI Earnings, Jobs Report And More",
+"url": "https://stocktwits.com/news-articles/markets/equity/what-to-expect-markets-this-week-nov-29-2026/cNR5bmkR9n1",
+"pub": "2026-11-29T08:41:35+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T09:14:12+00:00"
+},
 {
 "id": "31229d2c8635",
 "t": "NVDA",
@@ -225,6 +245,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-29T05:06:01+00:00"
+},
+{
+"id": "3bdd82e3bf7b",
+"t": "MU",
+"title": "Nvidia “Cannot Survive in Its Current Form,” Warns Leopold Aschenbrenner. Rising Component Costs Are His Reason",
+"url": "https://www.tikr.com/blog/nvidia-cannot-survive-in-its-current-form-warns-leopold-aschenbrenner-rising-component-costs-are-his-reason",
+"pub": "2026-11-29T04:11:36+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T09:14:12+00:00"
 },
 {
 "id": "85c9511fdd75",
@@ -7989,34 +8019,14 @@
 "seen": "2026-11-27T13:28:07+00:00"
 },
 {
-"id": "e783fdda0d22",
-"t": "CRWD",
-"title": "What Does Zscaler (ZS) Joining A $43.9 Billion Deal Mean For Investors?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/does-zscaler-zs-joining-43-130941963.html",
-"pub": "2026-11-27T13:09:41+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T13:28:07+00:00"
-},
-{
-"id": "a9a40e6e0d23",
-"t": "RGTI",
-"title": "Rigetti Computing (RGTI) Lands CHIPS Act Backing, Is The Stock Cheap?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/rigetti-computing-rgti-lands-chips-130920866.html",
-"pub": "2026-11-27T13:09:20+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T13:28:07+00:00"
-},
-{
-"id": "e173406e4ad5",
-"t": "ORCL",
-"title": "Advanced Micro Devices (AMD) After AI Data Center Wins Looks Cheap Or Already Priced In",
-"url": "https://finance.yahoo.com/markets/stocks/articles/advanced-micro-devices-amd-ai-130859777.html",
-"pub": "2026-11-27T13:08:59+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T13:28:07+00:00"
+"id": "db4473e87525",
+"t": "",
+"title": "TILK.INx - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxORFg3dm9VSk0wNzM4MmZQbUpUUnlPYU5RVEk5M1RDM25SVzZzNTNuM1dSNWxCbHFyRml5bHBWN1ZReEVlS2c4R1dIaE13YnotQXpVMWtxS1phdVF4UTNJOVF3eGVnYzZpeUZrVVZZTHNCMTB0U1VlQW9CTWUzNEhHOTdvdnhkeFJPYlE?oc=5",
+"pub": "2026-11-29T06:54:19+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T09:14:12+00:00"
 },
 {
 "id": "4ac79fe63233",
@@ -8027,6 +8037,26 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-11-29T07:14:37+00:00"
+},
+{
+"id": "58ea7eb42232",
+"t": "",
+"title": "State Street SPDR S&P Leveraged Loan ETF (LVLN.N) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1UVzdjSWN4RjBLWUdfNU93WGx1NWRuX3Bfb2F3cVdwS3VHTFpsVkRUY1J3dU5mWUtJMXRiTDNwUWtQUzI3YTFkeDI1dnlyTGQtS1RKd1BpT3Y?oc=5",
+"pub": "2026-11-29T06:02:28+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T09:14:12+00:00"
+},
+{
+"id": "d5eb3914d463",
+"t": "",
+"title": "MYID.V - Reuters",
+"url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPdWNxeHExY3R5ZjhucGhLT0N0Rkx2WHRTODRFWmJXR0I0WTRvTDczOGFOeE5jVVNmbFJMdnlBMkVxQ05yaHVyUkhWMXpHNlgyUkhXNjNBaXZKWVFfYk80Sk56MEJjZTJsSldyMGpYNFJXWkxhVzBTLUFpQmZ6OGFTam9WN04?oc=5",
+"pub": "2026-11-29T05:54:51+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T09:14:12+00:00"
 },
 {
 "id": "7349624d7528",
@@ -8129,6 +8159,16 @@
 "seen": "2026-11-29T05:14:04+00:00"
 },
 {
+"id": "0c83e17e8b70",
+"t": "",
+"title": "Eason Technology Ltd (DXF.P) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBSOGQtdVV1MHlGdHhoWDB3MjVNaFdZMFNYNFA1d2tTWElBRkV6YjFRczk3Ym5uOGJnWUNBMkhNcF9tWURtMUpNZkI4NDNlc1pqbHB2Q1VOejBmRE1PNTlWa1BWUXUxdw?oc=5",
+"pub": "2026-11-29T03:25:42+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T09:14:12+00:00"
+},
+{
 "id": "609cee925e28",
 "t": "",
 "title": "O367AO.T - | Stock Price & Latest News - Reuters",
@@ -8209,6 +8249,16 @@
 "seen": "2026-11-29T06:08:05+00:00"
 },
 {
+"id": "2b47aa7b385d",
+"t": "",
+"title": "601009.SSh - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPRDVLTnR5eXpBOFhlWV9fVFBEYUFSMUN5cWZUaTZGWTNLR0Y2VE82Wmgza3U1eG5DZTZUeGdGVmdvbEhyaUZYUFYwNThLc1A5V3hxSXJTTzZyc3g5UGlQVENnRWlIMFkwdVhaSG80dERNRTlXOHlhSTZTUTBXdTNOUg?oc=5",
+"pub": "2026-11-29T01:56:59+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T09:14:12+00:00"
+},
+{
 "id": "476cdb0ccecd",
 "t": "",
 "title": "TTKHol.M3 - | Stock Price & Latest News - Reuters",
@@ -8259,6 +8309,16 @@
 "seen": "2026-11-29T04:44:44+00:00"
 },
 {
+"id": "b22c075b5d23",
+"t": "",
+"title": "069540.KQ - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQR29OUjI0U2lwUXRPUlZTV19hRVFUT3ZzdkFTd3dwdWF5c2pReTFmYmNiSTN4Q2ZJcHBFTHZtWHRJdWhQMTNtdGNGWWc3cnhJVG5uaDBpSk5INERZV2xhOUtLNTFhcXFtVmVFdUR0clU2eEJ1QmRQa0VwajRPNWhkUUNkX2d3Yk83QzhqeHFHejNaTjA?oc=5",
+"pub": "2026-11-29T01:21:16+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T09:14:12+00:00"
+},
+{
 "id": "eba9a9b6e764",
 "t": "",
 "title": "192A.ODX - | Stock Price & Latest News - Reuters",
@@ -8277,6 +8337,26 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-11-29T01:14:51+00:00"
+},
+{
+"id": "d441450c7f8b",
+"t": "",
+"title": "Quantgate Systems Inc (QGSI.PK) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1JSDNzaURHNW42RjBnNXdNYklMZUxFS2R5b19nOUJ0azhZZ3ZDMmxPSUZCNDRzUHdNd1FHUnBtZ0RRZUNfV3R0WWs3VktLYmNQWkE3c2Y4S1BKVTFlOVQ4bnViUzhIcGhETlI3Rw?oc=5",
+"pub": "2026-11-29T00:58:51+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T09:14:12+00:00"
+},
+{
+"id": "d4ad8e09c673",
+"t": "",
+"title": "NSHKF.PK - Reuters",
+"url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPSERQcVRRd25ZSzFvV0xTZjJCMkhjVmJIcmpoVDROVDd0QndCSU04LWR0bnkzMVYtal9yMWNvX25PTHlfejljd3hkLWhzcC10UUhlSkx5dG9lU2N2dnZmWFk4MkZRNW5wemNBOFhHMVkyaFhvVG1BalZacjl2NDNYUkwwS09LUzdyUFozMjFJMWZpUQ?oc=5",
+"pub": "2026-11-29T00:49:30+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T09:14:12+00:00"
 },
 {
 "id": "4834703cfdab",
@@ -9227,6 +9307,16 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-11-28T15:14:27+00:00"
+},
+{
+"id": "101764ceb245",
+"t": "",
+"title": "State Street SPDR S&P Transportation ETF (XTN) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5oOVA1cTlHT1JQLVo4OTdFNE9fNlVnNzlWbkdHcGlVU2JMUVU5ZUNfb1F2VldFNUNtZTU0aFU1ZGpSUmNFVEZ1NUtBeVlHTDc1eVZKckdmTXhVS3FNNGFzeHdyY2xpazQ?oc=5",
+"pub": "2026-11-28T14:36:47+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T09:14:12+00:00"
 },
 {
 "id": "7bd100b83021",
@@ -10927,96 +11017,6 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-28T12:15:24+00:00"
-},
-{
-"id": "260677400356",
-"t": "",
-"title": "HARta.AX - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQUUtkZHlsTklfc3pFMlhickk3U0w0T01fR1BCbkNaNFNkNnJ4SlB6U19qNm9LZS1SVFRwSG5NYkNTT19Wb0lIMjdyWXZnYUhLN21EclJjSDVDb3ZabDNnckJPLVN6Q2JlS29ITjk1bTlYaXdPcHc4VTVXNVJFMTFtSUFXSk5DWjg?oc=5",
-"pub": "2026-11-28T00:58:31+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T21:27:37+00:00"
-},
-{
-"id": "253b259f4b1e",
-"t": "",
-"title": "JBLU.MU - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE0wUjdXTnNRYzhBaHV6RmlyWmVjZ3R1aW10X0FBbzZJUExmQkliRHlKR2lCSDVyU09ibGxTejNyTkJIdzhYSHdIYy10a1BpVkFYTTNfN0cwWmJGQkYzVW9MamRiaS0tMWhRenFWRy1ha1Q?oc=5",
-"pub": "2026-11-28T00:57:56+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T05:44:27+00:00"
-},
-{
-"id": "f1d4ac8f50f7",
-"t": "",
-"title": "Recharge Metals Ltd (REC.AX) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1sNW1yYWR4RGFFTUNZbHZ1SktKQ0lBWllGTHByeWtWb3c3dmFueGNldnhBaUtSbF9vMnZUY3lvM3JGOWJsNy1QUE5IT21jZEFCSmpRb3B0OE03bTZiZ1lIX1JESjI5NzBKU3Z3?oc=5",
-"pub": "2026-11-28T00:56:17+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T16:14:24+00:00"
-},
-{
-"id": "feb7f0668deb",
-"t": "",
-"title": "CVALF.PQ - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE95Zi1XdDd0LTVJOHhXTThqcmRIOUU0eG1zMVFybDVfMHdzZ2FLSGpVN1lQeWZxa18tY0VBUGxQUE9Yc2pPU3U2MkZmQVVfQnFseWViOU1jM0VKSWQ0VERrNFFwMk5IbXhBNGo4LTN6VXd2MjRZajlscw?oc=5",
-"pub": "2026-11-28T00:52:43+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T11:14:21+00:00"
-},
-{
-"id": "c1fb61835cb7",
-"t": "",
-"title": "SSE STAR SEMICONDUCTOR MATERIAL IDX (.CSI950125) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5STG9FYUpYbkVLS283TG43TUV1T3lycTk0anpfMGdxSl9JOUxqcU9ZQkpSTDVDdTBsWlltb3pWWTVScVY2VUxHVjBwSDNTX0dFWC1heXpRM0hydlVwOXNOMkFzM29KY0Yw?oc=5",
-"pub": "2026-11-28T00:24:15+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T01:44:42+00:00"
-},
-{
-"id": "7ff0219b65a1",
-"t": "",
-"title": "Sawang Export PCL (SAWANG_n.BK) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxORmdRbXRZdUFkZV92VFRXV3M2MDM4cXZGUTBxd1NJVEdjWG5OMWM4eTI4SmhoSmtEUUVxT3JyVzg5OWhiRmZRZHNfRVVuYVlyUHZwbmFTNWhmWVVSam9lSFlza1lVeXRPY2RYejFwWjg1X3QzR2RaREtKSXExUXBxVUJFYWVjQQ?oc=5",
-"pub": "2026-11-28T00:23:59+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T08:44:41+00:00"
-},
-{
-"id": "37f3dc8347cc",
-"t": "",
-"title": "Close Brothers Group PLC (CBRO.D) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1CaXMxYmp0X2ROQzVoMnN5bVlPTFZEeXQta0FEU19kQXU3MFB4Nm1CaDJQSS1PUjJ1b1RoOVNIemRKSDhGYUowZVA5VkxoaWlxWDBIM0diVFBxSkZFbzRKVkhGVVM5cWJyVHpMVg?oc=5",
-"pub": "2026-11-28T00:18:24+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T02:14:55+00:00"
-},
-{
-"id": "33924f5dc9b5",
-"t": "",
-"title": "JPMorgan Plans a Private Club for Well-Heeled Clients in a 1930s Branch",
-"url": "https://www.wsj.com/finance/banking/jpmorgan-plans-a-private-club-for-well-heeled-clients-in-a-1930s-branch-c609a03c",
-"pub": "2026-11-28T00:00:00+00:00",
-"src": "WSJ",
-"kind": "market",
-"seen": "2026-11-28T00:14:13+00:00"
-},
-{
-"id": "fd7f9c995600",
-"t": "",
-"title": "Citigroup’s $35 Billion Bookkeeping Snafu Sparks Shake-Up in Upper Ranks",
-"url": "https://www.wsj.com/finance/banking/citigroups-35-billion-bookkeeping-snafu-sparks-shake-up-in-upper-ranks-71d8afe9",
-"pub": "2026-11-28T00:00:00+00:00",
-"src": "WSJ",
-"kind": "market",
-"seen": "2026-11-28T00:14:13+00:00"
 }
 ]
 }
