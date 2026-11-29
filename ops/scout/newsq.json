@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-29 09:14",
-"rot": 141,
+"updated_kst": "2026-11-29 09:44",
+"rot": 22,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,32 @@
 "CNBC": "63건",
 "Bloomberg": "20건",
 "WSJ": "60건",
-"Reuters": "100건",
+"Reuters": "23건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "fb71a00c2c79",
+"t": "NVDA",
+"title": "A Bear Market Is Coming Eventually. Warren Buffett Says This Is the Smartest Move Investors Can Make Right Now.",
+"url": "https://www.fool.com/investing/2026/11/28/a-bear-market-is-coming-eventually-warren-buffett-says-this-is-the-smartest-move-investors-can-make-right-now/",
+"pub": "2026-11-29T00:20:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T00:44:39+00:00"
+},
+{
+"id": "7172565f3b52",
+"t": "NVDA",
+"title": "Nvidia Is Headed for Its Worst Month Since April 2022. History Says What the Stock Usually Did Next.",
+"url": "https://www.fool.com/investing/2026/11/28/nvidia-is-headed-for-its-worst-month-since-april-2022-history-says-what-the-stock-usually-did-next/",
+"pub": "2026-11-29T00:07:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T00:44:39+00:00"
+},
 {
 "id": "c056b22b211f",
 "t": "NVDA",
@@ -75,6 +95,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-28T21:14:19+00:00"
+},
+{
+"id": "bfc5b4467490",
+"t": "ADM",
+"title": "How Many Shares of Archer-Daniels-Midland or Tyson Foods Pay $1,000 a Month in Dividends?",
+"url": "https://www.tikr.com/blog/how-many-shares-of-archer-daniels-midland-or-tyson-foods-pay-1000-a-month-in-dividends",
+"pub": "2026-11-28T20:20:16+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T00:44:39+00:00"
 },
 {
 "id": "0826ac4739ba",
@@ -195,6 +225,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-28T18:44:37+00:00"
+},
+{
+"id": "4b12a28344b6",
+"t": "MU",
+"title": "Billionaire-Led Hedge Funds Kept Gobbling Up Micron Stock in Q3",
+"url": "https://www.barchart.com/story/news/9045230/billionaire-led-hedge-funds-kept-gobbling-up-micron-stock-in-q3",
+"pub": "2026-11-28T18:30:03+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T00:44:39+00:00"
 },
 {
 "id": "1716c4c66430",
@@ -1025,6 +1065,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-28T14:24:45+00:00"
+},
+{
+"id": "3c9d7754e4cc",
+"t": "GOOGL",
+"title": "Investors Ignored This Little-Known AI Stock’s $200 Million Anthropic Deal Last Year. Now That Anthropic Is Worth Over $1 Trillion, It Could Pay Off Big.",
+"url": "https://www.barchart.com/story/news/9043750/investors-ignored-this-little-known-ai-stocks-200-million-anthropic-deal-last-year-now-that-anthropic-is-worth-over-1-trillion-it-could-pay-off-big",
+"pub": "2026-11-28T14:00:03+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T00:44:39+00:00"
 },
 {
 "id": "6218d04672ae",
@@ -7967,56 +8017,6 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-27T13:15:35+00:00"
-},
-{
-"id": "5afd6211ef1b",
-"t": "NVDA",
-"title": "Premarket movers: AI stocks rebound, Vertex slides on FDA review",
-"url": "https://finance.yahoo.com/markets/stocks/articles/premarket-movers-ai-stocks-rebound-123708136.html",
-"pub": "2026-11-27T12:37:08+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T13:15:35+00:00"
-},
-{
-"id": "b131f63fee67",
-"t": "GOOGL",
-"title": "Tech Sell-Off: 1 Unstoppable Stock-Split Stock to Buy Before It Joins Nvidia, Alphabet, Microsoft, and Apple in the $3 Trillion Club",
-"url": "https://www.fool.com/investing/2026/11/27/tech-sell-off-1-unstoppable-stock-split-stock-buy-before-joins-nvidia-alphabet-microsoft-apple-usd3-trillion-club/",
-"pub": "2026-11-27T12:37:02+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T13:15:35+00:00"
-},
-{
-"id": "0f19b70b50cc",
-"t": "CSCO",
-"title": "UI's Enterprise Technology Sales Surge: Can UniFi Momentum Sustain?",
-"url": "https://finance.yahoo.com/technology/articles/uis-enterprise-technology-sales-surge-123700524.html",
-"pub": "2026-11-27T12:37:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T14:14:40+00:00"
-},
-{
-"id": "68ae5bc72c6a",
-"t": "FDX",
-"title": "Are Wall Street Analysts Predicting FedEx Freight Stock Will Climb or Sink?",
-"url": "https://www.barchart.com/story/news/9031342/are-wall-street-analysts-predicting-fedex-freight-stock-will-climb-or-sink",
-"pub": "2026-11-27T12:36:08+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T19:44:43+00:00"
-},
-{
-"id": "5eab0f8eec40",
-"t": "NVDA",
-"title": "3 Stocks I'd Love to Buy at Black Friday Sale Prices",
-"url": "https://www.fool.com/investing/2026/11/27/3-stocks-i-d-love-to-buy-at-black-friday-sale-prices/",
-"pub": "2026-11-27T12:35:02+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T12:44:24+00:00"
 },
 {
 "id": "3aec32d3c102",
