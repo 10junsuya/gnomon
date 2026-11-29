@@ -1,16 +1,16 @@
 {
-"updated_kst": "2026-11-30 00:14",
-"rot": 96,
+"updated_kst": "2026-11-30 00:18",
+"rot": 156,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
-"Yahoo Finance": "120종목 확인 · 실패 0",
+"Yahoo Finance": "119종목 확인 · 실패 1",
 "GlobeNewswire": "실패 HTTPError",
 "PR Newswire": "0건",
 "Business Wire": "0건",
 "CNBC": "63건",
 "Bloomberg": "23건",
 "WSJ": "60건",
-"Reuters": "19건",
+"Reuters": "100건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
@@ -45,6 +45,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-29T15:14:04+00:00"
+},
+{
+"id": "df0277689311",
+"t": "COST",
+"title": "Costco Stock Could Deliver Another Strong Year for Shareholders",
+"url": "https://247wallst.com/investing/2026/11/29/costco-stock-could-deliver-another-strong-year-for-shareholders/",
+"pub": "2026-11-29T14:43:42+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T15:18:46+00:00"
 },
 {
 "id": "6749cc32a97e",
@@ -8009,16 +8019,6 @@
 "seen": "2026-11-27T14:44:45+00:00"
 },
 {
-"id": "5a18dae675c6",
-"t": "FPS",
-"title": "FPS vs. MXL: Which Stock Can Gain More From the AI Buildout?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/fps-vs-mxl-stock-gain-143100935.html",
-"pub": "2026-11-27T14:31:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T15:44:21+00:00"
-},
-{
 "id": "217f84b3476d",
 "t": "",
 "title": "Baked by Melissa Expands Beyond the Bakery",
@@ -8129,6 +8129,26 @@
 "seen": "2026-11-29T12:24:47+00:00"
 },
 {
+"id": "9ab8276e341d",
+"t": "",
+"title": "VGLss.AX - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPMkVibjlPQ1lveGlZRTZZU1RucklWaGxVUUlKTDl3cnNwWmtZcmZZTFlNYTNVbkxiQUIwelVmOHZJWnptVDctZFd2VzJHdHVNa215TjE5NUl6M05fV0FwdzBoYU9FYWFwRlRtVjlhZkhCb0VuR25FTHpiUWt2TUhtY21ySFM4UFk?oc=5",
+"pub": "2026-11-29T11:28:20+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T15:18:46+00:00"
+},
+{
+"id": "69e2063549af",
+"t": "",
+"title": "TW0006176001.TWEA%5EA22 - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQbDh4OGp1ZGN0cEw1aV9EM3ExVzNERl9rX3owNnhxUFdxWXZSdDZnejk0dE41V0MwTGhJQ3MwV0RLQ3BaVm1Wd2d4bHhkQzVkaFAzcXpPem9lc0ZXRE1PY0x6NWF6b1F3dG9fRVg1SHVCZlMtZS13YWt4VUw1X1dkRHFVX0JCcmlhUDhVTjQxQVI?oc=5",
+"pub": "2026-11-29T11:27:40+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T15:18:46+00:00"
+},
+{
 "id": "6f270d3514ef",
 "t": "",
 "title": "State Street SPDR Portfolio Emerging Markets ETF (SPEM.N) | Stock Price & Latest News - Reuters",
@@ -8229,6 +8249,26 @@
 "seen": "2026-11-29T13:44:31+00:00"
 },
 {
+"id": "fff963bc655b",
+"t": "",
+"title": "016920bl.KQ - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNSldYTXJqZG1scmpWbWpoQzZ5dEYzN3lOclVkeTNfYXIxQ1R1dmNCR09uMmdtOHBtSnRsdGR2cFNsQU9zQl9fRjRMeHZ1emsyblVWdHkyR0dPS3VpZGxDc1VmcTN2bmZDZGlJTUZtMmw3VVRPU0dkM2s0MXBsVU5OZURB?oc=5",
+"pub": "2026-11-29T10:22:16+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T15:18:46+00:00"
+},
+{
+"id": "ce9eee961a5c",
+"t": "",
+"title": "BSSOF.PK%5EB18 - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1DdG50ZWtKbWZLUE84cFEtY216dXRDUlZ1Y0FmNGo3Nks4RTlQY2ZVR2xqR1BSTFBSRTRjaEEzejJ5ejNqR3VOQ2NjbUpVV3I4X3JaUUJ2dzFnLWc1c1ZvWWhJYlN6dm1WZk4zc3RuWjh0Ykg3Wml2dQ?oc=5",
+"pub": "2026-11-29T09:58:26+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T15:18:46+00:00"
+},
+{
 "id": "d2fd6db88665",
 "t": "",
 "title": "0765ta.HZ - | Stock Price & Latest News - Reuters",
@@ -8317,6 +8357,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-29T10:44:26+00:00"
+},
+{
+"id": "c2ef226c97ad",
+"t": "",
+"title": "Gase Energy Inc (GASE.PK) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE84bDd4REdoUG5XYXhCWWZtcTBRX1E0V0ZHTU55eEktazV1X2ZELWhiRVN0dHdkZnZDaHp5OHRYZVdnRFBjYzh3VGo4am1hV3ZRck5WeXp5bWdEZHplUmo1YS1acDhwbXhpVldXZmtiNA?oc=5",
+"pub": "2026-11-29T07:27:30+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T15:18:46+00:00"
 },
 {
 "id": "8fb9d4d26cd8",
@@ -8417,6 +8467,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-29T12:14:36+00:00"
+},
+{
+"id": "4d363dfc7518",
+"t": "",
+"title": "Krung Thai Bank PCL (BABA80x.BK) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBjVE10VU9rVEx3Y2FJMEhuRzdJUFlheVhyeG9qaVlsbmJudmRKbUdVZWJ6ZVNaMmlSbWlrdlYyMjdTcUF5aFlUdnNQTHlFeHJjYm1QU3hhT2J5aFhGME93UkpvX0owX0ducG5hb2p5NXM?oc=5",
+"pub": "2026-11-29T05:23:39+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T15:18:46+00:00"
 },
 {
 "id": "b3a50d6ba351",
@@ -10957,66 +11017,6 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-28T10:14:02+00:00"
-},
-{
-"id": "29c89406293d",
-"t": "",
-"title": "Springvest (SPRING.HE) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBuNlhFWnRBd1BkX2VLQmNxLVRwckZNZWlkeG1zaUNnaXk5a0MzSmJSNml3VFVkV1RKbVlzOWluOXdYbUI4S2RKeXAxbVFkYTV4cVBQVWl4ZF9uQ3ZWMXFVaA?oc=5",
-"pub": "2026-11-28T06:35:18+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T09:14:13+00:00"
-},
-{
-"id": "a19c9090b2c3",
-"t": "",
-"title": "First Trust Financials AlphaDEX Fund (FXO.N) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1nZWVQbGpYelFqU0lkazh4endtanJYNTJHMUoweF81YjVoWUprQng0dkJkTGkwNy1iVXkxd0tUajZ1Y2FMRzFNYlF3OUV6dUpiQnhMV1oyOA?oc=5",
-"pub": "2026-11-28T06:31:18+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T08:26:14+00:00"
-},
-{
-"id": "a95193c368ef",
-"t": "",
-"title": "Horizon Small/Mid Cap Core Equity ETF (SMOX.N) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBMTktScnVaZjhCWnlqSkc5bm5ySDB2SXRyVU40enB1bmV6QXd4WFMxYVJId1pOeGZMa3l5RVBaSzdsOTdqT1BIanpEQW0zNjJ6Wnhta1BsSjM?oc=5",
-"pub": "2026-11-28T06:09:52+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T08:44:41+00:00"
-},
-{
-"id": "89a758bd0c0f",
-"t": "",
-"title": "Saudi Arabia shifts Vision 2030 spending amid economic and security pressure",
-"url": "https://www.cnbc.com/2026/11/28/saudi-arabia-vision-2030-spending.html",
-"pub": "2026-11-28T06:00:01+00:00",
-"src": "CNBC",
-"kind": "market",
-"seen": "2026-11-28T06:14:56+00:00"
-},
-{
-"id": "d5dd681bbfae",
-"t": "",
-"title": "Fevertree Drinks PLC (FEVR.L) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBYT3d4YzZvUXdhdVBucUtqeWs0NHRIOVFzTEVaaXZvZVNpX0tSQThwZVVucEgxUVhLa2oyVHJhVFlLbTFzYzc0elppQ29CY2Y1M0FzOVRSZHRXY05BTlV0ekx0TGFNZWZTUl9V?oc=5",
-"pub": "2026-11-28T05:47:31+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T07:44:35+00:00"
-},
-{
-"id": "23c2bee29ed5",
-"t": "",
-"title": "Token Corp (TKNCF.PK) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFB4emtyWUF0a25SU0xpc3RJRFdoTy1aWnBkeVVob2ZjNnJaVjVVZzRfbTcwQnFBbkRCX0lSSHJTMldQVGY3T2lFeGhETUNqYUoxXzN3QmpfSVZIQnV1ejZZMw?oc=5",
-"pub": "2026-11-28T05:42:05+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T13:14:06+00:00"
 }
 ]
 }
