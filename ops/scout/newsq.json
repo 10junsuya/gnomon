@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-29 21:14",
-"rot": 93,
+"updated_kst": "2026-11-29 21:24",
+"rot": 153,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -8,14 +8,24 @@
 "PR Newswire": "0건",
 "Business Wire": "0건",
 "CNBC": "63건",
-"Bloomberg": "19건",
+"Bloomberg": "20건",
 "WSJ": "60건",
-"Reuters": "100건",
+"Reuters": "22건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "03bd7f45010a",
+"t": "COHR",
+"title": "Marvell’s Worst November Since 2000 Is Lumentum’s Problem. Here’s the Number That Matters",
+"url": "https://www.tikr.com/blog/marvells-worst-november-since-2000-is-lumentums-problem-heres-the-number-that-matters",
+"pub": "2026-11-29T12:06:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T12:24:47+00:00"
+},
 {
 "id": "02f2d94e14d6",
 "t": "NVDA",
@@ -65,6 +75,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-29T12:14:36+00:00"
+},
+{
+"id": "616a8e383b36",
+"t": "SPCX",
+"title": "Robinhood Is the Real Winner in Musk’s SpaceX Share Gift to “Tens of Millions” of Kids",
+"url": "https://www.tikr.com/blog/robinhood-is-the-real-winner-in-musks-spacex-share-gift-to-tens-of-millions-of-kids",
+"pub": "2026-11-29T11:26:57+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T12:24:47+00:00"
 },
 {
 "id": "a74217d541b6",
@@ -155,6 +175,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-29T11:14:29+00:00"
+},
+{
+"id": "efe7865bb40e",
+"t": "BABA",
+"title": "China’s Bargain Stores Are Getting Into Groceries. 2 Surprising Stocks to Play.",
+"url": "https://finance.yahoo.com/m/f350ea2c-dcc0-3c3d-9b37-1e34a27d4f2e/china%E2%80%99s-bargain-stores-are.html",
+"pub": "2026-11-29T11:00:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T12:24:47+00:00"
 },
 {
 "id": "711a64b9cac1",
@@ -905,6 +935,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-28T22:14:28+00:00"
+},
+{
+"id": "a67ebc909506",
+"t": "TSLA",
+"title": "Rivian Soars 18% in a Week, Tesla Up 16%, as Tech Rebounds. Autonomy & AI Day Is Next",
+"url": "https://www.tikr.com/blog/rivian-soars-18-in-a-week-tesla-up-16-as-tech-rebounds-autonomy-ai-day-is-next",
+"pub": "2026-11-28T20:46:49+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T12:24:47+00:00"
 },
 {
 "id": "a60643c1aa19",
@@ -7979,44 +8019,14 @@
 "seen": "2026-11-27T14:44:45+00:00"
 },
 {
-"id": "7033a116ec67",
-"t": "TXN",
-"title": "Best Momentum Stocks to Buy for November 27th",
-"url": "https://finance.yahoo.com/markets/stocks/articles/best-momentum-stocks-buy-november-140000138.html",
-"pub": "2026-11-27T14:00:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T15:40:28+00:00"
-},
-{
-"id": "b18c12b3711d",
-"t": "MU",
-"title": "SanDisk Jumps 10% as Investors Return to Beaten-Down Memory Stocks; Micron and SK Hynix Rise 6% Despite TrendForce DRAM Warning",
-"url": "https://247wallst.com/investing/2026/11/27/sandisk-jumps-10-as-investors-return-to-beaten-down-memory-stocks-micron-and-sk-hynix-rise-6-despite-trendforce-dram-warning/",
-"pub": "2026-11-27T13:58:40+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T14:14:40+00:00"
-},
-{
-"id": "c71a2d5ec801",
-"t": "META",
-"title": "New Study Shows AI Agent Traffic to Soar During Cyber Week: NYSE Content Update",
-"url": "https://finance.yahoo.com/technology/ai/articles/study-shows-ai-agent-traffic-135500519.html",
-"pub": "2026-11-27T13:55:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T14:14:40+00:00"
-},
-{
-"id": "1118de5606c6",
-"t": "SPCX",
-"title": "SpaceX Wants AI Data Centers in Space. What Happens if They Go Bankrupt?",
-"url": "https://www.benzinga.com/markets/prediction-markets/26/11/63669138/spacex-orbital-data-center-bankruptcy",
-"pub": "2026-11-27T13:54:16+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T14:14:40+00:00"
+"id": "f0040ea58464",
+"t": "",
+"title": "Turkey Says Local Lira Demand Holds Firm as Reserves Decline: AA",
+"url": "https://www.bloomberg.com/news/articles/2026-11-29/turkey-says-local-lira-demand-holds-firm-as-reserves-decline-aa",
+"pub": "2026-11-29T11:33:10+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-29T12:24:47+00:00"
 },
 {
 "id": "3f450c1793ee",
@@ -11007,16 +11017,6 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-28T11:14:21+00:00"
-},
-{
-"id": "4298ecfefcc9",
-"t": "",
-"title": "TMEN.PK - Reuters",
-"url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1SQ2p5UEhQSVdMMW1pRUZZb2tWa05Pa1FQZlhDN0VrNGhEYVZQNUpZazZlUGMzcDFCclRYdUl1VGptZll4NmdEQzV5ajNYczAtZ2xTWHhCbUNFOW5TVkZCVmtDYnhvc3AyTHZWbEREbnB3RnpRelFtbg?oc=5",
-"pub": "2026-11-28T03:29:26+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T08:44:41+00:00"
 }
 ]
 }
