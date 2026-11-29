@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-30 04:14",
-"rot": 160,
+"updated_kst": "2026-11-30 04:44",
+"rot": 41,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,122 @@
 "CNBC": "63건",
 "Bloomberg": "23건",
 "WSJ": "60건",
-"Reuters": "100건",
+"Reuters": "24건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "1ab6655fdd85",
+"t": "NVDA",
+"title": "Nvidia Is Back Near $150. Here’s What $1,000 Could Be Worth in 5 Years, and the Price I’d Pay to Buy More.",
+"url": "https://www.fool.com/investing/2026/11/29/nvidia-is-back-near-usd150-here-s-what-usd1-000-could-be-worth-in-5-years-and-the-price-i-d-pay-to-buy-more/",
+"pub": "2026-11-29T19:35:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T19:44:36+00:00"
+},
+{
+"id": "bf3eec4353db",
+"t": "NVDA",
+"title": "The Stock Market Just Did Something For Only the Second Time This Century, and History Is Clear on What Happens Next",
+"url": "https://www.fool.com/investing/2026/11/29/stock-market-did-something-second-time-century-history-what-happens-next/",
+"pub": "2026-11-29T19:35:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T19:44:36+00:00"
+},
+{
+"id": "2ea36f325243",
+"t": "TXN",
+"title": "How Much a $500,000 Dividend Growth Portfolio Pays Now, and What It Could Pay in 10 Years",
+"url": "https://247wallst.com/personal-finance/2026/11/29/how-much-a-500000-dividend-growth-portfolio-pays-now-and-what-it-could-pay-in-10-years/",
+"pub": "2026-11-29T19:33:14+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T19:44:36+00:00"
+},
+{
+"id": "d1a577d5b007",
+"t": "NVDA",
+"title": "Why Airbnb Has Been Such a Disappointment the Past 5 Years",
+"url": "https://www.fool.com/investing/2026/11/29/why-airbnb-has-been-such-a-disappointment-the-past-5-years/",
+"pub": "2026-11-29T19:26:43+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T19:44:36+00:00"
+},
+{
+"id": "c5fb882a773e",
+"t": "SPCX",
+"title": "SpaceX’s AI Unit Brought In More Revenue Than Starlink Last Quarter",
+"url": "https://www.fool.com/investing/2026/11/29/spacex-s-ai-unit-brought-in-more-revenue-than-starlink-last-quarter/",
+"pub": "2026-11-29T19:20:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T19:44:36+00:00"
+},
+{
+"id": "9f161d291a27",
+"t": "AMZN",
+"title": "Billionaire Stephen Mandel’s Lone Pine Opened a $1.39 Billion Amazon Stake That Ranks as Its Largest",
+"url": "https://247wallst.com/investing/2026/11/29/billionaire-stephen-mandels-lone-pine-opened-a-1-39-billion-amazon-stake-that-ranks-as-its-largest/",
+"pub": "2026-11-29T19:18:24+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T19:44:36+00:00"
+},
+{
+"id": "51a11054eabe",
+"t": "PG",
+"title": "Here’s How Much You Need in Dividend Stocks to Cover $5,000 or $10,000 in Annual Property Taxes",
+"url": "https://247wallst.com/investing/2026/11/29/heres-how-much-you-need-in-dividend-stocks-to-cover-5000-or-10000-in-annual-property-taxes/",
+"pub": "2026-11-29T19:17:24+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T19:44:36+00:00"
+},
+{
+"id": "c842e02613b3",
+"t": "GOOGL",
+"title": "Apple, Microsoft, and Google share their best Cyber Monday deals",
+"url": "https://www.thestreet.com/retail/apple-microsoft-and-google-share-their-best-cyber-monday-deals",
+"pub": "2026-11-29T19:17:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T19:44:36+00:00"
+},
+{
+"id": "00734616486d",
+"t": "TSLA",
+"title": "Dow Jones Futures: Does Market Rally Have Legs? Nvidia CEO Jensen Huang Heads To Congress.",
+"url": "https://finance.yahoo.com/m/5b917298-e5b5-3d87-b1fa-f7cad345af64/dow-jones-futures%3A-does.html",
+"pub": "2026-11-29T19:13:56+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T19:44:36+00:00"
+},
+{
+"id": "715ad9f3103f",
+"t": "MSFT",
+"title": "Which strategies performed best and worst in Q3 2026?",
+"url": "https://finance.yahoo.com/markets/stocks/articles/strategies-performed-best-worst-q3-191141931.html",
+"pub": "2026-11-29T19:11:41+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T19:44:36+00:00"
+},
+{
+"id": "afa6cd7379a0",
+"t": "SMR",
+"title": "3 Top Nuclear Stocks To Watch With Up To 68% Revenue Growth",
+"url": "https://finance.yahoo.com/energy/articles/3-top-nuclear-stocks-watch-190654168.html",
+"pub": "2026-11-29T19:06:54+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T19:44:36+00:00"
+},
 {
 "id": "d41e0b5263ff",
 "t": "GS",
@@ -145,6 +255,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-29T18:44:27+00:00"
+},
+{
+"id": "ecc21a217c46",
+"t": "NVDA",
+"title": "Huang’s Nvidia Comeback Tour Takes Him to a Hostile Congress",
+"url": "https://finance.yahoo.com/technology/ai/articles/huang-nvidia-comeback-tour-takes-180000116.html",
+"pub": "2026-11-29T18:00:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T19:44:36+00:00"
 },
 {
 "id": "2e23d20fbdee",
@@ -7896,126 +8016,6 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-27T16:44:40+00:00"
-},
-{
-"id": "c160e5dfe9b7",
-"t": "VZ",
-"title": "Why Is T-Mobile (TMUS) Up 12.9% Since Last Earnings Report?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/why-t-mobile-tmus-12-153024295.html",
-"pub": "2026-11-27T15:30:24+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T16:49:37+00:00"
-},
-{
-"id": "dc6b8a6d9836",
-"t": "EBAY",
-"title": "Why Is eBay (EBAY) Down 4.7% Since Last Earnings Report?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/why-ebay-ebay-down-4-153024821.html",
-"pub": "2026-11-27T15:30:24+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T17:14:37+00:00"
-},
-{
-"id": "4d6101b5e310",
-"t": "BIIB",
-"title": "Biogen (BIIB) Up 4.7% Since Last Earnings Report: Can It Continue?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/biogen-biib-4-7-since-153021970.html",
-"pub": "2026-11-27T15:30:21+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T16:49:37+00:00"
-},
-{
-"id": "9f3017a43b82",
-"t": "VRT",
-"title": "Vertiv (VRT) Down 29.5% Since Last Earnings Report: Can It Rebound?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/vertiv-vrt-down-29-5-153020649.html",
-"pub": "2026-11-27T15:30:20+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T16:44:40+00:00"
-},
-{
-"id": "516a30d4fa6a",
-"t": "SHOP",
-"title": "EverCommerce (EVCM) Stock Is Up 9.1% Today Without Company News",
-"url": "https://finance.yahoo.com/markets/stocks/articles/evercommerce-evcm-stock-9-1-153018146.html",
-"pub": "2026-11-27T15:30:18+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T15:40:28+00:00"
-},
-{
-"id": "9603e9e4920a",
-"t": "NVDA",
-"title": "BC-Most Active Stocks",
-"url": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153017329.html",
-"pub": "2026-11-27T15:30:17+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T15:44:21+00:00"
-},
-{
-"id": "c85a04b377de",
-"t": "NEE",
-"title": "Why Is OGE Energy (OGE) Up 4.1% Since Last Earnings Report?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/why-oge-energy-oge-4-153017269.html",
-"pub": "2026-11-27T15:30:17+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T16:49:37+00:00"
-},
-{
-"id": "dc1268d4448b",
-"t": "NOW",
-"title": "ServiceNow (NOW) Down 16% Since Last Earnings Report: Can It Rebound?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/servicenow-now-down-16-since-153017193.html",
-"pub": "2026-11-27T15:30:17+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T17:14:37+00:00"
-},
-{
-"id": "4c081e7b2477",
-"t": "NXT",
-"title": "Nextpower (NXT) Down 13.6% Since Last Earnings Report: Can It Rebound?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/nextpower-nxt-down-13-6-153017999.html",
-"pub": "2026-11-27T15:30:17+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T17:14:37+00:00"
-},
-{
-"id": "bdf71c2cf28a",
-"t": "GEV",
-"title": "GE Vernova (GEV) Down 19.5% Since Last Earnings Report: Can It Rebound?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/ge-vernova-gev-down-19-153014406.html",
-"pub": "2026-11-27T15:30:14+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T16:44:40+00:00"
-},
-{
-"id": "6f8ea611213b",
-"t": "GEN",
-"title": "Gen Digital (GEN) Up 7% Since Last Earnings Report: Can It Continue?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/gen-digital-gen-7-since-153014896.html",
-"pub": "2026-11-27T15:30:14+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T16:44:40+00:00"
-},
-{
-"id": "808568804392",
-"t": "FDX",
-"title": "FedEx (FDX) Up 0.3% Since Last Earnings Report: Can It Continue?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/fedex-fdx-0-3-since-153014225.html",
-"pub": "2026-11-27T15:30:14+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T17:14:37+00:00"
 },
 {
 "id": "07a34ee9ba1e",
