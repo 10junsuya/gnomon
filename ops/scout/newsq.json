@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-30 05:44",
-"rot": 42,
+"updated_kst": "2026-11-30 06:14",
+"rot": 102,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,52 @@
 "CNBC": "63건",
 "Bloomberg": "23건",
 "WSJ": "60건",
-"Reuters": "24건",
+"Reuters": "22건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "9ec1f93fd0fa",
+"t": "NVDA",
+"title": "Bitcoin vs Nvidia: $1,000 Invested 3 Years Ago, Which Is Worth More Now?",
+"url": "https://247wallst.com/investing/cryptocurrency/2026/11/29/bitcoin-vs-nvidia-1000-invested-3-years-ago-which-is-worth-more-now/",
+"pub": "2026-11-29T21:07:11+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T21:14:17+00:00"
+},
+{
+"id": "37c8ef3b8bdb",
+"t": "NVDA",
+"title": "The Fed Is All but Guaranteed to Hike Rates in December. Here's the Good News for Investors.",
+"url": "https://www.fool.com/investing/2026/11/29/federal-reserve-guarantee-hike-rates-december-good-news-for-investors/",
+"pub": "2026-11-29T21:05:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T21:14:17+00:00"
+},
+{
+"id": "8b5eac1a5019",
+"t": "NVDA",
+"title": "Starbucks (SBUX) Reported Earnings on Oct. 29. Here's What a $10,000 Investment Could Be Worth by the End of 2027.",
+"url": "https://www.fool.com/investing/2026/11/29/starbucks-sbux-reported-earnings-on-oct-29-heres-w/",
+"pub": "2026-11-29T20:50:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T21:14:17+00:00"
+},
+{
+"id": "6c1fb8def59a",
+"t": "NVDA",
+"title": "Sandisk Just Did Its 8-for-1 Stock Split. Now Is the Time to Buy.",
+"url": "https://www.fool.com/investing/2026/11/29/sandisk-just-did-its-8-for-1-stock-split-now-is-the-time-to-buy/",
+"pub": "2026-11-29T20:39:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T21:14:17+00:00"
+},
 {
 "id": "b2cba4035a4b",
 "t": "SPCX",
@@ -48,6 +88,16 @@
 "seen": "2026-11-29T20:44:14+00:00"
 },
 {
+"id": "3cbc9a8ee6a5",
+"t": "ABT",
+"title": "$175,000 in These 4 Dividend Stocks Could Pay You Every Month of the Year",
+"url": "https://247wallst.com/investing/2026/11/29/175000-in-these-4-dividend-stocks-could-pay-you-every-month-of-the-year/",
+"pub": "2026-11-29T20:17:19+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T21:14:17+00:00"
+},
+{
 "id": "dffff5a03127",
 "t": "CBRS",
 "title": "Cerebras Systems vs. SoundHound AI: Which Artificial Intelligence Stock Is a Better Buy for 2027?",
@@ -66,6 +116,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-29T20:44:14+00:00"
+},
+{
+"id": "e8a1b3e63166",
+"t": "DELL",
+"title": "Shockingly few Americans have claimed $250 in Trump accounts for their kids, Michael Dell says",
+"url": "https://nypost.com/2026/11/29/us-news/shockingly-few-americans-have-claimed-250-in-trump-accounts-for-their-kids-michael-dell-says/",
+"pub": "2026-11-29T20:08:38+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T21:14:17+00:00"
 },
 {
 "id": "8d2b46621371",
@@ -178,6 +238,16 @@
 "seen": "2026-11-29T19:45:40+00:00"
 },
 {
+"id": "73824531c8c5",
+"t": "SPCX",
+"title": "Tesla’s Annual Meeting Is This Week. What Investors Should Know.",
+"url": "https://finance.yahoo.com/m/f0793fab-875a-3e00-adbf-a45dca936278/tesla%E2%80%99s-annual-meeting-is.html",
+"pub": "2026-11-29T19:15:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T21:14:17+00:00"
+},
+{
 "id": "00734616486d",
 "t": "TSLA",
 "title": "Dow Jones Futures: Does Market Rally Have Legs? Nvidia CEO Jensen Huang Heads To Congress.",
@@ -216,6 +286,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-29T19:14:19+00:00"
+},
+{
+"id": "3bb7318d9908",
+"t": "NVDA",
+"title": "Jobs Report, Huang’s Testimony, Salesforce Earnings, and More to Watch This Week",
+"url": "https://finance.yahoo.com/m/49cdfa98-ff1c-364c-a9c2-839dbb49c988/jobs-report%2C-huang%E2%80%99s.html",
+"pub": "2026-11-29T19:00:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T21:14:17+00:00"
 },
 {
 "id": "2b6c18dac08e",
@@ -7937,86 +8017,6 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-27T16:14:06+00:00"
-},
-{
-"id": "897b88c987e2",
-"t": "CME",
-"title": "CBOE Bets on Prediction Markets to Broaden Its Retail Footprint",
-"url": "https://finance.yahoo.com/markets/options/articles/cboe-bets-prediction-markets-broaden-154100641.html",
-"pub": "2026-11-27T15:41:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T17:14:37+00:00"
-},
-{
-"id": "4cb4580fb542",
-"t": "AMD",
-"title": "HPE vs. AMD: Which Stock Should Value Investors Buy Now?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/hpe-vs-amd-stock-value-154003186.html",
-"pub": "2026-11-27T15:40:03+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T16:49:37+00:00"
-},
-{
-"id": "d31f6f242acb",
-"t": "MU",
-"title": "Down 50%, is Micron stock a bargain buy or a value trap?",
-"url": "https://www.thestreet.com/investing/stocks/micron-stock-down-50-bargain-or-value-trap",
-"pub": "2026-11-27T15:37:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T15:40:28+00:00"
-},
-{
-"id": "3169a51d7bbf",
-"t": "GOOGL",
-"title": "Is Alphabet No Longer Telling You Something?",
-"url": "https://www.trefis.com/stock/googl/articles/629385/is-alphabet-no-longer-telling-you-something/2026-11-27",
-"pub": "2026-11-27T15:36:01+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T16:14:06+00:00"
-},
-{
-"id": "b0fb9e1cedf3",
-"t": "NVDA",
-"title": "Prediction: This Overlooked AI Stock Could Be a Big Winner in Nvidia’s Shadow",
-"url": "https://247wallst.com/investing/2026/11/27/prediction-this-overlooked-ai-stock-could-be-a-big-winner-in-nvidias-shadow/",
-"pub": "2026-11-27T15:33:24+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T16:14:06+00:00"
-},
-{
-"id": "fde9ef88c826",
-"t": "NVDA",
-"title": "SoFi’s 500-Stock ETF Doesn’t Weight Strictly by Size. SFY Tilts America’s Biggest Companies Toward Growth",
-"url": "https://247wallst.com/investing/etf/2026/11/27/sofis-500-stock-etf-doesnt-weight-strictly-by-size-sfy-tilts-americas-biggest-companies-toward-growth/",
-"pub": "2026-11-27T15:32:40+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T16:14:06+00:00"
-},
-{
-"id": "5fa4c442972e",
-"t": "NVDA",
-"title": "Dan Ives Calls Nvidia's China Risk 'Containable', While Gene Munster Says AI Trade Is In The 'Penalty Box'",
-"url": "https://stocktwits.com/news-articles/markets/equity/dan-ives-calls-nvidia-china-risk-containable-while-gene-munster-says-ai-trade-is-in-the-penalty-box/cNbCUJtR9V4",
-"pub": "2026-11-27T15:32:23+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T15:40:28+00:00"
-},
-{
-"id": "229670a57efc",
-"t": "COHR",
-"title": "Anthropic Stock Jumps to Reveal Its True Place in the AI Trade",
-"url": "https://finance.yahoo.com/m/eac9c281-033c-3c73-8b9a-a27703a8cdc9/anthropic-stock-jumps-to.html",
-"pub": "2026-11-27T15:32:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-29T18:44:27+00:00"
 },
 {
 "id": "c5dd78b15726",
