@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-29 19:44",
-"rot": 32,
+"updated_kst": "2026-11-29 20:14",
+"rot": 92,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -8,14 +8,44 @@
 "PR Newswire": "0건",
 "Business Wire": "0건",
 "CNBC": "63건",
-"Bloomberg": "18건",
+"Bloomberg": "19건",
 "WSJ": "60건",
-"Reuters": "100건",
+"Reuters": "18건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "765ffaf2974b",
+"t": "NVDA",
+"title": "Is Nvidia a generational buying opportunity — or the AI trade's biggest trap?",
+"url": "https://finance.yahoo.com/technology/article/is-nvidia-a-generational-buying-opportunity--or-the-ai-trades-biggest-trap-110000612.html",
+"pub": "2026-11-29T11:00:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T11:14:29+00:00"
+},
+{
+"id": "711a64b9cac1",
+"t": "NVDA",
+"title": "Bear Market Fears Are Back. Here's How I'm Preparing for the Next Downturn.",
+"url": "https://www.fool.com/investing/2026/11/29/bear-market-fears-are-back-heres-how-im-preparing-for-the-next-downturn/",
+"pub": "2026-11-29T10:51:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T11:14:29+00:00"
+},
+{
+"id": "5957eb0f28f8",
+"t": "NVDA",
+"title": "The Federal Reserve Just Exposed a Major Problem with the AI Boom. Is This the Knock-Out Punch Wall Street Feared?",
+"url": "https://www.fool.com/investing/2026/11/29/the-federal-reserve-just-exposed-a-major-problem-with-the-ai-boom-is-this-the-knock-out-punch-wall-street-feared/",
+"pub": "2026-11-29T10:43:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T11:14:29+00:00"
+},
 {
 "id": "d5fdb9073b4b",
 "t": "NVDA",
@@ -35,6 +65,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-29T10:44:26+00:00"
+},
+{
+"id": "d0d0411ec060",
+"t": "SPCX",
+"title": "“More Than Half” of Alphabet’s 2026 Profit Came From Markups. Anthropic’s Insider Unlock Is Alphabet’s Problem",
+"url": "https://www.tikr.com/blog/more-than-half-of-alphabets-2026-profit-came-from-markups-anthropics-insider-unlock-is-alphabets-problem",
+"pub": "2026-11-29T10:20:23+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T11:14:29+00:00"
 },
 {
 "id": "88a9d624fb24",
@@ -205,6 +245,26 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-29T08:29:45+00:00"
+},
+{
+"id": "db61be025aaa",
+"t": "ORCL",
+"title": "George Soros, Cathie Wood and 2 Other Famous Investors Own CoreWeave. Here’s Who Bought and Sold Recently",
+"url": "https://www.tikr.com/blog/george-soros-cathie-wood-and-2-other-famous-investors-own-coreweave-heres-who-bought-and-sold-recently",
+"pub": "2026-11-29T08:00:36+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T11:14:29+00:00"
+},
+{
+"id": "793826422a1a",
+"t": "SPCX",
+"title": "Cathie Wood Just Bought $9 Million of SpaceX",
+"url": "https://www.tikr.com/blog/cathie-wood-just-bought-9-million-of-spacex",
+"pub": "2026-11-29T07:52:17+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T11:14:29+00:00"
 },
 {
 "id": "dfeabf152107",
@@ -7959,66 +8019,6 @@
 "seen": "2026-11-27T13:44:11+00:00"
 },
 {
-"id": "9835220186e6",
-"t": "NVDA",
-"title": "Was investor Leopold Aschenbrenner right about AI, but wrong on risk?",
-"url": "https://finance.yahoo.com/video/was-investor-leopold-aschenbrenner-right-about-ai-but-wrong-on-risk-133749438.html",
-"pub": "2026-11-27T13:37:49+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T13:44:11+00:00"
-},
-{
-"id": "088e2d643bf7",
-"t": "NET",
-"title": "Cloudflare’s CEO Says Its Post-Quantum Encryption May Really Be “Post-AI Cryptography”",
-"url": "https://www.tikr.com/blog/cloudflares-ceo-says-its-post-quantum-encryption-may-really-be-post-ai-cryptography",
-"pub": "2026-11-27T13:35:44+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T14:34:12+00:00"
-},
-{
-"id": "c03a91117ec3",
-"t": "MSFT",
-"title": "Exploits Arrive in “10 to 15 Minutes,” Patches in 45 Days, per Cisco’s Jeetu Patel. Cue CrowdStrike",
-"url": "https://www.tikr.com/blog/exploits-arrive-in-10-to-15-minutes-patches-in-45-days-per-ciscos-jeetu-patel-cue-crowdstrike",
-"pub": "2026-11-27T13:35:36+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T14:34:12+00:00"
-},
-{
-"id": "219793352852",
-"t": "AMZN",
-"title": "12 Big Funds Bought Costco Wholesale Last Quarter, While 7 Sold. Who’s Right?",
-"url": "https://www.tikr.com/blog/12-big-funds-bought-costco-wholesale-last-quarter-while-7-sold-whos-right",
-"pub": "2026-11-27T13:35:31+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T14:14:40+00:00"
-},
-{
-"id": "a4d2fa9f2b9c",
-"t": "VRTX",
-"title": "Vera Therapeutics (VERA) Stock Jumps 16.4% Premarket: No Company News",
-"url": "https://finance.yahoo.com/markets/stocks/articles/vera-therapeutics-vera-stock-jumps-133018816.html",
-"pub": "2026-11-27T13:30:18+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T13:44:11+00:00"
-},
-{
-"id": "7c7895b0e0e3",
-"t": "TSM",
-"title": "Is TSMC (TSM) a Buy as Wall Street Analysts Look Optimistic?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/tsmc-tsm-buy-wall-street-133004462.html",
-"pub": "2026-11-27T13:30:04+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T14:44:45+00:00"
-},
-{
 "id": "2d8917853529",
 "t": "",
 "title": "Biology Is Outsmarting Investors Betting Billions on AI Drugs",
@@ -8039,6 +8039,16 @@
 "seen": "2026-11-29T10:44:26+00:00"
 },
 {
+"id": "f579fa62637a",
+"t": "",
+"title": "Israeli Prosecutors Seek Pause in Netanyahu Trial, Open to Talks",
+"url": "https://www.bloomberg.com/news/articles/2026-11-29/israeli-prosecutes-seek-pause-in-netanyahu-trial-open-to-talks",
+"pub": "2026-11-29T10:24:45+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-29T11:14:29+00:00"
+},
+{
 "id": "6dd447ee3de0",
 "t": "",
 "title": "OPEC+ to Keep Oil Quotas Flat in Early 2027, Delegates Say",
@@ -8057,6 +8067,16 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-11-29T10:14:13+00:00"
+},
+{
+"id": "a1d3fa2d0afc",
+"t": "",
+"title": "SHEIN Global Holdings Limited (0625.HK) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9wZ2tXYkotQTV1d201NHNJRFZNbHB2ZnpBRUl1ajNUM1l2NnlZQmRXb3hXSHB1aHFBQXJqd3BPZVlwLXFkenpzTEJHNDBGanhHSUxBOHJtTHdDWVh4SzRn?oc=5",
+"pub": "2026-11-29T07:40:53+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T11:14:29+00:00"
 },
 {
 "id": "c2eb5f325516",
@@ -8087,6 +8107,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-29T10:44:26+00:00"
+},
+{
+"id": "4fa06d01d216",
+"t": "",
+"title": "Amazon.com Inc (AMZN.O) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFA0MURVMkxlMjB5YklKZmVtYnBLaWpob1QyZWdOaUlrSE5FZm9ZUjNJbkJTLThRYk9VWFpGYktlaENjVUxwSjdYaW8wcVV3MlJaUTFpQXJTakZFNDgyZ1E?oc=5",
+"pub": "2026-11-29T07:01:07+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T11:14:29+00:00"
 },
 {
 "id": "e01136d9e304",
@@ -10987,36 +11017,6 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-28T05:44:27+00:00"
-},
-{
-"id": "b482a1ea32db",
-"t": "",
-"title": "049480stat.KQ - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQSVBmdlA5dExjSURLRGRNUld2RTcxRllvbW9uTHEzOWViSDBiT2pzVGtmUzZVdGRzZ3ZGamR4TG1KVWFfVUIza0xEbWpxYzl5UW5jNHEwRFRnTFVqTUNFLVY2eXdub3hjQ08yekFDck1jR1JUVnQ0bUdmLWYwdDYzRlY1NGdlVWxNODlDZUtn?oc=5",
-"pub": "2026-11-28T02:22:44+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T08:44:41+00:00"
-},
-{
-"id": "742020c11113",
-"t": "",
-"title": "BMBL.DG - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE84RnJ1SzlxalcyN3VhVFVZd0hsQ2Z5LVhmMzdvUGdTaGg4TDdOTHFhbmIwRmtqUFFtemJ5WGMyckRuOWozeHl5OHNRaEYySmtxdlMzWTBqdlRZTmFRd2RFYTh5X1QyaW9RcVE?oc=5",
-"pub": "2026-11-28T02:21:09+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T05:44:27+00:00"
-},
-{
-"id": "1c55046fd230",
-"t": "",
-"title": "211A.JSF - Reuters",
-"url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQcWlGQWo4dHZpVFVaVUNtRFQ5N3NkQkh1SF96Y3JMa3k4anRheTFmZnEwZzlIaDR0ZXdpYm4ySTVtTG44UVVhT0xtdkV4cXdCbnF3bGhtSm9hMDJUWWlwbTVXMXB6UzAzTUlIYkQ5Ym1ZcUhmWW1JNndQMnBvRGFmY0V3d2FQSkVyM1FWVFBrOFlfQQ?oc=5",
-"pub": "2026-11-28T02:20:51+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T04:14:05+00:00"
 }
 ]
 }
