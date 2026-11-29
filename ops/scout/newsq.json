@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-29 10:44",
-"rot": 23,
+"updated_kst": "2026-11-29 10:58",
+"rot": 83,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,7 +10,7 @@
 "CNBC": "63건",
 "Bloomberg": "21건",
 "WSJ": "60건",
-"Reuters": "28건",
+"Reuters": "실패 HTTPError",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
@@ -55,6 +55,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-29T01:14:51+00:00"
+},
+{
+"id": "620284047f55",
+"t": "NEE",
+"title": "A $600,000 Portfolio in Extra Space Storage, Simon Property and Dominion Pays $23,687 a Year in Dividends. Here’s What Happens if One Cuts",
+"url": "https://www.tikr.com/blog/a-600000-portfolio-in-extra-space-storage-simon-property-and-dominion-pays-24333-a-year-in-dividends-heres-what-happens-if-one-cuts",
+"pub": "2026-11-29T00:20:28+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T01:58:32+00:00"
 },
 {
 "id": "fb71a00c2c79",
@@ -8007,16 +8017,6 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-27T13:15:35+00:00"
-},
-{
-"id": "0f7b941a399b",
-"t": "NVDA",
-"title": "Nvidia Blackwell Chips Turn Up at China Site Tied to Alice Huang",
-"url": "https://finance.yahoo.com/video/nvidia-blackwell-chips-turn-china-124506631.html",
-"pub": "2026-11-27T12:45:06+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T13:28:07+00:00"
 },
 {
 "id": "73d86fad5a12",
