@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-30 03:44",
-"rot": 40,
+"updated_kst": "2026-11-30 03:51",
+"rot": 100,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,22 @@
 "CNBC": "63건",
 "Bloomberg": "23건",
 "WSJ": "60건",
-"Reuters": "19건",
+"Reuters": "23건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "197bdd8712f4",
+"t": "NVDA",
+"title": "What a $500,000 Roth IRA Could Be Worth by the Time You Retire in 2035",
+"url": "https://www.fool.com/retirement/2026/11/29/what-500k-roth-ira-worth-by-time-you-retire-2035/",
+"pub": "2026-11-29T18:35:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T18:51:55+00:00"
+},
 {
 "id": "f4a8690eed7e",
 "t": "META",
@@ -45,6 +55,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-29T18:44:27+00:00"
+},
+{
+"id": "e7f0021984df",
+"t": "AVGO",
+"title": "One Eli Lilly Drug Is “Outselling the Top AI Lab on the Planet.” And It Actually Makes Money",
+"url": "https://www.tikr.com/blog/one-eli-lilly-drug-is-outselling-the-top-ai-lab-on-the-planet-and-it-actually-makes-money",
+"pub": "2026-11-29T18:20:15+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T18:51:55+00:00"
 },
 {
 "id": "867c761a5d0f",
@@ -147,6 +167,16 @@
 "seen": "2026-11-29T18:14:54+00:00"
 },
 {
+"id": "57ab9c3fc3fa",
+"t": "UNH",
+"title": "How Many Shares of UnitedHealth, Cigna or CVS Pay $1,000 a Month in Dividends?",
+"url": "https://www.tikr.com/blog/how-many-shares-of-unitedhealth-cigna-or-cvs-pay-1000-a-month-in-dividends",
+"pub": "2026-11-29T17:50:31+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T18:51:55+00:00"
+},
+{
 "id": "71ce54f7ec63",
 "t": "MU",
 "title": "Goldman Sees Memory Taking Nearly 40% of Hyperscaler Capex in 2028. That’s Good News for Micron",
@@ -155,6 +185,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-29T18:14:54+00:00"
+},
+{
+"id": "d340f69cc390",
+"t": "VZ",
+"title": "Reinvesting Dividends Inside a Roth IRA: How Tax-Free Compounding Adds Up",
+"url": "https://247wallst.com/investing/2026/11/29/reinvesting-dividends-inside-a-roth-ira-how-tax-free-compounding-adds-up/",
+"pub": "2026-11-29T17:47:10+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T18:51:55+00:00"
 },
 {
 "id": "efcf81a998d4",
@@ -7137,6 +7177,16 @@
 "seen": "2026-11-27T17:45:35+00:00"
 },
 {
+"id": "750df0923730",
+"t": "ORCL",
+"title": "5 Cheap Stocks that Will Explode in 2027",
+"url": "https://finance.yahoo.com/markets/stocks/articles/5-cheap-stocks-explode-2027-151335148.html",
+"pub": "2026-11-27T16:20:35+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T18:51:55+00:00"
+},
+{
 "id": "cbf1cd441ccd",
 "t": "LUNR",
 "title": "Will Space Nuclear Power Milestone Change Intuitive Machines Stock Narrative",
@@ -7968,56 +8018,6 @@
 "seen": "2026-11-27T15:40:28+00:00"
 },
 {
-"id": "6e701db89fca",
-"t": "NVDA",
-"title": "Can AI earn a spot in the creative world? Ja Rule think so.",
-"url": "https://finance.yahoo.com/video/can-ai-earn-a-spot-in-the-creative-world-ja-rule-think-so-152828382.html",
-"pub": "2026-11-27T15:28:28+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T15:40:28+00:00"
-},
-{
-"id": "8483ea4213ac",
-"t": "NVDA",
-"title": "Stock Market Surges As Jensen Huang Returns As Nvidia CEO; Abercrombie Leads Retail Winners: Weekly Review",
-"url": "https://finance.yahoo.com/m/82f15783-4cdf-3fac-b3ea-8874aa7f1b48/stock-market-surges-as-jensen.html",
-"pub": "2026-11-27T15:27:38+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T15:40:28+00:00"
-},
-{
-"id": "8a98149c6d1a",
-"t": "SPCX",
-"title": "Charles River Laboratories International (CRL) Positioned to Benefit as AI Accelerates Drug Discovery Pipelines",
-"url": "https://finance.yahoo.com/healthcare/articles/charles-river-laboratories-international-crl-152608033.html",
-"pub": "2026-11-27T15:26:08+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T15:40:28+00:00"
-},
-{
-"id": "a56ef65a3034",
-"t": "SPCX",
-"title": "Anthropic vs. SpaceX: Which Is the Better Giant IPO Buy?",
-"url": "https://www.fool.com/investing/2026/11/27/anthropic-vs-spacex-which-is-the-better-giant-ipo-buy/",
-"pub": "2026-11-27T15:25:01+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T15:40:28+00:00"
-},
-{
-"id": "cac8c1d25e05",
-"t": "NVDA",
-"title": "All these Nvidia headlines are just noise: Why you should keep watching AI spending",
-"url": "https://finance.yahoo.com/video/all-these-nvidia-headlines-are-just-noise-why-you-should-keep-watching-ai-spending-152236102.html",
-"pub": "2026-11-27T15:22:36+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T15:40:28+00:00"
-},
-{
 "id": "d0874f9ad69d",
 "t": "",
 "title": "OPEC+ decides to maintain current oil production targets at Sunday meeting: Algerian energy ministry statement",
@@ -8226,6 +8226,16 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-11-29T14:14:42+00:00"
+},
+{
+"id": "585dfd5f1489",
+"t": "",
+"title": "O3994O.T - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOSC1vUVJlVnYyd29ZRW1kN29lcDFVTTRMbjRKRUFnOUZtNEZHbU1NNjBYajhCT1lfU0NuR2c4YkF4Q29NRzVOdEFZSTloQWdzWWJTaGJ5dEZfSTZWR1dmTWNQTE9uSkN2NURzQkM4anlwZW04YmpkTkVjaENtSGZEcnEzV2hlQVk?oc=5",
+"pub": "2026-11-29T12:58:37+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T18:51:55+00:00"
 },
 {
 "id": "742a473957ab",
@@ -11002,16 +11012,6 @@
 "t": "",
 "title": "World Economy Latest: US Consumers Temper Spending After Recent Burst",
 "url": "https://www.bloomberg.com/news/articles/2026-11-28/world-economy-latest-us-consumers-temper-spending-after-recent-burst",
-"pub": "2026-11-28T10:00:00+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-28T10:26:33+00:00"
-},
-{
-"id": "bf313b1d4694",
-"t": "",
-"title": "Plunging Fuel Prices Bring Relief for Drivers and Central Banks",
-"url": "https://www.bloomberg.com/news/articles/2026-11-28/plunging-fuel-prices-bring-relief-for-drivers-and-central-banks",
 "pub": "2026-11-28T10:00:00+00:00",
 "src": "Bloomberg",
 "kind": "market",
