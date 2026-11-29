@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-30 02:14",
-"rot": 158,
+"updated_kst": "2026-11-30 02:44",
+"rot": 39,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,82 @@
 "CNBC": "63건",
 "Bloomberg": "22건",
 "WSJ": "60건",
-"Reuters": "100건",
+"Reuters": "95건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "d13f7c748e84",
+"t": "AMZN",
+"title": "Coupang vs. Target: Which Retail Stock Is a Better Buy for 2027?",
+"url": "https://www.fool.com/coverage/better-buy/2026/11/29/coupang-vs-target-which-retail-stock-is-a-better-buy-for-2027/",
+"pub": "2026-11-29T17:32:16+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T17:44:23+00:00"
+},
+{
+"id": "4445bdf1b506",
+"t": "LLY",
+"title": "2 Pharmaceutical ETFs Rose Up to 24.62% Over the Past Year, and One Has Gained 75.8% Over Five",
+"url": "https://247wallst.com/investing/etf/2026/11/29/2-pharmaceutical-etfs-rose-up-to-24-62-over-the-past-year-and-one-has-gained-75-8-over-five/",
+"pub": "2026-11-29T17:23:26+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T17:44:23+00:00"
+},
+{
+"id": "9e98235cccc5",
+"t": "NVDA",
+"title": "A Once-in-a-Generation Opportunity: Here's Why I'm Buying Nvidia Stock Now",
+"url": "https://www.fool.com/investing/2026/11/29/a-once-in-a-generation-opportunity-here-s-why-i-m-buying-nvidia-stock-now/",
+"pub": "2026-11-29T17:22:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T17:44:23+00:00"
+},
+{
+"id": "cb0a57efe22e",
+"t": "QQQ",
+"title": "Jordi Visser Expects a “V Bottom” for Stocks, Not a Long Slump",
+"url": "https://247wallst.com/investing/2026/11/29/jordi-visser-expects-a-v-bottom-for-stocks-not-a-long-slump/",
+"pub": "2026-11-29T17:17:40+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T17:44:23+00:00"
+},
+{
+"id": "47f7e2e9dc19",
+"t": "NVDA",
+"title": "2 Stocks to Buy if a Market Crash Is Coming and Hold for 10 Years",
+"url": "https://www.fool.com/investing/2026/11/29/2-stocks-to-buy-if-a-market-crash-is-coming-and-hold-for-10-years/",
+"pub": "2026-11-29T17:14:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T17:44:23+00:00"
+},
+{
+"id": "3d789f8ed192",
+"t": "GOOGL",
+"title": "Steve Eisman: A Slowdown Could Return Hyperscalers “to Positive Cash Flow by the End of 2027.” Good News for Meta",
+"url": "https://www.tikr.com/blog/steve-eisman-a-slowdown-could-return-hyperscalers-to-positive-cash-flow-by-the-end-of-2027-good-news-for-meta",
+"pub": "2026-11-29T17:08:30+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T17:44:23+00:00"
+},
+{
+"id": "68daefd1bd88",
+"t": "SPCX",
+"title": "Elon Musk says Google interested in renting more computing capacity from SpaceX",
+"url": "https://nypost.com/2026/11/29/business/elon-musk-google-interested-in-renting-computing-capacity-from-spacex/",
+"pub": "2026-11-29T17:08:22+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T17:44:23+00:00"
+},
 {
 "id": "bb037f3ed727",
 "t": "GOOGL",
@@ -47,6 +117,16 @@
 "seen": "2026-11-29T17:14:04+00:00"
 },
 {
+"id": "2a6c1a1ed56b",
+"t": "NVDA",
+"title": "Nvidia’s Board Said It “Does Not Intend to Reinstate Jensen” Days Before It Did. Here’s the Lawsuit Risk",
+"url": "https://www.tikr.com/blog/nvidias-board-said-it-does-not-intend-to-reinstate-jensen-days-before-it-did-heres-the-lawsuit-risk",
+"pub": "2026-11-29T17:03:32+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T17:44:23+00:00"
+},
+{
 "id": "c267e537b6fb",
 "t": "AMZN",
 "title": "Amazon, Walmart, and Costco launch huge Cyber Monday sales",
@@ -75,6 +155,26 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-29T17:05:19+00:00"
+},
+{
+"id": "b4bb5ab97d7a",
+"t": "AVGO",
+"title": "Anthropic “Cut Its Prices by Approximately 50% in October,” per Big Short’s Steve Eisman. Growth Had Already Slowed",
+"url": "https://www.tikr.com/blog/anthropic-cut-its-prices-by-approximately-50-in-october-per-big-shorts-steve-eisman-growth-had-already-slowed",
+"pub": "2026-11-29T16:56:34+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T17:44:23+00:00"
+},
+{
+"id": "897b639e18b6",
+"t": "SPCX",
+"title": "SpaceX Has $1.25 Billion a Month Riding on the “Claude Sabotage” Claims Musk Is Spreading",
+"url": "https://www.tikr.com/blog/spacex-has-1-25-billion-a-month-riding-on-the-claude-sabotage-claims-musk-is-spreading",
+"pub": "2026-11-29T16:52:03+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T17:44:23+00:00"
 },
 {
 "id": "5586cb788c4c",
@@ -295,6 +395,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-29T15:14:04+00:00"
+},
+{
+"id": "dbeeb3753d43",
+"t": "SPCX",
+"title": "From SpaceX to Jersey Mike’s, companies are finally taking retail investors seriously",
+"url": "https://finance.yahoo.com/markets/stocks/articles/spacex-jersey-mike-companies-finally-150000418.html",
+"pub": "2026-11-29T15:00:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T17:44:23+00:00"
 },
 {
 "id": "828e68eae20b",
@@ -7909,114 +8019,24 @@
 "seen": "2026-11-27T15:14:26+00:00"
 },
 {
-"id": "8eb341b30417",
-"t": "SPCX",
-"title": "Anthropic Gains 4%, Climbs Back Above $83 IPO Price as Cathie Wood Keeps Buying; SpaceX Rises 3%, Nebius Advances 2%",
-"url": "https://247wallst.com/investing/2026/11/27/anthropic-gains-4-climbs-back-above-83-ipo-price-as-cathie-wood-keeps-buying-spacex-rises-3-nebius-advances-2/",
-"pub": "2026-11-27T15:02:13+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T15:14:26+00:00"
+"id": "275135f82974",
+"t": "",
+"title": "Spain's election: Voter turnout at 67.7% by 6 p.m. vs 53.1% in 2023 - preliminary Interior Ministry data",
+"url": "https://www.financialjuice.com/News/9871786/Spains-election-Voter-turnout-at-677-by-6-pm-vs-531-in-2023---preliminary-Interior-Ministry-data.aspx?xy=rss",
+"pub": "2026-11-29T17:23:39+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-29T17:44:23+00:00"
 },
 {
-"id": "ab4e7a5c6ddd",
-"t": "CSCO",
-"title": "Network Hardware - Global Strategic Business Report 2026: Capitalize on the $33.1 Billion Revenue Surge to 2032 with Benchmarks on Cisco, Huawei, HPE, Nokia, and Ericsson",
-"url": "https://finance.yahoo.com/technology/articles/network-hardware-global-strategic-business-150100167.html",
-"pub": "2026-11-27T15:01:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T15:14:26+00:00"
-},
-{
-"id": "2c98038bef49",
-"t": "JPM",
-"title": "JPMorgan Says Bitcoin ‘Capitulation’ Has Been Reached",
-"url": "https://www.cryptoprowl.com/releases/jpmorgan-says-bitcoin-capitulation-has-been-reached-8098",
-"pub": "2026-11-27T15:01:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T15:44:21+00:00"
-},
-{
-"id": "6f8e8fc67c95",
-"t": "MP",
-"title": "Lifezone Metals (LZM) Stock Is Up 12.9% Today Without Company News",
-"url": "https://finance.yahoo.com/markets/stocks/articles/lifezone-metals-lzm-stock-12-150033456.html",
-"pub": "2026-11-27T15:00:33+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T15:14:26+00:00"
-},
-{
-"id": "2a976250673a",
-"t": "MO",
-"title": "Altria’s Potential Acquisition Of Imperial Brands Is ‘No Doubt Accretive,’ Says Stifel",
-"url": "https://stocktwits.com/news-articles/markets/equity/altria-potential-acquisition-of-imperial-brands-is-no-doubt-accretive-says-stifel/cNbCxL7R9VP",
-"pub": "2026-11-27T15:00:26+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T15:44:21+00:00"
-},
-{
-"id": "fc7cb5c5dc89",
-"t": "NVDA",
-"title": "Jensen Huang Said Nvidia's Blackwell Racks Were Too Big to Smuggle. One Just Turned Up in Shanghai",
-"url": "https://www.benzinga.com/markets/prediction-markets/26/11/63672242/nvidia-blackwell-china-smuggling-huang",
-"pub": "2026-11-27T15:00:16+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T15:14:26+00:00"
-},
-{
-"id": "ad54758c6b81",
-"t": "SPCX",
-"title": "SpaceX, Tesla have had a bumpy 2026 thus far: What to know",
-"url": "https://finance.yahoo.com/video/spacex-tesla-have-had-a-bumpy-2026-thus-far-what-to-know-145849441.html",
-"pub": "2026-11-27T14:58:49+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T15:14:26+00:00"
-},
-{
-"id": "d625dc212f5b",
-"t": "MU",
-"title": "Micron Stock Is Jumping but There’s Bad News on Memory Prices",
-"url": "https://finance.yahoo.com/m/ece1bfa4-65fd-3b15-bd9c-6a0f690f08e4/micron-stock-is-jumping-but.html",
-"pub": "2026-11-27T14:58:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T15:14:26+00:00"
-},
-{
-"id": "db732cebc381",
-"t": "MRK",
-"title": "Assisted Reproductive Technology - Global Strategic Business Report 2026-2032 | Benchmark CooperSurgical, Merck, Monash IVF Group and Hamilton Thorne",
-"url": "https://finance.yahoo.com/healthcare/articles/assisted-reproductive-technology-global-strategic-145800121.html",
-"pub": "2026-11-27T14:58:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T15:44:21+00:00"
-},
-{
-"id": "cbe3cd6ae2cb",
-"t": "MU",
-"title": "Chip stocks lead a Black Friday rally, but Nvidia misses out: AlphaCheck",
-"url": "https://finance.yahoo.com/markets/article/chip-stocks-lead-a-black-friday-rally-but-nvidia-misses-out-alphacheck-145727185.html",
-"pub": "2026-11-27T14:57:27+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T15:14:26+00:00"
-},
-{
-"id": "400c4f9a085b",
-"t": "BE",
-"title": "Sandisk, Bloom, Marvell, AMD, Nvidia, HP, and More Stocks That Explain Today’s Market",
-"url": "https://finance.yahoo.com/m/977de44c-fcf5-3369-bcdd-0c3ddc7cfec9/sandisk%2C-bloom%2C-marvell%2C-amd%2C.html",
-"pub": "2026-11-27T14:56:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-28T09:23:18+00:00"
+"id": "736e4023bf6c",
+"t": "",
+"title": "SpaceX on WaPo report that Iran used Starlink in attacks on US forces: This story is patently false. $SPCX",
+"url": "https://www.financialjuice.com/News/9871785/SpaceX-on-WaPo-report-that-Iran-used-Starlink-in-attacks-on-US-forces-This-story-is-patently-false-SPCX.aspx?xy=rss",
+"pub": "2026-11-29T17:22:34+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-29T17:44:23+00:00"
 },
 {
 "id": "3b21eebfda10",
@@ -8027,6 +8047,16 @@
 "src": "WSJ",
 "kind": "market",
 "seen": "2026-11-29T17:14:04+00:00"
+},
+{
+"id": "af8e6acd6d10",
+"t": "",
+"title": "TW0002606001.TRE%5EK19 - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPcjZjdWZIZVV5OEdoYTJ0YWNoX3duZDJZcC1VYlRBSnFxbmEtSFg5NVkzY01nNTZTUzJZNjRHd3RsUU5HOXFHUHVDcmdaWjZiczhHMVI0dFEyZ243cEZlRGliUHdRMTNXenB6VDZOTEVEZTJWdEVhcXFBVnJnWkdXajVWXzZkdkxxbjVrSkt3?oc=5",
+"pub": "2026-11-29T15:19:03+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T17:44:23+00:00"
 },
 {
 "id": "217f84b3476d",
@@ -8047,6 +8077,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-29T16:44:13+00:00"
+},
+{
+"id": "b81d9bf5c087",
+"t": "",
+"title": "SPARX Group Co., Ltd. (SRXXF.PK) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFAySE40NE9sdEZTNGgyN0ZYVG1DZVRacVhoZkRnMDAwSG9Tdi1PUjB6LVF3eUhzZm0xdEFvU1JmSHhBRmQ1Nk42SWZpd1JQczZ3Unh2RWpTSmJuV2V3bF9Ga05maVc1dXAtQXJRYlpn?oc=5",
+"pub": "2026-11-29T14:28:45+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T17:44:23+00:00"
 },
 {
 "id": "dc8c870564e3",
@@ -8097,6 +8137,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-29T15:14:04+00:00"
+},
+{
+"id": "5226f7e318cd",
+"t": "",
+"title": "Alaris Equity Partners Income Trust (ADLRF.PK) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBkaVJmVXppYVB4bnA1MU40V1FVTGMxVGJjQ29US2ZWYUxidHJ3QTl4S25FenV1a1FuNnUzZXVnT3luX0xpVGdHX2h2Ny1rZUZyNzdxTWF6c2VSU3lwSF9mZQ?oc=5",
+"pub": "2026-11-29T13:49:54+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T17:44:23+00:00"
 },
 {
 "id": "24423f9f7a6a",
@@ -8259,6 +8309,36 @@
 "seen": "2026-11-29T14:29:11+00:00"
 },
 {
+"id": "6de58165db57",
+"t": "",
+"title": "5588.JSD - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQdGNiSEhEM0IwUHBrbGNPMHQ3NEllRWd4Wnlfa1ExUk16bHBuTTVfQ1ZHLW01MldaT1VvR3BoM090RVZfTFhxTW55UzB6bHZmdHBsaVg0WF9UVXVTb3BMOXlwN2FabGpCMWpjZ2ZpcjRMYVRncjdtdXpsdVBXWm5fLVRYRHVJYWM?oc=5",
+"pub": "2026-11-29T11:58:24+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T17:44:23+00:00"
+},
+{
+"id": "f9e3289017d0",
+"t": "",
+"title": "Primal Solutions Inc (PMSO.PK) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5hcmpYcF8tZlUwWGZsTUV6X2M2YmVkUXFSQmRJQVVqRnZ3QXZ2aklJTTJNbXd2Rk50anI4MHNOcFZUMDQtNjRjNjNTdW91QzZmeFpzeVJkT2ZtZ0plMC1CVFNVTjRjY0FzUWFkUQ?oc=5",
+"pub": "2026-11-29T11:54:47+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T17:44:23+00:00"
+},
+{
+"id": "0169fc932fe8",
+"t": "",
+"title": "V22.SG - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE0wb0RtcHotalg5cXpma1BWVlJqdzdtNVJVTlBPaXFVWERhSUhUQUVFaUNNWkFLWkFkWHhXM0diZkwxV2J3VC1wdXRBLUp3bkFQS0tpelUyVENfaVJwbGt0aTg5NVJOa2E2WF9rUVNfWmZZa29KbklxMzhTRQ?oc=5",
+"pub": "2026-11-29T11:50:38+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T17:44:23+00:00"
+},
+{
 "id": "f0040ea58464",
 "t": "",
 "title": "Turkey Says Local Lira Demand Holds Firm as Reserves Decline: AA",
@@ -8297,6 +8377,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-29T14:14:42+00:00"
+},
+{
+"id": "6902ed373aee",
+"t": "",
+"title": "Nu Holdings Ltd. (ROXO34.SA) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBzdmNuRWxBaXRCNUdxS2t4a1JSRE5la3ByRVVBUUpLbkxmLUFWRy1ja09McFZ3RXJYRGJMb2I2bUZXb0dGRVFlT0tZNHVsVHJuMUFES25kdGtxai1fOFVoeU1XSU8wN3JuNlVHcE5WTQ?oc=5",
+"pub": "2026-11-29T11:25:26+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T17:44:23+00:00"
 },
 {
 "id": "3f450c1793ee",
@@ -8469,6 +8559,16 @@
 "seen": "2026-11-29T14:14:42+00:00"
 },
 {
+"id": "de056a1e6e7b",
+"t": "",
+"title": "HRMJy.F - Reuters",
+"url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNclNiMnlNQlhFR0h4SWZ6bVlQMEU5UVhmMkNLNHBBMWFUYjNSNk1FdnNNNmhmLXFwUlhLLTlzVUp3ZnZCcXAyRllPRWZNSUNDellQX1A4T05fWXV1WE12aHFacVd3ZFBvSVhadEZDOHg1Z3o3cUpzNTMtMl95QUt3SGw0MFJUUQ?oc=5",
+"pub": "2026-11-29T08:54:37+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T17:44:23+00:00"
+},
+{
 "id": "eb19d88143ff",
 "t": "",
 "title": "CNX.DF - | Stock Price & Latest News - Reuters",
@@ -8487,6 +8587,26 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-29T12:14:36+00:00"
+},
+{
+"id": "98a2b1037c2c",
+"t": "",
+"title": "ROG.AUX - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE0wQzl1ek9uV3lvWmZ4anVDdGotb1YxQUZKN19SOFRUTnpDTnN4RDZLRTRnLTZ4R3d5cEU5V3VsaGhvUFVWdzZaVi1pRVJ2Qk9fVVpVNHhzVldkSkp6RFZZQjJqdUpfUTc1YURXRXhkNTBxYnhQRlQ2UGpR?oc=5",
+"pub": "2026-11-29T08:24:32+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T17:44:23+00:00"
+},
+{
+"id": "80bedea51511",
+"t": "",
+"title": "Edgewater Wireless Systems Inc (KPIFF.PK) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9KYkh4dHd4ODJyUmxiWmswbWFia3ZFZ0ptT2V6Rzl4bDRRM1ZjZXBzTnhHTVFXZWRIcXNuVGVDb3NBNmlJdC1RLTgyeEVaZ2tzbGpkdWFIaWtaOHprTkJxd3RweFRFbmlUSU92bmxn?oc=5",
+"pub": "2026-11-29T08:02:01+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T17:44:23+00:00"
 },
 {
 "id": "92f966a85315",
@@ -10897,126 +11017,6 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-28T15:44:43+00:00"
-},
-{
-"id": "7f1668e54823",
-"t": "",
-"title": "Saudi-led coalition: intercepts and destroys ballistic missile launched by Yemen's Houthis at southern region",
-"url": "https://www.financialjuice.com/News/9871333/Saudi-led-coalition-intercepts-and-destroys-ballistic-missile-launched-by-Yemens-Houthis-at-southern-region.aspx?xy=rss",
-"pub": "2026-11-28T09:26:38+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-28T09:44:45+00:00"
-},
-{
-"id": "b27da26b0ff3",
-"t": "",
-"title": "Eisenkot Edging Closer to Leading Israel With Talks Progressing",
-"url": "https://www.bloomberg.com/news/articles/2026-11-28/eisenkot-edging-closer-to-leading-israel-with-talks-progressing",
-"pub": "2026-11-28T09:00:00+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-28T09:14:13+00:00"
-},
-{
-"id": "b0252b15ff39",
-"t": "",
-"title": "019210ta.KQ - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNVS1QQWxULTZ6VU5ZZ1pROURkZk9tanFpMW85Ti15bjJYUERZUjlZcDVoaFJjWW85V0VabERMYmswZmpWTld0ZG05V2ZqbFFCaVpld3RQMFJlZ0pQYzlzdGYwR2ZURFNhS3BoYU5nSlA4LXJnTFg1cnRCZnRCUWJrbDN3?oc=5",
-"pub": "2026-11-28T08:45:57+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T20:44:35+00:00"
-},
-{
-"id": "7329408c2229",
-"t": "",
-"title": "Saudi civil defense: danger has passed in Jazan",
-"url": "https://www.financialjuice.com/News/9871319/Saudi-civil-defense-danger-has-passed-in-Jazan.aspx?xy=rss",
-"pub": "2026-11-28T08:16:59+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-28T08:26:14+00:00"
-},
-{
-"id": "906cc8633df9",
-"t": "",
-"title": "Saudi civil defense issues warning over potential hazard in Jazan",
-"url": "https://www.financialjuice.com/News/9871314/Saudi-civil-defense-issues-warning-over-potential-hazard-in-Jazan.aspx",
-"pub": "2026-11-28T08:14:00+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-28T08:14:38+00:00"
-},
-{
-"id": "f949c0dba9dd",
-"t": "",
-"title": "BWLK.V - Reuters",
-"url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNVWkzaU5sbVYxcDNYS1pHeTlEYVZwYkg5bGQ1R1lUTFFob0EwMHBuNW1xbGtFbTVBek5vZUVYWGtBRFlOM1NydGZ3THJUY1luSWNKQVgydmx6Mlpkal84dVlFVzhyME9aNFNtVDlhWVllaVFUNmNpMGVIUUJIUUM1NjhIMjk?oc=5",
-"pub": "2026-11-28T08:12:19+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T05:14:04+00:00"
-},
-{
-"id": "2d974613be0f",
-"t": "",
-"title": "US07373V1052.TRE - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNbk0tbGw0clVSUmFTTUhvQ04wY1AyRGdvRHVBR1VGVDUzMzVRZ3hmeTRGd1k0Mmxhdkc0WjJOQkNGcWJDSll2NURlcUxJZUl2bUpiYmNoYlBjMEdoVUV1V2hRZll6aTk5T0hEU0gxdHIwSkRuaVFGSmdrUF9sQkgySk53RUZNOVE?oc=5",
-"pub": "2026-11-28T08:10:54+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T11:23:03+00:00"
-},
-{
-"id": "ecf82749ebe0",
-"t": "",
-"title": "UKMTO: unauthorized individuals are controlling the vessel",
-"url": "https://www.financialjuice.com/News/9871313/UKMTO-unauthorized-individuals-are-controlling-the-vessel.aspx",
-"pub": "2026-11-28T07:51:18+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-28T08:14:38+00:00"
-},
-{
-"id": "d43d05339b30",
-"t": "",
-"title": "Ukmto: master of cargo ship reports being boarded by armed unauthorized individuals",
-"url": "https://www.financialjuice.com/News/9871312/Ukmto-master-of-cargo-ship-reports-being-boarded-by-armed-unauthorized-individuals.aspx",
-"pub": "2026-11-28T07:50:59+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-28T08:14:38+00:00"
-},
-{
-"id": "a703afce28b6",
-"t": "",
-"title": "UKMTO reports incident 64nm southwest of Yemen's Balhaf",
-"url": "https://www.financialjuice.com/News/9871311/UKMTO-reports-incident-64nm-southwest-of-Yemens-Balhaf.aspx",
-"pub": "2026-11-28T07:50:34+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-28T08:14:38+00:00"
-},
-{
-"id": "06a60b2f0522",
-"t": "",
-"title": "3512.JAX - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNcW52bzExelRNTGlVZnhFcl94Znl3aHU1RlUwN0Y3bkpLb2RaZ3d0cy1kSmJsSDgyb05nUGFGbkVwRC1WWUtqU3R0U1NhMEtFVFhCUWpSMDI5VElUTXphUHRVOW1VSVZQNDNCUC1TRzl4WlRRa1hfRm94bkVPNHBtb19mQ2t3UmltUEp4T2FVajc?oc=5",
-"pub": "2026-11-28T07:44:23+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T13:44:03+00:00"
-},
-{
-"id": "29d5a2726505",
-"t": "",
-"title": "ALNSC.PA - Reuters",
-"url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNWjVvcVpkS1ZWbDluZG1RV1dTT1RjTjR1NXUzdG13NHNGR0FwMHEyejh4U0lSVEljM1AydjExTl9RUmFoTHNvNU5KUFpSUkFycEp0azBObzBhRTFwTEFWaUNXUFlRTmFVdG5aVkVaeEFfTFJtbFp0anBwY3ByZF9tSHR5NXZEZzB5Vm54cWhBUG83UQ?oc=5",
-"pub": "2026-11-28T07:40:03+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T13:14:06+00:00"
 }
 ]
 }
