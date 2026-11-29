@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-30 06:14",
-"rot": 102,
+"updated_kst": "2026-11-30 06:30",
+"rot": 162,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,22 @@
 "CNBC": "63건",
 "Bloomberg": "23건",
 "WSJ": "60건",
-"Reuters": "22건",
+"Reuters": "실패 HTTPError",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "f4c23c7794ea",
+"t": "MCHP",
+"title": "Microchip Announces Intention to Separate Its Data Center Solutions Business Unit (DCS) into a Standalone Business, and Raises Revenue Guidance for December 2026 Quarter",
+"url": "https://finance.yahoo.com/technology/articles/microchip-announces-intention-separate-data-211500700.html",
+"pub": "2026-11-29T21:15:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T21:30:03+00:00"
+},
 {
 "id": "9ec1f93fd0fa",
 "t": "NVDA",
@@ -936,6 +946,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-29T15:44:20+00:00"
+},
+{
+"id": "44bf4e49ec85",
+"t": "BRKB",
+"title": "Is Berkshire Hathaway Stock Outperforming the Dow?",
+"url": "https://www.barchart.com/story/news/9048872/is-berkshire-hathaway-stock-outperforming-the-dow",
+"pub": "2026-11-29T15:06:06+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T21:30:03+00:00"
 },
 {
 "id": "300c2e5b4a75",
@@ -7994,26 +8014,6 @@
 "title": "PacSun CEO talks brand resurgence, holiday shopping season boom",
 "url": "https://finance.yahoo.com/video/pacsun-ceo-talks-brand-resurgence-holiday-shopping-season-boom-154316985.html",
 "pub": "2026-11-27T15:43:16+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T16:14:06+00:00"
-},
-{
-"id": "cef79a3fc353",
-"t": "NVDA",
-"title": "Is Walmart Stock Priced Like 1999 Again?",
-"url": "https://www.trefis.com/stock/wmt/articles/629160/walmart-is-priced-almost-like-1999-holders-then-waited-12-years/2026-11-27",
-"pub": "2026-11-27T15:42:20+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T16:14:06+00:00"
-},
-{
-"id": "27d6df3afc72",
-"t": "XEL",
-"title": "How to Build $4,875 a Month in Dividend Income and Owe $0 in Federal Tax",
-"url": "https://247wallst.com/personal-finance/2026/11/27/how-to-build-4875-a-month-in-dividend-income-and-owe-0-in-federal-tax/",
-"pub": "2026-11-27T15:41:24+00:00",
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-27T16:14:06+00:00"
