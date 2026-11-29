@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-29 21:24",
-"rot": 153,
+"updated_kst": "2026-11-29 21:44",
+"rot": 34,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -8,14 +8,54 @@
 "PR Newswire": "0건",
 "Business Wire": "0건",
 "CNBC": "63건",
-"Bloomberg": "20건",
+"Bloomberg": "21건",
 "WSJ": "60건",
-"Reuters": "22건",
+"Reuters": "21건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "66fe35e10bd3",
+"t": "NVDA",
+"title": "Cathie Wood bought Nvidia at $227 and sold as it hit $125 — right before its best day since 2003. Avoid the same mistake",
+"url": "https://finance.yahoo.com/markets/stocks/articles/cathie-wood-bought-nvidia-227-123000771.html",
+"pub": "2026-11-29T12:30:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T12:44:00+00:00"
+},
+{
+"id": "1ec9a1549f20",
+"t": "SPCX",
+"title": "Once Upon a Time, Google Helped Create SpaceX Starlink. Google's Next Move: Use Blue Origin to Put AI in Space.",
+"url": "https://www.fool.com/investing/2026/11/29/google-helped-create-spacex-starlink-next-move-use-blue-origin-to-put-ai-in-space/",
+"pub": "2026-11-29T12:27:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T12:44:00+00:00"
+},
+{
+"id": "71414d1b58b9",
+"t": "NVDA",
+"title": "Should You Buy SentinelOne Stock Before Dec. 3? Palo Alto Networks Just Gave You a Big Hint.",
+"url": "https://www.fool.com/investing/2026/11/29/should-buy-sentinelone-stock-before-dec-3-palo-alto-networks-big-hint/",
+"pub": "2026-11-29T12:25:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T12:44:00+00:00"
+},
+{
+"id": "f4c94d225b5b",
+"t": "TSM",
+"title": "Taiwan Semiconductor Manufacturing (TSM) Reached Version 0.9 Of Its A14 Process Kit",
+"url": "https://finance.yahoo.com/technology/articles/taiwan-semiconductor-manufacturing-tsm-reached-120919876.html",
+"pub": "2026-11-29T12:09:19+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T12:44:00+00:00"
+},
 {
 "id": "03bd7f45010a",
 "t": "COHR",
@@ -2215,6 +2255,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-28T13:27:46+00:00"
+},
+{
+"id": "ab4703b79d4b",
+"t": "TSLA",
+"title": "Tesla Is Making Quiet Gains in Europe—But the Bigger Payoff Could Take Years",
+"url": "https://www.marketbeat.com/articles/tesla-is-making-quiet-gains-in-europebut-the-bigger-payoff-could-take-years/",
+"pub": "2026-11-28T12:35:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T12:44:00+00:00"
 },
 {
 "id": "e20168fbc36b",
@@ -7969,54 +8019,14 @@
 "seen": "2026-11-27T14:34:12+00:00"
 },
 {
-"id": "ea7f63d95962",
-"t": "NVDA",
-"title": "AMD Rises 4% Despite Erste Group Downgrade on Valuation; Marvell Climbs 6%, Intel Gains 5%",
-"url": "https://247wallst.com/investing/2026/11/27/amd-rises-4-despite-erste-group-downgrade-on-valuation-marvell-climbs-6-intel-gains-5/",
-"pub": "2026-11-27T14:02:55+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T14:14:40+00:00"
-},
-{
-"id": "385a4193fdca",
-"t": "NVDA",
-"title": "Nvidia freezing chip orders to four Southeast Asian countries",
-"url": "https://finance.yahoo.com/video/nvidia-freezing-chip-orders-to-four-southeast-asian-countries-140011925.html",
-"pub": "2026-11-27T14:00:11+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T14:14:40+00:00"
-},
-{
-"id": "255c33f1c341",
-"t": "SPCX",
-"title": "Stock Market Today: Dow Futures Jump 650 Points As Nvidia Rebounds; Anthropic, SpaceX, Tesla Rally (Live Coverage)",
-"url": "https://finance.yahoo.com/m/86a4597f-ee47-3048-ae92-1a56fa4711e5/stock-market-today%3A-dow.html",
-"pub": "2026-11-27T14:00:02+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T14:14:40+00:00"
-},
-{
-"id": "eac6c2da8d64",
-"t": "GOOGL",
-"title": "AI Search Optimization for SaaS and Financial-Services Companies as All Organic Search Moves to AI",
-"url": "https://finance.yahoo.com/technology/ai/articles/ai-search-optimization-saas-financial-140000805.html",
-"pub": "2026-11-27T14:00:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T14:14:40+00:00"
-},
-{
-"id": "dda7f225e00d",
-"t": "SAP",
-"title": "Tradlinx Ocean Visibility Delivers 251% ROI Within a Year of Adoption, Analysis of 270 Shippers and Forwarders Finds",
-"url": "https://finance.yahoo.com/small-business/articles/tradlinx-ocean-visibility-delivers-251-140000126.html",
-"pub": "2026-11-27T14:00:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T14:44:45+00:00"
+"id": "76c07efd2844",
+"t": "",
+"title": "Louis Vuitton Said to Plan China Chief Change After Sales Plunge",
+"url": "https://www.bloomberg.com/news/articles/2026-11-29/louis-vuitton-said-to-plan-china-chief-change-after-sales-plunge",
+"pub": "2026-11-29T12:12:46+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-29T12:44:00+00:00"
 },
 {
 "id": "f0040ea58464",
@@ -11007,16 +11017,6 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-28T14:44:30+00:00"
-},
-{
-"id": "1cbea8faf94d",
-"t": "",
-"title": "TKSNF.PQ - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1temM4bWM5NzBYZkhXd2lFSHFzN0pPMDdXT1hCUVhfM19sNXVjcVpkbWZkcUdNM1BVakZ0MkQ2M3JiSk8teHVCcndCYTVhYmVfeHlCOEZYbExFUG56ajI4OUJZdklvOEVXWTFBbzBMVkM?oc=5",
-"pub": "2026-11-28T03:29:39+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T11:14:21+00:00"
 }
 ]
 }
