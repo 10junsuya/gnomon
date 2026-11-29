@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-29 11:44",
-"rot": 24,
+"updated_kst": "2026-11-29 11:53",
+"rot": 84,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,7 +10,7 @@
 "CNBC": "63건",
 "Bloomberg": "21건",
 "WSJ": "60건",
-"Reuters": "24건",
+"Reuters": "100건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
@@ -8149,6 +8149,16 @@
 "seen": "2026-11-29T00:47:41+00:00"
 },
 {
+"id": "2d83884f6c63",
+"t": "",
+"title": "002498.SZ - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPeHczRXNlMHhNQ0ExZjByS0QwbzUzVXVncVVFWTBIYUc0bFhxLTFVRV9kUktUX1lldWFxZVpVZUtseC13R3VsVDctalQxRzd5Ymk0ZzI5LTNHMzZQbk5mbXgyZTY0M0ZMM2NYQldzd3h1dkthdUZJWjc2UUVNZFBiNWdObGNVcmNy?oc=5",
+"pub": "2026-11-28T21:40:18+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T02:53:50+00:00"
+},
+{
 "id": "347d1fcca6a3",
 "t": "",
 "title": "Israeli-Arab Leader Indicates He Sees Hamas as a Terrorist Group",
@@ -8399,6 +8409,16 @@
 "seen": "2026-11-28T19:14:15+00:00"
 },
 {
+"id": "08dd191bc522",
+"t": "",
+"title": "OUE Real Estate Investment Trust (OUEI.SI) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBWdmxkUGwtejRZTUFPbWhobXctWXlpUm5ici12VDZoQTdrb3JCZVo3UnNyOVBjSmtFelBvN3pzSmViVTVRT0pQZ0pEdEhSejA4RWp3WU9STGw4NjJBVl82LTc2b3F0cVNwLVRUbA?oc=5",
+"pub": "2026-11-28T17:07:50+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T02:53:50+00:00"
+},
+{
 "id": "1e50d3ac58ce",
 "t": "",
 "title": "9605JPY.JPx - Reuters",
@@ -8577,6 +8597,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-28T19:14:15+00:00"
+},
+{
+"id": "c001672d2c05",
+"t": "",
+"title": "0240.HZ - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNZmo3TGFhVmsyNnZXSmVSQXdWT1RsVm9UVW9VRnFldEJCUDYwUVduMy1hbGoyUko0OVpoTWY1ZXZlVVV6TmY4RnlGSVZ5SThUUXdCVmMzRDlPQ2pvNDllMEVTeDU1STFuSVpwM1U3eHMxRy1fMlVMcHFiZUdLU0h4eU9GMzN4TFBrc2FXZDViUTI?oc=5",
+"pub": "2026-11-28T15:08:16+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T02:53:50+00:00"
 },
 {
 "id": "ab2ed2366dd4",
@@ -10987,36 +11017,6 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-28T12:15:24+00:00"
-},
-{
-"id": "08bf30ed2d95",
-"t": "",
-"title": "4272.JSF - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNWWVpQXBpSWs5N200UEJlTXVEbldQTFN3SVlhQm9kT05KMUxpQkYyVHJuTDZXTFU2emZUTTkzNVdnMnRkbWc0Y1dmX0ltYThkU050TzZ3bkFGTUtJZk1TdlcyX3VMQ29MY3NscG52amlERkdDOHBmdDdYTmJaVEFCRFdXbFdZdjA?oc=5",
-"pub": "2026-11-27T19:24:11+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-27T22:43:58+00:00"
-},
-{
-"id": "90479f072a34",
-"t": "",
-"title": "Canadian dollar holds on to weekly gain as investors bet on December rate hike - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNZDMzeEhGMS00MUM4bVRWVHg3YzBnczVQRzEwNHJDMGJCbFZtQkZtUktrSl8xUTF5UkpyTmVKWjBTdkg3Mno4QW1TRW0wSG0tTUFnX2doZWt4dld1MlJQYzlmMHR0UjgzajBuZl9DYkhhYWtWRmVBSGNsa2xON29YdFR6VmNCOEhsX3FRLXdLTWw0RnZXVXRMTTZMRGdfa21KSnNXb1lxMnpJOGxRMGQ3NFpZTQ?oc=5",
-"pub": "2026-11-27T19:21:23+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-27T19:44:43+00:00"
-},
-{
-"id": "ec1547ba09a2",
-"t": "",
-"title": "State Street SPDR S&P Oil & Gas Equip & Serv ETF (XES.Z) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBjT1p1N2VJLW9UcXMwLWFwREJROE1KdXd6ZHFiLVl4UEZyV2htc2FoUW94clJLMVlUWDN1Q0NSMTFJclIxd3VpaFlPX3JQSGhSWHhEakR4ZHR6MnlxV3dqZFZKMzZVNUtlT1E?oc=5",
-"pub": "2026-11-27T19:20:55+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T08:44:41+00:00"
 }
 ]
 }
