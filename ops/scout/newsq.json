@@ -1,21 +1,41 @@
 {
-"updated_kst": "2026-11-30 07:24",
-"rot": 163,
+"updated_kst": "2026-11-30 07:44",
+"rot": 44,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
-"GlobeNewswire": "1건",
+"GlobeNewswire": "실패 HTTPError",
 "PR Newswire": "1건",
 "Business Wire": "0건",
 "CNBC": "63건",
 "Bloomberg": "23건",
 "WSJ": "60건",
-"Reuters": "24건",
+"Reuters": "20건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "71170b0dfc0a",
+"t": "AMZN",
+"title": "Amazon owns James Bond, so why does 007 keep leaving Prime Video?",
+"url": "https://www.thestreet.com/entertainment/amazon-owns-james-bond-so-why-does-007-keep-leaving-prime-video",
+"pub": "2026-11-29T22:33:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T22:44:15+00:00"
+},
+{
+"id": "906d70637cf2",
+"t": "NVDA",
+"title": "Billionaire Investor Bill Ackman Has Invested 32% of Pershing Square's $20.5 Billion Stock Portfolio in Just 3 Artificial Intelligence (AI) Stocks",
+"url": "https://www.fool.com/investing/2026/11/29/billionaire-investor-bill-ackman-has-invested-32-of-pershing-square-s-usd20-5-billion-stock-portfolio-in-just-3-artificial-intelligence-ai-stocks/",
+"pub": "2026-11-29T22:20:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T22:44:15+00:00"
+},
 {
 "id": "c99b8aa830a5",
 "t": "AVGO",
@@ -95,6 +115,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-29T22:14:23+00:00"
+},
+{
+"id": "5223e484bc14",
+"t": "NVDA",
+"title": "Stock Futures Poised to Trade Ahead of Jobs Report, Huang’s Capitol Hill Trip",
+"url": "https://finance.yahoo.com/m/591d3bdd-7825-3224-8a39-d0d3410b1391/stock-futures-poised-to-trade.html",
+"pub": "2026-11-29T21:24:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T22:44:15+00:00"
 },
 {
 "id": "33579a04cbb3",
@@ -237,6 +267,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-29T20:44:14+00:00"
+},
+{
+"id": "547c5f0c6fd2",
+"t": "GOOGL",
+"title": "California’s billionaire tax failed, but the real wealth-tax experiment is happening in Florida — ‘the laws of economics remain undefeated’",
+"url": "https://finance.yahoo.com/economy/policy/articles/california-billionaire-tax-failed-real-201121600.html",
+"pub": "2026-11-29T20:11:21+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T22:44:15+00:00"
 },
 {
 "id": "44ed9317ff08",
@@ -937,6 +977,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-29T16:44:13+00:00"
+},
+{
+"id": "699bd6ff6966",
+"t": "CRWD",
+"title": "CrowdStrike Is Buying Zscaler for $43.9 Billion. Don’t Get Too Comfortable Yet.",
+"url": "https://www.barchart.com/story/news/9049162/crowdstrike-is-buying-zscaler-for-43-9-billion-dont-get-too-comfortable-yet",
+"pub": "2026-11-29T16:30:03+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T22:44:15+00:00"
 },
 {
 "id": "fddbeb4c22bc",
@@ -7969,56 +8019,6 @@
 "seen": "2026-11-27T16:49:37+00:00"
 },
 {
-"id": "e92aa8eb1dc9",
-"t": "AMZN",
-"title": "Amazon technical outlook amid Black Friday shopping",
-"url": "https://finance.yahoo.com/markets/stocks/articles/amazon-technical-outlook-amid-black-155428563.html",
-"pub": "2026-11-27T15:54:28+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T16:14:06+00:00"
-},
-{
-"id": "68fe13941b76",
-"t": "NVDA",
-"title": "AMD's Earnings & Why Stocks Surged",
-"url": "https://www.fool.com/investing/2026/11/27/amd-s-earnings-and-why-stocks-surged/",
-"pub": "2026-11-27T15:54:01+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T16:14:06+00:00"
-},
-{
-"id": "4ff8e6131618",
-"t": "GS",
-"title": "Goldman Sachs Names Top China Humanoid Robotics Stocks to Watch",
-"url": "https://finance.yahoo.com/technology/ai/articles/goldman-sachs-names-top-china-155347636.html",
-"pub": "2026-11-27T15:53:47+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T16:49:37+00:00"
-},
-{
-"id": "2b6266afc02b",
-"t": "VRTX",
-"title": "Citi Says Vertex’s Povetacicept Delay Is ‘Not Thesis Changing,’ Maintains Its ‘Buy’ Rating",
-"url": "https://stocktwits.com/news-articles/markets/equity/citi-says-vertex-s-povetacicept-delay-is-not-thesis-changing-maintains-its-buy-rating/cNbCUsZR9Ve",
-"pub": "2026-11-27T15:52:56+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T16:14:06+00:00"
-},
-{
-"id": "25a7a120dd65",
-"t": "WMT",
-"title": "Walmart technical outlook amid Black Friday",
-"url": "https://finance.yahoo.com/markets/stocks/articles/walmart-technical-outlook-amid-black-155256189.html",
-"pub": "2026-11-27T15:52:56+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T16:49:37+00:00"
-},
-{
 "id": "0ae0ec007fb5",
 "t": "",
 "title": "Spain's PM Pedro Sanchez calls PP leader Feijoo to concede defeat in Sunday's election - EFE",
@@ -8567,6 +8567,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-29T21:44:37+00:00"
+},
+{
+"id": "7b23ffe20e0d",
+"t": "",
+"title": "Nomura Holdings, Inc. (NMR.A) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1uUzF6Sk0wMTJKT0Vza2Q1ZFE3UmJmVjFUcTJaZXFOZVVwcFNhcWkybFIyUmNITnBjMmhDYUxGOWhWMF8tX25sa3RGekZCcUNHUkRtME1kMGw4XzVJZm5MeEM0d2JHSkdjTXc?oc=5",
+"pub": "2026-11-29T12:27:48+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T22:44:15+00:00"
 },
 {
 "id": "bffa09feeeba",
@@ -11007,16 +11017,6 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-28T16:16:18+00:00"
-},
-{
-"id": "e9f7bab1ae8a",
-"t": "",
-"title": "BHM Capital Financial Services PSC (BHMCAPITAL.DU) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOLV81TXZHSDNfZ0U1eUZnSlFJWlJwLTJSNGZaYTBRMC04SjBfMkZGenNmTG5yTzc5TU50ekU5VmUwc1dLd28xaDRyYW4yRVJtcVJEYUhGaFc2YWtpbHdvb1B6N00zZmNiNWJ3YlRHdXRxcFF4eGNEcjQzdjhvT1BqaGt1RFlUT083VXNRd2NRaWo3NkJpbzhMOUNGXzlyaFpfTHN3VUI1dm1KdEtZOHZ2X1BxUzZMZThCT2c?oc=5",
-"pub": "2026-11-28T12:41:33+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T20:44:35+00:00"
 }
 ]
 }
