@@ -1,14 +1,14 @@
 {
-"updated_kst": "2026-11-29 19:14",
-"rot": 91,
+"updated_kst": "2026-11-29 19:28",
+"rot": 151,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
-"Yahoo Finance": "119종목 확인 · 실패 1",
+"Yahoo Finance": "120종목 확인 · 실패 0",
 "GlobeNewswire": "실패 HTTPError",
 "PR Newswire": "0건",
 "Business Wire": "0건",
 "CNBC": "63건",
-"Bloomberg": "20건",
+"Bloomberg": "19건",
 "WSJ": "60건",
 "Reuters": "100건",
 "FinancialJuice": "100건",
@@ -255,6 +255,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-29T06:44:00+00:00"
+},
+{
+"id": "01c3f3640007",
+"t": "NVDA",
+"title": "Cathie Wood, George Soros and Another Famous Investor Own Advanced Micro Devices. Here’s Who Sold Recently",
+"url": "https://www.tikr.com/blog/cathie-wood-george-soros-and-another-famous-investor-own-advanced-micro-devices-heres-who-sold-recently",
+"pub": "2026-11-29T06:07:39+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T10:28:04+00:00"
 },
 {
 "id": "876d5d780cff",
@@ -8009,16 +8019,6 @@
 "seen": "2026-11-27T14:34:12+00:00"
 },
 {
-"id": "a0d6a8c3e345",
-"t": "DELL",
-"title": "Top Big Data Stocks to Tap the Growing AI-Driven Opportunity",
-"url": "https://finance.yahoo.com/technology/ai/articles/top-big-data-stocks-tap-132700343.html",
-"pub": "2026-11-27T13:27:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T14:44:45+00:00"
-},
-{
 "id": "6dd447ee3de0",
 "t": "",
 "title": "OPEC+ to Keep Oil Quotas Flat in Early 2027, Delegates Say",
@@ -8927,6 +8927,16 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-11-28T19:44:48+00:00"
+},
+{
+"id": "296b5c18cef4",
+"t": "",
+"title": "WKHS.B - Reuters",
+"url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOMkgwblNpMTJxNnlFbjljbkdqUmo4Q2JGQkhhM2FzbVRMcnJvdXpFaXNOQmJjT3JJM2lSTFRCTW45aFFCTWJzTC1CSDQ1UnFnYUJJYzFQTHluaHc0VlAyNVk0SjVFSE85dDI0MjRyZkphMVV3bGo5WER6aHJQTUZKN1JsUkI?oc=5",
+"pub": "2026-11-28T19:40:26+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T10:28:04+00:00"
 },
 {
 "id": "6ea23d06515e",
@@ -11007,16 +11017,6 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-28T14:44:30+00:00"
-},
-{
-"id": "6fa5c185ac26",
-"t": "",
-"title": "Wall Street stages major comeback during Thanksgiving-shortened trading week",
-"url": "https://www.foxbusiness.com/markets/wall-street-stages-major-comeback-thanksgiving-shortened-trading-week",
-"pub": "2026-11-28T02:00:10+00:00",
-"src": "Fox Business",
-"kind": "market",
-"seen": "2026-11-28T02:14:55+00:00"
 }
 ]
 }
