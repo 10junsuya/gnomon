@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-30 03:14",
-"rot": 159,
+"updated_kst": "2026-11-30 03:44",
+"rot": 40,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,92 @@
 "CNBC": "63건",
 "Bloomberg": "23건",
 "WSJ": "60건",
-"Reuters": "21건",
+"Reuters": "19건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "f4a8690eed7e",
+"t": "META",
+"title": "WhatsApp and Verizon team up to fix a costly travel headache",
+"url": "https://www.thestreet.com/travel/whatsapp-and-verizon-team-up-to-fix-a-costly-travel-headache",
+"pub": "2026-11-29T18:33:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T18:44:27+00:00"
+},
+{
+"id": "ddf4f7024e0e",
+"t": "PLTR",
+"title": "Palantir Went From Defense Contractor to AI Powerhouse. Here’s What Early Investors Made",
+"url": "https://247wallst.com/investing/2026/11/29/palantir-went-from-defense-contractor-to-ai-powerhouse-heres-what-early-investors-made/",
+"pub": "2026-11-29T18:32:52+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T18:44:27+00:00"
+},
+{
+"id": "09d8f85f47c4",
+"t": "AMZN",
+"title": "Billionaire Steve Cohen’s Point72 Grew Its Microsoft Stake From 31,522 Shares to 2.06 Million",
+"url": "https://247wallst.com/investing/2026/11/29/billionaire-steve-cohens-point72-grew-its-microsoft-stake-from-31522-shares-to-2-06-million/",
+"pub": "2026-11-29T18:31:12+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T18:44:27+00:00"
+},
+{
+"id": "867c761a5d0f",
+"t": "AVGO",
+"title": "Alphabet Just Shared Bad News For Broadcom Investors. Here’s Why I’m Not Selling.",
+"url": "https://www.fool.com/investing/2026/11/29/alphabet-just-shared-bad-news-for-broadcom-investors-here-s-why-i-m-not-selling/",
+"pub": "2026-11-29T18:20:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T18:44:27+00:00"
+},
+{
+"id": "29031834c117",
+"t": "NVDA",
+"title": "Netflix Is Buying Back More Stock Than It Earns In Cash",
+"url": "https://www.fool.com/investing/2026/11/29/netflix-is-buying-back-more-stock-than-it-earns-in-cash/",
+"pub": "2026-11-29T18:09:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T18:44:27+00:00"
+},
+{
+"id": "54d1eb2e82bd",
+"t": "ANET",
+"title": "How New Tariffs Could Hit Arista, HPE, And Super Micro Stock",
+"url": "https://finance.yahoo.com/economy/policy/articles/tariffs-could-hit-arista-hpe-180722405.html",
+"pub": "2026-11-29T18:07:22+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T18:44:27+00:00"
+},
+{
+"id": "99f8ff977f5c",
+"t": "GOOGL",
+"title": "Microsoft (MSFT) Drawn Into US Air Force Cloud One Breach Questions",
+"url": "https://finance.yahoo.com/technology/articles/microsoft-msft-drawn-us-air-180623231.html",
+"pub": "2026-11-29T18:06:23+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T18:44:27+00:00"
+},
+{
+"id": "2e23d20fbdee",
+"t": "TSLA",
+"title": "Musk Calls Model Y “the Best-Selling Car on Earth.” In Europe, It Trails Only a Car a Third Its Price",
+"url": "https://www.tikr.com/blog/musk-calls-model-y-the-best-selling-car-on-earth-in-europe-it-trails-only-a-car-a-third-its-price",
+"pub": "2026-11-29T17:59:40+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T18:44:27+00:00"
+},
 {
 "id": "a1ea99ecd2f6",
 "t": "NVDA",
@@ -7618,6 +7698,16 @@
 "seen": "2026-11-27T15:40:28+00:00"
 },
 {
+"id": "229670a57efc",
+"t": "COHR",
+"title": "Anthropic Stock Jumps to Reveal Its True Place in the AI Trade",
+"url": "https://finance.yahoo.com/m/eac9c281-033c-3c73-8b9a-a27703a8cdc9/anthropic-stock-jumps-to.html",
+"pub": "2026-11-27T15:32:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T18:44:27+00:00"
+},
+{
 "id": "2cdeddffa2c2",
 "t": "NVDA",
 "title": "5 Best Up and Coming Data Center Stocks to Buy for 2027",
@@ -7923,96 +8013,6 @@
 "title": "All these Nvidia headlines are just noise: Why you should keep watching AI spending",
 "url": "https://finance.yahoo.com/video/all-these-nvidia-headlines-are-just-noise-why-you-should-keep-watching-ai-spending-152236102.html",
 "pub": "2026-11-27T15:22:36+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T15:40:28+00:00"
-},
-{
-"id": "310eb9522fc2",
-"t": "AAPL",
-"title": "Apple Stock Isn’t Just an Anti-AI Haven. It’s an All-Purpose Winner.",
-"url": "https://finance.yahoo.com/m/253b5457-75bb-3a4e-9004-f3214100cc8d/apple-stock-isn%E2%80%99t-just-an.html",
-"pub": "2026-11-27T15:18:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T17:14:37+00:00"
-},
-{
-"id": "45564dea22c2",
-"t": "COST",
-"title": "Wall Street Gravitates To Reliable Retailer Costco In Rocky Market. But This Test Looms.",
-"url": "https://finance.yahoo.com/m/7a4a70d2-82a7-313f-b7bb-a323a8e6795c/wall-street-gravitates-to.html",
-"pub": "2026-11-27T15:15:56+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T15:44:21+00:00"
-},
-{
-"id": "ac7c52a3ca60",
-"t": "GE",
-"title": "National Presto (NPK) Stock Is Up 4.9% Today Without Company News",
-"url": "https://finance.yahoo.com/markets/stocks/articles/national-presto-npk-stock-4-151516868.html",
-"pub": "2026-11-27T15:15:16+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T15:40:28+00:00"
-},
-{
-"id": "73adf05beebe",
-"t": "VRTX",
-"title": "Tevogen (TVGN) Stock Is Down 15.8% Today Without Company News",
-"url": "https://finance.yahoo.com/markets/stocks/articles/tevogen-tvgn-stock-down-15-151516196.html",
-"pub": "2026-11-27T15:15:16+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T15:40:28+00:00"
-},
-{
-"id": "b1a64b8d8cfc",
-"t": "MO",
-"title": "Altria Explores $30 Billion Tobacco Carve-Up. It’s a Race Against Time.",
-"url": "https://finance.yahoo.com/m/e5adcf98-180d-3284-ad37-8c45e4b60d21/altria-explores-%2430-billion.html",
-"pub": "2026-11-27T15:14:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T18:15:20+00:00"
-},
-{
-"id": "750df0923730",
-"t": "MU",
-"title": "5 Cheap Stocks that Will Explode in 2027",
-"url": "https://finance.yahoo.com/markets/stocks/articles/5-cheap-stocks-explode-2027-151335148.html",
-"pub": "2026-11-27T15:13:35+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T15:40:28+00:00"
-},
-{
-"id": "357b4f09ecd0",
-"t": "TSLA",
-"title": "XPENG Maps Out 2027 Robotaxi Launch and Mass Production of IRON Humanoid Robot",
-"url": "https://www.marketbeat.com/instant-alerts/event-xpeng-maps-out-2027-robotaxi-launch-and-mass-production-of-iron-humanoid-robot-2026-11-27/",
-"pub": "2026-11-27T15:12:39+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T15:40:28+00:00"
-},
-{
-"id": "cb28c74ff20e",
-"t": "SPCX",
-"title": "Stocks snap from a $6 trillion washout to a $3 trillion surge as Nvidia, Micron, and SpaceX bounce back",
-"url": "https://finance.yahoo.com/markets/article/stocks-snap-from-a-6-trillion-washout-to-a-3-trillion-surge-as-nvidia-micron-and-spacex-bounce-back-151218930.html",
-"pub": "2026-11-27T15:12:18+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T15:14:26+00:00"
-},
-{
-"id": "5777a63a09da",
-"t": "PANW",
-"title": "Palo Alto Networks (PANW) Stock Looks Fully Valued Despite Firewall Patch News",
-"url": "https://finance.yahoo.com/markets/stocks/articles/palo-alto-networks-panw-stock-151152236.html",
-"pub": "2026-11-27T15:11:52+00:00",
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-27T15:40:28+00:00"
