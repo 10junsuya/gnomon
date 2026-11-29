@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-30 04:45",
-"rot": 41,
+"updated_kst": "2026-11-30 05:14",
+"rot": 101,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,22 @@
 "CNBC": "63건",
 "Bloomberg": "23건",
 "WSJ": "60건",
-"Reuters": "100건",
+"Reuters": "22건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "1ff95a16c243",
+"t": "NVDA",
+"title": "Here's Where Most of Disney's 2026 Profit Growth Came From (Supporting a 33% Dividend Increase This Year)",
+"url": "https://www.fool.com/investing/2026/11/29/heres-where-most-of-disneys-2026-profit-growth-came-from-supporting-a-33-dividend-increase-this-year/",
+"pub": "2026-11-29T19:43:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T20:14:04+00:00"
+},
 {
 "id": "1ab6655fdd85",
 "t": "NVDA",
@@ -8008,14 +8018,44 @@
 "seen": "2026-11-27T16:49:37+00:00"
 },
 {
-"id": "eba61a661ba2",
-"t": "STRL",
-"title": "Sterling Infrastructure (STRL) Down 30.2% Since Last Earnings Report: Can It Rebound?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/sterling-infrastructure-strl-down-30-153024616.html",
-"pub": "2026-11-27T15:30:24+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T16:44:40+00:00"
+"id": "5e2f54e28e26",
+"t": "",
+"title": "Spain's Socialist Party slightly ahead in Sunday's election on 30.6%, conservative People's Party a close second - early tally with around 10% of votes counted",
+"url": "https://www.financialjuice.com/News/9871834/Spains-Socialist-Party-slightly-ahead-in-Sundays-election-on-306-conservative-Peoples-Party-a-close-second---early-tally-with-around-10-of-votes-counted.aspx?xy=rss",
+"pub": "2026-11-29T20:14:32+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-29T20:14:04+00:00"
+},
+{
+"id": "f0b246552aff",
+"t": "",
+"title": "Israel to Allow First Foreign Peacekeepers to Operate in Gaza",
+"url": "https://www.bloomberg.com/news/articles/2026-11-29/israel-to-allow-first-foreign-peacekeepers-to-operate-in-gaza",
+"pub": "2026-11-29T20:04:13+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-29T20:14:04+00:00"
+},
+{
+"id": "f188054b6015",
+"t": "",
+"title": "Bond Traders Look to Jobs Data for Clues on Fed’s Rate-Hike Path",
+"url": "https://www.bloomberg.com/news/articles/2026-11-29/bond-traders-look-to-jobs-data-for-clues-on-fed-s-rate-hike-path",
+"pub": "2026-11-29T20:00:00+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-29T20:14:04+00:00"
+},
+{
+"id": "bb104dcfe119",
+"t": "",
+"title": "Brazil’s Wall Street Revels in Getting Its Banker on the Inside",
+"url": "https://www.bloomberg.com/news/articles/2026-11-29/brazil-s-wall-street-revels-in-getting-its-banker-on-the-inside",
+"pub": "2026-11-29T20:00:00+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-29T20:14:04+00:00"
 },
 {
 "id": "07a34ee9ba1e",
@@ -10976,46 +11016,6 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-11-28T11:23:03+00:00"
-},
-{
-"id": "ae2342536efc",
-"t": "",
-"title": "Thailand Looks to Seal EU Trade Deal by End-2027, PM Anutin Says",
-"url": "https://www.bloomberg.com/news/articles/2026-11-28/thailand-looks-to-seal-eu-trade-deal-by-end-2027-pm-anutin-says",
-"pub": "2026-11-28T11:17:38+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-28T12:45:14+00:00"
-},
-{
-"id": "71d858bd7ce3",
-"t": "",
-"title": "Corgi U.S. Small-Cap 15% Structured Bffr ETF-Jul S (SCJL.N) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9McXBNaC02T3kxam9QVUpuSy1rbDNzbnZTT3FuckZVdngzT1pQTnhpWEZwQkZxczNFNkp3NVRHNGhtLWR2TXYtOWdESkJpZHc1NUswekhubk94MUtoQzFpcjRwbU40a1FMRGF4bQ?oc=5",
-"pub": "2026-11-28T11:14:48+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T14:24:45+00:00"
-},
-{
-"id": "c0d70edb1ad0",
-"t": "",
-"title": "0QND.L - Reuters",
-"url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNWTYwZTlDcWpYRWFyeXViUkNaWHlyQW5lYks5Rjl0Tk9nQmJNeWZjSnY3OU4zM1FIV3hYRHA5TnFqM0JuX2QxNkJqLXdMTVk5Wi0xYVpZMmQ1ckg1MDhEUUV6RlBiZUFXZ1ZDVTgyS1pDYnpIbnRQWloyRG12QVZieA?oc=5",
-"pub": "2026-11-28T11:11:46+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T06:08:05+00:00"
-},
-{
-"id": "69f7f61e9a44",
-"t": "",
-"title": "Ningbo Joyson Electronic Corp. (0699.HK) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1neXlwamduTjlsMkZ6dTlYc0VnMlRjN2VBbUM3b1ctMnBkRHZOdEtQLUd2Xy12T3ZZZmZXenRKMlNhYjFlZzRCQzI3TzhKaDJnYTF6dHFLQUtpRE05dnExWGw1S2dmUmtyblh6Mm9oaw?oc=5",
-"pub": "2026-11-28T11:08:44+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T20:44:35+00:00"
 }
 ]
 }
