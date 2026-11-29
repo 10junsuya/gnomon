@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-29 15:44",
-"rot": 28,
+"updated_kst": "2026-11-29 16:14",
+"rot": 88,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -8,14 +8,24 @@
 "PR Newswire": "0건",
 "Business Wire": "0건",
 "CNBC": "63건",
-"Bloomberg": "23건",
+"Bloomberg": "24건",
 "WSJ": "60건",
-"Reuters": "100건",
+"Reuters": "22건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "0e949846e7ff",
+"t": "SPCX",
+"title": "Musk Says Grok Bot “Can Do Almost Anything.” One Founder’s Team Already Prefers It to Claude",
+"url": "https://www.tikr.com/blog/musk-says-grok-bot-can-do-almost-anything-one-founders-team-already-prefers-it-to-claude",
+"pub": "2026-11-29T07:03:12+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T07:14:37+00:00"
+},
 {
 "id": "ffd563f76d85",
 "t": "NVDA",
@@ -8009,14 +8019,14 @@
 "seen": "2026-11-27T14:14:40+00:00"
 },
 {
-"id": "8248045e9507",
-"t": "CRWD",
-"title": "CrowdStrike (CRWD) Is a Trending Stock: Facts to Know Before Betting on It",
-"url": "https://finance.yahoo.com/markets/stocks/articles/crowdstrike-crwd-trending-stock-facts-130004351.html",
-"pub": "2026-11-27T13:00:04+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T14:34:12+00:00"
+"id": "4ac79fe63233",
+"t": "",
+"title": "South Korea Stock Rescue Fund May Double as Talks Said to Begin",
+"url": "https://www.bloomberg.com/news/articles/2026-11-29/south-korea-stock-rescue-fund-may-double-as-talks-said-to-begin",
+"pub": "2026-11-29T06:41:13+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-29T07:14:37+00:00"
 },
 {
 "id": "7349624d7528",
@@ -8277,6 +8287,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-29T02:44:39+00:00"
+},
+{
+"id": "be6cd27e5f50",
+"t": "",
+"title": "Yonex Co Ltd (7906.T) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNWjlndDFPRmtnT3ZGMXZmdjg0aV9kQVdrVm5zazQ4QUhfbEtXb2JQQWFMUzVYU2tFSHd4OHBCZk82bGJQSjZQODFwSlI0VVBmYnhDYmM5TWp0T2lmOUZCTl9oa0dabzN2M3pTcy04OFNVYk9yRllzb1poQ0tkTUVrRnA2eE03LWM5SXhTeXBPUmVqX0xEMERTYU1TQ0N6Zw?oc=5",
+"pub": "2026-11-28T23:56:08+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T07:14:37+00:00"
 },
 {
 "id": "0905adf018d0",
@@ -10997,26 +11017,6 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-28T05:44:27+00:00"
-},
-{
-"id": "7314bb65184a",
-"t": "",
-"title": "iShares MSCI Europe Small-Cap ETF (IEUS.OQ) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE8zSHdtTndsMjRLZlJlUnM1VGF5bTA1bU45Mlo0SFVRSlM1c0ZONkVpb2ZyV251QVMwZV9wNmRFSEFBYmZPYzFHc3dBc2tGek9EU091aVNFSFdXRFRtZUJRSm5RXzVBeFJHNWFOUG9B?oc=5",
-"pub": "2026-11-27T23:36:26+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T08:44:41+00:00"
-},
-{
-"id": "1e408456ddd5",
-"t": "",
-"title": "CTW (CTW.OQ) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5GLWN3ZFRzZmZUVk9mVi12bC1NTmZZbEtISVc1TzRWbjlZWlhOV2U0YmNiOFdiWk9OVURoSFVJeGZSSWQ1aV85Mm1DUVVFNEY3THdoX2VWWWRHYTUzdWJyWDJUSDBQNDZzMXJ4b05R?oc=5",
-"pub": "2026-11-27T23:30:43+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T16:14:24+00:00"
 }
 ]
 }
