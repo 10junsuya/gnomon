@@ -5742,3 +5742,4 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: [DCD](https://www.datacenterdynamics.com/en/news/quanta-inks-367m-deal-with-bloom-energy-for-two-fuel-cell-anchored-microgrid-systems/) · 공식 여부: 보도
 - 확신도: 중간(공시 원문 미확인 — 여러 매체가 같은 금액·날짜)
 - 교훈: 대만·일본 회사의 거래소 공시로 먼저 알려진 미국 회사 계약(콴타 → 블룸)은 미국 회사 보도자료가 없어 Scout 에 사흘 늦게 올라왔어요. 상대 회사 이름으로도 검색해요.
+- 앱 다시 게시: 성공 — 버전 376 (live 와 비교해 다른 곳은 데이터 블록 4줄뿐이라 저장소 최신으로 올림).
