@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-30 02:44",
-"rot": 39,
+"updated_kst": "2026-11-30 02:55",
+"rot": 99,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,32 @@
 "CNBC": "63건",
 "Bloomberg": "22건",
 "WSJ": "60건",
-"Reuters": "95건",
+"Reuters": "94건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "77cc861820ab",
+"t": "SPCX",
+"title": "Amazon has a SpaceX problem that just became much bigger",
+"url": "https://www.thestreet.com/latest-news/amazon-has-a-spacex-problem-that-just-became-much-bigger",
+"pub": "2026-11-29T17:47:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T17:55:28+00:00"
+},
+{
+"id": "29d704def969",
+"t": "VOO",
+"title": "If the S&P 500 Sinks by 20%, I'm Not Selling Anything. Here's Why.",
+"url": "https://www.fool.com/investing/2026/11/29/if-the-sp-500-sinks-by-20-im-not-selling-anything-heres-why/",
+"pub": "2026-11-29T17:35:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T17:55:28+00:00"
+},
 {
 "id": "d13f7c748e84",
 "t": "AMZN",
@@ -25,6 +45,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-29T17:44:23+00:00"
+},
+{
+"id": "75cb5ec3b934",
+"t": "TSLA",
+"title": "Dow Jones Futures Due, Does New Market Rally Have Legs? Nvidia CEO Jensen Huang Heads To Congress.",
+"url": "https://finance.yahoo.com/m/5b917298-e5b5-3d87-b1fa-f7cad345af64/dow-jones-futures-due%2C-does.html",
+"pub": "2026-11-29T17:31:45+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T17:55:28+00:00"
 },
 {
 "id": "4445bdf1b506",
@@ -87,6 +117,16 @@
 "seen": "2026-11-29T17:44:23+00:00"
 },
 {
+"id": "af997f4fe1ab",
+"t": "KO",
+"title": "3 Great Dividend Stocks To Own In November 2026",
+"url": "https://finance.yahoo.com/markets/stocks/articles/3-great-dividend-stocks-own-170806996.html",
+"pub": "2026-11-29T17:08:06+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T17:55:28+00:00"
+},
+{
 "id": "bb037f3ed727",
 "t": "GOOGL",
 "title": "Jim Cramer Says the ‘Great Bifurcation’ He’s Been Waiting for Is Finally Here",
@@ -95,6 +135,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-29T17:14:04+00:00"
+},
+{
+"id": "7d47c38586e4",
+"t": "ARM",
+"title": "What Arm Holders Bought Into",
+"url": "https://finance.yahoo.com/markets/stocks/articles/arm-holders-bought-170701301.html",
+"pub": "2026-11-29T17:07:01+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-29T17:55:28+00:00"
 },
 {
 "id": "8cd8447954a0",
@@ -7969,56 +8019,6 @@
 "seen": "2026-11-27T15:40:28+00:00"
 },
 {
-"id": "fb5e427e23f0",
-"t": "NVDA",
-"title": "Berkshire Hathaway’s CEO, Greg Abel, Just Bought $9.6 Billion Worth of 1 of Buffett’s Favorite Stocks",
-"url": "https://www.fool.com/investing/2026/11/27/berkshire-hathaway-s-ceo-greg-abel-just-bought-usd9-6-billion-worth-of-1-of-buffett-s-favorite-stocks/",
-"pub": "2026-11-27T15:05:02+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T15:14:26+00:00"
-},
-{
-"id": "54e9d8cca3cb",
-"t": "NBIS",
-"title": "Neocloud firms face tighter terms than Nvidia’s old 50% AI chip cutoff",
-"url": "https://www.proactiveinvestors.com/companies/news/1102588/neocloud-firms-face-tighter-terms-than-nvidia-s-old-50-ai-chip-cutoff-1102588.html",
-"pub": "2026-11-27T15:04:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T16:14:06+00:00"
-},
-{
-"id": "9384bc1b5863",
-"t": "DELL",
-"title": "Supermicro’s $80 Billion Sales Ambition Could Change Its Stock Outlook",
-"url": "https://247wallst.com/investing/2026/11/27/supermicros-80-billion-sales-ambition-could-change-its-stock-outlook/",
-"pub": "2026-11-27T15:03:32+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T15:44:21+00:00"
-},
-{
-"id": "5d43989046e2",
-"t": "NVDA",
-"title": "Stock Market Today: Markets Off to a Strong Black Friday Start",
-"url": "https://247wallst.com/investing/2026/11/27/stock-market-today-markets-off-to-a-strong-black-friday-start/",
-"pub": "2026-11-27T15:03:13+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T15:14:26+00:00"
-},
-{
-"id": "dca6a6d48a20",
-"t": "FDX",
-"title": "Spare Parts Logistics - Global Strategic Business Report: Secure Share of the US$99.3 Billion Market by 2030 as CEVA Logistics, DSV A/S, FedEx and GXO Logistics Accelerate AI-Led Fulfillment",
-"url": "https://finance.yahoo.com/technology/articles/spare-parts-logistics-global-strategic-150300233.html",
-"pub": "2026-11-27T15:03:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T15:14:26+00:00"
-},
-{
 "id": "275135f82974",
 "t": "",
 "title": "Spain's election: Voter turnout at 67.7% by 6 p.m. vs 53.1% in 2023 - preliminary Interior Ministry data",
@@ -8057,6 +8057,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-29T17:44:23+00:00"
+},
+{
+"id": "8795155672ad",
+"t": "",
+"title": "ULTA.Z - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPX2hPN0FzRG5BemFHMkwzZlJRWUNZRHpfRlVQandiTERNSmZFNFNleGE5Yk83Zml4Zl83cFJaNm5XRXJRUENUR1FmV3NFcmpmSFljNFV2V213MnFfbHpyak42ZEpoWWszS0phVEJ2RUtvb0NlZjJaRUhoRXYwVFJhZDdB?oc=5",
+"pub": "2026-11-29T14:58:34+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-29T17:55:28+00:00"
 },
 {
 "id": "217f84b3476d",
@@ -11007,16 +11017,6 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-28T11:23:03+00:00"
-},
-{
-"id": "a75a88fc4a00",
-"t": "",
-"title": "XO7.MU - Reuters",
-"url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5tdWU4TzlfMHhWODNvRlVwS2t4RkpmTEswczhUUnJPeEFtdnBpa1UtSFU4SzR3b3Y1NERhOTRMWXZvNTM3bzY2aFQtdmU5Y3JPVFA3dFhvUjltM1dGQUJZandBSG52SVB4LTRBQXJINm9SdXlfcXI0?oc=5",
-"pub": "2026-11-28T09:41:17+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T15:44:43+00:00"
 }
 ]
 }
