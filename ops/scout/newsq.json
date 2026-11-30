@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-30 11:44",
-"rot": 167,
+"updated_kst": "2026-11-30 11:51",
+"rot": 48,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,22 @@
 "CNBC": "63건",
 "Bloomberg": "26건",
 "WSJ": "60건",
-"Reuters": "98건",
+"Reuters": "100건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "4be41389c020",
+"t": "NVDA",
+"title": "Asian markets extend gains as tech firms build on recovery",
+"url": "https://finance.yahoo.com/markets/world-indices/articles/asian-markets-extend-gains-tech-024123882.html",
+"pub": "2026-11-30T02:41:23+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T02:51:22+00:00"
+},
 {
 "id": "a74c69f86e50",
 "t": "SPCX",
@@ -85,6 +95,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-30T02:14:06+00:00"
+},
+{
+"id": "0679075ff96e",
+"t": "NVDA",
+"title": "'Apparently the President Owns a Great Deal of Nvidia Stock': Jim Himes Questions Trump's Financial Interest in Jensen Huang's Return",
+"url": "https://finance.yahoo.com/markets/stocks/articles/apparently-president-owns-great-deal-014100960.html",
+"pub": "2026-11-30T01:41:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T02:51:22+00:00"
 },
 {
 "id": "e351ef2eea43",
@@ -7999,26 +8019,6 @@
 "seen": "2026-11-27T16:49:37+00:00"
 },
 {
-"id": "778e45b84684",
-"t": "AVGO",
-"title": "Qualcomm Is Betting Big on a $5 Billion Opportunity. Here’s What It Could Mean for the Stock",
-"url": "https://247wallst.com/investing/2026/11/27/qualcomm-is-betting-big-on-a-5-billion-opportunity-heres-what-it-could-mean-for-the-stock/",
-"pub": "2026-11-27T16:33:19+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T16:44:40+00:00"
-},
-{
-"id": "93b7e94a4820",
-"t": "BE",
-"title": "Bloom Energy Corporation (BE) is Positioned for Margin Expansion",
-"url": "https://finance.yahoo.com/markets/stocks/articles/bloom-energy-corporation-positioned-margin-163255806.html",
-"pub": "2026-11-27T16:32:55+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T16:44:40+00:00"
-},
-{
 "id": "f11d2cfe7c97",
 "t": "",
 "title": "Asian Stocks Rise as Chips Fuel Tech Rally",
@@ -8597,6 +8597,16 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-11-30T00:44:46+00:00"
+},
+{
+"id": "da91e7c7ab40",
+"t": "",
+"title": "TTAN.OQ - Reuters",
+"url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQSm1NY29qZ01MaGlxNGNxOVBONVY5RnRyM0pPcldVcWFFNUJaVUh6ZG02c2lIN0VxRTk5TjZnLVhNNmpyc0xybzRTNUhmRVlKdlUySWQtempNd0ViclpVaHUxRVBNR2c2bHZPYzV2YUJrcGJXYnRIeVZwQ1JrOUxmM19GUG9uZw?oc=5",
+"pub": "2026-11-30T00:02:18+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-30T02:51:22+00:00"
 },
 {
 "id": "347a02820041",
@@ -11004,16 +11014,6 @@
 "title": "Pickles Holdings Co Ltd (2935.T) | Stock Price & Latest News - Reuters",
 "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9LTXU0cWxBTjVzRTBuaU1HZEZGUUFxZ1lWOUpOV0tqUzZRWW5PS0t3ekhBWHcxM0ZqRzhNTE91RFFCX3NoOG1wV2J6UE9BcjhmQ3owLVRGbkdseFVtUVh0VWFEZGJkWEZSdkVkVmF3?oc=5",
 "pub": "2026-11-28T19:36:04+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T23:44:39+00:00"
-},
-{
-"id": "34c7b3860de2",
-"t": "",
-"title": "Tokyo Gas Co Ltd (TKGSY.PK) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9qX0hyTWk4VS1rcEtQNFp2Q296NU1zMFJEWDlGMHdkb29USkVBMV9SRkd2NjFlSF95M0JodlRpR2tKdzZQTFVhb0o0c1FoRU96X09FRGhwbkJjOUJXUnpCSnVSOUZfRTYxbDhkM2tB?oc=5",
-"pub": "2026-11-28T19:05:18+00:00",
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-28T23:44:39+00:00"
