@@ -1,21 +1,61 @@
 {
-"updated_kst": "2026-11-30 10:50",
-"rot": 47,
+"updated_kst": "2026-11-30 11:14",
+"rot": 107,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
-"GlobeNewswire": "1건",
+"GlobeNewswire": "실패 HTTPError",
 "PR Newswire": "1건",
 "Business Wire": "0건",
 "CNBC": "63건",
 "Bloomberg": "26건",
 "WSJ": "60건",
-"Reuters": "17건",
+"Reuters": "20건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "74717e006df8",
+"t": "NVDA",
+"title": "Palantir's Sales Multiple Has Nearly Halved This Year. Revenue, Not the Stock, Did the Work.",
+"url": "https://www.fool.com/investing/2026/11/29/palantirs-sales-multiple-has-nearly-halved-this-year-revenue-not-the-stock-did-the-work/",
+"pub": "2026-11-30T01:55:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T02:14:06+00:00"
+},
+{
+"id": "4f774806865f",
+"t": "NVDA",
+"title": "Nebius, CoreWeave Risk Being Booted Out Of Nasdaq-100 As Neocloud Selloff Deepens",
+"url": "https://stocktwits.com/news-articles/markets/equity/nebius-core-weave-risk-being-booted-out-of-nasdaq-100-as-neocloud-selloff-deepens/cNREUsUR9no",
+"pub": "2026-11-30T01:52:13+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T02:14:06+00:00"
+},
+{
+"id": "4ba21a36b8ec",
+"t": "SPCX",
+"title": "Dow, S&P 500, Nasdaq Futures Build On Thanksgiving Rally As Nvidia Hearing, Jobs Report Loom: TSLA, SPCX, MRK, JNJ, ABBV, MA Stocks In Focus",
+"url": "https://stocktwits.com/news-articles/markets/equity/dow-s-and-p-500-nasdaq-futures-build-on-thanksgiving-rally-as-nvidia-hearing-jobs-report-loom-tsla-spcx-mrk-jnj-abbv-ma-stocks-in-focus/cNREUrOR9n8",
+"pub": "2026-11-30T01:51:13+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T02:14:06+00:00"
+},
+{
+"id": "023a2d9a07b5",
+"t": "SPCX",
+"title": "SPCX, AAPL, NVDA, VZ, PLTR: Why Retail Traders Couldn’t Take Their Eyes Off These Stocks Last Week",
+"url": "https://stocktwits.com/news-articles/markets/equity/spcx-aapl-nvda-vz-pltr-why-retail-traders-couldn-t-take-their-eyes-off-these-stocks-last-week/cNREUoaR9nF",
+"pub": "2026-11-30T01:48:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T02:14:06+00:00"
+},
 {
 "id": "e351ef2eea43",
 "t": "SPCX",
@@ -7979,44 +8019,94 @@
 "seen": "2026-11-28T00:34:19+00:00"
 },
 {
-"id": "bf92f405e1a7",
-"t": "CME",
-"title": "Silver Prices Exploded 8% Overnight While Wall Street Was Closed for Thanksgiving",
-"url": "https://247wallst.com/investing/2026/11/27/silver-prices-exploded-8-overnight-while-wall-street-was-closed-for-thanksgiving/",
-"pub": "2026-11-27T16:27:31+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T17:14:37+00:00"
+"id": "929b832e6f6e",
+"t": "",
+"title": "JGB Yields Rise as Japan Chip Stocks Gain Sharply",
+"url": "https://www.wsj.com/finance/investing/jgb-yields-rise-as-japan-chip-stocks-gain-sharply-6bd5ee4a",
+"pub": "2026-11-30T02:11:00+00:00",
+"src": "WSJ",
+"kind": "market",
+"seen": "2026-11-30T02:14:06+00:00"
 },
 {
-"id": "8d012520e9d4",
-"t": "NVDA",
-"title": "Frank Talk: Jensen Huang’s return and Anthropic’s shaky debut prove AI is now a national security trade",
-"url": "https://www.proactiveinvestors.com/companies/news/1102593/frank-talk-jensen-huang-s-return-and-anthropic-s-shaky-debut-prove-ai-is-now-a-national-security-trade-1102593.html",
-"pub": "2026-11-27T16:24:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T16:44:40+00:00"
+"id": "996ca1ff7f1e",
+"t": "",
+"title": "BoJ Governor Ueda: will consider impact of past rate hikes on small firms, regional banks in policy guidance",
+"url": "https://www.financialjuice.com/News/9872074/BoJ-Governor-Ueda-will-consider-impact-of-past-rate-hikes-on-small-firms-regional-banks-in-policy-guidance.aspx?xy=rss",
+"pub": "2026-11-30T02:04:45+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T02:14:06+00:00"
 },
 {
-"id": "fdd8989a8910",
-"t": "SNOW",
-"title": "Snowflake (SNOW) Raises Full-Year Outlook Following Third Consecutive Quarter of Growth Acceleration",
-"url": "https://finance.yahoo.com/markets/stocks/articles/snowflake-snow-raises-full-outlook-162232434.html",
-"pub": "2026-11-27T16:22:32+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T16:49:37+00:00"
+"id": "413328b89ad9",
+"t": "",
+"title": "BoJ Governor Ueda: will keep close eye on fx market fluctuations",
+"url": "https://www.financialjuice.com/News/9872073/BoJ-Governor-Ueda-will-keep-close-eye-on-fx-market-fluctuations.aspx?xy=rss",
+"pub": "2026-11-30T02:04:12+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T02:14:06+00:00"
 },
 {
-"id": "68a261063057",
-"t": "SHOP",
-"title": "Shopify vs. Wix.com: Which E-Commerce Stock Has an Edge Right Now?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/shopify-vs-wix-com-e-162100901.html",
-"pub": "2026-11-27T16:21:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T17:45:35+00:00"
+"id": "7244ce69fb71",
+"t": "",
+"title": "BoJ Governor Ueda: crucial for fx rates to adjust in line with fundamentals",
+"url": "https://www.financialjuice.com/News/9872072/BoJ-Governor-Ueda-crucial-for-fx-rates-to-adjust-in-line-with-fundamentals.aspx?xy=rss",
+"pub": "2026-11-30T02:03:38+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T02:14:06+00:00"
+},
+{
+"id": "0ce8250b7cca",
+"t": "",
+"title": "BoJ governor Ueda: stock prices volatile amid uncertainty on US AI regulation, monitoring moves closely",
+"url": "https://www.financialjuice.com/News/9872006/BoJ-governor-Ueda-stock-prices-volatile-amid-uncertainty-on-US-AI-regulation-monitoring-moves-closely.aspx?xy=rss",
+"pub": "2026-11-30T01:57:34+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T02:14:06+00:00"
+},
+{
+"id": "da1aed0b9ffd",
+"t": "",
+"title": "South Korea financial institutions to boost fundraising from Monday: regulator",
+"url": "https://www.financialjuice.com/News/9872005/South-Korea-financial-institutions-to-boost-fundraising-from-Monday-regulator.aspx?xy=rss",
+"pub": "2026-11-30T01:55:54+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T02:14:06+00:00"
+},
+{
+"id": "01804aa2ccca",
+"t": "",
+"title": "South Korea to increase securities market stabilization fund: financial regulator",
+"url": "https://www.financialjuice.com/News/9872004/South-Korea-to-increase-securities-market-stabilization-fund-financial-regulator.aspx?xy=rss",
+"pub": "2026-11-30T01:54:34+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T02:14:06+00:00"
+},
+{
+"id": "4acfb600b5ff",
+"t": "",
+"title": "US Treasury Secretary Bessent: Will continue to deny Tehran the resources it uses to threaten global security - Post on X",
+"url": "https://www.financialjuice.com/News/9872003/US-Treasury-Secretary-Bessent-Will-continue-to-deny-Tehran-the-resources-it-uses-to-threaten-global-security---Post-on-X.aspx?xy=rss",
+"pub": "2026-11-30T01:51:03+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T02:14:06+00:00"
+},
+{
+"id": "ed455a484029",
+"t": "",
+"title": "Small Mutual Funds Outshine in India With Winning Niche Bets",
+"url": "https://www.bloomberg.com/news/articles/2026-11-30/small-mutual-funds-outshine-in-india-with-winning-niche-bets",
+"pub": "2026-11-30T01:45:20+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-30T02:14:06+00:00"
 },
 {
 "id": "846dcd39669c",
@@ -8057,6 +8147,16 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-11-30T01:44:24+00:00"
+},
+{
+"id": "ded2a86a1574",
+"t": "",
+"title": "China’s Factory Activity Extends Decline as Economic Woes Mount",
+"url": "https://www.bloomberg.com/news/articles/2026-11-30/china-s-factory-activity-extends-decline-as-economic-woes-mount",
+"pub": "2026-11-30T01:34:38+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-30T02:14:06+00:00"
 },
 {
 "id": "cd1dd7c08aa7",
@@ -10917,106 +11017,6 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-29T05:14:04+00:00"
-},
-{
-"id": "59964dec8fa9",
-"t": "",
-"title": "Suncorp Group Limited (SU4.SG) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9JcTRSNUxxaVhPMzlZRXM1MGJCMWQtZ2VXNi1qdnp0bGZsdXJuMHN1a3lQLXo0N1NMcm9VSmY0NkJHSU0wRkswbDJHVFhxaWtBVG9MZFFkeUNOOXlTNUE?oc=5",
-"pub": "2026-11-28T18:08:43+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T23:53:00+00:00"
-},
-{
-"id": "287005342eb7",
-"t": "",
-"title": "Applied Digital Corp (A1PL34.SA) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBYbDI1NVlYM2Z0Wi1SYjNIekJmSVlqRGRlNkFadXBXa3pUcGM3X1ktQ013S1pMdVcxdE9TX2t0Z2NtV3RvRnZQVjdRVnoycmV6ZzFkeUN6V2Y5NG9XUzBZRWZ3?oc=5",
-"pub": "2026-11-28T18:08:05+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T03:57:26+00:00"
-},
-{
-"id": "777b6f4983b5",
-"t": "",
-"title": "Zhejiang Chunhui Intelligent Control Co Ltd (300943.SZ) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBGYVQ5VlJPOUp0MXpNTkZMb3J1azhJZUdWR1p1UThDTUFRLVVUUmNwNnNBWTVLYk1BT01pekcwV3ptRmxmZXJKaUVOSVlERTRRMlFpUnI5X0RpVlRaakppNWNSM0psNXp5R1FhMVdEc041Zw?oc=5",
-"pub": "2026-11-28T18:07:07+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T23:44:39+00:00"
-},
-{
-"id": "22d0294d4508",
-"t": "",
-"title": "Feds shut down $6B bank in largest financial shuttering in 3 years",
-"url": "https://www.foxbusiness.com/economy/feds-shut-down-6b-bank-largest-financial-shuttering-3-years",
-"pub": "2026-11-28T17:57:48+00:00",
-"src": "Fox Business",
-"kind": "market",
-"seen": "2026-11-28T18:14:40+00:00"
-},
-{
-"id": "05432277161d",
-"t": "",
-"title": "Dynamic Active Mining Opportunities ETF (DXMO.TO) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5nb2laOGF5cUZUUHRqaFE4TDlsZzZXM3RhNUptVFpzVU5WeU1oRXhOM213YlRYaUVnTXBBNTUtdzFnSGZiZUtKQmJjQjhtNW4zdWJHaUJrTEozcHBZS1BJ?oc=5",
-"pub": "2026-11-28T17:43:44+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T00:47:41+00:00"
-},
-{
-"id": "e109e29b475b",
-"t": "",
-"title": "Rapid Synergy Bhd (RAPD.KL) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1pbTNJLTBjZnRMQi1RdEY0Z0VKb1FMZklscHlvSU83WXRNZFpNRE5PSEtmaVhwaHRISlEyY3VGQWxhTlhFYnhHUGU5bGRrVS05UEZsWGRaZnI3ODdzUkJoX3JIUnpXZWtrMEVuTw?oc=5",
-"pub": "2026-11-28T17:40:47+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T22:19:24+00:00"
-},
-{
-"id": "991b0ae2b373",
-"t": "",
-"title": "VSE Corp (VSECU.OQ) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBteF80R1dfYWZWTGdON2ktYlFKU012UjFLN2NPUnl5QzNqdVZUX0xPRHUxZkM3YTV3aU5zN3VrMmlnSEc1YW1UZExwZmloa3NCb3Q5MU5hVHJGWV9jYUgtUWpQMTJkWl9sWDVzSTZFelI?oc=5",
-"pub": "2026-11-28T17:39:01+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T19:44:48+00:00"
-},
-{
-"id": "2613b66e43c8",
-"t": "",
-"title": "331A.JSD - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPMGRhekFkS0ZBUzRCZHVTeDJaZFRvcTFrYmo3YVRrMmdjdVdkRi1TbmFtdld6X2N4VlZGbDEwc2k4U0tWdkswLW5aWGU4Q3NmX3RsWTVjVzFjTndTc09qYTRlNGsxM0F2RVhZT3FsVDNUZzB1cGJHYmlUSElEb1JzRWRNWkxsdw?oc=5",
-"pub": "2026-11-28T17:31:46+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T05:14:04+00:00"
-},
-{
-"id": "7911cb7aa2cd",
-"t": "",
-"title": "Gentherm Incorporated (THRM.O) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFAxWkYxUzl0bnpLRlRSakEtYXhmdVdwTk1yanlrUHdsdUM4SmJpOVVIY2J4Sk0wellUVTFRX3hYZERfU09pTjBJVmpfX0thT0c0WkNjcm1fWHNXV051MWh3VHVNWEFZYmo3MzZJdWJ3?oc=5",
-"pub": "2026-11-28T17:18:32+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T05:06:01+00:00"
-},
-{
-"id": "06615bb6b049",
-"t": "",
-"title": "Arkadian Strategic Metals PLC (ALBAF.PK) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE8wRktBemJfWEFyOGRkMk1xSUZxVDhPSExqa1R1SjJlN0gwVUdfeFFablVWR285aXN0THdGR181Z1hRQXVrLU9KTEJmcUJpZXRESFZFbnVZNGNIM1BsblVpRXR1VVdKWDlaS1lKSHl3?oc=5",
-"pub": "2026-11-28T17:09:19+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T20:13:56+00:00"
 }
 ]
 }
