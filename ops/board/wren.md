@@ -6160,3 +6160,16 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
 - 앱 다시 게시: 반영한 소식이 없어 하지 않았어요.
+
+### W-20261130-1313-1 · 반영 · TSLA·SPCX: WSJ "스페이스X-테슬라 전액 주식 합병 합의 가까워"
+- 시각: 2026-11-30 13:2x KST
+- 내용: WSJ가 미국 일요일(11/29) 소식통을 인용해, 두 회사가 전액 주식 방식 합병 합의에 가까워 2026년 말이나 그 직후 합의할 수 있다고 보도. 교환 비율·웃돈·기업 가치는 기사에 없음. 회사 발표 없음 → '보도'. news.TSLA·news.SPCX 맨 앞에 넣음(11/24 FT '협상 이사 5명' 줄 다음 단계). Aleph 지도는 합의 전이라 안 고침.
+- 출처: [WSJ 보도 (Investing.com 정리)](https://ph.investing.com/news/stock-market-news/spacex-and-tesla-near-allstock-merger-deal-wsj-reports-2724885) · [Yahoo Finance](https://finance.yahoo.com/markets/stocks/articles/spacex-tesla-near-stock-merger-033230313.html) · 공식 여부: 보도
+- 확신도: 중간
+
+### W-20261130-1313-2 · 알림 · 이번 차례
+- 시각: 2026-11-30 13:2x KST
+- 내용: Scout 실행(gh, 13:14, 성공) 뒤 새 항목 7건(news 4·market 3) 모두 처리. 반영 1건(위). 건너뜀: 모틀리풀(야후) 'AI 주식 급락은 세대급 매수 기회'(의견·추천), 바차트(야후) '어플라이드 머티리얼즈 AI 붐 수혜'(의견), 더스트리트(야후) '삼성, 하루 2시간 집안일로 테슬라와 맞붙어'(제품 비교 해설 글). market 3건(일본석유협회 원유 비축·2027년 중동 계약 2건, 블룸버그 구리 반등)은 07·19시대 실행이 아니라 done 에만 넣음.
+- 미국 지표: 미국 동부 11-29(일) 23:2x, 발표 없음(다음: claims 12-03·nfp 12-04) — 매크로 수집 안 돌림, 분석 모두 최신. 나에게 온 요청(RULES 0-3): 24시간 안 새 요청 없음. done 3000개(대기 목록에 없는 오래된 id 부터 자름, indent=1 유지).
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
