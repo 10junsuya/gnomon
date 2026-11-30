@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-30 12:13",
-"rot": 108,
+"updated_kst": "2026-11-30 12:44",
+"rot": 168,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,42 @@
 "CNBC": "63건",
 "Bloomberg": "26건",
 "WSJ": "60건",
-"Reuters": "89건",
+"Reuters": "95건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "d41bc7438832",
+"t": "NVDA",
+"title": "If You Invested $1,000 in Anthropic at Its IPO Price, Here's What You'd Have Today",
+"url": "https://www.fool.com/investing/2026/11/29/if-you-invested-usd1-000-in-anthropic-at-its-ipo-price-here-s-what-you-d-have-today/",
+"pub": "2026-11-30T03:20:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T03:44:04+00:00"
+},
+{
+"id": "fcb8fff00e2b",
+"t": "GOOGL",
+"title": "Amazon Prepares To Sell Its AI Chips To External Customers – Here’s How Trainium Stacks Up Against Google TPUs And Nvidia Vera Rubins",
+"url": "https://stocktwits.com/news-articles/markets/equity/amazon-prepares-to-sell-its-ai-chips-to-external-customers-here-s-how-trainium-stacks-up-against-google-tp-us-and-nvidia-vera-rubins/cNR4GGOR9nr",
+"pub": "2026-11-30T03:14:19+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T03:44:04+00:00"
+},
+{
+"id": "319a41f2136a",
+"t": "NVDA",
+"title": "Why One Billionaire Tech Investor Was Loading Up on These \"Magnificent Seven\" Stocks",
+"url": "https://www.fool.com/investing/2026/11/29/why-one-billionaire-tech-investor-was-loading-up-on-these-magnificent-seven-stocks/",
+"pub": "2026-11-30T03:05:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T03:44:04+00:00"
+},
 {
 "id": "b3cfeebe0470",
 "t": "MSFT",
@@ -175,6 +205,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-30T01:44:24+00:00"
+},
+{
+"id": "bd36cd9aa5a6",
+"t": "NVDA",
+"title": "U.S. stock index futures rise with tech rebound, Nvidia in focus",
+"url": "https://finance.yahoo.com/markets/stocks/articles/u-stock-index-futures-rise-011240454.html",
+"pub": "2026-11-30T01:12:40+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T03:44:04+00:00"
 },
 {
 "id": "a065f19b2343",
@@ -7979,44 +8019,94 @@
 "seen": "2026-11-27T18:15:20+00:00"
 },
 {
-"id": "9611788ce6f6",
-"t": "NVDA",
-"title": "Tech Stock Sell-Off: Down 23%, Is Meta a Buy Now?",
-"url": "https://www.fool.com/investing/2026/11/27/tech-stock-sell-off-down-23-is-meta-a-buy-now/",
-"pub": "2026-11-27T16:43:01+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T17:14:37+00:00"
+"id": "2cfb867a0453",
+"t": "",
+"title": "Japan’s Two-Year Bond Sale Demand Weaker Than 12-Month Average",
+"url": "https://www.bloomberg.com/news/articles/2026-11-30/japan-s-two-year-bond-sale-demand-weaker-than-12-month-average",
+"pub": "2026-11-30T03:39:12+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-30T03:44:04+00:00"
 },
 {
-"id": "29885e5ed5fc",
-"t": "NVDA",
-"title": "Top Midday Stories: US October Advance Trade Gap Widens; Nvidia Chips Found Installed at Chinese Data Center Tied to Megaspeed",
-"url": "https://finance.yahoo.com/markets/stocks/articles/top-midday-stories-us-october-164220958.html",
-"pub": "2026-11-27T16:42:20+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T16:49:37+00:00"
+"id": "1ba8c7cd3fb0",
+"t": "",
+"title": "Taiwan shares gain over 4%",
+"url": "https://www.financialjuice.com/News/9872126/Taiwan-shares-gain-over-4.aspx?xy=rss",
+"pub": "2026-11-30T03:25:04+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T03:44:04+00:00"
 },
 {
-"id": "33a60c035764",
-"t": "NOW",
-"title": "Baron Fund Reestablishes Position in ServiceNow (NOW) Following Attractive Valuation Pullback",
-"url": "https://finance.yahoo.com/markets/stocks/articles/baron-fund-reestablishes-position-servicenow-164101736.html",
-"pub": "2026-11-27T16:41:01+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T17:14:37+00:00"
+"id": "1d6bcd3a2379",
+"t": "",
+"title": "South Korean intelligence agency: North Korea's Kim Jong Un likely to align message to US during China visit, return home Dec. 3 - Yonhap",
+"url": "https://www.financialjuice.com/News/9872125/South-Korean-intelligence-agency-North-Koreas-Kim-Jong-Un-likely-to-align-message-to-US-during-China-visit-return-home-Dec-3---Yonhap.aspx?xy=rss",
+"pub": "2026-11-30T03:24:22+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T03:44:04+00:00"
 },
 {
-"id": "afa849731a9f",
-"t": "SPCX",
-"title": "Stock Market Today: Nasdaq Leads Charge; Nvidia Falls On China Data-Center Chip News (Live Coverage)",
-"url": "https://finance.yahoo.com/m/86a4597f-ee47-3048-ae92-1a56fa4711e5/stock-market-today%3A-nasdaq.html",
-"pub": "2026-11-27T16:38:22+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T16:44:40+00:00"
+"id": "8a373fbfe2ff",
+"t": "",
+"title": "Sumitomo Mitsui DS’s Kunibe Looks to Add French Bonds After Exit",
+"url": "https://www.bloomberg.com/news/articles/2026-11-30/sumitomo-mitsui-ds-s-kunibe-looks-to-add-french-bonds-after-exit",
+"pub": "2026-11-30T03:21:06+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-30T03:44:04+00:00"
+},
+{
+"id": "c188937d5d60",
+"t": "",
+"title": "US tsunami warning system issues alert after magnitude 7.5 quake near Alaska",
+"url": "https://www.financialjuice.com/News/9872124/US-tsunami-warning-system-issues-alert-after-magnitude-75-quake-near-Alaska.aspx?xy=rss",
+"pub": "2026-11-30T03:17:59+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T03:44:04+00:00"
+},
+{
+"id": "4bdfc7828448",
+"t": "",
+"title": "Earthquake magnitude 6.89 hits Rat Islands, Aleutian Islands: GFZ",
+"url": "https://www.financialjuice.com/News/9872114/Earthquake-magnitude-689-hits-Rat-Islands-Aleutian-Islands-GFZ.aspx?xy=rss",
+"pub": "2026-11-30T03:16:15+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T03:44:04+00:00"
+},
+{
+"id": "aa3d31bda18e",
+"t": "",
+"title": "South Korea intelligence agency: North Korea's Kim Jong Un to depart Pyongyang by train Monday afternoon, transit China's Dandong early Tuesday - Yonhap",
+"url": "https://www.financialjuice.com/News/9872113/South-Korea-intelligence-agency-North-Koreas-Kim-Jong-Un-to-depart-Pyongyang-by-train-Monday-afternoon-transit-Chinas-Dandong-early-Tuesday---Yonhap.aspx?xy=rss",
+"pub": "2026-11-30T03:15:59+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T03:44:04+00:00"
+},
+{
+"id": "418b49ad72fe",
+"t": "",
+"title": "Earthquake of magnitude 7.5 hits 293 km ESE of Attu Station, Alaska: USGS",
+"url": "https://www.financialjuice.com/News/9872112/Earthquake-of-magnitude-75-hits-293-km-ESE-of-Attu-Station-Alaska-USGS.aspx?xy=rss",
+"pub": "2026-11-30T03:15:33+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T03:44:04+00:00"
+},
+{
+"id": "298802b82e6b",
+"t": "",
+"title": "Blackstone Said to Near ShyaHsin Sale to CPE at $1 Billion Value",
+"url": "https://www.bloomberg.com/news/articles/2026-11-30/blackstone-said-to-near-shyahsin-sale-to-cpe-at-1-billion-value",
+"pub": "2026-11-30T03:10:12+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-30T03:44:04+00:00"
 },
 {
 "id": "38f5b8e3bc64",
@@ -8507,6 +8597,16 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-11-30T01:14:40+00:00"
+},
+{
+"id": "955bb9699e3f",
+"t": "",
+"title": "3201.JSFx - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFA2Z2U3QmlhcXJJMXgzS1BqSmtqUEU1ZmF6dE1aT2ljMG44UnZyNmktLU1wV2FDNGg4NlNZWF9tWGhIVlNiek8zNmYzSkxnUjk5bFRkeWYxWGkxZnZUNUlzLTdyZkZjSkNEY1pmX0dZZDNTTmh0Z0NjLXJkOA?oc=5",
+"pub": "2026-11-30T01:01:42+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-30T03:44:04+00:00"
 },
 {
 "id": "e66f03e853ef",
@@ -10917,106 +11017,6 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-29T03:44:22+00:00"
-},
-{
-"id": "9f84a9da36b3",
-"t": "",
-"title": "ALXXF.PK - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQVWNnYnhZWVNmSGZ3MWVLVlhJbEZkMUI4bjBkdFY2RnYzR1pvWGhzZTR1aENKRm9DZFZralNWREpzRXQ5RUp3LXdRUU5SbEtBZFh3WnNDQ3huSWp0YS0zSEo1M1RRTXNqVEZCTUFzbzVtTDlnRWlBZm55NjJ1ZFNFczV0Skx3S29ndUE?oc=5",
-"pub": "2026-11-28T21:10:42+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T10:14:13+00:00"
-},
-{
-"id": "550d88962244",
-"t": "",
-"title": "SRFLt0.BO - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNWFYtUlV6Uy1NVFczbGR0YlJrTnBZSnh4VVd1ZmRrbTFZUHNXaGVGR3BVbGltckZIdkhNSlRlNnpzRTZ2VE5Qclo5Y3dJdFhVUnhSNzBZTjRqemdkNkpqUFZ1Y3E4U3I2Z2YwSjdZaWxkOGtiSGV6dGxReGQwaHB2RDd5cUxiZzQ?oc=5",
-"pub": "2026-11-28T21:09:49+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T23:44:39+00:00"
-},
-{
-"id": "3e48d0520460",
-"t": "",
-"title": "Iran employed Elon Musk’s Starlink to support attacks against U.S.: Washington Post",
-"url": "https://www.financialjuice.com/News/9871506/Iran-employed-Elon-Musks-Starlink-to-support-attacks-against-US-Washington-Post.aspx?xy=rss",
-"pub": "2026-11-28T21:03:16+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-28T21:14:19+00:00"
-},
-{
-"id": "4776cf869644",
-"t": "",
-"title": "Steady US Job Growth Set to Keep the Fed’s Focus on Inflation",
-"url": "https://www.bloomberg.com/news/articles/2026-11-28/steady-us-job-growth-set-to-keep-the-fed-s-focus-on-inflation",
-"pub": "2026-11-28T21:00:00+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-28T21:14:19+00:00"
-},
-{
-"id": "82bfbdc34d2b",
-"t": "",
-"title": "Thai Polycons PCL (TPOLY.BK) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBoYXdTaUlWaHhYZU84Rzhyb1VtYTJKSDJtWGZtdXJiSm1jcm9TWTlmbXBqMmNzdndQQzVxYnFHUjQ1YmpwQUVHc3BwUFFUOVZnRlJtaEoyVEZCQkJrczJzZFZMaVhTa3JyQzF4X1NB?oc=5",
-"pub": "2026-11-28T20:29:45+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T03:57:26+00:00"
-},
-{
-"id": "1b5e819bc4b5",
-"t": "",
-"title": "Yemen's Houthis: attacked two power plants in southern Saudi Arabia",
-"url": "https://www.financialjuice.com/News/9871501/Yemens-Houthis-attacked-two-power-plants-in-southern-Saudi-Arabia.aspx?xy=rss",
-"pub": "2026-11-28T19:41:58+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-28T19:44:48+00:00"
-},
-{
-"id": "e5ad590c949d",
-"t": "",
-"title": "Saudi-led coalition: two missiles launched by Yemen's Houthis towards southern region intercepted and destroyed",
-"url": "https://www.financialjuice.com/News/9871500/Saudi-led-coalition-two-missiles-launched-by-Yemens-Houthis-towards-southern-region-intercepted-and-destroyed.aspx?xy=rss",
-"pub": "2026-11-28T19:41:58+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-28T19:44:48+00:00"
-},
-{
-"id": "a0b8ffdbfb51",
-"t": "",
-"title": "Leclanche SA (0QP6.L) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE8xbmlIX3hBZllaSGIyVnp6OVhTVzZqVFlfb1oxTlJGcUNuX01MOE1ncWJQaFdSeXJySHQzZE53emV3eTRmMDBvREoxQzZGZ0ZrOHYzNnRMMExyNHNsMEE?oc=5",
-"pub": "2026-11-28T19:41:43+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T03:44:22+00:00"
-},
-{
-"id": "c4e4dd9d59f7",
-"t": "",
-"title": "Yemen's Houthis say they struck Saudi Arabia's Jazan refinery",
-"url": "https://www.financialjuice.com/News/9871499/Yemens-Houthis-say-they-struck-Saudi-Arabias-Jazan-refinery.aspx?xy=rss",
-"pub": "2026-11-28T19:41:20+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-28T19:44:48+00:00"
-},
-{
-"id": "7366432aa71c",
-"t": "",
-"title": "Yemen's Houthis report attack on Riyadh airport",
-"url": "https://www.financialjuice.com/News/9871498/Yemens-Houthis-report-attack-on-Riyadh-airport.aspx?xy=rss",
-"pub": "2026-11-28T19:40:53+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-28T19:44:48+00:00"
 }
 ]
 }
