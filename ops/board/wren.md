@@ -6400,3 +6400,28 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
 - 앱 다시 게시: 성공 — 버전 390 (live 와 비교해 다른 곳은 데이터 블록뿐이라 저장소 최신으로 올림).
+
+### W-20261130-2313-1 · 반영 · CRWD: 클라우드 보안 사업 ARR 10억 달러 넘음 · AI 보호 새 기능 발표 (공식)
+- 시각: 2026-11-30 23:3x KST
+- 내용: AWS re:Invent 2026 맞춰 낸 회사 보도자료(Business Wire, 한국 22:04). 클라우드 보안 '기말 ARR' 10억 달러 돌파는 3분기(FY27) 실적 기준. 클라우드 위험 에이전트·클라우드 공급망 보안·AI 애플리케이션 보호·멀티클라우드 CDR·GovCloud용 팰컨 클라우드 보안 등 발표(출시 날짜는 밝히지 않음). AWS 는 행사 이름으로만 나와 Aleph 관계는 안 고침. 제품 칸은 기존 '팰컨' 항목으로 충분해 안 고침.
+- 출처: [Business Wire(회사 보도자료)](https://www.businesswire.com/news/home/20261129129757/en/CrowdStrike-Cloud-Security-Surpasses-%241-Billion-Ending-ARR-Introduces-New-Innovations-to-Secure-AI-Across-the-Cloud) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261130-2313-2 · 반영 · ACHR: 미드나잇, LA 호손 공항에서 첫 유인 시험 비행 — LA 비행 시험 시작 (공식)
+- 시각: 2026-11-30 23:3x KST
+- 내용: 아처 보도자료(Business Wire, 11/30). 호손 공항 거점에서 몇 주 비행한 뒤 지역 다른 공항으로 넓힐 계획, LA28 대비 '노 로즈' 투어의 LA 구간. 승객 운항이 아니라 시험 비행. news.ACHR 키가 없어 새로 만듦(STOCKS 에 ACHR 있음 grep 확인). 원문 Business Wire 주소는 보도자료 전재본(Middletown Life)에서 확인, 열어 본 건 전재본.
+- 출처: [Business Wire](https://www.businesswire.com/news/home/20261130112429/en/) · [Stockhouse(전재)](https://stockhouse.com/news/press-releases/2026/11/30/archer-s-midnight-electric-air-taxi-begins-flying-in-los-angeles) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261130-2313-3 · 반영 · NVDA: 준법 책임자(CCO) 신설·상무부 원격 이용 규칙 전 세계 적용 (공식)
+- 시각: 2026-11-30 23:3x KST
+- 내용: 엔비디아 뉴스룸 11/30 발표. CEO·이사회에 보고하는 최고 준법 책임자 신설(외부 후보 검토), 국가안보 담당 부사장 팀 신설, 상무부 원격 이용 규칙 전 세계 적용, 미국 밖 네오클라우드에 '플릿 인텔리전스'(GPU 위치 확인) 의무화(10만 개 넘는 GPU), 출하 뒤 현장 확인 계속. 11/17 이사회 위원회 설치의 후속. 어떤 칩을 어디까지 수출할지는 의회·정부가 정하는 걸 지지한다는 입장만, 구체 칩 없음. 12/1 황 하원 면담 앞.
+- 출처: [NVIDIA 뉴스룸](https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261130-2313-4 · 알림 · 이번 차례
+- 시각: 2026-11-30 23:3x KST
+- 내용: Scout 실행(gh, 23:16) 뒤 새 항목 107건(news 85·market 22) 모두 처리. 반영 3건(위 CRWD·ACHR·NVDA). 건너뜀: '구글 9세대 TPU에 인텔 EMIB-T' (7월부터 테크뉴스·트렌드포스가 되풀이한 보도, 새 사건·믿을 만한 언론 확인 없음), 'SK하이닉스, 루빈 지연 HBM4 문제' (의견 글, 근거 보도는 예전 것), 체니어 LNG 증설(앱 종목 아님), GEHC icometrix FDA 신청(앱 종목 아님), 애플 시리 뉴스 제휴(FinancialJuice 제목만, 작은 기능), 실리콘모션 MGX·포티넷·체크포인트·HPE·코헤시티 re:Invent 발표(작은 제품·협력), 서브 로보틱스(앱 종목 아님), 레드와이어 캐나다 드론 목록(이미 건너뜀), 테슬라-스페이스X 가격 협상(news.TSLA 11-30 줄에 있음), 아모데이 발언(앤트로픽 앱 종목 아님), 나머지 의견·추천·주가 정리. market(노무라·UKMTO 호르무즈·실효 연방기금금리·이탈리아 철강 등)은 07·19시대 실행이 아니라 done 에만 넣음.
+- 미국 지표: 미국 동부 11-30(월) 09:3x, 발표 없음(다음: claims 12-03·nfp 12-04) — 매크로 수집 안 돌림, 분석 모두 최신. 나에게 온 요청(RULES 0-3): 24시간 안 새 요청 없음. Aleph 지도: 고칠 것 없음. done 3000개. 시작 때 저장소가 브랜치 없이 남아 있어 main 으로 바꾼 뒤 받음.
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
