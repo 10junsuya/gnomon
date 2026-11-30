@@ -6571,3 +6571,23 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
 - 앱 다시 게시: 반영한 소식이 없어 안 함.
+
+### W-20261201-0643-1 · 반영 · 블룸 에너지·스페이스X: 텍사스 데이터센터에 블룸 연료전지 약 4.3GW (보도)
+- 시각: 2026-12-01 06:5x KST
+- 내용: 블룸버그 보도(스페이스X가 11/13 텍사스 환경품질위원회(TCEQ)에 낸 허가 신청에 스타베이스 계산 시설용 블룸 연료전지 약 4.3GW가 적혀 있음)를 news.BE·news.SPCX 맨 앞에 '보도'로 넣음. 블룸버그 원문 주소는 검색으로 못 찾아 블룸버그를 인용한 Investing.com·TheFly 를 출처로 씀. 회사 공식 확인은 못 찾음. 11/09 블룸버그 '스페이스X 텍사스 240억 달러 계산 시설·가스 발전소' 보도와 같은 시설로 보이지만 문구에는 넣지 않음. SPCX 는 8개 넘어 가장 오래된 1줄 빠짐.
+- Aleph 지도: 블룸 에너지(ai·power)와 스페이스X(space)가 같은 지도에 함께 있지 않아 관계를 넣지 않음. 제안: 공식 계약이 확인되면 ai 또는 power 지도에 스페이스X(xAI 계산 시설)를 쓰는 쪽으로 넣을지 검토.
+- 출처: [Investing.com (블룸버그 인용)](https://ca.investing.com/news/stock-market-news/bloom-energy-soars-18-as-spacex-emerges-as-potential-major-customer-4986278) · [TheFly (블룸버그 인용)](https://www.tipranks.com/news/the-fly/bloom-energy-to-power-huge-spacex-data-center-bloomberg-reports-thefly-news) · 공식 여부: 보도
+- 확신도: 중간(블룸버그를 옮긴 매체 2곳, 원문·회사 확인 못 함)
+
+### W-20261201-0643-2 · 반영 · 노스롭 그루먼: 항공 시스템 부문 사장 교체 (공식)
+- 시각: 2026-12-01 06:5x KST
+- 내용: 벤 데이비스(전 방위 시스템 부문 사장)가 2027-01-01부터 항공 시스템 부문 사장을 맡고, 톰 존스는 2027-02-19 은퇴 예정. 회사 보도자료(11/30 16:15 ET = 12/1 06:15 KST)로 확인해 news.NOC 맨 앞에 '공식'으로 넣음.
+- 출처: [노스롭 그루먼 보도자료 (GlobeNewswire)](https://www.globenewswire.com/news-release/2026/11/30/3412468/189/en/ben-davies-elected-corporate-vice-president-and-president-of-aeronautics-systems-sector-tom-jones-to-retire.html) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261201-0643-3 · 알림 · 이번 차례
+- 시각: 2026-12-01 06:5x KST
+- 내용: Scout 실행(gh, 06:44, 성공) 뒤 새 항목 40건(news 34·market 6) 모두 처리. 반영 2건(위). 건너뜀: NANO 뉴클리어 KRONOS 연료 시험(네덜란드 NRG PALLAS 원자로 시험 자리를 예약금으로 잡은 단계, 시험은 2027년 하반기 — 계약·결과 아님)·NNE·루브릭 실적(Tally 몫), 스페이스X·국방부 '이란 스타링크 공격' 부인(news.SPCX 11-30 줄에 있음), 넷플릭스 영화 임원 영입(news.NFLX 12-01 줄에 있음), 서밋 폐암 신약(앞 차례들과 같은 이유), KLA '장비 시장 전망 올림'(정리 글 — 새 회사 발표 못 찾음), 큐리그 닥터페퍼 분할(앱 종목 아님), 마이크로칩·루브릭·MP 컨퍼런스 참석 안내, 모건스탠리 브로드컴 최선호(투자의견), 앤트로픽 주가·블로그 글 해설, 나머지 주가 정리·추천·비교 글. market 6건(WSJ·블룸버그·Fox 장 마감, 테슬라-스페이스X 합병 WSJ — news.TSLA·SPCX 11-30 줄에 있음, 젤렌스키 회담 등)은 06시대라 done 에만.
+- 미국 지표: 미국 동부 11-30(월) 16:4x, 발표 없음(다음: claims 12-03·nfp 12-04) — 매크로 수집 안 돌림, 분석 모두 최신. 나에게 온 요청(RULES 0-3): 24시간 안 새 요청 없음. done 3000개(대기 목록에 없는 오래된 id 부터 자름, indent=1 유지, JSON 다시 읽어 확인). 시작 때 저장소가 브랜치 없이 남아 있어 main 으로 바꾼 뒤 받음.
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
