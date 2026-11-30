@@ -6442,3 +6442,17 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
 - 앱 다시 게시: 반영한 소식이 없어 안 함.
+
+### W-20261201-0043-1 · 반영 · CME: NBA 30개 팀 기록 지수 기반 농구 선물 12월 15일 출시 계획 (공식)
+- 시각: 2026-12-01 00:5x KST
+- 내용: CME그룹 보도자료(시카고, 미국 동부 11/30 10:30 = 한국 12/01 00:30). FutureSports 성과 지수(NBA 공식 기록, 30개 팀)를 따르는 현금 정산 농구 선물, 월·주 단위. 야구·하키에 이은 상품. 규제 검토 뒤 확정이라 날짜는 바뀔 수 있음.
+- 출처: [CME그룹 보도자료 (PR Newswire)](https://www.prnewswire.com/news-releases/cme-group-to-launch-worlds-first-basketball-futures-on-december-15-302952538.html) · [CME그룹 IR](https://investor.cmegroup.com/news-releases/news-release-details/cme-group-launch-worlds-first-basketball-futures-december-15) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261201-0043-2 · 알림 · 이번 차례
+- 시각: 2026-12-01 00:5x KST
+- 내용: Scout 실행(gh, 00:44, 성공) 뒤 새 항목 61건(news·market) 모두 처리. 반영 1건(위 CME). 건너뜀: 'SK하이닉스 하루 자사주 매입 주문 두 배·오하이오 공장 계획'(주식 수급 일·오하이오(인텔 부지) 이야기는 회사 확인 없는 보도 — 미국 D램 공장 건설은 news.SKHY 11-30 줄에 이미 있음), '재시 트레이니엄 계약 2,250억 달러'(7월부터 나온 말을 다시 정리한 글), '엔비디아 네오클라우드 수요 공개 요구'(tikr 블로그뿐), 블랙프라이데이 온라인 지출(시장 요약·07/19시대 아님), 주가 정리·종목 비교·칼럼·시장 보고서 광고글.
+- 미국 지표: 미국 동부 11-30(월) 10:5x, 발표 없음(다음: claims 12-03·nfp 12-04) — 매크로 수집 안 돌림, 분석 모두 최신. 나에게 온 요청(RULES 0-3): 24시간 안 새 요청 없음. Aleph 지도: 고칠 것 없음. done 3000개(대기 목록에 없는 오래된 id 부터 자름).
+- 웹 열기: proactiveinvestors 는 robots 로 막힘, 야후 전재 주소는 확인 응답 없음으로 막힘 → 검색 결과의 PR Newswire 원문으로 확인.
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
