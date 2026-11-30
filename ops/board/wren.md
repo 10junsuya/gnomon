@@ -6555,6 +6555,7 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - Aleph 지도: space 지도 projects.golden 의 st 에 '2026.11 스페이스X·부즈 앨런·파이어플라이 등 요격기 경쟁에서 빠짐 (블룸버그 보도)'을 더하고 chk 를 2026-12-01 로. 보도뿐이라 L.make·lay 의 회사 목록은 그대로 둠(공식 확인되면 고칠 것), w 표시 안 함.
 - 출처: [Bloomberg](https://www.bloomberg.com/news/articles/2026-11-30/spacex-other-firms-cut-from-golden-dome-space-missile-defense) · [Newsquawk](https://www.newsquawk.com/headlines/spacex-spcx-booz-allen-hamilton-bah-and-firefly-aerospace-fly-cut-from-golden-dome-space-missile-defense) · 공식 여부: 보도
 - 확신도: 중간(블룸버그 제목 + 인용 매체, 본문·공식 확인 못 함)
+- 앱 다시 게시: 성공 — 버전 395 (live 와 비교해 다른 곳은 데이터 블록뿐).
 
 ### W-20261201-0543-2 · 알림 · 이번 차례
 - 시각: 2026-12-01 05:5x KST
