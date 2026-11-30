@@ -6173,3 +6173,16 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 미국 지표: 미국 동부 11-29(일) 23:2x, 발표 없음(다음: claims 12-03·nfp 12-04) — 매크로 수집 안 돌림, 분석 모두 최신. 나에게 온 요청(RULES 0-3): 24시간 안 새 요청 없음. done 3000개(대기 목록에 없는 오래된 id 부터 자름, indent=1 유지).
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
+
+### W-20261130-1343-1 · 반영 · ON: 도요타 인더스트리즈와 전동 압축기 협력 · 니덱 모빌리티 SiC JFET 채택
+- 시각: 2026-11-30 13:5x KST
+- 내용: 온세미가 한국 시간 11/30 13:30 보도자료 두 건을 냈어요. ① 도요타 인더스트리즈와 전동차 냉난방(열관리)용 전동 압축기 기술 협력 합의(온세미는 IPM 등 전력 반도체, 숫자·일정 없음). ② 니덱 모빌리티가 하이브리드차 DC-DC 변환기에 EliteSiC JFET 채택(양산 설계, 숫자·일정 없음). news.ON 맨 앞에 2줄. Aleph 지도: 두 상대 회사가 지도 co 에 없어 안 고침.
+- 출처: [onsemi·도요타 인더스트리즈 (GlobeNewswire)](https://www.globenewswire.com/news-release/2026/11/30/3411621/0/en/onsemi-toyota-industries-corp-agree-to-collaborate-on-electric-compressors-for-xevs.html) · [도요타 인더스트리즈 발표](https://www.toyota-industries.com/news/2026/11/30/009139/) · [onsemi·니덱 모빌리티 (GlobeNewswire 전재)](https://www.finanznachrichten.de/nachrichten-2026-11/70254903-onsemi-secures-design-win-with-nidec-mobility-for-hybrid-vehicle-power-systems-399.htm) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261130-1343-2 · 알림 · 이번 차례
+- 시각: 2026-11-30 13:5x KST
+- 내용: Scout 실행(gh, 13:44, 성공) 뒤 새 항목 20건(news 3·market 17) 모두 처리. 반영 2건(위, ON). 건너뜀: 야후 '애덤 시프, 머스크 국방부 계약 조롱 · 트럼프 이란 스타링크 발언'(정치 발언·의견, SPCX 사건 아님). market 17건(우에다 발언 2건, WSJ 한국 증안펀드 자금 납입 요청, 블룸버그 밀값·남캘리포니아 지진, 일본 10월 석유 통계 5건, 알래스카 쓰나미 주의보, 러시아 칼루가 드론, Fox 보충제 리콜, 로이터 종목 페이지 5건)은 07·19시대 실행이 아니라 done 에만 넣음.
+- 미국 지표: 미국 동부 11-29(일) 23:4x, 발표 없음(다음: claims 12-03·nfp 12-04) — 매크로 수집 안 돌림, 분석 모두 최신. 나에게 온 요청(RULES 0-3): 24시간 안 새 요청 없음. done 3000개(대기 목록에 없는 오래된 id 부터 자름, indent=1 유지).
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
