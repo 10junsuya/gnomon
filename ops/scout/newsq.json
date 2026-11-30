@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-12-01 08:41",
-"rot": 67,
+"updated_kst": "2026-12-01 08:44",
+"rot": 127,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,22 @@
 "CNBC": "63건",
 "Bloomberg": "40건",
 "WSJ": "61건",
-"Reuters": "50건",
+"Reuters": "49건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "01b3c5687ab8",
+"t": "GOOGL",
+"title": "Why Moving Fast is the Secret",
+"url": "https://myfirstmillion.videonest.co/videos/2509689/why-moving-fast-is-the-secret-aJRtLCdOT4",
+"pub": "2026-11-30T23:34:58+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T23:44:51+00:00"
+},
 {
 "id": "0529a245c3cf",
 "t": "MTZ",
@@ -35,6 +45,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-30T23:41:41+00:00"
+},
+{
+"id": "ebbd1cb7cb12",
+"t": "NOW",
+"title": "3 US Stocks Built To Handle Higher Rates Better Than Most",
+"url": "https://finance.yahoo.com/markets/stocks/articles/3-us-stocks-built-handle-231904162.html",
+"pub": "2026-11-30T23:19:04+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T23:44:51+00:00"
 },
 {
 "id": "faf17887b53d",
@@ -77,6 +97,16 @@
 "seen": "2026-11-30T23:41:41+00:00"
 },
 {
+"id": "b54b46dcf344",
+"t": "MRK",
+"title": "Merck (MRK) is Officially the #30 Stock Among Hedge Funds",
+"url": "https://finance.yahoo.com/markets/stocks/articles/merck-mrk-officially-30-stock-225545785.html",
+"pub": "2026-11-30T22:55:45+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T23:44:51+00:00"
+},
+{
 "id": "1d3a18fb5b09",
 "t": "LITE",
 "title": "Lumentum Holdings Inc. (LITE) is Officially the #29 Stock Among Hedge Funds",
@@ -85,6 +115,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-30T23:14:57+00:00"
+},
+{
+"id": "33fc7fe52997",
+"t": "SNDK",
+"title": "Sandisk Corporation (SNDK) is Officially the #28 Stock Among Hedge Funds",
+"url": "https://finance.yahoo.com/markets/stocks/articles/sandisk-corporation-sndk-officially-28-225511916.html",
+"pub": "2026-11-30T22:55:11+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T23:44:51+00:00"
 },
 {
 "id": "48936c0ef892",
@@ -105,6 +145,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-30T23:14:57+00:00"
+},
+{
+"id": "fbccb717596c",
+"t": "UNH",
+"title": "UnitedHealth Group Incorporated (UNH) is Officially the #22 Stock Among Hedge Funds",
+"url": "https://finance.yahoo.com/markets/stocks/articles/unitedhealth-group-incorporated-unh-officially-224916867.html",
+"pub": "2026-11-30T22:49:16+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T23:44:51+00:00"
 },
 {
 "id": "51cdb8dd4aef",
@@ -167,6 +217,16 @@
 "seen": "2026-11-30T23:14:57+00:00"
 },
 {
+"id": "23dd54417c56",
+"t": "JPM",
+"title": "JPMorgan Chase & Co. (JPM) is Officially the #15 Stock Among Hedge Funds",
+"url": "https://finance.yahoo.com/markets/stocks/articles/jpmorgan-chase-co-jpm-officially-224616709.html",
+"pub": "2026-11-30T22:46:16+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T23:44:51+00:00"
+},
+{
 "id": "4d8cf4fc1e24",
 "t": "AMD",
 "title": "Advanced Micro Devices (AMD) is Officially the #13 Stock Among Hedge Funds",
@@ -215,6 +275,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-30T23:41:41+00:00"
+},
+{
+"id": "b9a445a46a77",
+"t": "V",
+"title": "Visa Inc. (V) is Officially the #8 Stock Among Hedge Funds",
+"url": "https://finance.yahoo.com/markets/stocks/articles/visa-inc-v-officially-8-224308773.html",
+"pub": "2026-11-30T22:43:08+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T23:44:51+00:00"
 },
 {
 "id": "374cef065ce5",
@@ -447,6 +517,16 @@
 "seen": "2026-11-30T22:14:33+00:00"
 },
 {
+"id": "1b13ed2d8ef7",
+"t": "ACN",
+"title": "Accenture (ACN) Stock Declines While Market Improves: Some Information for Investors",
+"url": "https://finance.yahoo.com/markets/stocks/articles/accenture-acn-stock-declines-while-215002406.html",
+"pub": "2026-11-30T21:50:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T23:44:51+00:00"
+},
+{
 "id": "2b34c3290cc5",
 "t": "SPCX",
 "title": "‘SpaceX Stock Is a Money Pit,’ Says Investor",
@@ -505,6 +585,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-30T23:14:57+00:00"
+},
+{
+"id": "54f9b7cc785c",
+"t": "SNPS",
+"title": "Why Synopsys (SNPS) Outpaced the Stock Market Today",
+"url": "https://finance.yahoo.com/markets/stocks/articles/why-synopsys-snps-outpaced-stock-214503668.html",
+"pub": "2026-11-30T21:45:03+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T23:44:51+00:00"
 },
 {
 "id": "5f1b98cebdf0",
@@ -7934,96 +8024,6 @@
 "seen": "2026-11-30T13:55:05+00:00"
 },
 {
-"id": "2098c3674912",
-"t": "SPCX",
-"title": "U.S. Space Force Hedges Its Bets on SpaceX Starlink",
-"url": "https://www.fool.com/investing/2026/11/30/u-s-space-force-hedges-its-bets-on-spacex-starlink/",
-"pub": "2026-11-30T13:28:01+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T13:45:11+00:00"
-},
-{
-"id": "b9dcccacb23a",
-"t": "NXT",
-"title": "First Solar's $1.3 Billion Profit Hasn't Become Cash",
-"url": "https://www.trefis.com/stock/fslr/articles/629631/first-solar-s-1-3-billion-profit-hasn-t-become-cash/2026-11-30",
-"pub": "2026-11-30T13:27:15+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T13:45:11+00:00"
-},
-{
-"id": "d75a9d1ba1d4",
-"t": "SPCX",
-"title": "CLSA Upgrades Tesla to Outperform, Estimates Elon Musk Could Receive Up to $152 Billion from SpaceX Merger",
-"url": "https://investorshub.advfn.com/market-news/article/40868/clsa-upgrades-tesla-to-outperform-estimates-elon-musk-could-receive-up-to-152-billion-from-spacex-merger",
-"pub": "2026-11-30T13:27:09+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T13:45:11+00:00"
-},
-{
-"id": "67415e0cf12d",
-"t": "LLY",
-"title": "4 Oncology Stocks to Watch This World Stomach Cancer Awareness Day",
-"url": "https://finance.yahoo.com/healthcare/articles/4-oncology-stocks-watch-world-132600928.html",
-"pub": "2026-11-30T13:26:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T15:05:52+00:00"
-},
-{
-"id": "3752e874cbb7",
-"t": "AXP",
-"title": "Is American Express Stock Underperforming the Dow?",
-"url": "https://www.barchart.com/story/news/9056204/is-american-express-stock-underperforming-the-dow",
-"pub": "2026-11-30T13:25:48+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T19:44:36+00:00"
-},
-{
-"id": "5ee06f060cbb",
-"t": "CRWV",
-"title": "CoreWeave Seeks $4.3 Billion Loan to Finance AI Infrastructure Supporting Meta Computing Contract",
-"url": "https://investorshub.advfn.com/market-news/article/40866/coreweave-seeks-4-3-billion-loan-to-finance-ai-infrastructure-supporting-meta-computing-contract",
-"pub": "2026-11-30T13:25:18+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T13:45:11+00:00"
-},
-{
-"id": "ff87c274e5c5",
-"t": "GOOGL",
-"title": "Goodstack Named to Fast Company's Annual Brands That Matter List",
-"url": "https://finance.yahoo.com/media-advertising/articles/goodstack-named-fast-companys-annual-132500945.html",
-"pub": "2026-11-30T13:25:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T13:45:11+00:00"
-},
-{
-"id": "5fc7686b696d",
-"t": "ACN",
-"title": "Accenture Federal Services Partners with Databricks to Launch Lakehouse Lab to Deliver Mission-ready SI Across Government",
-"url": "https://finance.yahoo.com/technology/ai/articles/accenture-federal-services-partners-databricks-132500159.html",
-"pub": "2026-11-30T13:25:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:16:24+00:00"
-},
-{
-"id": "c6ce9cf6fce6",
-"t": "TSLA",
-"title": "Why SpaceX Stock Is Missing Out On the AI Rebound",
-"url": "https://finance.yahoo.com/m/6c7a7ac0-e966-3020-a442-28fa1e2ca2f0/why-spacex-stock-is-missing.html",
-"pub": "2026-11-30T13:24:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:44:15+00:00"
-},
-{
 "id": "1935a0c7a7f8",
 "t": "",
 "title": "S&P Dow Jones, MSCI set to redraw global index classifications in 2028 - Reuters",
@@ -8662,6 +8662,16 @@
 "src": "WSJ",
 "kind": "market",
 "seen": "2026-11-30T20:29:28+00:00"
+},
+{
+"id": "7ba44566690b",
+"t": "",
+"title": "Thailand tightens short-selling rules as Asia moves to calm AI-driven selloff - Reuters",
+"url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOUTJYTHhGMW1HMThlTWgyRzNxNUlsdWZLaEFKVEh0dkFHbnZYbXQ0dmQ0M1FYXzg5Z3lMaVlIOGNZeHR1TTV4YUlsWTV5eVp4Mkp6cDNxd3ZjbkZ3VXhZTnVxU2pzbkVZSGo1TUl5c1lBaksya2FFNjBzQ3JBU3I5eE5kVkFUOElfYWdfbkVxSHBGdVkwTzk0cmxTdDNjUUdWU09lRFM1VHZZWUN0bWMxSWI1T0dyM1piSmFrcnl0Yw?oc=5",
+"pub": "2026-11-30T19:32:53+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-30T23:44:51+00:00"
 },
 {
 "id": "9c7ad78e4c12",
@@ -11012,16 +11022,6 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-11-30T15:14:43+00:00"
-},
-{
-"id": "97d2a448f777",
-"t": "",
-"title": "Congo State Gold Trader Wants to Double Purchases Next Year",
-"url": "https://www.bloomberg.com/news/articles/2026-11-30/congo-state-gold-trader-wants-to-double-purchases-next-year",
-"pub": "2026-11-30T11:54:51+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-30T12:15:02+00:00"
 }
 ]
 }
