@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-30 15:14",
-"rot": 51,
+"updated_kst": "2026-11-30 15:41",
+"rot": 111,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -8,14 +8,54 @@
 "PR Newswire": "0건",
 "Business Wire": "0건",
 "CNBC": "63건",
-"Bloomberg": "31건",
+"Bloomberg": "33건",
 "WSJ": "60건",
-"Reuters": "24건",
+"Reuters": "96건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "866cbf43305d",
+"t": "NVDA",
+"title": "Jensen Huang's Comeback Proves Nvidia's Biggest Strength Is Also Its Biggest Risk",
+"url": "https://www.fool.com/investing/2026/11/30/jensen-huang-comeback-proves-nvidia-biggest-strength-is-also-its-biggest-risk/",
+"pub": "2026-11-30T06:35:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T06:41:55+00:00"
+},
+{
+"id": "e76f7e0ab4f2",
+"t": "NVDA",
+"title": "Jensen Huang’s Congress Hearings, Reports From Marvell And Salesforce To Keep AI Investors Busy This Week",
+"url": "https://stocktwits.com/news-articles/markets/equity/jensen-huang-s-congress-hearings-reports-from-marvell-and-salesforce-to-keep-ai-investors-busy-this-week/cNR45u1R9FG",
+"pub": "2026-11-30T06:15:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T06:41:55+00:00"
+},
+{
+"id": "2d2374d431d5",
+"t": "NVDA",
+"title": "3 US Chip Stocks Facing Export Controls Investors Should Watch",
+"url": "https://finance.yahoo.com/technology/articles/3-us-chip-stocks-facing-061000107.html",
+"pub": "2026-11-30T06:10:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T06:41:55+00:00"
+},
+{
+"id": "ce05c3ef84e6",
+"t": "SKHY",
+"title": "S.Korea increases market stabilization fund amid AI stock rout",
+"url": "https://finance.yahoo.com/markets/stocks/articles/korea-increases-market-stabilization-fund-060113269.html",
+"pub": "2026-11-30T06:01:13+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T06:41:55+00:00"
+},
 {
 "id": "4a69c9ec5837",
 "t": "TSLA",
@@ -7979,44 +8019,174 @@
 "seen": "2026-11-27T17:45:35+00:00"
 },
 {
-"id": "37ad73351b46",
-"t": "NVDA",
-"title": "One Magnificent Seven Stock Could Be a Much Bigger Winner by 2030",
-"url": "https://247wallst.com/investing/2026/11/27/one-magnificent-seven-stock-could-be-a-much-bigger-winner-by-2030/",
-"pub": "2026-11-27T17:03:38+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T17:45:35+00:00"
+"id": "d122cd265182",
+"t": "",
+"title": "SNB Interest Rate Probabilities",
+"url": "https://www.financialjuice.com/News/9872314/SNB-Interest-Rate-Probabilities.aspx?xy=rss",
+"pub": "2026-11-30T06:41:41+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T06:41:55+00:00"
 },
 {
-"id": "8113ef1f4612",
-"t": "MU",
-"title": "Micron Stock Jumps Despite GF Securities Slashes DRAM Price Estimates",
-"url": "https://finance.yahoo.com/markets/stocks/articles/micron-stock-jumps-despite-gf-170306292.html",
-"pub": "2026-11-27T17:03:06+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T17:45:35+00:00"
+"id": "b6751ddea15f",
+"t": "",
+"title": "RBNZ Interest Rate Probabilities",
+"url": "https://www.financialjuice.com/News/9872313/RBNZ-Interest-Rate-Probabilities.aspx?xy=rss",
+"pub": "2026-11-30T06:41:23+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T06:41:55+00:00"
 },
 {
-"id": "a067bdd139f8",
-"t": "DELL",
-"title": "Dell delivers record results, but Wall Street sees a catch",
-"url": "https://www.thestreet.com/investing/dell-delivers-record-results-but-wall-street-sees-a-catch",
-"pub": "2026-11-27T17:03:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T18:15:20+00:00"
+"id": "fed9ca2e94f5",
+"t": "",
+"title": "RBA Interest Rate Probabilities",
+"url": "https://www.financialjuice.com/News/9872312/RBA-Interest-Rate-Probabilities.aspx?xy=rss",
+"pub": "2026-11-30T06:41:04+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T06:41:55+00:00"
 },
 {
-"id": "7901cdba35c3",
-"t": "WMT",
-"title": "7 Highest Paying Retail Jobs for 2027",
-"url": "https://moneylion.com/trending/money/highest-paying-retail-jobs-2027",
-"pub": "2026-11-27T17:00:41+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T18:15:20+00:00"
+"id": "d64ba1dade40",
+"t": "",
+"title": "BoJ Interest Rate Probabilities",
+"url": "https://www.financialjuice.com/News/9872311/BoJ-Interest-Rate-Probabilities.aspx?xy=rss",
+"pub": "2026-11-30T06:40:42+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T06:41:55+00:00"
+},
+{
+"id": "37e5999f8183",
+"t": "",
+"title": "BoC Interest Rate Probabilities",
+"url": "https://www.financialjuice.com/News/9872310/BoC-Interest-Rate-Probabilities.aspx?xy=rss",
+"pub": "2026-11-30T06:39:10+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T06:41:55+00:00"
+},
+{
+"id": "ff7e024173c9",
+"t": "",
+"title": "BoE Interest Rate Probabilities",
+"url": "https://www.financialjuice.com/News/9872309/BoE-Interest-Rate-Probabilities.aspx?xy=rss",
+"pub": "2026-11-30T06:38:38+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T06:41:55+00:00"
+},
+{
+"id": "afeb604849a2",
+"t": "",
+"title": "ECB Interest Rate Probabilities",
+"url": "https://www.financialjuice.com/News/9872308/ECB-Interest-Rate-Probabilities.aspx?xy=rss",
+"pub": "2026-11-30T06:38:19+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T06:41:55+00:00"
+},
+{
+"id": "5f815aa0d4be",
+"t": "",
+"title": "Fed Interest Rate Probabilities",
+"url": "https://www.financialjuice.com/News/9872307/Fed-Interest-Rate-Probabilities.aspx?xy=rss",
+"pub": "2026-11-30T06:38:00+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T06:41:55+00:00"
+},
+{
+"id": "b0710ab1126d",
+"t": "",
+"title": "Commodities Implied Volatility",
+"url": "https://www.financialjuice.com/News/9872306/Commodities-Implied-Volatility.aspx?xy=rss",
+"pub": "2026-11-30T06:37:26+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T06:41:55+00:00"
+},
+{
+"id": "c75faf2aab46",
+"t": "",
+"title": "FX Implied Volatility",
+"url": "https://www.financialjuice.com/News/9872305/FX-Implied-Volatility.aspx?xy=rss",
+"pub": "2026-11-30T06:37:01+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T06:41:55+00:00"
+},
+{
+"id": "e9e23ea85b20",
+"t": "",
+"title": "US Index Futures Implied Volatility",
+"url": "https://www.financialjuice.com/News/9872304/US-Index-Futures-Implied-Volatility.aspx?xy=rss",
+"pub": "2026-11-30T06:36:42+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T06:41:55+00:00"
+},
+{
+"id": "89994ecadc69",
+"t": "",
+"title": "Top S&P 500 Stock Names Implied Volatility",
+"url": "https://www.financialjuice.com/News/9872303/Top-SP-500-Stock-Names-Implied-Volatility.aspx?xy=rss",
+"pub": "2026-11-30T06:36:19+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T06:41:55+00:00"
+},
+{
+"id": "69795be64ddc",
+"t": "",
+"title": "120-Day Correlation Matrix",
+"url": "https://www.financialjuice.com/News/9872302/120-Day-Correlation-Matrix.aspx?xy=rss",
+"pub": "2026-11-30T06:35:42+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T06:41:55+00:00"
+},
+{
+"id": "cb7b8134b1c7",
+"t": "",
+"title": "90-Day Correlation Matrix",
+"url": "https://www.financialjuice.com/News/9872301/90-Day-Correlation-Matrix.aspx?xy=rss",
+"pub": "2026-11-30T06:35:23+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T06:41:55+00:00"
+},
+{
+"id": "3d131adb3639",
+"t": "",
+"title": "60-Day Correlation Matrix",
+"url": "https://www.financialjuice.com/News/9872300/60-Day-Correlation-Matrix.aspx?xy=rss",
+"pub": "2026-11-30T06:35:04+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T06:41:55+00:00"
+},
+{
+"id": "f2c357ef4cca",
+"t": "",
+"title": "30-Day Correlation Matrix",
+"url": "https://www.financialjuice.com/News/9872299/30-Day-Correlation-Matrix.aspx?xy=rss",
+"pub": "2026-11-30T06:34:48+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T06:41:55+00:00"
+},
+{
+"id": "38e760d3e3f4",
+"t": "",
+"title": "Japanese Housing Starts YoY Actual -10.0% (Forecast -6.65%, Previous -2.7%)",
+"url": "https://www.financialjuice.com/News/9872269/Japanese-Housing-Starts-YoY-Actual--100-Forecast--665-Previous--27.aspx?xy=rss",
+"pub": "2026-11-30T06:11:33+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T06:41:55+00:00"
 },
 {
 "id": "10387e4b5435",
@@ -8509,6 +8679,16 @@
 "seen": "2026-11-30T04:14:02+00:00"
 },
 {
+"id": "9038242d26d2",
+"t": "",
+"title": "Thai October factory output rises 0.35% y/y, below forecast - Reuters",
+"url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOOXp1aHFoekZWa2FhOVZ6QmFrdEE5NExMWnZ0aTVub0stYjhVYUNzdlFyTVAzUjZvVVBTTElWQkxybVdNZllaNks3MExNTGZUY2s0Und0bXIyMGJtQzV6VGZYTkNvbHltVU9URkNORnZ1bjZOcU9YdWxzRnpkdEtmbjdoMFhVYVpLQUdyUHhybVBMOUxzTnp1SktlM1NWNy1Zb1dSR29pdw?oc=5",
+"pub": "2026-11-30T04:09:00+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-30T06:41:55+00:00"
+},
+{
 "id": "d372056ba2a7",
 "t": "",
 "title": "Copper Extends Gains After Last Week’s Surge From 11-Month Low",
@@ -8517,6 +8697,16 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-11-30T04:14:02+00:00"
+},
+{
+"id": "51b2b65b920c",
+"t": "",
+"title": "B3SA3D0=SA - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOSlRPazJDaldNaW44UHd0NDdjZUZVS0RqZ0YxVnlHNU5UdXAxU25sZk5FWnJ1bElxc281R19sNzhGZUUySXEtMjR2N2U0ZDdJdzlLa0ZIbWhIYUxNejhXVWhrdmxJbVhWTGV6OTBNNGR3b1l6eDVJcG1MVjhOS09JLWM1RjhlaVFkOXRWUmlPYUR6VTBE?oc=5",
+"pub": "2026-11-30T03:56:20+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-30T06:41:55+00:00"
 },
 {
 "id": "2cfb867a0453",
@@ -10827,196 +11017,6 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-11-29T05:06:01+00:00"
-},
-{
-"id": "fc51d02288e4",
-"t": "",
-"title": "Scheckter Urges Government Backing for South African F1 Race",
-"url": "https://www.bloomberg.com/news/videos/2026-11-29/scheckter-urges-government-backing-for-south-africa-f1-video",
-"pub": "2026-11-29T05:03:00+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-29T05:06:01+00:00"
-},
-{
-"id": "5621a08d0b17",
-"t": "",
-"title": "DGp.BS - Reuters",
-"url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNb01xWC1jTERtdEZUZUNfMV9hTGNVeEJUWmlySk9ZSFdDYjB6a2ZDUHo2Tm1admdpMVFGc0Y0cjhJMmpDRG5wYkljenRVN1A2bC1zM3BYaHBqTWJtRVFUMFdGaUllUjVocGpHam42Z2wxRGUtc3BIYjdnbEVMYTV4Ukx2SGo?oc=5",
-"pub": "2026-11-29T04:58:41+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T09:27:53+00:00"
-},
-{
-"id": "d6015698d6c1",
-"t": "",
-"title": "Beetaloo Energy Australia Ltd (BTL.AX) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBGa0F3cmxSaUs1aEFXc3dOWTFhRHFpTmtRYVhqR2NzMlktb3RHMTVDQ3d4dnZ0WDgtekxkYmJuWDhoYUc0U2h0R2xaSWJKOXdXZDdsVGdMb2RkaWFPLTBCVk9sSDV3Zw?oc=5",
-"pub": "2026-11-29T04:55:04+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T08:44:00+00:00"
-},
-{
-"id": "fe1d3b609f97",
-"t": "",
-"title": "Futebol Clube do Porto Futebol Sad (FCPP.SG) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9SWVF0dFZfRkd4MUZGcV9haUhkTVdNaEswTDJJNHoteE12OGdkS2kwTTVUQk5fejRWNzk4R25YZ21Nb0lhMThVVm1oV0lQYm9waE1zNGZGQlRMSjhPbW5wNkFYOE1Vek1jdzBLM0FjRQ?oc=5",
-"pub": "2026-11-29T04:54:03+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T09:27:53+00:00"
-},
-{
-"id": "ec322a11c97b",
-"t": "",
-"title": "Public Storage (PSA_pg.N) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBNT2VHODBkN3p1NFp3NDVIZmdGQnRETkNLTEZuVmx6YVVKSVRnMGg2eTdKcFRCdmFlSFRBM3Jsd3FtdUd0dmF1cWxmbzFhVUNaaHpyRGNpam51RVNYRWMyUDlSR2VWUkJsMWk0Vl9R?oc=5",
-"pub": "2026-11-29T04:53:21+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T13:14:57+00:00"
-},
-{
-"id": "bcd907c1e09f",
-"t": "",
-"title": "Australia’s Home Auction Clearance Rate Drops to Six-Year Low",
-"url": "https://www.bloomberg.com/news/articles/2026-11-29/australia-s-home-auction-clearance-rate-drops-to-six-year-low",
-"pub": "2026-11-29T04:48:39+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-29T05:06:01+00:00"
-},
-{
-"id": "fcb0bf82d496",
-"t": "",
-"title": "LexinFintech Holdings Ltd. (1LFAy.MU) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5iY1pHSnhzcTc0c19fVlFSS2ZIVXlVTFdiRTRFZVlqd1Y5UGJmVmlmZnNzdE56bzNyZGs3OGcxUEx3cHA1eERlTFd0UnZVdTBwZVF5WENfOFJXZkFSZTRjbG5TUzdEUUtlZEZ6V3hB?oc=5",
-"pub": "2026-11-29T04:32:45+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T09:27:53+00:00"
-},
-{
-"id": "239a391b2f79",
-"t": "",
-"title": "Apartment Investment and Management Co (AIV.P) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9yWHpnSE41WmNFMHBvUXE2VS1PZExneXB0bWpWZWM1dVN4TTQ4LWg1NGhVanVVdUJobEQ2YXBDVXJLRkFoT2Zma0ZwYUFMWk9rby1GV0MwRWJHYjJ4TFJVUHNRUVlvUmRpYVE?oc=5",
-"pub": "2026-11-29T04:29:29+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T13:14:57+00:00"
-},
-{
-"id": "b68f7bc996cd",
-"t": "",
-"title": "Weizmann Limited (WEIZ.BO) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1BaXV1eWp3eW8wZVdsM1dhOURQd0hrU3p1bVlvVnNzRGFneDA5azNxOEJzaXA0bkV4emE2bnl1VjFoMEJldVlldmY4LUVRZXoyV1hzV3BPMFdJaHllV1N3cnVweHpwbjBFMVU0Qw?oc=5",
-"pub": "2026-11-29T04:29:26+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T08:44:00+00:00"
-},
-{
-"id": "af19dbe7f9b1",
-"t": "",
-"title": "IHTL.NSf - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1TOXRvOHktVU5SbUZSRlRwdEJ6aUMzc0E0Yi1oN1QtbWt3d2lvcEdzRldWV3ZuQVlNV1FtV2lYZXVlNHJXQlBBNVd2MmIxSHVGWDlCOUk1LXRtT25fTkppbU9IcXA3a0VBLWpjMnU3MXB5R2JOcTNLZQ?oc=5",
-"pub": "2026-11-29T04:27:48+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T09:27:53+00:00"
-},
-{
-"id": "b72aba518916",
-"t": "",
-"title": "Air Canada (ADH2.MU) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE55UXRRaUJWeVNJOEFNVDVYeUlBd3JaWjhoMHdHZjhrUG00aWpBRm1hYUx2b1JIMzhsVWYtdV9nWHNmeWFyOGdENjhGZEFtYWUyanF1Q3RHZTNibjRKcV9v?oc=5",
-"pub": "2026-11-29T04:23:32+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T06:08:05+00:00"
-},
-{
-"id": "bb3b1972b411",
-"t": "",
-"title": "RES Invest Holding AD (0IPI.L) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9OQUhSMmVocEVUaEJVSFY2UFpQdnI1V3R5ZzBPY0hKQ0FvdW5OMFMyUV9ZQWRoeHAyN29ZclAzYUlQQTdDV3NvZHpZa3NsenI1cVdLN0xjeEdLRzk3S3N4OC1DaFItN245Ympv?oc=5",
-"pub": "2026-11-29T04:23:08+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T23:21:28+00:00"
-},
-{
-"id": "2360829e29d6",
-"t": "",
-"title": "Binance Widens Stock Trading in Push Into Traditional Finance",
-"url": "https://www.bloomberg.com/news/articles/2026-11-29/binance-widens-stock-trading-in-push-into-traditional-finance",
-"pub": "2026-11-29T04:10:17+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-29T04:44:44+00:00"
-},
-{
-"id": "51fc92d856dc",
-"t": "",
-"title": "FCPP.SG - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1DS3FrckhSZ0dGeW1hcVhza2szR09NYlhha0Z1S1IxTlJuSXktMlYtTHh5THRrU0hYUDIzNjA2c0k5TkkzclYxaW9vR292UktKOUp5ZFJOU05SSFZLMldTTmNLR0VZUTcwYXFkV1VUWEFnc1E3SVpwdmxR?oc=5",
-"pub": "2026-11-29T04:03:52+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T10:44:26+00:00"
-},
-{
-"id": "d73bd40d8375",
-"t": "",
-"title": "Kainos Group PLC (KNNNF.PK) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBmSFhaY21aMV9GOGFSRFVrNEQ0VF9qRFYxZi1UdDRuWnRLY3N1dWF5ZnZEMTZGNk42RG1neUoySTJUem9qTU0xMVllaXJHYXRpRWJFMzdqdTdMVlhaTmlFQndHTmVXSHAwWnNEUnNR?oc=5",
-"pub": "2026-11-29T03:58:34+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T12:14:36+00:00"
-},
-{
-"id": "5baa21454dc3",
-"t": "",
-"title": "SMULF.PK%5EH09 - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNNS1JNDVxQTRMWS1jUmRrOS1jUGZOZ0o2SzV0R2ZadExYRVBhb1Jjay1MYnVrRnVBYlNVd3lTOVpqaDNubTlqN3V6MGJIeVJhUks5V2VpaExMaklVLWQ2ZVB2VUxSejV0OVp5bmlDSURiMFB2OXozUXBTSDVfSEo0T1R3?oc=5",
-"pub": "2026-11-29T03:57:01+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T06:44:00+00:00"
-},
-{
-"id": "1363349f0376",
-"t": "",
-"title": "GISIf.BO%5EF18 - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBYbjhzaFFPTDJnSW11MmcteUFJWEExcktzT1ZueEhESjVVNzlGUndvSWhZSENibGJWbTNkOGY1cFFNVnBsYnZkX1I0TzRYVG9LS3FnUl90YWlqalJuODB4THQyYk8zSExUVzU0RXYyV2t6ZUtKQTZV?oc=5",
-"pub": "2026-11-29T03:56:37+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T05:44:37+00:00"
-},
-{
-"id": "4aa11f682b90",
-"t": "",
-"title": "BGLAG.SG - Reuters",
-"url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQTk5ZWlQ2RWtYMmU4TkFaeS1nNUFKLWxfcEliUXlxWTJnSnNBYVQweVRBbHhfTGNVaWlXMXc2eFV0bUFFcEhxV2dlUUJJc2ZNX0RMdEd6cEVzS1J6Y3ZCMWlsdWFsSmNSUW1zTEJGTlp0Ujl4Ukd4UEY0eFZKVjZWcHk1ZHRwWUU?oc=5",
-"pub": "2026-11-29T03:52:06+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T09:44:03+00:00"
-},
-{
-"id": "1780cea55f22",
-"t": "",
-"title": "DRAGON GOLD MINING LIMITED (1712.HK) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5ReG93Q0w5bnJwUTl5eWlMLTEwNHBweFQteFZvbVFRQy1lS212UFpPZ0pWVmVTWW16dmdLelp3dGdSVnFtWm1IX0I3SXJ3bmkxS2pFZWVaMFJfQjZTbHRsLVFFY3I0U28?oc=5",
-"pub": "2026-11-29T03:26:50+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T05:14:04+00:00"
 }
 ]
 }
