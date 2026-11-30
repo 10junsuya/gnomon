@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-30 17:44",
-"rot": 113,
+"updated_kst": "2026-11-30 18:14",
+"rot": 173,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -8,14 +8,84 @@
 "PR Newswire": "0건",
 "Business Wire": "0건",
 "CNBC": "63건",
-"Bloomberg": "34건",
+"Bloomberg": "35건",
 "WSJ": "60건",
-"Reuters": "93건",
+"Reuters": "26건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "3b01f32d2eef",
+"t": "NVDA",
+"title": "Stock market today: Dow, S&P 500, Nasdaq futures rise as stocks look to build on last week's gains",
+"url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-november-30-dow-sp-500-nasdaq-tech-090524515.html",
+"pub": "2026-11-30T09:05:24+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T09:14:37+00:00"
+},
+{
+"id": "a2188ba619ef",
+"t": "NVDA",
+"title": "Nvidia backs British quantum computing start-up as Huang returns",
+"url": "https://uk.finance.yahoo.com/news/nvidia-backs-british-quantum-computing-090000065.html",
+"pub": "2026-11-30T09:00:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T09:14:37+00:00"
+},
+{
+"id": "0c499dd2cf27",
+"t": "NVDA",
+"title": "Riverlane Raises $140 Million Series D Round to Deepen Its Global Lead in Quantum Error Correction (QEC) Technology",
+"url": "https://finance.yahoo.com/technology/ai/articles/riverlane-raises-140-million-series-090000072.html",
+"pub": "2026-11-30T09:00:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T09:14:37+00:00"
+},
+{
+"id": "d69511ba9b48",
+"t": "AVGO",
+"title": "Broadcom Stock Is Down 30% and Is a Beneficiary of Nvidia's Fall. Here's What I'm Doing With the Stock.",
+"url": "https://www.fool.com/investing/2026/11/30/broadcom-stock-is-down-30-and-is-a-beneficiary-of-nvidia-s-fall-here-s-what-i-m-doing-with-the-stock/",
+"pub": "2026-11-30T08:50:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T09:14:37+00:00"
+},
+{
+"id": "d9efed22b3e3",
+"t": "MU",
+"title": "3 Stocks Up More Than 20% This Year That I Think Are Still Buys",
+"url": "https://www.fool.com/investing/2026/11/30/3-stocks-up-more-than-20-this-year-that-i-think-are-still-buys/",
+"pub": "2026-11-30T08:47:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T09:14:37+00:00"
+},
+{
+"id": "c733062c51c7",
+"t": "QQQ",
+"title": "Consumer ETFs Wrapped Up A Green Week As ANF, KSS, DKS Lead Gains: URBN, BJ, MTN Lag",
+"url": "https://stocktwits.com/news-articles/markets/equity/consumer-et-fs-wrapped-up-a-green-week-as-anf-kss-dks-lead-gains-urbn-bj-mtn-lag/cNR4etSR9FB",
+"pub": "2026-11-30T08:44:41+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T09:14:37+00:00"
+},
+{
+"id": "3e6537ade3d8",
+"t": "NVDA",
+"title": "European shares extend rally to hit one-week highs ahead of key inflation data",
+"url": "https://finance.yahoo.com/markets/world-indices/articles/european-shares-extend-rally-hit-084117154.html",
+"pub": "2026-11-30T08:41:17+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T09:14:37+00:00"
+},
 {
 "id": "4d6d67851bfc",
 "t": "MU",
@@ -55,6 +125,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-30T08:15:18+00:00"
+},
+{
+"id": "0d7b08a6ef6b",
+"t": "EU",
+"title": "EnCore Energy (EU) Stock Sees Fair Value Cut As Analysts Weigh Funding And Timing",
+"url": "https://finance.yahoo.com/markets/stocks/articles/encore-energy-eu-stock-sees-080647289.html",
+"pub": "2026-11-30T08:06:47+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T09:14:37+00:00"
 },
 {
 "id": "c4dc4e72fb99",
@@ -7939,84 +8019,104 @@
 "seen": "2026-11-27T17:45:35+00:00"
 },
 {
-"id": "dfeeb81c92f5",
-"t": "MCHP",
-"title": "Is ADI Stock Still Worth Owning After Its Quarter?",
-"url": "https://www.trefis.com/stock/adi/articles/629370/is-adi-stock-still-worth-owning-after-its-quarter/2026-11-27",
-"pub": "2026-11-27T17:25:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T17:45:35+00:00"
+"id": "ada20eea8b44",
+"t": "",
+"title": "Bain, GIC-Backed WHI Downsizes Biggest 2026 Japan IPO",
+"url": "https://www.bloomberg.com/news/articles/2026-11-30/bain-gic-backed-whi-downsizes-japan-s-biggest-ipo-of-2026",
+"pub": "2026-11-30T09:02:56+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-30T09:14:37+00:00"
 },
 {
-"id": "1264c33d84e0",
-"t": "NVDA",
-"title": "Nvidia, CoreWeave Face New U.S. Restrictions on China AI Chip Access",
-"url": "https://finance.yahoo.com/technology/ai/articles/nvidia-coreweave-face-u-restrictions-172327378.html",
-"pub": "2026-11-27T17:23:27+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T17:45:35+00:00"
+"id": "a82a4b323888",
+"t": "",
+"title": "Italian Mfg Business Confidence Actual 91.1 (Forecast 91.5, Previous 91.9 ,Revision 91.7)",
+"url": "https://www.financialjuice.com/News/9872464/Italian-Mfg-Business-Confidence-Actual-911-Forecast-915-Previous-919-Revision-917.aspx?xy=rss",
+"pub": "2026-11-30T09:01:02+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T09:14:37+00:00"
 },
 {
-"id": "ec7a8ec2a27a",
-"t": "NVDA",
-"title": "Did Billionaire Bill Ackman Lose Confidence in Microsoft? The Answer Might Surprise You",
-"url": "https://www.fool.com/investing/2026/11/27/did-billionaire-bill-ackman-lose-confidence-in-microsoft-the-answer-might-surprise-you/",
-"pub": "2026-11-27T17:20:02+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T17:45:35+00:00"
+"id": "6ee2a7384f27",
+"t": "",
+"title": "Italian Consumer Confidence Actual 91.3 (Forecast 90, Previous 90.3)",
+"url": "https://www.financialjuice.com/News/9872463/Italian-Consumer-Confidence-Actual-913-Forecast-90-Previous-903.aspx?xy=rss",
+"pub": "2026-11-30T09:01:02+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T09:14:37+00:00"
 },
 {
-"id": "f9ea0116bde5",
-"t": "CRCL",
-"title": "Coinbase Global vs. Upstart: Which Financial Stock Is a Better Buy for 2027?",
-"url": "https://www.fool.com/coverage/better-buy/2026/11/27/coinbase-global-vs-upstart-which-financial-stock-is-a-better-buy-for-2027/",
-"pub": "2026-11-27T17:18:35+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T18:39:55+00:00"
+"id": "d2f45324c9ed",
+"t": "",
+"title": "North Rhine CPI MoM Actual -0.5% (Forecast -, Previous -0.2%)",
+"url": "https://www.financialjuice.com/News/9872462/North-Rhine-CPI-MoM-Actual--05-Forecast---Previous--02.aspx?xy=rss",
+"pub": "2026-11-30T09:00:57+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T09:14:37+00:00"
 },
 {
-"id": "20bd8eac8d43",
-"t": "AAPL",
-"title": "New $799 smart glasses challenge Apple, but with a major catch",
-"url": "https://www.thestreet.com/technology/new-orrorin-799-smart-glasses-challenge-apple-but-dont-offer-all-features",
-"pub": "2026-11-27T17:17:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T17:45:35+00:00"
+"id": "de14b8b3abed",
+"t": "",
+"title": "North-Rhine CPI YoY Actual 2.5% (Forecast -, Previous 2.7%)",
+"url": "https://www.financialjuice.com/News/9872461/North-Rhine-CPI-YoY-Actual-25-Forecast---Previous-27.aspx?xy=rss",
+"pub": "2026-11-30T09:00:38+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T09:14:37+00:00"
 },
 {
-"id": "394fa5aa4143",
-"t": "LUNR",
-"title": "Intuitive Machines (LUNR) Joined NASA’s New Lunar Infrastructure Contractor Group",
-"url": "https://finance.yahoo.com/markets/stocks/articles/intuitive-machines-lunr-joined-nasa-171637431.html",
-"pub": "2026-11-27T17:16:37+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T17:45:35+00:00"
+"id": "2c658277ffc4",
+"t": "",
+"title": "Bavaria CPI YoY Actual 2.6% (Forecast -, Previous 2.8%)",
+"url": "https://www.financialjuice.com/News/9872460/Bavaria-CPI-YoY-Actual-26-Forecast---Previous-28.aspx?xy=rss",
+"pub": "2026-11-30T09:00:26+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T09:14:37+00:00"
 },
 {
-"id": "02f96918b52a",
-"t": "BE",
-"title": "T1 Energy (TE) Stock Is Up 21.4% Today Without Company News",
-"url": "https://finance.yahoo.com/markets/stocks/articles/t1-energy-te-stock-21-171519888.html",
-"pub": "2026-11-27T17:15:19+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T17:45:35+00:00"
+"id": "248565ffdaf0",
+"t": "",
+"title": "Bavaria CPI MoM Actual -0.5% (Forecast -, Previous 0.0%)",
+"url": "https://www.financialjuice.com/News/9872459/Bavaria-CPI-MoM-Actual--05-Forecast---Previous-00.aspx?xy=rss",
+"pub": "2026-11-30T09:00:26+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T09:14:37+00:00"
 },
 {
-"id": "c1110a3f9bf2",
-"t": "QCOM",
-"title": "Qualcomm (QCOM) Stock Is Up 6.9% Today: Chip Stocks Rally With Market",
-"url": "https://finance.yahoo.com/markets/stocks/articles/qualcomm-qcom-stock-6-9-171518673.html",
-"pub": "2026-11-27T17:15:18+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T17:45:35+00:00"
+"id": "092dd892087c",
+"t": "",
+"title": "Louis-Vincent Gave on the New State of US-China Relations",
+"url": "https://www.bloomberg.com/news/articles/2026-11-30/louis-vincent-gave-on-the-new-state-of-us-china-relations-mx31f230",
+"pub": "2026-11-30T09:00:07+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-30T09:14:37+00:00"
+},
+{
+"id": "8e857e4331cc",
+"t": "",
+"title": "Spanish Current Account Balance Actual 2.922B (Forecast -, Previous 5.05B)",
+"url": "https://www.financialjuice.com/News/9872458/Spanish-Current-Account-Balance-Actual-2922B-Forecast---Previous-505B.aspx?xy=rss",
+"pub": "2026-11-30T08:59:25+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T09:14:37+00:00"
+},
+{
+"id": "af49ed61c299",
+"t": "",
+"title": "German retail sales rise less than expected in October - Reuters",
+"url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNcHJ3akJlcGNFRFN0ZHlHS0NDclZPb3N5eWJTMmpDU18wYzBTdzZqanREVkZPNU5RWFowSTBjcnpPbWJ5aUZXNW9sdU93VW16NE5pNl9UblhLZzJGM1djaXlrUkFIXzNtZlFvMndxS1lMbWctRk5TMmdQRW4zdWRKbjNpYXJmby1JWlBvUk9zc0JhcUZuWktkYjhZSGxsbTR3TjJUOA?oc=5",
+"pub": "2026-11-30T08:51:46+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-30T09:14:37+00:00"
 },
 {
 "id": "997fce173df1",
@@ -8027,6 +8127,16 @@
 "src": "WSJ",
 "kind": "market",
 "seen": "2026-11-30T08:44:09+00:00"
+},
+{
+"id": "046f1442ddcf",
+"t": "",
+"title": "Polish Inflation Slows on Price Cap, Easing Rate Hike Chance",
+"url": "https://www.bloomberg.com/news/articles/2026-11-30/polish-inflation-slows-on-price-cap-easing-rate-hike-chance",
+"pub": "2026-11-30T08:36:10+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-30T09:14:37+00:00"
 },
 {
 "id": "22c0e0f8764e",
@@ -8197,6 +8307,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-30T07:44:31+00:00"
+},
+{
+"id": "b5d2ed5a7e2b",
+"t": "",
+"title": "SO.TH - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1JZV9DMHRIYzRwNnVVc0tXWlMtTDZnM2VtdnRva1Bwa2JUMkxHd0tWYXRLRHdveF8wZjBKSGRnV284ZkRnYmhJNF95UWdHWmZjNWdNYTN4UTloeWlKTFFybTRvb0REZVQ1c21ESFdZZHAxVzJRSnc?oc=5",
+"pub": "2026-11-30T07:19:44+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-30T09:14:37+00:00"
 },
 {
 "id": "e30b4b19468c",
@@ -10897,126 +11017,6 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-29T14:14:42+00:00"
-},
-{
-"id": "6902ed373aee",
-"t": "",
-"title": "Nu Holdings Ltd. (ROXO34.SA) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBzdmNuRWxBaXRCNUdxS2t4a1JSRE5la3ByRVVBUUpLbkxmLUFWRy1ja09McFZ3RXJYRGJMb2I2bUZXb0dGRVFlT0tZNHVsVHJuMUFES25kdGtxai1fOFVoeU1XSU8wN3JuNlVHcE5WTQ?oc=5",
-"pub": "2026-11-29T11:25:26+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T17:44:23+00:00"
-},
-{
-"id": "3f450c1793ee",
-"t": "",
-"title": "Eisenkot and Netanyahu Hold Talks as Coalition Deadline Nears",
-"url": "https://www.bloomberg.com/news/articles/2026-11-29/eisenkot-and-netanyahu-hold-talks-as-coalition-deadline-nears",
-"pub": "2026-11-29T11:24:45+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-29T11:44:14+00:00"
-},
-{
-"id": "80c76077ab43",
-"t": "",
-"title": "Reservoir Link Energy Bhd (RESR.KL) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1CQkw4OUZKbDhmYV9IME53aHBkSnpsejVlT29IbXlUNlFNR2xydWwwTFlwNmRFQk9JOGNYZjBWbzlxZTc3ZlEweUJRVmF2cXRrX3JyN3M1ZlZQalNwaWkxaWQ0dTJYcG1ZVVJDQjJGUQ?oc=5",
-"pub": "2026-11-29T11:22:30+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T19:45:40+00:00"
-},
-{
-"id": "a262cd552fd8",
-"t": "",
-"title": "Merz Welcomes EU Delay on Stricter CO2 Rules for Plug-In Hybrids",
-"url": "https://www.bloomberg.com/news/articles/2026-11-29/merz-welcomes-eu-delay-on-stricter-co2-rules-for-plug-in-hybrids",
-"pub": "2026-11-29T11:06:03+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-29T11:44:14+00:00"
-},
-{
-"id": "7e64e4612945",
-"t": "",
-"title": "KATMR.IS - Reuters",
-"url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9WaEtJdV9UcjJHM3hyTjhWMFEzbTBYdVRGbVpTZGZwYW1FR0s1b2RzRUNuTXVxcnVEbnNvZzZJQktsbVVxRk5UeDFiS2wyNHBZNDlURXdPQzhvdi12eUE5X0dnenRJOGZ0VWhNcUp0cllidw?oc=5",
-"pub": "2026-11-29T11:01:49+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T13:14:57+00:00"
-},
-{
-"id": "8f408ba578f6",
-"t": "",
-"title": "Katmerciler Arac Ustu Ekipman Sanayi ve Ticaret AS (KATMR.IS) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5YRm1jM3pJUGU0WGhNYXdXNnhqd2tyd3VfTkV6SHdmXzlvMWUybWZwdGEwUFZHZ2QtakpMaWhKcEZqX2plcTVOZjJFMGtDRk9xdGIzWm54eVpKY0g3eWZORUt2QjgxT1RCQTE1c3RuS3A?oc=5",
-"pub": "2026-11-29T11:01:16+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T17:14:04+00:00"
-},
-{
-"id": "a447e5938727",
-"t": "",
-"title": "Niger Dispute With Chinese Oil Firms Escalates Over Payments",
-"url": "https://www.bloomberg.com/news/articles/2026-11-29/niger-dispute-with-chinese-oil-firms-escalates-over-payments",
-"pub": "2026-11-29T10:53:53+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-29T11:44:14+00:00"
-},
-{
-"id": "ddc30f85196c",
-"t": "",
-"title": "Russia’s Fuel Shortage Not ‘Being Felt’ Yet, Novak Tells Vesti",
-"url": "https://www.bloomberg.com/news/articles/2026-11-29/russia-s-fuel-shortage-not-being-felt-yet-novak-tells-vesti",
-"pub": "2026-11-29T10:41:43+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-29T11:25:41+00:00"
-},
-{
-"id": "2d8917853529",
-"t": "",
-"title": "Biology Is Outsmarting Investors Betting Billions on AI Drugs",
-"url": "https://www.wsj.com/tech/biotech/biology-is-outsmarting-investors-betting-billions-on-ai-drugs-24e835d8",
-"pub": "2026-11-29T10:30:00+00:00",
-"src": "WSJ",
-"kind": "market",
-"seen": "2026-11-29T10:44:26+00:00"
-},
-{
-"id": "cda1c2ef5ce5",
-"t": "",
-"title": "Gold, Bonds, Toothpaste—Everything Is an AI Trade Now",
-"url": "https://www.wsj.com/finance/stocks/gold-bonds-toothpasteeverything-is-an-ai-trade-now-922527d6",
-"pub": "2026-11-29T10:30:00+00:00",
-"src": "WSJ",
-"kind": "market",
-"seen": "2026-11-29T10:44:26+00:00"
-},
-{
-"id": "d287603f2134",
-"t": "",
-"title": "Ishares Msci South Korea ETF (EWY.N) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1ha3lNX0dvVU5ZbmZfbUJaVTBlYnZPUXVWOVE0Umw1bjVxX0NYVGQ3d0xPbkpmTXoxM1czNWZySEZWUTdqSDB0YUtTUk91UWNkNEFCRDRzQktQYkRTX1pRZHF2WHE2NE50RWc?oc=5",
-"pub": "2026-11-29T10:27:55+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T17:14:04+00:00"
-},
-{
-"id": "93e2379db8a7",
-"t": "",
-"title": "OKAI.V - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNejREcWJQaTBoX0RFTWtrbUxVZF9ucXQ1NmRiTUcydEt4TFZGSG1nbjhYNzFXTlNwV3k2c0wyd1RoWHhqcktqNm9YSHJIOVd1Ums5dGhaaFVJQXRsZ05RRW53MXg2ZnhnWDV3bTdsVEdWbEg2cWlIZDUzY0gzLU16ei1YWUk?oc=5",
-"pub": "2026-11-29T10:26:55+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T23:21:28+00:00"
 }
 ]
 }
