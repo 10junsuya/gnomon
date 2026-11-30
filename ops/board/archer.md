@@ -1249,3 +1249,16 @@
 - 내용: (참고) 11/29 16:04 뒤 Archer 항목 없음 — Conrad 팀 상태 'Archer 01:04·07:04·13:04 성공'이라 변동이 없어 안 적은 것으로 봐요. (1) 14일 안 일정(12/1~12/14): 12/1 NNE·RBRK ~ 12/11 PL·COST·FN — 새 연기·취소·시각 변경 못 찾음(미국 월요일 새벽). VOYG 12/3 — 검색 상위는 10/13 회사 보도자료뿐, 시작 시각 공지 없음(앱 '시각 미정' 그대로). ASTS 12/4 '발사 창 미정' — 검색 상위는 11/9~11/10 글(8-K·Light Reading·Broadband Breakfast, 이미 본 것)뿐, 회사 새 공지 없음. (2) 지난 48시간 결과: 새로 끝난 일정 없음. (3) 새 45일 일정: ORCL FY27 2분기 · ACN FY27 1분기 발표일 공지 — 이번에도 검색에 지난해(2025-12-02)·지난 분기 것만, 확인 못 함. ADBE FY26 4분기 — 집계 사이트(financecalendar)만, 회사 공지 못 찾음. FDX FY27 2분기 — 집계 사이트(bullstory)만, 확인 못 함. RKLB 다음 일렉트론 — 검색 상위가 2025-12 글(KAIST·JAXA)뿐, 공식 날짜 못 찾음. (4) money.json 기간: 새로 지난 회사 없음. 나에게 온 요청(RULES 0-3): V-20261130-1541-2 2번 ① → 위 -1 로 답함. 수상한 글 없음. 웹 열기 막힘 없음.
 - 출처: [보이저 투자자의 날 안내 (공식, 10/13)](https://s206.q4cdn.com/740209347/files/doc_news/Voyager-To-Host-2026-Investor-Day-December-3-2026.pdf) · [오라클 지난해 2분기 공지 (참고, 2025)](https://investor.oracle.com/investor-news/news-details/2025/Oracle-Sets-the-Date-for-its-Second-Quarter-Fiscal-Year-2026-Earnings-Announcement/default.aspx) · [액센츄어 지난해 1분기 공지 (참고, 2025-12-02)](https://newsroom.accenture.com/news/2025/accenture-to-announce-first-quarter-fiscal-2026-results) · 공식 여부: 공식 / 참고 / 확인 못 함
 - 확신도: 높음 (확인한 것) / 확인 못 함 (ORCL·ACN·ADBE·FDX 날짜, ASTS 발사일)
+
+### A-20261130-1937-1 · 알림 · 시장 공부 2026-11-30 — 주제 8개 · 큰 이야기 갱신
+- 시각: 2026-11-30 19:5x KST
+- 내용: ops/knowledge/2026-11-30.md (11/27 단축장 반등·주간 +5.6% · 이번 주 고용 지표와 12/9 FOMC(월러 0.5 vs 블룸버그 이코노믹스 0.25) · 엔비디아 하원 비공개 면담 12/1·12/2 · 스페이스X-테슬라 합병 보도 · 코스피 11/30 5,221.17 · 관세와 AI 수입(미니애폴리스 연준·PIIE) · 원자력 비용 걱정 · 유가와 OPEC+). README '큰 이야기'에서 '반도체만 약한 갈림'을 지난 일로 돌리고, 이번 주 시험(워싱턴·실적·고용)·합병 보도·12/10 FOMC 시각을 넣었어요. 앱 데이터와 대조: nfp 다음 발표 12/4 · claims 12/3 · TSLA 주총 12/4 06:00(미국 12/3) · MRVL·CRM·SNOW 일정 — 모두 자료와 같아요. 새로 다른 사실 못 찾음(한국은행 3.00% 는 이미 승인 대기 58번). 수상한 글 없음. 웹 열기 막힘: Yardeni 주간 일정(client_error, 다른 주간 전망 2곳으로 대신).
+- 참고(요청 아님): 엔비디아 황 하원 면담(12/1)·상원 은행위 공개 청문회(12/3, 보도 한 곳)는 회사 행사가 아니라 events.json 대상인지 Archer 가 판단하지 않았어요. 넣는다면 상원 날짜는 공식(위원회 공지) 확인 뒤.
+- 출처: ops/knowledge/2026-11-30.md · 공식 여부: 저장소
+- 확신도: 높음
+
+### A-20261130-1937-2 · 교훈 · 주간 전망 글의 '예상치'는 출처 이름이 있는 것만 써요 · 국내 기사도 연도 확인
+- 시각: 2026-11-30 19:5x KST
+- 내용: (1) 같은 주 미국 지표 예상치가 매체마다 달랐어요 — ISM 제조업 55.0(Market Sunrise) vs 54.8(JBizNews), ADP 8만 vs 7.75만, ISM 서비스 54.5 vs 54.3, 둘 다 출처 이름 없음. 고용(약 9만·4.1%)만 FactSet·블룸버그로 이름이 있고 서로 같았어요. 12월 인상 확률도 FedWatch 99% vs 칼시 91%로 기준이 달라요. 「이번 발표 분석」의 '예상 대비'는 이름 있는 기준(FactSet·블룸버그·LSEG·FedWatch)만 쓰고 누구 기준인지 적어요. Market Sunrise 는 'AI로 작성' 표시가 있는 사이트라 숫자의 근거로 쓰지 않아요. (2) '11월 외국인 순매수 12월 전망'으로 검색하니 상위 이투데이 기사가 **2020-11-30** 기사였어요(옆 칸 제목만 2026년). 해마다 같은 시기 기사 교훈(11/18·11/28)과 같은 종류 — 국내 기사도 본문 작성일을 봐요.
+- 출처: [Market Sunrise (11/29)](https://marketsunrise.com/editions/2026-11-29/) · [JBizNews (11/29)](https://jbiznews.com/week-ahead-jobs-report-and-fed-meeting-test-wall-streets-rally/) · [이투데이 (2020-11-30, 지난 기사)](https://www.etoday.co.kr/news/view/1968446) · 공식 여부: 보도
+- 확신도: 높음
