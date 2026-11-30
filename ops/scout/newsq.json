@@ -1,21 +1,41 @@
 {
-"updated_kst": "2026-11-30 17:15",
-"rot": 172,
+"updated_kst": "2026-11-30 17:25",
+"rot": 53,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
-"GlobeNewswire": "실패 HTTPError",
+"GlobeNewswire": "0건",
 "PR Newswire": "0건",
 "Business Wire": "0건",
 "CNBC": "63건",
 "Bloomberg": "34건",
 "WSJ": "60건",
-"Reuters": "20건",
+"Reuters": "96건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "9b30560111bc",
+"t": "NVDA",
+"title": "Should You Buy Anthropic Below Its IPO Price? Here’s What History Says.",
+"url": "https://www.fool.com/investing/2026/11/30/should-you-buy-anthropic-below-its-ipo-price-heres-what-history-says/",
+"pub": "2026-11-30T08:20:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T08:25:03+00:00"
+},
+{
+"id": "afd29954198e",
+"t": "SPCX",
+"title": "SpaceX’s Falcon 9 Shift Could Strand Satellites, Deutsche Bank Warns — RKLB And FLY Could Cash In On A 3-Year Gap",
+"url": "https://stocktwits.com/news-articles/markets/equity/spacex-falcon-9-strand-satellites-deutsche-bank-rklb-fly-cash-in-3-year-gap/cNR4eTrR9FI",
+"pub": "2026-11-30T08:16:05+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T08:25:03+00:00"
+},
 {
 "id": "122a7bbfa320",
 "t": "NVDA",
@@ -35,6 +55,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-30T08:15:18+00:00"
+},
+{
+"id": "02f730b4cb40",
+"t": "NOK",
+"title": "Nokia and Utility Connect agree multi-year deal to  modernize the Netherlands critical networks  on 450 MHz band",
+"url": "https://finance.yahoo.com/technology/articles/nokia-utility-connect-agree-multi-080000717.html",
+"pub": "2026-11-30T08:00:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T08:25:03+00:00"
 },
 {
 "id": "623eb8d7903d",
@@ -7989,34 +8019,24 @@
 "seen": "2026-11-27T18:39:55+00:00"
 },
 {
-"id": "823ac54492c3",
-"t": "NBIS",
-"title": "IREN Ramps Up AI Cloud: Can It Capitalize on Rising Demand?",
-"url": "https://finance.yahoo.com/technology/ai/articles/iren-ramps-ai-cloud-capitalize-171400672.html",
-"pub": "2026-11-27T17:14:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T18:39:55+00:00"
+"id": "7120040fcbdb",
+"t": "",
+"title": "SK Hynix seeks to begin us DRAM fab construction in December - Maeil",
+"url": "https://www.financialjuice.com/News/9872417/SK-Hynix-seeks-to-begin-us-DRAM-fab-construction-in-December---Maeil.aspx?xy=rss",
+"pub": "2026-11-30T08:17:05+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T08:25:03+00:00"
 },
 {
-"id": "a5882628a52e",
-"t": "TSAT",
-"title": "Update: Market Chatter: Telesat in Talks to Provide Satellite Capabilities to German Armed Forces, The Globe and Mail Reports",
-"url": "https://finance.yahoo.com/technology/articles/market-chatter-telesat-talks-satellite-171352165.html",
-"pub": "2026-11-27T17:13:52+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T17:45:35+00:00"
-},
-{
-"id": "c2a3646f1ee5",
-"t": "MU",
-"title": "Micron Faces New AI Memory Threat as Huawei Develops HBM Chip",
-"url": "https://finance.yahoo.com/technology/ai/articles/micron-faces-ai-memory-threat-171328560.html",
-"pub": "2026-11-27T17:13:28+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T17:45:35+00:00"
+"id": "c637d8af9ec4",
+"t": "",
+"title": "China Halts Real-Time ETF Flow Data That Tracked State Buying",
+"url": "https://www.bloomberg.com/news/articles/2026-11-30/china-halts-real-time-etf-flow-data-that-tracked-state-buying",
+"pub": "2026-11-30T08:13:01+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-30T08:25:03+00:00"
 },
 {
 "id": "852437066643",
@@ -9569,6 +9589,16 @@
 "seen": "2026-11-30T01:44:24+00:00"
 },
 {
+"id": "1cc557557260",
+"t": "",
+"title": "The Berkeley Group Holdings plc (BKGH.L) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1jWE9JMUF5RUl3RVNOOVYxVFVnNmp0WjNET3lQbUFRSzZIdUZ0MWl6Z2pRblVxX3pZNGJQeDZHcWRKNEJoMnJzWjh1ZnppN3hYRDVTRTczYlRFU1NMLUE?oc=5",
+"pub": "2026-11-30T01:16:52+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-30T08:25:03+00:00"
+},
+{
 "id": "bb035e7de415",
 "t": "",
 "title": "Gold’s Rebound Likely to Remain Uneven",
@@ -9799,6 +9829,16 @@
 "seen": "2026-11-30T03:13:57+00:00"
 },
 {
+"id": "2bdc85f05a30",
+"t": "",
+"title": "BTT.V - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxORzhjdURLYkI5UnNBZXRTUG9YYURpRUZnT2FoazI4ZThPX1J0djlIMmFVOFc0dFJBUXJDR3plTG50ZW1jNU5xN2xyMllDQURZcHEydG5uVEpIcXU0bHM1LWFDZmVqNGpWWFdGdG9WTWNZZGlCUXVId0hHWkEzRldsUE9WVQ?oc=5",
+"pub": "2026-11-29T23:53:36+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-30T08:25:03+00:00"
+},
+{
 "id": "6461de35da6e",
 "t": "",
 "title": "SHHI.BO - Reuters",
@@ -9859,6 +9899,16 @@
 "seen": "2026-11-30T05:45:07+00:00"
 },
 {
+"id": "9df76d32c24d",
+"t": "",
+"title": "SavvyShort 2X COIN ETF (COID.TO) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1mcWNJZ3Q2V2dJZnp0SDVhR29WcXFYdElaM3U3NzFwRHpLRzFpTUlzWU0xVVlua2s5QVNYNGFpZ2RBblA5S2xWY043OW4zME9BcldMc2kxd24yQVkzYldZ?oc=5",
+"pub": "2026-11-29T23:23:19+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-30T08:25:03+00:00"
+},
+{
 "id": "f6c0554e150c",
 "t": "",
 "title": "Latest Oil Market News and Analysis for Nov. 30",
@@ -9887,6 +9937,16 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-11-29T23:21:28+00:00"
+},
+{
+"id": "41a5f2bdccc1",
+"t": "",
+"title": "General Purpose Acquisition Corp (GPACU.OQ) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE56NUJGT05GSjRXZWl2Q1BRd3lCdllDVkxkN1VNUS1SZXBTZ0NJamJUbndKZTFfOUkzazlxTEpaOVdRU3hJZmZzNlZxVVVJVzVyOWNVOVY2LXRNN0diRm1EX2NDaXRiOU5wSHJNLU9R?oc=5",
+"pub": "2026-11-29T22:51:38+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-30T08:25:03+00:00"
 },
 {
 "id": "ef23f26e210b",
@@ -10307,6 +10367,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-29T17:55:28+00:00"
+},
+{
+"id": "47824ad32246",
+"t": "",
+"title": "AKRBF.PK - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPWGF6OGFnZmVJQnRjbkhwQVJveU1IckNEeVZmWDJfN29DSUl0dDlNM205UkhucDRFcWFEei14LXB5X3ZRUE1oYXlzTVM1ZUpXempLclRnNDJsczd4NkpQS2UxYUxqSTRIMlRod0VVWkpab05yY2Ftb1VlZExoa3dqUnR4VjhNMC1G?oc=5",
+"pub": "2026-11-29T14:58:22+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-30T08:25:03+00:00"
 },
 {
 "id": "217f84b3476d",
@@ -10947,76 +11017,6 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-29T15:18:46+00:00"
-},
-{
-"id": "ce9eee961a5c",
-"t": "",
-"title": "BSSOF.PK%5EB18 - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1DdG50ZWtKbWZLUE84cFEtY216dXRDUlZ1Y0FmNGo3Nks4RTlQY2ZVR2xqR1BSTFBSRTRjaEEzejJ5ejNqR3VOQ2NjbUpVV3I4X3JaUUJ2dzFnLWc1c1ZvWWhJYlN6dm1WZk4zc3RuWjh0Ykg3Wml2dQ?oc=5",
-"pub": "2026-11-29T09:58:26+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T15:18:46+00:00"
-},
-{
-"id": "d2fd6db88665",
-"t": "",
-"title": "0765ta.HZ - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBkRDhLUUx5dkFJYk1qYjg1cnhsWGRWWnMxRUJiSkxBRkZsZlFXc0kzQVY4X0t2TGprWkJrSXN1enNwRHJYUXlUemdraDhWNU5BTldaNWsybzB0dVFOZXp1dXEtZlNHMUItUlhGTVdzT1FLVVdoQUdCQUZqQzg?oc=5",
-"pub": "2026-11-29T09:57:32+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T14:29:11+00:00"
-},
-{
-"id": "6dd447ee3de0",
-"t": "",
-"title": "OPEC+ to Keep Oil Quotas Flat in Early 2027, Delegates Say",
-"url": "https://www.bloomberg.com/news/articles/2026-11-29/opec-to-keep-output-quotas-flat-in-first-quarter-delegates-say",
-"pub": "2026-11-29T09:43:48+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-29T10:14:13+00:00"
-},
-{
-"id": "2b30fac7ed0f",
-"t": "",
-"title": "China’s Military Conducts Patrols Near Scarborough Shoal",
-"url": "https://www.bloomberg.com/news/articles/2026-11-29/china-s-military-conducts-patrols-near-scarborough-shoal",
-"pub": "2026-11-29T09:32:01+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-29T10:14:13+00:00"
-},
-{
-"id": "8897b0aeedd2",
-"t": "",
-"title": "Prudential Financial Inc (PRU.P) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE91YldOd2loZjlWRUIxRGJGQUtCRlROQXNIMFJLX0c0aWNvUllNbVNBZUlGT2VRaVhBa2pET24xdG83NlA4MTJMOVBnRlh6UWJCUDFfQm5Ea2VNR0dDM1RhV250VzhacEJpMUJZVQ?oc=5",
-"pub": "2026-11-29T09:28:49+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T21:44:37+00:00"
-},
-{
-"id": "098ecfa4a277",
-"t": "",
-"title": "CTRM.O - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9kN09HUThDakJpTW5qNWNELXBVMWViRDdTNVA1MnlYVDh1X1A1WXZ2LXlNLVlHUTNjV19welFPOFcwS3JRSG9DMUdERV9ERnZNWWVFVVF6NkJWaHRrb19IelNxRVhBMlpW?oc=5",
-"pub": "2026-11-29T09:20:56+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T21:44:37+00:00"
-},
-{
-"id": "5443eeb4825f",
-"t": "",
-"title": "Castor Maritime Inc (CTRM.O) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9adUwxUDJ5QlBLS0praEVHX3lZNWhyRGd4NXcyQWdEckxTeVBHZ1oxV05yRURXQWxEdEhBNE1VdFYwTzhQeVJGOFJaLUF3Y3hvNUpHTlpsS21wSHNrbU1nUTQzOFpNd3FOWXhZ?oc=5",
-"pub": "2026-11-29T09:20:16+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T14:14:42+00:00"
 }
 ]
 }
