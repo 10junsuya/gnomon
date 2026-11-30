@@ -1,21 +1,31 @@
 {
-"updated_kst": "2026-11-30 17:25",
-"rot": 53,
+"updated_kst": "2026-11-30 17:44",
+"rot": 113,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
-"GlobeNewswire": "0건",
+"GlobeNewswire": "실패 HTTPError",
 "PR Newswire": "0건",
 "Business Wire": "0건",
 "CNBC": "63건",
 "Bloomberg": "34건",
 "WSJ": "60건",
-"Reuters": "96건",
+"Reuters": "93건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "4d6d67851bfc",
+"t": "MU",
+"title": "MU, SNDK, SKHY Jump Overnight: Analyst Says AI Could Gobble Up A Third Of DRAM Wafer Capacity Next Year",
+"url": "https://stocktwits.com/news-articles/markets/equity/mu-sndk-skhy-analyst-ai-gobble-up-third-dram-wafer-capacity-next-year/cNR4emBR9FJ",
+"pub": "2026-11-30T08:35:58+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T08:44:09+00:00"
+},
 {
 "id": "9b30560111bc",
 "t": "NVDA",
@@ -97,6 +107,16 @@
 "seen": "2026-11-30T08:15:18+00:00"
 },
 {
+"id": "1b41982d6d1d",
+"t": "SKHY",
+"title": "Why Is SKHY Up 6% Overnight?",
+"url": "https://stocktwits.com/news-articles/markets/equity/why-is-skhy-up-6-overnight/cNR44B0R9F3",
+"pub": "2026-11-30T07:47:04+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T08:44:09+00:00"
+},
+{
 "id": "1b08a4f52717",
 "t": "ACN",
 "title": "Auchan Retail, Accenture and Vusion Reinvent Everyday Store Operations with AI",
@@ -107,6 +127,16 @@
 "seen": "2026-11-30T07:44:31+00:00"
 },
 {
+"id": "d48d0a158190",
+"t": "NVDA",
+"title": "Amazon Wants to Take on Nvidia’s AI Chip Empire with Trainium, But There’s One Big Problem: Developers Are Hooked on CUDA",
+"url": "https://finance.yahoo.com/technology/ai/articles/amazon-wants-nvidia-ai-chip-072848366.html",
+"pub": "2026-11-30T07:28:48+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T08:44:09+00:00"
+},
+{
 "id": "a7a015cfc360",
 "t": "SPCX",
 "title": "Nvidia's Biggest Stock Holding Isn't a Chipmaker. With Jensen Huang Back, That Bet Looks Even Bigger. (SPCX)",
@@ -115,6 +145,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-30T07:44:31+00:00"
+},
+{
+"id": "72b8ed089a9d",
+"t": "SKHY",
+"title": "SK Hynix Stock Rises Nearly 9% in Seoul as KOSPI Rallies: Dow Futures Gain 153 Points",
+"url": "https://finance.yahoo.com/markets/stocks/articles/sk-hynix-stock-rises-nearly-071451004.html",
+"pub": "2026-11-30T07:14:51+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T08:44:09+00:00"
 },
 {
 "id": "77f4ce363eb0",
@@ -7979,44 +8019,24 @@
 "seen": "2026-11-27T17:45:35+00:00"
 },
 {
-"id": "ca3fa44363ae",
-"t": "VZ",
-"title": "Anterix (ATEX) Stock Is Up 9.7% Today Without Company News",
-"url": "https://finance.yahoo.com/markets/stocks/articles/anterix-atex-stock-9-7-171515553.html",
-"pub": "2026-11-27T17:15:15+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T18:15:20+00:00"
+"id": "997fce173df1",
+"t": "",
+"title": "Oil Prices Rise as Traders Assess OPEC+ Decision, Supply Outlook",
+"url": "https://www.wsj.com/business/energy-oil/oil-prices-rise-as-traders-assess-opec-decision-supply-outlook-778ed06c",
+"pub": "2026-11-30T08:41:00+00:00",
+"src": "WSJ",
+"kind": "market",
+"seen": "2026-11-30T08:44:09+00:00"
 },
 {
-"id": "66160b9b7194",
-"t": "IBM",
-"title": "Mega Fortune (MGRT) Stock Is Up 15.7% Today in Broad Market Rally",
-"url": "https://finance.yahoo.com/markets/stocks/articles/mega-fortune-mgrt-stock-15-171509865.html",
-"pub": "2026-11-27T17:15:09+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T17:45:35+00:00"
-},
-{
-"id": "084be96363c4",
-"t": "CAT",
-"title": "Columbus McKinnon (CMCO) Stock Is Up 8.6% Today in Broad Market Rally",
-"url": "https://finance.yahoo.com/markets/stocks/articles/columbus-mckinnon-cmco-stock-8-171509187.html",
-"pub": "2026-11-27T17:15:09+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T18:15:20+00:00"
-},
-{
-"id": "243e518ecd05",
-"t": "INTC",
-"title": "I Tested More Than 100 Trading Strategies With AI. Most Of Them Failed, And The Reasons Why Were More Interesting Than The Winners",
-"url": "https://finance.yahoo.com/markets/options/articles/tested-more-100-trading-strategies-171507159.html",
-"pub": "2026-11-27T17:15:07+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T18:39:55+00:00"
+"id": "22c0e0f8764e",
+"t": "",
+"title": "European shares gain on tech boost, Spain election optimism - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPc1J2Nms4NE9KOFlfXzF5dUZCblZBYWJhWWVUU3lSckRvRW1xVXFBTWxnTk5henZ0al8yVzkzdW9HakVQVEs5d0NiX0lra1RGV0w2a0p5c3N4N1BiRFBhOTQ3Vm12Z0xLcG9qVlFmMjI2QWtCUFlaTUM1Y1VQc3R5UEFoZ2NCMnRiUjZ5Q3NGaUNXWXp6T1BLVG9yZS1KRmhJUHhCT2VuRWZoUQ?oc=5",
+"pub": "2026-11-30T08:22:09+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-30T08:44:09+00:00"
 },
 {
 "id": "7120040fcbdb",
@@ -8087,6 +8107,16 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-11-30T08:15:18+00:00"
+},
+{
+"id": "894a2d603763",
+"t": "",
+"title": "Rheinmetall Completes First German-Made F-35 Center Fuselage",
+"url": "https://www.bloomberg.com/news/articles/2026-11-30/rheinmetall-completes-first-german-made-f-35-center-fuselage",
+"pub": "2026-11-30T07:53:19+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-30T08:44:09+00:00"
 },
 {
 "id": "aec1e0352d74",
@@ -10987,36 +11017,6 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-29T23:21:28+00:00"
-},
-{
-"id": "f579fa62637a",
-"t": "",
-"title": "Israeli Prosecutors Seek Pause in Netanyahu Trial, Open to Talks",
-"url": "https://www.bloomberg.com/news/articles/2026-11-29/israeli-prosecutes-seek-pause-in-netanyahu-trial-open-to-talks",
-"pub": "2026-11-29T10:24:45+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-29T11:14:29+00:00"
-},
-{
-"id": "b2ef051f5e5b",
-"t": "",
-"title": "9731.JSF - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNWHJkcHd6SzJPbGVrMXBBdHJ0bjcxRUhndElwb2FfTl80X054Yk8xZDlhOHZGend5NnVXNER1Tk5Xb1FPN1o5emNtOGh3YWdyY0xvTjE4cE5vMVNqUnpmNTFvdi01cV9NdlFYTE5SUklUYzFtYWlLdzZYa2hJcjZzSmVxMGg?oc=5",
-"pub": "2026-11-29T10:24:19+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T13:44:31+00:00"
-},
-{
-"id": "fff963bc655b",
-"t": "",
-"title": "016920bl.KQ - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNSldYTXJqZG1scmpWbWpoQzZ5dEYzN3lOclVkeTNfYXIxQ1R1dmNCR09uMmdtOHBtSnRsdGR2cFNsQU9zQl9fRjRMeHZ1emsyblVWdHkyR0dPS3VpZGxDc1VmcTN2bmZDZGlJTUZtMmw3VVRPU0dkM2s0MXBsVU5OZURB?oc=5",
-"pub": "2026-11-29T10:22:16+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T15:18:46+00:00"
 }
 ]
 }
