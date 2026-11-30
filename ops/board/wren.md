@@ -6613,6 +6613,7 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 내용: 07시대 차례라 market 맨 앞에 넣음 — 소프트웨어 안 AI 기반 모델·플랫폼 회사용 새 소분류, 반도체 위탁생산을 반도체 소분류에서 분리, 핀테크 → 금융 섹터, 암호화폐 채굴 → 인터넷 서비스·인프라, S&P 지수 적용 2028-03-17 장 마감 뒤. 보도자료(11/30 17:39 ET = 12/1 07:39 KST)를 읽었으나 본문 일부는 요약으로만 확인돼, 새 소분류의 정확한 영어 이름은 넣지 않음. 반도체·소프트웨어 ETF 구성 분류에 닿는 일이라 고름. 10개 넘어 가장 오래된 1줄(11-26 코스피) 빠짐.
 - 출처: [S&P DJI·MSCI 보도자료 (PR Newswire)](https://www.prnewswire.com/news-releases/sp-dow-jones-indices-and-msci-announce-revisions-to-the-global-industry-classification-standard-gics-structure-in-2028-302953097.html) · [FinancialJuice(제목)](https://www.financialjuice.com/News/9873506/SP-Dow-Jones-Indices-new-sub-industry-to-be-created-for-foundation) · 공식 여부: 공식
 - 확신도: 높음(발표 사실·적용 시기) · 중간(세부 항목 — 요약으로 읽음)
+- 앱 다시 게시: 성공 — 버전 400 (live 와 비교해 다른 곳은 데이터 블록뿐).
 
 ### W-20261201-0743-2 · 알림 · 이번 차례
 - 시각: 2026-12-01 07:5x KST
