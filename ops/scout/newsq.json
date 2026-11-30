@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-30 18:54",
-"rot": 114,
+"updated_kst": "2026-11-30 19:15",
+"rot": 174,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -8,14 +8,24 @@
 "PR Newswire": "0건",
 "Business Wire": "0건",
 "CNBC": "63건",
-"Bloomberg": "35건",
+"Bloomberg": "37건",
 "WSJ": "60건",
-"Reuters": "100건",
+"Reuters": "23건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "1a184ef55951",
+"t": "SPCX",
+"title": "I keep hearing about people getting filthy rich off IPOs — should I look for the next SpaceX to bankroll my retirement?",
+"url": "https://finance.yahoo.com/markets/stocks/articles/keep-hearing-people-getting-filthy-100000553.html",
+"pub": "2026-11-30T10:00:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T10:15:01+00:00"
+},
 {
 "id": "1fed715114c9",
 "t": "NVDA",
@@ -595,6 +605,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-30T05:18:05+00:00"
+},
+{
+"id": "8be43de99107",
+"t": "SPCX",
+"title": "Musk Says Leopold Aschenbrenner Is “Bullish on SpaceX.” Nvidia Didn’t Make His List",
+"url": "https://www.tikr.com/blog/musk-says-leopold-aschenbrenner-is-bullish-on-spacex-nvidia-didnt-make-his-list",
+"pub": "2026-11-30T03:58:49+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T10:15:01+00:00"
 },
 {
 "id": "7d3806425754",
@@ -7999,24 +8019,134 @@
 "seen": "2026-11-27T18:15:20+00:00"
 },
 {
-"id": "bbbba51c6de2",
-"t": "GOOGL",
-"title": "Target $140 Entries, $240 Exits After Ken Griffin and Citadel’s Distressed Bloom Energy Buy",
-"url": "https://247wallst.com/investing/2026/11/27/target-140-entries-240-exits-after-ken-griffin-and-citadels-distressed-bloom-energy-buy/",
-"pub": "2026-11-27T17:45:02+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T18:15:20+00:00"
+"id": "2f5da2932a9a",
+"t": "",
+"title": "Italian Inflation Stays at Highest Among Top European Economies",
+"url": "https://www.bloomberg.com/news/articles/2026-11-30/italian-inflation-stays-at-highest-among-top-european-economies",
+"pub": "2026-11-30T10:10:13+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-30T10:15:01+00:00"
 },
 {
-"id": "9e783ff38f9d",
-"t": "GOOGL",
-"title": "Sector Update: Energy Stocks Rise Friday Afternoon",
-"url": "https://finance.yahoo.com/energy/articles/sector-energy-stocks-rise-friday-174441830.html",
-"pub": "2026-11-27T17:44:41+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T18:15:20+00:00"
+"id": "1bb67c525a76",
+"t": "",
+"title": "IEA's Birol: Don’t expect a physical shortage on gas.",
+"url": "https://www.financialjuice.com/News/9872561/IEAs-Birol-Dont-expect-a-physical-shortage-on-gas.aspx?xy=rss",
+"pub": "2026-11-30T10:06:13+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T10:15:01+00:00"
+},
+{
+"id": "3df86a82ff80",
+"t": "",
+"title": "IEA’s Birol: European gas storage levels are “not comforting at all”.",
+"url": "https://www.financialjuice.com/News/9872560/IEAs-Birol-European-gas-storage-levels-are-not-comforting-at-all.aspx?xy=rss",
+"pub": "2026-11-30T10:04:43+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T10:15:01+00:00"
+},
+{
+"id": "1a51691869d2",
+"t": "",
+"title": "Deutsche Bank: Oil - FJElite",
+"url": "https://www.financialjuice.com/News/9872559/Deutsche-Bank-Oil---FJElite.aspx?xy=rss",
+"pub": "2026-11-30T10:02:29+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T10:15:01+00:00"
+},
+{
+"id": "210925f1db40",
+"t": "",
+"title": "Italian HICP Prelim MoM Actual -0.3% (Forecast -0.2%, Previous 1.2%)",
+"url": "https://www.financialjuice.com/News/9872543/Italian-HICP-Prelim-MoM-Actual--03-Forecast--02-Previous-12.aspx?xy=rss",
+"pub": "2026-11-30T10:00:31+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T10:15:01+00:00"
+},
+{
+"id": "0bf91ddde78d",
+"t": "",
+"title": "Italian HICP Prelim YoY Actual 5.6% (Forecast 5.7%, Previous 5.6%)",
+"url": "https://www.financialjuice.com/News/9872542/Italian-HICP-Prelim-YoY-Actual-56-Forecast-57-Previous-56.aspx?xy=rss",
+"pub": "2026-11-30T10:00:31+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T10:15:01+00:00"
+},
+{
+"id": "df9b0184b6fa",
+"t": "",
+"title": "Italian CPI YoY Prelim Actual 5.5% (Forecast 5.6%, Previous 5.5%)",
+"url": "https://www.financialjuice.com/News/9872541/Italian-CPI-YoY-Prelim-Actual-55-Forecast-56-Previous-55.aspx?xy=rss",
+"pub": "2026-11-30T10:00:31+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T10:15:01+00:00"
+},
+{
+"id": "79164e6c0201",
+"t": "",
+"title": "Italian CPI MoM Prelim Actual -0.3% (Forecast -0.2%, Previous 1.0%)",
+"url": "https://www.financialjuice.com/News/9872540/Italian-CPI-MoM-Prelim-Actual--03-Forecast--02-Previous-10.aspx?xy=rss",
+"pub": "2026-11-30T10:00:31+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T10:15:01+00:00"
+},
+{
+"id": "7046ee37d4b7",
+"t": "",
+"title": "U.S. Stocks Set to Extend Rally With Nvidia Conference in Focus",
+"url": "https://www.wsj.com/finance/stocks/u-s-stocks-set-to-extend-rally-with-nvidia-conference-in-focus-967eeb68",
+"pub": "2026-11-30T10:00:00+00:00",
+"src": "WSJ",
+"kind": "market",
+"seen": "2026-11-30T10:15:01+00:00"
+},
+{
+"id": "52a2e3c8d60e",
+"t": "",
+"title": "The Tech Comeback Trade Is Roaring Again: Market Analysis",
+"url": "https://www.bloomberg.com/news/videos/2026-11-30/the-tech-comeback-trade-is-roaring-again-3-minutes-mliv-video",
+"pub": "2026-11-30T09:59:57+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-30T10:15:01+00:00"
+},
+{
+"id": "8d49e90512cb",
+"t": "",
+"title": "White House Officials Split on How to Proceed with Iran - Semafor",
+"url": "https://www.financialjuice.com/News/9872156/White-House-Officials-Split-on-How-to-Proceed-with-Iran---Semafor.aspx?xy=rss",
+"pub": "2026-11-30T09:56:12+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T10:15:01+00:00"
+},
+{
+"id": "96af5c5ea7a6",
+"t": "",
+"title": "Morgan Stanley’s Wilson Says Buy Stocks Before Fed Risks Clear",
+"url": "https://www.bloomberg.com/news/articles/2026-11-30/morgan-stanley-s-wilson-says-buy-stocks-before-fed-risks-clear",
+"pub": "2026-11-30T09:46:25+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-30T10:15:01+00:00"
+},
+{
+"id": "7f0439fd7537",
+"t": "",
+"title": "Large-Scale Angolan Fertilizer Plant Secures $1.45 Billion Loan",
+"url": "https://www.bloomberg.com/news/articles/2026-11-30/large-scale-angolan-fertilizer-plant-secures-1-45-billion-loan",
+"pub": "2026-11-30T09:37:54+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-30T10:15:01+00:00"
 },
 {
 "id": "6dc24b8ff88b",
@@ -10887,136 +11017,6 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-30T04:44:16+00:00"
-},
-{
-"id": "318b25a6d1f5",
-"t": "",
-"title": "PRGS.ZY - Reuters",
-"url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQdkxyX1Vja1dtNUJySFNRN2JSTmU0bEFOR3FFeEYzczl1OWh0RHpMU1JEMzFXR1FhNm9TWjZVVGJJdnozTTVtWU04Ry0zYXd6RU5sQzlvMy1pZ2tsdWN2eGhhSzBuR3NOZ01jVFJYWU9USV9IeU1QOGlYZFVLM2xRTmotaExNZw?oc=5",
-"pub": "2026-11-29T13:21:43+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T21:44:37+00:00"
-},
-{
-"id": "7e1f595378e0",
-"t": "",
-"title": "600425.SHh - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1pYUFCeTZGbmg1a3BOT0hiazk1bk44c3NLV2VDNWJNZG9oNlFtTmxRSi1lNVNubzZQQ0phTDdla0k4eDNISnVISEZnNmc1U3ZDTGgtcFEtUXFJUFlCQ1p0LWtpRjRvMTIyUDcyajdBcUt1aEtRR1NHdmZ3ei0?oc=5",
-"pub": "2026-11-29T13:21:30+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T17:05:19+00:00"
-},
-{
-"id": "d32b231840cc",
-"t": "",
-"title": "3185.J2 - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNS3NtRS1Kd0Nmc3VIYV9sMjFJOTdRa0ZLZUYwMURIWG9INjM5VnQ2YVJyZE5uOVBGQWVDU1o5Z01sMnYzU3pfWDFzeE9mNE9OMEtFMjVSUmNFUURWUWlhaG5wUmV3R2phNGRnMzlIT09BS25saTJsWVBHZURTQXFncmxadzBGZXc?oc=5",
-"pub": "2026-11-29T13:00:14+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T17:14:04+00:00"
-},
-{
-"id": "6c3831c6e5c6",
-"t": "",
-"title": "Emerging-Market Bonds Prove Their Mettle as AI Trade Cracks",
-"url": "https://www.bloomberg.com/news/articles/2026-11-29/emerging-market-bonds-prove-their-mettle-as-ai-trade-cracks",
-"pub": "2026-11-29T13:00:00+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-29T14:14:42+00:00"
-},
-{
-"id": "f4d2de4f6aef",
-"t": "",
-"title": "Czech President Calls Defense Minister’s Actions ‘Destructive’",
-"url": "https://www.bloomberg.com/news/articles/2026-11-29/czech-president-calls-defense-minister-s-actions-destructive",
-"pub": "2026-11-29T12:59:06+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-29T14:14:42+00:00"
-},
-{
-"id": "585dfd5f1489",
-"t": "",
-"title": "O3994O.T - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOSC1vUVJlVnYyd29ZRW1kN29lcDFVTTRMbjRKRUFnOUZtNEZHbU1NNjBYajhCT1lfU0NuR2c4YkF4Q29NRzVOdEFZSTloQWdzWWJTaGJ5dEZfSTZWR1dmTWNQTE9uSkN2NURzQkM4anlwZW04YmpkTkVjaENtSGZEcnEzV2hlQVk?oc=5",
-"pub": "2026-11-29T12:58:37+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T18:51:55+00:00"
-},
-{
-"id": "742a473957ab",
-"t": "",
-"title": "Entertainment Giants Double Down on Scale",
-"url": "https://www.bloomberg.com/news/videos/2026-11-29/entertainment-giants-double-down-on-scale-video",
-"pub": "2026-11-29T12:57:44+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-29T13:14:57+00:00"
-},
-{
-"id": "94c91b268435",
-"t": "",
-"title": "Mears Group PLC (MM7.D) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFB1S1VVZHNYUy1NNDJrZWJ3NkFrZHMxR251RkNkWWk5Y084SnZ4TTZwSVpsWC1LWVlPU0F5djlUUUt6UWRfYmpoR09LQVFCVTBHU1h6dFNhN1lWYlFHM3hrVzVocG16MklNTVUzdkZXVFV1anpwbWczSWs2SmdqUQ?oc=5",
-"pub": "2026-11-29T12:52:23+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T17:14:04+00:00"
-},
-{
-"id": "45ee6502311e",
-"t": "",
-"title": "United Wire Factories Company SJSC (1301.SE) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBuRUIyZ096QzY5TWpxdmtmaU92VUNmWktLWVVyNXRJS21fOXVwQzZlTTZ1V0N1emVKcEY1TVNNOUctYWE1TDFaREQ3bVFxVGNhaTJxZkNfRGhvQVBDTlAtbzlXd0RPUU4x?oc=5",
-"pub": "2026-11-29T12:33:10+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T14:29:11+00:00"
-},
-{
-"id": "cd991590928a",
-"t": "",
-"title": "APAC.OQ - Reuters",
-"url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNT2NLVWtsaFJfNUo4RzRhaGhzQWxjZWxMZFpDUUE4bTc0WjZBYVg0OHA2TVZSUHhZSkQtWFpXWEZUamhTcDFsRUlpVk94UWNxaHdPOXRaaWxsdGNNTzgzVXhtYjRGR29sS2taWUFSOUJGbElRaV85dDZpWV9hVmExY01HcHJFdw?oc=5",
-"pub": "2026-11-29T12:28:49+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T14:14:42+00:00"
-},
-{
-"id": "3498b6758105",
-"t": "",
-"title": "1301.SE - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOMVJZLTVEOGVXSWUyNHUwVWhLallqWkMwaWwtY01NallTZUNINDQ4Vi1pbTBPSGltekVyX3hMR3NXc2Z1OGlSN2dQc2FueDB1NktPVllidUllVnZuaVB6RzNLZC0tZVJoYjFhVHdRdjlHX3o2ZGhzMXdrWmc4NktaMWZ5ZVhiUQ?oc=5",
-"pub": "2026-11-29T12:27:59+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T21:44:37+00:00"
-},
-{
-"id": "7b23ffe20e0d",
-"t": "",
-"title": "Nomura Holdings, Inc. (NMR.A) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1uUzF6Sk0wMTJKT0Vza2Q1ZFE3UmJmVjFUcTJaZXFOZVVwcFNhcWkybFIyUmNITnBjMmhDYUxGOWhWMF8tX25sa3RGekZCcUNHUkRtME1kMGw4XzVJZm5MeEM0d2JHSkdjTXc?oc=5",
-"pub": "2026-11-29T12:27:48+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T22:44:15+00:00"
-},
-{
-"id": "775410c1560f",
-"t": "",
-"title": "077970.KS - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOTWhXUEctdC0tc2VaVTBQbDQ5N01BSEpIU1B2bEVZOWdRVTFZbVdjS1BLaHFvc3pEY3MxM1lxNVBpQTNreHJkdVJLNzJaaXBVTWxzZ2o4MnZMU0M1SldxUEVnM0JxcExNUzh4RFh5RVdxRWhhUXBHcWd4M2EwdnRfOFJDdFV6U0xL?oc=5",
-"pub": "2026-11-29T12:26:16+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-30T03:13:57+00:00"
 }
 ]
 }
