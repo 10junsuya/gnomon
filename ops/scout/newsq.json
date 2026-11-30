@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-30 15:44",
-"rot": 171,
+"updated_kst": "2026-11-30 16:14",
+"rot": 52,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,32 @@
 "CNBC": "63건",
 "Bloomberg": "33건",
 "WSJ": "60건",
-"Reuters": "23건",
+"Reuters": "87건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "77f4ce363eb0",
+"t": "SPCX",
+"title": "SpaceX Beats Anthropic As Traders’ Long-Term Bet — But Anthropic Could Hit A $90B Run Rate And Reignite AI Stocks, Says Analyst",
+"url": "https://stocktwits.com/news-articles/markets/equity/spacex-beats-anthropic-traders-long-term-bet-anthropic-90b-run-rate-reignite-ai-stocks-analyst/cNR4E7iR9F2",
+"pub": "2026-11-30T07:07:35+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T07:14:56+00:00"
+},
+{
+"id": "28e2e42bc7a9",
+"t": "CEG",
+"title": "Constellation Is No Longer Just a Nuclear Stock. Here's Where It Gets Its Power From.",
+"url": "https://www.fool.com/investing/2026/11/30/constellation-is-no-longer-just-a-nuclear-stock-heres-where-it-gets-its-power-from/",
+"pub": "2026-11-30T06:50:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T07:14:56+00:00"
+},
 {
 "id": "866cbf43305d",
 "t": "NVDA",
@@ -7999,24 +8019,84 @@
 "seen": "2026-11-27T18:15:20+00:00"
 },
 {
-"id": "0d312198bc0e",
-"t": "NVDA",
-"title": "Trump Says Market Selloff Briefly Worried Him as He Defends Nvidia CEO Jensen Huang",
-"url": "https://finance.yahoo.com/markets/stocks/articles/trump-says-market-selloff-briefly-170723440.html",
-"pub": "2026-11-27T17:07:23+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T17:45:35+00:00"
+"id": "f2ea7b4a47df",
+"t": "",
+"title": "German Real Retail Sales YoY Actual -2.1% (Forecast -, Previous -2.3%)",
+"url": "https://www.financialjuice.com/News/9872331/German-Real-Retail-Sales-YoY-Actual--21-Forecast---Previous--23.aspx?xy=rss",
+"pub": "2026-11-30T07:00:29+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T07:14:56+00:00"
 },
 {
-"id": "cc95d3a9fca5",
-"t": "COHR",
-"title": "Coherent Jumps 12% as Optical Stocks Rebound From Wednesday’s AI Selloff; Applied Optoelectronics and Lumentum Rise 7%",
-"url": "https://247wallst.com/investing/2026/11/27/coherent-jumps-12-as-optical-stocks-rebound-from-wednesdays-ai-selloff-applied-optoelectronics-and-lumentum-rise-7/",
-"pub": "2026-11-27T17:06:38+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T17:45:35+00:00"
+"id": "dd4a3663779d",
+"t": "",
+"title": "German Import Prices YoY Actual 12.2% (Forecast 11.7%, Previous 10.4%)",
+"url": "https://www.financialjuice.com/News/9872328/German-Import-Prices-YoY-Actual-122-Forecast-117-Previous-104.aspx?xy=rss",
+"pub": "2026-11-30T07:00:29+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T07:14:56+00:00"
+},
+{
+"id": "ac9fd050aeed",
+"t": "",
+"title": "German Real Retail Sales MoM Actual 0.5% (Forecast 1.5%, Previous -2.0%)",
+"url": "https://www.financialjuice.com/News/9872329/German-Real-Retail-Sales-MoM-Actual-05-Forecast-15-Previous--20.aspx?xy=rss",
+"pub": "2026-11-30T07:00:04+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T07:14:56+00:00"
+},
+{
+"id": "d6ede3b90842",
+"t": "",
+"title": "German Imports Prices MoM Actual 1.8% (Forecast 1.4%, Previous 2.1%)",
+"url": "https://www.financialjuice.com/News/9872327/German-Imports-Prices-MoM-Actual-18-Forecast-14-Previous-21.aspx?xy=rss",
+"pub": "2026-11-30T07:00:04+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T07:14:56+00:00"
+},
+{
+"id": "91ce85e90ba6",
+"t": "",
+"title": "Iraq's Deputy PM for Energy Affairs: Talks with OPEC are ongoing to raise Iraq's oil production quota to 5.9 million barrels per day.",
+"url": "https://www.financialjuice.com/News/9872326/Iraqs-Deputy-PM-for-Energy-Affairs-Talks-with-OPEC-are-ongoing-to-raise-Iraqs-oil-production-quota-to-59-million-barrels-per-day.aspx?xy=rss",
+"pub": "2026-11-30T06:58:06+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T07:14:56+00:00"
+},
+{
+"id": "28bc3783fc91",
+"t": "",
+"title": "Dangote Refinery Raises $2.04 Billion in Africa’s Biggest IPO",
+"url": "https://www.bloomberg.com/news/videos/2026-11-30/dangote-refinery-raises-2-04b-in-africa-s-biggest-ipo-video",
+"pub": "2026-11-30T06:52:12+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-30T07:14:56+00:00"
+},
+{
+"id": "8c0304a9272a",
+"t": "",
+"title": "FTSE 100 Live: UK Stocks to Rise as Global Stock Momentum Extends",
+"url": "https://www.bloomberg.com/news/live-blog/2026-11-30/ftse-100-live-updates-pound-gilts-oil-prices-ai-stocks-gbp-what-s-moving-uk-markets-right-now-markets-today",
+"pub": "2026-11-30T06:50:41+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-30T07:14:56+00:00"
+},
+{
+"id": "73f618ced62e",
+"t": "",
+"title": "Clariant Agrees to $4.7 Billion Acquisition of New-York Listed Ashland",
+"url": "https://www.wsj.com/business/deals/clariant-agrees-to-4-7-billion-acquisition-of-new-york-listed-ashland-b0897809",
+"pub": "2026-11-30T06:48:00+00:00",
+"src": "WSJ",
+"kind": "market",
+"seen": "2026-11-30T07:14:56+00:00"
 },
 {
 "id": "d122cd265182",
@@ -8087,6 +8167,16 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-11-30T06:41:55+00:00"
+},
+{
+"id": "ba50d9630900",
+"t": "",
+"title": "Dollar’s Winning Streak Faces a Traditional December Challenge",
+"url": "https://www.bloomberg.com/news/articles/2026-11-30/dollar-s-winning-streak-faces-a-traditional-december-challenge",
+"pub": "2026-11-30T06:38:19+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-30T07:14:56+00:00"
 },
 {
 "id": "5f815aa0d4be",
@@ -8707,6 +8797,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-30T06:41:55+00:00"
+},
+{
+"id": "4986306db71e",
+"t": "",
+"title": "4526.JSF - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxONmZVS1RLZUYybmZydmhkMlpWV0UtVzdzcEhxdUFYZHIyTlkzVW5JdjlGanFfUnR1Z2hLM1hBYmh3eWFibWRDYTJWa3BWQ2NJYjRKRlBmMmFZSTIybnBLdThrcU5GRjlYaEMwSWtpSlg2MHNDRzVaZ2pXdlh0Zk01MllPLWF1Yk13MWwxVm9vVC1Tdw?oc=5",
+"pub": "2026-11-30T03:49:56+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-30T07:14:56+00:00"
 },
 {
 "id": "2cfb867a0453",
@@ -9377,6 +9477,16 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-11-30T01:14:40+00:00"
+},
+{
+"id": "029f3de132dc",
+"t": "",
+"title": "JOE.B - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOd0wyZ2FjaTdqYVdnbU9OU1pzaF9sUDZicUFLeG9QaVZYZjN3bl9jSS1XbC04dnc3aG9zZVc4WTlpd3VRekk1cXdodklVYzhGYlkzU1FrTnA2WE00TG5VVjJMenNPVnR3M3Y2NXRUVjVmLWlnV1lobzE3VW1qcnljUFlBdlpIQQ?oc=5",
+"pub": "2026-11-30T00:55:03+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-30T07:14:56+00:00"
 },
 {
 "id": "cfe62731080d",
@@ -10907,116 +11017,6 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-29T23:21:28+00:00"
-},
-{
-"id": "db4473e87525",
-"t": "",
-"title": "TILK.INx - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxORFg3dm9VSk0wNzM4MmZQbUpUUnlPYU5RVEk5M1RDM25SVzZzNTNuM1dSNWxCbHFyRml5bHBWN1ZReEVlS2c4R1dIaE13YnotQXpVMWtxS1phdVF4UTNJOVF3eGVnYzZpeUZrVVZZTHNCMTB0U1VlQW9CTWUzNEhHOTdvdnhkeFJPYlE?oc=5",
-"pub": "2026-11-29T06:54:19+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T09:14:12+00:00"
-},
-{
-"id": "4ac79fe63233",
-"t": "",
-"title": "South Korea Stock Rescue Fund May Double as Talks Said to Begin",
-"url": "https://www.bloomberg.com/news/articles/2026-11-29/south-korea-stock-rescue-fund-may-double-as-talks-said-to-begin",
-"pub": "2026-11-29T06:41:13+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-29T07:14:37+00:00"
-},
-{
-"id": "d9ee14524062",
-"t": "",
-"title": "AKRBF.PK - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5JZFlwMENpV1M1Z3FFZUg0N1NUOXFfZUNNTVJkM1BPLXVLY29qaW1rQ183Yzd1NUN3Mi1kcnFEU2xEMlVUZFItY2ZINlVWSDR6V1RlSFJMenlVaE1HRFNQaFd0RDZ3V1laUjJsbUtyM1JBS2RmYzJRaklB?oc=5",
-"pub": "2026-11-29T06:27:19+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T10:14:13+00:00"
-},
-{
-"id": "58ea7eb42232",
-"t": "",
-"title": "State Street SPDR S&P Leveraged Loan ETF (LVLN.N) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1UVzdjSWN4RjBLWUdfNU93WGx1NWRuX3Bfb2F3cVdwS3VHTFpsVkRUY1J3dU5mWUtJMXRiTDNwUWtQUzI3YTFkeDI1dnlyTGQtS1RKd1BpT3Y?oc=5",
-"pub": "2026-11-29T06:02:28+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T09:14:12+00:00"
-},
-{
-"id": "d5eb3914d463",
-"t": "",
-"title": "MYID.V - Reuters",
-"url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPdWNxeHExY3R5ZjhucGhLT0N0Rkx2WHRTODRFWmJXR0I0WTRvTDczOGFOeE5jVVNmbFJMdnlBMkVxQ05yaHVyUkhWMXpHNlgyUkhXNjNBaXZKWVFfYk80Sk56MEJjZTJsSldyMGpYNFJXWkxhVzBTLUFpQmZ6OGFTam9WN04?oc=5",
-"pub": "2026-11-29T05:54:51+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T09:14:12+00:00"
-},
-{
-"id": "c6231ea931c4",
-"t": "",
-"title": "Jiangsu Yabang Dyestuff Co Ltd (603188.SS) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9yNTctUXZfU1FhTU9feHQ0VmNWX1ZfYTc2V0pyNzVaQUwtclFSMjlGMDV2bk1aWVhHcFlBMjBnMFI4eXJDbmdmZk9iNmF1VkNIbi1QcGQ5c2lhQVNtTjJmcGp2eEYxdF9HSnppbEhfYw?oc=5",
-"pub": "2026-11-29T05:28:12+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T12:14:36+00:00"
-},
-{
-"id": "4d363dfc7518",
-"t": "",
-"title": "Krung Thai Bank PCL (BABA80x.BK) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBjVE10VU9rVEx3Y2FJMEhuRzdJUFlheVhyeG9qaVlsbmJudmRKbUdVZWJ6ZVNaMmlSbWlrdlYyMjdTcUF5aFlUdnNQTHlFeHJjYm1QU3hhT2J5aFhGME93UkpvX0owX0ducG5hb2p5NXM?oc=5",
-"pub": "2026-11-29T05:23:39+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T15:18:46+00:00"
-},
-{
-"id": "b3a50d6ba351",
-"t": "",
-"title": "Raya Holding for Financial Investment SAE - Reuters",
-"url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOeWViVDdhWjdHeWxySkhZSVdWTi1sV1gxU19CVmE4bmN1RlNveHRhY2xJcjNCN3lhcllMWWN4emJyUFBnQWNEU3dLX01YVE9NQVg1b0MwLW9qaG9rUHBfTTRQZTN4bjR0RUNsNXNxc0pfVUllMnZaQ3VEWjR1MHFaTmtpTUNpZw?oc=5",
-"pub": "2026-11-29T05:23:34+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T10:14:13+00:00"
-},
-{
-"id": "872fe0e45c1f",
-"t": "",
-"title": "Medifast Inc (MED.P) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE8yVzMtS2ZHek9YLUgweDJ0ZGhJVVlfVHFlaC1ycnktaW5jbHdrVGJrZjd3M05INVd5d184ZTRWazg0WVVoM3BZZGxFUk0ycXhMTzZrNkFMeUFicVV3aTBudXB0c2JXRkg3WUh0dg?oc=5",
-"pub": "2026-11-29T05:21:34+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T12:14:36+00:00"
-},
-{
-"id": "1cc557557260",
-"t": "",
-"title": "The Berkeley Group Holdings plc (BKGH.L) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1jWE9JMUF5RUl3RVNOOVYxVFVnNmp0WjNET3lQbUFRSzZIdUZ0MWl6Z2pRblVxX3pZNGJQeDZHcWRKNEJoMnJzWjh1ZnppN3hYRDVTRTczYlRFU1NMLUE?oc=5",
-"pub": "2026-11-29T05:14:46+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T13:44:31+00:00"
-},
-{
-"id": "7349624d7528",
-"t": "",
-"title": "Rwanda Plans Motorsport Academy, Bets on F1 for Jobs",
-"url": "https://www.bloomberg.com/news/videos/2026-11-29/rwanda-plans-motorsport-academy-alongside-f1-circuit-video",
-"pub": "2026-11-29T05:03:34+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-29T05:06:01+00:00"
 }
 ]
 }
