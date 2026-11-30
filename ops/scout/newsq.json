@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-30 09:14",
-"rot": 165,
+"updated_kst": "2026-11-30 09:44",
+"rot": 46,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,62 @@
 "CNBC": "63건",
 "Bloomberg": "23건",
 "WSJ": "60건",
-"Reuters": "19건",
+"Reuters": "100건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "afe31834c7f4",
+"t": "NVDA",
+"title": "U.S. Export Controls Create a $70 Billion Opening for Nvidia’s Chinese Competitors",
+"url": "https://247wallst.com/investing/2026/11/29/u-s-export-controls-create-a-70-billion-opening-for-nvidias-chinese-competitors/",
+"pub": "2026-11-30T00:34:18+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T00:44:46+00:00"
+},
+{
+"id": "a0512e9aa99c",
+"t": "NVDA",
+"title": "AI Stocks Just Suffered a Brutal Sell-Off. These 4 ETFs Could Be Big Winners by 2030.",
+"url": "https://www.fool.com/investing/2026/11/29/ai-stocks-suffered-brutal-sell-off-4-etfs-could-be-big-winners-by-2030/",
+"pub": "2026-11-30T00:25:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T00:44:46+00:00"
+},
+{
+"id": "3fbe5870d911",
+"t": "AMZN",
+"title": "Walmart, Amazon, and Target set holiday returns policies",
+"url": "https://www.thestreet.com/retail/holiday-return-policies-change-at-walmart-amazon-and-target",
+"pub": "2026-11-30T00:17:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T00:44:46+00:00"
+},
+{
+"id": "dc10b0ec1f1d",
+"t": "KO",
+"title": "3 Australian Dividend Stocks With Yield Up To 3%",
+"url": "https://finance.yahoo.com/markets/stocks/articles/3-australian-dividend-stocks-yield-001324151.html",
+"pub": "2026-11-30T00:13:24+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T00:44:46+00:00"
+},
+{
+"id": "e58468611100",
+"t": "SPCX",
+"title": "India’s Astrobase raises $75M to build SpaceX-style reusable rockets",
+"url": "https://finance.yahoo.com/technology/articles/india-astrobase-raises-75m-build-000000286.html",
+"pub": "2026-11-30T00:00:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T00:44:46+00:00"
+},
 {
 "id": "c0bb17865ce7",
 "t": "NVDA",
@@ -95,6 +145,26 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-29T23:44:16+00:00"
+},
+{
+"id": "856cfa2da662",
+"t": "NFLX",
+"title": "Disney Flops at Holiday Box Office. Movie Studios Are Still Eyeing a Record Year.",
+"url": "https://finance.yahoo.com/m/3f141ada-e3d3-33ec-9b49-f9354816f2ea/disney-flops-at-holiday-box.html",
+"pub": "2026-11-29T23:09:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T00:44:46+00:00"
+},
+{
+"id": "992481c9ae6e",
+"t": "NVDA",
+"title": "Stock Futures Edge Higher Ahead of Jobs Report, Huang’s Capitol Hill Trip",
+"url": "https://finance.yahoo.com/m/591d3bdd-7825-3224-8a39-d0d3410b1391/stock-futures-edge-higher.html",
+"pub": "2026-11-29T23:04:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T00:44:46+00:00"
 },
 {
 "id": "654b63d0799f",
@@ -629,6 +699,16 @@
 "seen": "2026-11-29T19:14:19+00:00"
 },
 {
+"id": "a0feea6bb0f5",
+"t": "TSLA",
+"title": "Is Tesla Stock Underperforming the Nasdaq?",
+"url": "https://www.barchart.com/story/news/9049608/is-tesla-stock-underperforming-the-nasdaq",
+"pub": "2026-11-29T18:35:25+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T00:44:46+00:00"
+},
+{
 "id": "197bdd8712f4",
 "t": "NVDA",
 "title": "What a $500,000 Roth IRA Could Be Worth by the Time You Retire in 2035",
@@ -667,6 +747,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-29T18:44:27+00:00"
+},
+{
+"id": "828eaff07b3b",
+"t": "SPCX",
+"title": "Nasdaq Just Won Two of History’s Biggest IPOs. SpaceX and Anthropic Are the Big Whales.",
+"url": "https://www.barchart.com/story/news/9049604/nasdaq-just-won-two-of-historys-biggest-ipos-spacex-and-anthropic-are-the-big-whales",
+"pub": "2026-11-29T18:30:03+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T00:44:46+00:00"
 },
 {
 "id": "e7f0021984df",
@@ -7929,94 +8019,54 @@
 "seen": "2026-11-27T16:44:40+00:00"
 },
 {
-"id": "f38b9395c5a0",
-"t": "KO",
-"title": "Coca-Cola (KO) Hands 75% Of Its African Bottler To A Bigger Franchise Partner",
-"url": "https://finance.yahoo.com/markets/stocks/articles/coca-cola-ko-hands-75-161050734.html",
-"pub": "2026-11-27T16:10:50+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T16:44:40+00:00"
+"id": "6c7f5d2b3322",
+"t": "",
+"title": "Australian Gross Company Profits Actual 1.5% (Forecast 1.4%, Previous 1.8%)",
+"url": "https://www.financialjuice.com/News/9871935/-Australian-Gross-Company-Profits-Actual-15-Forecast-14-Previous-18.aspx?xy=rss",
+"pub": "2026-11-30T00:30:26+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T00:44:46+00:00"
 },
 {
-"id": "c9958aac9903",
-"t": "AMZN",
-"title": "Update: Consumer Discretionary, Technology Help Push US Equity Indexes Higher",
-"url": "https://finance.yahoo.com/markets/stocks/articles/consumer-discretionary-technology-help-push-160952748.html",
-"pub": "2026-11-27T16:09:52+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T16:14:06+00:00"
+"id": "c55e38a2d6fc",
+"t": "",
+"title": "Australian Business Inventories Actual 0.4% (Forecast -0.3%, Previous -0.2%)",
+"url": "https://www.financialjuice.com/News/9871934/Australian-Business-Inventories-Actual-04-Forecast--03-Previous--02.aspx?xy=rss",
+"pub": "2026-11-30T00:30:25+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T00:44:46+00:00"
 },
 {
-"id": "334277af4e43",
-"t": "AMZN",
-"title": "Amazon Stock Gets Black Friday Boost As Analysts Size Up Holiday Spending",
-"url": "https://finance.yahoo.com/m/e21f6a78-2cc9-3d0c-be07-589f5bf6f3f0/amazon-stock-gets-black.html",
-"pub": "2026-11-27T16:09:48+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T16:44:40+00:00"
+"id": "b1f4e4a3a7bb",
+"t": "",
+"title": "Nikkei Rises 1.5%, Led by Chip Stocks",
+"url": "https://www.wsj.com/finance/stocks/nikkei-rises-1-5-led-by-chip-stocks-27f714ce",
+"pub": "2026-11-30T00:24:00+00:00",
+"src": "WSJ",
+"kind": "market",
+"seen": "2026-11-30T00:44:46+00:00"
 },
 {
-"id": "d5874ab0fe33",
-"t": "BE",
-"title": "Plug Power Surges 8% Amid Turnaround Hope: Was $1 the Permanent Floor for PLUG Stock?",
-"url": "https://247wallst.com/investing/2026/11/27/plug-power-surges-8-amid-turnaround-hope-was-1-the-permanent-floor-for-plug-stock/",
-"pub": "2026-11-27T16:08:24+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T16:44:40+00:00"
+"id": "305a1fbd0e39",
+"t": "",
+"title": "Taiwan’s Gigabyte: We did not present Alice Huang to Nvidia’s Jensen Huang",
+"url": "https://www.financialjuice.com/News/9871933/Taiwans-Gigabyte-We-did-not-present-Alice-Huang-to-Nvidias-Jensen-Huang.aspx?xy=rss",
+"pub": "2026-11-30T00:21:44+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T00:44:46+00:00"
 },
 {
-"id": "a25689e53d32",
-"t": "INCY",
-"title": "GMAB Stock Soars 71% in 3 Months on Pipeline Progress & Sales Growth",
-"url": "https://finance.yahoo.com/healthcare/articles/gmab-stock-soars-71-3-160800970.html",
-"pub": "2026-11-27T16:08:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T17:14:37+00:00"
-},
-{
-"id": "3ef09ada414c",
-"t": "UNH",
-"title": "Down 15% in November, Is It Time to Buy the UnitedHealth Stock Dip?",
-"url": "https://247wallst.com/investing/2026/11/27/down-15-in-november-is-it-time-to-buy-the-unitedhealth-stock-dip/",
-"pub": "2026-11-27T16:07:26+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T16:49:37+00:00"
-},
-{
-"id": "38a7a505539e",
-"t": "SPIR",
-"title": "Momentus vs. Spire Global: Which Space Stock Offers Better Prospects?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/momentus-vs-spire-global-space-160700176.html",
-"pub": "2026-11-27T16:07:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T18:15:20+00:00"
-},
-{
-"id": "4210df730c4a",
-"t": "IONQ",
-"title": "RGTI vs IONQ: Which Quantum Computing Stock Has More Upside Potential?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/rgti-vs-ionq-quantum-computing-160600573.html",
-"pub": "2026-11-27T16:06:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T17:14:37+00:00"
-},
-{
-"id": "4a030ff0984d",
-"t": "NVDA",
-"title": "Here’s Why I’d Still Buy Nvidia Over AMD With or Without Jensen Huang at CEO.",
-"url": "https://www.fool.com/investing/2026/11/27/here-s-why-i-d-still-buy-nvidia-over-amd-with-or-without-jensen-huang-at-ceo/",
-"pub": "2026-11-27T16:05:02+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T16:44:40+00:00"
+"id": "dd692f39ebdd",
+"t": "",
+"title": "South Korean Stocks Climb on Potential Doubling of Rescue Fund",
+"url": "https://www.bloomberg.com/news/articles/2026-11-30/south-korean-stocks-climb-on-potential-doubling-of-rescue-fund",
+"pub": "2026-11-30T00:09:43+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-30T00:44:46+00:00"
 },
 {
 "id": "347a02820041",
@@ -8127,6 +8177,16 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-11-29T23:21:28+00:00"
+},
+{
+"id": "ef23f26e210b",
+"t": "",
+"title": "iShares JPMorgan Broad USD Emerging Mkts Bd ETF (BEMB.N) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9JZHRfRlQ4TkpPZGl4M1M2eTBzS2hWSUFGMDRTZlBoekJ0cnhzNUtBR1ZHWENFeUdDVTdvZWxZVDctTEZiREVNdzZYRlBUMFJYNWxpZGUtVFc?oc=5",
+"pub": "2026-11-29T22:29:32+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-30T00:44:46+00:00"
 },
 {
 "id": "0ae0ec007fb5",
@@ -10954,66 +11014,6 @@
 "title": "Saudi-led coalition: will retaliate against efforts to target civilians",
 "url": "https://www.financialjuice.com/News/9871420/Saudi-led-coalition-will-retaliate-against-efforts-to-target-civilians.aspx?xy=rss",
 "pub": "2026-11-28T14:11:01+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-28T14:14:13+00:00"
-},
-{
-"id": "a05136a4ab53",
-"t": "",
-"title": "Saudi-led coalition: falling shrapnel results in no civilian casualties",
-"url": "https://www.financialjuice.com/News/9871419/Saudi-led-coalition-falling-shrapnel-results-in-no-civilian-casualties.aspx?xy=rss",
-"pub": "2026-11-28T14:10:34+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-28T14:14:13+00:00"
-},
-{
-"id": "37ac26062d6d",
-"t": "",
-"title": "Saudi-led coalition: intercepted and neutralized ballistic missile fired by Houthis toward Al-Shugaiq",
-"url": "https://www.financialjuice.com/News/9871418/Saudi-led-coalition-intercepted-and-neutralized-ballistic-missile-fired-by-Houthis-toward-Al-Shugaiq.aspx?xy=rss",
-"pub": "2026-11-28T14:10:20+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-28T14:14:13+00:00"
-},
-{
-"id": "1da44cfffdfb",
-"t": "",
-"title": "000656.SZh - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQVThiQ2JDTTdoX1RhTksxWFBnbVZtQmI0Y0NXbG52OGp0b3hYUXhPOV9GbTVtM3R1cWlPVHU4ZUZfMnpodFpBTE1JWUhLUlNMalh5QWRkZzQ3UXhCYm5aSlhNenhBN09TbUR4NWM2U2t1dTNVUEFHcTRnT1FmZHhSQTNKa0lzX21K?oc=5",
-"pub": "2026-11-28T14:09:53+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T19:14:15+00:00"
-},
-{
-"id": "b303e5a6e91a",
-"t": "",
-"title": "Travel Demand Holds Despite Higher Prices",
-"url": "https://www.bloomberg.com/news/videos/2026-11-28/travel-demand-holds-despite-higher-prices-video",
-"pub": "2026-11-28T14:08:59+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-28T14:24:45+00:00"
-},
-{
-"id": "abc2612e45bd",
-"t": "",
-"title": "PIMCO RAFI ESG US ETF (RAFE.K) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1STF8yaEZ5Nk16ZXlTSHRNdG84c3VtRlQ2dmk3YTN2b3ZOQXduZmxQQXBCQ091WUhYOUNuY083bFhJV3F5N3ltakxLQlJralQ4VWtpMXpaNmNScnZBYkhpTW1iMjZVUWsyV0Vj?oc=5",
-"pub": "2026-11-28T14:08:15+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T23:44:39+00:00"
-},
-{
-"id": "3162d4c137df",
-"t": "",
-"title": "Saudi civil defense: danger has passed in Jizan city",
-"url": "https://www.financialjuice.com/News/9871417/Saudi-civil-defense-danger-has-passed-in-Jizan-city.aspx?xy=rss",
-"pub": "2026-11-28T14:06:11+00:00",
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-11-28T14:14:13+00:00"
