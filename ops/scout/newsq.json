@@ -1,21 +1,81 @@
 {
-"updated_kst": "2026-12-01 08:14",
-"rot": 7,
+"updated_kst": "2026-12-01 08:41",
+"rot": 67,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
-"GlobeNewswire": "0건",
+"GlobeNewswire": "실패 HTTPError",
 "PR Newswire": "0건",
 "Business Wire": "0건",
 "CNBC": "63건",
 "Bloomberg": "40건",
 "WSJ": "61건",
-"Reuters": "80건",
+"Reuters": "50건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "0529a245c3cf",
+"t": "MTZ",
+"title": "MasTec (MTZ) Returns To Bond Markets As Undervalued Case Holds",
+"url": "https://finance.yahoo.com/markets/stocks/articles/mastec-mtz-returns-bond-markets-232139768.html",
+"pub": "2026-11-30T23:21:39+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T23:41:41+00:00"
+},
+{
+"id": "f9d6d07805a2",
+"t": "HD",
+"title": "Home Depot (HD) Names New CEO CFO And COO",
+"url": "https://finance.yahoo.com/markets/stocks/articles/home-depot-hd-names-ceo-232015629.html",
+"pub": "2026-11-30T23:20:15+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T23:41:41+00:00"
+},
+{
+"id": "faf17887b53d",
+"t": "MCHP",
+"title": "Why Is Microchip Technology (MCHP) Spinning Off DCS And Raising Guidance?",
+"url": "https://finance.yahoo.com/markets/stocks/articles/why-microchip-technology-mchp-spinning-231607879.html",
+"pub": "2026-11-30T23:16:07+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T23:41:41+00:00"
+},
+{
+"id": "35a4d33cd0d1",
+"t": "GEV",
+"title": "What Does GE Vernova (GEV) Mean For Investors After New York's $228 Million Wind Push?",
+"url": "https://finance.yahoo.com/energy/articles/does-ge-vernova-gev-mean-231459484.html",
+"pub": "2026-11-30T23:14:59+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T23:41:41+00:00"
+},
+{
+"id": "d0487701c127",
+"t": "RBRK",
+"title": "Rubrik Posts Strong Earnings. Why the Stock Fell Anyway.",
+"url": "https://finance.yahoo.com/m/8492ef09-e07f-3ad0-9978-d32034b7b2e8/rubrik-posts-strong-earnings..html",
+"pub": "2026-11-30T23:07:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T23:41:41+00:00"
+},
+{
+"id": "0e1d380b668e",
+"t": "KO",
+"title": "Keurig Dr Pepper Drops on Split Update. 2 Concerns Weighing on the Stock.",
+"url": "https://finance.yahoo.com/m/bbd90b3b-b968-329d-9b27-466f89903ea1/keurig-dr-pepper-drops-on.html",
+"pub": "2026-11-30T22:57:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T23:41:41+00:00"
+},
 {
 "id": "1d3a18fb5b09",
 "t": "LITE",
@@ -87,6 +147,16 @@
 "seen": "2026-11-30T23:14:57+00:00"
 },
 {
+"id": "8433ffaee7f9",
+"t": "LLY",
+"title": "Eli Lilly and Company (LLY) is Officially the #17 Stock Among Hedge Funds",
+"url": "https://finance.yahoo.com/markets/stocks/articles/eli-lilly-company-lly-officially-224757883.html",
+"pub": "2026-11-30T22:47:57+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T23:41:41+00:00"
+},
+{
 "id": "48aa9975daf0",
 "t": "MSFT",
 "title": "A $3,000 Monthly Dividend Paycheck Could Take $600,000 or $1.2 Million",
@@ -137,6 +207,16 @@
 "seen": "2026-11-30T23:14:57+00:00"
 },
 {
+"id": "cb4fab8ee9d8",
+"t": "MA",
+"title": "Mastercard Incorporated (MA) is Officially the #9 Stock Among Hedge Funds",
+"url": "https://finance.yahoo.com/markets/stocks/articles/mastercard-incorporated-ma-officially-9-224318320.html",
+"pub": "2026-11-30T22:43:18+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T23:41:41+00:00"
+},
+{
 "id": "374cef065ce5",
 "t": "INTC",
 "title": "Intel Corporation (INTC) is Officially the #7 Stock Among Hedge Funds",
@@ -165,6 +245,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-30T23:14:57+00:00"
+},
+{
+"id": "9429bbec71f8",
+"t": "MRVL",
+"title": "5 Must-See AI Stock Earnings Charts",
+"url": "https://finance.yahoo.com/markets/stocks/articles/5-must-see-ai-stock-222000900.html",
+"pub": "2026-11-30T22:20:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T23:41:41+00:00"
 },
 {
 "id": "93304616b365",
@@ -287,6 +377,16 @@
 "seen": "2026-11-30T22:44:37+00:00"
 },
 {
+"id": "49d776e603b6",
+"t": "BAH",
+"title": "Booz Allen Hamilton (BAH) Stock Declines While Market Improves: Some Information for Investors",
+"url": "https://finance.yahoo.com/markets/stocks/articles/booz-allen-hamilton-bah-stock-220001488.html",
+"pub": "2026-11-30T22:00:01+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T23:41:41+00:00"
+},
+{
 "id": "a3734adb47a0",
 "t": "SPCX",
 "title": "Bloom Energy Stock Soars. SpaceX Could Be Its Next Big Customer.",
@@ -325,6 +425,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-30T22:14:33+00:00"
+},
+{
+"id": "0a5f0c5817ee",
+"t": "GOOGL",
+"title": "Stock Market Today: Dow Gains As Alphabet Surges; Bill Ackman Makes This Bullish Call (Live Coverage)",
+"url": "https://finance.yahoo.com/m/76e6c9b2-21da-3a1b-933c-baa2fbf981f5/stock-market-today%3A-dow-gains.html",
+"pub": "2026-11-30T21:52:38+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T23:41:41+00:00"
 },
 {
 "id": "82453b40856c",
@@ -7914,114 +8024,64 @@
 "seen": "2026-11-30T14:44:15+00:00"
 },
 {
-"id": "54daea01329a",
-"t": "CRWV",
-"title": "CoreWeave seeks $4.3 billion loan to finance GPU infrastructure for Meta contract",
-"url": "https://finance.yahoo.com/technology/ai/articles/coreweave-seeks-4-3-billion-132322211.html",
-"pub": "2026-11-30T13:23:22+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T13:45:11+00:00"
+"id": "1935a0c7a7f8",
+"t": "",
+"title": "S&P Dow Jones, MSCI set to redraw global index classifications in 2028 - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNNlJ4VVZTejRqTldESnMxaFVncEpnNmpLeHhJS2xabmxfbjB2aFEzRUNLc2NKMW1RN3hRZkdWenlqY3J0dVFHb1luTE9mdmpPd2gyRnM3OTVoOHdBTDJsNTBkSWlqLUhUaUI5dEF2cXFtVzNFcXJiWWQ0Q0NVY09hMVVyUjBkaGstUzVHdW90WUNmdnVPMjNUSUJtQXFaMktDTmJRR0ZCYWg3RjdBMEVGUmNSUQ?oc=5",
+"pub": "2026-11-30T23:31:00+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-30T23:41:41+00:00"
 },
 {
-"id": "a0018bbbfdfd",
-"t": "NVDA",
-"title": "Bill Ackman Says the Stock Market Is “Positioned for a Bull Run” to Finish 2026",
-"url": "https://247wallst.com/investing/2026/11/30/bill-ackman-says-the-stock-market-is-positioned-for-a-bull-run-to-finish-2026/",
-"pub": "2026-11-30T13:22:13+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T13:45:11+00:00"
+"id": "2c7f5be10dfb",
+"t": "",
+"title": "Japanese Unemployment Rate Actual 2.4% (Forecast 2.4%, Previous 2.4%)",
+"url": "https://www.financialjuice.com/News/9873555/Japanese-Unemployment-Rate-Actual-24-Forecast-24-Previous-24.aspx?xy=rss",
+"pub": "2026-11-30T23:30:26+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T23:41:41+00:00"
 },
 {
-"id": "d32ba50cb849",
-"t": "NVDA",
-"title": "Stock Market Today: Tech Futures Rally But Nvidia Slides Ahead Of Jensen Huang Testimony (Live Coverage)",
-"url": "https://finance.yahoo.com/m/76e6c9b2-21da-3a1b-933c-baa2fbf981f5/stock-market-today%3A-tech.html",
-"pub": "2026-11-30T13:21:50+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T13:45:11+00:00"
+"id": "d3c7d3ffad89",
+"t": "",
+"title": "Japan October seasonally adjusted jobless rate 2.4%: govt (Poll: 2.4%)",
+"url": "https://www.financialjuice.com/News/9873557/Japan-October-seasonally-adjusted-jobless-rate-24-govt-Poll-24.aspx?xy=rss",
+"pub": "2026-11-30T23:30:05+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T23:41:41+00:00"
 },
 {
-"id": "f7cb80ab333f",
-"t": "LITE",
-"title": "Buy, Sell Or Hold Marvell Stock At $141?",
-"url": "https://www.trefis.com/stock/mrvl/articles/628706/buy-sell-or-hold-marvell-stock-at-141/2026-11-30",
-"pub": "2026-11-30T13:20:58+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T13:45:11+00:00"
+"id": "e7339f079884",
+"t": "",
+"title": "Japan Oct jobs-applicants ratio steady at 1.19, unchanged from Sept government data",
+"url": "https://www.financialjuice.com/News/9873556/Japan-Oct-jobs-applicants-ratio-steady-at-119-unchanged-from-Sept-government-data.aspx?xy=rss",
+"pub": "2026-11-30T23:30:03+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T23:41:41+00:00"
 },
 {
-"id": "fd908f899f51",
-"t": "PG",
-"title": "Wall Street Sees Another Rate Hike Coming: 3 Passive Income Dividend Stocks Built to Handle It",
-"url": "https://247wallst.com/investing/2026/11/30/wall-street-sees-another-rate-hike-coming-3-passive-income-dividend-stocks-built-to-handle-it/",
-"pub": "2026-11-30T13:19:49+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T13:55:05+00:00"
+"id": "8e86a6482ee1",
+"t": "",
+"title": "Japanese Jobs/Applicants Ratio Actual 1.19 (Forecast 1.19, Previous 1.19)",
+"url": "https://www.financialjuice.com/News/9873554/Japanese-JobsApplicants-Ratio-Actual-119-Forecast-119-Previous-119.aspx?xy=rss",
+"pub": "2026-11-30T23:30:00+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T23:41:41+00:00"
 },
 {
-"id": "5006d142ed37",
-"t": "AVGO",
-"title": "Can Broadcom Sustain Its AI Semiconductor Revenue Momentum Now?",
-"url": "https://finance.yahoo.com/technology/ai/articles/broadcom-sustain-ai-semiconductor-revenue-131900206.html",
-"pub": "2026-11-30T13:19:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:44:15+00:00"
-},
-{
-"id": "68b24702c6ad",
-"t": "AEM",
-"title": "Did Agnico Eagle Stock Jump On Its Own?",
-"url": "https://www.trefis.com/stock/aem/articles/629776/did-agnico-eagle-stock-jump-on-its-own/2026-11-30",
-"pub": "2026-11-30T13:18:53+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T13:45:11+00:00"
-},
-{
-"id": "f2417b8bc0ca",
-"t": "SPCX",
-"title": "This is how much Elon Musk could receive in a SpaceX-Tesla merger",
-"url": "https://finance.yahoo.com/markets/stocks/articles/much-elon-musk-could-receive-131727911.html",
-"pub": "2026-11-30T13:17:27+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T13:45:11+00:00"
-},
-{
-"id": "a42cc83d2d10",
-"t": "SPCX",
-"title": "What SpaceX Actually Owns, Ranked",
-"url": "https://www.fool.com/investing/2026/11/30/what-spacex-actually-owns-ranked/",
-"pub": "2026-11-30T13:17:09+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T13:45:11+00:00"
-},
-{
-"id": "a2747bc604c1",
-"t": "MRK",
-"title": "Merck Is Up 37% This Year, but AbbVie Could Be the Better Income Investment",
-"url": "https://247wallst.com/investing/2026/11/30/merck-is-up-37-this-year-but-abbvie-could-be-the-better-income-investment/",
-"pub": "2026-11-30T13:17:08+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:16:24+00:00"
-},
-{
-"id": "72257420a9e5",
-"t": "ALB",
-"title": "Can Albemarle's Cash Pull Its Stock Up 50%?",
-"url": "https://www.trefis.com/stock/alb/articles/629672/can-albemarle-s-cash-pull-its-stock-up-50/2026-11-30",
-"pub": "2026-11-30T13:16:31+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:16:24+00:00"
+"id": "75aaf24fd2da",
+"t": "",
+"title": "S&P Dow Jones to Cut Tightly Held Indonesian Stocks From Indexes",
+"url": "https://www.bloomberg.com/news/articles/2026-11-30/s-p-dow-jones-to-cut-tightly-held-indonesian-stocks-from-indexes",
+"pub": "2026-11-30T23:19:31+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-30T23:41:41+00:00"
 },
 {
 "id": "f253c1afbf79",
@@ -10874,6 +10934,16 @@
 "seen": "2026-11-30T12:15:02+00:00"
 },
 {
+"id": "c6177af088eb",
+"t": "",
+"title": "Malaysia holds exhibition of artworks recovered in 1MDB scandal investigation - Reuters",
+"url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPbFB6d3RkVllVVHBielBiMmQwQkNJWGF2dUpGa1VZRkRSVVhWYVJPMS12UDY4U0dQTEJUOHdtZkNYaGxZbkQ5TVpWeHFLYlkxSmZKaWdQUGx1VTRmNlZZeElmQkE4N21VWnpXaGxYZXhSQmNncnRFWWhUTkxrTmdDLXRiNjBINTJvQk5LX1VZYmFUVWZLcy1sT0ZOSHJJNzQyR3U4c01YT1BWZkVuYmJOekxRTnd0ZEFTaVZITw?oc=5",
+"pub": "2026-11-30T12:05:16+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-30T23:41:41+00:00"
+},
+{
 "id": "db8affd02686",
 "t": "",
 "title": "Iraq considers suspending OPEC membership.",
@@ -10950,76 +11020,6 @@
 "url": "https://www.bloomberg.com/news/articles/2026-11-30/congo-state-gold-trader-wants-to-double-purchases-next-year",
 "pub": "2026-11-30T11:54:51+00:00",
 "src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-30T12:15:02+00:00"
-},
-{
-"id": "b7858fd3e198",
-"t": "",
-"title": "Inflation-Linked Bond Bets Sour as Returns Lag Most Since 2022",
-"url": "https://www.bloomberg.com/news/articles/2026-11-30/inflation-linked-bond-bets-sour-as-returns-lag-most-since-2022",
-"pub": "2026-11-30T11:50:55+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-30T12:15:02+00:00"
-},
-{
-"id": "f6ed321de2b4",
-"t": "",
-"title": "Nvidia’s Jensen Huang To Face Congress Over China Chip Questions",
-"url": "https://www.bloomberg.com/news/videos/2026-11-30/the-pulse-11-30-2026-video",
-"pub": "2026-11-30T11:49:39+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-30T12:15:02+00:00"
-},
-{
-"id": "839350d87dec",
-"t": "",
-"title": "UBS raises Goldman Sachs to buy from neutral; raises target price to $1,010 from $1,000. $GS",
-"url": "https://www.financialjuice.com/News/9872643/UBS-raises-Goldman-Sachs-to-buy-from-neutral-raises-target-price-to-1010-from-1000-GS.aspx?xy=rss",
-"pub": "2026-11-30T11:44:23+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T11:44:32+00:00"
-},
-{
-"id": "1d6c4d424b72",
-"t": "",
-"title": "Spain's Sanchez Defeated; Jensen Huang to Appear Before Congress",
-"url": "https://www.bloomberg.com/news/videos/2026-11-30/the-opening-trade-11-30-2026-video",
-"pub": "2026-11-30T11:43:56+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-30T12:25:56+00:00"
-},
-{
-"id": "7ba44566690b",
-"t": "",
-"title": "Thailand tightens short-selling rules as Asia moves to calm AI-driven selloff - Reuters",
-"url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOUTJYTHhGMW1HMThlTWgyRzNxNUlsdWZLaEFKVEh0dkFHbnZYbXQ0dmQ0M1FYXzg5Z3lMaVlIOGNZeHR1TTV4YUlsWTV5eVp4Mkp6cDNxd3ZjbkZ3VXhZTnVxU2pzbkVZSGo1TUl5c1lBaksya2FFNjBzQ3JBU3I5eE5kVkFUOElfYWdfbkVxSHBGdVkwTzk0cmxTdDNjUUdWU09lRFM1VHZZWUN0bWMxSWI1T0dyM1piSmFrcnl0Yw?oc=5",
-"pub": "2026-11-30T11:43:52+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-30T12:15:02+00:00"
-},
-{
-"id": "39a021f05d9e",
-"t": "",
-"title": "Wells Fargo cuts Salesforce target price to $215 from $250. $CRM",
-"url": "https://www.financialjuice.com/News/9872642/Wells-Fargo-cuts-Salesforce-target-price-to-215-from-250-CRM.aspx?xy=rss",
-"pub": "2026-11-30T11:39:08+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T11:44:32+00:00"
-},
-{
-"id": "92ba909d07ed",
-"t": "",
-"title": "TSX futures climb as metal, oil prices gain; domestic GDP data eyed - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQSU1PZWlEcXR5b3JUQjhDd252Q3pxQWN6R1A1MEZwYmJIYjdEQXVSdy1LM0tBSjJLQjNzcXVvOHFqZkJ0Vk5IZnJPX2ItbFRCenhiWExfSjVFeVlKbkJqcTJpNjNIWFMzSHdjXzFhOXhaSzBTbnlaZmFkWXplYXg5SVZqSEc2am1MeDUwdnV1WGIzV3pnMG45cE1fc0xyZTd1YngyS1JLVC1yTmxPRXZkdHlhMA?oc=5",
-"pub": "2026-11-30T11:37:43+00:00",
-"src": "Reuters",
 "kind": "market",
 "seen": "2026-11-30T12:15:02+00:00"
 }
