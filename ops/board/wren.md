@@ -6203,3 +6203,16 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
 - 앱 다시 게시: 반영한 소식이 없어 하지 않았어요.
+
+### W-20261130-1513-1 · 반영 · LMT: 로봇 우주 용접 실험 장비 JOINS 우주정거장으로 발사
+- 시각: 2026-11-30 15:2x KST
+- 내용: 록히드 마틴이 만든 우주 용접 시험 장비 JOINS가 NASA 노스럽 그러먼 CRS-25(시그너스 XL · 팰컨9)로 미국 동부 11/29 10:47(한국 11/30 00:47) 발사됐어요. NASA 티핑 포인트 910만 달러 지원 + 회사 자체 투자, 레이저·마찰 교반 용접 시험은 2027년(보이저 비숍 에어록). news.LMT 맨 앞에 넣음. 제품 칸·Aleph 지도는 안 고침(시험 장비, 지도에 맞는 회사 간 관계 아님).
+- 출처: [Lockheed Martin 보도자료 (PR Newswire)](https://www.prnewswire.com/news-releases/lockheed-martin-developed-joins-to-test-robotic-in-space-welding-302952157.html) · [Lockheed Martin IR](https://investors.lockheedmartin.com/news-releases/news-release-details/lockheed-martin-developed-joins-test-robotic-space-welding) · [NASA CRS-25](https://www.nasa.gov/event/nasas-northrop-grumman-crs-25) · 공식 여부: 공식 (보도자료 원문은 직접 못 열고 검색 결과·전재 글(GSM·Defence Industry Europe)로 내용 확인, 발사 시각은 NASA 페이지로 확인)
+- 확신도: 높음
+
+### W-20261130-1513-2 · 알림 · 이번 차례
+- 시각: 2026-11-30 15:2x KST
+- 내용: Scout 실행(gh, 15:13, 성공) 뒤 새 항목 9건(news 2·market 7) 모두 처리. 반영 1건(위, LMT). 건너뜀: 모틀리풀(야후) '억만장자 투자자가 MSFT·META 팔고 산 AI 주 3개'(보유 정리·추천). market 7건(블룸버그 타타 그룹 경영권 다툼·OPEC+ 공급 과잉·스탠다드차타드 CLO·팜유·세계 증시 정리 영상, 런던거래소 대표 발언, WSJ 일본거래소 거래 시간 연장 검토)은 07·19시대 실행이 아니라 done 에만 넣음.
+- 미국 지표: 미국 동부 11-30(월) 01:2x, 발표 없음(다음: claims 12-03·nfp 12-04) — 매크로 수집 안 돌림, 분석 모두 최신. 나에게 온 요청(RULES 0-3): 24시간 안 새 요청 없음. done 3000개(대기 목록에 없는 오래된 id 부터 자름, indent=1 유지, JSON 다시 읽어 확인). 시작 때 저장소가 브랜치 없이 남아 있어 main 으로 바꾼 뒤 받음.
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
