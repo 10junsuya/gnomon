@@ -1,16 +1,16 @@
 {
-"updated_kst": "2026-11-30 20:12",
-"rot": 115,
+"updated_kst": "2026-11-30 20:14",
+"rot": 175,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
-"Yahoo Finance": "120종목 확인 · 실패 0",
+"Yahoo Finance": "119종목 확인 · 실패 1",
 "GlobeNewswire": "실패 HTTPError",
 "PR Newswire": "0건",
 "Business Wire": "0건",
 "CNBC": "63건",
 "Bloomberg": "39건",
 "WSJ": "61건",
-"Reuters": "35건",
+"Reuters": "31건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
@@ -365,6 +365,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-30T09:44:49+00:00"
+},
+{
+"id": "b725ddc1c5fb",
+"t": "AXTI",
+"title": "Zacks.com featured highlights include AXT, Arrow Electronics and Viavi Solutions",
+"url": "https://finance.yahoo.com/markets/stocks/articles/zacks-com-featured-highlights-axt-092700498.html",
+"pub": "2026-11-30T09:27:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T11:14:12+00:00"
 },
 {
 "id": "e0a4f0b41202",
@@ -8009,16 +8019,6 @@
 "seen": "2026-11-27T19:14:21+00:00"
 },
 {
-"id": "8d167a0d14b2",
-"t": "GOOGL",
-"title": "AppLovin vs. Magnite: Which Technology Stock Is a Better Buy for 2027?",
-"url": "https://www.fool.com/coverage/better-buy/2026/11/27/applovin-vs-magnite-which-technology-stock-is-a-better-buy-for-2027/",
-"pub": "2026-11-27T18:16:14+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T18:39:55+00:00"
-},
-{
 "id": "06551f59bfb0",
 "t": "",
 "title": "Italian PPI YoY Actual 16.0% (Forecast -, Previous 13.8%)",
@@ -8219,6 +8219,16 @@
 "seen": "2026-11-30T10:15:01+00:00"
 },
 {
+"id": "108300665367",
+"t": "",
+"title": "SSE STAR SEMICONDUCTOR MATERIAL IDX (.CSI950125) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5TbUJJTGpPVUIxa18wVU85ZEF5azE5X21QTm02T3dTdW9wMmNTQVR0aE40aXdTNUpTcDBDcEJmY2RudzhIR05nbUkxYU8tOEpFTW9FdnhZdVpXX3JVS1E?oc=5",
+"pub": "2026-11-30T10:02:41+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-30T11:14:12+00:00"
+},
+{
 "id": "1a51691869d2",
 "t": "",
 "title": "Deutsche Bank: Oil - FJElite",
@@ -8377,6 +8387,16 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-11-30T09:44:49+00:00"
+},
+{
+"id": "abeb8ad7311f",
+"t": "",
+"title": "054180bl.KQ - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5PUkpTcFMyS0dkTGhaY2tEQS15aWN2SHR4VDB1MkROcnBDN0tiWXJLQjZXWVpGWkFPdWYzMmlzWHFvZzhfd1FOOVhCcFhMQXVIV1NPMkhHRmtMMEVuLTJBWDljTTFHdFV6c0hTMXZ3WUxCT3FYQ01lUk0xNkxWQQ?oc=5",
+"pub": "2026-11-30T09:23:28+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-30T11:14:12+00:00"
 },
 {
 "id": "d4ce85601f12",
@@ -8707,6 +8727,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-30T07:44:31+00:00"
+},
+{
+"id": "94b917c92803",
+"t": "",
+"title": "9906.JSF - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFAtM3FHR1VHbUxtQ3FpWkRjSDJ3ek1QcGx2dmk2UnhFTDA4MTNIdVRzT0ZWZGkwaWNMdXRjZnAyTC1ONDdRdkhwczRsblIwME1TbndfaTNqTnVaU1hiczZtbkdlSFlQRkk0T0NhbkVySGFhNDNVeVJ3dXh3?oc=5",
+"pub": "2026-11-30T07:25:31+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-30T11:14:12+00:00"
 },
 {
 "id": "59c64b346752",
@@ -9609,6 +9639,16 @@
 "seen": "2026-11-30T06:41:55+00:00"
 },
 {
+"id": "806825cd6672",
+"t": "",
+"title": "FJTNY.PQ - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOcnR3UHFsSHVWdFh6TndVM3FRVVZXZ1M5eUJyZ25uRHBnNTlJaVNYeElPbGZjX1ZJVnhySVJ2b3R6QVJTQXItd2FyR09KZGJUVF80V3hKR0E4bjVQQmRIbWdnSWxiamVWTGZYNEota1NPcmhicGxVZnBfV1JaQ3gwZFNRRnZuNkE?oc=5",
+"pub": "2026-11-30T03:52:45+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-30T11:14:12+00:00"
+},
+{
 "id": "4986306db71e",
 "t": "",
 "title": "4526.JSF - | Stock Price & Latest News - Reuters",
@@ -10339,6 +10379,16 @@
 "seen": "2026-11-30T01:14:40+00:00"
 },
 {
+"id": "50892d7b650e",
+"t": "",
+"title": "PTRC.PK - Reuters",
+"url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNZDdvcl84a1Fla2xuVHJXTDJ6c3drbEdieEF4V1hkWGpnV21WQW5INjltNEk1TnNiQU5RNDBObTVTdTBvbE9GNHZ5ajluVDhITVgwMF9OekRVNlJVOVlIejB5RTFVNFVqdkVjWlI2dXd6Y3Ywbm1JSjI1LVJ0VkJ0MkxNZ3lKUQ?oc=5",
+"pub": "2026-11-30T00:36:02+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-30T11:14:12+00:00"
+},
+{
 "id": "6c7f5d2b3322",
 "t": "",
 "title": "Australian Gross Company Profits Actual 1.5% (Forecast 1.4%, Previous 1.8%)",
@@ -10539,6 +10589,16 @@
 "seen": "2026-11-30T05:45:07+00:00"
 },
 {
+"id": "c9c511d7ef2b",
+"t": "",
+"title": "Capella Minerals Ltd (CMILF.PK) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9Eb0JyZXRHTDVCdTB6VjRIYm9rQk9McUhUODd6clAtVEExZTlLNVdjVTZaSjRLTW5wbFZZd01iaWFQUEFhb2FqbVZJOFIxeTZ1VWF3akxWbGJ4NTR1M2FMaHBmbVJpR3RaY1RtMHZPWm0?oc=5",
+"pub": "2026-11-29T23:25:29+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-30T11:14:12+00:00"
+},
+{
 "id": "9df76d32c24d",
 "t": "",
 "title": "SavvyShort 2X COIN ETF (COID.TO) | Stock Price & Latest News - Reuters",
@@ -10627,6 +10687,16 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-11-29T22:24:50+00:00"
+},
+{
+"id": "f0318fe962f5",
+"t": "",
+"title": "AUUD.OQ - Reuters",
+"url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPY2NOYi1ZbzRBT0pMYWY0elF6TW9Cc2pPd0xYT0Fydko5dGRocHItbmRidUpIYk5fcmN3SWVsdm85ZTAxT2NuRVVxVWFBUlhEaEd0NUhDWFVyZ2xoR2M3SnphaFN4T0xabDQzc3ZoZVlFUjVyYWUtTmtNZHBWaUZwMENMd0I4dw?oc=5",
+"pub": "2026-11-29T21:34:40+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-30T11:14:12+00:00"
 },
 {
 "id": "723207cbec71",
@@ -10947,76 +11017,6 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-29T23:14:45+00:00"
-},
-{
-"id": "6899d43b394f",
-"t": "",
-"title": "SS7Af.TRE - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNV1lXVHVDZEU3LXlVc243RXc4Y0pZTG1sMERoc2JWZGVYNHJPZGpzZF9xLTc0enpLbFFXamFtN1pGQUw2Skhyc3J1b0kxRVB6eVRiZzc5WU9rNkJiZWdSOVJhOE9BOC1DemhjbXZ6ekR3d0lDd0F6eWhpVXE3cTR6bDNkOGhIblZpQ1VnekpJU216dVk?oc=5",
-"pub": "2026-11-29T15:27:13+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T19:45:40+00:00"
-},
-{
-"id": "47b350a550ac",
-"t": "",
-"title": "SUIFF.PK - Reuters",
-"url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPV19XTmZseUpjOWdHWWJyMFdsQ0FvemtsSUhiUXpKbzhUTVBxNC1hazFvSVdkdlRyS2ZkSmhRQThKTk1rNGtMbHMtTGlVaFFjc09QcXpXd1VYUHUwd3pvRGpaVmxNZ0NXeDdWX29zMjlVbHlaT0dMZzhWTHhiLXJiNVN1ZUhXcE0?oc=5",
-"pub": "2026-11-29T15:27:11+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T21:44:37+00:00"
-},
-{
-"id": "c1f98dc3e3b6",
-"t": "",
-"title": "FFARM.AS1 - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNTHJvNnY1ZmdVMG0wcUx1TkFiaGU2bGFINFRhbmNsZ0ZxY0hKbUR4S1JuN1lLQW5KRkdTdlZUNnZYVHlDLWlwX2dlTGxuc2U5dTFDV1lyWGZkTnFYX1ppZUN2SjhSVlJNdktSZG5kcWNtN25VTkg5ajk4UTN5V1pSLTJGOUh6U3c?oc=5",
-"pub": "2026-11-29T15:20:30+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T19:45:40+00:00"
-},
-{
-"id": "1351e7bde78e",
-"t": "",
-"title": "CXDO.OQ - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOekdnWkNBRDFIUkxzMHBTLW53LVd6SV9aMGZkLVE1Sm5EOFprdGlNQk5vM01VQWp5bmN1M1NkVG9mY1g0Yk1uUVQ1SzdrQ2FDSWQyZmFfa0h6WnE4dHhCYkd0TWhPN29QZG9XdEVkcW5EMmpIYjlPYlhqNDYwOVRjSlk0cFhXUGxn?oc=5",
-"pub": "2026-11-29T15:20:15+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T20:35:53+00:00"
-},
-{
-"id": "af8e6acd6d10",
-"t": "",
-"title": "TW0002606001.TRE%5EK19 - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPcjZjdWZIZVV5OEdoYTJ0YWNoX3duZDJZcC1VYlRBSnFxbmEtSFg5NVkzY01nNTZTUzJZNjRHd3RsUU5HOXFHUHVDcmdaWjZiczhHMVI0dFEyZ243cEZlRGliUHdRMTNXenB6VDZOTEVEZTJWdEVhcXFBVnJnWkdXajVWXzZkdkxxbjVrSkt3?oc=5",
-"pub": "2026-11-29T15:19:03+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T17:44:23+00:00"
-},
-{
-"id": "8795155672ad",
-"t": "",
-"title": "ULTA.Z - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPX2hPN0FzRG5BemFHMkwzZlJRWUNZRHpfRlVQandiTERNSmZFNFNleGE5Yk83Zml4Zl83cFJaNm5XRXJRUENUR1FmV3NFcmpmSFljNFV2V213MnFfbHpyak42ZEpoWWszS0phVEJ2RUtvb0NlZjJaRUhoRXYwVFJhZDdB?oc=5",
-"pub": "2026-11-29T14:58:34+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T17:55:28+00:00"
-},
-{
-"id": "47824ad32246",
-"t": "",
-"title": "AKRBF.PK - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPWGF6OGFnZmVJQnRjbkhwQVJveU1IckNEeVZmWDJfN29DSUl0dDlNM205UkhucDRFcWFEei14LXB5X3ZRUE1oYXlzTVM1ZUpXempLclRnNDJsczd4NkpQS2UxYUxqSTRIMlRod0VVWkpab05yY2Ftb1VlZExoa3dqUnR4VjhNMC1G?oc=5",
-"pub": "2026-11-29T14:58:22+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-30T08:25:03+00:00"
 }
 ]
 }
