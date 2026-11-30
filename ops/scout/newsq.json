@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-30 11:14",
-"rot": 107,
+"updated_kst": "2026-11-30 11:44",
+"rot": 167,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,42 @@
 "CNBC": "63건",
 "Bloomberg": "26건",
 "WSJ": "60건",
-"Reuters": "20건",
+"Reuters": "98건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "a74c69f86e50",
+"t": "SPCX",
+"title": "If SpaceX Buys Tesla at a 30% Premium, a $10,000 Tesla Stake Would Turn Into This Many SpaceX Shares",
+"url": "https://www.fool.com/investing/2026/11/29/if-spacex-buys-tesla-at-a-30-premium-a-10000-tesla-stake-would-turn-into-this-many-spacex-shares/",
+"pub": "2026-11-30T02:25:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T02:44:03+00:00"
+},
+{
+"id": "e1e7304e4254",
+"t": "SPCX",
+"title": "3 AI Stocks With Revenue Growth Over 14%",
+"url": "https://finance.yahoo.com/technology/ai/articles/3-ai-stocks-revenue-growth-020848411.html",
+"pub": "2026-11-30T02:08:48+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T02:44:03+00:00"
+},
+{
+"id": "2e3626aa9e8b",
+"t": "TSLA",
+"title": "Tesla (TSLA) Plans 2027 Satellite Connected FSD Rollout Outside China",
+"url": "https://finance.yahoo.com/technology/ai/articles/tesla-tsla-plans-2027-satellite-020701374.html",
+"pub": "2026-11-30T02:07:01+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T02:44:03+00:00"
+},
 {
 "id": "74717e006df8",
 "t": "NVDA",
@@ -175,6 +205,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-30T00:44:46+00:00"
+},
+{
+"id": "e7275ff2d61c",
+"t": "SPCX",
+"title": "After a big rebound, tech stocks face ‘another moment of truth’ as Jensen Huang heads to Capitol Hill while SpaceX and Tesla reportedly near merger",
+"url": "https://finance.yahoo.com/technology/articles/big-rebound-tech-stocks-face-001044830.html",
+"pub": "2026-11-30T00:10:44+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T02:44:03+00:00"
 },
 {
 "id": "e58468611100",
@@ -7979,44 +8019,54 @@
 "seen": "2026-11-27T16:44:40+00:00"
 },
 {
-"id": "373eb1dfef44",
-"t": "NVDA",
-"title": "Why Palantir Popped on Friday",
-"url": "https://www.fool.com/investing/2026/11/27/why-palantir-popped-on-friday/",
-"pub": "2026-11-27T16:31:31+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T16:44:40+00:00"
+"id": "f11d2cfe7c97",
+"t": "",
+"title": "Asian Stocks Rise as Chips Fuel Tech Rally",
+"url": "https://www.wsj.com/finance/stocks/asian-stocks-rise-as-chips-fuel-tech-rally-61a52a99",
+"pub": "2026-11-30T02:42:00+00:00",
+"src": "WSJ",
+"kind": "market",
+"seen": "2026-11-30T02:44:03+00:00"
 },
 {
-"id": "e790d4cfbec5",
-"t": "FIX",
-"title": "Dycom Stock Plunges 67% in Six Months: What Could Fuel a Recovery?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/dycom-stock-plunges-67-six-163100199.html",
-"pub": "2026-11-27T16:31:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T17:45:35+00:00"
+"id": "47b2ccb0b19d",
+"t": "",
+"title": "Nifty Bulls Hedge Bets as India Rate Hike, AI Trade Revival Risks Loom",
+"url": "https://www.bloomberg.com/news/newsletters/2026-11-30/nifty-bulls-hedge-bets-as-india-rate-hike-ai-trade-revival-risks-loom",
+"pub": "2026-11-30T02:36:35+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-30T02:44:03+00:00"
 },
 {
-"id": "191097e54f20",
-"t": "AVGO",
-"title": "SEALSQ (LAES) Stock Is Up 22.0% Today Without Company News",
-"url": "https://finance.yahoo.com/markets/stocks/articles/sealsq-laes-stock-22-0-163015117.html",
-"pub": "2026-11-27T16:30:15+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T16:44:40+00:00"
+"id": "0818d4212286",
+"t": "",
+"title": "S.Korea central bank sells 91-day monetary stabilization bonds with yield of 3.290%",
+"url": "https://www.financialjuice.com/News/9872090/SKorea-central-bank-sells-91-day-monetary-stabilization-bonds-with-yield-of-3290.aspx?xy=rss",
+"pub": "2026-11-30T02:36:35+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T02:44:03+00:00"
 },
 {
-"id": "2302ca4beec1",
-"t": "SKHY",
-"title": "This Beaten-Down AI Stock Looks Dirt Cheap at 4 Times Earnings With 130% Upside",
-"url": "https://www.barchart.com/story/news/9034648/this-beaten-down-ai-stock-looks-dirt-cheap-at-4-times-earnings-with-130-upside",
-"pub": "2026-11-27T16:30:04+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-28T00:34:19+00:00"
+"id": "fd121d6d39b5",
+"t": "",
+"title": "Market stabilisation measures will eventually end, Taiwan regulator says - Reuters",
+"url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5HcGJpTFcyckFoRzJvUTVEMEFybUIwZUtLclhDamdmZUYyRVpLREUxVy13dUJlRFloYWxkOTJ2ZHY2UVdtVHhMOFdmY205RWpiODBJakZzLVZ3X1piU3FhVXBIYS00ZTNFcWViQWFNTkRwRlkwQ0Q4MUM5Vlo?oc=5",
+"pub": "2026-11-30T02:27:00+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-30T02:44:03+00:00"
+},
+{
+"id": "d3fd0859b337",
+"t": "",
+"title": "RBI’s Rate Decision Key Test for Indian Stock Market and Rupee",
+"url": "https://www.bloomberg.com/news/videos/2026-11-30/rbi-s-rate-decision-key-test-for-indian-market-and-rupee-video",
+"pub": "2026-11-30T02:24:23+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-30T02:44:03+00:00"
 },
 {
 "id": "929b832e6f6e",
@@ -8027,6 +8077,16 @@
 "src": "WSJ",
 "kind": "market",
 "seen": "2026-11-30T02:14:06+00:00"
+},
+{
+"id": "7f976d09c989",
+"t": "",
+"title": "Vietnam-China JV launches automobile factory, starts building chip, robotics plants near Hanoi - Reuters",
+"url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxORHh2X1Q0cG9MMW91ZHVKRHhIWFV2VGFJYXlnUGVZZGNTSWJJSk8zSXlvdzI3N0JYcTRFOWFENUwtSGpFQk5hZEtsLUd4dWVJZkNxVVU2YjR0c25idXN0S1lwcnJFdmdES1Zzc3h3ajdJRU1KbzdRY1hmOTM2amJxSEVXeTNUbHZ3b2Y4TXZuSEljcnQyR0VMNWpmSDlWWEQ1SU1ReG43ZXZHcWgzd1RFTk11aTctODEyY0RVRS1BZXRwSHl4cEE?oc=5",
+"pub": "2026-11-30T02:07:00+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-30T02:44:03+00:00"
 },
 {
 "id": "996ca1ff7f1e",
@@ -9447,6 +9507,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-29T15:18:46+00:00"
+},
+{
+"id": "155a3c91526b",
+"t": "",
+"title": "Ranpak Holdings Corp. (PACK.Z) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1jQkx1cFRTNUhISm1mS0NEZ3VkdE5RMFp3V0NiVUxyYkx4WDRZVWhlN3hicGVkMTNXWWxzUEJ4WXJyTHNVSjZmblI1WHZQSkVjNEMtek5nRi1tOS1HaE9uSl9MUUFUT3dZUHluTThR?oc=5",
+"pub": "2026-11-29T11:26:46+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-30T02:44:03+00:00"
 },
 {
 "id": "6f270d3514ef",
@@ -10947,76 +11017,6 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-28T23:44:39+00:00"
-},
-{
-"id": "db21e3dca7d9",
-"t": "",
-"title": "Phoenix Copper Ltd (PXCLF.PK) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBiUTlxandudDF6RDk2bnpfRVg0ZjduOWJQTld1YnNHaFU4cDBJcFBKYXY5SExDMld5M3NIS1VkWXoxaWNjOWtGclQzM2V4aGFoa3FtQXBHUkg2WmZPVWNlVDNjNUU4bHZaN0EtbWtn?oc=5",
-"pub": "2026-11-28T18:45:25+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T23:53:00+00:00"
-},
-{
-"id": "4a1f041b2943",
-"t": "",
-"title": "Eureka Acquisition Corp (EURKR.O) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE45bGFRZVBITXl6LVVoRFoxeHRwZjRXVm5PUFVDaEJYcTlTOEZlVllJQllwTGRhZDRMNTVCdktIbmZWQ1plMVJWLV9BWE5jMDdvZnd4OGNwdlUwa1FCQnlR?oc=5",
-"pub": "2026-11-28T18:45:09+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T01:44:30+00:00"
-},
-{
-"id": "71a4221b0db4",
-"t": "",
-"title": "X5Z1.D - Reuters",
-"url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNUGFTZl8zQ0pjSG9iNlFiOEdmQkxmc3N0UDBXcGY2X0d5c3lNUTRiM3NybTBVUDRWNkwtdWstRTR2b09iSGlzVk1BREF4RGhrRWkzbDQ4b3B3YXVZSk9vVW4zZFN0OC1DV05kb3BMVnRjM0ROcS1oTnZGRXVuNWI1aQ?oc=5",
-"pub": "2026-11-28T18:40:54+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T05:14:04+00:00"
-},
-{
-"id": "eb79f89bff51",
-"t": "",
-"title": "Saint-Gobain Sekurit India Ltd (SGSI.NS) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5OeTJUcWY1YURTcTh3amU2NEJNXzJrWTdTdVRZRXJGajc2OE5rQ1BkQlY2dGZCTzhPRFNRcXN0VVNEcTh0cFRqNlQ0cndlNm9NQnE1NHZzTml6dDUwUjdiYkI4N0tBSEhxcjNvdHljU0lyaTg?oc=5",
-"pub": "2026-11-28T18:39:13+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T03:44:22+00:00"
-},
-{
-"id": "6a32772cf46f",
-"t": "",
-"title": "SGSI.NS - Reuters",
-"url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9CMFFybFEtRE0xLWk3a0tVUnYwNGh2enhaZXo5RVVvLXZ1dnJmbnNFN0dBR1E0YzdncTg0bnJRXzFESGVSNVdka2VoaDQ1Q3ZRYTJVVm9sM0lfU0ZCTlBoemtURGtBSXV6UWN6MTZMZw?oc=5",
-"pub": "2026-11-28T18:36:48+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T20:44:35+00:00"
-},
-{
-"id": "cab7e224b9f8",
-"t": "",
-"title": "Bending Spoons SpA (BSP.O) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1HTUstSWkzWEVvczFpTjhYNW44bUNPWWI5UUtkQmhzLTJLcnRyQW9JNy16Mnl5QjRLNkJfZlFLYXpmZ2pXdjdZZHNIaFFrWXNyc1B6QWhUMHNrU09r?oc=5",
-"pub": "2026-11-28T18:23:36+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T02:14:30+00:00"
-},
-{
-"id": "efd7be797df0",
-"t": "",
-"title": "Gravity Co Ltd (GD8Ay.F) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBNS0tUWTRNSXNMNFQwazRsM3VnWHdsT2Q5cWJIdkp5M3V1NENTanozbzMwX3dwUHh5ODVzRDk0QVg2dGhWVDgzOF9jb1hQTzQwXzZwR0hzOUcyaEdUcUlDWHp5cDV0RjZocnVITw?oc=5",
-"pub": "2026-11-28T18:16:12+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T05:14:04+00:00"
 }
 ]
 }
