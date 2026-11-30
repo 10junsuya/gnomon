@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-12-01 07:41",
-"rot": 66,
+"updated_kst": "2026-12-01 07:44",
+"rot": 126,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,7 +10,7 @@
 "CNBC": "63건",
 "Bloomberg": "40건",
 "WSJ": "61건",
-"Reuters": "49건",
+"Reuters": "82건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
@@ -67,6 +67,16 @@
 "seen": "2026-11-30T22:41:42+00:00"
 },
 {
+"id": "6b9b4eaffe29",
+"t": "UNH",
+"title": "What Could UnitedHealth Group (UNH) Gain From Pharmacy Based Rural Care?",
+"url": "https://finance.yahoo.com/healthcare/articles/could-unitedhealth-group-unh-gain-220621801.html",
+"pub": "2026-11-30T22:06:21+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T22:44:37+00:00"
+},
+{
 "id": "722acf4b3dc1",
 "t": "CBRS",
 "title": "Cerebras Systems (CBRS) Stock Looks Above Fair Value On Sales",
@@ -95,6 +105,26 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-30T22:14:33+00:00"
+},
+{
+"id": "d66359121c55",
+"t": "SPY",
+"title": "Tom Lee Sees Potential for S&P500 to Hit 8,900 in 2027—But How Reliable Are His Calls?",
+"url": "https://www.benzinga.com/markets/prediction-markets/26/11/63730572/tom-lee-2027-stock-market-forecast",
+"pub": "2026-11-30T22:00:06+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T22:44:37+00:00"
+},
+{
+"id": "467c29901e29",
+"t": "FPS",
+"title": "Forgent Power Solutions (FPS) Faces Profit-Taking After Strong Revenue and Bookings Growth",
+"url": "https://finance.yahoo.com/markets/stocks/articles/forgent-power-solutions-fps-faces-215445205.html",
+"pub": "2026-11-30T21:54:45+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T22:44:37+00:00"
 },
 {
 "id": "34fc0cadd5af",
@@ -7994,34 +8024,14 @@
 "seen": "2026-11-30T14:16:24+00:00"
 },
 {
-"id": "e2218f16adc9",
-"t": "WMT",
-"title": "Can Walmart Sustain Its 23% US E-commerce Sales Growth in FY28?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/walmart-sustain-23-us-e-130300823.html",
-"pub": "2026-11-30T13:03:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:16:24+00:00"
-},
-{
-"id": "aaf4db197bb3",
-"t": "JPM",
-"title": "J.P. Morgan cuts Logitech to underweight on growth, cost worries; shares down 3%",
-"url": "https://finance.yahoo.com/markets/stocks/articles/j-p-morgan-cuts-logitech-130222791.html",
-"pub": "2026-11-30T13:02:22+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T13:18:08+00:00"
-},
-{
-"id": "90dc2b4b1d3b",
-"t": "ACHR",
-"title": "Archer Aviation vs. EHang: Who Has the Edge in Future Air Mobility?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/archer-aviation-vs-ehang-edge-130100699.html",
-"pub": "2026-11-30T13:01:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T15:05:52+00:00"
+"id": "7540cebc28c6",
+"t": "",
+"title": "S&P Dow Jones Indices: Crypto-mining firms to shift from application software to internet services and infrastructure",
+"url": "https://www.financialjuice.com/News/9873507/SP-Dow-Jones-Indices-Crypto-mining-firms-to-shift-from-application-software-to-internet-services-and-infrastructure.aspx?xy=rss",
+"pub": "2026-11-30T22:43:01+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T22:44:37+00:00"
 },
 {
 "id": "801ce707d468",
@@ -11012,16 +11022,6 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-11-30T11:44:32+00:00"
-},
-{
-"id": "06551f59bfb0",
-"t": "",
-"title": "Italian PPI YoY Actual 16.0% (Forecast -, Previous 13.8%)",
-"url": "https://www.financialjuice.com/News/9872615/Italian-PPI-YoY-Actual-160-Forecast---Previous-138.aspx?xy=rss",
-"pub": "2026-11-30T11:07:59+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T11:12:57+00:00"
 }
 ]
 }
