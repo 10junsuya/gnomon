@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-30 08:44",
-"rot": 45,
+"updated_kst": "2026-11-30 09:13",
+"rot": 105,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,52 @@
 "CNBC": "63건",
 "Bloomberg": "23건",
 "WSJ": "60건",
-"Reuters": "100건",
+"Reuters": "20건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "c0bb17865ce7",
+"t": "NVDA",
+"title": "5 Big-Time Stocks Down About 70% From Their Highs. Here Is the Most Interesting One.",
+"url": "https://www.fool.com/investing/2026/11/29/5-big-time-stocks-down-about-70-from-their-highs-here-is-the-most-interesting-one/",
+"pub": "2026-11-29T23:55:24+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T00:13:25+00:00"
+},
+{
+"id": "b948c78b5f1a",
+"t": "MCHP",
+"title": "Microchip Technology to spin off, seek IPO for data center unit",
+"url": "https://finance.yahoo.com/markets/stocks/articles/microchip-technology-spin-off-seek-235004312.html",
+"pub": "2026-11-29T23:50:04+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T00:13:25+00:00"
+},
+{
+"id": "57d4d8fc26d4",
+"t": "NVDA",
+"title": "Meet the Industrial Stock That Soared 18% the Day Jensen Huang Returned",
+"url": "https://www.fool.com/investing/2026/11/29/meet-the-industrial-stock-that-soared-18-the-day-jensen-huang-returned/",
+"pub": "2026-11-29T23:50:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T00:13:25+00:00"
+},
+{
+"id": "159305242953",
+"t": "MSFT",
+"title": "Microsoft (MSFT) is Officially the #3 Stock Among Hedge Funds",
+"url": "https://finance.yahoo.com/markets/stocks/articles/microsoft-msft-officially-3-stock-233903756.html",
+"pub": "2026-11-29T23:39:03+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T00:13:25+00:00"
+},
 {
 "id": "4e4437cc1cf9",
 "t": "TSLA",
@@ -677,6 +717,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-29T18:44:27+00:00"
+},
+{
+"id": "146841c04b23",
+"t": "MRVL",
+"title": "Rate Hike Bets, Nvidia Testimony and Other Key Things to Watch this Week",
+"url": "https://www.barchart.com/story/news/9049495/rate-hike-bets-nvidia-testimony-and-other-key-things-to-watch-this-week",
+"pub": "2026-11-29T18:00:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T00:13:25+00:00"
 },
 {
 "id": "ecc21a217c46",
@@ -7969,54 +8019,84 @@
 "seen": "2026-11-27T16:44:40+00:00"
 },
 {
-"id": "fb9207129602",
-"t": "MPC",
-"title": "Crude Is Sliding But Diesel Isn’t—What That Means for Valero and Marathon",
-"url": "https://www.marketbeat.com/articles/crude-is-sliding-but-diesel-isntwhat-that-means-for-valero-and-marathon/",
-"pub": "2026-11-27T16:05:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-28T16:44:37+00:00"
+"id": "347a02820041",
+"t": "",
+"title": "Service Charge Bills for London Flats Top £3,000 for First Time",
+"url": "https://www.bloomberg.com/news/articles/2026-11-30/service-charge-bills-for-london-flats-top-3-000-for-first-time",
+"pub": "2026-11-30T00:01:00+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-30T00:13:25+00:00"
 },
 {
-"id": "6a7f899ed1e4",
-"t": "GOOGL",
-"title": "This Semiconductor Stock Could Have Its Biggest Year Yet in 2027",
-"url": "https://247wallst.com/investing/2026/11/27/this-semiconductor-stock-could-have-its-biggest-year-yet-in-2027/",
-"pub": "2026-11-27T16:04:52+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T16:14:06+00:00"
+"id": "33e86717b315",
+"t": "",
+"title": "NBNZ Own Activity Actual 49.6 (Forecast -, Previous 46.2)",
+"url": "https://www.financialjuice.com/News/9871921/NBNZ-Own-Activity-Actual-496-Forecast---Previous-462.aspx?xy=rss",
+"pub": "2026-11-30T00:00:26+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T00:13:25+00:00"
 },
 {
-"id": "eabaf4526865",
-"t": "VRTX",
-"title": "Vertex shares drop after FDA delays kidney drug decision",
-"url": "https://finance.yahoo.com/healthcare/articles/vertex-shares-drop-fda-delays-160450096.html",
-"pub": "2026-11-27T16:04:50+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T16:14:06+00:00"
+"id": "d9580079741c",
+"t": "",
+"title": "NBNZ Business Outlook Actual 57.0 (Forecast -, Previous 52.5)",
+"url": "https://www.financialjuice.com/News/9871920/NBNZ-Business-Outlook-Actual-570-Forecast---Previous-525.aspx?xy=rss",
+"pub": "2026-11-30T00:00:25+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T00:13:25+00:00"
 },
 {
-"id": "5fb59592977e",
-"t": "MRK",
-"title": "What Led ABBV's Oncology Franchise to Return to Growth in Q3?",
-"url": "https://finance.yahoo.com/healthcare/articles/led-abbvs-oncology-franchise-return-160400918.html",
-"pub": "2026-11-27T16:04:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T18:15:20+00:00"
+"id": "710c38785fbe",
+"t": "",
+"title": "AI Stocks Look Cheap, But Skeptics Say It’s a Mirage",
+"url": "https://www.wsj.com/finance/stocks/ai-stocks-look-cheap-but-skeptics-say-its-a-mirage-c42b72a0",
+"pub": "2026-11-30T00:00:00+00:00",
+"src": "WSJ",
+"kind": "market",
+"seen": "2026-11-30T00:13:25+00:00"
 },
 {
-"id": "89aef58dfe19",
-"t": "AMGN",
-"title": "The Anti-obesity Medication Market 2026-2033 | GLP-1 Innovation Drives 31.7% CAGR, Unlocking a $176.4 Billion Market by 2033 | Features Profiles of Novo Nordisk, Lilly USA, Amgen, Pfizer, Viking Therapeutics and More",
-"url": "https://finance.yahoo.com/healthcare/articles/anti-obesity-medication-market-2026-160200518.html",
-"pub": "2026-11-27T16:02:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T16:14:06+00:00"
+"id": "8e2ae81d55d1",
+"t": "",
+"title": "Japan’s Factory Output Unexpectedly Falls in October",
+"url": "https://www.bloomberg.com/news/articles/2026-11-29/japan-s-factory-output-unexpectedly-falls-in-october",
+"pub": "2026-11-29T23:59:21+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-30T00:13:25+00:00"
+},
+{
+"id": "4cbb7a54482d",
+"t": "",
+"title": "Gold Advances as Risk Appetite Recovers Ahead of US Jobs Data",
+"url": "https://www.bloomberg.com/news/articles/2026-11-29/gold-advances-as-risk-appetite-recovers-ahead-of-us-jobs-data",
+"pub": "2026-11-29T23:58:25+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-30T00:13:25+00:00"
+},
+{
+"id": "de620730a17f",
+"t": "",
+"title": "Japanese Industrial Output Prelim MoM SA Actual -1.6% (Forecast 2.1%, Previous 2.0%)",
+"url": "https://www.financialjuice.com/News/9871919/Japanese-Industrial-Output-Prelim-MoM-SA-Actual--16-Forecast-21-Previous-20.aspx?xy=rss",
+"pub": "2026-11-29T23:50:29+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T00:13:25+00:00"
+},
+{
+"id": "052c34b4731a",
+"t": "",
+"title": "Japanese Retail Sales YoY Actual 3.6% (Forecast 2.7%, Previous 2.3%)",
+"url": "https://www.financialjuice.com/News/9871918/Japanese-Retail-Sales-YoY-Actual-36-Forecast-27-Previous-23.aspx?xy=rss",
+"pub": "2026-11-29T23:50:28+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T00:13:25+00:00"
 },
 {
 "id": "f6c0554e150c",
@@ -10937,86 +11017,6 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-11-28T14:14:13+00:00"
-},
-{
-"id": "3d4d241e559e",
-"t": "",
-"title": "UKMTO: armed individuals who boarded cargo ship off Yemen have left vessel, crew unharmed",
-"url": "https://www.financialjuice.com/News/9871416/UKMTO-armed-individuals-who-boarded-cargo-ship-off-Yemen-have-left-vessel-crew-unharmed.aspx?xy=rss",
-"pub": "2026-11-28T14:05:48+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-28T14:14:13+00:00"
-},
-{
-"id": "888de7eb3206",
-"t": "",
-"title": "600303.SS - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1IS0hQYTZzaTE5Y21LOURQMnFZTnNiVHotYWE2clRoWUdQa1ljZ3RJUm1CcDc2d01aRDVLX3NWWHBzdWJOVVVVVjBwd3hyYjJfNk10aTJUdTQyQVM5Ylk2SGh5Z1pJaTJJTDFWR1R5cGtOblhmTGtsdXVuSU9HOVE?oc=5",
-"pub": "2026-11-28T14:03:59+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T00:14:17+00:00"
-},
-{
-"id": "84152dc310b4",
-"t": "",
-"title": "Saudi civil defense issues warning of possible threat in Jazan city",
-"url": "https://www.financialjuice.com/News/9871412/Saudi-civil-defense-issues-warning-of-possible-threat-in-Jazan-city.aspx?xy=rss",
-"pub": "2026-11-28T13:59:17+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-28T14:14:13+00:00"
-},
-{
-"id": "0f5899d15ce2",
-"t": "",
-"title": "NV Gold Corp (NVGLF.PK) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5UV3dZWEU0U3ZyVTVHYU9vUWU2TmVZLVBZbmR5dlVaRXR4azBORUpfZnRqZVBKa1psaWU0WktocUVib0FjTUVkU3NiMXZ6ak9VWHJqWTcyM2NhSGtMWm1jQWgxd1ZOZDdFa2h1VEtB?oc=5",
-"pub": "2026-11-28T13:46:24+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T17:44:04+00:00"
-},
-{
-"id": "3f1f5383c433",
-"t": "",
-"title": "Avantis Core Fixed Income Fund;G (AVBNX.O) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1BWDZHOC1lRDBuQzZUWFZZTXBIRXdSazdYUzl0ZEJUUk1rcWpWSnhuUGxScmVkV3QyVVN3MGVuU3F6dzBPUVVPXzdKZVozZlFSYzJtckNpaHc1eGVxVFBz?oc=5",
-"pub": "2026-11-28T13:43:33+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T18:14:40+00:00"
-},
-{
-"id": "67783605da01",
-"t": "",
-"title": "State Street SPDR Nuveen ICE Municipal Bond ETF (TFI.N) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1YUG9RR3dES0ZCaUloeDRTWWJ3MC1lbkJtNThjV1FvYXZoTHcxcGR1QVYwVXN6TDlBaWJiVlpnVnBXNGpwbjdDRW52WXplUEdrS3FDcG1iWQ?oc=5",
-"pub": "2026-11-28T13:42:57+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T16:16:18+00:00"
-},
-{
-"id": "04512033cf5f",
-"t": "",
-"title": "First Trust NASDAQ Cybersecurity ETF (CIBR.OQ) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1wQktOQUViUDBjQVd6R0VrTU52ZWd2NTlkOWxVNXVkOUFWbDN3LWFKMWxRNXg2YThaeWtNdkZkUVM3eVNIaWtvNEtKYmJUN2hkNkVXS1J1OElOcGo1RGNHd09ySWt5Qk1SSG9xdA?oc=5",
-"pub": "2026-11-28T13:41:26+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T17:12:14+00:00"
-},
-{
-"id": "61fa6a23e686",
-"t": "",
-"title": "Sonic Healthcare Limited (SHLT.D) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9jYzVOWlhLcnVHNExhaU5hdTdrbjZHajdOWllFTnFySG9iQnQtUUVMSGZpSVEyRUc3MmxURUZlcHNfOGJNX0FFY2dKeUl5R3p4RkxoaTUyQW1BbldjeWVZZlVJQ0Fya24tYVJ3?oc=5",
-"pub": "2026-11-28T13:40:44+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T17:12:14+00:00"
 }
 ]
 }
