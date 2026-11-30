@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-12-01 05:14",
-"rot": 4,
+"updated_kst": "2026-12-01 05:29",
+"rot": 64,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,82 @@
 "CNBC": "63건",
 "Bloomberg": "40건",
 "WSJ": "61건",
-"Reuters": "82건",
+"Reuters": "55건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "1d66f5a8a817",
+"t": "GOOGL",
+"title": "Stock Market Today: Dow Rises, Alphabet Surges As AI Trade Heats Up; These Plays Offers Entries (Live Coverage)",
+"url": "https://finance.yahoo.com/m/76e6c9b2-21da-3a1b-933c-baa2fbf981f5/stock-market-today%3A-dow.html",
+"pub": "2026-11-30T20:19:07+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T20:29:28+00:00"
+},
+{
+"id": "ccb14d98cf6a",
+"t": "SPCX",
+"title": "The Anthropic IPO Isn’t Why Bitcoin Is Falling: Abra CEO",
+"url": "https://www.coinage.media/2026/the-anthropic-ipo-isnt-why-bitcoin-is-falling-abra-ceo",
+"pub": "2026-11-30T20:17:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T20:29:28+00:00"
+},
+{
+"id": "11299fb4f5cc",
+"t": "NVDA",
+"title": "Anthropic’s CEO Just Warned AI Is Moving Too Fast Again. Should You Buy ANT Stock?",
+"url": "https://www.fool.com/investing/2026/11/30/anthropic-s-ceo-just-warned-ai-is-moving-too-fast-again-should-you-buy-ant-stock/",
+"pub": "2026-11-30T20:15:01+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T20:29:28+00:00"
+},
+{
+"id": "63ff17a19c0f",
+"t": "LLY",
+"title": "Eli Lilly pipeline offers $50B growth opportunity beyond obesity, says UBS",
+"url": "https://www.proactiveinvestors.com/companies/news/1102682/eli-lilly-pipeline-offers-50b-growth-opportunity-beyond-obesity-says-ubs-1102682.html",
+"pub": "2026-11-30T20:11:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T20:29:28+00:00"
+},
+{
+"id": "62779359283d",
+"t": "CRWV",
+"title": "3 ETFs That Give You Mitsubishi UFJ In Very Different Ways",
+"url": "https://finance.yahoo.com/markets/stocks/articles/3-etfs-mitsubishi-ufj-very-201019768.html",
+"pub": "2026-11-30T20:10:19+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T20:29:28+00:00"
+},
+{
+"id": "b37ce2bcc69e",
+"t": "SPCX",
+"title": "3 AI Stocks Retail Investors May Watch If SpaceX And Tesla Merge",
+"url": "https://finance.yahoo.com/technology/ai/articles/3-ai-stocks-retail-investors-200959692.html",
+"pub": "2026-11-30T20:09:59+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T20:29:28+00:00"
+},
+{
+"id": "9fbd75da0321",
+"t": "NVDA",
+"title": "FuelCell Energy Tumbled 27% in November. Can FCEL Stock Get Back to $20 in 2027?",
+"url": "https://247wallst.com/investing/2026/11/30/fuelcell-energy-tumbled-27-in-november-can-fcel-stock-get-back-to-20-in-2027/",
+"pub": "2026-11-30T20:09:32+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T20:29:28+00:00"
+},
 {
 "id": "7042c85ecb68",
 "t": "VRTX",
@@ -25,6 +95,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-30T20:14:48+00:00"
+},
+{
+"id": "c1a24604985f",
+"t": "KO",
+"title": "What Could Derail Coca-Cola Stock From Here?",
+"url": "https://www.trefis.com/stock/ko/articles/629692/what-could-derail-coca-cola-stock-from-here/2026-11-30",
+"pub": "2026-11-30T20:06:43+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T20:29:28+00:00"
 },
 {
 "id": "7f9d890d5670",
@@ -57,6 +137,16 @@
 "seen": "2026-11-30T20:14:48+00:00"
 },
 {
+"id": "726ed53c64e9",
+"t": "GOOGL",
+"title": "Is the “Real Bubble” in Walmart and Costco? They Trade at More Than 3x Alphabet’s Multiple",
+"url": "https://www.tikr.com/blog/is-the-real-bubble-in-walmart-and-costco-they-trade-at-more-than-3x-alphabets-multiple",
+"pub": "2026-11-30T20:04:49+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T20:29:28+00:00"
+},
+{
 "id": "3aed2f1a20fd",
 "t": "AMD",
 "title": "Greg Brockman Says OpenAI’s Model Gave AMD “a Year’s Worth” of Gains in Five Months. That’s a Huge Warning for Nvidia",
@@ -65,6 +155,26 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-30T20:14:48+00:00"
+},
+{
+"id": "25aa43538063",
+"t": "PG",
+"title": "Dietary Supplements Market to Reach $327.1 Billion by 2031, Growing at 8.7% CAGR: Wissen Research",
+"url": "https://finance.yahoo.com/healthcare/articles/dietary-supplements-market-reach-327-200200735.html",
+"pub": "2026-11-30T20:02:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T20:29:28+00:00"
+},
+{
+"id": "3e349ccfaec7",
+"t": "NVDA",
+"title": "CoreWeave Magnifies Nvidia's Losses, Not Its Gains",
+"url": "https://www.trefis.com/stock/crwv/articles/629618/coreweave-magnifies-nvidia-s-losses-not-its-gains/2026-11-30",
+"pub": "2026-11-30T20:01:47+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T20:29:28+00:00"
 },
 {
 "id": "f69282719f1f",
@@ -125,6 +235,26 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-30T20:14:48+00:00"
+},
+{
+"id": "d5fde7be6241",
+"t": "PG",
+"title": "Plains All American or Procter & Gamble: The One Dividend Stock I’d Hold for the Next 20 Years",
+"url": "https://www.tikr.com/blog/plains-all-american-or-procter-gamble-the-one-dividend-stock-id-hold-for-the-next-20-years",
+"pub": "2026-11-30T19:50:17+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T20:29:28+00:00"
+},
+{
+"id": "4f5d91e67c5b",
+"t": "CVX",
+"title": "Where Is ExxonMobil's Next Growth Coming From?",
+"url": "https://www.trefis.com/stock/xom/articles/629710/where-is-exxonmobil-s-next-growth-coming-from/2026-11-30",
+"pub": "2026-11-30T19:47:37+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T20:29:28+00:00"
 },
 {
 "id": "d45c5a2d1a00",
@@ -205,6 +335,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-30T20:14:48+00:00"
+},
+{
+"id": "5e092c4ca9b0",
+"t": "ARM",
+"title": "Arm vs. Sandisk: Which Tech Stock Is the Better Buy for 2027?",
+"url": "https://www.fool.com/coverage/better-buy/2026/11/30/arm-vs-sandisk-which-tech-stock-is-the-better-buy-for-2027/",
+"pub": "2026-11-30T19:32:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T20:29:28+00:00"
 },
 {
 "id": "af60c2865403",
@@ -525,6 +665,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-30T19:14:20+00:00"
+},
+{
+"id": "c25143f68fa3",
+"t": "TSLA",
+"title": "Is Jensen Huang's week in Washington a clearing event?",
+"url": "https://finance.yahoo.com/video/is-jensen-huangs-week-in-washington-a-clearing-event-185517801.html",
+"pub": "2026-11-30T18:55:17+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T20:29:28+00:00"
 },
 {
 "id": "c0be6de0f773",
@@ -885,6 +1035,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-30T18:45:09+00:00"
+},
+{
+"id": "88ba6193db64",
+"t": "MA",
+"title": "Abercrombie, Walmart, and Other Black Friday Winners",
+"url": "https://finance.yahoo.com/m/cbf74071-7d69-397d-9ac9-9a8f36d56ce1/abercrombie%2C-walmart%2C-and.html",
+"pub": "2026-11-30T18:21:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T20:29:28+00:00"
 },
 {
 "id": "98aafa43b72a",
@@ -2768,6 +2928,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-30T16:44:14+00:00"
+},
+{
+"id": "1b7116808156",
+"t": "CRWV",
+"title": "AI Debt Boom Has Upended Credit's Playbook for Market Stress",
+"url": "https://finance.yahoo.com/video/ai-debt-boom-upended-credits-160424902.html",
+"pub": "2026-11-30T16:04:24+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T20:29:28+00:00"
 },
 {
 "id": "a936203ed709",
@@ -5320,6 +5490,16 @@
 "seen": "2026-11-30T14:44:15+00:00"
 },
 {
+"id": "e814fae8aabf",
+"t": "OKLO",
+"title": "Oklo Stock Is Down More Than 70% in 2026, But Guggenheim Analysts Are Pounding the Table",
+"url": "https://www.barchart.com/story/news/9057548/oklo-stock-is-down-more-than-70-in-2026-but-guggenheim-analysts-are-pounding-the-table",
+"pub": "2026-11-30T14:11:45+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T20:29:28+00:00"
+},
+{
 "id": "5734ad9b2650",
 "t": "AAPL",
 "title": "Next-gen CPU startup Nuvacore hits $2.2B valuation",
@@ -7840,185 +8020,34 @@
 "seen": "2026-11-30T12:15:02+00:00"
 },
 {
-"id": "dff57cba603b",
-"t": "AMZN",
-"title": "eGain Brings Trusted Knowledge to Amazon Quick and Amazon Bedrock",
-"url": "https://finance.yahoo.com/technology/ai/articles/egain-brings-trusted-knowledge-amazon-120000764.html",
-"pub": "2026-11-30T12:00:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T12:15:02+00:00"
+"id": "f269c0820d40",
+"t": "",
+"title": "Test Your ETF Knowledge In Our IQ Test",
+"url": "https://www.bloomberg.com/news/videos/2026-11-30/test-your-etf-knowledge-in-our-iq-test-video",
+"pub": "2026-11-30T20:16:52+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-30T20:29:28+00:00"
 },
 {
-"id": "c72ec2ad3017",
-"t": "PWR",
-"title": "Powerfleet Closes $330 Million Refinancing, Extending Maturities to 2031",
-"url": "https://finance.yahoo.com/markets/stocks/articles/powerfleet-closes-330-million-refinancing-120000190.html",
-"pub": "2026-11-30T12:00:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T12:15:02+00:00"
+"id": "a88bcd436db3",
+"t": "",
+"title": "A Play For Samsung’s Ecosystem: xETFs’ Wu",
+"url": "https://www.bloomberg.com/news/videos/2026-11-30/a-play-for-samsung-s-ecosystem-xetfs-wu-video",
+"pub": "2026-11-30T20:14:34+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-30T20:29:28+00:00"
 },
 {
-"id": "bf3dd14db6a1",
-"t": "RDW",
-"title": "Redwire’s Ontario Facility Qualifies for Canada’s Defence Drone Initiative Marketplace, Bringing Combat Proven UAS Experience from Ukraine",
-"url": "https://finance.yahoo.com/technology/articles/redwire-ontario-facility-qualifies-canada-120000227.html",
-"pub": "2026-11-30T12:00:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T12:15:02+00:00"
-},
-{
-"id": "8dd5819e179d",
-"t": "AXP",
-"title": "Amex Gold Mining and Abitibiwinni First Nation Advance Impact Benefit Agreement Negotiations for the Perron Gold Project",
-"url": "https://finance.yahoo.com/markets/commodities/articles/amex-gold-mining-abitibiwinni-first-120000606.html",
-"pub": "2026-11-30T12:00:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T12:15:02+00:00"
-},
-{
-"id": "317afb49a447",
-"t": "BABA",
-"title": "INVESTOR ALERT: Alibaba Group Holding Limited Investors with Substantial Losses May Seek to Lead Class Action Lawsuit Before January 19, 2027 Deadline - BABA",
-"url": "https://www.prnewswire.com/news-releases/investor-alert-alibaba-group-holding-limited-investors-with-substantial-losses-may-seek-to-lead-class-action-lawsuit-before-january-19-2027-deadline---baba-302951949.html",
-"pub": "2026-11-30T12:00:00+00:00",
-"src": "PR Newswire",
-"kind": "news",
-"orig": true,
-"seen": "2026-11-30T12:15:02+00:00"
-},
-{
-"id": "16631d0f4a5b",
-"t": "KO",
-"title": "Acorns CEO: Cash isn't safe. The real risk is not investing",
-"url": "https://finance.yahoo.com/video/acorns-ceo-cash-isnt-safe-120000334.html",
-"pub": "2026-11-30T12:00:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T12:45:11+00:00"
-},
-{
-"id": "85690be30e59",
-"t": "SPCX",
-"title": "Tesla, SpaceX Near $3.4 Trillion All-Stock Merger Deal",
-"url": "https://finance.yahoo.com/markets/stocks/articles/tesla-spacex-near-3-4-115859803.html",
-"pub": "2026-11-30T11:58:59+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T12:15:02+00:00"
-},
-{
-"id": "244266ddad4f",
-"t": "AVGO",
-"title": "Morgan Stanley just picked this AI chip stock over Nvidia as its new Top Pick",
-"url": "https://finance.yahoo.com/technology/ai/articles/morgan-stanley-just-picked-ai-115826629.html",
-"pub": "2026-11-30T11:58:26+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T12:15:02+00:00"
-},
-{
-"id": "8078153e45b7",
-"t": "ALB",
-"title": "Lithium Price Volatility: 4 Stocks With Long-Term Potential",
-"url": "https://finance.yahoo.com/markets/stocks/articles/lithium-price-volatility-4-stocks-115700613.html",
-"pub": "2026-11-30T11:57:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T13:18:08+00:00"
-},
-{
-"id": "2a0839558935",
-"t": "NEE",
-"title": "How Is NextEra Energy’s Stock Performance Compared to Other Regulated Utilities Stocks",
-"url": "https://www.barchart.com/story/news/9054104/how-is-nextera-energys-stock-performance-compared-to-other-regulated-utilities-stocks",
-"pub": "2026-11-30T11:56:30+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T18:30:20+00:00"
-},
-{
-"id": "342a05b55e02",
-"t": "NVDA",
-"title": "Nebius, CoreWeave Risk Nasdaq-100 Removal After AI Selloff",
-"url": "https://finance.yahoo.com/markets/stocks/articles/nebius-coreweave-risk-nasdaq-100-115510339.html",
-"pub": "2026-11-30T11:55:10+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T12:15:02+00:00"
-},
-{
-"id": "1be9847013de",
-"t": "TSLA",
-"title": "YieldMax® ETFs Announces Distributions on MSST, NVIT, and TEST",
-"url": "https://finance.yahoo.com/markets/options/articles/yieldmax-etfs-announces-distributions-msst-115500729.html",
-"pub": "2026-11-30T11:55:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T12:15:02+00:00"
-},
-{
-"id": "76188dcf22c0",
-"t": "QQQ",
-"title": "QQQ's Big Week: Bottom Or Bear-Market Rally?",
-"url": "https://www.trefis.com/stock/qqq/articles/629632/qqq-s-big-week-bottom-or-bear-market-rally/2026-11-30",
-"pub": "2026-11-30T11:49:43+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T12:15:02+00:00"
-},
-{
-"id": "8ddb14c63433",
-"t": "NVDA",
-"title": "Five Market Events to Watch This Week: Nvidia CEO Hearings, US Jobs Report and AI Earnings",
-"url": "https://investorshub.advfn.com/market-news/article/40863/five-market-events-to-watch-this-week-nvidia-ceo-hearings-us-jobs-report-and-ai-earnings",
-"pub": "2026-11-30T11:47:53+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T12:15:02+00:00"
-},
-{
-"id": "fa1c2a74e29b",
-"t": "AMGN",
-"title": "Is Amgen Stock Outperforming the S&P 500?",
-"url": "https://www.barchart.com/story/news/9054000/is-amgen-stock-outperforming-the-s-p-500",
-"pub": "2026-11-30T11:45:07+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T18:30:20+00:00"
-},
-{
-"id": "383edf98c700",
-"t": "AMGN",
-"title": "BioNTech Announces Hesham A. Abdullah, M.D. to Join as Chief Research & Development Officer and Chief Medical Officer",
-"url": "https://finance.yahoo.com/healthcare/articles/biontech-announces-hesham-abdullah-m-114500638.html",
-"pub": "2026-11-30T11:45:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T12:15:02+00:00"
-},
-{
-"id": "fa52639b6a99",
-"t": "NVDA",
-"title": "Jensen Huang Returns to Nvidia and the Stock Jumps 32%. Here's Why I'm Still Not Buying.",
-"url": "https://www.fool.com/investing/2026/11/30/jensen-huang-returns-nvidia-stock-jumps-35-why-still-not-buying/",
-"pub": "2026-11-30T11:44:02+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T12:15:02+00:00"
-},
-{
-"id": "5869f602b217",
-"t": "MSFT",
-"title": "Boeing stock in focus as visa curbs slow jet talks with foreign airlines",
-"url": "https://finance.yahoo.com/markets/stocks/articles/boeing-stock-focus-visa-curbs-114134084.html",
-"pub": "2026-11-30T11:41:34+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T12:15:02+00:00"
+"id": "1a8954df3796",
+"t": "",
+"title": "US Gasoline Demand Dipped During Peak Driving Season, EIA Says",
+"url": "https://www.bloomberg.com/news/articles/2026-11-30/us-gasoline-demand-dipped-during-peak-driving-season-eia-says",
+"pub": "2026-11-30T20:12:41+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-30T20:29:28+00:00"
 },
 {
 "id": "c9bd4b135cb9",
@@ -8169,6 +8198,16 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-11-30T19:44:36+00:00"
+},
+{
+"id": "bb035e7de415",
+"t": "",
+"title": "Gold Futures Fall for Third Straight Month in November",
+"url": "https://www.wsj.com/finance/commodities-futures/golds-rebound-likely-to-remain-uneven-7e11b5f6",
+"pub": "2026-11-30T19:33:00+00:00",
+"src": "WSJ",
+"kind": "market",
+"seen": "2026-11-30T20:29:28+00:00"
 },
 {
 "id": "9c7ad78e4c12",
@@ -10979,46 +11018,6 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-11-30T10:15:01+00:00"
-},
-{
-"id": "8d49e90512cb",
-"t": "",
-"title": "White House Officials Split on How to Proceed with Iran - Semafor",
-"url": "https://www.financialjuice.com/News/9872156/White-House-Officials-Split-on-How-to-Proceed-with-Iran---Semafor.aspx?xy=rss",
-"pub": "2026-11-30T09:56:12+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T10:15:01+00:00"
-},
-{
-"id": "96af5c5ea7a6",
-"t": "",
-"title": "Morgan Stanley’s Wilson Says Buy Stocks Before Fed Risks Clear",
-"url": "https://www.bloomberg.com/news/articles/2026-11-30/morgan-stanley-s-wilson-says-buy-stocks-before-fed-risks-clear",
-"pub": "2026-11-30T09:46:25+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-30T10:15:01+00:00"
-},
-{
-"id": "7f0439fd7537",
-"t": "",
-"title": "Large-Scale Angolan Fertilizer Plant Secures $1.45 Billion Loan",
-"url": "https://www.bloomberg.com/news/articles/2026-11-30/large-scale-angolan-fertilizer-plant-secures-1-45-billion-loan",
-"pub": "2026-11-30T09:37:54+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-30T10:15:01+00:00"
-},
-{
-"id": "6dc24b8ff88b",
-"t": "",
-"title": "UK Mortgage Lending Actual 3.987B (Forecast 3.45B, Previous 3.866B)",
-"url": "https://www.financialjuice.com/News/9872506/UK-Mortgage-Lending-Actual-3987B-Forecast-345B-Previous-3866B.aspx?xy=rss",
-"pub": "2026-11-30T09:30:09+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T09:44:49+00:00"
 }
 ]
 }
