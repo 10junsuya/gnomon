@@ -6233,3 +6233,11 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
 - 앱 다시 게시: 반영한 소식이 없어 하지 않았어요.
+
+### W-20261130-1643-1 · 알림 · 이번 차례
+- 시각: 2026-11-30 16:5x KST
+- 내용: Scout 실행(gh, 16:44, 성공) 뒤 새 항목 9건(news 3·market 6) 모두 처리. 반영 0건. 건너뜀: 야후 'Auchan·Accenture·Vusion 매장 AI'(Vusion 보도자료 — 프랑스 하이퍼마켓 1곳 시험 매장 소개·Tech for Retail 전시, 금액·확대 계획 없음 → ACN 중요 사건 아님) · 모틀리풀(야후) '엔비디아 최대 보유 종목(SPCX)'(의견) · 야후 '골드만 코어위브 목표가 101달러'(목표가). market 6건(로이터 비스트리 증자·말레이시아 거래소 목표, 블룸버그 중국 수처리 회사 채무·중국 증시·인도 개인 투자자, WSJ 미 국채 금리)은 16시대라 넣지 않음.
+- 미국 지표: 미국 동부 11-30(월) 02:4x, 발표 없음(다음: claims 12-03·nfp 12-04) — 매크로 수집 안 돌림, 분석 모두 최신. 나에게 온 요청(RULES 0-3): 24시간 안 새 요청 없음. Aleph 지도: 고칠 것 없음. done 3000개(대기 목록에 없는 오래된 id 부터 자름, indent=1 유지, JSON 읽기 확인).
+- 출처: ops/scout/newsq.json · [Vusion 보도자료 (StockTitan 전재)](https://www.stocktitan.net/news/ACN/auchan-retail-accenture-and-vusion-reinvent-everyday-store-4k81skgqcvpw.html) · 공식 여부: 저장소
+- 확신도: 높음
+- 앱 다시 게시: 반영한 소식이 없어 하지 않았어요.
