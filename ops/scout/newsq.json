@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-30 14:45",
-"rot": 170,
+"updated_kst": "2026-11-30 15:14",
+"rot": 51,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -8,14 +8,34 @@
 "PR Newswire": "0건",
 "Business Wire": "0건",
 "CNBC": "63건",
-"Bloomberg": "28건",
+"Bloomberg": "31건",
 "WSJ": "60건",
-"Reuters": "90건",
+"Reuters": "24건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "4a69c9ec5837",
+"t": "TSLA",
+"title": "Follow the Smart Money: This Top Tech Billionaire Investor Just Bought These 3 AI Stocks After Dumping Microsoft and Meta",
+"url": "https://www.fool.com/investing/2026/11/30/follow-the-smart-money-this-top-tech-billionaire-investor-just-bought-these-3-ai-stocks-after-dumping-microsoft-and-meta/",
+"pub": "2026-11-30T05:50:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T06:14:05+00:00"
+},
+{
+"id": "d371159a7982",
+"t": "LMT",
+"title": "LMT Stock Ticks Higher Overnight: Lockheed Martin Sends ‘Gamechanger’ Robotic Welding Tech To Space",
+"url": "https://stocktwits.com/news-articles/markets/equity/lmt-stock-ticks-higher-overnight-lockheed-martin-sends-gamechanger-robotic-welding-tech-to-space/cNR42MSR9ny",
+"pub": "2026-11-30T05:37:51+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T06:14:05+00:00"
+},
 {
 "id": "24e0a3c64998",
 "t": "NVDA",
@@ -7999,24 +8019,64 @@
 "seen": "2026-11-27T18:15:20+00:00"
 },
 {
-"id": "eba019e2b89a",
-"t": "AMZN",
-"title": "C3.ai vs. UiPath: Which Technology Stock Is a Better Buy for 2027?",
-"url": "https://www.fool.com/coverage/better-buy/2026/11/27/c3ai-vs-uipath-which-technology-stock-is-a-better-buy-for-2027/",
-"pub": "2026-11-27T16:57:26+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T17:14:37+00:00"
+"id": "10387e4b5435",
+"t": "",
+"title": "Battle for Control of Tata Group in Legal Limbo",
+"url": "https://www.bloomberg.com/news/videos/2026-11-30/battle-for-control-of-tata-group-in-legal-limbo-video",
+"pub": "2026-11-30T06:08:01+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-30T06:14:05+00:00"
 },
 {
-"id": "93feccc581b0",
-"t": "GOOGL",
-"title": "How much GOOGL stock does Alphabet CEO Sundar Pichai own?",
-"url": "https://www.thestreet.com/personalities/how-much-alphabet-googl-stock-does-sundar-pichai-own",
-"pub": "2026-11-27T16:57:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T17:14:37+00:00"
+"id": "b7abedb5ff2d",
+"t": "",
+"title": "Leon: OPEC+ Faces Surplus as Oil Demand Slows",
+"url": "https://www.bloomberg.com/news/videos/2026-11-30/leon-opec-faces-surplus-as-oil-demand-slows-video",
+"pub": "2026-11-30T06:05:42+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-30T06:14:05+00:00"
+},
+{
+"id": "76ef1bbecf4f",
+"t": "",
+"title": "Japan Exchange Group Weighing Extension of Stock Trading Hours",
+"url": "https://www.wsj.com/finance/stocks/japan-exchange-group-weighing-extension-of-stock-trading-hours-024ac25d",
+"pub": "2026-11-30T06:01:00+00:00",
+"src": "WSJ",
+"kind": "market",
+"seen": "2026-11-30T06:14:05+00:00"
+},
+{
+"id": "0ae6dd0090af",
+"t": "",
+"title": "London Bourse Chief Calls on Government to Bolster UK Stocks",
+"url": "https://www.bloomberg.com/news/articles/2026-11-30/london-bourse-chief-calls-on-government-to-bolster-uk-stocks",
+"pub": "2026-11-30T06:00:00+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-30T06:14:05+00:00"
+},
+{
+"id": "04b6d33fa1fe",
+"t": "",
+"title": "StanChart Set to Arrange Rare $600 Million Emerging-Market CLO",
+"url": "https://www.bloomberg.com/news/articles/2026-11-30/stanchart-set-to-arrange-rare-600-million-emerging-market-clo",
+"pub": "2026-11-30T06:00:00+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-30T06:14:05+00:00"
+},
+{
+"id": "096bc706fc20",
+"t": "",
+"title": "Palm Oil Price Heads for Worst Monthly Drop Since April 2025",
+"url": "https://www.bloomberg.com/news/articles/2026-11-30/palm-oil-price-heads-for-worst-monthly-drop-since-april-2025",
+"pub": "2026-11-30T05:52:32+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-30T06:14:05+00:00"
 },
 {
 "id": "fc7f9c93407f",
@@ -8037,6 +8097,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-30T05:45:07+00:00"
+},
+{
+"id": "0d2e39b4ff83",
+"t": "",
+"title": "Global Stocks Build on Best Week Since 2023",
+"url": "https://www.bloomberg.com/news/videos/2026-11-30/the-asia-trade-11-30-2026-video",
+"pub": "2026-11-30T05:24:42+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-30T06:14:05+00:00"
 },
 {
 "id": "e06f0c2c82e0",
@@ -10947,76 +11017,6 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-29T05:14:04+00:00"
-},
-{
-"id": "0c83e17e8b70",
-"t": "",
-"title": "Eason Technology Ltd (DXF.P) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBSOGQtdVV1MHlGdHhoWDB3MjVNaFdZMFNYNFA1d2tTWElBRkV6YjFRczk3Ym5uOGJnWUNBMkhNcF9tWURtMUpNZkI4NDNlc1pqbHB2Q1VOejBmRE1PNTlWa1BWUXUxdw?oc=5",
-"pub": "2026-11-29T03:25:42+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T09:14:12+00:00"
-},
-{
-"id": "609cee925e28",
-"t": "",
-"title": "O367AO.T - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBNbnhpNldPemZCM0F5Z2NZTFB5QVJQZUdrSGhfaFRTZXFDMy15SVh6M3k0VDAwU2NVQVo4MFFuZFZGSXdmVENQSDhyVk1sQVdlanRxWVQydThjM0ZXWVBmMUV1UjlHTmE4WEhkSVotd2p0Q1g0c25sVQ?oc=5",
-"pub": "2026-11-29T03:24:37+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T06:44:00+00:00"
-},
-{
-"id": "6e1f33dd71a0",
-"t": "",
-"title": "Xunlei Ltd (4XNy.SG) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE04UTNPcW1qaGlmb3pLQWlJd1BPUEo5OXgyblRCejFfTW1SRFIyYTNMcHVGbXYxUlNmZEVRa2dWZEpxX1dZcWJDOWt0ZkpkLThlbVNXeFVraGh4MnJHUnJaZkxUQXJtZlFFUFp3cURDTQ?oc=5",
-"pub": "2026-11-29T03:01:13+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T05:14:04+00:00"
-},
-{
-"id": "e62e2d2914ff",
-"t": "",
-"title": "Sprinklr, Inc. (9EI.F) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5BUjkwcFlfSmNLTUhtR28xcVVSUVBhRzlqelEtLWl5WE1lQjRaVFAtd0N4QkxKTlVjQlN1NkllWTRaU3dWdmIxUGdoOVROczZxcmhGOFY3MHBUM3I3SXVjZlVKRmI4TVhTblE?oc=5",
-"pub": "2026-11-29T03:00:00+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T13:44:31+00:00"
-},
-{
-"id": "5986d7ec3a2e",
-"t": "",
-"title": "008730ta.KS - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBqRmt4RjRpdGVOdncySGF0MjZzOUVVU29DWWI0YmFzSUhDSzRkcXEzOUx4QmdET2VjWFI5c0Y4QXBnYnZONmxSanQwOUs4MXhXT2RkVTBwYklPamFZLU5IZ0JEb1FnTHJBLTdIaE5pV2JmdnBBdEE1MndTS0hxd1k?oc=5",
-"pub": "2026-11-29T02:51:00+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T04:44:44+00:00"
-},
-{
-"id": "2d917dca3e5f",
-"t": "",
-"title": "406.MU - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPdi1wMm5rSXJIZWVvZW52TFdDN2o1d2FoOXFLZHFQNnRMX2ozU09zelNsQURHWW5IUTI1UDhXM3hxNXYyT3NiRC1fY2pyNWZBUEhlbjZoWlpyYzRGdFQwWmEzVEhQaHVJUFA5U2F6cTM3SXc2RVBPdVc2WnJFR3BrQQ?oc=5",
-"pub": "2026-11-29T02:50:52+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T13:44:31+00:00"
-},
-{
-"id": "27788c3cce21",
-"t": "",
-"title": "Cambricon Technologies Corp Ltd (688256.SS) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBSQTVMRTlIZ0Q0NnJ3WXVsRk8yaGgtQVJBWEt3RlJPZXdOUFBpRnJyOHdvcm5SYXVZNGQyenFOWmc0LXc0a1g3Z3V5Ri1kcFgwOVVST1ZzZ3RUSnFCMGFGbktB?oc=5",
-"pub": "2026-11-29T02:47:56+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T05:06:01+00:00"
 }
 ]
 }
