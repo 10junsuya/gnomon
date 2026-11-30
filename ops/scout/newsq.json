@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-30 13:44",
-"rot": 169,
+"updated_kst": "2026-11-30 14:14",
+"rot": 50,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -8,14 +8,44 @@
 "PR Newswire": "0건",
 "Business Wire": "0건",
 "CNBC": "63건",
-"Bloomberg": "26건",
+"Bloomberg": "27건",
 "WSJ": "60건",
-"Reuters": "87건",
+"Reuters": "95건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "36e2c3918210",
+"t": "AMZN",
+"title": "NFLX, AMZN, DIS, SKYD Stocks In Focus: UK Could Reportedly Make Netflix And Amazon Prime Subscribers Pay BBC License Fee",
+"url": "https://stocktwits.com/news-articles/markets/equity/nflx-amzn-dis-skyd-stocks-uk-bbc-license-fee-streaming-subscribers/cNR4TWWR9nw",
+"pub": "2026-11-30T04:44:44+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T05:14:25+00:00"
+},
+{
+"id": "ea77c1091c50",
+"t": "NVDA",
+"title": "Asian stocks extend rebound as AI recovery, Korean fund plans lift sentiment",
+"url": "https://finance.yahoo.com/markets/stocks/articles/asian-stocks-extend-rebound-ai-044145812.html",
+"pub": "2026-11-30T04:41:45+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T05:14:25+00:00"
+},
+{
+"id": "71feb03078da",
+"t": "NVDA",
+"title": "NVDA Stock: Cathie Wood Sees 25% Five-Year Returns, CEO Jensen Huang Faces Congress In High-Stakes AI Week",
+"url": "https://stocktwits.com/news-articles/markets/equity/nvda-stock-cathie-wood-sees-25-five-year-returns-ceo-jensen-huang-faces-congress-in-high-stakes-ai-week/cNR4TIsR9nv",
+"pub": "2026-11-30T04:37:24+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T05:14:25+00:00"
+},
 {
 "id": "18e22e8610d4",
 "t": "ON",
@@ -1757,6 +1787,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-29T14:44:48+00:00"
+},
+{
+"id": "597f48afe078",
+"t": "AAPL",
+"title": "The Diversification Dilemma: How the AI Trade Has Changed Investing",
+"url": "https://www.thedailyupside.com/advisor/investing-strategies/the-diversification-dilemma-how-the-ai-trade-has-changed-investing/",
+"pub": "2026-11-29T14:30:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T05:14:25+00:00"
 },
 {
 "id": "22340296168f",
@@ -7979,44 +8019,234 @@
 "seen": "2026-11-27T18:15:20+00:00"
 },
 {
-"id": "96630ca6a285",
-"t": "GOOGL",
-"title": "PLTR vs. ARM: Which AI-Tech Stock is Better Positioned Now?",
-"url": "https://finance.yahoo.com/technology/ai/articles/pltr-vs-arm-ai-tech-165200990.html",
-"pub": "2026-11-27T16:52:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T18:15:20+00:00"
+"id": "f16386092f37",
+"t": "",
+"title": "US tsunami warning system: tsunami advisory canceled for Aleutian Islands coastal areas",
+"url": "https://www.financialjuice.com/News/9872219/US-tsunami-warning-system-tsunami-advisory-canceled-for-Aleutian-Islands-coastal-areas.aspx?xy=rss",
+"pub": "2026-11-30T05:09:21+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T05:14:25+00:00"
 },
 {
-"id": "3acd3ad6a918",
-"t": "AMD",
-"title": "Dual AI Growth Catalysts Position Advanced Micro Devices (AMD) for Revenue Acceleration",
-"url": "https://finance.yahoo.com/technology/ai/articles/dual-ai-growth-catalysts-position-164930131.html",
-"pub": "2026-11-27T16:49:30+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T17:14:37+00:00"
+"id": "488c1c142195",
+"t": "",
+"title": "BoJ Governor Ueda: will consider stock price impact on financial conditions from a somewhat long-term view, also factor in other elements",
+"url": "https://www.financialjuice.com/News/9872218/BoJ-Governor-Ueda-will-consider-stock-price-impact-on-financial-conditions-from-a-somewhat-long-term-view-also-factor-in-other-elements.aspx?xy=rss",
+"pub": "2026-11-30T05:02:52+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T05:14:25+00:00"
 },
 {
-"id": "a165c9614e53",
-"t": "NVDA",
-"title": "Why Sandisk Investors Are Giving Thanks After Thanksgiving",
-"url": "https://www.fool.com/investing/2026/11/27/why-sandisk-investors-are-giving-thanks-after-thanksgiving/",
-"pub": "2026-11-27T16:48:39+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T17:14:37+00:00"
+"id": "0d1ad69cad10",
+"t": "",
+"title": "BoJ Governor Ueda: stock price fluctuations crucial for assessing financial conditions as they impact household spending, firms, and corporate fundraising",
+"url": "https://www.financialjuice.com/News/9872217/BoJ-Governor-Ueda-stock-price-fluctuations-crucial-for-assessing-financial-conditions-as-they-impact-household-spending-firms-and-corporate-fundraising.aspx?xy=rss",
+"pub": "2026-11-30T05:02:36+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T05:14:25+00:00"
 },
 {
-"id": "36b9a13f3929",
-"t": "MPC",
-"title": "Icahn Enterprises Warns It May Not Be Able to Refinance $1.4 Billion Due in May",
-"url": "https://247wallst.com/investing/2026/11/27/icahn-enterprises-warns-it-may-not-be-able-to-refinance-1-4-billion-due-in-may/",
-"pub": "2026-11-27T16:47:02+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T17:14:37+00:00"
+"id": "8e38bf462459",
+"t": "",
+"title": "RBI: to hold second overnight variable rate repo auction under LAF for 750 billion rupees",
+"url": "https://www.financialjuice.com/News/9872196/RBI-to-hold-second-overnight-variable-rate-repo-auction-under-LAF-for-750-billion-rupees.aspx?xy=rss",
+"pub": "2026-11-30T05:00:13+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T05:14:25+00:00"
+},
+{
+"id": "9e39ee437962",
+"t": "",
+"title": "Puig Splashes Cash in Fresh Deal to Buy Parfums de Marly Owner",
+"url": "https://www.bloomberg.com/news/articles/2026-11-30/puig-splashes-cash-in-fresh-deal-to-buy-parfums-de-marly-owner",
+"pub": "2026-11-30T05:00:00+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-30T05:14:25+00:00"
+},
+{
+"id": "252dbe6efcce",
+"t": "",
+"title": "BoJ governor Ueda: next year's wage talks likely to lead to increases similar to this year",
+"url": "https://www.financialjuice.com/News/9872195/BoJ-governor-Ueda-next-years-wage-talks-likely-to-lead-to-increases-similar-to-this-year.aspx?xy=rss",
+"pub": "2026-11-30T04:59:37+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T05:14:25+00:00"
+},
+{
+"id": "c487c5a7d0db",
+"t": "",
+"title": "BoJ governor Ueda: sharp drop in fund demand as rates rise suggests tightening financial conditions",
+"url": "https://www.financialjuice.com/News/9872194/BoJ-governor-Ueda-sharp-drop-in-fund-demand-as-rates-rise-suggests-tightening-financial-conditions.aspx?xy=rss",
+"pub": "2026-11-30T04:58:19+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T05:14:25+00:00"
+},
+{
+"id": "720c6a2a8381",
+"t": "",
+"title": "BoJ Governor Ueda: immediate risk of core inflation, inflation expectations rising sharply not high",
+"url": "https://www.financialjuice.com/News/9872193/BoJ-Governor-Ueda-immediate-risk-of-core-inflation-inflation-expectations-rising-sharply-not-high.aspx?xy=rss",
+"pub": "2026-11-30T04:57:16+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T05:14:25+00:00"
+},
+{
+"id": "7ecde52c602c",
+"t": "",
+"title": "BoJ Governor Ueda: headline consumer inflation likely to keep rising, potentially impacting underlying inflation and inflation expectations",
+"url": "https://www.financialjuice.com/News/9872192/BoJ-Governor-Ueda-headline-consumer-inflation-likely-to-keep-rising-potentially-impacting-underlying-inflation-and-inflation-expectations.aspx?xy=rss",
+"pub": "2026-11-30T04:55:28+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T05:14:25+00:00"
+},
+{
+"id": "53aa95be9917",
+"t": "",
+"title": "Indonesia's October trade surplus likely shrank to $2 billion - Reuters poll - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOd2VaTzhTTExXTTlJUTVuMFhYQVlaVTFubEdoV3RPdTlod0x4WFg5eXNCYzZ0TFc4M0dJdVFWc1FNWmJ2a0FHWjFEdXUyY2JfVEM0T3dkenRpMmVHbEhtVGt2bFRseWxpaHZzdGc1dlMyX19PazY2SHViOWVtblNCMzRWeEx3aWU4M1FiQWFEM3JuSTRWWFpsUW9LSTMxM0RaWEpLczJzWWo?oc=5",
+"pub": "2026-11-30T04:55:00+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-30T05:14:25+00:00"
+},
+{
+"id": "c025f48f5ed3",
+"t": "",
+"title": "China LNG Imports Set to Slide in November as High Prices Bite",
+"url": "https://www.bloomberg.com/news/articles/2026-11-30/china-lng-imports-set-to-slide-in-november-as-high-prices-bite",
+"pub": "2026-11-30T04:54:42+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-30T05:14:25+00:00"
+},
+{
+"id": "4a9a5f2599ee",
+"t": "",
+"title": "BoJ Governor Ueda: we cannot ease vigilance against rising price risks",
+"url": "https://www.financialjuice.com/News/9872191/BoJ-Governor-Ueda-we-cannot-ease-vigilance-against-rising-price-risks.aspx?xy=rss",
+"pub": "2026-11-30T04:53:55+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T05:14:25+00:00"
+},
+{
+"id": "493c7dd139a7",
+"t": "",
+"title": "BoJ Governor Ueda: data since previous meeting in October show inflation roughly in line with forecast",
+"url": "https://www.financialjuice.com/News/9872190/BoJ-Governor-Ueda-data-since-previous-meeting-in-October-show-inflation-roughly-in-line-with-forecast.aspx?xy=rss",
+"pub": "2026-11-30T04:53:48+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T05:14:25+00:00"
+},
+{
+"id": "88a6d513ebcc",
+"t": "",
+"title": "BoJ Governor Ueda: some companies depend on external financing for all capex, may face difficulties securing funds as we monitor how widespread these actions could be",
+"url": "https://www.financialjuice.com/News/9872189/BoJ-Governor-Ueda-some-companies-depend-on-external-financing-for-all-capex-may-face-difficulties-securing-funds-as-we-monitor-how-widespread-these-actions-could-be.aspx?xy=rss",
+"pub": "2026-11-30T04:51:22+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T05:14:25+00:00"
+},
+{
+"id": "48e88712cac8",
+"t": "",
+"title": "BoJ Governor Ueda: we will assess how far policy rate is from neutral by monitoring survey results and data",
+"url": "https://www.financialjuice.com/News/9872188/BoJ-Governor-Ueda-we-will-assess-how-far-policy-rate-is-from-neutral-by-monitoring-survey-results-and-data.aspx?xy=rss",
+"pub": "2026-11-30T04:50:44+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T05:14:25+00:00"
+},
+{
+"id": "c38be87a2346",
+"t": "",
+"title": "Solar’s Long Boom Faces a Reckoning as Chinese Growth Craters",
+"url": "https://www.bloomberg.com/news/articles/2026-11-30/solar-s-long-boom-faces-a-reckoning-as-chinese-growth-craters",
+"pub": "2026-11-30T04:50:32+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-30T05:14:25+00:00"
+},
+{
+"id": "9ba173e0b896",
+"t": "",
+"title": "BoJ governor Ueda: reviewing multiple data to assess impact of past rate increases on economy including surveys of smaller companies",
+"url": "https://www.financialjuice.com/News/9872187/BoJ-governor-Ueda-reviewing-multiple-data-to-assess-impact-of-past-rate-increases-on-economy-including-surveys-of-smaller-companies.aspx?xy=rss",
+"pub": "2026-11-30T04:50:25+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T05:14:25+00:00"
+},
+{
+"id": "ed776b644503",
+"t": "",
+"title": "BoJ Governor Ueda: we are communicating closely through various channels on future rate hikes",
+"url": "https://www.financialjuice.com/News/9872186/BoJ-Governor-Ueda-we-are-communicating-closely-through-various-channels-on-future-rate-hikes.aspx?xy=rss",
+"pub": "2026-11-30T04:48:26+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T05:14:25+00:00"
+},
+{
+"id": "d3b3ce80fe60",
+"t": "",
+"title": "Oj Gov Ueda: he didn't intend to signal anything specific when questioned if his speech hinted at chance of December rate increase",
+"url": "https://www.financialjuice.com/News/9872185/Oj-Gov-Ueda-he-didnt-intend-to-signal-anything-specific-when-questioned-if-his-speech-hinted-at-chance-of-December-rate-increase.aspx?xy=rss",
+"pub": "2026-11-30T04:46:50+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T05:14:25+00:00"
+},
+{
+"id": "e99daf7e6e92",
+"t": "",
+"title": "Russia hits power substations in Sumy and Rivne region in Ukraine: Russian newswires",
+"url": "https://www.financialjuice.com/News/9872184/Russia-hits-power-substations-in-Sumy-and-Rivne-region-in-Ukraine-Russian-newswires.aspx?xy=rss",
+"pub": "2026-11-30T04:46:50+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T05:14:25+00:00"
+},
+{
+"id": "78eab5e00672",
+"t": "",
+"title": "Russia hit cargo vessel in Black Sea used for dual use in Ukraine: Russian defence ministry",
+"url": "https://www.financialjuice.com/News/9872176/Russia-hit-cargo-vessel-in-Black-Sea-used-for-dual-use-in-Ukraine-Russian-defence-ministry.aspx?xy=rss",
+"pub": "2026-11-30T04:45:54+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T05:14:25+00:00"
+},
+{
+"id": "9550d5beb795",
+"t": "",
+"title": "BoJ Governor Ueda: Corporate earnings around AI remain robust in Japan",
+"url": "https://www.financialjuice.com/News/9872175/BoJ-Governor-Ueda-Corporate-earnings-around-AI-remain-robust-in-Japan.aspx?xy=rss",
+"pub": "2026-11-30T04:45:52+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T05:14:25+00:00"
+},
+{
+"id": "1074f7ebd06e",
+"t": "",
+"title": "BoJ Governor Ueda: Annual demand remains very strong, this trend continues in November",
+"url": "https://www.financialjuice.com/News/9872174/BoJ-Governor-Ueda-Annual-demand-remains-very-strong-this-trend-continues-in-November.aspx?xy=rss",
+"pub": "2026-11-30T04:45:41+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T05:14:25+00:00"
 },
 {
 "id": "8b03a9dc1c0e",
@@ -8047,6 +8277,16 @@
 "src": "WSJ",
 "kind": "market",
 "seen": "2026-11-30T04:44:16+00:00"
+},
+{
+"id": "9d2bc07b49ae",
+"t": "",
+"title": "Indonesia’s Prabowo Says Former Police Chief Wanted to Kill Him",
+"url": "https://www.bloomberg.com/news/articles/2026-11-30/indonesia-s-prabowo-says-former-police-chief-wanted-to-kill-him",
+"pub": "2026-11-30T04:32:38+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-30T05:14:25+00:00"
 },
 {
 "id": "284cb93dc502",
@@ -8419,6 +8659,16 @@
 "seen": "2026-11-30T02:14:06+00:00"
 },
 {
+"id": "63ed42a56c1c",
+"t": "",
+"title": "DQEN_bv.NS - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1Fal9FVnNsbGNORmt3UC12bmV6SGN6Z1dSQ1I2UTVxTVlxSlVQSC12cThnRkVpNUk2RzJzWFhBbzBmRzNQWXhIbWNMbGRXTmtvSEhZTXM1Rk5BUzlVdFBUbXJtYUNPWE1WbG1YeUswYndBVE9GamlyQ0I1NkE?oc=5",
+"pub": "2026-11-30T01:46:48+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-30T05:14:25+00:00"
+},
+{
 "id": "ed455a484029",
 "t": "",
 "title": "Small Mutual Funds Outshine in India With Winning Niche Bets",
@@ -8627,6 +8877,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-30T04:44:16+00:00"
+},
+{
+"id": "11d3e83dc1d2",
+"t": "",
+"title": "MYL4715OO008.TXEA - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNRk5WMDVZTU1pUlBTWk9IN3p4aFc4dzJDZzRwbUswOFg3Q21Ka1dCMHNhenRZY01tRWRhTnZJdkd1aHV2bjl2LUxtMDRFUFFQaFR3eHhxb0NjamhWUXBFcDZfMy10VTVlTGlwTE9oZmtCYXJMX0RNVmV6YlNiMlJfOFRNUnhaNnVOeEdHSGctTVYtM00?oc=5",
+"pub": "2026-11-30T01:19:34+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-30T05:14:25+00:00"
 },
 {
 "id": "bd2d63946588",
@@ -9497,6 +9757,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-29T17:14:04+00:00"
+},
+{
+"id": "fd68dfc8936a",
+"t": "",
+"title": "SBSd.BS - Reuters",
+"url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOd1BLYk11WGV4blVBQzgyREpDc0RuSFJWME4wYTA3VElQR25Ld3JEdTByZmpNc3Fjemk2c19sM0toclNSTm1iNk5KZnB6MFJjZ3E1QVpScEdfd2Nxc3hBcmk0MVhSQWcwOFBoSkd4YVM1eTR0QmZMdm5JLU01T3JHb0s1VQ?oc=5",
+"pub": "2026-11-29T13:54:49+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-30T05:14:25+00:00"
 },
 {
 "id": "3829753bc82f",
@@ -10747,276 +11017,6 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-29T04:13:55+00:00"
-},
-{
-"id": "316b83f69b8a",
-"t": "",
-"title": "Beonic Ltd (SFIIF.PK) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1iWmxkMU1hbV9JdlYxSzZBTVB3VUhaT013TXpGbHVzb3FWenh6YnpyV0o1WV92TFVLRjlkZWowVm0wRU5IRGV5bUkycGR5OUhtMFpEWlVnYjBZVEItX3FTVFBVb2txME9EUy1VSFp3?oc=5",
-"pub": "2026-11-29T01:22:04+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T04:44:44+00:00"
-},
-{
-"id": "b22c075b5d23",
-"t": "",
-"title": "069540.KQ - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQR29OUjI0U2lwUXRPUlZTV19hRVFUT3ZzdkFTd3dwdWF5c2pReTFmYmNiSTN4Q2ZJcHBFTHZtWHRJdWhQMTNtdGNGWWc3cnhJVG5uaDBpSk5INERZV2xhOUtLNTFhcXFtVmVFdUR0clU2eEJ1QmRQa0VwajRPNWhkUUNkX2d3Yk83QzhqeHFHejNaTjA?oc=5",
-"pub": "2026-11-29T01:21:16+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T09:14:12+00:00"
-},
-{
-"id": "eba9a9b6e764",
-"t": "",
-"title": "192A.ODX - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxORS02MGtydFNmaUl4VV9jUE5ZOWJ1aG5BM2hTWm9KRG5iY055ZjdLSzZvaXFwYUtBWnhBQktuMmxHX3ZvakktM3BvY040c21nREp4WWZYOHJVQ3lGVFhsR1lsaDRJS3E1WC1jV09vVXdUYXByaXVtWTNmd3RncEJ1aDNvYw?oc=5",
-"pub": "2026-11-29T01:07:31+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T06:08:05+00:00"
-},
-{
-"id": "73d86fad5a12",
-"t": "",
-"title": "Options Show Skepticism in World’s Best Stock Market This Month",
-"url": "https://www.bloomberg.com/news/articles/2026-11-29/options-show-skepticism-in-world-s-best-stock-market-this-month",
-"pub": "2026-11-29T01:00:00+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-29T01:14:51+00:00"
-},
-{
-"id": "eefef194f1f9",
-"t": "",
-"title": "AAL.N - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE52ZkRqMGxUR1pfVTFLek5GX25kWWRkWEZKSVZOTnp6WDBBYURwTm5XVWdTS1pSSWZBTUEwLUQ4QjducmR5b0tiZ3hkUktiVjREZTZzYVYteFVyNHc3am1oeXFUenhGSDE1UkMyeQ?oc=5",
-"pub": "2026-11-29T00:59:01+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T13:44:31+00:00"
-},
-{
-"id": "d441450c7f8b",
-"t": "",
-"title": "Quantgate Systems Inc (QGSI.PK) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1JSDNzaURHNW42RjBnNXdNYklMZUxFS2R5b19nOUJ0azhZZ3ZDMmxPSUZCNDRzUHdNd1FHUnBtZ0RRZUNfV3R0WWs3VktLYmNQWkE3c2Y4S1BKVTFlOVQ4bnViUzhIcGhETlI3Rw?oc=5",
-"pub": "2026-11-29T00:58:51+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T09:14:12+00:00"
-},
-{
-"id": "35fce6508874",
-"t": "",
-"title": "BioEnergy Development Inc (CNER.PK) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE51V3BpSTJUOUVDdE5HOWZoRzFXYXI1TXo5Ul9IX1hTa0J6d0NKY2VKM0Q2amZlQS1ZWW13RTRBeXFzbVRvaHFITWcyY3dTOFZVa2JVbzg1eG9DTi0zX01yNTYzaGFoQWNFTXdIaw?oc=5",
-"pub": "2026-11-29T00:55:38+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T16:14:39+00:00"
-},
-{
-"id": "d4ad8e09c673",
-"t": "",
-"title": "NSHKF.PK - Reuters",
-"url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPSERQcVRRd25ZSzFvV0xTZjJCMkhjVmJIcmpoVDROVDd0QndCSU04LWR0bnkzMVYtal9yMWNvX25PTHlfejljd3hkLWhzcC10UUhlSkx5dG9lU2N2dnZmWFk4MkZRNW5wemNBOFhHMVkyaFhvVG1BalZacjl2NDNYUkwwS09LUzdyUFozMjFJMWZpUQ?oc=5",
-"pub": "2026-11-29T00:49:30+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T09:14:12+00:00"
-},
-{
-"id": "d6d451e177bb",
-"t": "",
-"title": "Fortis Inc (FTS_pi.TO) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1tNGV1QzFYM05BZEdtWTZXQkgxNDIzMXNFa1JQc0x0bHdhckMzQm4wMnM4VzFibGswMVA1MEdlcDFrbXhUZEhvZVZTbXU3Q0pIbEtMNk9fRjFMX3hWYVhXYnZYWklyYmduT2ZickF5TQ?oc=5",
-"pub": "2026-11-29T00:26:30+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T12:14:36+00:00"
-},
-{
-"id": "4834703cfdab",
-"t": "",
-"title": "AEGSta.NS - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNVldxSlF5TUs3cjZDQTJpVmc0aVJHY2QxUEJHMmotaUxtZ3I3ZTlLN0NyRzR3anp6VlFwYkNYSEVhTjdlSjVTUUMwNjd2OGlDcGFDN0NhenJyaHhvUmR1QWwybWk4Mld5LXpIY0lqMmVHVnZPWjhEZFdHLXVCX1ZDbm1NUTUtb0FX?oc=5",
-"pub": "2026-11-29T00:26:03+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T05:14:04+00:00"
-},
-{
-"id": "61e1fbb3169b",
-"t": "",
-"title": "Satria Antaran Prima Tbk PT (SAPX.JK) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5kOFRmdUNVWmljNlVqdHBCNHUtaFpjNmlYNm16aXhkNzdIZGRTWUdadmdDUFVmZVBnaXRpR0ZGRlNaUXFUclo4dVpUM1N2bDFyOVhZWkJSeGVTeFk0YWhkbGgtUHpENU54QmVPMg?oc=5",
-"pub": "2026-11-29T00:18:42+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T06:44:00+00:00"
-},
-{
-"id": "3aec32d3c102",
-"t": "",
-"title": "Saudi-led coalition: intercepts and destroys ballistic missile launched by Yemen's Houthis toward Riyadh",
-"url": "https://www.financialjuice.com/News/9871544/Saudi-led-coalition-intercepts-and-destroys-ballistic-missile-launched-by-Yemens-Houthis-toward-Riyadh.aspx?xy=rss",
-"pub": "2026-11-29T00:09:50+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-29T00:14:17+00:00"
-},
-{
-"id": "da86c464833d",
-"t": "",
-"title": "Korean Stocks’ 116% Run Gives Way to a Bust With Few Parallels",
-"url": "https://www.bloomberg.com/news/articles/2026-11-29/korean-stocks-116-run-gives-way-to-a-bust-with-few-parallels",
-"pub": "2026-11-29T00:00:00+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-29T00:14:17+00:00"
-},
-{
-"id": "8ae028798bf9",
-"t": "",
-"title": "MNMDl.TRU - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9aOFA1Mnl0ZE1nQlZqcnhDemhHS2x0aHNjTzh2TG5HTHI0ZmlJOElrblBHQ2FlaHhVNUlQb3NYZ3pfanM1V2pzcHppYU5sdURJOXI2amd5X2c4ZHFHU09qNmRHdF95YmVRUWxGSGFfSndKSkpaTG1aSG0tRV8?oc=5",
-"pub": "2026-11-28T23:58:30+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T02:44:39+00:00"
-},
-{
-"id": "be6cd27e5f50",
-"t": "",
-"title": "Yonex Co Ltd (7906.T) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNWjlndDFPRmtnT3ZGMXZmdjg0aV9kQVdrVm5zazQ4QUhfbEtXb2JQQWFMUzVYU2tFSHd4OHBCZk82bGJQSjZQODFwSlI0VVBmYnhDYmM5TWp0T2lmOUZCTl9oa0dabzN2M3pTcy04OFNVYk9yRllzb1poQ0tkTUVrRnA2eE03LWM5SXhTeXBPUmVqX0xEMERTYU1TQ0N6Zw?oc=5",
-"pub": "2026-11-28T23:56:08+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T07:14:37+00:00"
-},
-{
-"id": "0905adf018d0",
-"t": "",
-"title": "JP3890400009.TRE - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNcDRuQjhMWjg1UjJXZFpPVXB2U3hBb1R6WjlnMk5UZE41LUdxeElLMV9XSXlyNEgwRURkOXo4aFlTbTctQ2Z5UnplZlUyVW51T3FqNk5vLW9pbnVpQUlKRWVkeC16OVhrZ25qTGlBclpZb1dvS2R1b29MdUhWUThQZWV0UlkzRGc?oc=5",
-"pub": "2026-11-28T23:53:17+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T03:44:22+00:00"
-},
-{
-"id": "230fa03c3dd7",
-"t": "",
-"title": "JGSN.M3 - Reuters",
-"url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNSmtYS2tMS1ZTX1ZFQmtERnh6dmlUQ2FBZU9ORHZCRjlndUtlb282S0ZfcVZiNmE3WDBTM0JSY2NGRTFsQUZIbG9qcDFNNmNDZmwzem04UHZuTlpBQkxUTUwzdFRzaWRqMy1XRXljYms5TFZuVm0tbmk1ajVxdmtSbGJwbzdrZw?oc=5",
-"pub": "2026-11-28T23:51:18+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T03:44:22+00:00"
-},
-{
-"id": "97ca7c25c631",
-"t": "",
-"title": "Energy Focus Inc (EFOI.OQ) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5nWW94YXFqWUYzaUl0UlFreDRMWGJWSmNZczY3OTdITnJ6T0R1MFhMVk1IRjh4dmNXVlBFMUpNUFZacFF4bXJ5dWVNOXotWmpQWlJWMGpfMDhSTFcwRkFSbHdZOFR1THlaZWFtUA?oc=5",
-"pub": "2026-11-28T23:50:49+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T03:57:26+00:00"
-},
-{
-"id": "9963d466c635",
-"t": "",
-"title": "Saudi civil defense issues warning over potential risk in Riyadh city - post on X",
-"url": "https://www.financialjuice.com/News/9871540/Saudi-civil-defense-issues-warning-over-potential-risk-in-Riyadh-city---post-on-X.aspx?xy=rss",
-"pub": "2026-11-28T23:41:14+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-28T23:44:39+00:00"
-},
-{
-"id": "82f6427a553c",
-"t": "",
-"title": "Brazil’s Police Arrest Banker With Ties to Banco Master Case",
-"url": "https://www.bloomberg.com/news/articles/2026-11-28/brazil-s-police-arrests-banker-with-ties-to-banco-master-case",
-"pub": "2026-11-28T23:40:22+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-29T00:14:17+00:00"
-},
-{
-"id": "b9cba82b97c4",
-"t": "",
-"title": "Saudi-led coalition: destroyed ballistic missile launcher in Yemen’s Saada used by Houthis to attack Jazan",
-"url": "https://www.financialjuice.com/News/9871539/Saudi-led-coalition-destroyed-ballistic-missile-launcher-in-Yemens-Saada-used-by-Houthis-to-attack-Jazan.aspx?xy=rss",
-"pub": "2026-11-28T23:37:00+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-28T23:44:39+00:00"
-},
-{
-"id": "59cc77fb8b62",
-"t": "",
-"title": "Boe Varitronix Ltd (VTXG.SG) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5mbHkzdU1aMVMwcVlsbk5UaU9rdnlQeW5WRVd2NDBZTHdyMzJfQXlJRnFhcVlzVmtJT0tEUEpweWdnaGF6dHQ5anhIVWpCMXRsbzVINjM2S1Ywcm9heGJZ?oc=5",
-"pub": "2026-11-28T23:29:38+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T12:14:36+00:00"
-},
-{
-"id": "0826975b6515",
-"t": "",
-"title": "GOBL.BO - Reuters",
-"url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOOEVpX01tTVFoZ3NZWjVic0FDYUEzb243NDRLeUFSb0wySHRVRUx6ckVWT0pUUUVrUWRnWHZXTU1RaHgzS3JvelEtLTJWWllMU21KYS11XzdaS25xdUZuOHlTRjQ3N1JaaVRCUFR5a0ZxMlVtdkJ4MHl4eFdNZ3dqMWtZMGlFZw?oc=5",
-"pub": "2026-11-28T23:29:01+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T09:27:53+00:00"
-},
-{
-"id": "26d6f56df065",
-"t": "",
-"title": "GZFKF.PK%5EH09 - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQcG55cXlQeXlLX1ZIdjcwTVRxV3prSGZKYl9qdk5yNWowdUVMaWY4M3c3Q0pwRk9jaFliWVVndEJ0cUhNeDlad2hGZGFzOWpNdVNxTG85QWJjV1lBaVdYVTNtM2ZrSExyNmtGRTEtaU05QURmTTMzX3VsVGJkRmdKbg?oc=5",
-"pub": "2026-11-28T23:27:42+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T05:06:01+00:00"
-},
-{
-"id": "40f6a6b68093",
-"t": "",
-"title": "Saudi-led coalition: falling shrapnel from interception causes no civilian injuries",
-"url": "https://www.financialjuice.com/News/9871532/Saudi-led-coalition-falling-shrapnel-from-interception-causes-no-civilian-injuries.aspx?xy=rss",
-"pub": "2026-11-28T23:23:42+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-28T23:44:39+00:00"
-},
-{
-"id": "08085af1b48a",
-"t": "",
-"title": "Saudi-led coalition: intercepts and destroys two ballistic missiles launched by Yemen's Houthis toward eastern province",
-"url": "https://www.financialjuice.com/News/9871531/Saudi-led-coalition-intercepts-and-destroys-two-ballistic-missiles-launched-by-Yemens-Houthis-toward-eastern-province.aspx?xy=rss",
-"pub": "2026-11-28T23:22:10+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-28T23:44:39+00:00"
-},
-{
-"id": "973704e46e7c",
-"t": "",
-"title": "5858.JNX - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1qdFJUeHh1aXJkS05UNWROS2x4LWRMcUo2a2thMkhrZ2Z3bDZETjhxTlRoV2lsaFl3eTZHU0xPWkplbExsb2x6NURYWFc1bGpkc2ZCWlBEbDVuX1haVXVHMENyQUJ6Y2ZxV3Iw?oc=5",
-"pub": "2026-11-28T23:21:56+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T03:14:13+00:00"
 }
 ]
 }
