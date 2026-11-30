@@ -6255,3 +6255,22 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
 - 앱 다시 게시: 성공 — 버전 384 (live 와 비교해 다른 곳은 데이터 블록뿐이라 저장소 최신으로 올림).
+
+### W-20261130-1743-1 · 반영 · NOK: 네덜란드 유틸리티 커넥트와 450MHz LTE-M 전용망 장기 계약
+- 시각: 2026-11-30 17:5x KST
+- 내용: 노키아가 미국 동부 11/30 03:00(한국 17:00) 보도자료로, 네덜란드 전력망 회사 알리안더·스테딘의 합작사 유틸리티 커넥트와 450MHz 대역에 새 LTE-M 전용망(스마트 계량기·전력망 제어용)을 짓는 장기 계약을 밝혔어요. 처음 기지국 200곳 넘게, 기기 600만 대에서 1,000만 대까지 늘릴 수 있음. 금액·기간 공개 없음. news.NOK 맨 앞에 넣음. 제품 칸·Aleph 지도는 안 고침(상대 회사가 지도 co 에 없음).
+- 출처: [노키아 보도자료 (GlobeNewswire)](https://www.globenewswire.com/news-release/2026/11/30/3411669/0/en/nokia-and-utility-connect-agree-multi-year-deal-to-modernize-the-netherlands-critical-networks-on-450-mhz-band.html) · [Inderes](https://www.inderes.fi/en/releases/nokia-and-utility-connect-agree-multi-year-deal-to-modernize-the-netherlands-critical-networks-on-450-mhz-band) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261130-1743-2 · 반영 · SKHY: 매일경제 "미국 첫 D램 공장 12월 착공 추진"
+- 시각: 2026-11-30 17:5x KST
+- 내용: 매일경제가 SK하이닉스가 미국 첫 D램 공장 건설을 12월에 시작하려 한다고 보도했어요(영문 매체 인용으로 확인, 매일경제 원문 링크는 검색으로 못 찾음). 금액·위치는 기사에 확정 없음(오하이오 뉴올버니 인텔 부지 활용 검토는 9월 로이터 보도로 소개됨). 회사 발표 없음 → '보도'. 11/27 공시는 솔리다임 미국 낸드 투자 '결정된 바 없음'으로 별개 건. news.SKHY 맨 앞에 넣음. 제품 칸「반도체 공장」·Aleph 지도는 회사 발표 전이라 안 고침.
+- 출처: [Business Upturn (매일경제 인용)](https://businessupturn.com/usa/money/us-markets/sk-hynix-targets-december-construction-start-for-first-us-dram-fab-maeil-reports/) · [Newsquawk 제목](https://www.newsquawk.com/headlines/sk-hynix-000660-ks-is-reportedly-seeking-to-begin-construction-of-a-us-dram-fabrication-plant-in-december-maeil-reports) · 공식 여부: 보도
+- 확신도: 중간
+
+### W-20261130-1743-3 · 알림 · 이번 차례
+- 시각: 2026-11-30 17:5x KST
+- 내용: Scout 실행(gh, 17:44, 성공) 뒤 새 항목 16건(news 7·market 9) 모두 처리. 반영 2건(위, NOK·SKHY — SKHY 는 market 의 FinancialJuice '매일경제' 제목에서 찾음). 건너뜀: 스톡트윗(야후) 'MU·SNDK·SKHY 밤사이 상승 — AI가 내년 D램 웨이퍼 1/3 쓸 수도'(애널리스트 전망·주가 정리) · 'SKHY 왜 6% 올랐나'(주가 정리) · '도이체방크, 팰컨9 전환에 위성 발 묶일 수도 — RKLB·FLY'(애널리스트 의견), 모틀리풀(야후) '앤트로픽 상장가 아래에서 살까'(의견), 야후 '아마존 트레이니엄 vs 쿠다'(비교 해설) · 'SK하이닉스 서울 9% 상승'(주가 정리). market 8건(WSJ 유가, 로이터 유럽 증시·종목 페이지 4건, 블룸버그 중국 ETF 자금 흐름 자료 중단·라인메탈 F-35 동체(앱 종목 밖))은 07·19시대 실행이 아니라 done 에만 넣음.
+- 미국 지표: 미국 동부 11-30(월) 03:4x, 발표 없음(다음: claims 12-03·nfp 12-04) — 매크로 수집 안 돌림, 분석 모두 최신. 나에게 온 요청(RULES 0-3): 24시간 안 새 요청 없음. Aleph 지도: 고칠 것 없음. done 3000개(대기 목록에 없는 오래된 id 부터 자름, indent=1 유지, JSON 읽기 확인).
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
