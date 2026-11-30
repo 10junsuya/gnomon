@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-30 13:14",
-"rot": 109,
+"updated_kst": "2026-11-30 13:44",
+"rot": 169,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,32 @@
 "CNBC": "63건",
 "Bloomberg": "26건",
 "WSJ": "60건",
-"Reuters": "28건",
+"Reuters": "87건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "18e22e8610d4",
+"t": "ON",
+"title": "onsemi Secures Design Win with Nidec Mobility for Hybrid-Vehicle Power Systems",
+"url": "https://finance.yahoo.com/technology/articles/onsemi-secures-design-win-nidec-043000625.html",
+"pub": "2026-11-30T04:30:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T04:44:16+00:00"
+},
+{
+"id": "ec1b2ede2716",
+"t": "ON",
+"title": "onsemi, Toyota Industries Corp. Agree to Collaborate on Electric Compressors for xEVs",
+"url": "https://finance.yahoo.com/technology/articles/onsemi-toyota-industries-corp-agree-043000666.html",
+"pub": "2026-11-30T04:30:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T04:44:16+00:00"
+},
 {
 "id": "a91eb15ccc6e",
 "t": "NVDA",
@@ -35,6 +55,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-30T03:56:29+00:00"
+},
+{
+"id": "e3e646dd56aa",
+"t": "SPCX",
+"title": "‘How to Become a Trillionaire’: Adam Schiff Mocks Elon Musk Over Pentagon Deals As Trump Weighs In On Iran Starlink Claims",
+"url": "https://finance.yahoo.com/technology/articles/become-trillionaire-adam-schiff-mocks-034036686.html",
+"pub": "2026-11-30T03:40:36+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T04:44:16+00:00"
 },
 {
 "id": "68bf7c447401",
@@ -7989,34 +8019,124 @@
 "seen": "2026-11-27T17:14:37+00:00"
 },
 {
-"id": "dcab88ccff7b",
-"t": "ASML",
-"title": "AMD vs. ASML: As Wall Street Questions the AI Boom, Which Chip Stock Wins in 2027?",
-"url": "https://www.fool.com/coverage/better-buy/2026/11/27/amd-vs-asml-as-wall-street-questions-the-ai-boom-which-chip-stock-wins-in-2027/",
-"pub": "2026-11-27T16:46:59+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T17:14:37+00:00"
+"id": "8b03a9dc1c0e",
+"t": "",
+"title": "BoJ Governor Ueda: despite stock price drop, we increased rates in June and September",
+"url": "https://www.financialjuice.com/News/9872170/BoJ-Governor-Ueda-despite-stock-price-drop-we-increased-rates-in-June-and-September.aspx?xy=rss",
+"pub": "2026-11-30T04:44:21+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T04:44:16+00:00"
 },
 {
-"id": "c5763ca0fbf4",
-"t": "AVGO",
-"title": "Skyworks (SWKS) Stock Is Up 6.5% Today Along With Chip Rally",
-"url": "https://finance.yahoo.com/markets/stocks/articles/skyworks-swks-stock-6-5-164537166.html",
-"pub": "2026-11-27T16:45:37+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T17:14:37+00:00"
+"id": "f0fe0f6519e9",
+"t": "",
+"title": "BoJ Governor Ueda: true stock prices have declined recently but over the long term, Japanese stocks have risen compared with US and European shares",
+"url": "https://www.financialjuice.com/News/9872169/BoJ-Governor-Ueda-true-stock-prices-have-declined-recently-but-over-the-long-term-Japanese-stocks-have-risen-compared-with-US-and-European-shares.aspx?xy=rss",
+"pub": "2026-11-30T04:42:15+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T04:44:16+00:00"
 },
 {
-"id": "67b7752803d5",
-"t": "VTRS",
-"title": "Mentari Therapeutics (MTRI) Stock Is Up 11.2% Today Without Company News",
-"url": "https://finance.yahoo.com/markets/stocks/articles/mentari-therapeutics-mtri-stock-11-164526890.html",
-"pub": "2026-11-27T16:45:26+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T17:14:37+00:00"
+"id": "7b2a1d2d98e9",
+"t": "",
+"title": "South Korea Initiates Multibillion-Dollar Capital Call to Stabilize Markets",
+"url": "https://www.wsj.com/finance/stocks/south-korea-initiates-multibillion-dollar-capital-call-to-stabilize-markets-afda5f4b",
+"pub": "2026-11-30T04:35:00+00:00",
+"src": "WSJ",
+"kind": "market",
+"seen": "2026-11-30T04:44:16+00:00"
+},
+{
+"id": "284cb93dc502",
+"t": "",
+"title": "Wheat Gains as Fresh Attacks in Black Sea Raise Shipping Risks",
+"url": "https://www.bloomberg.com/news/articles/2026-11-30/wheat-gains-as-fresh-attacks-in-black-sea-raise-shipping-risks",
+"pub": "2026-11-30T04:31:42+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-30T04:44:16+00:00"
+},
+{
+"id": "1fd02fd01ed1",
+"t": "",
+"title": "Japan October crude oil imports rise 4.4% year on year: meti",
+"url": "https://www.financialjuice.com/News/9872160/Japan-October-crude-oil-imports-rise-44-year-on-year-meti.aspx?xy=rss",
+"pub": "2026-11-30T04:30:08+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T04:44:16+00:00"
+},
+{
+"id": "6eb9c05f843f",
+"t": "",
+"title": "Japan Oct gasoline sales fall 2.4% yr/yr: Meti",
+"url": "https://www.financialjuice.com/News/9872159/Japan-Oct-gasoline-sales-fall-24-yryr-Meti.aspx?xy=rss",
+"pub": "2026-11-30T04:30:08+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T04:44:16+00:00"
+},
+{
+"id": "760735be6e7b",
+"t": "",
+"title": "Japan oct kerosene sales fall 10.1% yr/yr: meti",
+"url": "https://www.financialjuice.com/News/9872158/Japan-oct-kerosene-sales-fall-101-yryr-meti.aspx?xy=rss",
+"pub": "2026-11-30T04:30:08+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T04:44:16+00:00"
+},
+{
+"id": "ee976f862145",
+"t": "",
+"title": "Japan October total oil product sales fall 1.5% yr/yr: METI",
+"url": "https://www.financialjuice.com/News/9872157/Japan-October-total-oil-product-sales-fall-15-yryr-METI.aspx?xy=rss",
+"pub": "2026-11-30T04:30:08+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T04:44:16+00:00"
+},
+{
+"id": "1bedfb3874e6",
+"t": "",
+"title": "Southern California Hit by Magnitude 5 Quake",
+"url": "https://www.bloomberg.com/news/videos/2026-11-30/southern-california-hit-by-magnitude-5-quake-video",
+"pub": "2026-11-30T04:26:14+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-30T04:44:16+00:00"
+},
+{
+"id": "ac0de67f336f",
+"t": "",
+"title": "US tsunami warning system: tsunami advisory now in effect for Aleutian Islands, Samalga Pass, Alaska (30 miles SW of Nikolski) to Attu",
+"url": "https://www.financialjuice.com/News/9872156/US-tsunami-warning-system-tsunami-advisory-now-in-effect-for-Aleutian-Islands-Samalga-Pass-Alaska-30-miles-SW-of-Nikolski-to-Attu.aspx?xy=rss",
+"pub": "2026-11-30T04:24:12+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T04:44:16+00:00"
+},
+{
+"id": "ab56568a4bda",
+"t": "",
+"title": "Drones strike industrial site in Russia's Kaluga, one person dead: Russian newswires quote governor",
+"url": "https://www.financialjuice.com/News/9872155/Drones-strike-industrial-site-in-Russias-Kaluga-one-person-dead-Russian-newswires-quote-governor.aspx?xy=rss",
+"pub": "2026-11-30T04:22:12+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-11-30T04:44:16+00:00"
+},
+{
+"id": "78c17f02bd97",
+"t": "",
+"title": "Pre-workout supplement recalled over undeclared dangerous stimulant",
+"url": "https://www.foxbusiness.com/economy/pre-workout-supplement-recalled-over-undeclared-dangerous-stimulant",
+"pub": "2026-11-30T04:13:53+00:00",
+"src": "Fox Business",
+"kind": "market",
+"seen": "2026-11-30T04:44:16+00:00"
 },
 {
 "id": "58d03f979dde",
@@ -8279,6 +8399,16 @@
 "seen": "2026-11-30T02:14:06+00:00"
 },
 {
+"id": "ed2e181502d0",
+"t": "",
+"title": "UBOPF.PK%5EI21 - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQblpVMDFiZHFOdEp2QzZDZ0liOUNUSjNZY3B3RUo1dEZLYmJYeC1nalEzaE4xSVJ6OEljd2NDb1JlTUltRXpiSmxXQ3N4dERNcThrOHhvRDZ0ZkdNM1hYVEp0aUVUVDdQQmxpWjloelFBdnVNc3g2MWFhSDJwRUJ2SWZrMEVZejR2YllHYUhRbDNBUQ?oc=5",
+"pub": "2026-11-30T01:52:07+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-30T04:44:16+00:00"
+},
+{
 "id": "4acfb600b5ff",
 "t": "",
 "title": "US Treasury Secretary Bessent: Will continue to deny Tehran the resources it uses to threaten global security - Post on X",
@@ -8487,6 +8617,16 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-11-30T01:44:24+00:00"
+},
+{
+"id": "5a5e2eba80e5",
+"t": "",
+"title": "Endo Manufacturing Co Ltd (7841.T) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBvWXlKRk5VUkQzWWRzWXdxZTlURi16OERGaG9PclNNdUhOTzdHcGlmc25KT09hYkEza3gzMGh2ZHJVb2NOaUJ2RHdWRGVlNXA2QjBqU19kTFRXcmt0WkJiRjBmaTQyX3hUZHpB?oc=5",
+"pub": "2026-11-30T01:20:02+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-30T04:44:16+00:00"
 },
 {
 "id": "bd2d63946588",
@@ -8919,6 +9059,16 @@
 "seen": "2026-11-29T22:14:23+00:00"
 },
 {
+"id": "9a1dadb707fa",
+"t": "",
+"title": "PGCMF.PK - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQdmJPVHVVal9JcXBHS2QxbFI4VVlFLWM3QXlaM2xuZlZCX2FWLVhyQW9pNU8xMHc5WXJfSmdBZjZXdW5SU0tjbVBYMXVqNGxnSXJVb1FEU3ZTbHpFOTN4UHNXd0IwMlBISmhHMldUQ015enU5YkdZNmlqeEo4RGZFN0VZNXZSMm0wdGc?oc=5",
+"pub": "2026-11-29T20:51:49+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-30T04:44:16+00:00"
+},
+{
 "id": "c5dd78b15726",
 "t": "",
 "title": "Opinion | Huang 2.0, AI Stocks Yo-Yo, Oh My",
@@ -9137,6 +9287,16 @@
 "src": "WSJ",
 "kind": "market",
 "seen": "2026-11-29T17:14:04+00:00"
+},
+{
+"id": "20e77fd0aa16",
+"t": "",
+"title": "002545ta.SZ - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPVVkydmxaQkJwOGxrc3V5bV8yUXZhOV9mZEJUWUpmU2daQ0JVb1c1Z1NNNG9BZGVoTzNPeDJZcl9OajMwdHFqVjk4UGxJZDVIc1llVmp3NFhuTEZNNU5LZE5RUTZRNHZCMFhoU1JDUGxYVEJiYlhvMGpJd2gtNnJHdXdn?oc=5",
+"pub": "2026-11-29T16:22:35+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-30T04:44:16+00:00"
 },
 {
 "id": "e5ff095ad833",
@@ -9407,6 +9567,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-29T19:14:19+00:00"
+},
+{
+"id": "3f4969cab033",
+"t": "",
+"title": "Squirrel Media SA (SQRL.MC) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE50eXI0M2RiZHZ0OTB0SFh5WmZhcG1haDFYVTNvREJzX0xXNnR1emxmMF9rMG5tY1dMWl8zNW1ycE5SdVhLYXA5Tm1oZTNidFN4Z3NwbVhZZUN2Tno0VUg4ZXoyNTM2Q19TLTZ6Yg?oc=5",
+"pub": "2026-11-29T13:22:52+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-30T04:44:16+00:00"
 },
 {
 "id": "318b25a6d1f5",
@@ -10847,176 +11017,6 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-29T03:14:13+00:00"
-},
-{
-"id": "ded3e5aaac06",
-"t": "",
-"title": "Bitwise Physical Cardano ETP (RDAN.DE) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1KYkZTOUdwSzZ1Qm5UZmVfZV9WTGIwN0h3a0E1b2VYekE2Wk0yMG80WVZDNm1GeEZuN0ZYTENNZExlLU0xaTlDaW1jaE5sWmlIVXZYcGtBNm85RmlTQVNB?oc=5",
-"pub": "2026-11-28T22:56:06+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T03:44:22+00:00"
-},
-{
-"id": "b026196558e3",
-"t": "",
-"title": "Corby Spirit and Wine Ltd (CRBBF.PK) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1CVW9CSktOVzM2TFlueG9GSnNwbzRmYU9yWFM0UDRNMEFCdmF2VE5JQThwekV1VUNVaUZYQ1EzVzluNjc3THcxXzVBaVQ4Z1l5aDRueUdvcFJrY3BtbFNhMXhvbmI4bzlvREdqZ05UZjY?oc=5",
-"pub": "2026-11-28T22:54:10+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T03:44:22+00:00"
-},
-{
-"id": "24790c065f2c",
-"t": "",
-"title": "Burning Rock Biotech Limited (6BU0y.SG) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1ocGwzM1BPLVRHQy1BN1dpeks5TnpJZzNtMms0dnEtNm94dFZ3VDUxZEY0V0x5RUFZRjhEVmlQc0djU1NiZTE0SXNEQWFhLS1wQUx3UUxHYk5tNjNJam01UVNuMmRYNFBfU2xqeTQzN2Q?oc=5",
-"pub": "2026-11-28T22:51:44+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T13:44:31+00:00"
-},
-{
-"id": "7c7d8fef5f34",
-"t": "",
-"title": "OneAscent International Equity ETF (OAIM.N) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFAwajNiNkJsQ1RaazFOZUs5YjYwYmRtaHN4ZlcweE9pbVRjUnZCS3B6b2Y5eEFUeHhkUmhWV0pwNTIyU0JyTGJ6RlQ5b2ZPeTBPaG9NdFRBanQ?oc=5",
-"pub": "2026-11-28T22:33:16+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-28T23:53:00+00:00"
-},
-{
-"id": "25ca9f0ed400",
-"t": "",
-"title": "International Petroleum Corporation (IPTG.F) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBmTll5RHVmSFUxREFkOGxSa3oyTGpYODFLNW9uQm94Z2FlbFZrSDZ0a0hiM1U3SDMwbkRUSXN1N0F3ZnBHR2N0LUc5b05tT1VSYmRKa1pHeVJYZktkLUE?oc=5",
-"pub": "2026-11-28T22:32:21+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T03:57:26+00:00"
-},
-{
-"id": "4ff992542d8b",
-"t": "",
-"title": "American Express Company (AXP.TO) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1rcVpnVUxtSVBsM0ozbXM5UFBtSHczOGtlanRQVWNtMDdVR0N2TUVQR3VLT0dyNVdKOTVLMExqSTF2TTl3QkpoQUFhNEU2UFp1Zmc3TjF1dGRoTFAyM2FHXy15MUpnaEhYQk00?oc=5",
-"pub": "2026-11-28T22:27:01+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T03:44:22+00:00"
-},
-{
-"id": "527c2ceaf662",
-"t": "",
-"title": "Okinawa Cellular Telephone Co (9436.SG) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1EdTI4OExaajdKN0FqOUtBZGtXYUFVVE04UEN3aTVEeThwNUxfREU1dHRnQjdYUnJPUTVXQWFIUlFYdnMxd0s5aUxObmx6SWxHLWJnMElENnE1Y19DZXFr?oc=5",
-"pub": "2026-11-28T22:26:20+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T05:14:04+00:00"
-},
-{
-"id": "5a33e31b56af",
-"t": "",
-"title": "First Trust Horizon Managed Vol Dev Intl ETF (HDMV.K) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE42SzJfX3dmWFhoTGRLeDM5Q3MzTFBzSkF5T3d5YWZKUnpNV3MtTlJGazNFcUNhR3BoTmVkNkRWRmhkdG1MSUpvY082X0tqR2c2emxUak42WGlMWkkydkRVQkJONFNBVEU1YXQ4?oc=5",
-"pub": "2026-11-28T22:25:15+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T06:44:00+00:00"
-},
-{
-"id": "e2d88fb67c5e",
-"t": "",
-"title": "Occidental Petroleum Corp (OXY.TO) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5SVlRBMk90RTFFeHgycjZsRjJNRnpyX2h4VDByTGVjQkNual9EZEVOdjNZUWljZ1RSUm1UZDhGbml3Qjh1TGhmOFh5RnhqbFB3RjlQNEdnQllwZFRBTUxEV1JGU3RCaWZCakxVMHpB?oc=5",
-"pub": "2026-11-28T22:24:47+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T03:57:26+00:00"
-},
-{
-"id": "0e06f5ece114",
-"t": "",
-"title": "Saudi civil defense: danger has passed in Al Ahsa and Abqaiq governorates",
-"url": "https://www.financialjuice.com/News/9871525/Saudi-civil-defense-danger-has-passed-in-Al-Ahsa-and-Abqaiq-governorates.aspx?xy=rss",
-"pub": "2026-11-28T22:21:05+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-28T22:44:46+00:00"
-},
-{
-"id": "7ff2e10bc065",
-"t": "",
-"title": "Saudi civil defense issues warning over potential threat in Al Ahsa and Abqaiq governorates",
-"url": "https://www.financialjuice.com/News/9871524/Saudi-civil-defense-issues-warning-over-potential-threat-in-Al-Ahsa-and-Abqaiq-governorates.aspx?xy=rss",
-"pub": "2026-11-28T22:14:51+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-28T22:14:28+00:00"
-},
-{
-"id": "31f3f1935d2a",
-"t": "",
-"title": "Black Cat Syndicate Limited (BLCAF.PK) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBydDBtdF9tY3ExYkhEUkRPdWxVT0xHNW41NG9ZZThwMkVZSG9vb3lvaXBOS1h3X19fb3lmc2k3X0I1MjFqdU1JY0tHVDZaRTBEM1p0U05ocUNRMTRjenpUSm93bXBsSDBIYnF4QmxB?oc=5",
-"pub": "2026-11-28T22:02:45+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T12:14:36+00:00"
-},
-{
-"id": "195ec75e5f06",
-"t": "",
-"title": "Paion AG (PA8.F) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9Vdk9pdmdCNThvZmZOTl9qU3FQakwxX1BnVnM3Y1pwU3B4M1YxYUZKTjVGN1liQlhqQ1F4blBrUzFYS2o2djZrbEEtVzN2R3dJeW5NXzlzWFdZdXpJSVVRZjRmb0s5aERUaUE?oc=5",
-"pub": "2026-11-28T21:53:33+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T05:14:04+00:00"
-},
-{
-"id": "44c449719978",
-"t": "",
-"title": "Metall Zug AG (METN.SG) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE4yUG9zcHExRjM5RExhbm84Y21Fa0g0MmFuQW44SndQZVYxYkNhZGpqVTJTUkdNTXIwTk5MOFBaLUw2TlZ5NGUxRnZvaEpOOGF2d3RRZGV0MERJN091TVJr?oc=5",
-"pub": "2026-11-28T21:42:05+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T00:47:41+00:00"
-},
-{
-"id": "e73db4e8b204",
-"t": "",
-"title": "BRO.A - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOZHVDd0VSajVXSWxYc0FnNzVvdTU1c3ItQUViNTEyZ3M3clVWR2sxaFU1bW5IQ3lWQWhBNklDU0FqOUJxYlZhcDhkMmhNNVJwUDBGTVBJOWdkeW5hSU9fd2VnX1lMQVltNW16MlU4VEI2cmZQT2pFdHlrRXliaXRlNkJ5Yw?oc=5",
-"pub": "2026-11-28T21:41:49+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T09:27:53+00:00"
-},
-{
-"id": "b81142e5af6f",
-"t": "",
-"title": "BGLXX.AX - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE8tX3F2QW9DQTBVTW1FUUpKSW5OUTVTSHJZd0Vka1BVQm1LQzM2bHhDLVpkX3pyNWdEeGxrQVRlcHFjZmc3RGpsQkhRZEVtRW1KSWdDaGtqcndmS1BzcXlZaE1pdktMQUcxRGRZaFg4M0U3T1FmdXZ0VDY4UQ?oc=5",
-"pub": "2026-11-28T21:40:19+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T03:44:22+00:00"
-},
-{
-"id": "2d83884f6c63",
-"t": "",
-"title": "002498.SZ - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPeHczRXNlMHhNQ0ExZjByS0QwbzUzVXVncVVFWTBIYUc0bFhxLTFVRV9kUktUX1lldWFxZVpVZUtseC13R3VsVDctalQxRzd5Ymk0ZzI5LTNHMzZQbk5mbXgyZTY0M0ZMM2NYQldzd3h1dkthdUZJWjc2UUVNZFBiNWdObGNVcmNy?oc=5",
-"pub": "2026-11-28T21:40:18+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T02:53:50+00:00"
 }
 ]
 }
