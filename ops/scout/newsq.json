@@ -1,21 +1,41 @@
 {
-"updated_kst": "2026-12-01 02:27",
-"rot": 61,
+"updated_kst": "2026-12-01 02:44",
+"rot": 121,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
 "GlobeNewswire": "실패 HTTPError",
-"PR Newswire": "1건",
+"PR Newswire": "0건",
 "Business Wire": "0건",
 "CNBC": "63건",
 "Bloomberg": "40건",
 "WSJ": "61건",
-"Reuters": "69건",
+"Reuters": "51건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "300bb8cb8636",
+"t": "PLTR",
+"title": "Palantir Stock Has 40% Upside Potential, According to Wall Street",
+"url": "https://247wallst.com/investing/2026/11/30/palantir-stock-has-40-upside-potential-according-to-wall-street/",
+"pub": "2026-11-30T17:33:18+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T17:44:39+00:00"
+},
+{
+"id": "4a9f10793545",
+"t": "SPCX",
+"title": "Elon Musk’s $18 Billion SpaceX Stock Giveaway Is Just the Beginning. Investors Need to Watch Who Pays.",
+"url": "https://247wallst.com/investing/2026/11/30/elon-musks-18-billion-spacex-stock-giveaway-is-just-the-beginning-investors-need-to-watch-who-pays/",
+"pub": "2026-11-30T17:24:46+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T17:44:39+00:00"
+},
 {
 "id": "e389e62b1ee0",
 "t": "NVDA",
@@ -37,6 +57,16 @@
 "seen": "2026-11-30T17:27:26+00:00"
 },
 {
+"id": "8519c68fe616",
+"t": "IBM",
+"title": "International Business Machines (IBM) Deepens Its Role In Privacy, Blockchain And AI",
+"url": "https://finance.yahoo.com/technology/ai/articles/international-business-machines-ibm-deepens-171643195.html",
+"pub": "2026-11-30T17:16:43+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T17:44:39+00:00"
+},
+{
 "id": "e974bbfa335f",
 "t": "TXN",
 "title": "Your Phone, Car and Thermostat All Run on These Chips: $90,000 Across These 3 Chipmakers Pays $1,580 a Year",
@@ -47,6 +77,36 @@
 "seen": "2026-11-30T17:27:26+00:00"
 },
 {
+"id": "c5f9c63c02b7",
+"t": "AMZN",
+"title": "Amazon.com (AMZN) Raises New Debt To Fund 2026 AI Infrastructure Buildout",
+"url": "https://finance.yahoo.com/technology/ai/articles/amazon-com-amzn-raises-debt-171424650.html",
+"pub": "2026-11-30T17:14:24+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T17:44:39+00:00"
+},
+{
+"id": "2b674639dfef",
+"t": "COST",
+"title": "Costco (COST) Hit With $9 Million Lawsuit Over Return Policy Impact",
+"url": "https://finance.yahoo.com/markets/stocks/articles/costco-cost-hit-9-million-171333751.html",
+"pub": "2026-11-30T17:13:33+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T17:44:39+00:00"
+},
+{
+"id": "9de0823707c6",
+"t": "ACN",
+"title": "What Does Accenture (ACN) Gain From Its New AI Engineering Deal?",
+"url": "https://finance.yahoo.com/technology/ai/articles/does-accenture-acn-gain-ai-171306194.html",
+"pub": "2026-11-30T17:13:06+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T17:44:39+00:00"
+},
+{
 "id": "97c5ffacb848",
 "t": "MCHP",
 "title": "Microchip Technology Lifts Sales Outlook, Eyes IPO for Data Center Unit",
@@ -55,6 +115,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-30T17:27:26+00:00"
+},
+{
+"id": "9cc841ae8d5d",
+"t": "JPM",
+"title": "JPMorgan Chase (JPM) Issues Fresh Bonds, Is The Stock Still Undervalued?",
+"url": "https://finance.yahoo.com/markets/stocks/articles/jpmorgan-chase-jpm-issues-fresh-171224607.html",
+"pub": "2026-11-30T17:12:24+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T17:44:39+00:00"
 },
 {
 "id": "8d2493b166a1",
@@ -148,6 +218,16 @@
 "seen": "2026-11-30T17:14:24+00:00"
 },
 {
+"id": "5d15114b23de",
+"t": "WMT",
+"title": "Walmart (WMT) Held Up in 2022; Can Its Low-Price Strategy Deliver Again in 2027?",
+"url": "https://finance.yahoo.com/markets/stocks/articles/walmart-wmt-held-2022-low-165616841.html",
+"pub": "2026-11-30T16:56:16+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T17:44:39+00:00"
+},
+{
 "id": "11244bb6d11a",
 "t": "BRKB",
 "title": "Berkshire Hathaway’s (BRK-B) Cash Pile Could Be Its Biggest Advantage in a Downturn",
@@ -156,6 +236,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-30T17:14:24+00:00"
+},
+{
+"id": "89a0eea4a02d",
+"t": "CAT",
+"title": "5 Safest Stocks to Buy for 2027 According to Bill Gates’ Portfolio",
+"url": "https://finance.yahoo.com/markets/stocks/articles/5-safest-stocks-buy-2027-165512738.html",
+"pub": "2026-11-30T16:55:12+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T17:44:39+00:00"
 },
 {
 "id": "78549fd8ff01",
@@ -3158,6 +3248,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-30T15:14:43+00:00"
+},
+{
+"id": "0636131a2b08",
+"t": "MRK",
+"title": "Summit Skyrockets 90% And Delivers A Blow To Merck; Here's What Happened",
+"url": "https://finance.yahoo.com/m/a70efe62-67f7-337d-9e18-f808cab7bc2c/summit-skyrockets-90%25-and.html",
+"pub": "2026-11-30T14:18:50+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T17:44:39+00:00"
 },
 {
 "id": "694ef9ca7da4",
@@ -6511,6 +6611,16 @@
 "seen": "2026-11-30T11:12:57+00:00"
 },
 {
+"id": "1c68a63b0542",
+"t": "VZ",
+"title": "Is Verizon Communications Stock Outperforming the Nasdaq?",
+"url": "https://www.barchart.com/story/news/9053411/is-verizon-communications-stock-outperforming-the-nasdaq",
+"pub": "2026-11-30T10:50:50+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T17:44:39+00:00"
+},
+{
 "id": "3e0c4340f436",
 "t": "NVDA",
 "title": "Prediction: Dec. 1 Will Be a Massive Day for the Stock Market",
@@ -7581,6 +7691,16 @@
 "seen": "2026-11-30T05:18:05+00:00"
 },
 {
+"id": "4e4437cc1cf9",
+"t": "CRM",
+"title": "Dow Jones Futures Rise After Big Market Rally. SpaceX-Tesla Merger Seen Close.",
+"url": "https://finance.yahoo.com/m/5b917298-e5b5-3d87-b1fa-f7cad345af64/dow-jones-futures-rise-after.html",
+"pub": "2026-11-30T04:06:27+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T17:44:39+00:00"
+},
+{
 "id": "8be43de99107",
 "t": "SPCX",
 "title": "Musk Says Leopold Aschenbrenner Is “Bullish on SpaceX.” Nvidia Didn’t Make His List",
@@ -7901,126 +8021,6 @@
 "seen": "2026-11-30T01:14:40+00:00"
 },
 {
-"id": "afe31834c7f4",
-"t": "NVDA",
-"title": "U.S. Export Controls Create a $70 Billion Opening for Nvidia’s Chinese Competitors",
-"url": "https://247wallst.com/investing/2026/11/29/u-s-export-controls-create-a-70-billion-opening-for-nvidias-chinese-competitors/",
-"pub": "2026-11-30T00:34:18+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T00:44:46+00:00"
-},
-{
-"id": "651e108adbaa",
-"t": "CRWD",
-"title": "CrowdStrike CEO Dismisses Dilution, Integration Concerns Over $44 Billion Zscaler Deal, Says It Will Boost Cash Flow: 'Immediately Accretive'",
-"url": "https://finance.yahoo.com/technology/articles/crowdstrike-ceo-dismisses-dilution-integration-003000085.html",
-"pub": "2026-11-30T00:30:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T12:45:11+00:00"
-},
-{
-"id": "a0512e9aa99c",
-"t": "NVDA",
-"title": "AI Stocks Just Suffered a Brutal Sell-Off. These 4 ETFs Could Be Big Winners by 2030.",
-"url": "https://www.fool.com/investing/2026/11/29/ai-stocks-suffered-brutal-sell-off-4-etfs-could-be-big-winners-by-2030/",
-"pub": "2026-11-30T00:25:02+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T00:44:46+00:00"
-},
-{
-"id": "3fbe5870d911",
-"t": "AMZN",
-"title": "Walmart, Amazon, and Target set holiday returns policies",
-"url": "https://www.thestreet.com/retail/holiday-return-policies-change-at-walmart-amazon-and-target",
-"pub": "2026-11-30T00:17:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T00:44:46+00:00"
-},
-{
-"id": "dc10b0ec1f1d",
-"t": "KO",
-"title": "3 Australian Dividend Stocks With Yield Up To 3%",
-"url": "https://finance.yahoo.com/markets/stocks/articles/3-australian-dividend-stocks-yield-001324151.html",
-"pub": "2026-11-30T00:13:24+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T00:44:46+00:00"
-},
-{
-"id": "e7275ff2d61c",
-"t": "SPCX",
-"title": "After a big rebound, tech stocks face ‘another moment of truth’ as Jensen Huang heads to Capitol Hill while SpaceX and Tesla reportedly near merger",
-"url": "https://finance.yahoo.com/technology/articles/big-rebound-tech-stocks-face-001044830.html",
-"pub": "2026-11-30T00:10:44+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T02:44:03+00:00"
-},
-{
-"id": "e58468611100",
-"t": "SPCX",
-"title": "India’s Astrobase raises $75M to build SpaceX-style reusable rockets",
-"url": "https://finance.yahoo.com/technology/articles/india-astrobase-raises-75m-build-000000286.html",
-"pub": "2026-11-30T00:00:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T00:44:46+00:00"
-},
-{
-"id": "f4659b1bc52b",
-"t": "COST",
-"title": "Costco's generous return policy has a major catch",
-"url": "https://www.thestreet.com/retail/costcos-liberal-return-policy-causes-a-major-problem",
-"pub": "2026-11-29T23:56:50+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T15:14:43+00:00"
-},
-{
-"id": "c0bb17865ce7",
-"t": "NVDA",
-"title": "5 Big-Time Stocks Down About 70% From Their Highs. Here Is the Most Interesting One.",
-"url": "https://www.fool.com/investing/2026/11/29/5-big-time-stocks-down-about-70-from-their-highs-here-is-the-most-interesting-one/",
-"pub": "2026-11-29T23:55:24+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T00:13:25+00:00"
-},
-{
-"id": "b948c78b5f1a",
-"t": "MCHP",
-"title": "Microchip Technology to spin off, seek IPO for data center unit",
-"url": "https://finance.yahoo.com/markets/stocks/articles/microchip-technology-spin-off-seek-235004312.html",
-"pub": "2026-11-29T23:50:04+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T00:13:25+00:00"
-},
-{
-"id": "57d4d8fc26d4",
-"t": "NVDA",
-"title": "Meet the Industrial Stock That Soared 18% the Day Jensen Huang Returned",
-"url": "https://www.fool.com/investing/2026/11/29/meet-the-industrial-stock-that-soared-18-the-day-jensen-huang-returned/",
-"pub": "2026-11-29T23:50:02+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T00:13:25+00:00"
-},
-{
-"id": "159305242953",
-"t": "MSFT",
-"title": "Microsoft (MSFT) is Officially the #3 Stock Among Hedge Funds",
-"url": "https://finance.yahoo.com/markets/stocks/articles/microsoft-msft-officially-3-stock-233903756.html",
-"pub": "2026-11-29T23:39:03+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T00:13:25+00:00"
-},
-{
 "id": "aa7d7282a57e",
 "t": "",
 "title": "Nvidia's CEO Huang to still testify to the leaders of the House Committees - Politico. $NVDA",
@@ -8231,6 +8231,16 @@
 "seen": "2026-11-30T16:44:14+00:00"
 },
 {
+"id": "00dbd2591d7c",
+"t": "",
+"title": "Stocks Rise as Lawmakers Prepare to Grill Nvidia Boss Jensen Huang",
+"url": "https://www.bloomberg.com/news/videos/2026-11-30/bloomberg-surveillance-11-30-2026-video",
+"pub": "2026-11-30T16:31:17+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-11-30T17:44:39+00:00"
+},
+{
 "id": "13785f5647e1",
 "t": "",
 "title": "Nutrien Targets 9% Boost in Potash Fertilizer Output by 2029",
@@ -8419,6 +8429,16 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-11-30T16:16:13+00:00"
+},
+{
+"id": "877fefa5320a",
+"t": "",
+"title": "California Probes Private Equity’s Role in Rising Cost of Youth Sports",
+"url": "https://www.wsj.com/pro/private-equity/california-probes-private-equitys-role-in-rising-cost-of-youth-sports-b0aede4e",
+"pub": "2026-11-30T16:00:00+00:00",
+"src": "WSJ",
+"kind": "market",
+"seen": "2026-11-30T17:44:39+00:00"
 },
 {
 "id": "df97586b7c4b",
@@ -9191,6 +9211,16 @@
 "seen": "2026-11-30T14:16:24+00:00"
 },
 {
+"id": "37ed7010ce0b",
+"t": "",
+"title": "600995.SSh - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOYzktYXhfQS0tTVc2N2JtRFJxT3kxdjFIbDNIY3lnT0hKRVZHQWVEMzMzYUxMclgwdnUwT20xNUdONXdWUVlPZzVjZzFtdjJOWFc0bHU5T1NMYmFFRWthMU11V0ZESmxtZ19TeUZvNTlELWV6TVU2anVUREpWYzNUajkybnc0Y0E?oc=5",
+"pub": "2026-11-30T14:00:40+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-30T17:44:39+00:00"
+},
+{
 "id": "3d1362c2fe9d",
 "t": "",
 "title": "Effective Fed Funds Rate 3.88% Nov. 27 vs 3.88% Nov. 25",
@@ -9419,6 +9449,16 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-11-30T13:45:11+00:00"
+},
+{
+"id": "126601c2e3da",
+"t": "",
+"title": "60560.KS%5EJ97 - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQVTBNUUZOaGJOdUdHcHdSNkhZZ3BFZG15U2Z5bnZvbnh3LXJ2aU8xdzZsZmJjSXNTelNfd2x0MFEyZWJkREJ4bzFSYk5QUnlRVkltMzNMNlg0YjVGNVZVVUNDS2ZPSElhejFQSHk5UWl0NDUycVpyUDNvOE55N0xuUg?oc=5",
+"pub": "2026-11-30T13:27:17+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-30T17:44:39+00:00"
 },
 {
 "id": "6c9b8b5bc0eb",
@@ -10979,46 +11019,6 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-11-30T07:44:31+00:00"
-},
-{
-"id": "cd9279c69cc3",
-"t": "",
-"title": "Asia's AI Stocks Rally in Unison as Tech Trade Roars Back",
-"url": "https://www.bloomberg.com/news/videos/2026-11-30/insight-with-haslinda-amin-11-30-2026-video",
-"pub": "2026-11-30T07:08:27+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-30T08:15:18+00:00"
-},
-{
-"id": "2641f0c6012c",
-"t": "",
-"title": "PTBLF.PQ%5ED23 - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1JU3Z0X0dWUUMwT1NRcmt3ck83RnNqRUl5TEFvZXFHOFVOTVJzUUtGc0RVcU1rUzhTeUFCVDVnZWdnc2J4OHdwbjlIZ2llQnFWX042T3ExVWh5T0hJWlF6anJHU1RMMVN5d0FCVUpfYmRMRURLSjAw?oc=5",
-"pub": "2026-11-30T07:06:38+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-30T12:25:56+00:00"
-},
-{
-"id": "f2ea7b4a47df",
-"t": "",
-"title": "German Real Retail Sales YoY Actual -2.1% (Forecast -, Previous -2.3%)",
-"url": "https://www.financialjuice.com/News/9872331/German-Real-Retail-Sales-YoY-Actual--21-Forecast---Previous--23.aspx?xy=rss",
-"pub": "2026-11-30T07:00:29+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T07:14:56+00:00"
-},
-{
-"id": "dd4a3663779d",
-"t": "",
-"title": "German Import Prices YoY Actual 12.2% (Forecast 11.7%, Previous 10.4%)",
-"url": "https://www.financialjuice.com/News/9872328/German-Import-Prices-YoY-Actual-122-Forecast-117-Previous-104.aspx?xy=rss",
-"pub": "2026-11-30T07:00:29+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T07:14:56+00:00"
 }
 ]
 }
