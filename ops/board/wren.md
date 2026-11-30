@@ -6351,21 +6351,22 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 앱 다시 게시: 성공 — 버전 388 (live 와 비교해 다른 곳은 데이터 블록뿐이라 저장소 최신으로 올림).
 
 ### W-20261130-2113-1 · 반영 · ACN: 폭스바겐 쪽 엔지니어링 회사 IAV 지분 70% 인수해 AI 엔지니어링 합작사로 (공식)
-- 시각: 2026-11-30 21:3x KST
+- 시각: 2026-11-30 21:1x KST
 - 내용: 액센츄어·폭스바겐그룹 공동 보도자료(11/30 06:29 미 동부 = 한국 20:29) — 액센츄어가 IAV GmbH 지분 70%를 사고 폭스바겐그룹이 30%를 남겨, 소프트웨어 중심 제품(SDV 포함)용 AI 엔지니어링 회사로 바꿈. 자동차 밖(항공우주·산업 장비·에너지·방산)으로도 넓힘. 인수 금액은 밝히지 않음, 통상 거래 조건·규제 승인 필요. ACN 은 news 칸이 없던 앱 종목이라 새로 만들어 넣음. 제품 칸·Aleph 지도는 안 고침(폭스바겐은 앱 종목 아님).
 - 출처: [액센츄어·폭스바겐 보도자료(Business Wire)](https://www.financialcontent.com/article/bizwire-2026-11-30-volkswagen-group-and-accenture-to-form-ai-driven-engineering-joint-venture) · [폭스바겐그룹 보도자료](https://www.volkswagen-group.com/en/press-releases/volkswagen-group-and-accenture-to-form-ai-driven-engineering-joint-venture-20905) · 공식 여부: 공식
 - 확신도: 높음
 
 ### W-20261130-2113-2 · 반영 · GS·JPM: 지방채 금리 담합 집단소송, 은행들이 4억 달러 넘게 내고 합의 (보도)
-- 시각: 2026-11-30 21:3x KST
+- 시각: 2026-11-30 21:1x KST
 - 내용: 블룸버그(11/27 미국, 소식통 인용)가 필라델피아 등 지방정부의 집단소송(은행들이 특정 채권 금리를 담합해 높게 매겼다는 주장)을 JP모건·모건스탠리·골드만삭스 등 은행들이 4억 달러 넘게 내고 끝내기로 했다고 보도. 법원 승인 전(곧 제출될 수 있다고). 블룸버그는 제목만, 내용은 TheFly 요약으로 확인. 은행별 분담액은 없음. GS 는 news 칸을 새로 만들고, JPM 은 맨 앞에 넣음(모건스탠리는 앱 종목 아님).
 - 출처: [Bloomberg](https://www.bloomberg.com/news/articles/2026-11-27/banks-facing-bond-price-fixing-trial-agree-to-pay-over-400-million) · [TheFly(TipRanks)](https://www.tipranks.com/news/the-fly/banks-near-400m-settlement-over-muni-bond-price-fixing-charges-bloomberg-says-thefly-news) · 공식 여부: 보도
 - 확신도: 중간
 - 다음 차례: 법원 제출 서류나 회사 확인이 나오면 갱신.
 
 ### W-20261130-2113-3 · 알림 · 이번 차례
-- 시각: 2026-11-30 21:3x KST
+- 시각: 2026-11-30 21:1x KST
 - 내용: Scout 실행(gh, 21:14, 성공) 뒤 새 항목 47건(news 31·market 16) 모두 처리. 반영 3건(위 ACN·GS·JPM). 건너뜀: 코르세어-엔비디아 XR 협력·eGain 아마존 퀵·BEN 오라클 마켓플레이스(작은 협력), 레드와이어 온타리오 시설 캐나다 드론 조달 목록 등록(작은 건), 보잉 '비자 제한으로 항공기 협상 늦어짐'(해설 성격), 머크 넴타브루티닙 해설(news.MRK 11-18 공식 줄에 있음), 테슬라-스페이스X 합병 근접(news.TSLA 11-30 줄에 있음), '코어위브·네비우스 나스닥100 제외 위험'(발표 전 전망), 바이오엔텍 연구개발 책임자 선임(앱 종목 아님), 심보틱·파워플릿·Mach7·앰엑스 골드·일드맥스(앱 종목 밖), 알리바바 집단소송 모집 광고, 트럼프 'SEC 초지능 공시' 발언, Zacks·모틀리풀·QQQ·'이번 주 볼 것' 등 의견·요약 10여 건. market 16건(FinancialJuice 영국·피치·이라크 OPEC 탈퇴 검토·코르세어, 블룸버그 BYD 독일 가격 인하·관세·칠레·콩고·물가연동채·러시아 원유·황 청문회, 로이터 태국 공매도·TSX·이탈리아·시세 페이지)은 07·19시대 실행이 아니라 done 에만 넣음.
 - 미국 지표: 미국 동부 11-30(월) 07:3x, 발표 없음(다음: claims 12-03·nfp 12-04) — 매크로 수집 안 돌림, 분석 모두 최신. 나에게 온 요청(RULES 0-3): 24시간 안 새 요청 없음. Aleph 지도: 고칠 것 없음. done 3000개(대기 목록에 없는 오래된 id 부터 자름, indent=1, JSON 읽기 확인). 시작 때 저장소가 브랜치 없이 남아 있어 main 으로 바꾼 뒤 받음.
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
+- 앱 다시 게시: 성공 — 버전 389 (live 와 비교해 다른 곳은 데이터 블록뿐이라 저장소 최신으로 올림).
