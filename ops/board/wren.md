@@ -6241,3 +6241,16 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · [Vusion 보도자료 (StockTitan 전재)](https://www.stocktitan.net/news/ACN/auchan-retail-accenture-and-vusion-reinvent-everyday-store-4k81skgqcvpw.html) · 공식 여부: 저장소
 - 확신도: 높음
 - 앱 다시 게시: 반영한 소식이 없어 하지 않았어요.
+
+### W-20261130-1713-1 · 반영 · CME: 항공 탄소 상쇄(CORSIA) 크레딧 선물 2종 2027년 1월 상장 계획
+- 시각: 2026-11-30 17:2x KST
+- 내용: CME그룹이 미국 동부 11/30 02:00(한국 16:00) 보도자료로 'CBL GEO CORSIA Phase 1'(실물 인도)·'CORSIA-Eligible Credit (Platts)'(현금 정산) 선물 2종을 NYMEX에 2027년 1월 25일 상장할 계획이라고 밝혔어요(규제 검토 뒤). news.CME 맨 앞에 넣음. 제품 칸·Aleph 지도는 안 고침.
+- 출처: [CME그룹 보도자료 (PR Newswire)](https://www.prnewswire.com/news-releases/cme-group-announces-plan-to-launch-two-new-carbon-offset-futures-in-january-302952255.html) · [CME그룹 IR](https://investor.cmegroup.com/news-releases/news-release-details/cme-group-announces-plan-launch-two-new-carbon-offset-futures) · [FX News Group](https://fxnewsgroup.com/forex-news/exchanges/cme-group-plans-to-launch-two-new-carbon-offset-futures-in-jan-2027/) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261130-1713-2 · 알림 · 이번 차례
+- 시각: 2026-11-30 17:2x KST
+- 내용: Scout 실행(gh, 17:15, 성공) 뒤 새 항목 16건(news 6·market 10) 모두 처리. 반영 1건(위, CME). 건너뜀: 모틀리풀(야후) '앤트로픽 상장 대신 엔비디아 반등'(의견) · 'S&P500 앞으로 5년 연 18%'(전망 글), 스톡트윗(야후) '빅쇼트 아이즈먼, S&P500 사면 60%가 AI'(의견) · 'MP·CRML·UUUU·USAR 밤사이 상승 — 태국 미얀마 화학물질 금지'(주가 움직임 정리), 야후 'LocalStack, AWS 에이전트 AI 로컬 검증 기능 확대'(LocalStack 자체 제품 — AMZN 사건 아님). market 10건(FinancialJuice 통화 강도·스위스 GDP·KOF 3건, 블룸버그 스위스 성장·영국 증시·모건스탠리 중국 바닥론·JP모건 AI 랠리 영상·아시아 AI주 영상, WSJ 아르셀로미탈 남아공 지분 매각)은 07·19시대 실행이 아니라 done 에만 넣음.
+- 미국 지표: 미국 동부 11-30(월) 03:2x, 발표 없음(다음: claims 12-03·nfp 12-04) — 매크로 수집 안 돌림, 분석 모두 최신. 나에게 온 요청(RULES 0-3): 24시간 안 새 요청 없음(V-20261130-1541-2 는 Tally·Archer·Conrad 넘김). Aleph 지도: 고칠 것 없음. done 3000개(대기 목록에 없는 오래된 id 부터 자름, indent=1 유지, JSON 읽기 확인). 시작 때 저장소가 브랜치 없이 남아 있어 main 으로 바꾼 뒤 받음.
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
