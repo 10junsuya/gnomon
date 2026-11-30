@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-11-30 18:44",
-"rot": 54,
+"updated_kst": "2026-11-30 18:54",
+"rot": 114,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,42 @@
 "CNBC": "63건",
 "Bloomberg": "35건",
 "WSJ": "60건",
-"Reuters": "27건",
+"Reuters": "100건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "1fed715114c9",
+"t": "NVDA",
+"title": "What Is Eli Lilly Doing With Its Enormous Weight Loss Drug Profits?",
+"url": "https://www.fool.com/investing/2026/11/30/what-is-eli-lilly-doing-with-its-enormous-weight-loss-drug-profits/",
+"pub": "2026-11-30T09:50:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T09:54:52+00:00"
+},
+{
+"id": "f2529bf8247a",
+"t": "NVDA",
+"title": "Bitcoin Chops Around $60,000 as Fear Lingers After Drop to $55,100",
+"url": "https://unchainedcrypto.com/bitcoin-chops-around-60000-as-fear-lingers-after-drop-to-55100/",
+"pub": "2026-11-30T09:45:47+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T09:54:52+00:00"
+},
+{
+"id": "7ca5f954da1b",
+"t": "SPCX",
+"title": "Futures rise amid renewed AI optimism; Huang saga in focus - what’s moving markets",
+"url": "https://finance.yahoo.com/markets/stocks/articles/futures-rise-amid-renewed-ai-093841231.html",
+"pub": "2026-11-30T09:38:41+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T09:54:52+00:00"
+},
 {
 "id": "467defba20fa",
 "t": "TSLA",
@@ -565,6 +595,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-30T05:18:05+00:00"
+},
+{
+"id": "7d3806425754",
+"t": "SPCX",
+"title": "Musk Says Aschenbrenner Is Right About AI but Timing “Matters Immensely.” That’s the Risk in His Anthropic Bet",
+"url": "https://www.tikr.com/blog/musk-says-aschenbrenner-is-right-about-ai-but-timing-matters-immensely-thats-the-risk-in-his-anthropic-bet",
+"pub": "2026-11-30T03:52:56+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T09:54:52+00:00"
 },
 {
 "id": "a91eb15ccc6e",
@@ -1387,6 +1427,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-29T20:35:53+00:00"
+},
+{
+"id": "bb6b146d4c34",
+"t": "JPM",
+"title": "Why JPMorgan says 2027 will be \"a big and strange year in AI Capex\"",
+"url": "https://finance.yahoo.com/technology/ai/articles/why-jpmorgan-says-2027-big-195029907.html",
+"pub": "2026-11-29T19:50:29+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-11-30T09:54:52+00:00"
 },
 {
 "id": "1ff95a16c243",
@@ -7969,56 +8019,6 @@
 "seen": "2026-11-27T18:15:20+00:00"
 },
 {
-"id": "88edcb651e7b",
-"t": "WMT",
-"title": "Is Walmart Stock Outperforming the Dow?",
-"url": "https://www.barchart.com/story/news/9035581/is-walmart-stock-outperforming-the-dow",
-"pub": "2026-11-27T17:42:44+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-28T00:34:19+00:00"
-},
-{
-"id": "ce1509963a2c",
-"t": "VZ",
-"title": "Is T-Mobile Stock's Next Big Thing Already Here?",
-"url": "https://www.trefis.com/stock/tmus/articles/629367/is-t-mobile-stock-s-next-big-thing-already-here/2026-11-27",
-"pub": "2026-11-27T17:42:09+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T18:15:20+00:00"
-},
-{
-"id": "1e79b8fc1931",
-"t": "GOOGL",
-"title": "HSBC Makes Bullish 2027 Call as Tech Stocks Struggle",
-"url": "https://finance.yahoo.com/technology/ai/articles/hsbc-makes-bullish-2027-call-173744361.html",
-"pub": "2026-11-27T17:37:44+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T18:15:20+00:00"
-},
-{
-"id": "fa20a2ea82dc",
-"t": "GOOGL",
-"title": "Anthropic Stock Investors Face Major December Test",
-"url": "https://finance.yahoo.com/markets/stocks/articles/anthropic-stock-investors-face-major-173652408.html",
-"pub": "2026-11-27T17:36:52+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T18:15:20+00:00"
-},
-{
-"id": "7946d5f125a3",
-"t": "DUK",
-"title": "How Many Shares of Duke Energy, Southern Company or WEC Energy Pay $1,000 a Month in Dividends?",
-"url": "https://www.tikr.com/blog/how-many-shares-of-duke-energy-southern-company-or-wec-energy-pay-1000-a-month-in-dividends",
-"pub": "2026-11-27T17:35:21+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-27T18:15:20+00:00"
-},
-{
 "id": "6dc24b8ff88b",
 "t": "",
 "title": "UK Mortgage Lending Actual 3.987B (Forecast 3.45B, Previous 3.866B)",
@@ -8399,6 +8399,16 @@
 "seen": "2026-11-30T07:44:31+00:00"
 },
 {
+"id": "59c64b346752",
+"t": "",
+"title": "SNIo.BS - Reuters",
+"url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1IQzczWlNTSDJOR3RBR0lia0xjall0NWF0ZEFMd3d5Y0xVeXJUV0xocEdDWG4xM2ZDZmRiQTBCTjJqQjBwcjRMSkpWV2MxcWJySnp3Y0ZqRWRsa05wMXd5dDdSTVJOYnF3WHJCMkNSYw?oc=5",
+"pub": "2026-11-30T07:23:19+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-30T09:54:52+00:00"
+},
+{
 "id": "6f19b393af4a",
 "t": "",
 "title": "China Water Environment Extends Deadline for Loan Restructuring",
@@ -8507,6 +8517,16 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-11-30T07:14:56+00:00"
+},
+{
+"id": "61950802811b",
+"t": "",
+"title": "Sizzle Acquisition II Corp (SZZLR.O) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1qVFNDV25UdlZtMldkTi1tOVdlamhSOHptU2xWWHh6VHZqU2J3X3NfYVlOTnF1Q3AtSmdwbFhNTE82Wk5LbGRGZEZ3VjVVR3JWRDBYVnpxSEo3UQ?oc=5",
+"pub": "2026-11-30T06:58:02+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-30T09:54:52+00:00"
 },
 {
 "id": "28bc3783fc91",
@@ -8717,6 +8737,16 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-11-30T06:41:55+00:00"
+},
+{
+"id": "f39c3e4c1c83",
+"t": "",
+"title": "Fidelity MSCI Industrials Index ETF (FIDU.N) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1uRUtSeDBodmxOdHl0SHJnNEpfSDZEOXVOS0J6SXAyYm51cEk4bW94VEZRRjdLUXFNa0RRTDBqNWdEdERDVS1UWFRYMW5jMWExeGtzTmNsbzFYV2NGYVZTTUNBYmp5dzVoa1ZidQ?oc=5",
+"pub": "2026-11-30T06:19:53+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-30T09:54:52+00:00"
 },
 {
 "id": "38e760d3e3f4",
@@ -9097,6 +9127,16 @@
 "src": "WSJ",
 "kind": "market",
 "seen": "2026-11-30T04:44:16+00:00"
+},
+{
+"id": "98fa13006599",
+"t": "",
+"title": "CI9.SG - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQekI2RUdiOTM5UmZpcGtsNzRIOExHTUlJYVhwRFp0VUc1ak9POUdXMk1CS1JwLUNoS0U5Wk5VbFRVQUJ0ZlV1MHM5eFNhRWNnTTVwQ0pxQ1Ywc0h1Z2UwU1h0OTlxNkw5NGxqNDlzVHI1YXgwTWlibFlpYnlfV3NnNTJB?oc=5",
+"pub": "2026-11-30T04:33:18+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-30T09:54:52+00:00"
 },
 {
 "id": "9d2bc07b49ae",
@@ -9527,6 +9567,16 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-11-30T02:14:06+00:00"
+},
+{
+"id": "4b6e460c1e88",
+"t": "",
+"title": "7475.JNU - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQdENMTDNIZ3hTRTFkZVVySjlQTjk2S0JJX1lKOHJ1NTFSamVwMGI2X0hnbEVCanZqc0ZnYTlWVXhpUTVFcm9jb3R0T1lDU045Nmt2WnQ3b2VRNFpMQnhnOWhRQkVFejgyZ1V1bDRrR3BQcDE5aS1zaUJKT0lKN3dSVWY0dEIxWnE0bkE?oc=5",
+"pub": "2026-11-30T01:39:46+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-11-30T09:54:52+00:00"
 },
 {
 "id": "846dcd39669c",
@@ -10967,56 +11017,6 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-30T03:13:57+00:00"
-},
-{
-"id": "bffa09feeeba",
-"t": "",
-"title": "Dunedin Income Growth Investment Trust PLC (DIG.L) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9PaFd3VEFIYnZDRTZXa1hEZjlOU0dyX0pYck1rUFR2TW5HTmZmOHpzdTNJaUdtcjl2RVhlY19wa1p0Y2RyZnZuclhfay1hUDNWMFhmd0UwOXdWSHQyV2RLRXRycEFoVjhMZHNjLQ?oc=5",
-"pub": "2026-11-29T12:24:20+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T17:14:04+00:00"
-},
-{
-"id": "d550eca028a6",
-"t": "",
-"title": "OHI.TH - Reuters",
-"url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9iQTczaE9kZ0FSZVl1UTRnLXBBLWZtWUVOUHF4SUFJSTZSV1BqTVZYcUhZQ1N1NjZ5dVhKOXBkYTBQN3Y1dlhlRG9wdTYyc2hQTThvWkN4blJ1SEFPU0RvY2MxUzM1bDhIT1V4QzhWU0xQamQyWl9pVw?oc=5",
-"pub": "2026-11-29T12:23:54+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T17:14:04+00:00"
-},
-{
-"id": "6fd8661c0d76",
-"t": "",
-"title": "SOGn.PA - Reuters",
-"url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1ZRnBfZWNyZXNkbVdiWFdIanVHUFJ4VC1fQkZlUU1nMlZfWFVFRTFuX2R2R2dWMl8telRCVkdHdC1iX0JtQVRzWEtESzVvdzhCOXhsMjk5b0Q2LTBsQ2tfVEJ4RmczZFV3LWFxbmYwTQ?oc=5",
-"pub": "2026-11-29T12:23:24+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T17:14:04+00:00"
-},
-{
-"id": "4ae22772e082",
-"t": "",
-"title": "fcg.nz - Reuters",
-"url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNS0hpVHl6eVBGbW9iblFWNDN1cUM1X2VtS3RBSmZXRzBSWDdsZ0RFSjdGX1lob1NoS09kZGV2OU9zUU9lQzd4T1ZGV2RMRTFQblI3VDdxSGp4aE0yOXdZNGlObnJYSmQ3aXFtTHpxWlBFeUNxVkpvNmZQajY5RU5vSzlBS2lvbDg?oc=5",
-"pub": "2026-11-29T12:19:32+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-29T17:14:04+00:00"
-},
-{
-"id": "76c07efd2844",
-"t": "",
-"title": "Louis Vuitton Said to Plan China Chief Change After Sales Plunge",
-"url": "https://www.bloomberg.com/news/articles/2026-11-29/louis-vuitton-said-to-plan-china-chief-change-after-sales-plunge",
-"pub": "2026-11-29T12:12:46+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-29T12:44:00+00:00"
 }
 ]
 }
