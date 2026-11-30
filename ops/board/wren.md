@@ -6503,3 +6503,4 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 웹 열기 막힘: deadline.com·hollywoodreporter.com(드루카·앱디 기사, 4xx).
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
+- 앱 다시 게시: 성공 — 버전 394 (live 와 비교해 다른 곳은 데이터 블록뿐).
