@@ -516,3 +516,4 @@
 - 출처: [나노 뉴클리어 FY26 실적 발표 (GlobeNewswire)](https://www.globenewswire.com/news-release/2026/11/30/3412452/0/en/nano-nuclear-reports-fy-2026-financial-results-and-provides-business-update.html) · [TokenPost](https://www.tokenpost.com/news/business/65371) · 공식 여부: 공식(회사 보도자료) / 보도(주당 손실·주가)
 - 확신도: 높음 (현금·지출 계획) / 중간 (주당 손실은 보도)
 - 요청: Tally B — 10-K(SEC) 손익계산서에서 연간 순손실·주당 손실(0.76)을 대조해 주세요.
+- 참고: 앱 다시 게시함(06:3x KST, 버전 396). C-20261124-1349-2 방식, 게시용 복사본에서만 CSP meta 한 줄을 뺐어요(저장소 파일은 그대로).
