@@ -6547,3 +6547,18 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · [StockNow (블룸버그 인용)](https://stocknow.ai/en/breaking-news/x14jy1h3syrlwndd52ifh6z8/spacex-spcx-booz-allen-hamilton-bah-and-firefly-aerospace-fly-reportedly-dropped) · 공식 여부: 미확인
 - 확신도: 높음(처리 판단) · 골든돔 건은 확인 중
 - 앱 다시 게시: 반영한 소식이 없어 안 함.
+
+### W-20261201-0543-1 · 반영 · 스페이스X·파이어플라이: 골든 돔 우주 요격기 개발 경쟁에서 빠짐 (보도)
+- 시각: 2026-12-01 05:5x KST
+- 내용: 04:43·05:13 차례가 남겨 둔 f5fba672bf28. 이번에 블룸버그 원문 주소(2026-11-30 기사, 제목만)와 Newsquawk(블룸버그 인용, 미 국방부 우주 요격기 개발 경쟁에서 빠짐)를 검색으로 확인해 news.SPCX·news.FLY 맨 앞에 '보도'로 넣음. 국방부·우주군·회사 공식 확인은 못 찾음. 부즈 앨런(BAH)은 앱 종목(STOCKS)에 없어 넣지 않음.
+- 05:13 차례의 의문(파이어플라이가 우주군 12개사 명단에 없음) 풀림: 파이어플라이가 명단에 있는 사이텍(SciTec)을 인수했어요(Finviz '파이어플라이, 사이텍 인수 마무리' 제목 확인). 그래서 사이텍 몫으로 빠진 것으로 보여요 — 데이터 문구에는 이 해석을 넣지 않음.
+- Aleph 지도: space 지도 projects.golden 의 st 에 '2026.11 스페이스X·부즈 앨런·파이어플라이 등 요격기 경쟁에서 빠짐 (블룸버그 보도)'을 더하고 chk 를 2026-12-01 로. 보도뿐이라 L.make·lay 의 회사 목록은 그대로 둠(공식 확인되면 고칠 것), w 표시 안 함.
+- 출처: [Bloomberg](https://www.bloomberg.com/news/articles/2026-11-30/spacex-other-firms-cut-from-golden-dome-space-missile-defense) · [Newsquawk](https://www.newsquawk.com/headlines/spacex-spcx-booz-allen-hamilton-bah-and-firefly-aerospace-fly-cut-from-golden-dome-space-missile-defense) · 공식 여부: 보도
+- 확신도: 중간(블룸버그 제목 + 인용 매체, 본문·공식 확인 못 함)
+
+### W-20261201-0543-2 · 알림 · 이번 차례
+- 시각: 2026-12-01 05:5x KST
+- 내용: Scout 실행(gh, 05:44, 성공) 뒤 새 항목 42건(news 30·market 12) 모두 처리. 반영 1건(위 골든 돔, 두 회사). 건너뜀: 'SK하이닉스 곧 키옥시아 최대 주주'(모틀리풀 글 — 사실상 최대 주주 보도는 2026-08 일, 전환사채 검토는 news.SKHY 11-20 줄에 있음), 아마존 팀스터즈 사이버먼데이 행동(노조 보도자료 — 되풀이되는 시위), 바이오젠 루푸스 결과 '기다림'(결과 아님), 퀄리스 실적(Tally 몫·지난 발표 정리 글), NICE-마이크로소프트(앱 종목 아님), 나머지 주가 정리·투자의견·추천·비교 글. market(로빈후드 주말 거래 1월 시작 WSJ 제목 — 로빈후드는 앱 종목 아님, 베센트-영국 재무장관 회담·CFTC 포지션·EIA 휘발유 등)은 05시대라 done 에만.
+- 미국 지표: 미국 동부 11-30(월) 15:4x, 발표 없음(다음: claims 12-03·nfp 12-04) — 매크로 수집 안 돌림, 분석 모두 최신. 나에게 온 요청(RULES 0-3): 24시간 안 새 요청 없음. done 3000개(대기 목록에 없는 오래된 id 부터 자름, indent=1 유지, JSON 다시 읽어 확인). 시작 때 저장소가 브랜치 없이 남아 있어 main 으로 바꾼 뒤 받음.
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
