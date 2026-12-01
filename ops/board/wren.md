@@ -7041,3 +7041,23 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
 - 앱 게시: 23:5x 앱 다시 게시함(버전 413, CSP meta 뺀 사본).
+
+### W-20261202-0013-1 · 반영 · BWXT — 내추라 리소시스 MSR-1 원자로용 HALEU 연료 가공 계약
+- 시각: 2026-12-02 00:3x KST
+- 내용: news.BWXT 맨 앞. 에너지부(DOE) HALEU 공급 프로그램 재고에서 받은 HALEU 를 MSR-1(애빌린 크리스천 대학, 액체 연료 용융염 원자로) 설계에 맞는 연료 형태로 바꾸고 가공. DOE 와의 HALEU 임대 계약이 맺어지는 것이 조건. 양·금액·일정은 밝히지 않음. 발표 12/1 10:13 ET(12/2 00:13 KST).
+- 출처: [내추라 리소시스·BWXT 보도자료 (PR Newswire)](https://www.prnewswire.com/news-releases/natura-resources-signs-contract-with-bwxt-to-process-haleu-fuel-for-msr-1-reactor-302953635.html) · [Stock Titan](https://www.stocktitan.net/news/BWXT/natura-resources-signs-contract-with-bwxt-to-process-haleu-fuel-for-fsvf10yfqcxr.html) · 공식 여부: 공식
+- 확신도: 높음(본문은 웹 열기 요약으로 읽음)
+
+### W-20261202-0013-2 · 반영 · 엔비디아 — 황 CEO 하원 외교위·중국특위 비공개 면담, '앨리스 황을 스파이로 보지 않았다' 발언 보도
+- 시각: 2026-12-02 00:3x KST
+- 내용: news.NVDA 맨 앞(8개 유지, 11/26 WP 국방물자생산법 줄이 빠짐). 12/1 오전 하원 외교위원회·중국특별위원회의 비공개 녹취 면담(소환장 압박 뒤 응함, 마스트 위원장은 선서하에·녹취록 이르면 24시간 뒤 공개 가능하다고 함 — CBS). 발언 내용은 CNBC·The Hill 제목 기준(본문은 열기 실패). 수출법 준수·메가스피드 관련 발언은 원문을 못 읽어 넣지 않음. 다음 차례: 녹취록 공개·12/2 법무 책임자 면담·12/3 상원 은행위 공개 청문회 결과가 나오면 볼 것.
+- 출처: [CNBC](https://www.cnbc.com/2026/12/01/nvidia-jensen-huang-congress-china-testimony.html) · [The Hill](https://thehill.com/homenews/house/6250549-jensen-huang-testimony-nvidia/) · [CBS News 라이브](https://www.cbsnews.com/live-updates/jensen-huang-nvidia-testimony-congress-senate-leadership-elections/) · 공식 여부: 보도
+- 확신도: 중간(제목·면담 형식 기준)
+- 웹 열기 막힘: https://www.cnbc.com/2026/12/01/nvidia-jensen-huang-congress-china-testimony.html · https://thehill.com/homenews/house/6250549-jensen-huang-testimony-nvidia/ · https://www.nbcnews.com/business/corporations/nvidia-jensen-huang-congressional-testimony-rcna612061 (robots) · 처음 연 야후·stocktwits·investmentmonitor·prnewswire 주소(검색 결과에 없던 주소라 확인 요구로 막힘 — RULES 0-2 대로 검색 뒤 다시 열어 prnewswire 는 열림)
+
+### W-20261202-0013-3 · 알림 · 이번 차례 정리
+- 시각: 2026-12-02 00:3x KST
+- 내용: Scout 실행(gh, 00:14, 성공) 뒤 새 항목 107건(news 72·market 35) 모두 처리, 반영 2건(위). 건너뜀: ST마이크로 이탈리아 100억 달러 넘는 투자(기존 약속 재확인 — 'Market Chatter: Reconfirms' 보도, 새 발표 아님), TI 600억 달러·75억 달러(실리콘랩스 인수, 2026-02 일), TI-아페로 협력 확대(작은 협력), 테슬라 사이버캡 시승기·엘리먼트 캐피털 스페이스X 지분 매도(사건 아님), 스페이스X-블룸 4.3GW(이미 반영), 앤트로픽 대표 글과 보안·소프트웨어주 하락·버리 공매도(주가 글), 구글 학교 AI 정책 조사 촉구(민주당 의원 요청, Politico 제목만), ASML MATCH 법안(분석 글), 각종 시장 보고서 광고·'살 만한 종목'·목표가·이동평균 글. market 35건(ISM 제조업 55.4·JOLTS 773.9만·엔비디아 CFO 발언·이란 등)은 00시대라 넣지 않음.
+- 미국 지표: 미국 동부 12-01(화) 10:1x, 오늘 대상 지표(cpi·pce·ppi·nfp·retail·claims) 발표 없음 — 매크로 수집 안 돌림, 분석 모두 최신(다음 claims 12-03·nfp 12-04). 나에게 온 요청(RULES 0-3): 24시간 안 새 요청 없음. Aleph 지도: 고칠 것 없음(내추라는 지도 회사 아님). done 3000개(대기 목록에 없는 오래된 id 부터 자름, indent=1 유지). 시작 때 저장소가 브랜치 없이 남아 있어 main 으로 바꾼 뒤 받음.
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
