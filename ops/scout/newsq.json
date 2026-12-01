@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-12-01 15:44",
-"rot": 73,
+"updated_kst": "2026-12-01 16:14",
+"rot": 133,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,32 @@
 "CNBC": "63건",
 "Bloomberg": "40건",
 "WSJ": "61건",
-"Reuters": "54건",
+"Reuters": "50건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "31bd6a1fa34b",
+"t": "MU",
+"title": "Should You Buy Micron Stock Before Dec. 9?",
+"url": "https://www.fool.com/investing/2026/12/01/should-you-buy-micron-stock-before-dec-9/",
+"pub": "2026-12-01T06:50:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T07:14:35+00:00"
+},
+{
+"id": "42d9fd9b87e9",
+"t": "SPCX",
+"title": "JP Morgan picks top 7 EU telecom stocks for 2027",
+"url": "https://finance.yahoo.com/markets/stocks/articles/jp-morgan-picks-top-7-064358972.html",
+"pub": "2026-12-01T06:43:58+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T07:14:35+00:00"
+},
 {
 "id": "36303c2e5416",
 "t": "MU",
@@ -45,6 +65,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-01T06:44:16+00:00"
+},
+{
+"id": "394e5df44db4",
+"t": "AMZN",
+"title": "'We Won't Let Amazon Play Us for Fools': Zohran Mamdani Takes Hardline Stand as Proposed New York City Delivery Law Nears Vote",
+"url": "https://finance.yahoo.com/economy/policy/articles/wont-let-amazon-play-us-060606555.html",
+"pub": "2026-12-01T06:06:06+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T07:14:35+00:00"
 },
 {
 "id": "d694361ac4d8",
@@ -7995,34 +8025,94 @@
 "seen": "2026-11-30T14:44:15+00:00"
 },
 {
-"id": "423bc1ccffcf",
-"t": "SPCX",
-"title": "Free SpaceX Shares Could Start U.S. Kids Investing",
-"url": "https://www.fool.com/investing/2026/11/30/free-spacex-shares-could-start-u-s-kids-investing/",
-"pub": "2026-11-30T14:20:02+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:44:15+00:00"
+"id": "fb4197f8275b",
+"t": "",
+"title": "Japan-US defense chiefs’ meeting to be postponed - Kyodo",
+"url": "https://www.financialjuice.com/News/9874061/Japan-US-defense-chiefs-meeting-to-be-postponed---Kyodo.aspx?xy=rss",
+"pub": "2026-12-01T07:10:00+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-01T07:14:35+00:00"
 },
 {
-"id": "975eda8a8d34",
-"t": "MRK",
-"title": "Summit Skyrockets 70% And Delivers A Blow To Merck; Here's What Happened",
-"url": "https://finance.yahoo.com/m/a70efe62-67f7-337d-9e18-f808cab7bc2c/summit-skyrockets-70%25-and.html",
-"pub": "2026-11-30T14:18:50+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T15:14:43+00:00"
+"id": "54bc13f23d90",
+"t": "",
+"title": "UK House Prices Fall for Third Straight Month, Nationwide Says",
+"url": "https://www.bloomberg.com/news/articles/2026-12-01/uk-house-prices-fall-for-third-straight-month-nationwide-says",
+"pub": "2026-12-01T07:05:27+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-01T07:14:35+00:00"
 },
 {
-"id": "0636131a2b08",
-"t": "MRK",
-"title": "Summit Skyrockets 90% And Delivers A Blow To Merck; Here's What Happened",
-"url": "https://finance.yahoo.com/m/a70efe62-67f7-337d-9e18-f808cab7bc2c/summit-skyrockets-90%25-and.html",
-"pub": "2026-11-30T14:18:50+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T17:44:39+00:00"
+"id": "8dfe97615df2",
+"t": "",
+"title": "Oil Prices Rise as Middle East Supply Disruption Concerns Persist",
+"url": "https://www.wsj.com/finance/commodities-futures/oil-prices-rise-as-middle-east-supply-disruption-concerns-persist-2b344e78",
+"pub": "2026-12-01T07:05:00+00:00",
+"src": "WSJ",
+"kind": "market",
+"seen": "2026-12-01T07:14:35+00:00"
+},
+{
+"id": "4cc2f51b8dcb",
+"t": "",
+"title": "Turkey Economy Grows 3% With Tight Policy Clouding Outlook",
+"url": "https://www.bloomberg.com/news/articles/2026-12-01/turkey-economy-grows-3-with-tight-policy-clouding-outlook",
+"pub": "2026-12-01T07:02:52+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-01T07:14:35+00:00"
+},
+{
+"id": "3da719ecd3ad",
+"t": "",
+"title": "Iran claims 2 tankers hit mines off Oman's Khasab, Musandam",
+"url": "https://www.financialjuice.com/News/9874060/Iran-claims-2-tankers-hit-mines-off-Omans-Khasab-Musandam.aspx?xy=rss",
+"pub": "2026-12-01T07:02:26+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-01T07:14:35+00:00"
+},
+{
+"id": "c23448892763",
+"t": "",
+"title": "FTSE 100 Live: UK Stocks Poised to Rise as Global Rally Slows",
+"url": "https://www.bloomberg.com/news/live-blog/2026-12-01/ftse-100-live-pound-gilts-house-prices-pmi-data-ai-stocks-nvidia-brent-crude-what-s-moving-uk-markets-right-now-markets-today-mx4ci9h9",
+"pub": "2026-12-01T06:58:18+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-01T07:14:35+00:00"
+},
+{
+"id": "98a2c176dcd0",
+"t": "",
+"title": "Sovereign fund Danantara Indonesia's chief investment officer steps down - Reuters",
+"url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQZFhkRXJNVThZbXczb040S0NORTUtd2xZV0JZckVOdXNmYjliMWVVVGIwRW9kNEtBd0lIbVpBS3dmT3U4bGM2QXZfSDJ1a1p0dmVvbW1VQ1c3c3ZiLXRieWhPX3JERGJGMEZhUll2bld4dTJKbkMzdWZVWWRZX1BwOVRzZWtWal9LZnNSbnByVDE4dlRSTnVQZ1RadXlfNElocThIV0lQM3lJR1lPWlVjaHZJelVHV0EtRWtvTA?oc=5",
+"pub": "2026-12-01T06:58:00+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-01T07:14:35+00:00"
+},
+{
+"id": "a11a2302b4c4",
+"t": "",
+"title": "Pandu Sjahrir Steps Down as CIO of Indonesia’s Danantara Fund",
+"url": "https://www.bloomberg.com/news/articles/2026-12-01/pandu-sjahrir-steps-down-as-cio-of-indonesia-s-danantara-fund",
+"pub": "2026-12-01T06:51:22+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-01T07:14:35+00:00"
+},
+{
+"id": "4a69adde5c97",
+"t": "",
+"title": "Chocolate fudge recalled in over a dozen states due to undeclared walnut allergen",
+"url": "https://www.foxbusiness.com/economy/chocolate-fudge-recalled-over-dozen-states-due-undeclared-walnut-allergen",
+"pub": "2026-12-01T06:46:10+00:00",
+"src": "Fox Business",
+"kind": "market",
+"seen": "2026-12-01T07:14:35+00:00"
 },
 {
 "id": "d26c4ccc4c7e",
@@ -8033,6 +8123,16 @@
 "src": "WSJ",
 "kind": "market",
 "seen": "2026-12-01T06:44:16+00:00"
+},
+{
+"id": "e9832e247996",
+"t": "",
+"title": "Global Oil Market Risks ‘Big, Big Surplus’ in 2027, Rystad Warns",
+"url": "https://www.bloomberg.com/news/articles/2026-12-01/global-oil-market-risks-big-big-surplus-in-2027-rystad-warns",
+"pub": "2026-12-01T06:33:10+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-01T07:14:35+00:00"
 },
 {
 "id": "3229aa9536a9",
@@ -8073,6 +8173,16 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-12-01T06:44:16+00:00"
+},
+{
+"id": "b1d693b3c2b4",
+"t": "",
+"title": "Dangote Weighs US Cross-Listing of Refinery After IPO",
+"url": "https://www.bloomberg.com/news/articles/2026-12-01/dangote-weighs-us-cross-listing-of-refinery-business-after-ipo",
+"pub": "2026-12-01T06:31:02+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-01T07:14:35+00:00"
 },
 {
 "id": "dc956710bf62",
@@ -8223,6 +8333,16 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-12-01T06:44:16+00:00"
+},
+{
+"id": "c3efb92db87d",
+"t": "",
+"title": "Washington Warns of Growing Business Risks in China",
+"url": "https://www.bloomberg.com/news/videos/2026-12-01/the-china-show-12-1-2026-video",
+"pub": "2026-12-01T06:10:24+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-01T07:14:35+00:00"
 },
 {
 "id": "b3e99ccfcc58",
@@ -10903,126 +11023,6 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-12-01T00:14:55+00:00"
-},
-{
-"id": "ecdfe6ecc64e",
-"t": "",
-"title": "BRL.CHA - Reuters",
-"url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBIaTRUYWlvTFpid1piR1Bac3BXTnNWQWtxOVg0Mi1DRW9FaEgwb0U2RGI4NW41TnVzVzNmampzdlAxRy1zYXhVZFNGRTIwMEIxRkZWeTNqSHkzWkg5T3hTbGJRdWMzZ29ITzM3WW52Zw?oc=5",
-"pub": "2026-11-30T15:22:44+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-01T02:59:49+00:00"
-},
-{
-"id": "41461c4ae180",
-"t": "",
-"title": "GLOAol.KL - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxObFZuR2xFYVFaeW9ZQXEtVWpGcTUzVmFfS2ZjYnRpSzA1dHg0R1ZHYlRNWldQalhQNTlROUtNeEN4OGNsekZFaEoybUNtSXNPaTJPenFIcnpFMl9sTFhLUGFncGlPbEFUdzJXOVJrMXBVQ3B3UGtFVDM5QUo1b0ZMbDBjTTlOOC1ndzJUblotdmxiN2s?oc=5",
-"pub": "2026-11-30T15:22:34+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-30T19:42:54+00:00"
-},
-{
-"id": "416fb8d018cb",
-"t": "",
-"title": "THAFF.PQ - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1BRE16TVBkTWRMNmpIS3lYdUEtN3lXdmcwOF9xYkNwODJXNE4yV2ZqTlJjNmFJVGJYRnhyXzJQeEJudUJWd2dmanVPLTZ4QUFuRFI0b0xNSkI0NGJjVXhtcXJnVVE3UEdISDRVdVR1MVlwcmd1dG5EcVpoY24zQQ?oc=5",
-"pub": "2026-11-30T15:21:40+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-30T18:30:20+00:00"
-},
-{
-"id": "7cd1441b145a",
-"t": "",
-"title": "Broadcom named Top Pick by Morgan Stanley. $AVGO",
-"url": "https://www.financialjuice.com/News/9873029/Broadcom-named-Top-Pick-by-Morgan-Stanley-AVGO.aspx?xy=rss",
-"pub": "2026-11-30T15:18:57+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T15:43:50+00:00"
-},
-{
-"id": "ac5d2622bcc8",
-"t": "",
-"title": "9763.JAX - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5NUlU1RmdGdjRNamZoa1ZjSk9mUjFfSkE0LVJnbUF0UFcxVlZrb21vSTZPOU5neUlMYkRRbGRqb2RLV3RsU2htckdwbjN2RFpPS3MzbnRGQ3pienVNYktpN3Z1UFhHaEwwTXZNdjV0TQ?oc=5",
-"pub": "2026-11-30T15:18:43+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-30T17:14:24+00:00"
-},
-{
-"id": "45de2ad7f80d",
-"t": "",
-"title": "Fear & Greed Index: 32/100 - Fear",
-"url": "https://www.financialjuice.com/News/9873028/Fear--Greed-Index-32100---Fear.aspx?xy=rss",
-"pub": "2026-11-30T15:18:42+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T15:43:50+00:00"
-},
-{
-"id": "e9db47e2b527",
-"t": "",
-"title": "Crypto Fear & Greed Index: 19/100 - Extreme Fear",
-"url": "https://www.financialjuice.com/News/9873027/Crypto-Fear--Greed-Index-19100---Extreme-Fear.aspx?xy=rss",
-"pub": "2026-11-30T15:17:58+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T15:43:50+00:00"
-},
-{
-"id": "5291d69fa9d1",
-"t": "",
-"title": "EXCLUSIVE: Ukraine considers grain transit by rail through Belarus to Baltic, sources say - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPV0RPWUc5TFZJUndrRGVPbzZmZnY4bExXbEtpMVduUWxPZU82d3BDek5HQ25hUHpDTTNKZEkzM25PdnFOai1TOGx0MWpxQlpMVWZXMG5BZm5DYm85a3B5ZEZoNHg4dkxWbDNYTWJReFh2Y3kyMWVhQkZhaXRmMFdpaHJKdGtrXzRIOURRYk9ZVld5Z21MOVJNclRSSEFIdXlwaE9LdFI1U3plMnpRWDBHUVZmc244MlRlVFhwVFFGVDY4d3YxLVZFUEZR?oc=5",
-"pub": "2026-11-30T15:17:08+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-30T15:43:50+00:00"
-},
-{
-"id": "9926f18b8c86",
-"t": "",
-"title": "EU's Trade Chief Sefcovic on MATCH Act: Will do utmost to protect EU interest.",
-"url": "https://www.financialjuice.com/News/9872992/EUs-Trade-Chief-Sefcovic-on-MATCH-Act-Will-do-utmost-to-protect-EU-interest.aspx?xy=rss",
-"pub": "2026-11-30T15:14:50+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T15:14:43+00:00"
-},
-{
-"id": "c51da87cc3d6",
-"t": "",
-"title": "Black Sea CPC blend oil exports set to fall 30% below initial loading plan in November due to storms - Traders and Data.",
-"url": "https://www.financialjuice.com/News/9872991/Black-Sea-CPC-blend-oil-exports-set-to-fall-30-below-initial-loading-plan-in-November-due-to-storms---Traders-and-Data.aspx?xy=rss",
-"pub": "2026-11-30T15:14:33+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T15:14:43+00:00"
-},
-{
-"id": "14a36f61b499",
-"t": "",
-"title": "ECB's President Lagarde: The ECB is working on broadening the swap line regime.",
-"url": "https://www.financialjuice.com/News/9872990/ECBs-President-Lagarde-The-ECB-is-working-on-broadening-the-swap-line-regime.aspx?xy=rss",
-"pub": "2026-11-30T15:14:06+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T15:14:43+00:00"
-},
-{
-"id": "fd8823821ea6",
-"t": "",
-"title": "Huang is not expected to participate in the GTC DC events - Semafor. $NVDA",
-"url": "https://www.financialjuice.com/News/9872989/Huang-is-not-expected-to-participate-in-the-GTC-DC-events---Semafor-NVDA.aspx?xy=rss",
-"pub": "2026-11-30T15:13:15+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T15:14:43+00:00"
 }
 ]
 }
