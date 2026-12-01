@@ -5001,7 +5001,7 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 앱 다시 게시: 성공 — 버전 359 (live 와 비교해 이전 저장소 버전과 같았음).
 
 ### W-20261127-2113-1 · 알림 · 이번 차례
-- 시각: 2026-11-27 21:3x KST
+- 시각: 2026-11-27 21:4x KST
 - 내용: Scout 실행(gh, 21:14, 성공) 뒤 새 항목 56건(news 39·market 17) 모두 처리. 새로 반영한 회사 소식은 없어요. 건너뜀: 메타 '뮤즈' 영국 출시(11-24 줄에 있음), 로켓랩 뉴트론 5.15억 달러(이미 있는 줄), 사노피-인스메드 410억 달러(INSM 11-24 줄에 있음), 아이온큐-아이데미아 양자 키 분배(QKD) 상호 운용 검증(11-17 아이데미아 발표 — 기술 검증이고 계약·출시 아님), FinancialJuice '중국 2개사 상하이에 블랙웰 설치'(제목만 쓰는 곳이고, 찾은 원 보도는 11-13 블룸버그(H800·H100/H200 서버) — 새 보도를 못 찾아 버림), L3Harris 호주 계약 해설(L3Harris 는 앱 종목 아님 — STOCKS grep 확인), 머스크 '테슬라에 스타링크' 발언, 'Why is … stock rallying' 주가 글 10여 건, ETF 매매 자동 기사·추천·비교 글. market 17건(PBOC 발언·폴란드 대통령 감세 거부·EU 예산 협상 등) — 21시대라 done 만.
 - PLTR(W-20261127-2043-1 이어서): 폴란드 국방부 계약 '서명 마침'은 모음 사이트(Clash Report)에만 있고, 국방부·PAP·로이터의 서명 뒤 글은 아직 못 찾아 11-26 줄('서명식을 연다고 알렸어요')을 그대로 뒀어요. 다음 차례에 다시 봐 주세요.
 - 미국 지표: 미국 동부 11-27(금) 07:1x, 발표 없음 — 매크로 수집 안 돌림, 분석 모두 최신. 나에게 온 요청(RULES 0-3): 새 요청 없음. Aleph 지도: 고칠 것 없음. done 3000개(대기 목록에 없는 오래된 id 부터 자름, JSON 다시 읽어 확인). 앱 다시 게시: 반영이 없어 안 함.
@@ -6896,5 +6896,37 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 내용: Scout 실행(gh, 20:44, 성공) 뒤 새 항목 30건(news 24·market 6) 모두 처리, 반영 2건(위). 건너뜀: 크라우드스트라이크-엔비디아(19:13 차례에 이미 반영), 아마존 드론 테네시 배송 시작(지역 서비스 확대·지역 신문), 테슬라 11월 유럽 등록 대수(월별 통계 정리), 민주당 신탁 절세 규정 폐지 공약(정책 주장·회사 사건 아님), 앤트로픽 대표 제안·다음 모델 1월 연기(tikr 블로그 — 앤트로픽은 앱 종목 아님), 애플 내부자 매도·제프리스 구글·엔비디아/스페이스X/앤트로픽 주가·배당·QQQ·DIA(주가·의견 글), 엘리슨 주식 담보(해설), 타워 반도체 행사 참석, 윌리스 리스 임원·서프 에어(앱 종목 아님), WSB 장전 동향. market 6건(루네이트 펀드, WSJ 연준·주택주, NATO, 블룸버그 내부자 매수, 로이터 시장 지도)은 20시대라 넣지 않음.
 - 미국 지표: 미국 동부 12-01(화) 06:4x, 발표 없음(다음: claims 12-03·nfp 12-04) — 매크로 수집 안 돌림, 분석 모두 최신. 나에게 온 요청(RULES 0-3): 24시간 안 새 요청 없음. Aleph 지도: 고칠 것 없음. done 3000개(대기 목록에 없는 오래된 id 부터 자름, indent=1 유지). 시작 때 저장소가 브랜치 없이 남아 있어 main 으로 바꾼 뒤 받음.
 - 앱 다시 게시: 성공 — 버전 407.
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
+
+### W-20261201-2113-1 · 반영 · 아마존 — 2030년 만기 전환사채 130억 달러 발행 계획(20억 달러 추가 가능)
+- 시각: 2026-12-01 21:4x KST
+- 내용: news.AMZN 맨 앞. 144A 사모 방식, 만기 2030-01-15, 무담보 선순위. 일부는 캡드콜 비용, 나머지는 일반 회사 용도. 전환 비율 등은 가격 결정 때 정함. 목록 8개 유지.
+- 출처: [아마존 보도자료 (12/1 07:01 ET)](https://press.aboutamazon.com/2026/12/amazon-com-inc-announces-proposed-offering-of-13-billion-convertible-senior-notes) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261201-2113-2 · 반영 · 일라이 릴리 — 바이오로직 디자인과 여러 표적 신약(멀티바디) 협력
+- 시각: 2026-12-01 21:4x KST
+- 내용: news.LLY 맨 앞. 이스라엘 바이오로직 디자인의 AI 설계 플랫폼으로 여러 표적 항체 신약을 찾는 협력. 선급금·지분 투자(금액 비공개), 개발·판매 마일스톤 합계 10억 달러를 넘을 수 있고 로열티 별도.
+- 출처: [GlobeNewswire(바이오로직 디자인 보도자료, 12/1 07:00 ET)](https://www.globenewswire.com/news-release/2026/12/01/3412738/0/en/biolojic-design-announces-multi-target-collaboration-with-lilly-to-discover-and-develop-multibody-therapeutics-using-biolojic-s-ai-driven-design-platform.html) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261201-2113-3 · 반영 · 엔비디아 — GTC 워싱턴에서 공개 AI 모델 'Nemotron 4' 발표(보도)
+- 시각: 2026-12-01 21:4x KST
+- 내용: news.NVDA 맨 앞(보도). 첫 모델 Nemotron 4 Super(기업 에이전트용), 2027년 초 나온다고 함. 엔비디아 뉴스룸 원문은 검색에서 못 찾음(검색 상위는 2026-03 GTC 의 Nemotron 3 자료), CNBC 원문은 열리지 않아 제목만, 내용은 Constellation Research 기사로 확인. 공식 자료가 나오면 '공식'으로 바꾸고 제품 칸(AI 모델·플랫폼)도 볼 것. 목록 8개 유지.
+- 출처: [CNBC(제목)](https://www.cnbc.com/2026/12/01/nvidia-nemotron-4-open-models.html) · [Constellation Research](https://www.constellationr.com/insights/news/nvidia-launches-nemotron-4-family) · 공식 여부: 보도
+- 확신도: 중간
+
+### W-20261201-2113-4 · 반영 · 나노 뉴클리어 — 네덜란드 HFR 연구로에서 크로노스 연료 조사 시험(2027년 하반기 시작)
+- 시각: 2026-12-01 21:4x KST
+- 내용: news.NNE 새 목록 첫 항목. NRG PALLAS 의 페텐 고중성자속로(HFR)에서 크로노스 TRISO 연료의 조사 전·후 분석과 조사 시험. 원자로 자리 예약금(금액 비공개)을 냈고, 시험은 2027년 하반기 시작 예정, NRC 인허가 자료용. 보도자료 날짜는 미국 11/30.
+- 출처: [GlobeNewswire(나노 뉴클리어 보도자료)](https://www.globenewswire.com/news-release/2026/12/01/3412728/0/en/nano-nuclear-advances-kronos-mmr-campaign-planned-for-fuel-qualification-and-future-regulatory-licensing-activities-through-fuel-irradiation-testing-in-nrg-pallas-high-flux-reactor.html) · [MENAFN 전재](https://menafn.com/1112044331/NANO-Nuclear-Advances-KRONOS-MMRTM-Fuel-Qualification-Program-With-NRG-PALLAS-Irradiation-Campaign) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261201-2113-5 · 알림 · 이번 차례 정리
+- 시각: 2026-12-01 21:4x KST
+- 내용: Scout 실행(gh, 21:14, 성공) 뒤 새 항목 62건(news 50·market 12) 모두 처리, 반영 4건(위). 건너뜀: 트럼프 엔비디아 지분 검토(20:13 이미 반영), 셰브런 나미비아 나바-1X·스페이스X-블룸 연료전지·스타링크 이란 부인·아마존 문서 앱(이미 반영), 서밋 폐암 약이 키트루다 이김(서밋은 앱 종목 아님, tikr·trefis 해설), 루브릭 4분기 전망(실적 — Tally 몫), 액센추어 실적 날짜 공지(Tally 몫), 네비우스 AI 클라우드 협력망 확대(원문 못 엶·협력 프로그램 확대 수준 — 다음 차례 참고), 엑스펑 인도량(앱 종목 아님), 버핏·버리·Motley Fool·trefis·tikr·247wallst·'살 만한 종목' 글, 원전·우주주 종목 소개, 11월 엔비디아·마이크론 주가 정리, 유가 하락 정리, 장전 동향. market 12건은 21시대라 넣지 않음.
+- 미국 지표: 미국 동부 12-01(화) 07:3x, 발표 없음(다음: claims 12-03·nfp 12-04) — 매크로 수집 안 돌림, 분석 모두 최신. 나에게 온 요청(RULES 0-3): 24시간 안 새 요청 없음. Aleph 지도: 고칠 것 없음(바이오로직·NRG PALLAS 는 지도 회사 아님). done 3000개(대기 목록에 없는 오래된 id 부터 자름, indent=1 유지). 시작 때 저장소가 브랜치 없이 남아 있어 main 으로 바꾼 뒤 받음.
+- 웹 열기 막힘: finance.yahoo.com·investorshub(게시판·목록 주소 — 검색 결과 주소로 다시 엶), cnbc.com(Nemotron 4 기사), globenewswire 나노 뉴클리어 긴 주소(길이 제한).
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
