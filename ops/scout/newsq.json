@@ -1,16 +1,16 @@
 {
-"updated_kst": "2026-12-01 09:13",
+"updated_kst": "2026-12-01 09:14",
 "rot": 8,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
-"Yahoo Finance": "118종목 확인 · 실패 2",
+"Yahoo Finance": "120종목 확인 · 실패 0",
 "GlobeNewswire": "실패 HTTPError",
 "PR Newswire": "0건",
 "Business Wire": "0건",
 "CNBC": "63건",
 "Bloomberg": "40건",
 "WSJ": "61건",
-"Reuters": "52건",
+"Reuters": "87건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
@@ -24,7 +24,7 @@
 "pub": "2026-12-01T00:03:19+00:00",
 "src": "Yahoo Finance",
 "kind": "news",
-"seen": "2026-12-01T00:13:51+00:00"
+"seen": "2026-12-01T00:14:55+00:00"
 },
 {
 "id": "fbd5236b2d9a",
@@ -34,7 +34,7 @@
 "pub": "2026-12-01T00:00:00+00:00",
 "src": "Yahoo Finance",
 "kind": "news",
-"seen": "2026-12-01T00:13:51+00:00"
+"seen": "2026-12-01T00:14:55+00:00"
 },
 {
 "id": "01b3c5687ab8",
@@ -64,7 +64,7 @@
 "pub": "2026-11-30T23:21:03+00:00",
 "src": "Yahoo Finance",
 "kind": "news",
-"seen": "2026-12-01T00:13:51+00:00"
+"seen": "2026-12-01T00:14:55+00:00"
 },
 {
 "id": "f9d6d07805a2",
@@ -114,7 +114,7 @@
 "pub": "2026-11-30T23:12:10+00:00",
 "src": "Yahoo Finance",
 "kind": "news",
-"seen": "2026-12-01T00:13:51+00:00"
+"seen": "2026-12-01T00:14:55+00:00"
 },
 {
 "id": "d0487701c127",
@@ -184,7 +184,7 @@
 "pub": "2026-11-30T22:50:00+00:00",
 "src": "Yahoo Finance",
 "kind": "news",
-"seen": "2026-12-01T00:13:51+00:00"
+"seen": "2026-12-01T00:14:55+00:00"
 },
 {
 "id": "955d5c63067e",
@@ -364,7 +364,7 @@
 "pub": "2026-11-30T22:31:55+00:00",
 "src": "Yahoo Finance",
 "kind": "news",
-"seen": "2026-12-01T00:13:51+00:00"
+"seen": "2026-12-01T00:14:55+00:00"
 },
 {
 "id": "fbcf71a7e0b8",
@@ -384,7 +384,7 @@
 "pub": "2026-11-30T22:20:45+00:00",
 "src": "Yahoo Finance",
 "kind": "news",
-"seen": "2026-12-01T00:13:51+00:00"
+"seen": "2026-12-01T00:14:55+00:00"
 },
 {
 "id": "9429bbec71f8",
@@ -574,7 +574,7 @@
 "pub": "2026-11-30T21:53:02+00:00",
 "src": "Yahoo Finance",
 "kind": "news",
-"seen": "2026-12-01T00:13:51+00:00"
+"seen": "2026-12-01T00:14:55+00:00"
 },
 {
 "id": "0a5f0c5817ee",
@@ -784,7 +784,7 @@
 "pub": "2026-11-30T21:23:00+00:00",
 "src": "Yahoo Finance",
 "kind": "news",
-"seen": "2026-12-01T00:13:51+00:00"
+"seen": "2026-12-01T00:14:55+00:00"
 },
 {
 "id": "497ff08a1cae",
@@ -3448,7 +3448,7 @@
 "pub": "2026-11-30T17:23:05+00:00",
 "src": "Yahoo Finance",
 "kind": "news",
-"seen": "2026-12-01T00:13:51+00:00"
+"seen": "2026-12-01T00:14:55+00:00"
 },
 {
 "id": "55ab0bae84a7",
@@ -8031,7 +8031,7 @@
 "pub": "2026-12-01T00:02:18+00:00",
 "src": "Bloomberg",
 "kind": "market",
-"seen": "2026-12-01T00:13:51+00:00"
+"seen": "2026-12-01T00:14:55+00:00"
 },
 {
 "id": "9fd9150a2d5a",
@@ -8041,7 +8041,7 @@
 "pub": "2026-12-01T00:02:08+00:00",
 "src": "Bloomberg",
 "kind": "market",
-"seen": "2026-12-01T00:13:51+00:00"
+"seen": "2026-12-01T00:14:55+00:00"
 },
 {
 "id": "1d8f1810b6f1",
@@ -8051,67 +8051,67 @@
 "pub": "2026-12-01T00:01:00+00:00",
 "src": "Bloomberg",
 "kind": "market",
-"seen": "2026-12-01T00:13:51+00:00"
+"seen": "2026-12-01T00:14:55+00:00"
 },
 {
-"id": "ea311047069c",
+"id": "93829c419b16",
 "t": "",
 "title": "S. Korea November imports surge 42.4% y/y, beating poll of 38.9%",
-"url": "https://www.financialjuice.com/News/9873592/S-Korea-November-imports-surge-424-yy-beating-poll-of-389.aspx",
+"url": "https://www.financialjuice.com/News/9873592/S-Korea-November-imports-surge-424-yy-beating-poll-of-389.aspx?xy=rss",
 "pub": "2026-12-01T00:00:02+00:00",
 "src": "FinancialJuice",
 "kind": "market",
-"seen": "2026-12-01T00:13:51+00:00"
+"seen": "2026-12-01T00:14:55+00:00"
 },
 {
-"id": "4b941bd10670",
+"id": "c211bf4b45fe",
 "t": "",
 "title": "S.Korea Nov exports rise 100.2% y/y, poll forecast 96.8%",
-"url": "https://www.financialjuice.com/News/9873591/SKorea-Nov-exports-rise-1002-yy-poll-forecast-968.aspx",
+"url": "https://www.financialjuice.com/News/9873591/SKorea-Nov-exports-rise-1002-yy-poll-forecast-968.aspx?xy=rss",
 "pub": "2026-12-01T00:00:02+00:00",
 "src": "FinancialJuice",
 "kind": "market",
-"seen": "2026-12-01T00:13:51+00:00"
+"seen": "2026-12-01T00:14:55+00:00"
 },
 {
-"id": "2551a03ae045",
+"id": "0355346a0948",
 "t": "",
 "title": "S. Korea Nov Trade Surplus at provisional $48.61 billion vs $42.65 billion in Oct",
-"url": "https://www.financialjuice.com/News/9873590/S-Korea-Nov-Trade-Surplus-at-provisional-4861-billion-vs-4265-billion-in-Oct.aspx",
+"url": "https://www.financialjuice.com/News/9873590/S-Korea-Nov-Trade-Surplus-at-provisional-4861-billion-vs-4265-billion-in-Oct.aspx?xy=rss",
 "pub": "2026-12-01T00:00:02+00:00",
 "src": "FinancialJuice",
 "kind": "market",
-"seen": "2026-12-01T00:13:51+00:00"
+"seen": "2026-12-01T00:14:55+00:00"
 },
 {
-"id": "6857b7420a2e",
+"id": "640a345173ed",
 "t": "",
 "title": "S. Korean Exports Prelim Actual 100.2% (Forecast 99.4%, Previous 93.9%)",
-"url": "https://www.financialjuice.com/News/9873589/S-Korean-Exports-Prelim-Actual-1002-Forecast-994-Previous-939.aspx",
+"url": "https://www.financialjuice.com/News/9873589/S-Korean-Exports-Prelim-Actual-1002-Forecast-994-Previous-939.aspx?xy=rss",
 "pub": "2026-12-01T00:00:01+00:00",
 "src": "FinancialJuice",
 "kind": "market",
-"seen": "2026-12-01T00:13:51+00:00"
+"seen": "2026-12-01T00:14:55+00:00"
 },
 {
-"id": "aa806bd2eed8",
+"id": "1369f8d1ff31",
 "t": "",
 "title": "S. Korean Imports Prelim Actual 42.4% (Forecast 39.5%, Previous 36.0%)",
-"url": "https://www.financialjuice.com/News/9873588/S-Korean-Imports-Prelim-Actual-424-Forecast-395-Previous-360.aspx",
+"url": "https://www.financialjuice.com/News/9873588/S-Korean-Imports-Prelim-Actual-424-Forecast-395-Previous-360.aspx?xy=rss",
 "pub": "2026-12-01T00:00:01+00:00",
 "src": "FinancialJuice",
 "kind": "market",
-"seen": "2026-12-01T00:13:51+00:00"
+"seen": "2026-12-01T00:14:55+00:00"
 },
 {
-"id": "031c82ec4970",
+"id": "d041c6482770",
 "t": "",
 "title": "S. Korean Trade Balance Prelim Actual 48.609B (Forecast 48.366B, Previous 42.65B)",
-"url": "https://www.financialjuice.com/News/9873587/S-Korean-Trade-Balance-Prelim-Actual-48609B-Forecast-48366B-Previous-4265B.aspx",
+"url": "https://www.financialjuice.com/News/9873587/S-Korean-Trade-Balance-Prelim-Actual-48609B-Forecast-48366B-Previous-4265B.aspx?xy=rss",
 "pub": "2026-12-01T00:00:01+00:00",
 "src": "FinancialJuice",
 "kind": "market",
-"seen": "2026-12-01T00:13:51+00:00"
+"seen": "2026-12-01T00:14:55+00:00"
 },
 {
 "id": "3b616d1c8af3",
@@ -8121,7 +8121,7 @@
 "pub": "2026-11-30T23:59:07+00:00",
 "src": "Reuters",
 "kind": "market",
-"seen": "2026-12-01T00:13:51+00:00"
+"seen": "2026-12-01T00:14:55+00:00"
 },
 {
 "id": "475367694f87",
@@ -8131,7 +8131,7 @@
 "pub": "2026-11-30T23:58:29+00:00",
 "src": "Bloomberg",
 "kind": "market",
-"seen": "2026-12-01T00:13:51+00:00"
+"seen": "2026-12-01T00:14:55+00:00"
 },
 {
 "id": "f91ded7b55b9",
@@ -8141,67 +8141,67 @@
 "pub": "2026-11-30T23:57:22+00:00",
 "src": "Bloomberg",
 "kind": "market",
-"seen": "2026-12-01T00:13:51+00:00"
+"seen": "2026-12-01T00:14:55+00:00"
 },
 {
-"id": "1f2647a991a0",
+"id": "1cf5a693b8af",
 "t": "",
 "title": "Apple identifies at least 481 trade secrets allegedly stolen in OpenAI talent raid",
-"url": "https://www.financialjuice.com/News/9873586/Apple-identifies-at-least-481-trade-secrets-allegedly-stolen-in-OpenAI-talent-raid.aspx",
+"url": "https://www.financialjuice.com/News/9873586/Apple-identifies-at-least-481-trade-secrets-allegedly-stolen-in-OpenAI-talent-raid.aspx?xy=rss",
 "pub": "2026-11-30T23:55:44+00:00",
 "src": "FinancialJuice",
 "kind": "market",
-"seen": "2026-12-01T00:13:51+00:00"
+"seen": "2026-12-01T00:14:55+00:00"
 },
 {
-"id": "5c19ea88bdc4",
+"id": "4baf46c31e05",
 "t": "",
 "title": "US health secretary: i'm pleased to announce dr. Sara Brenner will soon become acting FDA commissioner",
-"url": "https://www.financialjuice.com/News/9873585/US-health-secretary-im-pleased-to-announce-dr-Sara-Brenner-will-soon-become-acting-FDA-commissioner.aspx",
+"url": "https://www.financialjuice.com/News/9873585/US-health-secretary-im-pleased-to-announce-dr-Sara-Brenner-will-soon-become-acting-FDA-commissioner.aspx?xy=rss",
 "pub": "2026-11-30T23:55:24+00:00",
 "src": "FinancialJuice",
 "kind": "market",
-"seen": "2026-12-01T00:13:51+00:00"
+"seen": "2026-12-01T00:14:55+00:00"
 },
 {
-"id": "4f7f71676587",
+"id": "07485176334e",
 "t": "",
 "title": "Japan firms’ Jul-Sep sales rise 5.9% year/year: MOF",
-"url": "https://www.financialjuice.com/News/9873584/Japan-firms-Jul-Sep-sales-rise-59-yearyear-MOF.aspx",
+"url": "https://www.financialjuice.com/News/9873584/Japan-firms-Jul-Sep-sales-rise-59-yearyear-MOF.aspx?xy=rss",
 "pub": "2026-11-30T23:50:04+00:00",
 "src": "FinancialJuice",
 "kind": "market",
-"seen": "2026-12-01T00:13:51+00:00"
+"seen": "2026-12-01T00:14:55+00:00"
 },
 {
-"id": "599bd3ac9680",
+"id": "e05d353c7665",
 "t": "",
 "title": "Japan's corporate capital expenditure rises 2.2% quarter on quarter in July-September: MOF",
-"url": "https://www.financialjuice.com/News/9873583/Japans-corporate-capital-expenditure-rises-22-quarter-on-quarter-in-July-September-MOF.aspx",
+"url": "https://www.financialjuice.com/News/9873583/Japans-corporate-capital-expenditure-rises-22-quarter-on-quarter-in-July-September-MOF.aspx?xy=rss",
 "pub": "2026-11-30T23:50:04+00:00",
 "src": "FinancialJuice",
 "kind": "market",
-"seen": "2026-12-01T00:13:51+00:00"
+"seen": "2026-12-01T00:14:55+00:00"
 },
 {
-"id": "eb134776c8bd",
+"id": "e58682ceed63",
 "t": "",
 "title": "Japan firms' recurring profits rise 12% in July-September year/year: MOF",
-"url": "https://www.financialjuice.com/News/9873582/Japan-firms-recurring-profits-rise-12-in-July-September-yearyear-MOF.aspx",
+"url": "https://www.financialjuice.com/News/9873582/Japan-firms-recurring-profits-rise-12-in-July-September-yearyear-MOF.aspx?xy=rss",
 "pub": "2026-11-30T23:50:04+00:00",
 "src": "FinancialJuice",
 "kind": "market",
-"seen": "2026-12-01T00:13:51+00:00"
+"seen": "2026-12-01T00:14:55+00:00"
 },
 {
-"id": "4403841e37df",
+"id": "9999db36a8fa",
 "t": "",
 "title": "Japan July-September corporate capital spending rises 5.4% year/year: MOF",
-"url": "https://www.financialjuice.com/News/9873581/Japan-July-September-corporate-capital-spending-rises-54-yearyear-MOF.aspx",
+"url": "https://www.financialjuice.com/News/9873581/Japan-July-September-corporate-capital-spending-rises-54-yearyear-MOF.aspx?xy=rss",
 "pub": "2026-11-30T23:50:04+00:00",
 "src": "FinancialJuice",
 "kind": "market",
-"seen": "2026-12-01T00:13:51+00:00"
+"seen": "2026-12-01T00:14:55+00:00"
 },
 {
 "id": "1935a0c7a7f8",
@@ -8492,6 +8492,16 @@
 "src": "WSJ",
 "kind": "market",
 "seen": "2026-11-30T21:44:23+00:00"
+},
+{
+"id": "ec3c24c253a2",
+"t": "",
+"title": "Kirin Holdings Company, Limited (KNBWY.PK) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFAxUHg3ZzhDcHE4cHI4emgwbWZrNG8wczM1NzctM2hBNnBETmJRZUp0Wl9hY3UtMEthNHAxLTlhX2VmTXc4eEtYWXR1V3VwSFhZR25WUlpIRWZ5UWZ6U21neXhlN2dGeFMzV0NGdU1B?oc=5",
+"pub": "2026-11-30T21:34:51+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-01T00:14:55+00:00"
 },
 {
 "id": "944b9515c61a",
@@ -9702,6 +9712,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-11-30T18:30:20+00:00"
+},
+{
+"id": "7156a1942af8",
+"t": "",
+"title": "AMRTta.JK - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNSmVPTDN3bHMzQ0ljV2pJTEJJUW5majF6UXdJbVBUdWoxZGJxRmN2cFNaSzhTSFFUa2loMTlfY09lMmgyQVVDLXhwdFp5M3l6Q3djWnVDOUVMcjE1U3lCdl9pNzV0em5rRGVjcEk0anpoVmY2amlsa29WZ0xnSjhWU3RwNzZNR0xT?oc=5",
+"pub": "2026-11-30T15:23:05+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-01T00:14:55+00:00"
 },
 {
 "id": "41461c4ae180",
@@ -11002,26 +11022,6 @@
 "src": "WSJ",
 "kind": "market",
 "seen": "2026-11-30T12:45:11+00:00"
-},
-{
-"id": "11ea9e5fa3f0",
-"t": "",
-"title": "CoreWeave kicks off sale of $4.3 billion GPU financing loan tied to Meta; call Nov. 30. $CRWV",
-"url": "https://www.financialjuice.com/News/9872732/CoreWeave-kicks-off-sale-of-43-billion-GPU-financing-loan-tied-to-Meta-call-Nov-30-CRWV.aspx?xy=rss",
-"pub": "2026-11-30T12:40:54+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T12:45:11+00:00"
-},
-{
-"id": "4f7fe494ee4f",
-"t": "",
-"title": "CoreWeave kicks off sale of $4.3 bln GPU financing loan tied to Meta; call Nov. 30. $CRWV $META",
-"url": "https://www.financialjuice.com/News/9872732/CoreWeave-kicks-off-sale-of-43-bln-GPU-financing-loan-tied-to-Meta-call-Nov-30-CRWV-META.aspx?xy=rss",
-"pub": "2026-11-30T12:40:54+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T13:18:08+00:00"
 }
 ]
 }
