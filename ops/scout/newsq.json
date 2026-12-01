@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-12-01 14:43",
-"rot": 132,
+"updated_kst": "2026-12-01 15:14",
+"rot": 13,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,22 @@
 "CNBC": "63건",
 "Bloomberg": "40건",
 "WSJ": "61건",
-"Reuters": "85건",
+"Reuters": "86건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "64e460d0aeec",
+"t": "NVDA",
+"title": "Move Over, Nvidia. This Top Wall Street Bank Thinks This Is the Best AI Stock To Buy Now",
+"url": "https://www.fool.com/investing/2026/12/01/move-over-nvidia-this-top-wall-street-bank-thinks-this-is-the-best-ai-stock-to-buy-now/",
+"pub": "2026-12-01T05:50:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T06:14:12+00:00"
+},
 {
 "id": "6bed52c117bb",
 "t": "QNT",
@@ -8015,14 +8025,64 @@
 "seen": "2026-11-30T14:44:15+00:00"
 },
 {
-"id": "1003ef5fabab",
-"t": "NVDA",
-"title": "Is Apple Stock Still a Buy After Its 32% Run?",
-"url": "https://www.fool.com/investing/2026/11/30/is-stock-still-a-buy-after-its-run/",
-"pub": "2026-11-30T14:17:01+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:44:15+00:00"
+"id": "b3e99ccfcc58",
+"t": "",
+"title": "Netherlands S&P Global November manufacturing PMI at 56.0, up from 55.0 in October",
+"url": "https://www.financialjuice.com/News/9873973/Netherlands-SP-Global-November-manufacturing-PMI-at-560-up-from-550-in-October.aspx?xy=rss",
+"pub": "2026-12-01T06:00:02+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-01T06:14:12+00:00"
+},
+{
+"id": "05c111eed49e",
+"t": "",
+"title": "Russia S&P Global November manufacturing PMI at 48.9 vs 49.9 in October",
+"url": "https://www.financialjuice.com/News/9873972/Russia-SP-Global-November-manufacturing-PMI-at-489-vs-499-in-October.aspx?xy=rss",
+"pub": "2026-12-01T06:00:02+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-01T06:14:12+00:00"
+},
+{
+"id": "02a6ebebe2df",
+"t": "",
+"title": "Eisenkot, Trump discussed Iran, disarming Hamas, and other matters: Eisenkot's office",
+"url": "https://www.financialjuice.com/News/9873971/Eisenkot-Trump-discussed-Iran-disarming-Hamas-and-other-matters-Eisenkots-office.aspx?xy=rss",
+"pub": "2026-12-01T05:59:19+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-01T06:14:12+00:00"
+},
+{
+"id": "bc6b0aa9d82b",
+"t": "",
+"title": "Top Economists See Bigger India Rate Hike on Growth, Inflation",
+"url": "https://www.bloomberg.com/news/articles/2026-12-01/top-economists-see-bigger-india-rate-hike-on-growth-inflation",
+"pub": "2026-12-01T05:59:14+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-01T06:14:12+00:00"
+},
+{
+"id": "6f59ae96e72d",
+"t": "",
+"title": "Israel's Eisenkot spoke by phone with Trump: Eisenkot's office",
+"url": "https://www.financialjuice.com/News/9873970/Israels-Eisenkot-spoke-by-phone-with-Trump-Eisenkots-office.aspx?xy=rss",
+"pub": "2026-12-01T05:58:42+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-01T06:14:12+00:00"
+},
+{
+"id": "1a2fe0f92f4f",
+"t": "",
+"title": "Australia Household Spending Nearly Stalls",
+"url": "https://www.bloomberg.com/news/videos/2026-12-01/australia-household-spending-nearly-stalls-video",
+"pub": "2026-12-01T05:58:33+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-01T06:14:12+00:00"
 },
 {
 "id": "563e4b320b92",
@@ -10963,66 +11023,6 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-11-30T15:05:52+00:00"
-},
-{
-"id": "8fbdf7b9f16d",
-"t": "",
-"title": "US Natural Gas Drop on Warmer Forecasts in Midwest, Northeast",
-"url": "https://www.bloomberg.com/news/articles/2026-11-30/us-natural-gas-drop-on-warmer-forecasts-in-midwest-northeast",
-"pub": "2026-11-30T14:41:01+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-30T15:05:52+00:00"
-},
-{
-"id": "0d71bb1100e1",
-"t": "",
-"title": "Oil Futures Rise As OPEC+ Puts Off 2027 Output Decisions",
-"url": "https://www.wsj.com/finance/commodities-futures/oil-prices-mixed-may-be-buoyed-by-supply-concerns-bc5f4300",
-"pub": "2026-11-30T14:41:00+00:00",
-"src": "WSJ",
-"kind": "market",
-"seen": "2026-11-30T14:44:15+00:00"
-},
-{
-"id": "5d8be719f8cf",
-"t": "",
-"title": "UK's PM Burnham: More AI-assisted cyber attacks in November vs prior 6 months.",
-"url": "https://www.financialjuice.com/News/9872931/UKs-PM-Burnham-More-AI-assisted-cyber-attacks-in-November-vs-prior-6-months.aspx?xy=rss",
-"pub": "2026-11-30T14:39:30+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T14:44:15+00:00"
-},
-{
-"id": "77a52b3c52f6",
-"t": "",
-"title": "UK's PM Burnham: AI security institute believe AI capabilities could advance faster than we can control them.",
-"url": "https://www.financialjuice.com/News/9872930/UKs-PM-Burnham-AI-security-institute-believe-AI-capabilities-could-advance-faster-than-we-can-control-them.aspx?xy=rss",
-"pub": "2026-11-30T14:37:41+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T14:44:15+00:00"
-},
-{
-"id": "6d5a60595fda",
-"t": "",
-"title": "UK's PM Burnham: Received letter from AI security institute warning AI could start developing its own AI tools.",
-"url": "https://www.financialjuice.com/News/9872929/UKs-PM-Burnham-Received-letter-from-AI-security-institute-warning-AI-could-start-developing-its-own-AI-tools.aspx?xy=rss",
-"pub": "2026-11-30T14:37:29+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T14:44:15+00:00"
-},
-{
-"id": "f11cc8d60f9e",
-"t": "",
-"title": "UK's PM Burnham: Got letter from AI Security Institute, will make it public",
-"url": "https://www.financialjuice.com/News/9872928/UKs-PM-Burnham-Got-letter-from-AI-Security-Institute-will-make-it-public.aspx?xy=rss",
-"pub": "2026-11-30T14:36:47+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T14:44:15+00:00"
 }
 ]
 }
