@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-12-01 12:14",
-"rot": 130,
+"updated_kst": "2026-12-01 12:43",
+"rot": 11,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,92 @@
 "CNBC": "63건",
 "Bloomberg": "40건",
 "WSJ": "61건",
-"Reuters": "50건",
+"Reuters": "76건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "7ef992c7522d",
+"t": "NVDA",
+"title": "Dow, S&P 500, Nasdaq Futures Climb After November Rout, AI Stocks Face A Test As Huang Heads To Congress: BE, LULU, IBRX, RBRK Stocks In Focus",
+"url": "https://stocktwits.com/news-articles/markets/equity/dow-s-and-p-500-nasdaq-futures-climb-after-november-rout-be-lulu-ibrx-rbrk/cNPCxnfR98N",
+"pub": "2026-12-01T03:25:18+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T03:43:46+00:00"
+},
+{
+"id": "418fef5f71c0",
+"t": "GOOGL",
+"title": "How Amazon, Alphabet, Microsoft, and Nvidia Stock Has Moved Since the Anthropic IPO",
+"url": "https://www.fool.com/investing/2026/11/30/how-amazon-alphabet-microsoft-and-nvidia-stock-has-moved-since-the-anthropic-ipo/",
+"pub": "2026-12-01T03:20:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T03:43:46+00:00"
+},
+{
+"id": "fb87a32e9838",
+"t": "PLTR",
+"title": "Palantir Gets Two Wall Street Buy Calls: Bernstein Sees $100B AI Opportunity, Stifel Bets On Sovereign AI",
+"url": "https://stocktwits.com/news-articles/markets/equity/pltr-stock-bernstein-100-billion-ai-business-stifel-price-targets/cNPCxLwR98Z",
+"pub": "2026-12-01T03:17:46+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T03:43:46+00:00"
+},
+{
+"id": "1ea974cc644a",
+"t": "BRKB",
+"title": "Is Berkshire Hathaway (BRK.B) Fully Valued As Its Shares Test Conflicting Fair Value Views?",
+"url": "https://finance.yahoo.com/markets/stocks/articles/berkshire-hathaway-brk-b-fully-031252770.html",
+"pub": "2026-12-01T03:12:52+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T03:43:46+00:00"
+},
+{
+"id": "2057a0e1d1ad",
+"t": "NVDA",
+"title": "VanEck Semiconductor ETF Just Had Its Worst Month of 2026. Here's Why I See It as the Best Buying Opportunity of the Year.",
+"url": "https://www.fool.com/investing/2026/11/30/vaneck-semiconductor-etf-just-had-its-worst-month-of-2026-here-s-why-i-see-it-as-the-best-buying-opportunity-of-the-year/",
+"pub": "2026-12-01T03:11:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T03:43:46+00:00"
+},
+{
+"id": "4d2b82f71685",
+"t": "CSCO",
+"title": "What Could Cisco (CSCO) Gain From Its New AI Security Push?",
+"url": "https://finance.yahoo.com/technology/ai/articles/could-cisco-csco-gain-ai-031102676.html",
+"pub": "2026-12-01T03:11:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T03:43:46+00:00"
+},
+{
+"id": "cac8251d657f",
+"t": "NVDA",
+"title": "Warning for TSMC: SemiAnalysis Sees “Order Cancellations and Freezes” After a US Rule on Chinese Chip Designers",
+"url": "https://www.tikr.com/blog/warning-for-tsmc-semianalysis-sees-order-cancellations-and-freezes-after-a-us-rule-on-chinese-chip-designers",
+"pub": "2026-12-01T03:08:01+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T03:43:46+00:00"
+},
+{
+"id": "b5fa94183eaf",
+"t": "SPCX",
+"title": "SpaceX vs. Anthropic: Which Is the Better Recent IPO to Buy?",
+"url": "https://www.fool.com/investing/2026/11/30/spacex-vs-anthropic-which-is-the-better-recent-ipo-to-buy/",
+"pub": "2026-12-01T03:07:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T03:43:46+00:00"
+},
 {
 "id": "f5d122d85c72",
 "t": "MRK",
@@ -67,6 +147,16 @@
 "seen": "2026-12-01T02:59:49+00:00"
 },
 {
+"id": "416b40b86aa2",
+"t": "NET",
+"title": "Cloudflare (NET) is Turning AI Worries Into a Winning Trade",
+"url": "https://finance.yahoo.com/technology/ai/articles/cloudflare-net-turning-ai-worries-023738534.html",
+"pub": "2026-12-01T02:37:38+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T03:43:46+00:00"
+},
+{
 "id": "f34a297473c7",
 "t": "BE",
 "title": "UBS spots golden buying opportunity in an energy stock down 50%",
@@ -85,6 +175,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-01T02:43:49+00:00"
+},
+{
+"id": "19bc8c9c53aa",
+"t": "NVDA",
+"title": "Trump Says Jensen Huang Has ‘Other Chips in His Brain’ Nobody Knows About, Calls Nvidia Blackwell AI Chips ‘Impossible to Pirate’: ‘China Can’t Copy’",
+"url": "https://finance.yahoo.com/technology/ai/articles/trump-says-jensen-huang-other-023006859.html",
+"pub": "2026-12-01T02:30:06+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T03:43:46+00:00"
 },
 {
 "id": "043ec397e0e2",
@@ -7924,104 +8024,34 @@
 "seen": "2026-11-30T14:16:24+00:00"
 },
 {
-"id": "49b3513c8e5a",
-"t": "VST",
-"title": "VST or PEG: Which Utility Stock Has Greater Upside Potential Now?",
-"url": "https://finance.yahoo.com/energy/articles/vst-peg-utility-stock-greater-140200978.html",
-"pub": "2026-11-30T14:02:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T15:14:43+00:00"
+"id": "b12f78661aaa",
+"t": "",
+"title": "Wheat Rebounds as Black Sea Disruptions Offset Weak US Exports",
+"url": "https://www.bloomberg.com/news/articles/2026-12-01/wheat-rebounds-as-black-sea-disruptions-offset-weak-us-exports",
+"pub": "2026-12-01T03:24:34+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-01T03:43:46+00:00"
 },
 {
-"id": "46b254c399df",
-"t": "PG",
-"title": "4 Dividend Aristocrats Powering SCHD’s Unstoppable Payouts",
-"url": "https://247wallst.com/investing/2026/11/30/4-dividend-aristocrats-powering-schds-unstoppable-payouts/",
-"pub": "2026-11-30T14:01:52+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T15:05:52+00:00"
+"id": "103a6592808e",
+"t": "",
+"title": "Chinese Stock Margin Purchases Rise at Fastest Pace Since 2024",
+"url": "https://www.bloomberg.com/news/articles/2026-12-01/chinese-stock-margin-purchases-rise-at-fastest-pace-since-2024",
+"pub": "2026-12-01T03:24:33+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-01T03:43:46+00:00"
 },
 {
-"id": "3afc762fcf47",
-"t": "MPWR",
-"title": "Why Should MPWR Stock Holders Watch One Number?",
-"url": "https://www.trefis.com/stock/mpwr/articles/629720/why-should-mpwr-stock-holders-watch-one-number/2026-11-30",
-"pub": "2026-11-30T14:01:15+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:16:24+00:00"
-},
-{
-"id": "6853738e6aae",
-"t": "ILMN",
-"title": "Global Epigenetic Biological Age Diagnostic Market Report 2026 | Capitalize on 15.6% CAGR Through 2030 as Illumina, Zymo Research, TruDiagnostic and Deep Longevity Scale AI Testing",
-"url": "https://finance.yahoo.com/healthcare/articles/global-epigenetic-biological-age-diagnostic-140100014.html",
-"pub": "2026-11-30T14:01:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:44:15+00:00"
-},
-{
-"id": "d5f12b9ae811",
-"t": "GOOGL",
-"title": "NeuBird Launches Incident Command: The AI SRE Now Drives Incident Response End to End and Brings Humans In",
-"url": "https://finance.yahoo.com/technology/ai/articles/neubird-launches-incident-command-ai-140000474.html",
-"pub": "2026-11-30T14:00:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:16:24+00:00"
-},
-{
-"id": "2f14746577b0",
-"t": "NVDA",
-"title": "NVIDIA Announces Expanded National Security and Export Controls Compliance Programs",
-"url": "https://finance.yahoo.com/technology/articles/nvidia-announces-expanded-national-security-140000899.html",
-"pub": "2026-11-30T14:00:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:16:24+00:00"
-},
-{
-"id": "148a50f8c104",
-"t": "NVDA",
-"title": "Silicon Motion Joins NVIDIA MGX AI Factory Ecosystem to Deliver Reliable Boot Storage for Next-Generation AI Infrastructure",
-"url": "https://finance.yahoo.com/technology/ai/articles/silicon-motion-joins-nvidia-mgx-140000305.html",
-"pub": "2026-11-30T14:00:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:16:24+00:00"
-},
-{
-"id": "43c041df68f7",
-"t": "AMZN",
-"title": "Versa Named Amazon VPC SSE connect Launch Partner",
-"url": "https://finance.yahoo.com/technology/articles/versa-named-amazon-vpc-sse-140000209.html",
-"pub": "2026-11-30T14:00:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:16:24+00:00"
-},
-{
-"id": "cdb441d46582",
-"t": "AMZN",
-"title": "Fortinet Advances AI and Cloud Security at AWS re:Invent 2026",
-"url": "https://finance.yahoo.com/technology/ai/articles/fortinet-advances-ai-cloud-security-140000357.html",
-"pub": "2026-11-30T14:00:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:16:24+00:00"
-},
-{
-"id": "31b11fb7298b",
-"t": "AMZN",
-"title": "Cohesity Data Protection Technology Helps Extend AWS Backup to On-Premises and Self-Managed Workloads",
-"url": "https://finance.yahoo.com/technology/ai/articles/cohesity-data-protection-technology-helps-140000203.html",
-"pub": "2026-11-30T14:00:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:16:24+00:00"
+"id": "bf7a847ad83d",
+"t": "",
+"title": "BNP Strategist Chi Lo on Global Volatility",
+"url": "https://www.bloomberg.com/news/videos/2026-12-01/bnp-strategist-chi-lo-on-global-volatility-video",
+"pub": "2026-12-01T03:10:54+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-01T03:43:46+00:00"
 },
 {
 "id": "9fd70ccd02bb",
@@ -10989,36 +11019,6 @@
 "title": "Apple: Partnerships allow Siri AI to reference broad set of up-to-date news sources. $AAPL",
 "url": "https://www.financialjuice.com/News/9872873/Apple-Partnerships-allow-Siri-AI-to-reference-broad-set-of-up-to-date-news-sources-AAPL.aspx?xy=rss",
 "pub": "2026-11-30T14:04:12+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T14:16:24+00:00"
-},
-{
-"id": "7f2bf987a782",
-"t": "",
-"title": "Nvidia: Will work with Congress to combat smuggling. $NVDA",
-"url": "https://www.financialjuice.com/News/9872872/Nvidia-Will-work-with-Congress-to-combat-smuggling-NVDA.aspx?xy=rss",
-"pub": "2026-11-30T14:03:35+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T14:16:24+00:00"
-},
-{
-"id": "e460e14a6e39",
-"t": "",
-"title": "Nvidia will continue conducting post-shipment verifications. $NVDA",
-"url": "https://www.financialjuice.com/News/9872871/Nvidia-will-continue-conducting-post-shipment-verifications-NVDA.aspx?xy=rss",
-"pub": "2026-11-30T14:03:16+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T14:16:24+00:00"
-},
-{
-"id": "34aeed785c7b",
-"t": "",
-"title": "Apple partnerships expand access to news content in Siri AI responses. $AAPL",
-"url": "https://www.financialjuice.com/News/9872870/Apple-partnerships-expand-access-to-news-content-in-Siri-AI-responses-AAPL.aspx?xy=rss",
-"pub": "2026-11-30T14:02:54+00:00",
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-11-30T14:16:24+00:00"
