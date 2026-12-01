@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-12-01 09:44",
-"rot": 68,
+"updated_kst": "2026-12-01 09:47",
+"rot": 128,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,7 +10,7 @@
 "CNBC": "63건",
 "Bloomberg": "40건",
 "WSJ": "61건",
-"Reuters": "83건",
+"Reuters": "50건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
@@ -445,6 +445,26 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-30T23:14:57+00:00"
+},
+{
+"id": "a46bc7ad2a36",
+"t": "COST",
+"title": "Why Elliott Prefers Bonds To Expensive Consumer Defensive Stocks",
+"url": "https://cdn.jwplayer.com/previews/UCo8loSr",
+"pub": "2026-11-30T22:37:12+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T00:47:32+00:00"
+},
+{
+"id": "0c104c3e4ed1",
+"t": "VZ",
+"title": "The Dealmaking 3:  Nike-Chicago Marathon Deal, LaLiga-Verizon, Trackman at Sawgrass",
+"url": "https://finance.yahoo.com/media-advertising/articles/dealmaking-3-nike-chicago-marathon-223343624.html",
+"pub": "2026-11-30T22:33:43+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T00:47:32+00:00"
 },
 {
 "id": "b1fcbff37a77",
@@ -2561,6 +2581,16 @@
 "seen": "2026-11-30T18:45:09+00:00"
 },
 {
+"id": "d630746011ee",
+"t": "V",
+"title": "Visa Has Huge, Unusual Call Options Activity - Will a Rate Hike Spoil Christmas or Is V Stock Too Cheap?",
+"url": "https://www.barchart.com/story/news/9061860/visa-has-huge-unusual-call-options-activity-will-a-rate-hike-spoil-christmas-or-is-v-stock-too-cheap",
+"pub": "2026-11-30T18:30:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T00:47:32+00:00"
+},
+{
 "id": "d794805dbb55",
 "t": "NVDA",
 "title": "Why Bloom Energy Stock Popped Today",
@@ -3451,6 +3481,16 @@
 "seen": "2026-11-30T18:14:47+00:00"
 },
 {
+"id": "91fef926e22f",
+"t": "CRWV",
+"title": "CoreWeave Kicks Off Sale of $4.3 Billion Loan Tied to Meta",
+"url": "https://finance.yahoo.com/video/coreweave-kicks-off-sale-4-173653103.html",
+"pub": "2026-11-30T17:36:53+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T00:47:32+00:00"
+},
+{
 "id": "7f3dc37d1129",
 "t": "RKLB",
 "title": "Rocket Lab Stock Jumps. Its Next Big Growth Driver Is Still Waiting in the Wings",
@@ -3962,6 +4002,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-30T17:14:24+00:00"
+},
+{
+"id": "79acc55eeb37",
+"t": "CRM",
+"title": "Dear Salesforce Stock Fans, Mark Your Calendars for December 2",
+"url": "https://www.barchart.com/story/news/9060132/dear-salesforce-stock-fans-mark-your-calendars-for-december-2",
+"pub": "2026-11-30T16:45:07+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T00:47:32+00:00"
 },
 {
 "id": "6f91e4e12598",
@@ -7974,54 +8024,14 @@
 "seen": "2026-11-30T13:55:05+00:00"
 },
 {
-"id": "2208ad0b6756",
-"t": "MU",
-"title": "SK Hynix Is the Real Loser in Nvidia’s Rubin Slip on “HBM4 Issues”",
-"url": "https://www.tikr.com/blog/sk-hynix-stock-nvidia-rubin-delay-hbm4-issues",
-"pub": "2026-11-30T13:39:13+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T13:55:05+00:00"
-},
-{
-"id": "be234611ca13",
-"t": "NFLX",
-"title": "David Einhorn and 9 Other Big Funds Bought Comcast Last Quarter, While 8 Sold. Who’s Right?",
-"url": "https://www.tikr.com/blog/comcast-stock-david-einhorn-big-funds-bought-sold",
-"pub": "2026-11-30T13:38:33+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T13:55:05+00:00"
-},
-{
-"id": "784e25e29856",
-"t": "CRWV",
-"title": "CoreWeave seeks $4.3 billion loan tied to Meta contract",
-"url": "https://finance.yahoo.com/markets/article/coreweave-seeks-43-billion-loan-tied-to-meta-contract-133814476.html",
-"pub": "2026-11-30T13:38:14+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T13:45:11+00:00"
-},
-{
-"id": "d4a9d776562d",
-"t": "SPCX",
-"title": "What Tesla Holders Pay For Beyond Cars",
-"url": "https://www.trefis.com/stock/tsla/articles/629673/what-tesla-holders-pay-for-beyond-cars/2026-11-30",
-"pub": "2026-11-30T13:38:02+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T13:55:05+00:00"
-},
-{
-"id": "ede7fbabed03",
-"t": "MU",
-"title": "Chip Stocks Haven’t Done This Since the 2008 Crash",
-"url": "https://247wallst.com/investing/2026/11/30/chip-stocks-havent-done-this-since-the-2008-crash/",
-"pub": "2026-11-30T13:37:16+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T13:45:11+00:00"
+"id": "75b6b87e3274",
+"t": "",
+"title": "Nikkei Rises 0.1%, Led by Tech Stocks",
+"url": "https://www.wsj.com/finance/stocks/nikkei-rises-0-1-led-by-tech-stocks-e4e46cac",
+"pub": "2026-12-01T00:44:00+00:00",
+"src": "WSJ",
+"kind": "market",
+"seen": "2026-12-01T00:47:32+00:00"
 },
 {
 "id": "6060c07aa59b",
@@ -8662,6 +8672,26 @@
 "src": "WSJ",
 "kind": "market",
 "seen": "2026-11-30T22:14:33+00:00"
+},
+{
+"id": "3249783621be",
+"t": "",
+"title": "Basic Materials Roundup: Market Talk",
+"url": "https://www.wsj.com/business/basic-materials-roundup-market-talk-2095c935",
+"pub": "2026-11-30T21:57:00+00:00",
+"src": "WSJ",
+"kind": "market",
+"seen": "2026-12-01T00:47:32+00:00"
+},
+{
+"id": "de8fffe1a9a6",
+"t": "",
+"title": "Japan HR software firm WHI cuts top end indicated IPO price by 5% - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQdjRZbTZoQnozc0VQNVR2dVV1b21uZGRVUFlpZWZKemRrMm00MGlFVzdSZDBpRlBLN0ZiUHNQZDc3eGhCZVFGQmdXWHhGUV85SVgwbzFxTW5ycG5aeTY1d2RIMk43ckpycnAwb3ViejdQUzU2UzRZbVFxLTFTR2hMQ3I3dW9ZRkUxMTFXcHNTVXRCTmR1b1NYdHVBcURpRzBJZ01Gc0d5VUFTV1pvckhmRV9SNA?oc=5",
+"pub": "2026-11-30T21:54:09+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-01T00:47:32+00:00"
 },
 {
 "id": "b03c4461c1a2",
@@ -10990,36 +11020,6 @@
 "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOZlEya2pIWDNkR2c0VnRidkEyU3FJQTBZZF9CWlJsUEhzQ0RzVExRY3ZoRFR3aWJUWU80bm1NSGk3Y0dVS0pKdXJCbXNpeVFTTTRnTmwyUjdmVWJ5X2lDcGFwbDA0cDFCV1FudkwyMEZPNzdVdVhCb0FoMF84Y2ZmSkY0aTl3Y1cwYkJrS1ViX3dITW5xNEE?oc=5",
 "pub": "2026-11-30T13:06:11+00:00",
 "src": "Reuters",
-"kind": "market",
-"seen": "2026-11-30T13:18:08+00:00"
-},
-{
-"id": "542d7daeb214",
-"t": "",
-"title": "SAMD.M3 - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1UTXB4aVUtbHh0cElSZWVQYi1jOERqX1hvblpSMWlTeDgwc2wzU1dNMXNZLXlhc2ExRmNpQldVVU8wT2xFclZoNUtWNnhuaEM0ZjNrOFVhdGlYVHdYRXVvUFZac0hkV1pwMGpneG1rU1FGa1A0UUlJRk13?oc=5",
-"pub": "2026-11-30T13:05:02+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-30T18:14:47+00:00"
-},
-{
-"id": "94aa54bc95e6",
-"t": "",
-"title": "India’s BPCL Plans to Raise $9 Billion Debt for New Refinery",
-"url": "https://www.bloomberg.com/news/articles/2026-11-30/india-s-bpcl-plans-to-raise-9-billion-debt-for-new-refinery",
-"pub": "2026-11-30T13:03:31+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-30T13:45:11+00:00"
-},
-{
-"id": "c1fd164edb94",
-"t": "",
-"title": "German Inflation Slows But Stays Well Above ECB’s 2% Target",
-"url": "https://www.bloomberg.com/news/articles/2026-11-30/german-inflation-slows-but-stays-well-above-ecb-s-2-target",
-"pub": "2026-11-30T13:03:04+00:00",
-"src": "Bloomberg",
 "kind": "market",
 "seen": "2026-11-30T13:18:08+00:00"
 }
