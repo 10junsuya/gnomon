@@ -1,21 +1,41 @@
 {
-"updated_kst": "2026-12-01 14:05",
-"rot": 12,
+"updated_kst": "2026-12-01 14:14",
+"rot": 72,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
-"Yahoo Finance": "120종목 확인 · 실패 0",
+"Yahoo Finance": "119종목 확인 · 실패 1",
 "GlobeNewswire": "실패 HTTPError",
 "PR Newswire": "0건",
 "Business Wire": "0건",
 "CNBC": "63건",
 "Bloomberg": "40건",
 "WSJ": "61건",
-"Reuters": "76건",
+"Reuters": "49건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "b0d71e3b2077",
+"t": "NVDA",
+"title": "NVDA Stock Faces A $150 Test, Analyst Warns — Here Are The Key Levels To Watch As Jensen Huang Heads To Congress",
+"url": "https://stocktwits.com/news-articles/markets/equity/nvda-stock-test-analyst-key-levels-to-watch-jensen-huang-congress/cNPC6QDR98r",
+"pub": "2026-12-01T05:06:57+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T05:14:34+00:00"
+},
+{
+"id": "be9d06ac410a",
+"t": "RBRK",
+"title": "RBRK Plunges 15% Overnight Despite Q3 Beat As Cloud ARR Growth, Outlook Disappoint, But Retail Sentiment Turns Bullish",
+"url": "https://stocktwits.com/news-articles/markets/equity/rbrk-plunges-overnight-despite-q3-beat-cloud-arr-growth-outlook-disappoint-but-retail-sentiment-turns-bullish/cNPCzBNR98p",
+"pub": "2026-12-01T04:26:41+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T05:14:34+00:00"
+},
 {
 "id": "f51f1924562e",
 "t": "NVDA",
@@ -8004,26 +8024,6 @@
 "seen": "2026-11-30T14:44:15+00:00"
 },
 {
-"id": "cff159da56e5",
-"t": "NVDA",
-"title": "What Marvell Technology Bulls Got Right",
-"url": "https://finance.yahoo.com/markets/stocks/articles/marvell-technology-bulls-got-141235416.html",
-"pub": "2026-11-30T14:12:35+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:44:15+00:00"
-},
-{
-"id": "edd8e1432aa6",
-"t": "SPCX",
-"title": "Arete Sees 18% Downside in AT&T as SpaceX Comes for Its Phone Customers",
-"url": "https://www.tikr.com/blog/arete-sees-18-downside-in-att-as-spacex-comes-for-its-phone-customers",
-"pub": "2026-11-30T14:12:26+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:44:15+00:00"
-},
-{
 "id": "4c03ef9d1a2b",
 "t": "",
 "title": "Nscale’s China AI deals under scrutiny amid new US chip regulations: FT",
@@ -8052,6 +8052,16 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-12-01T05:05:22+00:00"
+},
+{
+"id": "a13e42e8cd66",
+"t": "",
+"title": "Rupee Starts December With Gains After Best Month in Eight Years",
+"url": "https://www.bloomberg.com/news/articles/2026-12-01/rupee-starts-december-with-gains-after-best-month-in-eight-years",
+"pub": "2026-12-01T04:54:23+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-01T05:14:34+00:00"
 },
 {
 "id": "efaebddb54d8",
@@ -8104,6 +8114,16 @@
 "seen": "2026-12-01T04:44:31+00:00"
 },
 {
+"id": "6e5cc5032601",
+"t": "",
+"title": "Asia Extends AI Trade Rebound; Nvidia’s Huang to Face US Congress",
+"url": "https://www.bloomberg.com/news/videos/2026-12-01/the-asia-trade-12-1-2026-video",
+"pub": "2026-12-01T04:19:49+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-01T05:14:34+00:00"
+},
+{
 "id": "68b118633905",
 "t": "",
 "title": "EXCLUSIVE: AirAsia gets improved payment terms from Petronas, airport operator, sources say - Reuters",
@@ -8132,6 +8152,26 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-12-01T03:43:46+00:00"
+},
+{
+"id": "b38d2c50b43f",
+"t": "",
+"title": "Traton SE (8TRA.DE) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5XWjRjU1R0YXFHc1lWdGw4Q2oxNGh4dldiQ1BUVkRSZkdtcUs1SW9qLTExQTctbGxEMnFQbUF0UGhqUnpMRmRlSWNIZUItVDZqRDBQSkNwQ05PTVVKUWRr?oc=5",
+"pub": "2026-12-01T03:17:42+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-01T05:14:34+00:00"
+},
+{
+"id": "a234b8d26bd0",
+"t": "",
+"title": "NIB Holdings Ltd (NHF.AX) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1IZW94S0w2UVducHhnYTloRndmYk1LYWVoOGZQMjNHOUlLbkZadUtzdnJZeUhkZjFYUldQQ3Fva052YUFIVEtZU0tWd240anNaUFNkbVNPSksxeUNaTUE?oc=5",
+"pub": "2026-12-01T03:17:42+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-01T05:14:34+00:00"
 },
 {
 "id": "bf7a847ad83d",
@@ -9322,6 +9362,16 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-11-30T21:14:13+00:00"
+},
+{
+"id": "20c1a70c06da",
+"t": "",
+"title": "U.S. Natural Gas Futures Decline on Mild Near-Term Weather",
+"url": "https://www.wsj.com/finance/commodities-futures/u-s-natural-gas-futures-extend-losses-on-weather-outlook-1788d1f7",
+"pub": "2026-11-30T20:44:00+00:00",
+"src": "WSJ",
+"kind": "market",
+"seen": "2026-12-01T05:14:34+00:00"
 },
 {
 "id": "079165a59f4a",
@@ -10969,56 +11019,6 @@
 "title": "ECB President Lagarde: profit margin indicators to Q2 signal unit profits buffered rise in total costs",
 "url": "https://www.financialjuice.com/News/9872915/ECB-President-Lagarde-profit-margin-indicators-to-Q2-signal-unit-profits-buffered-rise-in-total-costs.aspx?xy=rss",
 "pub": "2026-11-30T14:31:50+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T14:44:15+00:00"
-},
-{
-"id": "479dc8d5cf48",
-"t": "",
-"title": "ECB President Lagarde: confidence and real incomes recovery, driven by falling energy prices and strong labour market, should support domestic demand",
-"url": "https://www.financialjuice.com/News/9872914/ECB-President-Lagarde-confidence-and-real-incomes-recovery-driven-by-falling-energy-prices-and-strong-labour-market-should-support-domestic-demand.aspx?xy=rss",
-"pub": "2026-11-30T14:31:49+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T14:44:15+00:00"
-},
-{
-"id": "d94f4b8d4405",
-"t": "",
-"title": "ECB President Lagarde: outlook remains uncertain, with upside inflation risks and downside growth risks",
-"url": "https://www.financialjuice.com/News/9872913/ECB-President-Lagarde-outlook-remains-uncertain-with-upside-inflation-risks-and-downside-growth-risks.aspx?xy=rss",
-"pub": "2026-11-30T14:31:46+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T14:44:15+00:00"
-},
-{
-"id": "9881454b4c49",
-"t": "",
-"title": "ECB President Lagarde: a cautious approach to policy choices remains suitable",
-"url": "https://www.financialjuice.com/News/9872912/ECB-President-Lagarde-a-cautious-approach-to-policy-choices-remains-suitable.aspx?xy=rss",
-"pub": "2026-11-30T14:31:43+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T14:44:15+00:00"
-},
-{
-"id": "cdf24a708d92",
-"t": "",
-"title": "ECB President Lagarde: renewed rises in energy costs since late summer have hurt confidence, though they have recently eased",
-"url": "https://www.financialjuice.com/News/9872911/ECB-President-Lagarde-renewed-rises-in-energy-costs-since-late-summer-have-hurt-confidence-though-they-have-recently-eased.aspx?xy=rss",
-"pub": "2026-11-30T14:31:41+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T14:44:15+00:00"
-},
-{
-"id": "888ebccafa03",
-"t": "",
-"title": "ECB President Lagarde: Services have mostly rebounded from impact of Iran war",
-"url": "https://www.financialjuice.com/News/9872910/ECB-President-Lagarde-Services-have-mostly-rebounded-from-impact-of-Iran-war.aspx?xy=rss",
-"pub": "2026-11-30T14:31:39+00:00",
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-11-30T14:44:15+00:00"
