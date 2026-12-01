@@ -1,16 +1,16 @@
 {
-"updated_kst": "2026-12-02 07:42",
-"rot": 85,
+"updated_kst": "2026-12-02 07:44",
+"rot": 145,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
-"Yahoo Finance": "119종목 확인 · 실패 1",
+"Yahoo Finance": "120종목 확인 · 실패 0",
 "GlobeNewswire": "실패 HTTPError",
 "PR Newswire": "0건",
 "Business Wire": "0건",
 "CNBC": "63건",
 "Bloomberg": "40건",
 "WSJ": "61건",
-"Reuters": "57건",
+"Reuters": "51건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
@@ -25,6 +25,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-01T22:42:57+00:00"
+},
+{
+"id": "fa6bd0b9006d",
+"t": "WMT",
+"title": "Walmart Will Add $48B in Sales This Year: How CEO John Furner Will Keep That Momentum Up",
+"url": "https://wwd.com/business-news/financial/john-furner-walmart-growth-ai-retail-innovation-1239474366/",
+"pub": "2026-12-01T22:32:07+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T22:44:14+00:00"
 },
 {
 "id": "275bfb867fcf",
@@ -97,6 +107,16 @@
 "seen": "2026-12-01T22:42:57+00:00"
 },
 {
+"id": "f3c063392d28",
+"t": "BRKB",
+"title": "California sues Berkshire Hathaway's truck stop business over a $6 gas conspiracy planned with 'the most senior leaders'",
+"url": "https://finance.yahoo.com/energy/articles/california-sues-berkshire-hathaways-truck-221500838.html",
+"pub": "2026-12-01T22:15:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T22:44:14+00:00"
+},
+{
 "id": "7e89661006f7",
 "t": "GOOGL",
 "title": "Update: US Equity Indexes Rise as Communication Services, Technology Boost AI Trade; Treasury Yields Surge With Crude Oil",
@@ -107,6 +127,16 @@
 "seen": "2026-12-01T22:42:57+00:00"
 },
 {
+"id": "e75457e5546c",
+"t": "WMT",
+"title": "Walmart’s Core E-Commerce Breaks Even as CEO Bets on AI and Faster Delivery",
+"url": "https://www.marketbeat.com/instant-alerts/event-walmarts-core-e-commerce-breaks-even-as-ceo-bets-on-ai-and-faster-delivery-2026-12-01/",
+"pub": "2026-12-01T22:12:13+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T22:44:14+00:00"
+},
+{
 "id": "5fe9a3b36050",
 "t": "SPCX",
 "title": "Top 3 AI Infrastructure Stocks To Watch In December 2026",
@@ -115,6 +145,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-01T22:42:57+00:00"
+},
+{
+"id": "02b08bfbef32",
+"t": "V",
+"title": "AI Fraud Surge Altering The Investment Case For Visa (V)?",
+"url": "https://finance.yahoo.com/markets/stocks/articles/ai-fraud-surge-altering-investment-220954758.html",
+"pub": "2026-12-01T22:09:54+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T22:44:14+00:00"
 },
 {
 "id": "1eeb03aa9ce7",
@@ -305,6 +345,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-01T22:42:57+00:00"
+},
+{
+"id": "84a7a8030c3b",
+"t": "JPM",
+"title": "JPMorgan rolls out auto-vote plan to make it easier for small investors to back board",
+"url": "https://nypost.com/2026/12/01/business/jpmorgan-rolls-out-auto-vote-plan-to-make-it-easier-for-mom-and-pop-investors-to-back-board/",
+"pub": "2026-12-01T21:49:40+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T22:44:14+00:00"
 },
 {
 "id": "fea97c6d7f9f",
@@ -7973,56 +8023,6 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-01T14:16:14+00:00"
-},
-{
-"id": "c2a3404cad6a",
-"t": "BKSY",
-"title": "Wall Street Analysts See a 102.41% Upside in BlackSky Technology (BKSY): Can the Stock Really Move This High?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/wall-street-analysts-see-102-135503120.html",
-"pub": "2026-12-01T13:55:03+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T15:44:01+00:00"
-},
-{
-"id": "3fc5e662139e",
-"t": "CBRS",
-"title": "Wall Street Analysts Believe Cerebras (CBRS) Could Rally 112.26%: Here's is How to Trade",
-"url": "https://finance.yahoo.com/markets/stocks/articles/wall-street-analysts-believe-cerebras-135503548.html",
-"pub": "2026-12-01T13:55:03+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T15:44:01+00:00"
-},
-{
-"id": "a15a5136837d",
-"t": "NVDA",
-"title": "Here’s How Many Shares of Coca-Cola You’d Need for $2,000 a Month in Dividends. (Spoiler: It’s a Lot.)",
-"url": "https://www.fool.com/investing/2026/12/01/here-s-how-many-shares-of-coca-cola-you-d-need-for-usd2-000-a-month-in-dividends-spoiler-it-s-a-lot/",
-"pub": "2026-12-01T13:55:02+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T14:16:14+00:00"
-},
-{
-"id": "dbb36fefdbde",
-"t": "RKLB",
-"title": "What Happens To Rocket Lab Stock If Neutron Slips Again?",
-"url": "https://www.trefis.com/stock/rklb/articles/630084/what-happens-to-rocket-lab-stock-if-neutron-slips-again/2026-12-01",
-"pub": "2026-12-01T13:55:02+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T14:44:23+00:00"
-},
-{
-"id": "2b9bd5ca26dd",
-"t": "MTSI",
-"title": "Wall Street Analysts Believe M/A-Com (MTSI) Could Rally 46.81%: Here's is How to Trade",
-"url": "https://finance.yahoo.com/markets/stocks/articles/wall-street-analysts-believe-m-135502250.html",
-"pub": "2026-12-01T13:55:02+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T15:44:01+00:00"
 },
 {
 "id": "f9d4bc416fc3",
