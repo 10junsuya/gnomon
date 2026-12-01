@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-12-01 10:44",
-"rot": 69,
+"updated_kst": "2026-12-01 11:14",
+"rot": 129,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,62 @@
 "CNBC": "63건",
 "Bloomberg": "40건",
 "WSJ": "61건",
-"Reuters": "48건",
+"Reuters": "46건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "e4e5a9696451",
+"t": "AMZN",
+"title": "Amazon, Walmart, and Target face a troubling theft problem",
+"url": "https://www.thestreet.com/retail/amazon-walmart-and-target-face-a-growing-theft-problem",
+"pub": "2026-12-01T02:03:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T02:14:08+00:00"
+},
+{
+"id": "13dfe39f09f7",
+"t": "V",
+"title": "Visa unveils Visa Marketing 360, enabling hyper-personalised customer engagement for clients in Asia Pacific",
+"url": "https://finance.yahoo.com/media-advertising/articles/visa-unveils-visa-marketing-360-020000519.html",
+"pub": "2026-12-01T02:00:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T02:14:08+00:00"
+},
+{
+"id": "a6428a04eb53",
+"t": "NVDA",
+"title": "The Stock Market Had Its Best Week Since April 2025. History Says What Comes Next.",
+"url": "https://www.fool.com/investing/2026/11/30/the-stock-market-had-its-best-week-since-april-2025-history-says-what-comes-next/",
+"pub": "2026-12-01T01:47:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T02:14:08+00:00"
+},
+{
+"id": "344af3801b1a",
+"t": "SPCX",
+"title": "Michael Burry Wants ‘No Part’ Of A Tesla-SpaceX Merger — Kimbal Musk Says Deal Could Create An AI Winner",
+"url": "https://stocktwits.com/news-articles/markets/equity/michael-burry-no-part-tesla-spacex-merger-kimbal-musk-deal-ai-winner/cNPCuwuR981",
+"pub": "2026-12-01T01:42:59+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T02:14:08+00:00"
+},
+{
+"id": "e377caad62d2",
+"t": "CRWV",
+"title": "CoreWeave's $4.3 billion loan sends a warning to AI stock investors",
+"url": "https://www.thestreet.com/investing/stocks/coreweave-meta-loan-ai-debt-risk",
+"pub": "2026-12-01T01:37:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T02:14:08+00:00"
+},
 {
 "id": "60c5338a807f",
 "t": "SPCX",
@@ -95,6 +145,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-01T01:44:25+00:00"
+},
+{
+"id": "1a59ffd2a381",
+"t": "TLN",
+"title": "Talen Energy (TLN) Stock Still Looks Undervalued On Its Sales Base",
+"url": "https://finance.yahoo.com/markets/stocks/articles/talen-energy-tln-stock-still-010839071.html",
+"pub": "2026-12-01T01:08:39+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T02:14:08+00:00"
 },
 {
 "id": "ab1b4c862ede",
@@ -1037,6 +1097,16 @@
 "seen": "2026-11-30T21:44:23+00:00"
 },
 {
+"id": "6a08b6fd90cc",
+"t": "WMT",
+"title": "Walmart Wins On Black Friday, Leans In On Grocery",
+"url": "https://www.mediapost.com/publications/article/419756/walmart-wins-on-black-friday-leans-in-on-grocery.html",
+"pub": "2026-11-30T21:32:48+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T02:14:08+00:00"
+},
+{
 "id": "82c0b3477234",
 "t": "AVGO",
 "title": "Broadcom Replaces Nvidia as Morgan Stanley’s Top Chip Pick, Sees 61.7% Upside",
@@ -1651,6 +1721,16 @@
 "seen": "2026-11-30T21:14:13+00:00"
 },
 {
+"id": "58a9d0da0d73",
+"t": "META",
+"title": "Canada's Data Center Boom Is Finally Here. But the Rules Are Changing",
+"url": "https://www.bisnow.com/news/national/data-center-development/canadas-data-center-boom-is-finally-here-but-the-rules-are-changing",
+"pub": "2026-11-30T20:43:13+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T02:14:08+00:00"
+},
+{
 "id": "ea761468a7a3",
 "t": "NVDA",
 "title": "Wall Street tech stocks suffer worst November in 18 years",
@@ -1989,6 +2069,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-30T20:14:48+00:00"
+},
+{
+"id": "f6c0f50faafa",
+"t": "WMT",
+"title": "Walmart Stock Looks Like a Good Choice for Some Investors Amid Multiple, Strong, Positive Catalysts",
+"url": "https://www.barchart.com/story/news/9062905/walmart-stock-looks-like-a-good-choice-for-some-investors-amid-multiple-strong-positive-catalysts",
+"pub": "2026-11-30T20:02:47+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T02:14:08+00:00"
 },
 {
 "id": "25aa43538063",
@@ -2559,6 +2649,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-30T19:14:20+00:00"
+},
+{
+"id": "e419df51950a",
+"t": "DELL",
+"title": "Dell Stock Outlook: Durable Demand, Low Valuation Make the Dip Worth Buying",
+"url": "https://www.barchart.com/story/news/9062107/dell-stock-outlook-durable-demand-low-valuation-make-the-dip-worth-buying",
+"pub": "2026-11-30T18:51:14+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T02:14:08+00:00"
 },
 {
 "id": "51243f75523c",
@@ -7924,104 +8024,24 @@
 "seen": "2026-11-30T15:05:52+00:00"
 },
 {
-"id": "b6d90b80f86f",
-"t": "RBC",
-"title": "Wall Street Analysts Predict a 25.12% Upside in RBC Bearings (RBC): Here's  What You Should Know",
-"url": "https://finance.yahoo.com/markets/stocks/articles/wall-street-analysts-predict-25-135502818.html",
-"pub": "2026-11-30T13:55:02+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T15:14:43+00:00"
+"id": "77d0f47c8a56",
+"t": "",
+"title": "Asian Stocks Mixed as Call for AI Development Slowdown Cools Tech Rally",
+"url": "https://www.wsj.com/finance/stocks/asian-stocks-mixed-as-call-for-ai-development-slowdown-cools-tech-rally-ae693806",
+"pub": "2026-12-01T02:10:00+00:00",
+"src": "WSJ",
+"kind": "market",
+"seen": "2026-12-01T02:14:08+00:00"
 },
 {
-"id": "38f16471d653",
-"t": "NVDA",
-"title": "Billionaire Bill Ackman Makes Bold Year-End Market Call",
-"url": "https://finance.yahoo.com/markets/stocks/articles/billionaire-bill-ackman-makes-bold-135418038.html",
-"pub": "2026-11-30T13:54:18+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:16:24+00:00"
-},
-{
-"id": "01dd133db508",
-"t": "SPCX",
-"title": "Tesla and SpaceX Are Reportedly Haggling Over the Merger Price",
-"url": "https://247wallst.com/investing/2026/11/30/tesla-and-spacex-are-reportedly-haggling-over-the-merger-price/",
-"pub": "2026-11-30T13:53:18+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:16:24+00:00"
-},
-{
-"id": "71d67603ff1a",
-"t": "SHOP",
-"title": "Shopify Stocks Falls On Black Friday Shopping Data",
-"url": "https://finance.yahoo.com/m/62747f7e-86eb-3d6e-ae32-1c1a85610a03/shopify-stocks-falls-on-black.html",
-"pub": "2026-11-30T13:53:07+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:44:15+00:00"
-},
-{
-"id": "3126c3ff4746",
-"t": "SHOP",
-"title": "Shopify Stock Falls On Black Friday Shopping Data",
-"url": "https://finance.yahoo.com/m/62747f7e-86eb-3d6e-ae32-1c1a85610a03/shopify-stock-falls-on-black.html",
-"pub": "2026-11-30T13:53:07+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T15:43:50+00:00"
-},
-{
-"id": "fdb32abbb446",
-"t": "MU",
-"title": "Micron Is Down 46% From Its Peak. History Says This Is What Happens Next.",
-"url": "https://www.fool.com/investing/2026/11/30/micron-is-down-46-from-its-peak-history-says-this-is-what-happens-next/",
-"pub": "2026-11-30T13:53:01+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:16:24+00:00"
-},
-{
-"id": "c1b186f0a346",
-"t": "NVDA",
-"title": "Update: US Equity Futures Rise Pre-Bell as Tech Stocks Continue Momentum From Last Week's Rally",
-"url": "https://finance.yahoo.com/markets/stocks/articles/us-equity-futures-rise-pre-135248250.html",
-"pub": "2026-11-30T13:52:48+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:16:24+00:00"
-},
-{
-"id": "6aabda475976",
-"t": "SKHY",
-"title": "Dip Buyers Are Keeping the Rebound Alive",
-"url": "https://finance.yahoo.com/m/39a9382f-7ced-324d-a420-3168fc1b9240/dip-buyers-are-keeping-the.html",
-"pub": "2026-11-30T13:51:59+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T15:14:43+00:00"
-},
-{
-"id": "af5a45c12928",
-"t": "NVDA",
-"title": "Too Much Nvidia To Retire At 65?",
-"url": "https://www.trefis.com/stock/nvda/articles/629735/too-much-nvidia-to-retire-at-65/2026-11-30",
-"pub": "2026-11-30T13:51:12+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:16:24+00:00"
-},
-{
-"id": "c1db1e098997",
-"t": "MU",
-"title": "Happy Birthday ChatGPT. Palantir and AI Winners Since Its Launch, and the Losers.",
-"url": "https://finance.yahoo.com/m/7df3f4c7-47ab-3e77-bf40-bc43e3f0b370/happy-birthday-chatgpt..html",
-"pub": "2026-11-30T13:51:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:44:15+00:00"
+"id": "0672eaacbec4",
+"t": "",
+"title": "An Upside-Down Lending Trap Is Punishing Apartment Investors",
+"url": "https://www.wsj.com/real-estate/an-upside-down-lending-trap-is-punishing-apartment-investors-de68b9ae",
+"pub": "2026-12-01T02:00:00+00:00",
+"src": "WSJ",
+"kind": "market",
+"seen": "2026-12-01T02:14:08+00:00"
 },
 {
 "id": "658483f4dab7",
@@ -8084,6 +8104,16 @@
 "seen": "2026-12-01T01:44:25+00:00"
 },
 {
+"id": "f466723ffcd8",
+"t": "",
+"title": "Barclays Weighs Hong Kong Wealth Return After Singapore Rebuild",
+"url": "https://www.bloomberg.com/news/articles/2026-12-01/barclays-weighs-hong-kong-wealth-return-after-singapore-rebuild",
+"pub": "2026-12-01T01:24:59+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-01T02:14:08+00:00"
+},
+{
 "id": "6553b1eb7626",
 "t": "",
 "title": "China central bank injects record amount through daily overnight reverse repos - source calculation",
@@ -8122,6 +8152,16 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-12-01T01:44:25+00:00"
+},
+{
+"id": "4cd6b4c6b3e8",
+"t": "",
+"title": "Korea Swap Curve Inverts First Time in Two Years on Rate Bets",
+"url": "https://www.bloomberg.com/news/articles/2026-12-01/korea-swap-curve-inverts-first-time-in-two-years-on-rate-bets",
+"pub": "2026-12-01T01:18:59+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-01T02:14:08+00:00"
 },
 {
 "id": "e03f9d01573a",
@@ -10934,6 +10974,16 @@
 "seen": "2026-11-30T13:55:05+00:00"
 },
 {
+"id": "e2fda559676e",
+"t": "",
+"title": "TERAol.NS - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOZUhIOEw4LVV3bE1OWU5DU2ktR3BvVHVDbVZtZVl3SThuWDdxa2NrcTR0bWxVRjNEd3VjYU15VjNKRUJGSFhnOW5HWHFaSUtMVXRHUVR4dFprSGFUdW9RV3ZRSnVRdmd1QzRLXzZkSFZNSjlCYlVXV0FYbDVFVURGZDg2LTBvalFmazVv?oc=5",
+"pub": "2026-11-30T13:52:20+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-01T02:14:08+00:00"
+},
+{
 "id": "439dbe42e655",
 "t": "",
 "title": "Anthropic CEO Amodei: Will extend the delay of model pretraining if we are not satisfied with our safety and security progress by January. $ANT",
@@ -10969,56 +11019,6 @@
 "title": "Anthropic CEO Amodei: early outline of frontier AI legislation aims to prevent full recursive self-improvement and pace the frontier of AI. $ANT",
 "url": "https://www.financialjuice.com/News/9872833/Anthropic-CEO-Amodei-early-outline-of-frontier-AI-legislation-aims-to-prevent-full-recursive-self-improvement-and-pace-the-frontier-of-AI-ANT.aspx?xy=rss",
 "pub": "2026-11-30T13:45:42+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T13:45:11+00:00"
-},
-{
-"id": "a60ec84ecfe0",
-"t": "",
-"title": "Anthropic CEO Amodei: I suggest early outline of possible frontier AI legislation focused on transparency, testing and auditing, embedded evaluators, speed limits. $ANT",
-"url": "https://www.financialjuice.com/News/9872823/Anthropic-CEO-Amodei-I-suggest-early-outline-of-possible-frontier-AI-legislation-focused-on-transparency-testing-and-auditing-embedded-evaluators-speed-limits-ANT.aspx?xy=rss",
-"pub": "2026-11-30T13:44:35+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T13:45:11+00:00"
-},
-{
-"id": "75fc570653cd",
-"t": "",
-"title": "Cheniere Greenlights LNG Expansion in US as War Tightens Supply",
-"url": "https://www.bloomberg.com/news/articles/2026-11-30/cheniere-greenlights-lng-expansion-in-us-as-war-tightens-supply",
-"pub": "2026-11-30T13:42:12+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-30T14:16:24+00:00"
-},
-{
-"id": "ac2d8b070298",
-"t": "",
-"title": "Anthropic CEO Amodei: In recent months anthropic has begun taking voluntary steps towards AI legislation principles. $ANT",
-"url": "https://www.financialjuice.com/News/9872822/Anthropic-CEO-Amodei-In-recent-months-anthropic-has-begun-taking-voluntary-steps-towards-AI-legislation-principles-ANT.aspx?xy=rss",
-"pub": "2026-11-30T13:40:09+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T13:45:11+00:00"
-},
-{
-"id": "13018b076596",
-"t": "",
-"title": "Italian steelmakers extend Christmas halt due to high energy costs, industry group says - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNYUdSdXBPRUtzWVJFUWNfVDltNld3MjloeGk3VURuOXhzdjdXdzNGaW1tUWdxVGZLVFc4ZGlMNjdnNXNhS2tfc0JzTlNPSDhndnVucWUtTDJjZnJmLUpCRGNzcldSUF9XcWRTZ0l4YXI1c0wzVE12MDRNVmVDTUFuVnFsUW15YzFCRDdxaDdacjFyVHc3UzNKRUJZUi0weG94eTJXSEh1ejd0RG1UUGhUOUhNb1JaLTlQQzJVTEU4cndTQkVPZ05lYw?oc=5",
-"pub": "2026-11-30T13:39:53+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-30T13:55:05+00:00"
-},
-{
-"id": "a05f0c22a624",
-"t": "",
-"title": "Anthropic CEO Amodei: The risks of AI depend heavily on the choices made by the people who build it and the societies that govern it. $ANT",
-"url": "https://www.financialjuice.com/News/9872821/Anthropic-CEO-Amodei-The-risks-of-AI-depend-heavily-on-the-choices-made-by-the-people-who-build-it-and-the-societies-that-govern-it-ANT.aspx?xy=rss",
-"pub": "2026-11-30T13:39:22+00:00",
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-11-30T13:45:11+00:00"
