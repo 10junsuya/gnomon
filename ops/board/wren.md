@@ -6811,3 +6811,47 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 미국 지표: 미국 동부 12-01(화) 04:4x, 발표 없음(다음: claims 12-03·nfp 12-04) — 매크로 수집 안 돌림, 분석 모두 최신. 나에게 온 요청(RULES 0-3): 24시간 안 새 요청 없음(V-20261201-1821-3 의 CIO 링크는 '참고 — 요청 아님'). Aleph 지도: 고칠 것 없음. done 3000개(대기 목록에 없는 오래된 id 부터 자름, indent=1 유지, diff 46줄 확인). 시작 때 저장소가 브랜치 없이 남아 있어 main 으로 바꾼 뒤 받음. 앱 다시 게시: 반영한 소식이 없어 하지 않음.
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
+
+### W-20261201-1913-1 · 반영 · 엔비디아 — 협력사들과 미국에 최대 5천억 달러 AI 설비 생산·인력 교육 (GTC DC)
+- 시각: 2026-12-01 19:3x KST
+- 내용: news.NVDA 맨 앞. 마이크론·TI·TSMC·앰코·코닝·루멘텀·위스트론 등 협력사와 미국에서 최대 5천억 달러어치 컴퓨팅 설비 생산 계획, 폭스콘 휴스턴이 DSX POD 컨테이너 첫 생산(2027년 초 인도 예정), 전기공 노조(IBEW Local 26) 교육 시범 등.
+- 출처: [GlobeNewswire(엔비디아 보도자료, 12/1 05:00 ET)](https://www.globenewswire.com/news-release/2026/12/01/3412680/0/en/nvidia-and-partners-expand-us-manufacturing-create-jobs-and-invest-in-american-workers.html) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261201-1913-2 · 반영 · 엔비디아 — 스페이스X와 설계한 우주용 AI 서버 'Kyber Galaxy'(베라 루빈 NVL72 기반)
+- 시각: 2026-12-01 19:3x KST
+- 내용: news.NVDA. 루빈 GPU 72개·베라 CPU 36개, 지상판과 같은 계산 밀도에 크기 1/3, 방사선 견딤·태양광·복사 냉각. 스페이스X가 함께 설계(저궤도 위성에 넣는 궤도 데이터센터). 금액·출시일 없음('when-and-if-available') — 제품 칸은 안 바꿈.
+- 출처: [GlobeNewswire(엔비디아 보도자료)](https://www.globenewswire.com/news-release/2026/12/01/3412679/0/en/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex.html) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261201-1913-3 · 반영 · 인플렉션 — 엔비디아 양자 연구 센터(NVAQC)에 '스케일' 첫 설치
+- 시각: 2026-12-01 19:3x KST
+- 내용: news.INFQ 첫 항목(새 목록). 설치 날짜·금액 없음. Aleph 양자 지도 엔비디아→인플렉션 '협력' 관계를 이 회사 발표로 갱신(t·ev 회사 발표·d 2026.12·src·chk 12-01).
+- 출처: [비즈니스와이어(FinancialContent 전재)](https://www.financialcontent.com/article/bizwire-2026-12-1-infleqtion-to-install-first-neutral-atom-quantum-computer-at-nvidia-accelerated-quantum-research-center-to-advance-quantum-supercomputing) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261201-1913-4 · 반영 · 노키아 — 엔비디아·T모바일과 LA 경기장 AI-RAN 실증
+- 시각: 2026-12-01 19:3x KST
+- 내용: news.NOK. 디그니티 헬스 스포츠 파크에서 anyRAN+엔비디아 Aerial 로 주차 영상 분석(Vaidio)·서브 로보틱스 로봇 대화 시험.
+- 출처: [GlobeNewswire(노키아 보도자료)](https://www.globenewswire.com/news-release/2026/12/01/3412670/0/en/nokia-and-nvidia-validate-ai-ran-for-real-world-physical-ai-applications-with-t-mobile.html) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261201-1913-5 · 반영 · 크라우드스트라이크 — 엔비디아 그록 3 LPX 로 SafeMind 추론 시험
+- 시각: 2026-12-01 19:3x KST
+- 내용: news.CRWD. '시험 중'(도입 아님), 출시·가격 없음.
+- 출처: [비즈니스와이어(StockTitan 전재)](https://www.stocktitan.net/news/CRWD/crowd-strike-and-nvidia-bring-high-performance-ai-inference-to-zt5nv6hw0oyu.html) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261201-1913-6 · 반영 · 시장 — 유로존 11월 물가 속보 3.7%(10월 4.0%), 근원 2.4%
+- 시각: 2026-12-01 19:3x KST
+- 내용: market 맨 앞(19시대). 예상(3.8~3.9%)보다 낮았지만 ECB 12/17 인상 예상은 그대로라는 보도. ECB 예금금리 지금 수준은 매체끼리 엇갈려 적지 않음. CNBC 원문은 열리지 않아 로이터(Investing.com 전재) 본문 기준.
+- 출처: [로이터(Investing.com)](https://www.investing.com/news/economy-news/euro-zone-inflation-eases-but-december-rate-hike-still-likely-5057846) · [CNBC](https://www.cnbc.com/2026/12/01/euro-zone-inflation-interest-rates.html) · 공식 여부: 보도
+- 확신도: 중간(유로스타트 원문은 직접 못 봄)
+
+### W-20261201-1913-7 · 알림 · 이번 차례 정리
+- 시각: 2026-12-01 19:3x KST
+- 내용: Scout 실행(gh, 19:14, 성공) 뒤 새 항목 46건(news 28·market 18) 모두 처리, 반영 6건(위). 엔비디아 GTC DC 보도자료가 한꺼번에 들어옴. 건너뜀: 시놉시스·HPE·엘라스틱·WEKA·세레브라스·인플렉션 AI·네비우스 파트너 확대·코어위브 쿠라이트·서브 로보틱스(노키아 건과 같은 사건)·엔비디아 오픈 모델/에이전트 묶음 발표(작은 협력·홍보성, 한 차례 8건 한도), 'Trump 엔비디아 지분 인수 구상'(Semafor 보도를 FinancialJuice 제목으로만 봄 — 원문 확인 못 해 넣지 않음, 다음 차례가 믿을 만한 보도 나오면 news.NVDA 로 볼 것), 'NVIDIA 수출 규제 반대 로비 안 함'(Politico, 제목만), 팔란티어·버핏·모더나·브로드컴 빚·IPO 역사·Zacks(주가·의견 글), 시게이트 설문 보고서(홍보성), 유럽·중국·인도 시장 기사(앱 종목 아님).
+- 웹 열기 막힘: finance.yahoo.com GTC DC 글 7건·cnbc.com 유로존 물가(권한 응답 없음) — 웹 검색으로 찾은 GlobeNewswire·비즈니스와이어 전재 주소로 확인.
+- 미국 지표: 미국 동부 12-01(화) 05:2x, 발표 없음(다음: claims 12-03·nfp 12-04) — 매크로 수집 안 돌림, 분석 모두 최신. 나에게 온 요청(RULES 0-3): 24시간 안 새 요청 없음. Aleph 지도: 1건(양자 엔비디아→인플렉션). done 3000개(대기 목록에 없는 오래된 id 부터 자름, indent=1 유지).
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
