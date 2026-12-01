@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-12-01 09:14",
-"rot": 8,
+"updated_kst": "2026-12-01 09:44",
+"rot": 68,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,92 @@
 "CNBC": "63건",
 "Bloomberg": "40건",
 "WSJ": "61건",
-"Reuters": "87건",
+"Reuters": "83건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "9f2a7e594740",
+"t": "NVDA",
+"title": "U.S. stock futures rise after Wall St logs deep Nov losses; Nvidia in focus",
+"url": "https://finance.yahoo.com/markets/stocks/articles/u-stock-futures-rise-wall-002633603.html",
+"pub": "2026-12-01T00:26:33+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T00:44:43+00:00"
+},
+{
+"id": "51436c94b5c5",
+"t": "NVDA",
+"title": "Nvidia Just Rehired Jensen Huang as CEO. Here's What Warren Buffett Says About Integrity in Management.",
+"url": "https://www.fool.com/investing/2026/11/30/nvidia-just-rehired-jensen-huang-as-ceo-here-s-what-warren-buffett-says-about-integrity-in-management/",
+"pub": "2026-12-01T00:25:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T00:44:43+00:00"
+},
+{
+"id": "21870f21d513",
+"t": "RBRK",
+"title": "Rubrik Inc (RBRK) (Q3 2027) Earnings Call Highlights: Subscription ARR Jumps 32% as Cyber ...",
+"url": "https://finance.yahoo.com/markets/stocks/articles/rubrik-inc-rbrk-q3-2027-002024755.html",
+"pub": "2026-12-01T00:20:24+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T00:44:43+00:00"
+},
+{
+"id": "dbc2e81a678c",
+"t": "NNE",
+"title": "Nano Nuclear Energy Inc (NNE) (Q4 2026) Earnings Call Highlights: $563 Million Liquidity and ...",
+"url": "https://finance.yahoo.com/energy/articles/nano-nuclear-energy-inc-nne-002024091.html",
+"pub": "2026-12-01T00:20:24+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T00:44:43+00:00"
+},
+{
+"id": "16ce426e8e36",
+"t": "PL",
+"title": "Did European Defense Contract Expansion Just Shift Planet Labs PBC's (PL) Investment Narrative?",
+"url": "https://finance.yahoo.com/markets/stocks/articles/did-european-defense-contract-expansion-001419410.html",
+"pub": "2026-12-01T00:14:19+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T00:44:43+00:00"
+},
+{
+"id": "e84008aa2a4b",
+"t": "PANW",
+"title": "Why Palo Alto Networks Stock Is Up 10.1% And What's Next",
+"url": "https://finance.yahoo.com/markets/stocks/articles/why-palo-alto-networks-stock-001409433.html",
+"pub": "2026-12-01T00:14:09+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T00:44:43+00:00"
+},
+{
+"id": "2eefeb2e4d8f",
+"t": "LRCX",
+"title": "Lam Research (LRCX) Stock Looks Above Fair Value on Cash Flow",
+"url": "https://finance.yahoo.com/markets/stocks/articles/lam-research-lrcx-stock-looks-001217432.html",
+"pub": "2026-12-01T00:12:17+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T00:44:43+00:00"
+},
+{
+"id": "2946aa5a3252",
+"t": "TSLA",
+"title": "Ranking the Best \"Magnificent Seven\" Stocks to Buy for 2027. Here's My No. 6 Pick.",
+"url": "https://www.fool.com/investing/2026/11/30/ranking-the-best-magnificent-seven-stocks-to-buy-for-2027-here-s-my-no-6-pick/",
+"pub": "2026-12-01T00:05:01+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T00:44:43+00:00"
+},
 {
 "id": "b80cf114e9b9",
 "t": "NVDA",
@@ -215,6 +295,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-30T23:14:57+00:00"
+},
+{
+"id": "75fa283ea9d8",
+"t": "NVDA",
+"title": "Nvidia-Backed CoreWeave May Exit Nasdaq 100; Nebius Makes The Cut",
+"url": "https://finance.yahoo.com/m/43ef927e-4aea-3539-8018-bdf5c43fc34a/nvidia-backed-coreweave-may.html",
+"pub": "2026-11-30T22:49:05+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T00:44:43+00:00"
 },
 {
 "id": "eb36b3cf483e",
@@ -2479,6 +2569,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-30T18:45:09+00:00"
+},
+{
+"id": "97e7d6c54113",
+"t": "CRWV",
+"title": "Forget CoreWeave’s Stock Price for a Minute. Have You Seen What’s Happening to Its Bonds?",
+"url": "https://www.barchart.com/story/news/9061845/forget-coreweaves-stock-price-for-a-minute-have-you-seen-whats-happening-to-its-bonds",
+"pub": "2026-11-30T18:27:41+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T00:44:43+00:00"
 },
 {
 "id": "ce193db8d15a",
@@ -7924,104 +8024,164 @@
 "seen": "2026-11-30T13:45:11+00:00"
 },
 {
-"id": "3f05b364a26e",
-"t": "NVDA",
-"title": "Nvidia Has Plunged 37% From its Peak. Here's What Warren Buffett's Investing History Suggests You Should Do.",
-"url": "https://www.fool.com/investing/2026/11/30/nvidia-has-plunged-37-from-its-peak-here-s-what-warren-buffett-s-investing-history-suggests-you-should-do/",
-"pub": "2026-11-30T13:35:02+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T13:45:11+00:00"
+"id": "6060c07aa59b",
+"t": "",
+"title": "Australia Housing Downturn Deepest in 40 Years",
+"url": "https://www.bloomberg.com/news/videos/2026-12-01/australia-housing-downturn-deepest-in-40-years-video",
+"pub": "2026-12-01T00:42:16+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-01T00:44:43+00:00"
 },
 {
-"id": "db6f5d17789b",
-"t": "NVDA",
-"title": "The Dot-Com Bubble Burst 26 Years Ago. Here's What AI Investors Can Learn From It Today.",
-"url": "https://www.fool.com/investing/2026/11/30/the-dot-com-bubble-burst-26-years-ago-here-s-what-ai-investors-can-learn-from-it-today/",
-"pub": "2026-11-30T13:35:02+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T13:45:11+00:00"
+"id": "fce67781854c",
+"t": "",
+"title": "US-China Trade Tensions Simmer Ahead of G20 Summit",
+"url": "https://www.bloomberg.com/news/videos/2026-12-01/us-china-trade-tensions-simmer-ahead-of-g20-summit-video",
+"pub": "2026-12-01T00:39:40+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-01T00:44:43+00:00"
 },
 {
-"id": "534ea6a0099c",
-"t": "SPCX",
-"title": "SpaceX Shares Fall 2.1% as Reported Tesla Merger Talks Raise Shareholder Dilution Concerns",
-"url": "https://investorshub.advfn.com/market-news/article/40876/spacex-shares-fall-2-1-as-reported-tesla-merger-talks-raise-shareholder-dilution-concerns",
-"pub": "2026-11-30T13:34:54+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:16:24+00:00"
+"id": "e3c24f309846",
+"t": "",
+"title": "Australian Private House Approvals Actual -2.5% (Forecast -, Previous -5.3%)",
+"url": "https://www.financialjuice.com/News/9873627/Australian-Private-House-Approvals-Actual--25-Forecast---Previous--53.aspx?xy=rss",
+"pub": "2026-12-01T00:30:26+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-01T00:44:43+00:00"
 },
 {
-"id": "04c8d3d26133",
-"t": "MU",
-"title": "9 Big Funds Bought Astera Labs Last Quarter, While 8 Sold. Who’s Right?",
-"url": "https://www.tikr.com/blog/astera-labs-stock-big-funds-bought-sold",
-"pub": "2026-11-30T13:34:31+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T13:55:05+00:00"
+"id": "b34419df82e8",
+"t": "",
+"title": "Australian Current Account Balance Actual -37.7B (Forecast -, Previous -27.2B)",
+"url": "https://www.financialjuice.com/News/9873626/Australian-Current-Account-Balance-Actual--377B-Forecast---Previous--272B.aspx?xy=rss",
+"pub": "2026-12-01T00:30:26+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-01T00:44:43+00:00"
 },
 {
-"id": "99442e79082c",
-"t": "AMZN",
-"title": "Tiger Group Successfully Monetizes Inventory Across More Than 100 Amazon Brands",
-"url": "https://finance.yahoo.com/small-business/articles/tiger-group-successfully-monetizes-inventory-133400885.html",
-"pub": "2026-11-30T13:34:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T13:45:11+00:00"
+"id": "d8d8b3f60341",
+"t": "",
+"title": "Australia private sector house approvals drop 2.5% m/m in October, seasonally adjusted",
+"url": "https://www.financialjuice.com/News/9873634/Australia-private-sector-house-approvals-drop-25-mm-in-October-seasonally-adjusted.aspx?xy=rss",
+"pub": "2026-12-01T00:30:11+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-01T00:44:43+00:00"
 },
 {
-"id": "05bea70c683f",
-"t": "KO",
-"title": "Coca-Cola Stock Rose Nearly 40% This Year. PepsiCo Didn't",
-"url": "https://www.trefis.com/stock/ko/articles/629166/coca-cola-stock-rose-nearly-40-this-year-pepsico-didn-t/2026-11-30",
-"pub": "2026-11-30T13:33:50+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T13:55:05+00:00"
+"id": "e674b00716f7",
+"t": "",
+"title": "Australia Oct building approvals fall 1.1% m/m, seasonally adjusted",
+"url": "https://www.financialjuice.com/News/9873633/Australia-Oct-building-approvals-fall-11-mm-seasonally-adjusted.aspx?xy=rss",
+"pub": "2026-12-01T00:30:11+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-01T00:44:43+00:00"
 },
 {
-"id": "bedb942464bb",
-"t": "CVX",
-"title": "Better Dividend Stock for Retirees: Chevron vs. Noble",
-"url": "https://www.tikr.com/blog/better-dividend-stock-for-retirees-chevron-vs-noble",
-"pub": "2026-11-30T13:33:04+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:16:24+00:00"
+"id": "4283bdd0fcd8",
+"t": "",
+"title": "Australia Q3 current account deficit A$37.7 billion, seasonally adjusted (Poll: deficit A$24.9 billion)",
+"url": "https://www.financialjuice.com/News/9873632/Australia-Q3-current-account-deficit-A377-billion-seasonally-adjusted-Poll-deficit-A249-billion.aspx?xy=rss",
+"pub": "2026-12-01T00:30:11+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-01T00:44:43+00:00"
 },
 {
-"id": "3d5e2dbfd3c4",
-"t": "V",
-"title": "Bill Ackman and 11 Other Big Funds Bought Intercontinental Exchange Last Quarter, While 7 Sold. Who’s Right?",
-"url": "https://www.tikr.com/blog/intercontinental-exchange-stock-bill-ackman-big-funds",
-"pub": "2026-11-30T13:33:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T15:14:43+00:00"
+"id": "ba8ce074c5b0",
+"t": "",
+"title": "Australia net exports drag on Q3 GDP by 0.9 percentage points: poll was -0.2 percentage points",
+"url": "https://www.financialjuice.com/News/9873631/Australia-net-exports-drag-on-Q3-GDP-by-09-percentage-points-poll-was--02-percentage-points.aspx?xy=rss",
+"pub": "2026-12-01T00:30:11+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-01T00:44:43+00:00"
 },
 {
-"id": "d0c87aa0526b",
-"t": "NBIS",
-"title": "IREN's GPU Pricing Rises: Can Strong Demand Sustain Gains?",
-"url": "https://finance.yahoo.com/technology/ai/articles/irens-gpu-pricing-rises-strong-133200720.html",
-"pub": "2026-11-30T13:32:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:44:15+00:00"
+"id": "c2b4de69cc6a",
+"t": "",
+"title": "South Korea S&P Global November manufacturing PMI at 52.4 vs 51.3 in October",
+"url": "https://www.financialjuice.com/News/9873630/South-Korea-SP-Global-November-manufacturing-PMI-at-524-vs-513-in-October.aspx?xy=rss",
+"pub": "2026-12-01T00:30:03+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-01T00:44:43+00:00"
 },
 {
-"id": "802f8b3ec44e",
-"t": "V",
-"title": "Is Visa Stock Increasing Your Market Risk?",
-"url": "https://www.trefis.com/stock/v/articles/629639/is-visa-stock-increasing-your-market-risk-2/2026-11-30",
-"pub": "2026-11-30T13:31:44+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:16:24+00:00"
+"id": "3de86c5128ba",
+"t": "",
+"title": "Taiwan S&P Global November manufacturing PMI at 55.7 versus 54.9 in October",
+"url": "https://www.financialjuice.com/News/9873629/Taiwan-SP-Global-November-manufacturing-PMI-at-557-versus-549-in-October.aspx?xy=rss",
+"pub": "2026-12-01T00:30:03+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-01T00:44:43+00:00"
+},
+{
+"id": "97e31b585319",
+"t": "",
+"title": "Japan s&p global november final manufacturing PMI at 53.6 vs flash 53.7",
+"url": "https://www.financialjuice.com/News/9873628/Japan-sp-global-november-final-manufacturing-PMI-at-536-vs-flash-537.aspx?xy=rss",
+"pub": "2026-12-01T00:30:03+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-01T00:44:43+00:00"
+},
+{
+"id": "d71b8b07a8f6",
+"t": "",
+"title": "Australian Building Approvals Actual -1.1% (Forecast -3.6%, Previous 5.1%)",
+"url": "https://www.financialjuice.com/News/9873625/Australian-Building-Approvals-Actual--11-Forecast--36-Previous-51.aspx?xy=rss",
+"pub": "2026-12-01T00:30:02+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-01T00:44:43+00:00"
+},
+{
+"id": "4bf7e3839c66",
+"t": "",
+"title": "S. Korean Manufacturing PMI Actual 52.4 (Forecast -, Previous 51.3)",
+"url": "https://www.financialjuice.com/News/9873624/S-Korean-Manufacturing-PMI-Actual-524-Forecast---Previous-513.aspx?xy=rss",
+"pub": "2026-12-01T00:30:01+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-01T00:44:43+00:00"
+},
+{
+"id": "e991d7e851b1",
+"t": "",
+"title": "Japanese Mfg PMI Actual 53.6 (Forecast -, Previous 53.7)",
+"url": "https://www.financialjuice.com/News/9873623/Japanese-Mfg-PMI-Actual-536-Forecast---Previous-537.aspx?xy=rss",
+"pub": "2026-12-01T00:30:00+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-01T00:44:43+00:00"
+},
+{
+"id": "4b39dd83647a",
+"t": "",
+"title": "US Southern Command: strike on vessel in Caribbean kills six people",
+"url": "https://www.financialjuice.com/News/9873622/US-Southern-Command-strike-on-vessel-in-Caribbean-kills-six-people.aspx?xy=rss",
+"pub": "2026-12-01T00:25:09+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-01T00:44:43+00:00"
+},
+{
+"id": "793889916ac5",
+"t": "",
+"title": "China PBOC likely to set yuan midpoint at 6.6574 per dollar: estimate",
+"url": "https://www.financialjuice.com/News/9873621/China-PBOC-likely-to-set-yuan-midpoint-at-66574-per-dollar-estimate.aspx?xy=rss",
+"pub": "2026-12-01T00:23:47+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-01T00:44:43+00:00"
 },
 {
 "id": "8c2f2bddf660",
@@ -8404,6 +8564,16 @@
 "seen": "2026-11-30T22:41:42+00:00"
 },
 {
+"id": "e29d84b15c31",
+"t": "",
+"title": "WSJ Dollar Index Rises 2.01% This Month to 99.03",
+"url": "https://www.wsj.com/finance/currencies/u-s-dollar-seen-supported-unless-jobs-data-cools-df5e421d",
+"pub": "2026-11-30T22:28:00+00:00",
+"src": "WSJ",
+"kind": "market",
+"seen": "2026-12-01T00:44:43+00:00"
+},
+{
 "id": "bee8ff76464d",
 "t": "",
 "title": "Fed’s Bowman to Finalize Basel Plan Soon in Win for Wall Street",
@@ -8452,6 +8622,26 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-11-30T22:41:42+00:00"
+},
+{
+"id": "6ca9828520d0",
+"t": "",
+"title": "Tech, Media & Telecom Roundup: Market Talk",
+"url": "https://www.wsj.com/business/tech-media-telecom-roundup-market-talk-19f6bd7e",
+"pub": "2026-11-30T22:04:00+00:00",
+"src": "WSJ",
+"kind": "market",
+"seen": "2026-12-01T00:44:43+00:00"
+},
+{
+"id": "86c2ea23dbee",
+"t": "",
+"title": "Financial Services Roundup: Market Talk",
+"url": "https://www.wsj.com/business/financial-services-roundup-market-talk-801854e9",
+"pub": "2026-11-30T22:03:00+00:00",
+"src": "WSJ",
+"kind": "market",
+"seen": "2026-12-01T00:44:43+00:00"
 },
 {
 "id": "a5518d314a06",
@@ -8534,6 +8724,16 @@
 "seen": "2026-11-30T21:28:25+00:00"
 },
 {
+"id": "25841c9a956c",
+"t": "",
+"title": "Xtrackers FTSE Developed Europe Real Estate UCITS 1C ETF (D5BK.DE) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5KZ1AteHl6TzJYazlmSHdvcGR3UGhTam9TMGJ6cGN4R2pGQUY4RHNLUVBLRmVwbm9OYVVYSWFsaXBpRGFheVBENFBOTlhyZTNSRzNNaFluSlpIdHBQRFNxenplemFLcmVNZ1NtSUZiQQ?oc=5",
+"pub": "2026-11-30T21:21:31+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-01T00:44:43+00:00"
+},
+{
 "id": "32440f7735c4",
 "t": "",
 "title": "Stocks end final trading session of November higher",
@@ -8562,6 +8762,16 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-11-30T21:14:13+00:00"
+},
+{
+"id": "39dee77ffafc",
+"t": "",
+"title": "Revive Therapeutics Ltd (RVVTF.PK) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9WVEZxLUxONTlob2c4emNsYVdHUFZ4UGZNWjJ4ZnNjbHB5eElwTHhVYnZBTlJCckFyOGhyRXpVSXV2NGFGbENOV3lDSmE0T0J0NWIxWlBpTXN2SmlTc19nLTI0el9DaWJxOWc?oc=5",
+"pub": "2026-11-30T20:51:25+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-01T00:44:43+00:00"
 },
 {
 "id": "1ee6b23489d3",
@@ -10812,216 +11022,6 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-11-30T13:18:08+00:00"
-},
-{
-"id": "49a194d23be4",
-"t": "",
-"title": "OPEC’s Survival Faces Two Tests After Fumbled Deal",
-"url": "https://www.bloomberg.com/news/newsletters/2026-11-30/opec-s-survival-faces-two-tests-after-fumbled-deal",
-"pub": "2026-11-30T13:02:17+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-30T13:18:08+00:00"
-},
-{
-"id": "22cb6135a68d",
-"t": "",
-"title": "Apple announces all-new (RED) collection; HomePod mini 2 (RED) at $149, Apple Watch Series 12 (RED) from $699, AirPods Max 2 (RED) from $549 in the US.",
-"url": "https://www.financialjuice.com/News/9872764/Apple-announces-all-new-RED-collection-HomePod-mini-2-RED-at-149-Apple-Watch-Series-12-RED-from-699-AirPods-Max-2-RED-from-549-in-the-US.aspx?xy=rss",
-"pub": "2026-11-30T13:02:13+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T13:18:08+00:00"
-},
-{
-"id": "16146fe3c85d",
-"t": "",
-"title": "Tata Sons Advances Listing Amid Lawsuit",
-"url": "https://www.bloomberg.com/news/videos/2026-11-30/tata-sons-advances-listing-amid-lawsuit-video",
-"pub": "2026-11-30T13:02:09+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-30T13:18:08+00:00"
-},
-{
-"id": "9e2b12c65c8c",
-"t": "",
-"title": "Strategy buys 1,195 Bitcoin for avg. purchase price $59,842 Nov. 23 to Nov. 29.",
-"url": "https://www.financialjuice.com/News/9872763/Strategy-buys-1195-Bitcoin-for-avg-purchase-price-59842-Nov-23-to-Nov-29.aspx?xy=rss",
-"pub": "2026-11-30T13:01:41+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T13:18:08+00:00"
-},
-{
-"id": "e93bad782316",
-"t": "",
-"title": "Chevron Starts Well in Surge of Oil Drilling Offshore Namibia",
-"url": "https://www.bloomberg.com/news/articles/2026-11-30/chevron-starts-well-in-surge-of-oil-drilling-offshore-namibia",
-"pub": "2026-11-30T13:01:30+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-30T13:45:11+00:00"
-},
-{
-"id": "3e3afa0e0377",
-"t": "",
-"title": "Apple announces all-new (Red) collection. $AAPL",
-"url": "https://www.financialjuice.com/News/9872762/Apple-announces-all-new-Red-collection-AAPL.aspx?xy=rss",
-"pub": "2026-11-30T13:01:28+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T13:18:08+00:00"
-},
-{
-"id": "feb0b2bde14d",
-"t": "",
-"title": "Australia Suffering Worst Housing Market Downturn Since 1980s",
-"url": "https://www.bloomberg.com/news/articles/2026-11-30/australia-suffering-worst-housing-market-downturn-since-1980s",
-"pub": "2026-11-30T13:01:00+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-30T13:45:11+00:00"
-},
-{
-"id": "1eabdd18c75b",
-"t": "",
-"title": "German CPI YoY Prelim  Actual 2.6% (Forecast 2.7%, Previous 2.80%)",
-"url": "https://www.financialjuice.com/News/9872760/German-CPI-YoY-Prelim--Actual-26-Forecast-27-Previous-280.aspx?xy=rss",
-"pub": "2026-11-30T13:00:03+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T13:18:08+00:00"
-},
-{
-"id": "cdcf576c50a6",
-"t": "",
-"title": "German CPI MoM Prelim  Actual -0.5% (Forecast -0.3%, Previous -0.20%)",
-"url": "https://www.financialjuice.com/News/9872759/German-CPI-MoM-Prelim--Actual--05-Forecast--03-Previous--020.aspx?xy=rss",
-"pub": "2026-11-30T13:00:03+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T13:18:08+00:00"
-},
-{
-"id": "e3f1843c3618",
-"t": "",
-"title": "German HICP YoY Prelim  Actual 2.7% (Forecast 2.7%, Previous 2.80%)",
-"url": "https://www.financialjuice.com/News/9872758/German-HICP-YoY-Prelim--Actual-27-Forecast-27-Previous-280.aspx?xy=rss",
-"pub": "2026-11-30T13:00:02+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T13:18:08+00:00"
-},
-{
-"id": "8de555c20c45",
-"t": "",
-"title": "German HICP MoM Prelim  Actual -0.6% (Forecast -0.5%, Previous -0.10%)",
-"url": "https://www.financialjuice.com/News/9872757/German-HICP-MoM-Prelim--Actual--06-Forecast--05-Previous--010.aspx?xy=rss",
-"pub": "2026-11-30T13:00:02+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T13:18:08+00:00"
-},
-{
-"id": "fe293cd9cad9",
-"t": "",
-"title": "Texas Stock Exchange Sets IPO Rules to Challenge NYSE and Nasdaq",
-"url": "https://www.bloomberg.com/news/articles/2026-11-30/texas-stock-exchange-sets-ipo-rules-to-challenge-nyse-and-nasdaq",
-"pub": "2026-11-30T13:00:00+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-30T13:45:11+00:00"
-},
-{
-"id": "8e72e9faff56",
-"t": "",
-"title": "Secured Overnight Financing Rate 3.98% Nov. 27 vs 3.95% Nov. 25",
-"url": "https://www.financialjuice.com/News/9872756/Secured-Overnight-Financing-Rate-398-Nov-27-vs-395-Nov-25.aspx?xy=rss",
-"pub": "2026-11-30T12:59:44+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T13:18:08+00:00"
-},
-{
-"id": "e7c8a999088a",
-"t": "",
-"title": "Chile Slump Deepens as Industry, Commercial Activity Contract",
-"url": "https://www.bloomberg.com/news/articles/2026-11-30/chile-slump-deepens-as-industry-commercial-activity-contract",
-"pub": "2026-11-30T12:56:24+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-30T13:18:08+00:00"
-},
-{
-"id": "d1c89a60c6c5",
-"t": "",
-"title": "Fitch Ratings: A tenth of Fitch-rated issuers are vulnerable to AI stress",
-"url": "https://www.financialjuice.com/News/9872755/Fitch-Ratings-A-tenth-of-Fitch-rated-issuers-are-vulnerable-to-AI-stress.aspx?xy=rss",
-"pub": "2026-11-30T12:53:36+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T13:18:08+00:00"
-},
-{
-"id": "51d5ee35ac64",
-"t": "",
-"title": "Gulshan Polyols Ltd (GULS.NS) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9tMllzQkJpa2ZmNVQ0RXo3QmZ5UUJnOS1pUzNabi1hWW5sekQ1TGtBZ3NlUUpCTzRFTk5tRl92aXNSOU8wSkpDSzdoSl9odVhJMmFoekUtWGlIZ2hnWVl3RjJkeHVuM0cyU19ZaA?oc=5",
-"pub": "2026-11-30T12:53:21+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-30T19:44:36+00:00"
-},
-{
-"id": "ad2be8c3876d",
-"t": "",
-"title": "CoreWeave Kicks Off Sale of $4.3 Billion Loan Tied to Meta",
-"url": "https://www.bloomberg.com/news/articles/2026-11-30/coreweave-kicks-off-sale-of-4-3-billion-chip-loan-tied-to-meta",
-"pub": "2026-11-30T12:49:26+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-30T13:18:08+00:00"
-},
-{
-"id": "3249783621be",
-"t": "",
-"title": "Basic Materials Roundup: Market Talk",
-"url": "https://www.wsj.com/business/basic-materials-roundup-market-talk-2095c935",
-"pub": "2026-11-30T12:48:00+00:00",
-"src": "WSJ",
-"kind": "market",
-"seen": "2026-11-30T13:18:08+00:00"
-},
-{
-"id": "43b4956674c2",
-"t": "",
-"title": "The White-Collar Worker Pipeline Is Being Choked Off in the Immigration Crackdown",
-"url": "https://www.wsj.com/risk-compliance-journal/the-white-collar-worker-pipeline-is-being-choked-off-in-the-immigration-crackdown-ee8781d6",
-"pub": "2026-11-30T12:45:00+00:00",
-"src": "WSJ",
-"kind": "market",
-"seen": "2026-11-30T13:18:08+00:00"
-},
-{
-"id": "de8fffe1a9a6",
-"t": "",
-"title": "Japan HR software firm WHI cuts top end indicated IPO price by 5% - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQdjRZbTZoQnozc0VQNVR2dVV1b21uZGRVUFlpZWZKemRrMm00MGlFVzdSZDBpRlBLN0ZiUHNQZDc3eGhCZVFGQmdXWHhGUV85SVgwbzFxTW5ycG5aeTY1d2RIMk43ckpycnAwb3ViejdQUzU2UzRZbVFxLTFTR2hMQ3I3dW9ZRkUxMTFXcHNTVXRCTmR1b1NYdHVBcURpRzBJZ01Gc0d5VUFTV1pvckhmRV9SNA?oc=5",
-"pub": "2026-11-30T12:43:46+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-30T13:18:08+00:00"
-},
-{
-"id": "95923353512c",
-"t": "",
-"title": "Auto & Transport Roundup: Market Talk",
-"url": "https://www.wsj.com/business/auto-transport-roundup-market-talk-699c49f1",
-"pub": "2026-11-30T12:43:00+00:00",
-"src": "WSJ",
-"kind": "market",
-"seen": "2026-11-30T12:45:11+00:00"
 }
 ]
 }
