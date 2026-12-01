@@ -7157,3 +7157,29 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
 - 앱 게시: 02:47 앱 다시 게시함(버전 418, CSP meta 뺀 사본).
+
+### W-20261202-0313-1 · 반영 · 엔비디아 — AWS, 베라 루빈 기반 EC2 P7 서버·인스턴스 정식 출시 (공식)
+- 시각: 2026-12-02 03:17 KST
+- 내용: news.NVDA 맨 앞(8개 유지). AWS 리인벤트 12/1 기조연설(한국 12/2 01:38쯤)에서 P7-VeraRubin 울트라서버·P7-Rubin 인스턴스 정식 출시. 엔비디아 블로그(12/1 18:00 UTC)로 확인. 성능 배수는 회사마다 기준이 달라(엔비디아 2.3배 계산·가먼 추론 2.5배) 한 줄에 넣지 않음.
+- 출처: [NVIDIA 블로그](https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai/) · [ITPro](https://www.itpro.com/it-infrastructure/live/aws-re-invent-2026-all-the-news-updates-and-announcements-from-the-day-one-keynote) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261202-0313-2 · 반영 · 아마존 — 트레이니엄 4 목표 상향(트레이니엄 3의 계산 10배, 2027년 하반기) (보도)
+- 시각: 2026-12-02 03:17 KST
+- 내용: news.AMZN 맨 앞. 리인벤트 기조연설 내용(메모리 대역폭 5배·용량 2배 함께). 아마존 공식 자료는 못 찾아 '보도'. products 의 트레이니엄 4 칸은 공식 확인 전이라 그대로 둠.
+- 출처: [ITdaily](https://itdaily.com/news/datacenter/aws-trainium4-nitro-v7-graviton5/) · [ITPro](https://www.itpro.com/it-infrastructure/live/aws-re-invent-2026-all-the-news-updates-and-announcements-from-the-day-one-keynote) · 공식 여부: 보도
+- 확신도: 중간
+
+### W-20261202-0313-3 · 반영 · 아마존 — 코딩 에이전트용 공개(오픈 웨이트) AI 모델 'Ergo' 출시 (보도)
+- 시각: 2026-12-02 03:17 KST
+- 내용: news.AMZN 맨 앞. 베드록 값 입력 100만 토큰당 1달러·출력 3달러(GeekWire), 허깅페이스 공개. 엔비디아 블로그도 Ergo 를 언급하지만 아마존 공식 발표 링크는 못 찾아 '보도'. 함께 나온 Trainium3SR(제한 미리보기)은 줄에 넣지 않음.
+- 출처: [GeekWire](https://www.geekwire.com/2026/amazon-shifts-ai-strategy-with-new-open-weights-ergo-model-and-faster-trainium3sr-system/) · [ITPro](https://www.itpro.com/artificial-intelligence/generative-ai/aws-unveils-amazon-ergo-a-new-open-weight-ai-model-for-agentic-coding-tasks) · 공식 여부: 보도
+- 확신도: 중간
+
+### W-20261202-0313-4 · 알림 · 이번 차례 정리
+- 시각: 2026-12-02 03:17 KST
+- 내용: 시작 때 detached HEAD 라 main 으로 맞춤. Scout 실행(gh, 03:13, 성공) 뒤 새 항목 68건(news 50·market 18) 모두 처리, 반영 3건(위). 건너뜀: AMD-웨이모·세레브라스-엔비디아·스페이스X-블룸·정부 엔비디아 지분(이미 반영), 'AWS·엔비디아 GPU 200만 개'(8/26 발표, 새 일 아님), 죽스-우버(2026-03 협력 발표 뒤 의견 글), 메타 '6GW AMD 칩'(이전 계약 얘기), 스페이스X 'Grok Build' 이름 변경(작은 제품 이름 일, 원문 못 찾음), Array Labs·Gray Swan·OptiSigns(앱 종목 아님이거나 작은 제휴), 목표가·'살 만한 종목'·비교·주가 정리 글. market 18건(월마트 관세 환급·트럼프 이란 발언 등)은 03시대라 넣지 않음.
+- 미국 지표: 미국 동부 12-01(화) 13:xx, 오늘 대상 지표 발표 없음 — 매크로 수집 안 돌림, 분석 모두 최신(다음 claims 12-03·nfp 12-04). 나에게 온 요청(RULES 0-3): 24시간 안 새 요청 없음. Aleph 지도: 고칠 것 없음(AWS-엔비디아 관계는 이미 있는 공급 관계, 새 관계 아님). done 3000개(대기 목록에 없는 오래된 id 부터 자름, indent=1 유지, JSON 다시 읽어 확인).
+- 교훈: 'AWS·엔비디아 GPU 200만 개'는 리인벤트 기조연설에서 다시 말했지만 첫 발표는 8/26 이에요 — 행사 기사 속 큰 숫자는 처음 발표 날짜부터 확인해요.
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
