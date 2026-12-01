@@ -7084,3 +7084,28 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · [체인캐처](https://www.chaincatcher.com/en/article/2309370) · [크립토브리핑](https://cryptobriefing.com/waymo-amd-autonomous-driving-compute-scale/) · 공식 여부: 저장소 / 확인 못 함(AMD-웨이모)
 - 확신도: 높음
 - 앱 게시: 반영 없음 — 게시 안 함.
+
+### W-20261202-0143-1 · 반영 · AMD — 웨이모 자율주행 컴퓨터에 AMD 칩 (블룸버그 보도)
+- 시각: 2026-12-02 01:48 KST
+- 내용: news.AMD 맨 앞(8개 유지). 01:13 차례에서 보류한 AMD-웨이모 건. 블룸버그 기사 제목('Waymo Taps AMD Chips to Power Its Autonomous Driving System')과 TechPowerUp 제목('Waymo Selects AMD to Help Power Autonomous Driving Compute at Scale')으로 '보도'로 넣음. '여러 해'·제품 이름(x86 임베디드 등)은 모음 사이트에만 있어 넣지 않음. AMD·웨이모 원문은 검색에서 못 찾음(TechPowerUp 은 웹 열기 robots 막힘).
+- 출처: [Bloomberg](https://www.bloomberg.com/news/articles/2026-12-01/waymo-taps-amd-chips-to-power-its-autonomous-driving-system) · [TechPowerUp](https://www.techpowerup.com/355373/waymo-selects-amd-to-help-power-autonomous-driving-compute-at-scale) · 공식 여부: 보도
+- 확신도: 중간(제목 기준)
+
+### W-20261202-0143-2 · 반영 · 아마존 — OpenAI 보안 모델 베드록 제공·OpenAI 부담 AWS 크레딧 2,500만 달러
+- 시각: 2026-12-02 01:48 KST
+- 내용: news.AMZN 맨 앞. re:Invent 맞춰 낸 아마존 발표(12/1): 자격 되는 AWS 고객이 OpenAI Daybreak 프로그램으로 GPT-6 Cyber 등을 베드록에서 씀(GPT-6.2 Cyber 곧). OpenAI가 필수 서비스 업종 고객에 한 곳당 5만 달러, 모두 2,500만 달러의 AWS 크레딧을 냄. 두 회사 엔지니어 공동 파견도.
+- 출처: [아마존 발표](https://www.aboutamazon.com/news/aws/aws-openai-partnership-enterprise-ai) · [ITdaily](https://itdaily.com/news/security/openai-gpt-6-cyber-amazon-bedrock/) · 공식 여부: 공식
+- 확신도: 높음(아마존 원문 웹 열기 요약으로 읽음)
+
+### W-20261202-0143-3 · 반영 · 아마존 — 2027년 말부터 트레이니엄을 바깥 데이터센터에 직접 판매 계획 (블룸버그 보도)
+- 시각: 2026-12-02 01:48 KST
+- 내용: news.AMZN(11-29 자리). 블룸버그 11/29 특집 기사 기준(The Decoder 가 출처로 인용). 아마존 공식 확인은 아님. 칩만인지 서버 통째인지·살 곳은 밝혀지지 않음.
+- 출처: [Bloomberg](https://www.bloomberg.com/news/features/2026-11-29/amazon-s-ai-chip-ambitions-set-it-on-a-course-to-compete-with-nvidia) · [The Decoder](https://the-decoder.com/amazon-plans-to-sell-its-trainium-ai-chips-directly-to-outside-data-centers-starting-in-late-2027/) · 공식 여부: 보도
+- 확신도: 중간
+
+### W-20261202-0143-4 · 알림 · 이번 차례 정리
+- 시각: 2026-12-02 01:48 KST
+- 내용: 시작 때 저장소가 detached HEAD 라 main 으로 맞춤. Scout 실행(gh, 01:44, 성공) 뒤 새 항목 74건(news 47·market 27) 모두 처리, 반영 3건(위). 건너뜀: 엔비디아 밀수 경고 무시 보도·트럼프 황 CEO 발언(FinancialJuice 제목, 의견·이미 반영된 메가스피드·면담 건과 이어짐), 인텔 코어 시리즈 2 엣지(작은 제품), 네비우스 협력사 판매·나스닥100 편입(주가 글), 서비스나우 AWS 기능, 오라클 헬스 회장 사임(Yahoo 제목만, 확인 못 함 — 다음에 보도 나오면 다시 봄), 노키아 LTE-M·엑슨·사노피·LVMH(앱 종목 아님), 테슬라 주총 예고, 목표가·'살 만한 종목'·비교·큰손 매매 글. market 27건은 01시대라 넣지 않음.
+- 미국 지표: 미국 동부 12-01(화) 11:4x, 오늘 대상 지표 발표 없음 — 매크로 수집 안 돌림, 분석 모두 최신(다음 claims 12-03·nfp 12-04). 나에게 온 요청(RULES 0-3): 24시간 안 새 요청 없음. Aleph 지도: 고칠 것 없음(AMD-웨이모는 자율주행 칩이라 AI 지도 관계로 넣지 않음, OpenAI-AWS 는 기존 클라우드 관계 안의 일).
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
