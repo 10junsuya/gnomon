@@ -7131,3 +7131,28 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
 - 앱 게시: 02:18 앱 다시 게시함(버전 417, CSP meta 뺀 사본).
+
+### W-20261202-0243-1 · 반영 · 엔비디아 — 말레이시아 통상장관, 엔비디아 AI 칩 수입사 명단을 미국에 요청 (로이터 보도)
+- 시각: 2026-12-02 02:47 KST
+- 내용: news.NVDA 맨 앞(8개 유지, 11/30 준법 책임자 줄이 빠짐). 말레이시아 투자통상산업부 장관(조하리 압둘 가니)이 12/1 의회에서, 미국 새 수출 허가 규칙(11/19 임시 규칙)을 지키려면 누가 칩을 들여오는지 알아야 한다며 명단을 요청했다고 밝힘. 메가스피드 관련 조사와 이어짐. 로이터 본문(TechCentral 전재) 읽음, 블룸버그는 제목만.
+- 출처: [로이터 (TechCentral 전재)](https://techcentral.co.za/malaysia-asks-us-names-nvidia-chip-importers/288910/) · [Bloomberg](https://www.bloomberg.com/news/articles/2026-12-01/malaysia-asks-us-for-nvidia-chip-buyer-list-to-aid-enforcement) · 공식 여부: 보도
+- 확신도: 중간(정부 의회 발언을 전한 보도)
+
+### W-20261202-0243-2 · 반영 · 페덱스 — 보잉 화물기 16대(777F 8대·777-8F 8대) 주문, MD-11 대체 (보도)
+- 시각: 2026-12-02 02:47 KST
+- 내용: news.FDX 맨 앞. 777F 8대는 2029년까지, 777-8F 8대는 2032~2034년 인도(777-8F 는 아직 미국 인증 전). 남은 MD-11 29대를 2032년까지 퇴역. 금액 비공개. 페덱스·보잉 공식 보도자료는 검색에서 못 찾아 '보도'로 넣음(나오면 공식으로 갱신). 보잉(BA)은 앱 종목 아님(STOCKS grep).
+- 출처: [Bloomberg](https://www.bloomberg.com/news/articles/2026-12-01/fedex-to-buy-16-boeing-cargo-jets-to-replace-aging-md-11-fleet) · [Investing.com](https://www.investing.com/news/stock-market-news/fedex-orders-16-boeing-cargo-jets-to-replace-aging-md11-fleet-by-2032-5059157) · 공식 여부: 보도
+- 확신도: 중간
+
+### W-20261202-0243-3 · 반영 · 버크셔 해서웨이 — 캘리포니아주, 자회사 파일럿의 2023년 휘발유 도매가 조작 소송
+- 시각: 2026-12-02 02:47 KST
+- 내용: news.BRKB 맨 앞. 캘리포니아 금융보호혁신국(DFPI)이 상품법에 따라 파일럿 트래블 센터스·자회사 타탄 오일과 임원들을 제소(에너지위원회 석유시장감독국 3년 조사 뒤 넘김). 2023년 남부 캘리포니아 도매가를 끌어올렸다는 주장. 청구 금액은 발표에 없음. 발표 시각이 없어 tm 비움.
+- 출처: [DFPI 발표](https://dfpi.ca.gov/press_release/california-sues-berkshire-hathaway-subsidiaries-and-key-executives-for-scheme-to-manipulate-gas-prices-and-gouge-californians/) · [Bloomberg](https://www.bloomberg.com/news/articles/2026-12-01/california-sues-berkshire-over-alleged-gas-manipulation-scheme) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261202-0243-4 · 알림 · 이번 차례 정리
+- 시각: 2026-12-02 02:47 KST
+- 내용: 시작 때 저장소가 detached HEAD 라 main 으로 맞춤. Scout 실행(gh, 02:43, 성공) 뒤 새 항목 54건(news 47·market 7) 모두 처리, 반영 3건(위). 건너뜀: 황 CEO 의회 발언·세레브라스-엔비디아·정부 엔비디아 지분·Nemotron 4·블룸-스페이스X·아마존 전환사채·크라우드스트라이크 AWS(이미 반영), 마이크론 '2028년까지 공급 빠듯·자사주 매입 재개'(경영진 발언, 앞 차례와 같은 판단), 루멘텀 인수(11/2 반영분 분석 글), 버크셔 '에이블 시대 투자'(분석 글), 구글 CellGemma(FinancialJuice 제목만, 원문 못 찾음 — market 이라 넣지 않음), 조선사 해상 데이터센터(텔레그래프, 앱 종목 회사 확인 못 함), DDN·AZIO·유니레버·리게티(앱 종목 아님이거나 작은 제휴), 목표가·'살 만한 종목'·비교·주가 정리 글. market 7건은 02시대라 넣지 않음.
+- 미국 지표: 미국 동부 12-01(화) 12:4x, 오늘 대상 지표 발표 없음 — 매크로 수집 안 돌림, 분석 모두 최신(다음 claims 12-03·nfp 12-04). 나에게 온 요청(RULES 0-3): 24시간 안 새 요청 없음. Aleph 지도: 고칠 것 없음(페덱스·보잉·파일럿은 지도 회사 사이 관계 아님). done 3000개(대기 목록에 없는 오래된 id 부터 자름, indent=1 유지, JSON 다시 읽어 확인). add_repo 도구가 이번 세션에 없어 이미 있던 저장소로 진행.
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
