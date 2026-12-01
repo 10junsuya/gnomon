@@ -6931,3 +6931,22 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
 - 앱 다시 게시(W-20261201-2113-5 덧붙임): 성공 — 버전 408.
+
+### W-20261201-2143-1 · 반영 · 세레브라스 — 엔비디아와 여러 해 AI 추론 협력(GB300 입력 처리 + CS-3 답 생성)
+- 시각: 2026-12-01 21:5x KST
+- 내용: news.CBRS 맨 앞. 두 회사 공동 발표(GTC 워싱턴, 12/1). 엔비디아 GB300 NVL72가 입력(프리필), 세레브라스 CS-3가 답 생성(디코드)을 맡고 엔비디아 다이나모가 둘을 잇는 구성. 세레브라스 클라우드에서 2026년 안에 제공 예정, 2027년 베라 루빈·CS-4/CS-5로 넓힘. 금액·기간(‘여러 해’ 말고) 없음. NVDA 목록은 오늘 소식이 이미 5건이라 CBRS 에만 넣음. Aleph 지도: 세레브라스가 지도 회사(co)에 없어 관계는 넣지 않음.
+- 출처: [엔비디아 뉴스룸](https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference) · [세레브라스 IR](https://investors.cerebras.ai/news-releases/news-release-details/cerebras-and-nvidia-collaborate-accelerate-agentic-inference) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261201-2143-2 · 반영 · 시스코 — AWS와 만든 AI 보안 관제 'Splunk SecOps on AWS' 베타 공개(정식 2027년)
+- 시각: 2026-12-01 21:5x KST
+- 내용: news.CSCO 맨 앞(보도). 아마존 베드록 위 AI 에이전트가 보안 경보를 분류·조사하고 사람이 최종 판단. re:Invent(11/30~12/4) 베타, 정식 2027년. 발표 11/30 09:00 ET. 시스코 뉴스룸 원문은 검색에서 못 찾아 '보도'로 둠 — 원문이 보이면 '공식'으로 바꿀 것.
+- 출처: [Dataconomy](https://dataconomy.com/2026/12/01/cisco-launches-splunk-secops-on-aws-with-ai-security-agents/) · [Quantisnow(보도자료 전재)](https://www.quantisnow.com/insight/cisco-launches-security-operations-solution-with-aws-for-the-agentic-6809232) · 공식 여부: 보도
+- 확신도: 중간
+
+### W-20261201-2143-3 · 알림 · 이번 차례 정리
+- 시각: 2026-12-01 21:5x KST
+- 내용: Scout 실행(gh, 21:44, 성공) 뒤 새 항목 70건(news 59·market 11) 모두 처리, 반영 2건(위). 건너뜀: AWS 'Project C2'(코드 버그 찾는 AI — 크립토 매체 한 곳뿐, 공식·주요 언론 확인 못 함), 네비우스 협력사 통한 GPU 용량 계약(스톡트윗 글·원문 못 찾음, 21:13 에 이어 두 번째 — 다음 차례 참고), 애플-오픈AI 영업 비밀(오늘 이미 반영), 엔비디아 준법 책임자 보고선(11/30 반영분의 세부), S&P 신용등급 관찰(tikr 블로그), 트럼프 지분 검토·스페이스X-블룸·에너지 퓨얼스·엔비디아 GTC 정리·스타링크 이란(이미 반영), 테슬라 11월 유럽 판매(월별 통계), JP모건 주주 투표 프로그램(작은 제도), X-energy 이사 선임(앱 종목 아님), 아마존 트레이니엄3 비교(분석가 글), 주가·전망·'살 만한 종목'·ETF 글. market 11건은 21시대라 넣지 않음.
+- 미국 지표: 미국 동부 12-01(화) 07:5x, 발표 없음(다음: claims 12-03·nfp 12-04) — 매크로 수집 안 돌림, 분석 모두 최신. 나에게 온 요청(RULES 0-3): 24시간 안 새 요청 없음. done 3000개(대기 목록에 없는 오래된 id 부터 자름, indent=1 유지). 시작 때 저장소가 브랜치 없이 남아 있어 main 으로 바꾼 뒤 받음.
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
