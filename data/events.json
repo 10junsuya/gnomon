@@ -3416,8 +3416,8 @@
         ]
       ],
       "views": {
-        "asof": "2026-12-01",
-        "lead": "예상을 크게 넘고 연간 전망도 올렸지만, 시간외 주가는 9% 넘게 내렸어요.",
+        "asof": "2026-12-02",
+        "lead": "예상을 넘었지만 성장 속도가 조금 느려졌다는 실망에, 12/1 주가는 13.6% 내렸어요.",
         "points": [
           [
             "결과",
@@ -3425,14 +3425,28 @@
           ],
           [
             "주가 반응",
-            "11/30 시간외에서 약 9% 내린 106.27달러였다고 보도됐어요(Finexus)"
+            "12/1 정규장에서 13.6% 내린 100.85달러로 마쳤어요(노몬 시세). 같은 날 QQQ는 1.8% 올랐어요"
           ],
           [
             "업종·ETF",
-            "구독 성장이 꾸준한 이익으로 이어질지 걱정이 남았다는 해석(Finexus)이 나왔어요. TIGER 글로벌AI사이버보안이 4.3% 담고 있어요"
+            "증권사들은 성장 둔화를 짚어 목표가를 낮췄지만 긍정 의견은 유지했어요. TIGER 글로벌AI사이버보안 4.3% 비중"
           ]
         ],
         "items": [
+          {
+            "t": "매출 증가율이 2분기 38%에서 32%로 낮아진 점이 하락 이유로 꼽혔고, 모건스탠리·웨드부시가 목표가를 낮췄다고 전함",
+            "src": "Seeking Alpha (TradingView)",
+            "url": "https://www.tradingview.com/news/seekingalpha:9c496740e094b:0-rubrik-tumbles-due-to-slight-slowdown-in-revenue-growth-analysts/",
+            "d": "2026-12-01",
+            "tag": "보도"
+          },
+          {
+            "t": "새 구독 ARR 1.18억 달러가 투자자 기대(1.23억~1.25억)에 못 미쳤다며 DA데이비슨이 목표가를 낮췄다고 전함",
+            "src": "Investing.com",
+            "url": "https://www.investing.com/news/analyst-ratings/rubrik-stock-price-target-cut-to-120-from-135-by-da-davidson-on-slight-metric-deceleration-93CH-5058559",
+            "d": "2026-12-01",
+            "tag": "보도"
+          },
           {
             "t": "매출·이익 모두 예상 위였지만 시간외 9% 하락, 이익으로 이어질지 걱정이 남았다고 봄",
             "src": "Finexus",

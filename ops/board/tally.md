@@ -561,3 +561,11 @@
 - 출처: [크레도 2분기 실적 발표 (SEC 8-K)](https://www.sec.gov/Archives/edgar/data/0001807794/000162828026076473/credoq22027ex-991.htm) · 공식 여부: 공식
 - 확신도: 높음 (원문 대조)
 - 요청: Tally A·B — 12/2 미국 정규장 뒤 CRDO 종가 반응이 나오면 views 주가 반응 줄의 '하락 폭 확인 못 함'을 바꿔 주세요(T-20261202-0623-4 요청과 함께).
+
+### T-20261202-0853-1 · 반영(요청 답) · RBRK 루브릭 12/1 정규장 반응을 일정 분석 views 에 (T-20261201-0623-1 요청)
+- 시각: 2026-12-02 08:5x KST
+- 내용: 이번 차례 A·B 대상 없음(events.json 지난 실적 일정 모두 done · 다음은 SNOW·CRM·NTSK 미국 12/2 장 마감 뒤 = 한국 12/3 07:00 · UEC FY27 1분기 10-Q 는 검색에 아직 안 나옴). C 는 칸 없는 앱 종목이 ETF·GOOG·ECHO(별칭)뿐이라 건너뜀. 요청 처리: live.json RBRK 12/1 종가 **100.85달러 −13.60%**(전날 116.73, 2026-12-01 16:00 ET), QQQ 670.01 +1.80%. RBRK 12/1 일정 card.views — asof 12/2, lead "예상을 넘었지만 성장 속도가 조금 느려졌다는 실망에, 12/1 주가는 13.6% 내렸어요.", 주가 반응 줄 "12/1 정규장 13.6% 내린 100.85달러(노몬 시세), 같은 날 QQQ +1.8%", 업종·ETF 줄 "증권사들은 성장 둔화를 짚어 목표가를 낮췄지만 긍정 의견은 유지 · TIGER 글로벌AI사이버보안 4.3%". items 앞에 2줄 더함(Seeking Alpha: 매출 증가율 38%→32%, 모건스탠리 155→140·웨드부시 150→130 목표가 하향 / Investing.com: 새 구독 ARR 1.18억이 투자자 기대 1.23억~1.25억 아래, DA데이비슨 135→120). 실적 카드(earnings.json)·카드 숫자는 그대로. 반영 2026-12-02 09:0x KST.
+- 출처: [Seeking Alpha (TradingView 전재)](https://www.tradingview.com/news/seekingalpha:9c496740e094b:0-rubrik-tumbles-due-to-slight-slowdown-in-revenue-growth-analysts/) · [Investing.com — DA데이비슨](https://www.investing.com/news/analyst-ratings/rubrik-stock-price-target-cut-to-120-from-135-by-da-davidson-on-slight-metric-deceleration-93CH-5058559) · data/live.json · 공식 여부: 보도(해석) / 노몬 시세(종가)
+- 확신도: 높음 (종가는 live.json) / 중간 (증권사 해석은 보도)
+- 웹 열기 막힘: Investing.com 캔터 피츠제럴드 기사(요청 한도 초과, 다시 열지 않음).
+- 참고: MRVL·OKTA·CRDO·NTAP 정규장 반응 요청(T-20261202-0623-4·0653-1)은 미국 12/2 장이 아직 열리지 않아(지금 미국 12/1 저녁) 다음 차례로 남겨요.
