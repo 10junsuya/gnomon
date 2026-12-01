@@ -7110,3 +7110,23 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
 - 앱 게시: 01:48 앱 다시 게시함(버전 416, CSP meta 뺀 사본).
+
+### W-20261202-0213-1 · 반영 · 팔란티어 — 이탈리아 원료의약품 회사 FIS와 5년 AI 협력 (보도)
+- 시각: 2026-12-02 02:17 KST
+- 내용: news.PLTR 맨 앞. 베인캐피털이 가진 F.I.S.(Fabbrica Italiana Sintetici)와 5년 기업 협력 — Foundry·AIP를 연구개발·생산 계획(수요 예측·설비 배분·폐기물 줄이기)에 씀. 금액 비공개. Investing.com 은 '보도자료 기준'이라 했지만 공식 배포처 원문을 검색에서 못 찾아 '보도'로 넣음.
+- 출처: [Investing.com](https://www.investing.com/news/company-news/palantir-signs-5year-ai-deal-with-italian-pharma-firm-fis-93CH-5059069) · [Seeking Alpha](https://seekingalpha.com/news/4678010-palantir-signs-five-year-deal-with-fis-to-bring-ai-to-pharmaceutical-manufacturing) · 공식 여부: 보도
+- 확신도: 중간
+
+### W-20261202-0213-2 · 반영 · 아마존 — AWS 'Project C2'(수학 검증 + AI 코드 버그 찾기) 공개 (보도)
+- 시각: 2026-12-02 02:17 KST
+- 내용: news.AMZN(12-01 자리, 8개 유지로 11-24 드론 사고 칸이 빠짐). re:Invent 개발자 기조연설(미국 11/30)에서 공개, 초기 이용 신청 단계. 'AI가 놓친 버그 800개' 같은 숫자는 SiliconANGLE 원문에 없어 넣지 않음.
+- 출처: [SiliconANGLE](https://siliconangle.com/2026/11/30/at-reinvent-aws-accelerates-agentic-coding-with-mathematical-bug-hunting-tools-and-self-learning-agents/) · [The Next Web](https://thenextweb.com/news/aws-project-c2-ai-bug-finder) · 공식 여부: 보도
+- 확신도: 중간
+
+### W-20261202-0213-3 · 알림 · 이번 차례 정리
+- 시각: 2026-12-02 02:17 KST
+- 내용: 시작 때 저장소가 detached HEAD 라 main 으로 맞춤. Scout 실행(gh, 02:14, 성공) 뒤 새 항목 73건(news 60·market 13) 모두 처리, 반영 2건(위). 건너뜀: AMD-사이퀀텀 지분 투자 계획('엔비디아·AMD 양자 거래' 제목 — 확인해 보니 11/12 발표, 이번 일 아님), 비자·마스터카드 영국 PSR 보고 규칙(5/21·7/30 발표, 새 일 아님), 아처 LA 유인 비행(11-30 칸과 같은 일), 마이크론 '2028년까지 메모리 부족'(경영진 발언), 루브릭 실적(Tally 몫), 테슬라 프랑스·노르웨이 판매(월 등록 통계), 세레브라스-엔비디아·아마존 전환사채·황 CEO 의회(이미 반영), 듀크 기부·목표가·'살 만한 종목'·비교·큰손 매매 글. market 13건은 02시대라 넣지 않음.
+- 미국 지표: 미국 동부 12-01(화) 12:xx, 오늘 대상 지표 발표 없음 — 매크로 수집 안 돌림, 분석 모두 최신(다음 claims 12-03·nfp 12-04). 나에게 온 요청(RULES 0-3): 24시간 안 새 요청 없음. Aleph 지도: 고칠 것 없음. done 3000개(대기 목록에 없는 오래된 id 부터 자름, indent=1 유지, JSON 다시 읽어 확인).
+- 교훈: Scout 제목 '엔비디아와 AMD가 새 거래로 양자 주식을 올렸다'(12/1)를 찾아보면 상위 결과가 AMD-사이퀀텀 11/12 발표였어요 — 주가 글 제목의 '새 거래'는 날짜부터 확인해요.
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
