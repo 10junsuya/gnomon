@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-12-01 12:43",
-"rot": 11,
+"updated_kst": "2026-12-01 13:14",
+"rot": 71,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,52 @@
 "CNBC": "63건",
 "Bloomberg": "40건",
 "WSJ": "61건",
-"Reuters": "76건",
+"Reuters": "52건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "d96d40cc8276",
+"t": "NVDA",
+"title": "If a Stock Market Crash Is Coming, Warren Buffett Says This Is the Mistake to Avoid",
+"url": "https://www.fool.com/investing/2026/11/30/if-a-stock-market-crash-is-coming-warren-buffett-says-this-is-the-mistake-to-avoid/",
+"pub": "2026-12-01T04:08:11+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T04:14:17+00:00"
+},
+{
+"id": "b4fc7decc266",
+"t": "AVGO",
+"title": "Broadcom Stock Has Bounced About 11% off Its November Closing Low. Here's What I Think of It Now.",
+"url": "https://www.fool.com/investing/2026/11/30/broadcom-stock-has-bounced-about-11-off-its-november-closing-low-here-s-what-i-think-of-it-now/",
+"pub": "2026-12-01T03:57:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T04:14:17+00:00"
+},
+{
+"id": "0bd028064c13",
+"t": "NFLX",
+"title": "NFLX Stock: Netflix Reportedly Recruits ‘Barbie’ And ‘Sinner’ Producers To Lead New Film Label",
+"url": "https://stocktwits.com/news-articles/markets/equity/nflx-stock-netflix-reportedly-recruits-barbie-and-sinner-producers-to-lead-new-film-label/cNPCUXaR98Y",
+"pub": "2026-12-01T03:53:06+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T04:14:17+00:00"
+},
+{
+"id": "bc83e7f983ab",
+"t": "GOOGL",
+"title": "Asian stocks rise as chip demand lifts Korea, Taiwan; China shares lag",
+"url": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-rise-chip-demand-035044793.html",
+"pub": "2026-12-01T03:50:44+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T04:14:17+00:00"
+},
 {
 "id": "7ef992c7522d",
 "t": "NVDA",
@@ -85,6 +125,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-01T03:43:46+00:00"
+},
+{
+"id": "4dd35765733e",
+"t": "NVDA",
+"title": "Michael Burry Sees More Pain Ahead if Nvidia Chip Rental Rates Really Are Collapsing: 'Prices Have Some Catching Up to Do'",
+"url": "https://finance.yahoo.com/technology/ai/articles/michael-burry-sees-more-pain-030715705.html",
+"pub": "2026-12-01T03:07:15+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T04:14:17+00:00"
 },
 {
 "id": "b5fa94183eaf",
@@ -445,6 +495,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-01T01:14:10+00:00"
+},
+{
+"id": "8bfa38b7acb4",
+"t": "AMZN",
+"title": "Cohesity Data Protection Technology Helps Extend AWS Backup to On-Premises and Self-Managed Workloads",
+"url": "https://finance.yahoo.com/technology/articles/cohesity-data-protection-technology-helps-010000979.html",
+"pub": "2026-12-01T01:00:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T04:14:17+00:00"
 },
 {
 "id": "18954ef7068f",
@@ -1107,6 +1167,16 @@
 "seen": "2026-11-30T22:41:42+00:00"
 },
 {
+"id": "6d78949b31f1",
+"t": "MU",
+"title": "Gavin Baker Says Fast Memory Expansion Would Be “Terrible.” Micron’s Capex Is Expected to Rise 78%",
+"url": "https://www.tikr.com/blog/gavin-baker-says-fast-memory-expansion-would-be-terrible-microns-capex-is-expected-to-rise-78",
+"pub": "2026-11-30T22:10:20+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T04:14:17+00:00"
+},
+{
 "id": "e5ee633ac865",
 "t": "BRKB",
 "title": "Learn Why The Bull Case For Berkshire Hathaway (BRK.A) Could Change Following Operating Earnings Strength",
@@ -1365,6 +1435,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-30T22:14:33+00:00"
+},
+{
+"id": "f0e2cf863118",
+"t": "NBIS",
+"title": "Nebius Stock Is Soaring on a New Data Center Deal. What to Know Now",
+"url": "https://www.barchart.com/story/news/9064467/nebius-stock-is-soaring-on-a-new-data-center-deal-what-to-know-now",
+"pub": "2026-11-30T21:43:45+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T04:14:17+00:00"
 },
 {
 "id": "eb2886948817",
@@ -7944,84 +8024,14 @@
 "seen": "2026-11-30T14:44:15+00:00"
 },
 {
-"id": "a18fdae31f6a",
-"t": "NVDA",
-"title": "Nvidia's Jensen Huang to face questioning from DC lawmakers",
-"url": "https://finance.yahoo.com/video/nvidias-jensen-huang-to-face-questioning-from-dc-lawmakers-140824129.html",
-"pub": "2026-11-30T14:08:24+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:16:24+00:00"
-},
-{
-"id": "671b1cef5628",
-"t": "GOOGL",
-"title": "Amazon Challenges Microsoft and Google With New AI Office Apps",
-"url": "https://finance.yahoo.com/technology/ai/articles/amazon-challenges-microsoft-google-ai-140651983.html",
-"pub": "2026-11-30T14:06:51+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:44:15+00:00"
-},
-{
-"id": "7837809d75c5",
-"t": "SKHY",
-"title": "SK hynix Is About to Become the Largest Shareholder in Kioxia. What That Means for SKHY Stock.",
-"url": "https://www.barchart.com/story/news/9057418/sk-hynix-is-about-to-become-the-largest-shareholder-in-kioxia-what-that-means-for-skhy-stock",
-"pub": "2026-11-30T14:05:29+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T20:44:13+00:00"
-},
-{
-"id": "603525bb548c",
-"t": "MU",
-"title": "Nvidia Soared on Monday, but Micron Could Outperform It in 2027",
-"url": "https://www.fool.com/investing/2026/11/30/nvidia-soared-on-monday-but-micron-could-outperform-it-in-2027/",
-"pub": "2026-11-30T14:05:02+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:44:15+00:00"
-},
-{
-"id": "0e4cba29f77c",
-"t": "JOBY",
-"title": "The $1 Trillion Opportunity Behind This Flying-Taxi Stock",
-"url": "https://247wallst.com/investing/2026/11/30/the-1-trillion-opportunity-behind-this-flying-taxi-stock/",
-"pub": "2026-11-30T14:03:37+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:16:24+00:00"
-},
-{
-"id": "96e6679bc83a",
-"t": "SPCX",
-"title": "Elon Musk Closes In on Historic $3.4 Trillion Megamerger",
-"url": "https://finance.yahoo.com/markets/stocks/articles/elon-musk-closes-historic-3-140329144.html",
-"pub": "2026-11-30T14:03:29+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:44:15+00:00"
-},
-{
-"id": "d14e895ce1cf",
-"t": "TSLA",
-"title": "Tesla Faces $2.2 Trillion Norway Fund Opposition to Musk's Pay",
-"url": "https://finance.yahoo.com/markets/stocks/articles/tesla-faces-2-2-trillion-140235313.html",
-"pub": "2026-11-30T14:02:35+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:44:15+00:00"
-},
-{
-"id": "212b7f726ce8",
-"t": "MU",
-"title": "Micron vs Nvidia: Is the Memory Maker a Better Buy Than the AI Chip Giant?",
-"url": "https://247wallst.com/investing/2026/11/30/micron-vs-nvidia-is-the-memory-maker-a-better-buy-than-the-ai-chip-giant/",
-"pub": "2026-11-30T14:02:03+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:16:24+00:00"
+"id": "68b118633905",
+"t": "",
+"title": "EXCLUSIVE: AirAsia gets improved payment terms from Petronas, airport operator, sources say - Reuters",
+"url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOakFzbFVIMGg4QUpnRzBhTEdKX0xNOHJmYlJiODJudDI1U1dJZURCbnZidmFlMHBLTXNwMVl0ZEJDQVlDdWJaR050TExqV0QtaTEwVTdzOVRPOUN5bW54aDdwUkk2clhyS01teUt4X29kWVJIWjBKcWl5bngyTkZaUzVOSkRYUEJVMkMwOUZzcXV6Q2FqUVI3a1hPbkZuTy1HTjRWWUNZemkyWmlTTzBxUHNDd2taY2dlLW9zMmk1Yw?oc=5",
+"pub": "2026-12-01T03:48:00+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-01T04:14:17+00:00"
 },
 {
 "id": "b12f78661aaa",
@@ -8052,6 +8062,16 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-12-01T03:43:46+00:00"
+},
+{
+"id": "33c9627a6260",
+"t": "",
+"title": "North Korea currency weakening sharply as China trade recovers, Bank of Korea says - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPelVHOGpoRUhqZWJob1BSS2Y5SUpjaE5YOGI3NFVFeU14MHJjUHFtZEZtZ2pXRlk2WjV4RDRNQkNJaGQ2NWNfd1lkRXhiajZaMk0zTWlUQkRKSkdHQlV0OExfaFozbUx1cVVjY2plbTlralh0S25lY000MUJzdHNqZUloY0kwMlI2dHpENmNnVnRSUEF1UjV1TWVieWVZMmhWbVdXQ0NOT1l4Nzd0R2plTVlfVWFtQ0drY21EczNmbGYtQQ?oc=5",
+"pub": "2026-12-01T03:03:00+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-01T04:14:17+00:00"
 },
 {
 "id": "9fd70ccd02bb",
@@ -8302,6 +8322,16 @@
 "src": "CNBC",
 "kind": "market",
 "seen": "2026-12-01T01:14:10+00:00"
+},
+{
+"id": "a6daaf802784",
+"t": "",
+"title": "EMAMt0.BO - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNOEE3ZkJTU0M4QzFORjQ2M01BZGdJbkIzQmw0Y1ZRenc0US1vRXlZNmE0b0t2R1BCRGVha0ZYdUNJb3otVDR1ajRuWlhJbVRXVmdiSXdtdDdFdWRDSWEwWGdzQXNPcVFMZ29qMVVkeGFJTU51Z1Z0dTJETXNIZVFxOTFNRE9NOFE?oc=5",
+"pub": "2026-12-01T01:02:06+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-01T04:14:17+00:00"
 },
 {
 "id": "f91caa61fb3f",
@@ -10989,36 +11019,6 @@
 "title": "Nvidia: Working with administration to establish appropriate limits, including which chips can be exported to countries of concern and in what quantities. $NVDA",
 "url": "https://www.financialjuice.com/News/9872874/Nvidia-Working-with-administration-to-establish-appropriate-limits-including-which-chips-can-be-exported-to-countries-of-concern-and-in-what-quantities-NVDA.aspx?xy=rss",
 "pub": "2026-11-30T14:06:28+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T14:16:24+00:00"
-},
-{
-"id": "ec587f1bc06f",
-"t": "",
-"title": "DIGI: FULL INTV Vanessa Hudson, Qantas CEO",
-"url": "https://www.bloomberg.com/news/videos/2026-11-30/qantas-see-demand-remain-really-resilient-video",
-"pub": "2026-11-30T14:05:27+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-30T14:16:24+00:00"
-},
-{
-"id": "32199cf5c456",
-"t": "",
-"title": "Structural Monitoring Systems PLC (RJP.F) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBLd2tQcmFzU2puM2ZXZEQzNUs0Yy1wVks0WmNoSEpoU2dkU1RoM01kYmhXT0FrSEYxR3VCWm1SMEE0ajhzQ1VYNy03YV81UTVMeWh0WjdXMzYwTVZXaGVrYUFmaDltbS1id2c?oc=5",
-"pub": "2026-11-30T14:04:23+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-30T18:30:20+00:00"
-},
-{
-"id": "06fac6c5cccd",
-"t": "",
-"title": "Apple: Partnerships allow Siri AI to reference broad set of up-to-date news sources. $AAPL",
-"url": "https://www.financialjuice.com/News/9872873/Apple-Partnerships-allow-Siri-AI-to-reference-broad-set-of-up-to-date-news-sources-AAPL.aspx?xy=rss",
-"pub": "2026-11-30T14:04:12+00:00",
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-11-30T14:16:24+00:00"
