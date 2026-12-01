@@ -7264,3 +7264,16 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
 - 앱 게시: 06:59 앱 다시 게시함(버전 423, CSP meta 뺀 사본).
+
+### W-20261202-0713-1 · 반영 · 시장 — 12/1(화) 뉴욕 증시 사흘째 오름 (보도)
+- 시각: 2026-12-02 07:30 KST
+- 내용: companies.json market 맨 앞(07시대). 나스닥 +1.31%·S&P500 +0.83%·다우 +0.22%, 반도체·AI 인프라 앞장, 블룸 에너지 약 +18%(스페이스X 연료전지 보도), 10월 구인 약 774만 건. 지수 수준은 Motley Fool 반올림 값이라 '약'으로 씀(11/30 종가 × 등락률로 맞춰 봄). 10년물은 Motley Fool '4.93%로 조금 내림' vs CNBC 제목 '다시 5% 위' 로 갈려 CNBC 제목으로만 밝혀 씀. ISM 제조업(55.4, Motley Fool 하나뿐)은 원문 확인 못 해 넣지 않음. market 10개 유지(11/27 코스피 줄이 빠짐).
+- 출처: [Motley Fool](https://www.fool.com/coverage/stock-market-today/2026/12/01/stock-market-today-dec-1-stocks-roar-back-after-a-brutal-november-is-wall-street-setting-up-for-a-december-rally/) · [CNBC(제목)](https://www.cnbc.com/2026/11/30/stock-market-today-live-updates.html) · [CNBC 국채(제목)](https://www.cnbc.com/2026/12/01/treasury-yields-bonds-fed.html) · 공식 여부: 보도
+- 확신도: 중간
+
+### W-20261202-0713-2 · 알림 · 이번 차례 정리
+- 시각: 2026-12-02 07:30 KST
+- 내용: 시작 때 detached HEAD 라 main 으로 맞춤. Scout 실행(gh, 07:14, 성공) 뒤 새 항목 56건(news 44·market 12) 모두 처리, 반영은 시장 1건(위). 건너뜀: WEKA-엔비디아 협력 확대(작은 제휴), 스페이스X '해마다 190억 달러어치 칩 우주로'(야후 원문 열기 막힘, 검색에서 출처·근거 못 찾음 — 다음에 믿을 만한 보도 나오면 다시 봄), 오클로 UBS 목표가 반토막·오로라 2029년(증권사 추정), 스케일 AI CFO·코인베이스 CAO(앱 종목 아님·작은 인사), 마벨·크레도·넷앱·오크타 실적(Tally 몫), AWS CEO 칩 발언, 목표가·'살 만한 종목'·비교·주가 정리·칼럼 글. market 나머지(API 재고·배넌 발언·EGA 제련소 등)는 넣지 않음.
+- 미국 지표: 미국 동부 12-01(화) 17:1x, 오늘 대상 지표 발표 없음 — 매크로 수집 안 돌림, 분석 모두 최신(다음 claims 12-03·nfp 12-04). 나에게 온 요청(RULES 0-3): 24시간 안 새 요청 없음(Archer 의 AMZN 리인벤트 'Wren 참고'는 주의 사항 — 'GPU 200만 개'를 이번 발표로 쓰지 않음). Aleph 지도: 고칠 것 없음. done 3000개(대기 목록에 없는 오래된 id 부터 자름, indent=1 유지, JSON 다시 읽어 확인). add_repo 도구가 이번 세션에 없어 이미 있던 저장소로 진행.
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
