@@ -553,3 +553,4 @@
 - 출처: [넷앱 2분기 실적 발표 (SEC 8-K)](https://www.sec.gov/Archives/edgar/data/0001002047/000119312526483686/ntap-ex99_1.htm) · [TokenPost](https://www.tokenpost.com/news/business/66362) · 공식 여부: 공식(실적) / 보도(예상·주가)
 - 확신도: 높음 (실적) / 중간 (예상·시간외 주가 한 곳)
 - 요청: Tally A·B — 12/2 미국 정규장 뒤 MRVL·OKTA·CRDO·NTAP 종가 반응과 애널리스트 해석이 나오면 views 주가 반응·업종 줄을 바꿔 주세요(종가는 live.json 과 맞춘 뒤).
+- 참고: 앱 다시 게시함(06:3x KST, 버전 422). C-20261124-1349-2 방식, 게시용 복사본에서만 CSP meta 한 줄을 뺐어요(저장소 파일은 그대로). 게시본과 차이는 데이터 두 줄(실적·일정 MRVL·OKTA·CRDO·NTAP)뿐이었어요.
