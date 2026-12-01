@@ -3621,8 +3621,121 @@
       [
         "AWS 리인벤트 2026 기조연설 일정 — 11/30~12/4 라스베이거스, CEO 기조연설 12/1(화) 오전 8:30 현지 (AWS 공식)",
         "https://aws.amazon.com/events/reinvent/sessions/keynotes/"
+      ],
+      [
+        "아마존 — 트레이니엄3SR·트레이니엄4·그래비톤5·나이트로 v7 발표 (공식, 12/1)",
+        "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip"
+      ],
+      [
+        "엔비디아 블로그 — AWS 베라 루빈 EC2 P7 정식 출시 (공식, 12/1)",
+        "https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai/"
       ]
-    ]
+    ],
+    "done": true,
+    "card": {
+      "real": true,
+      "asof": "2026-12-02",
+      "sum": "AWS가 12월 1일(현지) 기조연설에서 엔비디아 베라 루빈 기반 EC2 P7 서버의 정식 출시와 자체 AI 칩 계획을 함께 내놨어요. 트레이니엄4는 트레이니엄3보다 계산 10배를 목표로 2027년 하반기에 나오고, 자체 칩 사업은 연 매출 환산 250억 달러를 넘었다고 밝혔어요.",
+      "tiles": [
+        [
+          "엔비디아 서버",
+          "P7 정식 출시",
+          "베라 루빈 기반 · GPU 계산 2.3배(이전 GB300 울트라서버 대비)"
+        ],
+        [
+          "트레이니엄4",
+          "2027년 하반기",
+          "트레이니엄3 대비 계산 10배·메모리 대역폭 5배 목표"
+        ],
+        [
+          "자체 칩 사업",
+          "연 250억 달러+",
+          "연 매출 환산 · 2026년 2분기 기준 (아마존 발표)"
+        ],
+        [
+          "새 AI 모델",
+          "Ergo",
+          "코딩·에이전트용 공개(오픈 웨이트) 모델"
+        ]
+      ],
+      "check": [
+        [
+          "결과",
+          "P7-VeraRubin 울트라서버와 P7-Rubin 서버를 바로 쓸 수 있게 됐어요(엔비디아 발표). 트레이니엄3에 새 SRAM 칩을 붙여 답 생성을 빠르게 하는 '트레이니엄3SR'은 이날부터 일부 고객 미리보기로 열었어요(아마존 발표)."
+        ],
+        [
+          "주의",
+          "행사 기사에 함께 나온 '엔비디아 GPU 200만 개 추가'(2027~2028년 배치)는 2026년 8월 26일 이미 발표된 계획이고, 덕DB 개발사(DuckLabs) 인수도 8월 발표예요. 이번 새 발표가 아니에요."
+        ],
+        [
+          "다음 볼 것",
+          "12월 3일 01:30(한국 시간) Data & AI 기조연설에서 나올 데이터·AI 서비스, 그리고 미국 장 마감 뒤 아마존·엔비디아 주가 반응이에요."
+        ]
+      ],
+      "detail": [
+        "트레이니엄은 아마존이 직접 설계한 AI 칩이에요. 2025년 12월에 처음 밝힌 트레이니엄4 목표는 '계산 최소 6배'였는데, 이번에 10배로 높였다고 보도됐어요(ITdaily).",
+        "그래비톤5(아마존 자체 서버 CPU) 새 서버 6종과 나이트로 v7(카드당 최대 1.6테라비트, 이전 세대 4배)도 함께 발표됐어요. 행사 일정표에는 OpenAI 샘 올트먼이 연사로 올라 있었지만, 실제 무대 내용은 공식 글로 확인하지 못했어요."
+      ],
+      "src": [
+        [
+          "아마존 — 트레이니엄3SR·트레이니엄4·그래비톤5·나이트로 v7 (공식, 12/1)",
+          "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip"
+        ],
+        [
+          "엔비디아 블로그 — AWS 베라 루빈 EC2 P7 정식 출시 (공식, 12/1)",
+          "https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai/"
+        ],
+        [
+          "AWS 리인벤트 2026 기조연설 일정 (공식)",
+          "https://aws.amazon.com/events/reinvent/sessions/keynotes/"
+        ],
+        [
+          "ITdaily 보도 — 트레이니엄4 목표 상향 (12/1)",
+          "https://itdaily.com/news/datacenter/aws-trainium4-nitro-v7-graviton5/"
+        ]
+      ],
+      "views": {
+        "asof": "2026-12-02",
+        "lead": "엔비디아 최신 서버 출시와 자체 칩 목표 상향이 한 무대에서 함께 나왔어요.",
+        "points": [
+          [
+            "결과",
+            "베라 루빈 P7 서버 정식 출시 · 트레이니엄4 목표 계산 10배(2027년 하반기)"
+          ],
+          [
+            "의미",
+            "아마존 자체 칩 사업이 연 매출 환산 250억 달러를 넘었다고 밝혔어요 (아마존 발표)"
+          ],
+          [
+            "ETF 연결",
+            "아마존은 S&P500 ETF에 약 4%, 빅테크 TOP10형에 10~17% 담겨 있어요. 시장 해석은 못 찾았어요"
+          ]
+        ],
+        "items": [
+          {
+            "t": "P7-VeraRubin 울트라서버·P7-Rubin 서버 정식 출시, 이전 세대보다 GPU 계산 2.3배·2.6배라고 밝힘",
+            "src": "엔비디아",
+            "url": "https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai/",
+            "d": "2026-12-01",
+            "tag": "공식"
+          },
+          {
+            "t": "트레이니엄3SR 미리보기 시작, 트레이니엄4는 2027년 하반기 · 자체 칩 연 매출 환산 250억 달러 넘었다고 밝힘",
+            "src": "아마존",
+            "url": "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip",
+            "d": "2026-12-01",
+            "tag": "공식"
+          },
+          {
+            "t": "트레이니엄4 목표가 2025년 12월의 '계산 최소 6배'에서 10배로 높아졌다고 정리",
+            "src": "ITdaily",
+            "url": "https://itdaily.com/news/datacenter/aws-trainium4-nitro-v7-graviton5/",
+            "d": "2026-12-01",
+            "tag": "보도"
+          }
+        ]
+      }
+    }
   },
   {
     "d": "2026-12-02",
