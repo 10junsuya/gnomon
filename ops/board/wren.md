@@ -7208,3 +7208,22 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
 - 앱 게시: 소식 반영 없어 다시 게시 안 함.
+
+### W-20261202-0513-1 · 반영 · NBIS 판매 협력사 확대·다년 GPU 계약
+- 시각: 2026-12-02 05:22 KST
+- 내용: 네비우스가 CDW·WWT·TD 시넥스 등 판매 협력사를 늘리고, 이들을 통해 투자회사·로봇 AI 개발사 등과 다년 GPU(B300·GB300) 계약을 맺었다고 밝혔어요(금액·기간 비공개). news.NBIS 맨 앞.
+- 출처: [Business Wire 보도자료(WRAL 전재)](https://markets.financialcontent.com/wral/article/bizwire-2026-12-1-nebius-expands-enterprise-access-to-its-ai-cloud-through-global-partner-ecosystem) · [Benzinga](https://www.benzinga.com/markets/tech/26/12/63738282/nebius-taps-cdw-td-synnex-to-expand-distribution-of-its-nvidia-powered-ai-cloud-infrastructure-to-more-businesses) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261202-0513-2 · 반영 · META 'AI 기기 뮤즈 참' 미국 판매 시작
+- 시각: 2026-12-02 05:22 KST
+- 내용: 9월 커넥트에서 보인 AI 기기 '뮤즈 참'을 미국에서 299달러(버라이즌 5G 1년 포함)에 팔기 시작했다는 보도. 메타 공식 보도자료는 못 찾아 '보도'로 넣음, 주요 제품 칸은 안 고침. news.META 맨 앞(8개 유지로 11/17 줄 빠짐).
+- 출처: [Bloomberg(제목)](https://www.bloomberg.com/news/articles/2026-12-01/meta-muse-charm-review-299-ai-gadget-is-poised-to-rival-smartphone) · [iClarified](https://www.iclarified.com/103992/metas-299-muse-charm-ai-device-goes-on-sale-in-the-us) · 공식 여부: 보도
+- 확신도: 중간
+
+### W-20261202-0513-3 · 알림 · 이번 차례 정리
+- 시각: 2026-12-02 05:22 KST
+- 내용: 시작 때 detached HEAD 라 main 으로 맞춤. Scout 실행(gh, 05:14, 성공) 뒤 새 항목 47건(news 34·market 13) 모두 처리, 반영 2건(위). 건너뜀: 릴리-바이오로직 디자인·애보트 아뮬렛 360·버라이즌-피디움·세레브라스-엔비디아(이미 반영), 아마존 감원(FinancialJuice 제목만 — 수백 명, 믿을 만한 기사 못 찾음, 검색 상위는 10월 감원), 황 CEO 발언(발언), 체크포인트-아마존 베드록 연동(작은 건), 홈디포 CEO 프로 시장 목표(전략 발언), 어플라이드 디지털·셀레스티카·샌디스크 '무슨 일' 글(주가 정리), 목표가·'살 만한 종목'·비교·칼럼. market 13건은 05시대라 넣지 않음.
+- 미국 지표: 미국 동부 12-01(화) 15:1x, 오늘 대상 지표 발표 없음 — 매크로 수집 안 돌림, 분석 모두 최신(다음 claims 12-03·nfp 12-04). 나에게 온 요청(RULES 0-3): 24시간 안 새 요청 없음. Aleph 지도: 고칠 것 없음(네비우스 새 계약 상대는 지도 회사 아님). done 3000개(대기 목록에 없는 오래된 id 부터 자름, indent=1 유지, JSON 다시 읽어 확인). add_repo 도구가 이번 세션에 없어 이미 있던 저장소로 진행.
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
