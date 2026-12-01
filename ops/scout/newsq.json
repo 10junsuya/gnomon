@@ -1,21 +1,62 @@
 {
-"updated_kst": "2026-12-01 14:14",
-"rot": 72,
+"updated_kst": "2026-12-01 14:43",
+"rot": 132,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
-"Yahoo Finance": "119종목 확인 · 실패 1",
+"Yahoo Finance": "120종목 확인 · 실패 0",
 "GlobeNewswire": "실패 HTTPError",
-"PR Newswire": "0건",
+"PR Newswire": "1건",
 "Business Wire": "0건",
 "CNBC": "63건",
 "Bloomberg": "40건",
 "WSJ": "61건",
-"Reuters": "49건",
+"Reuters": "85건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "6bed52c117bb",
+"t": "QNT",
+"title": "Quantinuum wird an der 30. Annual Global Technology and AI Conference der UBS teilnehmen",
+"url": "https://www.prnewswire.com/news-releases/quantinuum-wird-an-der-30-annual-global-technology-and-ai-conference-der-ubs-teilnehmen-302953492.html",
+"pub": "2026-12-01T05:43:00+00:00",
+"src": "PR Newswire",
+"kind": "news",
+"orig": true,
+"seen": "2026-12-01T05:43:52+00:00"
+},
+{
+"id": "54483349f098",
+"t": "NVDA",
+"title": "What Wall Street Is Getting Wrong About S&P Global (SPGI) Stock",
+"url": "https://www.fool.com/investing/2026/12/01/what-wall-street-is-getting-wrong-about-spgi/",
+"pub": "2026-12-01T05:20:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T05:43:52+00:00"
+},
+{
+"id": "214d03106404",
+"t": "AVGO",
+"title": "Asian shares trade mixed after technology stocks led gains on Wall Street",
+"url": "https://finance.yahoo.com/markets/world-indices/articles/asian-shares-trade-mixed-technology-051157430.html",
+"pub": "2026-12-01T05:11:57+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T05:43:52+00:00"
+},
+{
+"id": "c3aa112f8b3d",
+"t": "NVDA",
+"title": "Here's What Would Make Me Sour on IBM Stock",
+"url": "https://www.fool.com/investing/2026/11/30/here-s-what-would-make-me-sour-on-ibm-stock/",
+"pub": "2026-12-01T05:08:01+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T05:43:52+00:00"
+},
 {
 "id": "b0d71e3b2077",
 "t": "NVDA",
@@ -25,6 +66,26 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-01T05:14:34+00:00"
+},
+{
+"id": "eb15bc145dbc",
+"t": "AXP",
+"title": "American Express and Raffles City Singapore Open Interlude, a New Lifestyle Space",
+"url": "https://finance.yahoo.com/media-advertising/articles/american-express-raffles-city-singapore-050000290.html",
+"pub": "2026-12-01T05:00:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T05:43:52+00:00"
+},
+{
+"id": "91f69472e7af",
+"t": "NVDA",
+"title": "Did Nvidia’s AI Chips Reach China? Jensen Huang Faces Lawmakers Under Oath",
+"url": "https://finance.yahoo.com/technology/ai/articles/did-nvidia-ai-chips-reach-042644341.html",
+"pub": "2026-12-01T04:26:44+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T05:43:52+00:00"
 },
 {
 "id": "be9d06ac410a",
@@ -7964,64 +8025,44 @@
 "seen": "2026-11-30T14:44:15+00:00"
 },
 {
-"id": "e0b4fc625288",
-"t": "GOOGL",
-"title": "Anthropic delays next-generation AI model training by six weeks, citing safety",
-"url": "https://finance.yahoo.com/technology/ai/articles/anthropic-delays-next-generation-ai-141516349.html",
-"pub": "2026-11-30T14:15:16+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:44:15+00:00"
+"id": "563e4b320b92",
+"t": "",
+"title": "Morning Bid: Santa rally coming to town? - Reuters",
+"url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxONDdScVhjU3VzN2dCTGdTVnB5a29fb29wblM0X3NYR1p4VG9GSGNkRlRhNkpWU1d0RXNjSUdaQWlwckI1ekFuSEI1MjJkN3VHamw4YVUyRW00cjJ1aTgxYjRrSGZwNHhnaVViUzFWNEI1LTkzQkNrdEFwazdHdzIzbzk0SQ?oc=5",
+"pub": "2026-12-01T05:33:00+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-01T05:43:52+00:00"
 },
 {
-"id": "195847a70b07",
-"t": "AMZN",
-"title": "Black Friday Spending Record Masks Uncomfortable Reality",
-"url": "https://finance.yahoo.com/markets/stocks/articles/black-friday-spending-record-masks-141454357.html",
-"pub": "2026-11-30T14:14:54+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:44:15+00:00"
+"id": "434e8c4ab84d",
+"t": "",
+"title": "Russian defence ministry: Russian forces strike cargo ship in Black Sea",
+"url": "https://www.financialjuice.com/News/9873951/Russian-defence-ministry-Russian-forces-strike-cargo-ship-in-Black-Sea.aspx?xy=rss",
+"pub": "2026-12-01T05:23:09+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-01T05:43:52+00:00"
 },
 {
-"id": "0160ade6bc42",
-"t": "META",
-"title": "Meta Avoids Potential EU Fine With New Facebook, Instagram Changes",
-"url": "https://finance.yahoo.com/media-advertising/articles/meta-avoids-potential-eu-fine-141404007.html",
-"pub": "2026-11-30T14:14:04+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:44:15+00:00"
+"id": "20625531c06a",
+"t": "",
+"title": "Copper Rises After Posting Biggest Monthly Decline in 15 Years",
+"url": "https://www.bloomberg.com/news/articles/2026-12-01/copper-rises-after-posting-biggest-monthly-decline-in-15-years",
+"pub": "2026-12-01T05:09:15+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-01T05:43:52+00:00"
 },
 {
-"id": "3430eb9a4bf7",
-"t": "AMZN",
-"title": "Did UPS Go Quiet On Its Old Business?",
-"url": "https://www.trefis.com/stock/ups/articles/629740/did-ups-go-quiet-on-its-old-business/2026-11-30",
-"pub": "2026-11-30T14:13:59+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:44:15+00:00"
-},
-{
-"id": "14d023f72e84",
-"t": "NVDA",
-"title": "Jim Cramer Says Stocks May Have Hit a Turning Point on Friday",
-"url": "https://247wallst.com/investing/2026/11/30/jim-cramer-says-stocks-may-have-hit-a-turning-point-on-friday/",
-"pub": "2026-11-30T14:13:10+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:44:15+00:00"
-},
-{
-"id": "57c198574ecf",
-"t": "NVDA",
-"title": "Nvidia Faces Fresh China Chip Scrutiny as Gigabyte Traces Servers to Malaysia",
-"url": "https://finance.yahoo.com/technology/ai/articles/nvidia-faces-fresh-china-chip-141255359.html",
-"pub": "2026-11-30T14:12:55+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:44:15+00:00"
+"id": "92d3ca4c153c",
+"t": "",
+"title": "Tsingshan to Sell Most of Indonesian Weda Bay Aluminum Stake",
+"url": "https://www.bloomberg.com/news/articles/2026-12-01/tsingshan-to-sell-most-of-indonesian-weda-bay-aluminum-stake",
+"pub": "2026-12-01T05:02:41+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-01T05:43:52+00:00"
 },
 {
 "id": "4c03ef9d1a2b",
@@ -8052,6 +8093,16 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-12-01T05:05:22+00:00"
+},
+{
+"id": "df5c1031fa99",
+"t": "",
+"title": "Russia Struggles for a Wartime Route to Putin’s Investment Goal",
+"url": "https://www.bloomberg.com/news/articles/2026-12-01/russia-struggles-for-a-wartime-route-to-putin-s-investment-goal",
+"pub": "2026-12-01T05:00:00+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-01T05:43:52+00:00"
 },
 {
 "id": "a13e42e8cd66",
@@ -10969,56 +11020,6 @@
 "title": "UK's PM Burnham: Got letter from AI Security Institute, will make it public",
 "url": "https://www.financialjuice.com/News/9872928/UKs-PM-Burnham-Got-letter-from-AI-Security-Institute-will-make-it-public.aspx?xy=rss",
 "pub": "2026-11-30T14:36:47+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T14:44:15+00:00"
-},
-{
-"id": "f1272c707e4a",
-"t": "",
-"title": "UK's PM Burnham: Today is start of new conversation about AI.",
-"url": "https://www.financialjuice.com/News/9872927/UKs-PM-Burnham-Today-is-start-of-new-conversation-about-AI.aspx?xy=rss",
-"pub": "2026-11-30T14:36:31+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T14:44:15+00:00"
-},
-{
-"id": "87b7b1fa1d41",
-"t": "",
-"title": "WATCH LIVE: UK's PM Burnham Speaks",
-"url": "https://www.financialjuice.com/News/9872926/WATCH-LIVE-UKs-PM-Burnham-Speaks.aspx?xy=rss",
-"pub": "2026-11-30T14:35:23+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T14:44:15+00:00"
-},
-{
-"id": "7ccd3248909d",
-"t": "",
-"title": "ECB's President Lagarde: Wages not showing material response to energy shock",
-"url": "https://www.financialjuice.com/News/9872925/ECBs-President-Lagarde-Wages-not-showing-material-response-to-energy-shock.aspx?xy=rss",
-"pub": "2026-11-30T14:34:36+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T14:44:15+00:00"
-},
-{
-"id": "601cbf18e9f7",
-"t": "",
-"title": "UKMTO: Explosion of an oil tanker near Al Khasab port in Oman",
-"url": "https://www.financialjuice.com/News/9872924/UKMTO-Explosion-of-an-oil-tanker-near-Al-Khasab-port-in-Oman.aspx?xy=rss",
-"pub": "2026-11-30T14:34:22+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T14:44:15+00:00"
-},
-{
-"id": "bd393cbfd954",
-"t": "",
-"title": "ECB President Lagarde: profit margin indicators to Q2 signal unit profits buffered rise in total costs",
-"url": "https://www.financialjuice.com/News/9872915/ECB-President-Lagarde-profit-margin-indicators-to-Q2-signal-unit-profits-buffered-rise-in-total-costs.aspx?xy=rss",
-"pub": "2026-11-30T14:31:50+00:00",
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-11-30T14:44:15+00:00"
