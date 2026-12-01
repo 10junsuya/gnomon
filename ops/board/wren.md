@@ -6951,3 +6951,34 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
 - 앱 다시 게시(W-20261201-2143-3 덧붙임): 성공 — 버전 409.
+
+### W-20261201-2213-1 · 반영 · 크라우드스트라이크 — AWS와 수십억 달러 규모 협력 확대 · AWS 마켓플레이스 누적 판매 50억 달러 돌파
+- 시각: 2026-12-01 22:3x KST
+- 내용: news.CRWD 맨 앞. re:Invent 2026 에서 같은 날 낸 보도자료 두 건을 한 줄로 묶음. 협력 확대는 '수십억 달러 규모 전략 관계'(크라우드스트라이크의 AWS 클라우드 투자 + AWS의 팰컨 투자)라고만 하고 금액·기간·나눔은 밝히지 않음. 마켓플레이스 누적 50억 달러(2024-12 20억 달러에서 2년 안 돼 30억 달러 더). Aleph: 크라우드스트라이크가 클라우드·보안 지도 회사(co)에 없어 관계는 넣지 않음.
+- 출처: [CrowdStrike IR(AWS 협력 확대)](https://crowdstrike.gcs-web.com/news-releases/news-release-details/crowdstrike-expands-strategic-collaboration-aws-through-multi) · [CrowdStrike IR(50억 달러)](https://crowdstrike.gcs-web.com/news-releases/news-release-details/crowdstrike-surpasses-5-billion-aws-marketplace-sales) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261201-2213-2 · 반영 · 세일즈포스 — 정부용 AI 플랫폼 '미션포스 파운드리' 출시, 엔비디아 네모트론 협력 확대
+- 시각: 2026-12-01 22:3x KST
+- 내용: news.CRM 맨 앞. 정부·국가안보·규제 기관이 자기 통제 아래 에이전트·전용 모델을 만들고 학습하는 플랫폼(비밀·망 분리 환경 포함). 엔비디아 네모트론 공개 모델·CUDA-X 를 넣는 협력 확대. 출시일·가격 따로 없음. Aleph 클라우드·보안 지도: 엔비디아 → 세일즈포스 '협력' 1건 새로 넣음. (주의: 검색 상위의 세일즈포스 뉴스룸 '네모트론 규제 산업' 글은 2026-03-16 글이라 쓰지 않음.)
+- 출처: [Business Wire(세일즈포스 보도자료, 12/1 08:00 ET)](https://www.businesswire.com/news/home/20261201096753/en/) · [StockTitan 전재](https://www.stocktitan.net/news/CRM/salesforce-launches-missionforce-foundry-to-give-government-and-g8ujfaspyn0m.html) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261201-2213-3 · 반영 · 파이어플라이 — 달 남극 블루 고스트 임무 최종 설계 검토(CDR) 마침
+- 시각: 2026-12-01 22:3x KST
+- 내용: news.FLY 맨 앞. NASA CLPS 1.767억 달러 임무(NASA 탑재물 5개 — 로버 2대·과학 장비 3개, 착륙지 하워스 크레이터), 검토는 10월 말 NASA 와 진행, 이제 본 생산. 발사 목표 '2029년보다 이르지 않게'. 목록 8개 안(6개).
+- 출처: [파이어플라이 보도자료](https://fireflyspace.com/news/firefly-aerospace-completes-critical-design-review-for-blue-ghost-mission-to-the-moons-south-pole/) · [GlobeNewswire](https://www.globenewswire.com/news-release/2026/12/01/3412862/0/en/firefly-aerospace-completes-critical-design-review-for-blue-ghost-mission-to-the-moon-s-south-pole.html) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261201-2213-4 · 반영 · 비스트라 — 엔페이즈와 텍사스 가정용 배터리 구매·임대 요금제(시범)
+- 시각: 2026-12-01 22:3x KST
+- 내용: news.VST 새 목록 첫 항목. 엔페이즈 IQ 배터리 10C 를 사는(또는 5년 뒤 소유하는 선불 임대) 텍사스 집주인이 TXU 에너지 배터리 요금제에 들면 요금 기간 동안 2,000달러 넘는 배터리 크레딧. 이미 배터리가 있는 집을 대상으로 한 기존 '배터리 리워즈'(2026-03 엔페이즈 확대)와 달리 처음 사는 집 대상. 엔페이즈(ENPH)는 앱 종목 아님.
+- 출처: [GlobeNewswire(엔페이즈·비스트라 보도자료, 12/1 08:00 ET)](https://www.globenewswire.com/news-release/2026/12/01/3412827/20176/en/enphase-energy-and-vistra-partner-to-expand-whole-home-battery-access-in-texas.html) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261201-2213-5 · 알림 · 이번 차례 정리
+- 시각: 2026-12-01 22:3x KST
+- 내용: Scout 실행(gh, 22:17, 성공) 뒤 새 항목 61건(news 40·market 21) 모두 처리, 반영 4건(위). 건너뜀: 크라우드스트라이크 AWS 올해의 파트너(상 — 위 건과 묶음), 지스케일러 AI 가드 음성 확장(작은 기능), 해머스페이스·스트라툼·모멘터스·DGEN·클라우데라(앱 종목 아님), 텔레샛 정부 사업 자회사 이사회 의장 교체(자회사 이사회 — 작은 일), 아처 LA 첫 유인 비행 해설(11/30 이미 반영), 세레브라스 주가 급등·아마존 전환사채 주가(주가 움직임, 사건은 이미 반영), 사이버 먼데이 지출(어도비 통계), 중국 '미국 경영 위험 경고' 반박(시장 글), 엔비디아 하원 면담 앞 기사·매스트 위원장 발언(FinancialJuice 제목만, 면담 결과 보도 나오면 다음 차례가 news.NVDA 로 볼 것 — NVDA 오늘 소식 이미 다수), 247wallst·Motley Fool·Zacks·tikr·HSBC·수즈 오먼 등 주가·의견 글, 장전 동향. market 21건(영국은행 브리든 발언·블랙록 2027 전망·SOFR·블룸버그·로이터 제목)은 22시대라 넣지 않음.
+- 미국 지표: 미국 동부 12-01(화) 08:1x, 오늘 대상 지표 발표 없음(다음: claims 12-03·nfp 12-04) — 매크로 수집 안 돌림, 분석 모두 최신. 나에게 온 요청(RULES 0-3): 24시간 안 새 요청 없음. Aleph 지도: 1건(클라우드·보안 엔비디아→세일즈포스). done 3000개(대기 목록에 없는 오래된 id 부터 자름, indent=1 유지, diff 124줄 확인). 시작 때 저장소가 브랜치 없이 남아 있어 main 으로 바꾼 뒤 받음.
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
