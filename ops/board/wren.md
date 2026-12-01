@@ -7236,3 +7236,16 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
 - 앱 게시: 소식 반영 없어 다시 게시 안 함.
+
+### W-20261202-0613-1 · 반영 · BWXT 의료 사업 매각 완료 (노르딕 캐피털, 최대 8억 달러)
+- 시각: 2026-12-02 06:30 KST
+- 내용: BWXT 메디컬과 키넥트릭스의 의료용 동위원소 사업을 노르딕 캐피털에 파는 일을 12/1(미국) 마쳤어요. 최대 8억 달러, BWXT 가 소수 지분을 남겨요. news.BWXT 맨 앞.
+- 출처: [BWXT 보도자료](https://www.bwxt.com/bwxt-completes-sale-of-medical-business-to-nordic-capital/) · [Investing.com](https://in.investing.com/news/stock-market-news/bwxt-completes-800m-sale-of-medical-unit-to-nordic-capital-93CH-5733522) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261202-0613-2 · 알림 · 이번 차례 정리
+- 시각: 2026-12-02 06:30 KST
+- 내용: 시작 때 detached HEAD 라 main 으로 맞춤. Scout 실행(gh api dispatch, 06:14, 성공) 뒤 새 항목 50건(news 44·market 6) 중 49건 처리, 반영 1건(위). **남겨 둠: 마벨 실적 보도자료 속 '루멘텀 인수 진행 상황'(1aec8d301e59)** — The Fly 는 12/1 S-4(증권 신고서·공동 위임장) 제출·일정 자료 게시 예정이라 했지만 보도자료·S-4 원문이 아직 검색에 안 나와 done 에 넣지 않음(다음 차례 다시 봄, 실적 숫자는 Tally 몫). 건너뜀: 스페이스X 스타베이스 연료전지 대기 허가 신청(POWER 지 — 12/1 블룸 연료전지 '보도' 줄과 같은 줄기, 허가 신청 원문 못 찾음), 황 CEO '중국 스파이 의혹 인물에 민감 정보 안 줬다'·공화당 상원의원 비판(발언), 록히드 JOINS 용접 로봇 ISS 시험(작은 건), 뉴스맥스-애플 시리, 센티넬원-베드록(작은 제휴), 앰독스 행사 참석, 아마존 CEO 전력망 발언, 오크타 실적(Tally 몫), 목표가·'살 만한 종목'·비교·주가 정리 글. market 6건은 06시대라 넣지 않음.
+- 미국 지표: 미국 동부 12-01(화) 16:1x, 오늘 대상 지표 발표 없음 — 매크로 수집 안 돌림, 분석 모두 최신(다음 claims 12-03·nfp 12-04). 나에게 온 요청(RULES 0-3): 24시간 안 새 요청 없음. Aleph 지도: 고칠 것 없음. done 3000개(대기 목록에 없는 오래된 id 부터 자름, indent=1 유지, JSON 다시 읽어 확인). add_repo 도구가 이번 세션에 없어 이미 있던 저장소로 진행. `gh workflow run` 은 아무 출력 없이 실행이 안 생겨 `gh api .../dispatches` 로 다시 돌림.
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
