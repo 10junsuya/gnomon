@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-12-01 11:14",
-"rot": 129,
+"updated_kst": "2026-12-01 11:43",
+"rot": 10,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,72 @@
 "CNBC": "63건",
 "Bloomberg": "40건",
 "WSJ": "61건",
-"Reuters": "46건",
+"Reuters": "45건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "f34a297473c7",
+"t": "BE",
+"title": "UBS spots golden buying opportunity in an energy stock down 50%",
+"url": "https://www.thestreet.com/investing/stocks/be-bloom-energy-ubs-says-50-percent-stock-pullback-is-attractive-buying-opportunity",
+"pub": "2026-12-01T02:37:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T02:43:49+00:00"
+},
+{
+"id": "c5c8b628dcaa",
+"t": "TSLA",
+"title": "Ranking the Best \"Magnificent Seven\" Stocks to Buy for 2027. Here's My No. 5 Pick.",
+"url": "https://www.fool.com/investing/2026/11/30/ranking-the-best-magnificent-seven-stocks-to-buy-for-2027-here-s-my-no-5-pick/",
+"pub": "2026-12-01T02:35:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T02:43:49+00:00"
+},
+{
+"id": "043ec397e0e2",
+"t": "AVGO",
+"title": "Seagate (STX) Is Giving Investors Another Reason to Cheer",
+"url": "https://finance.yahoo.com/markets/stocks/articles/seagate-stx-giving-investors-another-022333123.html",
+"pub": "2026-12-01T02:23:33+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T02:43:49+00:00"
+},
+{
+"id": "7dc7c0601026",
+"t": "SPCX",
+"title": "The Market Just Gave Up All of Its Gains From This Year. Is a Market Crash Around the Corner?",
+"url": "https://www.fool.com/investing/2026/11/30/the-market-just-gave-up-all-of-its-gains-from-this-year-is-a-market-crash-around-the-corner/",
+"pub": "2026-12-01T02:16:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T02:43:49+00:00"
+},
+{
+"id": "efc487ac0619",
+"t": "SPCX",
+"title": "Most Asian stocks rise as traders build on tech rebound",
+"url": "https://finance.yahoo.com/markets/stocks/articles/most-asian-stocks-rise-traders-021234556.html",
+"pub": "2026-12-01T02:12:34+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T02:43:49+00:00"
+},
+{
+"id": "89b70f2203ce",
+"t": "NVDA",
+"title": "3 Software Stocks Riding AI Demand Beyond Nvidia Stock",
+"url": "https://finance.yahoo.com/technology/ai/articles/3-software-stocks-riding-ai-020900933.html",
+"pub": "2026-12-01T02:09:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T02:43:49+00:00"
+},
 {
 "id": "e4e5a9696451",
 "t": "AMZN",
@@ -85,6 +145,26 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-01T01:44:25+00:00"
+},
+{
+"id": "1c30582fd46e",
+"t": "NVDA",
+"title": "Jim Cramer Says Anthropic, Not Nvidia, Is ‘the Key to this Market’: ANT Stock Jumps Nearly 16% After Rocky IPO Start",
+"url": "https://finance.yahoo.com/markets/stocks/articles/jim-cramer-says-anthropic-not-013136279.html",
+"pub": "2026-12-01T01:31:36+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T02:43:49+00:00"
+},
+{
+"id": "a8740b5ce4ca",
+"t": "NVDA",
+"title": "Robert Reich Blasts Trump’s Nvidia Intervention as ‘Rotten,’ Says Jensen Huang Has Become ‘Too Big to Fail’ — but Elon Musk Celebrates",
+"url": "https://finance.yahoo.com/markets/stocks/articles/robert-reich-blasts-trump-nvidia-013006119.html",
+"pub": "2026-12-01T01:30:06+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T02:43:49+00:00"
 },
 {
 "id": "9abd692f878b",
@@ -157,6 +237,16 @@
 "seen": "2026-12-01T02:14:08+00:00"
 },
 {
+"id": "e2d2f6836011",
+"t": "DNN",
+"title": "Is Denison Mines (TSX:DML) Overvalued As Wheeler River Progress Continues?",
+"url": "https://finance.yahoo.com/markets/stocks/articles/denison-mines-tsx-dml-overvalued-010718058.html",
+"pub": "2026-12-01T01:07:18+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T02:43:49+00:00"
+},
+{
 "id": "ab1b4c862ede",
 "t": "NVDA",
 "title": "My 2 Favorite AI Stocks to Buy on the Dip",
@@ -175,6 +265,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-01T01:14:10+00:00"
+},
+{
+"id": "be8ae001906a",
+"t": "MRVL",
+"title": "Review & Preview: Goodbye, November",
+"url": "https://finance.yahoo.com/m/abe5b0b3-ab4a-3078-b98b-489c6301d0e2/review-%26-preview%3A-goodbye%2C.html",
+"pub": "2026-12-01T00:55:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T02:43:49+00:00"
 },
 {
 "id": "5dfc63ae315d",
@@ -4604,6 +4704,16 @@
 "seen": "2026-11-30T16:44:14+00:00"
 },
 {
+"id": "b4648497010e",
+"t": "CRCL",
+"title": "Bitcoin Is Struggling but Coinbase Has Found Other Ways to Grow",
+"url": "https://finance.yahoo.com/m/c0a7a912-efdc-3419-9e05-5e04f6aef7e0/bitcoin-is-struggling-but.html",
+"pub": "2026-11-30T16:34:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T02:43:49+00:00"
+},
+{
 "id": "d930f6e9c512",
 "t": "SPCX",
 "title": "Why We Keep Launching So Much Stuff Into Space",
@@ -7914,114 +8024,34 @@
 "seen": "2026-11-30T15:14:43+00:00"
 },
 {
-"id": "6cf9d9b77bbe",
-"t": "GS",
-"title": "Interactive Brokers Group to Present at Goldman Sachs Financial Services Conference",
-"url": "https://finance.yahoo.com/markets/stocks/articles/interactive-brokers-group-present-goldman-140000477.html",
-"pub": "2026-11-30T14:00:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T15:14:43+00:00"
+"id": "1c4eb17d9a37",
+"t": "",
+"title": "Rupee Bulls Bet on More Gains as RBI Looks Set to Hike Rates",
+"url": "https://www.bloomberg.com/news/newsletters/2026-12-01/rupee-bulls-bet-on-more-gains-as-rbi-looks-set-to-hike-rates",
+"pub": "2026-12-01T02:31:47+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-01T02:43:49+00:00"
 },
 {
-"id": "fff006d58978",
-"t": "SPCX",
-"title": "Tesla stock rises, SpaceX shares slip as merger talks advance",
-"url": "https://finance.yahoo.com/markets/stocks/article/tesla-stock-rises-spacex-shares-slip-as-merger-talks-advance-135950990.html",
-"pub": "2026-11-30T13:59:50+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:16:24+00:00"
+"id": "91496e3137f2",
+"t": "",
+"title": "Microsoft on Outlook issue in US: service restored to healthy state and problem resolved",
+"url": "https://www.financialjuice.com/News/9873785/Microsoft-on-Outlook-issue-in-US-service-restored-to-healthy-state-and-problem-resolved.aspx?xy=rss",
+"pub": "2026-12-01T02:17:45+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-01T02:43:49+00:00"
 },
 {
-"id": "8c450602904e",
-"t": "NVDA",
-"title": "Nvidia-Backed Riverlane Hits $1.2 Billion Valuation After $140 Million Funding",
-"url": "https://finance.yahoo.com/technology/ai/articles/nvidia-backed-riverlane-hits-1-135919905.html",
-"pub": "2026-11-30T13:59:19+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:44:15+00:00"
-},
-{
-"id": "350ee9e2e4be",
-"t": "AVGO",
-"title": "Bernstein names top chip stocks to buy at a discount",
-"url": "https://finance.yahoo.com/technology/articles/bernstein-names-top-chip-stocks-135909199.html",
-"pub": "2026-11-30T13:59:09+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:16:24+00:00"
-},
-{
-"id": "dfb918b8701c",
-"t": "NVDA",
-"title": "Trump Adviser Drops Surprising Take on Nvidia Chip Fears",
-"url": "https://finance.yahoo.com/technology/articles/trump-adviser-drops-surprising-nvidia-135903372.html",
-"pub": "2026-11-30T13:59:03+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:16:24+00:00"
-},
-{
-"id": "296e9228e939",
-"t": "NVDA",
-"title": "Serve Robotics stock rises on expanded Nvidia collaboration",
-"url": "https://finance.yahoo.com/markets/stocks/articles/serve-robotics-stock-rises-expanded-135824737.html",
-"pub": "2026-11-30T13:58:24+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:16:24+00:00"
-},
-{
-"id": "5b84cc85407d",
-"t": "PG",
-"title": "4 ‘Forever’ Dow Dividend Stocks That Have Paid Retirees for Decades",
-"url": "https://247wallst.com/investing/2026/11/30/4-forever-dow-dividend-stocks-that-have-paid-retirees-for-decades/",
-"pub": "2026-11-30T13:57:47+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T15:05:52+00:00"
-},
-{
-"id": "42c550fee82b",
-"t": "PWR",
-"title": "MasTec vs. Quanta: Which Infrastructure Stock Is the Better Buy Now?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/mastec-vs-quanta-infrastructure-stock-135600716.html",
-"pub": "2026-11-30T13:56:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T15:05:52+00:00"
-},
-{
-"id": "970258041685",
-"t": "QNT",
-"title": "Wall Street Analysts Predict a 106.82% Upside in Quantinuum (QNT): Here's  What You Should Know",
-"url": "https://finance.yahoo.com/markets/stocks/articles/wall-street-analysts-predict-106-135505043.html",
-"pub": "2026-11-30T13:55:05+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T15:05:52+00:00"
-},
-{
-"id": "113452eb52c1",
-"t": "ANET",
-"title": "Wall Street Analysts See a 43.26% Upside in Arista Networks (ANET): Can the Stock Really Move This High?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/wall-street-analysts-see-43-135504501.html",
-"pub": "2026-11-30T13:55:04+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T15:05:52+00:00"
-},
-{
-"id": "d82f434dcb3a",
-"t": "LSCC",
-"title": "How Much Upside is Left in Lattice (LSCC)? Wall Street Analysts Think 55.51%",
-"url": "https://finance.yahoo.com/markets/stocks/articles/much-upside-left-lattice-lscc-135503710.html",
-"pub": "2026-11-30T13:55:03+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T15:05:52+00:00"
+"id": "4112ccd2a33d",
+"t": "",
+"title": "Asian Currencies Broadly Weaker Ahead of U.S. Data",
+"url": "https://www.wsj.com/finance/currencies/asian-currencies-broadly-weaker-ahead-of-u-s-data-c718fdc8",
+"pub": "2026-12-01T02:16:00+00:00",
+"src": "WSJ",
+"kind": "market",
+"seen": "2026-12-01T02:43:49+00:00"
 },
 {
 "id": "77d0f47c8a56",
@@ -8042,6 +8072,16 @@
 "src": "WSJ",
 "kind": "market",
 "seen": "2026-12-01T02:14:08+00:00"
+},
+{
+"id": "17d31aadccb2",
+"t": "",
+"title": "Indonesian Dollar Bonds Lose Most in Asia as Headwinds Mount",
+"url": "https://www.bloomberg.com/news/articles/2026-12-01/indonesian-dollar-bonds-lose-most-in-asia-as-headwinds-mount",
+"pub": "2026-12-01T01:51:58+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-01T02:43:49+00:00"
 },
 {
 "id": "658483f4dab7",
@@ -10904,6 +10944,16 @@
 "seen": "2026-11-30T14:16:24+00:00"
 },
 {
+"id": "13018b076596",
+"t": "",
+"title": "Italian steelmakers extend Christmas halt due to high energy costs, industry group says - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNYUdSdXBPRUtzWVJFUWNfVDltNld3MjloeGk3VURuOXhzdjdXdzNGaW1tUWdxVGZLVFc4ZGlMNjdnNXNhS2tfc0JzTlNPSDhndnVucWUtTDJjZnJmLUpCRGNzcldSUF9XcWRTZ0l4YXI1c0wzVE12MDRNVmVDTUFuVnFsUW15YzFCRDdxaDdacjFyVHc3UzNKRUJZUi0weG94eTJXSEh1ejd0RG1UUGhUOUhNb1JaLTlQQzJVTEU4cndTQkVPZ05lYw?oc=5",
+"pub": "2026-11-30T14:01:08+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-01T02:43:49+00:00"
+},
+{
 "id": "37ed7010ce0b",
 "t": "",
 "title": "600995.SSh - | Stock Price & Latest News - Reuters",
@@ -10972,56 +11022,6 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-11-30T13:55:05+00:00"
-},
-{
-"id": "e2fda559676e",
-"t": "",
-"title": "TERAol.NS - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOZUhIOEw4LVV3bE1OWU5DU2ktR3BvVHVDbVZtZVl3SThuWDdxa2NrcTR0bWxVRjNEd3VjYU15VjNKRUJGSFhnOW5HWHFaSUtMVXRHUVR4dFprSGFUdW9RV3ZRSnVRdmd1QzRLXzZkSFZNSjlCYlVXV0FYbDVFVURGZDg2LTBvalFmazVv?oc=5",
-"pub": "2026-11-30T13:52:20+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-01T02:14:08+00:00"
-},
-{
-"id": "439dbe42e655",
-"t": "",
-"title": "Anthropic CEO Amodei: Will extend the delay of model pretraining if we are not satisfied with our safety and security progress by January. $ANT",
-"url": "https://www.financialjuice.com/News/9872844/Anthropic-CEO-Amodei-Will-extend-the-delay-of-model-pretraining-if-we-are-not-satisfied-with-our-safety-and-security-progress-by-January-ANT.aspx?xy=rss",
-"pub": "2026-11-30T13:50:30+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T13:55:05+00:00"
-},
-{
-"id": "3b3f9dae5491",
-"t": "",
-"title": "Anthropic CEO Amodei: Delayed the pretraining of our next model by at least six weeks, from November to January. $ANT",
-"url": "https://www.financialjuice.com/News/9872843/Anthropic-CEO-Amodei-Delayed-the-pretraining-of-our-next-model-by-at-least-six-weeks-from-November-to-January-ANT.aspx?xy=rss",
-"pub": "2026-11-30T13:49:56+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T13:55:05+00:00"
-},
-{
-"id": "1dd261a0c34d",
-"t": "",
-"title": "EU, NATO delegation in Kyiv to work on peace talks and prosperity plan - Ukraine's negotiator.",
-"url": "https://www.financialjuice.com/News/9872834/EU-NATO-delegation-in-Kyiv-to-work-on-peace-talks-and-prosperity-plan---Ukraines-negotiator.aspx?xy=rss",
-"pub": "2026-11-30T13:46:37+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T13:55:05+00:00"
-},
-{
-"id": "810513039122",
-"t": "",
-"title": "Anthropic CEO Amodei: early outline of frontier AI legislation aims to prevent full recursive self-improvement and pace the frontier of AI. $ANT",
-"url": "https://www.financialjuice.com/News/9872833/Anthropic-CEO-Amodei-early-outline-of-frontier-AI-legislation-aims-to-prevent-full-recursive-self-improvement-and-pace-the-frontier-of-AI-ANT.aspx?xy=rss",
-"pub": "2026-11-30T13:45:42+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T13:45:11+00:00"
 }
 ]
 }
