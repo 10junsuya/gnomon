@@ -3459,6 +3459,30 @@
     }
   },
   {
+    "d": "2026-12-01",
+    "t": "NOC",
+    "type": "launch",
+    "title": "노스롭그루먼 시그너스 XL 화물선 우주정거장 도착 (CRS-25)",
+    "when": "16:35 로봇팔 포획 예정 (미 동부 12/1 새벽 2:35) · NASA 생중계 15:10부터 · 11/30 00:47 팰컨9로 발사 성공",
+    "what": "노스롭그루먼의 대형 화물선 시그너스 XL이 실험 장비와 보급품 약 11,000파운드(약 5톤)를 싣고 국제우주정거장에 도착하는 일정이에요. NASA 우주비행사 제시카 왓킨스와 루크 딜레이니가 로봇팔 캐나다암2로 붙잡아 유니티 모듈 지구 쪽 포트에 붙이고, 2027년 5월까지 머물러요.",
+    "watch": [
+      "예정 시각(16:35)에 로봇팔 포획이 이뤄지는지, 접근 중 문제로 미뤄지는지",
+      "유니티 모듈에 붙이는 작업이 끝났다는 NASA 발표가 나오는지",
+      "노스롭그루먼의 다음 우주정거장 보급 비행 일정"
+    ],
+    "src": [
+      [
+        "NASA 우주정거장 블로그 — 시그너스 XL 팰컨9로 발사, 포획 약 2:35 a.m. (공식, 11/29)",
+        "https://www.nasa.gov/blogs/spacestation/2026/11/29/cygnus-xl-cargo-craft-launches-atop-falcon-9-rocket-to-resupply-crew/"
+      ],
+      [
+        "NASA 우주정거장 블로그 — 태양 전지판 펼침, 유니티 모듈에 붙여 2027년 5월까지 (공식, 11/29)",
+        "https://www.nasa.gov/blogs/spacestation/2026/11/29/cygnus-xl-deploys-solar-arrays-and-orbits-earth-toward-station/"
+      ]
+    ],
+    "done": false
+  },
+  {
     "d": "2026-12-02",
     "t": "AMZN",
     "type": "event",

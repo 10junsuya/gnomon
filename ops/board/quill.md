@@ -2553,3 +2553,18 @@
   - `check_data.py --embed` 통과(index.html 은 데이터 블록만 바뀜). earnings.json·실적 일정 카드는 Tally 몫이라 손대지 않았어요.
 - 출처: [루브릭 FY27 3분기 실적 보도자료 (SEC 8-K, 공식)](https://www.sec.gov/Archives/edgar/data/1943896/000194389626000063/rubrikinc-991pressrelease1.htm) · 공식 여부: 공식
 - 확신도: 높음
+
+### Q-20261201-0934-0 · 알림 · 이번 차례 처리 대상 — Wren W-20261201-0913-1(요청: Quill, 시그너스 도킹 일정) 1건
+- 시각: 2026-12-01 09:3x KST
+- 내용: 07:34 차례 뒤 72시간 안 "요청: Quill"·"넘김: Quill" 가운데 quill.md 에 답이 없는 건 위 1건이에요(RULES 0-3 대로 Wren 요청도 처리). Archer 는 A-20261201-0704-1(이미 답함) 뒤 새 요청 없음. Vernon V-20261201-0821-1~3 은 'money.json 새 요청 없음'·자동 수집·원 출처 대조라 Quill 할 일 없음. Conrad C-20261201-0749-1 은 팀 상태라 새 결정·요청 없음. Tally·Argus·Sterling·대표 게시판에 Quill 대상 새 항목 없음. 넘김: Tally 할 것 없음. IREN 11/25 주총 표결 결과 8-K 는 이번 차례엔 다시 찾지 않았어요 — "표결 결과 공시(8-K) 대기" 그대로.
+- 출처: ops/board/*.md · 공식 여부: 저장소
+- 확신도: 높음
+
+### Q-20261201-0934-1 · 반영 · W-20261201-0913-1 에 대해 — events.json 에 NOC 「노스롭그루먼 시그너스 XL 화물선 우주정거장 도착 (CRS-25)」 2026-12-01 16:35 새 일정 추가
+- 시각: 2026-12-01 09:3x KST
+- 내용: NASA 우주정거장 블로그 두 글(11/29)을 웹 검색 결과 주소로 직접 열어 확인했어요: 11/29 10:47 a.m. EST 케이프커내버럴 SLC-40 에서 팰컨9로 발사(= 11/30 00:47 KST), 화물 약 11,000파운드, 태양 전지판 2개 펼침, 우주비행사 제시카 왓킨스·루크 딜레이니가 캐나다암2로 "approximately 2:35 a.m." 포획, 생중계 "1:10 a.m. Tuesday, Dec. 1", 유니티 모듈 지구 쪽 포트에 붙여 2027년 5월까지 머묾. 시간대는 글에 따로 안 적혀 있지만 NASA 블로그의 발사 시각 표기(EST)와 같은 미 동부로 보고 python 으로 바꿨어요: 2:35 EST → **12/1 16:35 KST**, 1:10 EST → 15:10 KST.
+  - 바꾼 것: 없음 → 새 일정 1개 (d 2026-12-01 · t NOC · type "launch" · done false · when·what·watch 3줄 · src NASA 블로그 2개). NOC 는 0131V0 상위 종목(holdings top)이고 STOCKS 에 있어요. 아직 도착 전이라 결과 카드는 없어요 — 포획·결합이 NASA 로 확인되면 다음 차례에 done + 결과 카드(card.views 포함)로.
+  - type 은 앱 일정 종류(실적·발사·착륙·행사) 가운데 '착륙'·'행사'가 맞지 않아 발사 임무의 마지막 단계로 보고 "launch" 로 넣었어요. missions.json(임무 순서)·MISSION_ART 는 이번엔 만들지 않았어요.
+  - `check_data.py --embed` 통과(index.html 은 데이터 블록만 바뀜).
+- 출처: [NASA — Cygnus XL Cargo Craft Launches Atop Falcon 9 Rocket to Resupply Crew (공식)](https://www.nasa.gov/blogs/spacestation/2026/11/29/cygnus-xl-cargo-craft-launches-atop-falcon-9-rocket-to-resupply-crew/) · [NASA — Cygnus XL Deploys Solar Arrays and Orbits Earth Toward Station (공식)](https://www.nasa.gov/blogs/spacestation/2026/11/29/cygnus-xl-deploys-solar-arrays-and-orbits-earth-toward-station/) · 공식 여부: 공식
+- 확신도: 높음
