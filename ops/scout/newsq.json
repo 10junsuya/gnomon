@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-12-01 13:14",
-"rot": 71,
+"updated_kst": "2026-12-01 13:44",
+"rot": 131,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,32 @@
 "CNBC": "63건",
 "Bloomberg": "40건",
 "WSJ": "61건",
-"Reuters": "52건",
+"Reuters": "73건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "f51f1924562e",
+"t": "NVDA",
+"title": "Nvidia Just Had Its Best Day Since 2003. History Says This Is What Happens Next.",
+"url": "https://www.fool.com/investing/2026/11/30/nvidia-just-had-its-best-day-since-2003-history-says-this-is-what-happens-next/",
+"pub": "2026-12-01T04:25:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T04:44:31+00:00"
+},
+{
+"id": "d3a65c0e6793",
+"t": "NVDA",
+"title": "Anthony Scaramucci Predicts Trump Will ‘Preemptively’ Pardon Nvidia CEO Jensen Huang: Are Crypto Bettors Buying It?",
+"url": "https://www.benzinga.com/markets/prediction-markets/26/11/63732864/anthony-scaramucci-predicts-trump-will-preemptively-pardon-nvidia-ceo-jensen-huang-are-crypto-bettors-buying-it",
+"pub": "2026-12-01T04:20:44+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T04:44:31+00:00"
+},
 {
 "id": "d96d40cc8276",
 "t": "NVDA",
@@ -57,6 +77,36 @@
 "seen": "2026-12-01T04:14:17+00:00"
 },
 {
+"id": "5e943626a37c",
+"t": "MRK",
+"title": "SMMT Vs. MLTX Vs. IBRX: Which Biotech Stock Has The Biggest Upside As FDA Catalysts Approach?",
+"url": "https://stocktwits.com/news-articles/markets/equity/smmt-mltx-ibrx-which-biotech-stock-biggest-upside-fda-catalysts-approach/cNPCUTVR98o",
+"pub": "2026-12-01T03:41:48+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T04:44:31+00:00"
+},
+{
+"id": "6c71c0a08fab",
+"t": "SPCX",
+"title": "Elon Musk's $3.5 Trillion SpaceX-Tesla Merger Gets a Five-Director Team — But They Face a Tough Test: Report",
+"url": "https://finance.yahoo.com/markets/stocks/articles/elon-musks-3-5-trillion-033018391.html",
+"pub": "2026-12-01T03:30:18+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T04:44:31+00:00"
+},
+{
+"id": "bd2673258617",
+"t": "SPCX",
+"title": "Kimbal Musk Sees Tesla-SpaceX Combine Among 'Few Winners' In AI, Backs Space Data Centers: 'If Anyone Can Do It, My Brother Can'",
+"url": "https://finance.yahoo.com/technology/ai/articles/kimbal-musk-sees-tesla-spacex-033006870.html",
+"pub": "2026-12-01T03:30:06+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T04:44:31+00:00"
+},
+{
 "id": "7ef992c7522d",
 "t": "NVDA",
 "title": "Dow, S&P 500, Nasdaq Futures Climb After November Rout, AI Stocks Face A Test As Huang Heads To Congress: BE, LULU, IBRX, RBRK Stocks In Focus",
@@ -87,6 +137,16 @@
 "seen": "2026-12-01T03:43:46+00:00"
 },
 {
+"id": "6f3179d913c0",
+"t": "GOOGL",
+"title": "Anthropic’s Quantum Research Raises Long-Term Questions, but Today’s Bitcoin Encryption Remains Secure",
+"url": "https://finance.yahoo.com/technology/ai/articles/anthropic-quantum-research-raises-long-031745776.html",
+"pub": "2026-12-01T03:17:45+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T04:44:31+00:00"
+},
+{
 "id": "1ea974cc644a",
 "t": "BRKB",
 "title": "Is Berkshire Hathaway (BRK.B) Fully Valued As Its Shares Test Conflicting Fair Value Views?",
@@ -95,6 +155,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-01T03:43:46+00:00"
+},
+{
+"id": "342419a9c51e",
+"t": "CGNX",
+"title": "What Cognex Buyers Were Betting On",
+"url": "https://finance.yahoo.com/markets/stocks/articles/cognex-buyers-were-betting-031105962.html",
+"pub": "2026-12-01T03:11:05+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T04:44:31+00:00"
 },
 {
 "id": "2057a0e1d1ad",
@@ -7954,74 +8024,24 @@
 "seen": "2026-11-30T14:44:15+00:00"
 },
 {
-"id": "18d65d4e7298",
-"t": "AAPL",
-"title": "What Has Apple Stopped Talking About?",
-"url": "https://www.trefis.com/stock/aapl/articles/629737/what-has-apple-stopped-talking-about/2026-11-30",
-"pub": "2026-11-30T14:11:52+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:44:15+00:00"
+"id": "3d9cd05da6fb",
+"t": "",
+"title": "Chinese Property Stocks Soar as Traders Eye Fresh Stimulus",
+"url": "https://www.bloomberg.com/news/articles/2026-12-01/chinese-property-stocks-soar-as-traders-eye-fresh-stimulus",
+"pub": "2026-12-01T04:25:53+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-01T04:44:31+00:00"
 },
 {
-"id": "da3673b551b5",
-"t": "SPCX",
-"title": "Michael Dell Reveals How Millions Are Missing Out on Money",
-"url": "https://finance.yahoo.com/economy/policy/articles/michael-dell-reveals-millions-missing-141147758.html",
-"pub": "2026-11-30T14:11:47+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:44:15+00:00"
-},
-{
-"id": "e814fae8aabf",
-"t": "OKLO",
-"title": "Oklo Stock Is Down More Than 70% in 2026, But Guggenheim Analysts Are Pounding the Table",
-"url": "https://www.barchart.com/story/news/9057548/oklo-stock-is-down-more-than-70-in-2026-but-guggenheim-analysts-are-pounding-the-table",
-"pub": "2026-11-30T14:11:45+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T20:29:28+00:00"
-},
-{
-"id": "5734ad9b2650",
-"t": "AAPL",
-"title": "Next-gen CPU startup Nuvacore hits $2.2B valuation",
-"url": "https://finance.yahoo.com/technology/ai/articles/next-gen-cpu-startup-nuvacore-141143202.html",
-"pub": "2026-11-30T14:11:43+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:44:15+00:00"
-},
-{
-"id": "b229894a56c9",
-"t": "CSCO",
-"title": "Is Cisco Stock Now A Different Bet?",
-"url": "https://www.trefis.com/stock/csco/articles/629738/is-cisco-stock-now-a-different-bet/2026-11-30",
-"pub": "2026-11-30T14:09:37+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:44:15+00:00"
-},
-{
-"id": "ff2f66263d7a",
-"t": "QQQ",
-"title": "Exchange-Traded Funds, Equity Futures Higher Pre-Bell Monday as Tech Stocks Extend Recovery",
-"url": "https://finance.yahoo.com/markets/stocks/articles/exchange-traded-funds-equity-futures-140850790.html",
-"pub": "2026-11-30T14:08:50+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:44:15+00:00"
-},
-{
-"id": "78ce45e1d252",
-"t": "MU",
-"title": "Memory Costs Hand Apple 57% of U.S. Smartphone Shipments. That’s a Problem for Qualcomm",
-"url": "https://www.tikr.com/blog/qualcomm-stock-apple-smartphone-share-memory-costs",
-"pub": "2026-11-30T14:08:31+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:44:15+00:00"
+"id": "d5fa02cdc74f",
+"t": "",
+"title": "Kim Jong Un Heads to China for State Visit at Xi’s Invite",
+"url": "https://www.bloomberg.com/news/videos/2026-12-01/kim-jong-un-heads-to-china-for-state-visit-video",
+"pub": "2026-12-01T04:21:03+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-01T04:44:31+00:00"
 },
 {
 "id": "68b118633905",
@@ -10999,26 +11019,6 @@
 "title": "US Sentiment: Narrow AI Gains Leave NVDA Behind, Equities Positive, But They're on a Tightrope - FJElite",
 "url": "https://www.financialjuice.com/News/9872877/US-Sentiment-Narrow-AI-Gains-Leave-NVDA-Behind-Equities-Positive-But-Theyre-on-a-Tightrope---FJElite.aspx?xy=rss",
 "pub": "2026-11-30T14:10:05+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T14:16:24+00:00"
-},
-{
-"id": "dc23dd5a152d",
-"t": "",
-"title": "Anthropic launches Mythos 5.2, Opus 5.5 in AWS GovCloud US. $ANT",
-"url": "https://www.financialjuice.com/News/9872875/Anthropic-launches-Mythos-52-Opus-55-in-AWS-GovCloud-US-ANT.aspx?xy=rss",
-"pub": "2026-11-30T14:06:42+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T14:16:24+00:00"
-},
-{
-"id": "629c9cec23a8",
-"t": "",
-"title": "Nvidia: Working with administration to establish appropriate limits, including which chips can be exported to countries of concern and in what quantities. $NVDA",
-"url": "https://www.financialjuice.com/News/9872874/Nvidia-Working-with-administration-to-establish-appropriate-limits-including-which-chips-can-be-exported-to-countries-of-concern-and-in-what-quantities-NVDA.aspx?xy=rss",
-"pub": "2026-11-30T14:06:28+00:00",
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-11-30T14:16:24+00:00"
