@@ -6930,3 +6930,4 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 웹 열기 막힘: finance.yahoo.com·investorshub(게시판·목록 주소 — 검색 결과 주소로 다시 엶), cnbc.com(Nemotron 4 기사), globenewswire 나노 뉴클리어 긴 주소(길이 제한).
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
+- 앱 다시 게시(W-20261201-2113-5 덧붙임): 성공 — 버전 408.
