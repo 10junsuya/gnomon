@@ -1,21 +1,41 @@
 {
-"updated_kst": "2026-12-01 11:43",
-"rot": 10,
+"updated_kst": "2026-12-01 11:59",
+"rot": 70,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
-"Yahoo Finance": "120종목 확인 · 실패 0",
+"Yahoo Finance": "119종목 확인 · 실패 1",
 "GlobeNewswire": "실패 HTTPError",
 "PR Newswire": "0건",
 "Business Wire": "0건",
 "CNBC": "63건",
 "Bloomberg": "40건",
 "WSJ": "61건",
-"Reuters": "45건",
+"Reuters": "89건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "a14cf1bedd95",
+"t": "SPCX",
+"title": "Bloom Energy (BE) Just Had One of Its Biggest Days Yet",
+"url": "https://finance.yahoo.com/markets/stocks/articles/bloom-energy-just-had-one-024844496.html",
+"pub": "2026-12-01T02:48:44+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T02:59:49+00:00"
+},
+{
+"id": "b6fc64e078d9",
+"t": "NVDA",
+"title": "Michael Burry Flags Nvidia Stock Risk After Report Of 40% Drop In AI Chip Rental Prices",
+"url": "https://stocktwits.com/news-articles/markets/equity/michael-burry-flags-nvidia-stock-risk-after-report-of-40-drop-in-ai-chip-rental-prices/cNPCw0dR98l",
+"pub": "2026-12-01T02:41:36+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T02:59:49+00:00"
+},
 {
 "id": "f34a297473c7",
 "t": "BE",
@@ -95,6 +115,26 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-01T02:14:08+00:00"
+},
+{
+"id": "8bcdc3d36fb3",
+"t": "STRL",
+"title": "Sterling Infrastructure: 3 Key Takeaways for Long-Term Investors",
+"url": "https://www.fool.com/earnings/takeaways/2026/11/30/sterling-infrastructure-3-key-takeaways-for-long-term-investors/",
+"pub": "2026-12-01T01:55:30+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T02:59:49+00:00"
+},
+{
+"id": "bf4b6afbd3f1",
+"t": "NNE",
+"title": "NNE Stock Slumps Nearly 4% Overnight On Q4 Revenue Miss: Management Shifts Focus To ‘Execution’ As KRONOS Fuel Tests Approach",
+"url": "https://stocktwits.com/news-articles/markets/equity/nne-stock-slumps-nearly-4-overnight-on-q4-revenue-miss-management-shifts-focus-to-execution-as-kronos-fuel-tests-approach/cNPCH4kR98j",
+"pub": "2026-12-01T01:54:19+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T02:59:49+00:00"
 },
 {
 "id": "a6428a04eb53",
@@ -435,6 +475,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-01T00:14:55+00:00"
+},
+{
+"id": "30a6f44247b6",
+"t": "AMZN",
+"title": "For Years, Shipping Costs Made Selling Direct Too Expensive for Many Brands. That’s Changing.",
+"url": "https://www.entrepreneur.com/business-news/for-years-shipping-costs-made-selling-direct-too-expensive-for-many-brands-thats-changing",
+"pub": "2026-12-01T00:00:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T02:59:49+00:00"
 },
 {
 "id": "b6a2bfee4efc",
@@ -2359,6 +2409,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-30T19:42:54+00:00"
+},
+{
+"id": "56a220645210",
+"t": "ARM",
+"title": "Dear Arm Stock Fans, Nvidia’s CEO Drama May Have Just Handed You a Huge Win",
+"url": "https://www.barchart.com/story/news/9062602/dear-arm-stock-fans-nvidias-ceo-drama-may-have-just-handed-you-a-huge-win",
+"pub": "2026-11-30T19:38:25+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T02:59:49+00:00"
 },
 {
 "id": "09f2e9d35c70",
@@ -7964,64 +8024,44 @@
 "seen": "2026-11-30T14:16:24+00:00"
 },
 {
-"id": "615914ee1e29",
-"t": "AMZN",
-"title": "NinjaOne Launches AWS Integration to Deliver Unified Visibility Across Hybrid IT Environments",
-"url": "https://finance.yahoo.com/technology/articles/ninjaone-launches-aws-integration-deliver-140000394.html",
-"pub": "2026-11-30T14:00:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:44:15+00:00"
+"id": "9fd70ccd02bb",
+"t": "",
+"title": "South Korea unification ministry official: North Korea leader Kim expected to reach Beijing around 3 pm",
+"url": "https://www.financialjuice.com/News/9873825/South-Korea-unification-ministry-official-North-Korea-leader-Kim-expected-to-reach-Beijing-around-3-pm.aspx?xy=rss",
+"pub": "2026-12-01T02:57:06+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-01T02:59:49+00:00"
 },
 {
-"id": "1cc424223400",
-"t": "CSCO",
-"title": "Cisco Launches Security Operations Solution with AWS for the Agentic Era",
-"url": "https://finance.yahoo.com/technology/ai/articles/cisco-launches-security-operations-solution-140000547.html",
-"pub": "2026-11-30T14:00:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:44:15+00:00"
+"id": "40d823a8e505",
+"t": "",
+"title": "Saudi-led coalition: efforts to target civilians will be met firmly",
+"url": "https://www.financialjuice.com/News/9873824/Saudi-led-coalition-efforts-to-target-civilians-will-be-met-firmly.aspx?xy=rss",
+"pub": "2026-12-01T02:52:44+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-01T02:59:49+00:00"
 },
 {
-"id": "6af238da29c2",
-"t": "AEM",
-"title": "LUCA MINING REPORTS Q3 2026 RESULTS AND ADVANCES ACQUISITIONS OF COZAMIN AND EL BARQUEÑO",
-"url": "https://finance.yahoo.com/news/luca-mining-reports-q3-2026-140000654.html",
-"pub": "2026-11-30T14:00:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:44:15+00:00"
+"id": "54d046e2d1e8",
+"t": "",
+"title": "Saudi-led coalition: intercepts and destroys six drones targeting eastern region",
+"url": "https://www.financialjuice.com/News/9873823/Saudi-led-coalition-intercepts-and-destroys-six-drones-targeting-eastern-region.aspx?xy=rss",
+"pub": "2026-12-01T02:50:38+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-01T02:59:49+00:00"
 },
 {
-"id": "162447bb5d8c",
-"t": "RGTI",
-"title": "Rigetti Announces $15M Investment in Riverlane to Accelerate Quantum Error Correction R&D",
-"url": "https://finance.yahoo.com/technology/ai/articles/rigetti-announces-15m-investment-riverlane-140000595.html",
-"pub": "2026-11-30T14:00:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T15:05:52+00:00"
-},
-{
-"id": "6c9d8f30a9e8",
-"t": "QCOM",
-"title": "Sonatus Collaborates with Qualcomm on New Categories of In-Vehicle AI Use Cases on the Snapdragon Cockpit Elite Platform",
-"url": "https://finance.yahoo.com/technology/ai/articles/sonatus-collaborates-qualcomm-categories-vehicle-140000071.html",
-"pub": "2026-11-30T14:00:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T15:05:52+00:00"
-},
-{
-"id": "625512858278",
-"t": "WMT",
-"title": "More Reasons to Gather: Walmart Announces Holiday Ham Meal Basket, Feeds 10 for $35 —$3.50 Per Person1",
-"url": "https://finance.yahoo.com/small-business/articles/more-reasons-gather-walmart-announces-140000681.html",
-"pub": "2026-11-30T14:00:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T15:14:43+00:00"
+"id": "4cd54bc1b6b5",
+"t": "",
+"title": "Saudi-led coalition: two missiles fired by Yemen's Houthis towards Riyadh region intercepted and destroyed",
+"url": "https://www.financialjuice.com/News/9873822/Saudi-led-coalition-two-missiles-fired-by-Yemens-Houthis-towards-Riyadh-region-intercepted-and-destroyed.aspx?xy=rss",
+"pub": "2026-12-01T02:49:56+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-01T02:59:49+00:00"
 },
 {
 "id": "1c4eb17d9a37",
@@ -8032,6 +8072,16 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-12-01T02:43:49+00:00"
+},
+{
+"id": "f624241ffde7",
+"t": "",
+"title": "PAG Agrees to Acquire Majority Stake in Australia’s Aidacare",
+"url": "https://www.bloomberg.com/news/articles/2026-12-01/pag-agrees-to-acquire-majority-stake-in-australia-s-aidacare",
+"pub": "2026-12-01T02:25:18+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-01T02:59:49+00:00"
 },
 {
 "id": "91496e3137f2",
@@ -8252,6 +8302,16 @@
 "src": "WSJ",
 "kind": "market",
 "seen": "2026-12-01T00:47:32+00:00"
+},
+{
+"id": "e7dadbed6447",
+"t": "",
+"title": "4IGt.DXE - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1jaDZrMk05MUktQ1VxQURGVzBZQ1VRYl82M2xJVEJ4czhkYXhVNVcxY000anVlTnhKaGtGN280Z0FmS1I5X3c2ZmFmU3BYdFBwdVFJWXNkZWVtZXk1OFlDUE5qcVhrS0JaMnc?oc=5",
+"pub": "2026-12-01T00:43:31+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-01T02:59:49+00:00"
 },
 {
 "id": "6060c07aa59b",
@@ -8984,6 +9044,16 @@
 "seen": "2026-11-30T21:44:23+00:00"
 },
 {
+"id": "f0f2776dca03",
+"t": "",
+"title": "TTML.BO - Reuters",
+"url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPeUFwaXl4NWxPX0ZhNTdkOHpCVEF2eXJQTjVGaGpxQVpFLVJHaDJ1ZjJrYzZFbU9SSEFyTFNUM1BXZGJ1NFY2dE9HYm5ubUJxeDBjdTMwd0QyVFNYcFBMUjVpSTk4V0wtNXpxYmgxZV9qOEdKU3RsTzU1M0tBTzg2ZUg0TjFPZw?oc=5",
+"pub": "2026-11-30T21:25:32+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-01T02:59:49+00:00"
+},
+{
 "id": "7cd9c3d1b320",
 "t": "",
 "title": "Zelenskyy Meets US European Command Chief to Seek Security Assurances",
@@ -9394,6 +9464,16 @@
 "seen": "2026-11-30T19:42:54+00:00"
 },
 {
+"id": "ee9a6daec12a",
+"t": "",
+"title": "Lionmesh Prima Tbk PT (LMSH.JK) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE01SHV4WGVzNGduTUtxMU5odlJDeWQtZVhqY0FYTzM4Yzlmcjd1QmxsUUpaWTJDanpyQW9mNmJjVTVOcDFpN1dKWUhUblR0VXRhWGJPSFFrNjdfNHVpN29DeGRHUl90UE1HWmYtUg?oc=5",
+"pub": "2026-11-30T19:30:46+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-01T02:59:49+00:00"
+},
+{
 "id": "c8cb181a92c3",
 "t": "",
 "title": "Manufacturing Association Head Urges Permitting Bill Passage",
@@ -9444,6 +9524,16 @@
 "seen": "2026-11-30T19:42:54+00:00"
 },
 {
+"id": "259176e63469",
+"t": "",
+"title": "CBRO.D - Reuters",
+"url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOZFRNd1AxSmZ3R3RYbUxFSENBclJZUU5DT2NnV2NncjVOcVhNY1E2Uk9HWU5JZEJyOW1kc1pqdUV4MnhMMGlrUWdMY21HZXJNWmRNM2h3U0lyMmR5VWdJeG9DaWlQaDRCY2swMU1rQVp6VWN4SzVGb0xJTlVSYThocWhUcjFzNllieXRSTTNZYw?oc=5",
+"pub": "2026-11-30T19:09:39+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-01T02:59:49+00:00"
+},
+{
 "id": "59e721e77f45",
 "t": "",
 "title": "Bloomingdale's CEO Says Top Customers Are Spending More",
@@ -9452,6 +9542,16 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-11-30T19:14:20+00:00"
+},
+{
+"id": "b6f1ee93912a",
+"t": "",
+"title": "SBS.N - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPaERJN2VxZFZsQms1M3dobF9pYXk1QnkwbGJkb29SNHQyNnhnSVRoSUphY0hyaTVpcmFEQ0hnRlBCbm1ZcXI4Wm96NmdNcVh1cXM2TTh1OWYzVzA1d25EeFM3cnFwdDlNNG9FOG1LdGNMX1BybVgzcFVkdjB0OUU3aVhCaw?oc=5",
+"pub": "2026-11-30T19:00:49+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-01T02:59:49+00:00"
 },
 {
 "id": "424b60b97760",
@@ -10224,6 +10324,16 @@
 "seen": "2026-12-01T00:14:55+00:00"
 },
 {
+"id": "ecdfe6ecc64e",
+"t": "",
+"title": "BRL.CHA - Reuters",
+"url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBIaTRUYWlvTFpid1piR1Bac3BXTnNWQWtxOVg0Mi1DRW9FaEgwb0U2RGI4NW41TnVzVzNmampzdlAxRy1zYXhVZFNGRTIwMEIxRkZWeTNqSHkzWkg5T3hTbGJRdWMzZ29ITzM3WW52Zw?oc=5",
+"pub": "2026-11-30T15:22:44+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-01T02:59:49+00:00"
+},
+{
 "id": "41461c4ae180",
 "t": "",
 "title": "GLOAol.KL - | Stock Price & Latest News - Reuters",
@@ -10912,116 +11022,6 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-11-30T14:16:24+00:00"
-},
-{
-"id": "f32698e944e0",
-"t": "",
-"title": "Nvidia creates chief compliance officer role reporting to CEO and board; evaluating external candidates. $NVDA",
-"url": "https://www.financialjuice.com/News/9872852/Nvidia-creates-chief-compliance-officer-role-reporting-to-CEO-and-board-evaluating-external-candidates-NVDA.aspx?xy=rss",
-"pub": "2026-11-30T14:02:16+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T14:16:24+00:00"
-},
-{
-"id": "b9aa322afc4c",
-"t": "",
-"title": "UKMTO gets report of Nov. 27 incident near Khasab, Oman; tanker hit by projectile while transiting Hormuz on Nov. 27.",
-"url": "https://www.financialjuice.com/News/9872850/UKMTO-gets-report-of-Nov-27-incident-near-Khasab-Oman-tanker-hit-by-projectile-while-transiting-Hormuz-on-Nov-27.aspx?xy=rss",
-"pub": "2026-11-30T14:01:38+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T14:16:24+00:00"
-},
-{
-"id": "40aec73a0437",
-"t": "",
-"title": "Nvidia expands national security & export controls, implements US Commerce remote access rules worldwide; to require fleet intelligence for non-US neoclouds. $NVDA",
-"url": "https://www.financialjuice.com/News/9872849/Nvidia-expands-national-security--export-controls-implements-US-Commerce-remote-access-rules-worldwide-to-require-fleet-intelligence-for-non-US-neoclouds-NVDA.aspx?xy=rss",
-"pub": "2026-11-30T14:01:14+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T14:16:24+00:00"
-},
-{
-"id": "13018b076596",
-"t": "",
-"title": "Italian steelmakers extend Christmas halt due to high energy costs, industry group says - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNYUdSdXBPRUtzWVJFUWNfVDltNld3MjloeGk3VURuOXhzdjdXdzNGaW1tUWdxVGZLVFc4ZGlMNjdnNXNhS2tfc0JzTlNPSDhndnVucWUtTDJjZnJmLUpCRGNzcldSUF9XcWRTZ0l4YXI1c0wzVE12MDRNVmVDTUFuVnFsUW15YzFCRDdxaDdacjFyVHc3UzNKRUJZUi0weG94eTJXSEh1ejd0RG1UUGhUOUhNb1JaLTlQQzJVTEU4cndTQkVPZ05lYw?oc=5",
-"pub": "2026-11-30T14:01:08+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-01T02:43:49+00:00"
-},
-{
-"id": "37ed7010ce0b",
-"t": "",
-"title": "600995.SSh - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOYzktYXhfQS0tTVc2N2JtRFJxT3kxdjFIbDNIY3lnT0hKRVZHQWVEMzMzYUxMclgwdnUwT20xNUdONXdWUVlPZzVjZzFtdjJOWFc0bHU5T1NMYmFFRWthMU11V0ZESmxtZ19TeUZvNTlELWV6TVU2anVUREpWYzNUajkybnc0Y0E?oc=5",
-"pub": "2026-11-30T14:00:40+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-30T17:44:39+00:00"
-},
-{
-"id": "db29e51fe004",
-"t": "",
-"title": "PGYss.AX - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9uT29NOTF6aW5sUmtoemlscXBHdkVlUHV3d18wbHdaY1R4eHZzNjg4YktlWlN6Y3V6c0lCSTRLa0xfMWpFVTJkZ2k3cDNNVnFDQ1hMeXRVd1l6MGJOblFhVmNWcGx3bzZLdzdMRnlTanphbGpkcWt4SjBxSQ?oc=5",
-"pub": "2026-11-30T13:59:45+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-30T22:14:33+00:00"
-},
-{
-"id": "3d1362c2fe9d",
-"t": "",
-"title": "Effective Fed Funds Rate 3.88% Nov. 27 vs 3.88% Nov. 25",
-"url": "https://www.financialjuice.com/News/9872847/Effective-Fed-Funds-Rate-388-Nov-27-vs-388-Nov-25.aspx?xy=rss",
-"pub": "2026-11-30T13:59:41+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T14:16:24+00:00"
-},
-{
-"id": "aeafefd18d6d",
-"t": "",
-"title": "UKMTO gets report of Nov. 27 incident near Khasab, Oman",
-"url": "https://www.financialjuice.com/News/9872846/UKMTO-gets-report-of-Nov-27-incident-near-Khasab-Oman.aspx?xy=rss",
-"pub": "2026-11-30T13:59:24+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T14:16:24+00:00"
-},
-{
-"id": "7b4245c35c1a",
-"t": "",
-"title": "Botswana Demands Budget Belt-Tightening Ahead of Ratings Visit",
-"url": "https://www.bloomberg.com/news/articles/2026-11-30/botswana-demands-budget-belt-tightening-ahead-of-ratings-visit",
-"pub": "2026-11-30T13:59:20+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-30T14:44:15+00:00"
-},
-{
-"id": "d16810cac86e",
-"t": "",
-"title": "039020ta.KQ - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQVHUyY3dGdFVWUHdIN0w2UzNZc2IzRzNNZzk3LVdqUEU2dTlTZ3ZNa1p4SHF1SGM2WHNKYTc0X0MzZmRZZlRNMEZYT0xZaTV3X0dFanNKR0FQRGRqTE9nRVZlM2N1Rl9EWjlxdkVMMTBRbFJBd1BJek9BQ09Cc0RCdzF2akNKdWdX?oc=5",
-"pub": "2026-11-30T13:58:05+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-30T18:30:20+00:00"
-},
-{
-"id": "d2445bf6e361",
-"t": "",
-"title": "Anthropic CEO Amodei: we have found and fixed over 18,000 security issues in Anthropic's internal systems. $ANT",
-"url": "https://www.financialjuice.com/News/9872845/Anthropic-CEO-Amodei-we-have-found-and-fixed-over-18000-security-issues-in-Anthropics-internal-systems-ANT.aspx?xy=rss",
-"pub": "2026-11-30T13:54:58+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T13:55:05+00:00"
 }
 ]
 }
