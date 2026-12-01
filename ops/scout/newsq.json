@@ -1,21 +1,61 @@
 {
-"updated_kst": "2026-12-01 17:44",
-"rot": 15,
+"updated_kst": "2026-12-01 18:13",
+"rot": 75,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
-"GlobeNewswire": "0건",
-"PR Newswire": "1건",
+"GlobeNewswire": "실패 HTTPError",
+"PR Newswire": "0건",
 "Business Wire": "0건",
 "CNBC": "63건",
 "Bloomberg": "40건",
 "WSJ": "61건",
-"Reuters": "49건",
+"Reuters": "44건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "235e09b6f368",
+"t": "INTC",
+"title": "Intel Stock Fell Again in November. History Says What December Usually Brings.",
+"url": "https://www.fool.com/investing/2026/12/01/intel-stock-fell-again-in-november-history-says-what-december-usually-brings/",
+"pub": "2026-12-01T09:01:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T09:13:55+00:00"
+},
+{
+"id": "e21e85b064c1",
+"t": "MSFT",
+"title": "Markel unveils AI-powered Marine War Breach Agent to help keep global trade moving through high-risk regions",
+"url": "https://finance.yahoo.com/technology/ai/articles/markel-unveils-ai-powered-marine-090000298.html",
+"pub": "2026-12-01T09:00:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T09:13:55+00:00"
+},
+{
+"id": "625e5a6b41a4",
+"t": "AAPL",
+"title": "Market Chatter: Apple Alleges OpenAI Stole at Least 481 Trade Secrets",
+"url": "https://finance.yahoo.com/technology/ai/articles/market-chatter-apple-alleges-openai-085936455.html",
+"pub": "2026-12-01T08:59:36+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T09:13:55+00:00"
+},
+{
+"id": "434365be617a",
+"t": "NVDA",
+"title": "European shares kick off Dec at over one-week highs  ahead of CPI",
+"url": "https://finance.yahoo.com/markets/world-indices/articles/european-shares-kick-off-dec-083814353.html",
+"pub": "2026-12-01T08:38:14+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T09:13:55+00:00"
+},
 {
 "id": "0c6ae7c93690",
 "t": "NVDA",
@@ -108,6 +148,16 @@
 "seen": "2026-12-01T08:13:45+00:00"
 },
 {
+"id": "9231f3bee9f8",
+"t": "GOOGL",
+"title": "Stock Market News for Dec 1, 2026",
+"url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-news-dec-1-075900786.html",
+"pub": "2026-12-01T07:59:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T09:13:55+00:00"
+},
+{
 "id": "d4935eaffe70",
 "t": "NVDA",
 "title": "This Wall Street Bank Just Declared an End to the Stock Market Correction, and It Expects a New Record Before the End of the Year. Time To Buy?",
@@ -116,6 +166,26 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-01T08:13:45+00:00"
+},
+{
+"id": "7c70f57d480f",
+"t": "NVDA",
+"title": "The Zacks Analyst Blog Highlights Themes Humanoid Robotics ETF, Global X Robotics and Artificial Intelligence ETF and NVIDIA",
+"url": "https://finance.yahoo.com/technology/ai/articles/zacks-analyst-blog-highlights-themes-075000158.html",
+"pub": "2026-12-01T07:50:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T09:13:55+00:00"
+},
+{
+"id": "559b9842cf5b",
+"t": "ISRG",
+"title": "Zacks Industry Outlook Highlights Glaukos, IDEXX and Intuitive Surgical",
+"url": "https://finance.yahoo.com/healthcare/articles/zacks-industry-outlook-highlights-glaukos-074000932.html",
+"pub": "2026-12-01T07:40:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T09:13:55+00:00"
 },
 {
 "id": "a2f2f4fb2205",
@@ -176,6 +246,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-01T07:44:47+00:00"
+},
+{
+"id": "a5eabc9f2e97",
+"t": "CVX",
+"title": "Sintana Energy confirms Chevron has begun drilling Nabba-1X well offshore Namibia",
+"url": "https://www.proactiveinvestors.com/companies/news/1102702/sintana-energy-confirms-chevron-has-begun-drilling-nabba-1x-well-offshore-namibia-1102702.html",
+"pub": "2026-12-01T07:07:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T09:13:55+00:00"
 },
 {
 "id": "832c08971ca1",
@@ -377,6 +457,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-01T05:43:52+00:00"
+},
+{
+"id": "e90ea5a20512",
+"t": "SKHY",
+"title": "Is the KOSPI Selloff Over? Morgan Stanley Gives a New 2027 Prediction",
+"url": "https://beincrypto.com/morgan-stanley-kospi-forecast-rebound/",
+"pub": "2026-12-01T05:00:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T09:13:55+00:00"
 },
 {
 "id": "91f69472e7af",
@@ -697,6 +787,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-01T03:43:46+00:00"
+},
+{
+"id": "450807815698",
+"t": "SNDK",
+"title": "SanDisk Stock Climbs Nearly 40% in Three Sessions, and Analysts See Room to Run",
+"url": "https://beincrypto.com/sandisk-stock-rebound-ai-memory/",
+"pub": "2026-12-01T02:27:39+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T09:13:55+00:00"
 },
 {
 "id": "043ec397e0e2",
@@ -7926,104 +8026,134 @@
 "seen": "2026-11-30T14:44:15+00:00"
 },
 {
-"id": "b1d2d791eccb",
-"t": "NVDA",
-"title": "Nvidia's Huang Faces New Reckoning Before Congress",
-"url": "https://finance.yahoo.com/video/nvidias-huang-faces-reckoning-congress-143204240.html",
-"pub": "2026-11-30T14:32:04+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T15:05:52+00:00"
+"id": "a2b80d2b580a",
+"t": "",
+"title": "Dangote Refinery CEO Bird on IPO Allocations, Secondary Listings",
+"url": "https://www.bloomberg.com/news/videos/2026-12-01/dangote-refinery-ceo-bird-on-ipo-secondary-listings-video",
+"pub": "2026-12-01T09:03:03+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-01T09:13:55+00:00"
 },
 {
-"id": "08bb6bd72996",
-"t": "AMZN",
-"title": "Why Boomers Ignored Amazon on Cyber Monday to Buy These 4 High-Yield Value Stocks",
-"url": "https://247wallst.com/investing/2026/11/30/why-boomers-ignored-amazon-on-cyber-monday-to-buy-these-4-high-yield-value-stocks/",
-"pub": "2026-11-30T14:31:38+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:44:15+00:00"
+"id": "7656889bfaed",
+"t": "",
+"title": "Italian GDP Final YoY Actual 0.9% (Forecast 0.8%, Previous 0.8%)",
+"url": "https://www.financialjuice.com/News/9874196/Italian-GDP-Final-YoY-Actual-09-Forecast-08-Previous-08.aspx?xy=rss",
+"pub": "2026-12-01T09:01:27+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-01T09:13:55+00:00"
 },
 {
-"id": "d2478524fa33",
-"t": "CRWD",
-"title": "How Hard Has It Been To Hold CrowdStrike Stock?",
-"url": "https://www.trefis.com/stock/crwd/articles/629761/how-hard-has-it-been-to-hold-crowdstrike-stock/2026-11-30",
-"pub": "2026-11-30T14:30:56+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T15:05:52+00:00"
+"id": "eab2b6774355",
+"t": "",
+"title": "Italian GDP Final QoQ Actual 0.1% (Forecast 0%, Previous 0.0%)",
+"url": "https://www.financialjuice.com/News/9874195/Italian-GDP-Final-QoQ-Actual-01-Forecast-0-Previous-00.aspx?xy=rss",
+"pub": "2026-12-01T09:01:21+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-01T09:13:55+00:00"
 },
 {
-"id": "daa64635afde",
-"t": "CRCL",
-"title": "Circle's Payments Push Has Yet to Lift USDC",
-"url": "https://finance.yahoo.com/markets/crypto/articles/circles-payments-push-yet-lift-143032100.html",
-"pub": "2026-11-30T14:30:32+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:44:15+00:00"
+"id": "f05f26876763",
+"t": "",
+"title": "South African Economy Swings Back to Growth on Finance, Catering",
+"url": "https://www.bloomberg.com/news/articles/2026-12-01/south-african-economy-swings-back-to-growth-on-finance-catering",
+"pub": "2026-12-01T09:00:00+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-01T09:13:55+00:00"
 },
 {
-"id": "7ec0d6b56971",
-"t": "NVDA",
-"title": "Jensen Huang’s Return Has Left Steve Eisman Furious: Nvidia’s Board Should ‘Resign in Disgrace’",
-"url": "https://www.benzinga.com/markets/prediction-markets/26/11/63699434/steve-eisman-nvidia-board-resignation",
-"pub": "2026-11-30T14:30:22+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:44:15+00:00"
+"id": "e55e5b259129",
+"t": "",
+"title": "Eurozone Manufacturing PMI Final Actual 53 (Forecast 52.9, Previous 52.9)",
+"url": "https://www.financialjuice.com/News/9874194/Eurozone-Manufacturing-PMI-Final-Actual-53-Forecast-529-Previous-529.aspx?xy=rss",
+"pub": "2026-12-01T09:00:00+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-01T09:13:55+00:00"
 },
 {
-"id": "2e9918e4815b",
-"t": "ORCL",
-"title": "AI in Clinical Workflow Market to Worth USD 11.08 Billion by 2030, at a CAGR of 31.9% – MarketsandMarkets™",
-"url": "https://finance.yahoo.com/healthcare/articles/ai-clinical-workflow-market-worth-143000329.html",
-"pub": "2026-11-30T14:30:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:44:15+00:00"
+"id": "8e55ffc65490",
+"t": "",
+"title": "This Year-End Rally Will Be Volatile: 3-Minutes MLIV",
+"url": "https://www.bloomberg.com/news/videos/2026-12-01/his-year-end-rally-will-be-volatile-3-minutes-mliv-video",
+"pub": "2026-12-01T08:58:58+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-01T09:13:55+00:00"
 },
 {
-"id": "a065723e299a",
-"t": "SHOP",
-"title": "Shopify Plus Agency Guide From Optimum7 Explains Five Architecture Decisions Made Before the Build",
-"url": "https://finance.yahoo.com/technology/articles/shopify-plus-agency-guide-optimum7-143000883.html",
-"pub": "2026-11-30T14:30:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:44:15+00:00"
+"id": "c05120d02945",
+"t": "",
+"title": "German Manufacturing PMI Final Actual 55.1 (Forecast 55, Previous 55.0)",
+"url": "https://www.financialjuice.com/News/9874193/German-Manufacturing-PMI-Final-Actual-551-Forecast-55-Previous-550.aspx?xy=rss",
+"pub": "2026-12-01T08:55:00+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-01T09:13:55+00:00"
 },
 {
-"id": "5f886fe0698a",
-"t": "GOOGL",
-"title": "Adobe Drops 27% in a Year: Is the Discounted Stock Worth Buying?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/adobe-drops-27-discounted-stock-143000258.html",
-"pub": "2026-11-30T14:30:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T15:43:50+00:00"
+"id": "158552deac91",
+"t": "",
+"title": "Bullock Says RBA Must be Agile as Inflation ‘Uncomfortably’ High",
+"url": "https://www.bloomberg.com/news/articles/2026-12-01/bullock-says-rba-must-be-agile-as-inflation-uncomfortably-high",
+"pub": "2026-12-01T08:50:32+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-01T09:13:55+00:00"
 },
 {
-"id": "85b4c06be087",
-"t": "QQQ",
-"title": "Pre-Markets Up Ahead of \"Jobs Week\" Data",
-"url": "https://finance.yahoo.com/economy/articles/pre-markets-ahead-jobs-week-143000091.html",
-"pub": "2026-11-30T14:30:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T15:43:50+00:00"
+"id": "3cf94da67f2a",
+"t": "",
+"title": "French Manufacturing PMI Actual 47.6 (Forecast 47.9, Previous 47.9)",
+"url": "https://www.financialjuice.com/News/9874192/French-Manufacturing-PMI-Actual-476-Forecast-479-Previous-479.aspx?xy=rss",
+"pub": "2026-12-01T08:50:00+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-01T09:13:55+00:00"
 },
 {
-"id": "21bc4205bad6",
-"t": "LLY",
-"title": "Stanley Druckenmiller, Cathie Wood and 2 Other Famous Investors Own Eli Lilly. Here’s Who Bought and Sold Recently",
-"url": "https://www.tikr.com/blog/stanley-druckenmiller-cathie-wood-and-2-other-famous-investors-own-eli-lilly-heres-who-bought-and-sold-recently",
-"pub": "2026-11-30T14:29:05+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T15:05:52+00:00"
+"id": "13eea4cb09cf",
+"t": "",
+"title": "Stock Market Today: Stock Futures Edge Up",
+"url": "https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-01-2026",
+"pub": "2026-12-01T08:46:18+00:00",
+"src": "WSJ",
+"kind": "market",
+"seen": "2026-12-01T09:13:55+00:00"
+},
+{
+"id": "c65070ab1c04",
+"t": "",
+"title": "Lagarde Is Set to Be Named WEF Chief After Leaving the ECB",
+"url": "https://www.bloomberg.com/news/articles/2026-12-01/lagarde-set-to-take-wef-helm-after-rule-change-at-friday-meeting",
+"pub": "2026-12-01T08:45:45+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-01T09:13:55+00:00"
+},
+{
+"id": "c999c043c682",
+"t": "",
+"title": "Major Indian Refiner Stands by Mideast Oil Suppliers Despite War",
+"url": "https://www.bloomberg.com/news/articles/2026-12-01/major-indian-refiner-stands-by-mideast-oil-suppliers-despite-war",
+"pub": "2026-12-01T08:45:02+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-01T09:13:55+00:00"
+},
+{
+"id": "3ed8f5e1ce33",
+"t": "",
+"title": "US Gasoline Drops Below $3.50 Gallon as Pump-Price Relief Builds",
+"url": "https://www.bloomberg.com/news/articles/2026-12-01/us-gasoline-drops-below-3-50-gallon-as-pump-price-relief-builds",
+"pub": "2026-12-01T08:40:31+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-01T09:13:55+00:00"
 },
 {
 "id": "84a029932a21",
@@ -8156,6 +8286,16 @@
 "seen": "2026-12-01T08:44:15+00:00"
 },
 {
+"id": "cabe3a6d628d",
+"t": "",
+"title": "Japan eyes about $6.3 billion in defence equipment exports by 2035, Nikkei says - Reuters",
+"url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQdW5QTExXT2xha1ItTjdKcWxkN0FWMF83c0ZjSElRandQWGEyWVRrMkwxeGlYWlVkMW9IOWFLcmZONTRQNEVTNjVPQXl3TWdmMU5VNWphN3kzaUxoSVVDR1N4T3V1cUQ3LVV2RkRySU4wdjdwTl9mTGtjX0hmR1VqN1FDZE1LcXRFdkFneXVsc1kxTjdlbUJxSWtyYTZLVUVid04xSS1zWDNyc3hEb0JwZnFpUUxwZ1Z1d3hxLU9KQQ?oc=5",
+"pub": "2026-12-01T08:18:44+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-01T09:13:55+00:00"
+},
+{
 "id": "ac8901f3bc31",
 "t": "",
 "title": "RBA's Gov. Bullock: Big concern that inflation expectations get cemented.",
@@ -8174,6 +8314,16 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-12-01T08:44:15+00:00"
+},
+{
+"id": "20dabdddf271",
+"t": "",
+"title": "Spain manufacturing PMI edges up in November on stockpiling - Reuters",
+"url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOY0tLUkNXYnJydWVoWnBwczAwdktmMlVwblRZY2RFNkJKa1FMNFQ2OC03aWY3N3Bud2c4eE9XUlV0TFJJeDNTcUFDeUI0OXFEUTFVR0pjQlZHeVpTQXZjTDJhZ3BPVk01dkpHMTd5MWJ1NUVtQ2VuZVFhalZqeFlIWXI4NndYOWZIal9ZeFAwWmJWU0pFLXRudkRySjFQcktBdUprR005TQ?oc=5",
+"pub": "2026-12-01T08:16:54+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-01T09:13:55+00:00"
 },
 {
 "id": "f1cef401d113",
@@ -10016,6 +10166,16 @@
 "seen": "2026-11-30T22:41:42+00:00"
 },
 {
+"id": "6c9fd0ad7887",
+"t": "",
+"title": "Informa PLC (INF.L) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE8wNzItcVlvS3ZhbnhaUVZtNGZVTEU3NEJvZ2NreEx3Z0ZvYkRNQXpITk5wZWxua3VpcGxEdnNmTDdoY2VLOHE5cHBYTU9PazMySVNkaEc0NkRzMGl1?oc=5",
+"pub": "2026-11-30T22:31:47+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-01T09:13:55+00:00"
+},
+{
 "id": "e29d84b15c31",
 "t": "",
 "title": "WSJ Dollar Index Rises 2.01% This Month to 99.03",
@@ -10864,166 +11024,6 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-11-30T18:14:47+00:00"
-},
-{
-"id": "76d7ecf89ac8",
-"t": "",
-"title": "LVMH Appoints Deputy Damien Bertrand as Louis Vuitton’s CEO",
-"url": "https://www.bloomberg.com/news/articles/2026-11-30/lvmh-appoints-deputy-damien-bertrand-as-louis-vuitton-s-ceo",
-"pub": "2026-11-30T17:56:04+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-30T18:14:47+00:00"
-},
-{
-"id": "f24598b255e3",
-"t": "",
-"title": "German Coalition Agrees on Reform of Renewable Energy Subsidies",
-"url": "https://www.bloomberg.com/news/articles/2026-11-30/german-coalition-agrees-on-reform-of-renewable-energy-subsidies",
-"pub": "2026-11-30T17:55:33+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-30T18:30:20+00:00"
-},
-{
-"id": "0008abd791bd",
-"t": "",
-"title": "Brazil’s Job Creation Plunges as Central Bank Keep Rates High",
-"url": "https://www.bloomberg.com/news/articles/2026-11-30/brazil-s-job-creation-plunges-as-central-bank-keep-rates-high",
-"pub": "2026-11-30T17:50:12+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-30T18:30:20+00:00"
-},
-{
-"id": "aa7d7282a57e",
-"t": "",
-"title": "Nvidia's CEO Huang to still testify to the leaders of the House Committees - Politico. $NVDA",
-"url": "https://www.financialjuice.com/News/9873189/Nvidias-CEO-Huang-to-still-testify-to-the-leaders-of-the-House-Committees---Politico-NVDA.aspx?xy=rss",
-"pub": "2026-11-30T17:24:39+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T17:27:26+00:00"
-},
-{
-"id": "62dbae2d668a",
-"t": "",
-"title": "The US House Intel Committee has been dropped from the Jensen Huang hearing - Politico. $NVDA",
-"url": "https://www.financialjuice.com/News/9873188/The-US-House-Intel-Committee-has-been-dropped-from-the-Jensen-Huang-hearing---Politico-NVDA.aspx?xy=rss",
-"pub": "2026-11-30T17:21:20+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T17:27:26+00:00"
-},
-{
-"id": "baa88b72e8be",
-"t": "",
-"title": "Netflix hires former Warner duo to form a new film label. $NFLX",
-"url": "https://www.financialjuice.com/News/9873185/Netflix-hires-former-Warner-duo-to-form-a-new-film-label-NFLX.aspx?xy=rss",
-"pub": "2026-11-30T17:17:48+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T17:27:26+00:00"
-},
-{
-"id": "5fc3adfb814e",
-"t": "",
-"title": "Connecticut Plans $1.2 Billion Debt Sale for Transit Upgrades",
-"url": "https://www.bloomberg.com/news/articles/2026-11-30/connecticut-plans-1-2-billion-debt-sale-for-transit-upgrades",
-"pub": "2026-11-30T17:01:22+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-30T17:14:24+00:00"
-},
-{
-"id": "215ed9915d2b",
-"t": "",
-"title": "Israel to install 200,000 NVIDIA chips in data centers by 2030. $NVDA",
-"url": "https://www.financialjuice.com/News/9873147/Israel-to-install-200000-NVIDIA-chips-in-data-centers-by-2030-NVDA.aspx?xy=rss",
-"pub": "2026-11-30T17:00:19+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T17:14:24+00:00"
-},
-{
-"id": "d4a824fd7404",
-"t": "",
-"title": "Amazon Connect to add agentic customer service features. $AMZN",
-"url": "https://www.financialjuice.com/News/9873146/Amazon-Connect-to-add-agentic-customer-service-features-AMZN.aspx?xy=rss",
-"pub": "2026-11-30T16:54:49+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T17:14:24+00:00"
-},
-{
-"id": "4956d8f5b8e7",
-"t": "",
-"title": "Saudi Energy Minister on OPEC: Still merit in working together, our cohesiveness is essential & important to bring stability to the market- CNBC",
-"url": "https://www.financialjuice.com/News/9873130/Saudi-Energy-Minister-on-OPEC-Still-merit-in-working-together-our-cohesiveness-is-essential--important-to-bring-stability-to-the-market--CNBC.aspx?xy=rss",
-"pub": "2026-11-30T16:46:33+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T17:14:24+00:00"
-},
-{
-"id": "2f99fb50ac36",
-"t": "",
-"title": "Japan to extend autonomous vehicle recalls to AI developers - Nikkei",
-"url": "https://www.financialjuice.com/News/9873118/Japan-to-extend-autonomous-vehicle-recalls-to-AI-developers---Nikkei.aspx?xy=rss",
-"pub": "2026-11-30T16:45:03+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T17:14:24+00:00"
-},
-{
-"id": "141e42bbf666",
-"t": "",
-"title": "Saudi Energy Minister insists that OPEC is not breaking up - CNBC interview.",
-"url": "https://www.financialjuice.com/News/9873117/Saudi-Energy-Minister-insists-that-OPEC-is-not-breaking-up---CNBC-interview.aspx?xy=rss",
-"pub": "2026-11-30T16:42:52+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T16:44:14+00:00"
-},
-{
-"id": "8ff60b701331",
-"t": "",
-"title": "Fed Chair Warsh Keeps Sending Mixed Messages, Piegza Says",
-"url": "https://www.bloomberg.com/news/videos/2026-11-30/warsh-keeps-sending-mixed-messages-piegza-says-video",
-"pub": "2026-11-30T16:40:57+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-30T17:14:24+00:00"
-},
-{
-"id": "4955227b53f3",
-"t": "",
-"title": "6651.JSFx - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNOWEtdTJ1ei1fOHNJckgtUTVOQ0NudkFPSlNja3k2UDBPSTVlajhhRHVBUjdzYVdSUGNIRnc5bG9QU1dwTllHcHBJdHlFcUhWRXN3eEhpWml2VThTQW83ckRXUy1GaE53dU5KZGxzMmJvWnB4c3dxcFhSZHpIS3NiQnlYSlVBVkhX?oc=5",
-"pub": "2026-11-30T16:39:32+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-30T20:44:13+00:00"
-},
-{
-"id": "554124f101d2",
-"t": "",
-"title": "Iraq's Oil Ministry: No pressure has been exerted on Iraq by any country to suspend or withdraw its OPEC membership.",
-"url": "https://www.financialjuice.com/News/9873116/Iraqs-Oil-Ministry-No-pressure-has-been-exerted-on-Iraq-by-any-country-to-suspend-or-withdraw-its-OPEC-membership.aspx?xy=rss",
-"pub": "2026-11-30T16:33:42+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T16:44:14+00:00"
-},
-{
-"id": "e68e0b5534b0",
-"t": "",
-"title": "Iraq's Oil Ministry: Position on production capacity assessment is purely technical and does not constitute a disagreement with Saudi Arabia",
-"url": "https://www.financialjuice.com/News/9873115/Iraqs-Oil-Ministry-Position-on-production-capacity-assessment-is-purely-technical-and-does-not-constitute-a-disagreement-with-Saudi-Arabia.aspx?xy=rss",
-"pub": "2026-11-30T16:33:13+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T16:44:14+00:00"
 }
 ]
 }
