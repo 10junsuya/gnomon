@@ -1,21 +1,41 @@
 {
-"updated_kst": "2026-12-01 08:44",
-"rot": 127,
+"updated_kst": "2026-12-01 09:13",
+"rot": 8,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
-"Yahoo Finance": "120종목 확인 · 실패 0",
+"Yahoo Finance": "118종목 확인 · 실패 2",
 "GlobeNewswire": "실패 HTTPError",
 "PR Newswire": "0건",
 "Business Wire": "0건",
 "CNBC": "63건",
 "Bloomberg": "40건",
 "WSJ": "61건",
-"Reuters": "49건",
+"Reuters": "52건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "b80cf114e9b9",
+"t": "NVDA",
+"title": "QQQE’s Equal-Weight Nasdaq Gave Up $81,210 on $300,000 Against QQQ Over Five Years",
+"url": "https://247wallst.com/investing/etf/2026/11/30/qqqes-equal-weight-nasdaq-gave-up-81210-on-300000-against-qqq-over-five-years/",
+"pub": "2026-12-01T00:03:19+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T00:13:51+00:00"
+},
+{
+"id": "fbd5236b2d9a",
+"t": "SPCX",
+"title": "The spaceship SpaceX just launched wasn't its own",
+"url": "https://www.thestreet.com/technology/spacex-falcon-9-northrop-cygnus-antares-330-delay",
+"pub": "2026-12-01T00:00:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T00:13:51+00:00"
+},
 {
 "id": "01b3c5687ab8",
 "t": "GOOGL",
@@ -35,6 +55,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-30T23:41:41+00:00"
+},
+{
+"id": "04e4e5419a0a",
+"t": "ROIV",
+"title": "Roivant Sciences (ROIV) Stock May Look Fully Valued Against Its Pipeline Promise",
+"url": "https://finance.yahoo.com/markets/stocks/articles/roivant-sciences-roiv-stock-may-232103576.html",
+"pub": "2026-11-30T23:21:03+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T00:13:51+00:00"
 },
 {
 "id": "f9d6d07805a2",
@@ -75,6 +105,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-30T23:41:41+00:00"
+},
+{
+"id": "abd6a78245ea",
+"t": "STX",
+"title": "Seagate Technology Sees Widening Storage Gap, Plans Bigger Buybacks",
+"url": "https://www.marketbeat.com/instant-alerts/event-seagate-technology-sees-widening-storage-gap-plans-bigger-buybacks-2026-11-30/",
+"pub": "2026-11-30T23:12:10+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T00:13:51+00:00"
 },
 {
 "id": "d0487701c127",
@@ -135,6 +175,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-30T23:14:57+00:00"
+},
+{
+"id": "25d9962675d7",
+"t": "SPCX",
+"title": "Cathie Wood buys $14.8 million of surging tech stock",
+"url": "https://www.thestreet.com/investing/stocks/cathie-wood-buys-14-8-million-of-surging-tech-stock",
+"pub": "2026-11-30T22:50:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T00:13:51+00:00"
 },
 {
 "id": "955d5c63067e",
@@ -307,6 +357,16 @@
 "seen": "2026-11-30T23:14:57+00:00"
 },
 {
+"id": "b1fcbff37a77",
+"t": "SHOP",
+"title": "NFIB's Wade on Impact of Small Business Saturday",
+"url": "https://finance.yahoo.com/video/nfibs-wade-impact-small-business-223155836.html",
+"pub": "2026-11-30T22:31:55+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T00:13:51+00:00"
+},
+{
 "id": "fbcf71a7e0b8",
 "t": "SPCX",
 "title": "OpenAI and Anthropic hit the brakes: Is AI moving too fast?",
@@ -315,6 +375,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-30T23:14:57+00:00"
+},
+{
+"id": "7147a63b5412",
+"t": "NVDA",
+"title": "Nvidia’s new compliance chief to report directly to Jensen Huang, fueling governance concerns",
+"url": "https://nypost.com/2026/11/30/business/nvidias-new-compliance-chief-to-report-directly-to-jensen-huang-fueling-governance-concerns/",
+"pub": "2026-11-30T22:20:45+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T00:13:51+00:00"
 },
 {
 "id": "9429bbec71f8",
@@ -495,6 +565,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-30T22:14:33+00:00"
+},
+{
+"id": "eb97e9766c52",
+"t": "MU",
+"title": "Stock Picks That Billionaires Love",
+"url": "https://www.kiplinger.com/investing/stocks/stocks-to-buy/604302/stock-picks-that-billionaires-love",
+"pub": "2026-11-30T21:53:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T00:13:51+00:00"
 },
 {
 "id": "0a5f0c5817ee",
@@ -695,6 +775,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-30T21:44:23+00:00"
+},
+{
+"id": "04bcd4c1bb7b",
+"t": "NVDA",
+"title": "Amazon’s new AI chip plan won’t derail Nvidia stock anytime soon",
+"url": "https://www.thestreet.com/investing/stocks/nvidia-amazon-trainium-2027",
+"pub": "2026-11-30T21:23:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T00:13:51+00:00"
 },
 {
 "id": "497ff08a1cae",
@@ -3349,6 +3439,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-11-30T17:44:39+00:00"
+},
+{
+"id": "4ae9857d8975",
+"t": "MU",
+"title": "Micron’s CEO Security Bill Just Jumped 2,000%. Here’s What It Really Means for MU Stock.",
+"url": "https://www.barchart.com/story/news/9060931/microns-ceo-security-bill-just-jumped-2-000-heres-what-it-really-means-for-mu-stock",
+"pub": "2026-11-30T17:23:05+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T00:13:51+00:00"
 },
 {
 "id": "55ab0bae84a7",
@@ -7924,104 +8024,184 @@
 "seen": "2026-11-30T14:16:24+00:00"
 },
 {
-"id": "c7f2247913ea",
-"t": "ADI",
-"title": "Is Analog Devices (ADI) a Buy as Wall Street Analysts Look Optimistic?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/analog-devices-adi-buy-wall-133004858.html",
-"pub": "2026-11-30T13:30:04+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T15:05:52+00:00"
+"id": "8c2f2bddf660",
+"t": "",
+"title": "Gold Holds Drop as Rate-Hike Bets Offset Equity-Driven Recovery",
+"url": "https://www.bloomberg.com/news/articles/2026-12-01/gold-holds-drop-as-rate-hike-bets-offset-equity-driven-recovery",
+"pub": "2026-12-01T00:02:18+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-01T00:13:51+00:00"
 },
 {
-"id": "d9c247759c4e",
-"t": "ISRG",
-"title": "Is Intuitive Surgical (ISRG) a Buy as Wall Street Analysts Look Optimistic?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/intuitive-surgical-isrg-buy-wall-133003271.html",
-"pub": "2026-11-30T13:30:03+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:44:15+00:00"
+"id": "9fd9150a2d5a",
+"t": "",
+"title": "South Korea Exports Extend Robust Growth Despite AI Market Rout",
+"url": "https://www.bloomberg.com/news/articles/2026-12-01/south-korea-exports-extend-robust-growth-despite-ai-market-rout",
+"pub": "2026-12-01T00:02:08+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-01T00:13:51+00:00"
 },
 {
-"id": "02884c0f2e82",
-"t": "CRWD",
-"title": "Wall Street Bulls Look Optimistic About CrowdStrike (CRWD): Should You Buy?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/wall-street-bulls-look-optimistic-133003213.html",
-"pub": "2026-11-30T13:30:03+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T15:05:52+00:00"
+"id": "1d8f1810b6f1",
+"t": "",
+"title": "Food Sends UK Shop Price Inflation to 33-Month High, BRC Says",
+"url": "https://www.bloomberg.com/news/articles/2026-12-01/food-sends-uk-shop-price-inflation-to-33-month-high-brc-says",
+"pub": "2026-12-01T00:01:00+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-01T00:13:51+00:00"
 },
 {
-"id": "1224ea336010",
-"t": "TER",
-"title": "Brokers Suggest Investing in Teradyne (TER): Read This Before Placing a Bet",
-"url": "https://finance.yahoo.com/markets/stocks/articles/brokers-suggest-investing-teradyne-ter-133003762.html",
-"pub": "2026-11-30T13:30:03+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T15:14:43+00:00"
+"id": "ea311047069c",
+"t": "",
+"title": "S. Korea November imports surge 42.4% y/y, beating poll of 38.9%",
+"url": "https://www.financialjuice.com/News/9873592/S-Korea-November-imports-surge-424-yy-beating-poll-of-389.aspx",
+"pub": "2026-12-01T00:00:02+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-01T00:13:51+00:00"
 },
 {
-"id": "55c9259a0da6",
-"t": "UUUU",
-"title": "Wall Street Analysts Think Energy Fuels (UUUU) Is a Good Investment: Is It?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/wall-street-analysts-think-energy-133002394.html",
-"pub": "2026-11-30T13:30:02+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:44:15+00:00"
+"id": "4b941bd10670",
+"t": "",
+"title": "S.Korea Nov exports rise 100.2% y/y, poll forecast 96.8%",
+"url": "https://www.financialjuice.com/News/9873591/SKorea-Nov-exports-rise-1002-yy-poll-forecast-968.aspx",
+"pub": "2026-12-01T00:00:02+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-01T00:13:51+00:00"
 },
 {
-"id": "d38d518e2c33",
-"t": "SNPS",
-"title": "Wall Street Analysts Think Synopsys (SNPS) Is a Good Investment: Is It?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/wall-street-analysts-think-synopsys-133002045.html",
-"pub": "2026-11-30T13:30:02+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T15:14:43+00:00"
+"id": "2551a03ae045",
+"t": "",
+"title": "S. Korea Nov Trade Surplus at provisional $48.61 billion vs $42.65 billion in Oct",
+"url": "https://www.financialjuice.com/News/9873590/S-Korea-Nov-Trade-Surplus-at-provisional-4861-billion-vs-4265-billion-in-Oct.aspx",
+"pub": "2026-12-01T00:00:02+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-01T00:13:51+00:00"
 },
 {
-"id": "211a3d973e81",
-"t": "AMZN",
-"title": "Commvault Brings Risk-Informed, Agent-Driven Recovery to Customers with Clumio CloudRecover",
-"url": "https://finance.yahoo.com/technology/ai/articles/commvault-brings-risk-informed-agent-133000764.html",
-"pub": "2026-11-30T13:30:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T13:45:11+00:00"
+"id": "6857b7420a2e",
+"t": "",
+"title": "S. Korean Exports Prelim Actual 100.2% (Forecast 99.4%, Previous 93.9%)",
+"url": "https://www.financialjuice.com/News/9873589/S-Korean-Exports-Prelim-Actual-1002-Forecast-994-Previous-939.aspx",
+"pub": "2026-12-01T00:00:01+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-01T00:13:51+00:00"
 },
 {
-"id": "33da67db247f",
-"t": "PLTR",
-"title": "What Does Palantir Stock's Friday Jump Tell Holders?",
-"url": "https://www.trefis.com/stock/pltr/articles/629799/what-does-palantir-stock-s-friday-jump-tell-holders/2026-11-30",
-"pub": "2026-11-30T13:29:36+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T13:45:11+00:00"
+"id": "aa806bd2eed8",
+"t": "",
+"title": "S. Korean Imports Prelim Actual 42.4% (Forecast 39.5%, Previous 36.0%)",
+"url": "https://www.financialjuice.com/News/9873588/S-Korean-Imports-Prelim-Actual-424-Forecast-395-Previous-360.aspx",
+"pub": "2026-12-01T00:00:01+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-01T00:13:51+00:00"
 },
 {
-"id": "b8b6b82effd4",
-"t": "ANET",
-"title": "What Moved Arista Networks Stock Higher?",
-"url": "https://www.trefis.com/stock/anet/articles/629782/what-moved-arista-networks-stock-higher/2026-11-30",
-"pub": "2026-11-30T13:29:36+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T13:55:05+00:00"
+"id": "031c82ec4970",
+"t": "",
+"title": "S. Korean Trade Balance Prelim Actual 48.609B (Forecast 48.366B, Previous 42.65B)",
+"url": "https://www.financialjuice.com/News/9873587/S-Korean-Trade-Balance-Prelim-Actual-48609B-Forecast-48366B-Previous-4265B.aspx",
+"pub": "2026-12-01T00:00:01+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-01T00:13:51+00:00"
 },
 {
-"id": "0dff2a944d74",
-"t": "PG",
-"title": "Procter & Gamble Shares Rise After TD Cowen Upgrades Stock to Buy and Raises Price Target to $193",
-"url": "https://investorshub.advfn.com/market-news/article/40870/procter-gamble-shares-rise-after-td-cowen-upgrades-stock-to-buy-and-raises-price-target-to-193",
-"pub": "2026-11-30T13:29:08+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T13:55:05+00:00"
+"id": "3b616d1c8af3",
+"t": "",
+"title": "Japan Q3 corporate capex up 5.4% y/y, finance ministry says - Reuters",
+"url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOYlRkTlRBVGZsc3FrMnBfa05mbkNEM2Y2cXVKRWtCLWhSNkNWa09YYVZrUHprUkRuVHJmbWNpeEoyRkdUY0hMcXA3SEEzVE9NcHE5Y1gyMDRZd0EwOVdxTTZENzBIR0I4OU9wd0ltc3VzTnI3b2VScUU3cGgtVEJSQzAza3Z0ZVl0WkdyUnB4LUJMcXJEWWdwRmhKMUJ4ZGx6SENPQ3RXTQ?oc=5",
+"pub": "2026-11-30T23:59:07+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-01T00:13:51+00:00"
+},
+{
+"id": "475367694f87",
+"t": "",
+"title": "Stock Rescue Efforts in Asia Face Questions Over Staying Power",
+"url": "https://www.bloomberg.com/news/articles/2026-11-30/stock-rescue-efforts-in-asia-face-questions-over-staying-power",
+"pub": "2026-11-30T23:58:29+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-01T00:13:51+00:00"
+},
+{
+"id": "f91ded7b55b9",
+"t": "",
+"title": "Japan’s Firms Boost Spending as Takaichi Pushes Investment",
+"url": "https://www.bloomberg.com/news/articles/2026-11-30/japan-s-firms-boost-spending-as-takaichi-pushes-investment-drive",
+"pub": "2026-11-30T23:57:22+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-01T00:13:51+00:00"
+},
+{
+"id": "1f2647a991a0",
+"t": "",
+"title": "Apple identifies at least 481 trade secrets allegedly stolen in OpenAI talent raid",
+"url": "https://www.financialjuice.com/News/9873586/Apple-identifies-at-least-481-trade-secrets-allegedly-stolen-in-OpenAI-talent-raid.aspx",
+"pub": "2026-11-30T23:55:44+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-01T00:13:51+00:00"
+},
+{
+"id": "5c19ea88bdc4",
+"t": "",
+"title": "US health secretary: i'm pleased to announce dr. Sara Brenner will soon become acting FDA commissioner",
+"url": "https://www.financialjuice.com/News/9873585/US-health-secretary-im-pleased-to-announce-dr-Sara-Brenner-will-soon-become-acting-FDA-commissioner.aspx",
+"pub": "2026-11-30T23:55:24+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-01T00:13:51+00:00"
+},
+{
+"id": "4f7f71676587",
+"t": "",
+"title": "Japan firms’ Jul-Sep sales rise 5.9% year/year: MOF",
+"url": "https://www.financialjuice.com/News/9873584/Japan-firms-Jul-Sep-sales-rise-59-yearyear-MOF.aspx",
+"pub": "2026-11-30T23:50:04+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-01T00:13:51+00:00"
+},
+{
+"id": "599bd3ac9680",
+"t": "",
+"title": "Japan's corporate capital expenditure rises 2.2% quarter on quarter in July-September: MOF",
+"url": "https://www.financialjuice.com/News/9873583/Japans-corporate-capital-expenditure-rises-22-quarter-on-quarter-in-July-September-MOF.aspx",
+"pub": "2026-11-30T23:50:04+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-01T00:13:51+00:00"
+},
+{
+"id": "eb134776c8bd",
+"t": "",
+"title": "Japan firms' recurring profits rise 12% in July-September year/year: MOF",
+"url": "https://www.financialjuice.com/News/9873582/Japan-firms-recurring-profits-rise-12-in-July-September-yearyear-MOF.aspx",
+"pub": "2026-11-30T23:50:04+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-01T00:13:51+00:00"
+},
+{
+"id": "4403841e37df",
+"t": "",
+"title": "Japan July-September corporate capital spending rises 5.4% year/year: MOF",
+"url": "https://www.financialjuice.com/News/9873581/Japan-July-September-corporate-capital-spending-rises-54-yearyear-MOF.aspx",
+"pub": "2026-11-30T23:50:04+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-01T00:13:51+00:00"
 },
 {
 "id": "1935a0c7a7f8",
@@ -10842,186 +11022,6 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-11-30T13:18:08+00:00"
-},
-{
-"id": "7136384ded4a",
-"t": "",
-"title": "Denmark Steps Up Life Science Funding to Keep Pace with China",
-"url": "https://www.bloomberg.com/news/articles/2026-11-30/denmark-steps-up-life-science-funding-to-keep-pace-with-china",
-"pub": "2026-11-30T12:39:14+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-30T13:18:08+00:00"
-},
-{
-"id": "6ca9828520d0",
-"t": "",
-"title": "Tech, Media & Telecom Roundup: Market Talk",
-"url": "https://www.wsj.com/business/tech-media-telecom-roundup-market-talk-19f6bd7e",
-"pub": "2026-11-30T12:38:00+00:00",
-"src": "WSJ",
-"kind": "market",
-"seen": "2026-11-30T12:45:11+00:00"
-},
-{
-"id": "86c2ea23dbee",
-"t": "",
-"title": "Financial Services Roundup: Market Talk",
-"url": "https://www.wsj.com/business/financial-services-roundup-market-talk-801854e9",
-"pub": "2026-11-30T12:34:00+00:00",
-"src": "WSJ",
-"kind": "market",
-"seen": "2026-11-30T12:45:11+00:00"
-},
-{
-"id": "814b92fa0c46",
-"t": "",
-"title": "UK year-ahead inflation expectations rise to 4.3% in November from 4.2% in October; long-term expectations rise to 4.2% from 4.0% - Citi/YouGov",
-"url": "https://www.financialjuice.com/News/9872710/UK-year-ahead-inflation-expectations-rise-to-43-in-November-from-42-in-October-long-term-expectations-rise-to-42-from-40---CitiYouGov.aspx?xy=rss",
-"pub": "2026-11-30T12:28:31+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T12:45:11+00:00"
-},
-{
-"id": "3f63f0f261dd",
-"t": "",
-"title": "UK's PM Spokesman Wells: UK chancellor to urge households to check energy tariffs.",
-"url": "https://www.financialjuice.com/News/9872691/UKs-PM-Spokesman-Wells-UK-chancellor-to-urge-households-to-check-energy-tariffs.aspx?xy=rss",
-"pub": "2026-11-30T12:11:52+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T12:15:02+00:00"
-},
-{
-"id": "5ef9621cf152",
-"t": "",
-"title": "Cobre y dólar motivaría bajas en bonos en pesos chilenos",
-"url": "https://www.bloomberg.com/news/articles/2026-11-30/cobre-y-dolar-motivaria-bajas-en-bonos-en-pesos-chilenos",
-"pub": "2026-11-30T12:11:36+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-30T12:15:02+00:00"
-},
-{
-"id": "aa5d7b1a6d31",
-"t": "",
-"title": "Fitch: Now expects one further 25bp rate hike by Bank of England before a return to rate cuts as soon as late 2027.",
-"url": "https://www.financialjuice.com/News/9872690/Fitch-Now-expects-one-further-25bp-rate-hike-by-Bank-of-England-before-a-return-to-rate-cuts-as-soon-as-late-2027.aspx?xy=rss",
-"pub": "2026-11-30T12:11:36+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T12:15:02+00:00"
-},
-{
-"id": "e29d84b15c31",
-"t": "",
-"title": "Dollar Rises as Tech Stocks Recover, Markets Bet on December Fed Rate Rise",
-"url": "https://www.wsj.com/finance/currencies/u-s-dollar-seen-supported-unless-jobs-data-cools-df5e421d",
-"pub": "2026-11-30T12:11:00+00:00",
-"src": "WSJ",
-"kind": "market",
-"seen": "2026-11-30T13:55:05+00:00"
-},
-{
-"id": "79dd1be8b8b3",
-"t": "",
-"title": "Trafigura Traders Set for Windfall Payout as Shares Rise by 242%",
-"url": "https://www.bloomberg.com/news/articles/2026-11-30/trafigura-traders-set-for-windfall-payout-as-shares-rise-by-242",
-"pub": "2026-11-30T12:10:00+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-30T12:25:56+00:00"
-},
-{
-"id": "300ec2528f3c",
-"t": "",
-"title": "Fitch Ratings: UK consumers face squeeze as inflation and interest rates rise.",
-"url": "https://www.financialjuice.com/News/9872689/Fitch-Ratings-UK-consumers-face-squeeze-as-inflation-and-interest-rates-rise.aspx?xy=rss",
-"pub": "2026-11-30T12:08:30+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T12:15:02+00:00"
-},
-{
-"id": "c6177af088eb",
-"t": "",
-"title": "Malaysia holds exhibition of artworks recovered in 1MDB scandal investigation - Reuters",
-"url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPbFB6d3RkVllVVHBielBiMmQwQkNJWGF2dUpGa1VZRkRSVVhWYVJPMS12UDY4U0dQTEJUOHdtZkNYaGxZbkQ5TVpWeHFLYlkxSmZKaWdQUGx1VTRmNlZZeElmQkE4N21VWnpXaGxYZXhSQmNncnRFWWhUTkxrTmdDLXRiNjBINTJvQk5LX1VZYmFUVWZLcy1sT0ZOSHJJNzQyR3U4c01YT1BWZkVuYmJOekxRTnd0ZEFTaVZITw?oc=5",
-"pub": "2026-11-30T12:05:16+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-11-30T23:41:41+00:00"
-},
-{
-"id": "db8affd02686",
-"t": "",
-"title": "Iraq considers suspending OPEC membership.",
-"url": "https://www.financialjuice.com/News/9872688/Iraq-considers-suspending-OPEC-membership.aspx?xy=rss",
-"pub": "2026-11-30T12:02:55+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T12:15:02+00:00"
-},
-{
-"id": "9fb571f2f508",
-"t": "",
-"title": "BYD Slashes Prices Nearly 40% in Germany on Europe Sales Push",
-"url": "https://www.bloomberg.com/news/articles/2026-11-30/byd-slashes-prices-nearly-40-in-germany-on-europe-sales-push",
-"pub": "2026-11-30T12:02:34+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-30T12:15:02+00:00"
-},
-{
-"id": "f18de3e6980b",
-"t": "",
-"title": "Bond Investors Stick With Spain After Conservative Election Win",
-"url": "https://www.bloomberg.com/news/articles/2026-11-30/bond-investors-stick-with-spain-after-conservative-election-win",
-"pub": "2026-11-30T12:02:34+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-30T12:25:56+00:00"
-},
-{
-"id": "65177c24c294",
-"t": "",
-"title": "Corsair & NVIDIA report pact to deliver enterprise XR & AI.",
-"url": "https://www.financialjuice.com/News/9872668/Corsair--NVIDIA-report-pact-to-deliver-enterprise-XR--AI.aspx?xy=rss",
-"pub": "2026-11-30T12:00:31+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-11-30T12:15:02+00:00"
-},
-{
-"id": "8f1c5c33be91",
-"t": "",
-"title": "Trump’s new tariffs",
-"url": "https://www.bloomberg.com/news/newsletters/2026-11-30/trump-s-new-tariffs",
-"pub": "2026-11-30T12:00:01+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-30T12:15:02+00:00"
-},
-{
-"id": "d7c543699271",
-"t": "",
-"title": "Canada’s Kepler Raises $430 Million to Build Out Satellite Infrastructure",
-"url": "https://www.bloomberg.com/news/articles/2026-11-30/canada-s-kepler-raises-430-million-to-build-out-satellite-infrastructure",
-"pub": "2026-11-30T12:00:00+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-30T13:18:08+00:00"
-},
-{
-"id": "e793c9f00162",
-"t": "",
-"title": "Ormat to Buy California Geothermal Projects for $340 Million",
-"url": "https://www.bloomberg.com/news/articles/2026-11-30/ormat-to-buy-california-geothermal-projects-for-340-million",
-"pub": "2026-11-30T12:00:00+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-11-30T15:14:43+00:00"
 }
 ]
 }
