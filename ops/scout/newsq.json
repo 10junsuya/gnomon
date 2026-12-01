@@ -1,21 +1,41 @@
 {
-"updated_kst": "2026-12-01 11:59",
-"rot": 70,
+"updated_kst": "2026-12-01 12:14",
+"rot": 130,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
-"Yahoo Finance": "119종목 확인 · 실패 1",
+"Yahoo Finance": "120종목 확인 · 실패 0",
 "GlobeNewswire": "실패 HTTPError",
 "PR Newswire": "0건",
 "Business Wire": "0건",
 "CNBC": "63건",
 "Bloomberg": "40건",
 "WSJ": "61건",
-"Reuters": "89건",
+"Reuters": "50건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "f5d122d85c72",
+"t": "MRK",
+"title": "Summit Therapeutics (SMMT) is Suddenly Making Investors Rich",
+"url": "https://finance.yahoo.com/markets/stocks/articles/summit-therapeutics-smmt-suddenly-making-025709086.html",
+"pub": "2026-12-01T02:57:09+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T03:14:05+00:00"
+},
+{
+"id": "e50481fd412e",
+"t": "MRK",
+"title": "Akeso shares surge to nearly 7-week high after positive lung cancer trial data",
+"url": "https://finance.yahoo.com/healthcare/articles/akeso-shares-surge-nearly-7-025134773.html",
+"pub": "2026-12-01T02:51:34+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T03:14:05+00:00"
+},
 {
 "id": "a14cf1bedd95",
 "t": "SPCX",
@@ -25,6 +45,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-01T02:59:49+00:00"
+},
+{
+"id": "785d21925c68",
+"t": "COST",
+"title": "Michael Burry Just Warned That the Market’s ‘Generals’ Fall Last and Counts Costco Among Them. A 68-Year-Old Widow With 1,000 Shares Gets $30,000 on Friday, and Costco Fell 49% After the 2007 Market Peak",
+"url": "https://247wallst.com/investing/2026/11/30/michael-burry-just-warned-that-the-markets-generals-fall-last-and-counts-costco-among-them-a-68-year-old-widow-with-1000-shares-gets-30000-on-friday-and-costco-fell-49-after-the-2007-market/",
+"pub": "2026-12-01T02:47:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T03:14:05+00:00"
 },
 {
 "id": "b6fc64e078d9",
@@ -87,6 +117,16 @@
 "seen": "2026-12-01T02:43:49+00:00"
 },
 {
+"id": "affdafa1617d",
+"t": "TER",
+"title": "Teradyne Sees Record Backlog as AI Demand Fuels Growth Into 2027",
+"url": "https://www.marketbeat.com/instant-alerts/event-teradyne-sees-record-backlog-as-ai-demand-fuels-growth-into-2027-2026-11-30/",
+"pub": "2026-12-01T02:12:06+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T03:14:05+00:00"
+},
+{
 "id": "89b70f2203ce",
 "t": "NVDA",
 "title": "3 Software Stocks Riding AI Demand Beyond Nvidia Stock",
@@ -95,6 +135,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-01T02:43:49+00:00"
+},
+{
+"id": "a529b6131c30",
+"t": "V",
+"title": "What Does Visa (V) 90% Jump In AI Cyberattacks Mean For Merchants?",
+"url": "https://finance.yahoo.com/technology/ai/articles/does-visa-v-90-jump-020841702.html",
+"pub": "2026-12-01T02:08:41+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-01T03:14:05+00:00"
 },
 {
 "id": "e4e5a9696451",
@@ -7968,56 +8018,6 @@
 "t": "AMZN",
 "title": "Cohesity Data Protection Technology Helps Extend AWS Backup to On-Premises and Self-Managed Workloads",
 "url": "https://finance.yahoo.com/technology/ai/articles/cohesity-data-protection-technology-helps-140000203.html",
-"pub": "2026-11-30T14:00:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:16:24+00:00"
-},
-{
-"id": "cf4b33c424bf",
-"t": "MSFT",
-"title": "TierPoint Earns Azure Expert MSP Designation, Expands Azure Managed Services",
-"url": "https://finance.yahoo.com/technology/articles/tierpoint-earns-azure-expert-msp-140000717.html",
-"pub": "2026-11-30T14:00:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:16:24+00:00"
-},
-{
-"id": "2637a3162d90",
-"t": "MSFT",
-"title": "Check Point Launches Cloud Firewall as a Service to Help Enterprises Scale Network Security Across Public Clouds",
-"url": "https://finance.yahoo.com/technology/ai/articles/check-point-launches-cloud-firewall-140000089.html",
-"pub": "2026-11-30T14:00:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:16:24+00:00"
-},
-{
-"id": "f2f783e0ad49",
-"t": "INTC",
-"title": "HPE Introduces Mission-critical Systems With Analytics and Enhanced Data Protection",
-"url": "https://finance.yahoo.com/technology/articles/hpe-introduces-mission-critical-systems-140000142.html",
-"pub": "2026-11-30T14:00:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:16:24+00:00"
-},
-{
-"id": "de834697009f",
-"t": "IBM",
-"title": "Choreo Labs Launches Choreo Cloud To Govern Agents and Every System They Touch",
-"url": "https://finance.yahoo.com/technology/ai/articles/choreo-labs-launches-choreo-cloud-140000643.html",
-"pub": "2026-11-30T14:00:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-11-30T14:16:24+00:00"
-},
-{
-"id": "85d0a5486c05",
-"t": "GS",
-"title": "Houlihan Lokey to Present at the Goldman Sachs 2026 U.S. Financial Services Conference",
-"url": "https://finance.yahoo.com/markets/stocks/articles/houlihan-lokey-present-goldman-sachs-140000817.html",
 "pub": "2026-11-30T14:00:00+00:00",
 "src": "Yahoo Finance",
 "kind": "news",
