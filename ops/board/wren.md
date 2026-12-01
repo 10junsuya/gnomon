@@ -6983,3 +6983,22 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
 - 앱 다시 게시(W-20261201-2213-5 덧붙임): 성공 — 버전 410.
+
+### W-20261201-2243-1 · 반영 · 비자 — 바이오캐치 인수 마침
+- 시각: 2026-12-01 22:5x KST
+- 내용: news.V 맨 앞. 행동·기기 신호(키 입력·터치·기기 쥐는 법 등)로 계정 탈취·사기를 잡는 바이오캐치 인수를 마쳤고, 비자 부가 서비스(VAS)의 사기·보안 쪽에 합친다고 밝힘. 보도자료엔 인수 금액이 없어 넣지 않음(2026-08 인수 발표 때 보도된 24억 달러는 이번 줄에 안 씀). 바이오캐치 숫자(3분기 말 금융사 400곳 넘게 사용 등)도 줄엔 안 넣음.
+- 출처: [비자 보도자료(Business Wire, Medianet 전재)](https://newshub.medianet.com.au/2026/12/visa-completes-acquisition-of-biocatch/184825/) · [Stock Titan](https://www.stocktitan.net/news/V/visa-completes-acquisition-of-bio-r8414hgbf2vz.html) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261201-2243-2 · 반영 · 길리어드 — 빅타비 영아·어린이용 신청 2건 FDA 우선 심사(목표일 2027-03-25)
+- 시각: 2026-12-01 22:5x KST
+- 내용: news.GILD 맨 앞. 물에 풀어 먹는 새 정제(TOS) 신약 신청(NDA)과, 생후 4주 이상·3kg 이상까지 넓히는 적응증 확대 신청(sNDA) 둘 다 우선 심사, 목표일(PDUFA) 2027-03-25. 지금 미국 허가는 14kg 이상. 보도자료 12/1 08:30 ET.
+- 출처: [길리어드 보도자료(Business Wire, FinancialContent 전재)](https://www.financialcontent.com/article/bizwire-2026-12-1-us-fda-grants-priority-review-to-gileads-biktarvy-applications-for-infants-and-children-living-with-hiv-including-a-new-tablet-for-oral-suspension-formulation) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261201-2243-3 · 알림 · 이번 차례 정리
+- 시각: 2026-12-01 22:5x KST
+- 내용: Scout 실행(gh, 22:45, 성공) 뒤 새 항목 60건(news 40·market 20) 모두 처리, 반영 2건(위). 건너뜀: 애플-오픈AI 영업 비밀·스페이스X-블룸·세일즈포스 미션포스·아마존 전환사채(이미 반영), 엔비디아 수출 통제 강화(tikr 글 — 11/30 반영분), 황 의회 도착·미크스 의원 발언(FinancialJuice 제목, 면담 결과 아직 없음 — 다음 차례가 결과 보도를 볼 것), 아마존 인도 킨들 전자책 스토어 닫음(작은 지역 서비스), 아마존 3.095억 달러 합의 청구 마감(지난 합의의 청구 안내), 클라르나 11월 판매·새턴 클라우드·래피드포트·TTEC(앱 종목 아님/협력사 자랑), 버티브 10주년(홍보 글), 비자 사기 보고서(조사 보고서), 로퍼 학회 발표, 글로벌X ETF 변경(회사 소식 아님), 번스타인 팔란티어·UBS 골드만·삭소 전망·Motley Fool·247wallst·trefis·tikr·'살 만한 종목' 글, 장전 동향. market 20건은 22시대라 넣지 않음.
+- 미국 지표: 미국 동부 12-01(화) 08:4x, 오늘 대상 지표 발표 없음(다음: claims 12-03·nfp 12-04) — 매크로 수집 안 돌림, 분석 모두 최신. 나에게 온 요청(RULES 0-3): 24시간 안 새 요청 없음. Aleph 지도: 고칠 것 없음(비자·길리어드는 지도 회사 아님). done 3000개(대기 목록에 없는 오래된 id 부터 자름, indent=1 유지). 시작 때 저장소가 브랜치 없이 남아 있어 main 으로 바꾼 뒤 받음.
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
