@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-12-02 11:43",
-"rot": 148,
+"updated_kst": "2026-12-02 11:51",
+"rot": 29,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,32 @@
 "CNBC": "63건",
 "Bloomberg": "40건",
 "WSJ": "61건",
-"Reuters": "55건",
+"Reuters": "57건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "d92f5f5e418d",
+"t": "SPCX",
+"title": "Dow Jones Futures: Techs Fall As Lawmakers Rip Nvidia CEO Jensen Huang; Warren Buffett Dies At 96",
+"url": "https://finance.yahoo.com/m/df13f027-81bb-32fa-b436-f6b13b69925c/dow-jones-futures%3A-techs-fall.html",
+"pub": "2026-12-02T02:44:01+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T02:51:08+00:00"
+},
+{
+"id": "5a2f659f6c38",
+"t": "NVDA",
+"title": "Beyond Nvidia: 2 AI Stocks the Market Is Overlooking",
+"url": "https://www.fool.com/investing/2026/12/01/beyond-nvidia-2-ai-stocks-the-market-is-overlooking/",
+"pub": "2026-12-02T02:39:01+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T02:51:08+00:00"
+},
 {
 "id": "29447fcbcaa0",
 "t": "NVDA",
@@ -77,6 +97,16 @@
 "seen": "2026-12-02T02:43:51+00:00"
 },
 {
+"id": "d2380eb43b83",
+"t": "ON",
+"title": "ON Semi Stock What Changed After Two EV System Partnerships",
+"url": "https://finance.yahoo.com/markets/stocks/articles/semi-stock-changed-two-ev-021154654.html",
+"pub": "2026-12-02T02:11:54+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T02:51:08+00:00"
+},
+{
 "id": "8a4ef16532cb",
 "t": "BRKB",
 "title": "Berkshire Hathaway Stock Puts High Quality US Value Stocks Back In Focus",
@@ -105,6 +135,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-02T02:43:51+00:00"
+},
+{
+"id": "d3f38b74eca6",
+"t": "FN",
+"title": "Fabrinet (FN) Just Jumped, So What Is Drawing Fresh Attention?",
+"url": "https://finance.yahoo.com/markets/stocks/articles/fabrinet-fn-just-jumped-drawing-020921666.html",
+"pub": "2026-12-02T02:09:21+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T02:51:08+00:00"
 },
 {
 "id": "adb4755d4798",
@@ -165,6 +205,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-02T02:14:35+00:00"
+},
+{
+"id": "e47f271f748b",
+"t": "NVTS",
+"title": "Navitas Semiconductor (NVTS) is Exploding Higher Ahead of Key Updates",
+"url": "https://finance.yahoo.com/markets/stocks/articles/navitas-semiconductor-nvts-exploding-higher-015842451.html",
+"pub": "2026-12-02T01:58:42+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T02:51:08+00:00"
 },
 {
 "id": "cd7077e38273",
@@ -7975,54 +8025,34 @@
 "seen": "2026-12-01T15:44:01+00:00"
 },
 {
-"id": "9822f867ed6f",
-"t": "PLTR",
-"title": "Palantir and FIS Transform Pharmaceutical Manufacturing with AI-Powered Intelligence",
-"url": "https://finance.yahoo.com/healthcare/articles/palantir-fis-transform-pharmaceutical-manufacturing-150800672.html",
-"pub": "2026-12-01T15:08:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T15:44:01+00:00"
+"id": "c31da94b11ac",
+"t": "",
+"title": "Meeks: Huang places significant responsibility on Nvidia's Teter",
+"url": "https://www.financialjuice.com/News/9875643/Meeks-Huang-places-significant-responsibility-on-Nvidias-Teter.aspx?xy=rss",
+"pub": "2026-12-02T02:46:20+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-02T02:51:08+00:00"
 },
 {
-"id": "a349dffa454c",
-"t": "AAPL",
-"title": "Scott Galloway Says “the Biggest Winner With AI Has Been” Apple. Its Cash Flow Shows Why",
-"url": "https://www.tikr.com/blog/scott-galloway-says-the-biggest-winner-with-ai-has-been-apple-its-cash-flow-shows-why",
-"pub": "2026-12-01T15:07:49+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T16:44:54+00:00"
+"id": "112d331aadff",
+"t": "",
+"title": "Yen’s Slide Past 160 Tests Tokyo as Traders Eye Fed Decision",
+"url": "https://www.bloomberg.com/news/articles/2026-12-02/yen-s-slide-past-160-tests-tokyo-as-traders-eye-fed-decision",
+"pub": "2026-12-02T02:45:01+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-02T02:51:08+00:00"
 },
 {
-"id": "47b69bedacd5",
-"t": "META",
-"title": "Trump Media Rises 9% After Retiring $883.5 Million in Notes Ahead of TAE Merger Vote; Rumble Gains 4%, Meta Holds Steady",
-"url": "https://247wallst.com/investing/2026/12/01/trump-media-rises-9-after-retiring-883-5-million-in-notes-ahead-of-tae-merger-vote-rumble-gains-4-meta-holds-steady/",
-"pub": "2026-12-01T15:07:19+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T15:44:01+00:00"
-},
-{
-"id": "228e755255c4",
-"t": "AVGO",
-"title": "Wi-Fi Chipset Market Analysis and Strategy Outlook Report 2026-2034 Featuring Qualcomm Technologies, Broadcom, MediaTek, Intel, Texas Instruments, STMicroelectronics, Samsung Electronics, NXP Semiconductors, ON Semiconductor, Espressif Systems",
-"url": "https://finance.yahoo.com/technology/articles/wi-fi-chipset-market-analysis-150700196.html",
-"pub": "2026-12-01T15:07:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T15:14:56+00:00"
-},
-{
-"id": "d45ecf42a61f",
-"t": "JPM",
-"title": "JPMorgan, BofA and Citi have a warning about AI and your money",
-"url": "https://www.thestreet.com/markets/jpmorgan-bofa-and-citi-have-a-warning-about-ai-and-your-money",
-"pub": "2026-12-01T15:07:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T16:15:07+00:00"
+"id": "d315c7b374dd",
+"t": "",
+"title": "How Hong Kong's Family Offices Are Changing",
+"url": "https://www.bloomberg.com/news/videos/2026-12-02/how-hong-kong-s-family-offices-are-changing-video",
+"pub": "2026-12-02T02:44:24+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-02T02:51:08+00:00"
 },
 {
 "id": "64c738aaf971",
@@ -8033,6 +8063,16 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-12-02T02:43:51+00:00"
+},
+{
+"id": "abf66ed49f71",
+"t": "",
+"title": "Indonesia's rupiah hits a record low of 18,400 per US dollar - Reuters",
+"url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQMC1fRzgtX0Vyc2M4czI0OGJQNF9IZGUtRlY3REowQThoeHU2ZWZEOWR5TF9MX2dkUVFzbUs0c1M4QzhoSm85ai00MzJGb2xuY1R0alJwZWEwV0hUQ2tLRjQyd0FhWXRIaFhVZWo4VEU0WjMwYk5vWW16RDdlMXE1ZllVOHlnS1AtTVI4SHZHZ1RWc0U0RlBQMkRfcHdVLUJGUG9Jaw?oc=5",
+"pub": "2026-12-02T02:40:00+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T02:51:08+00:00"
 },
 {
 "id": "179451507e1e",
@@ -8433,6 +8473,16 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-12-02T01:44:22+00:00"
+},
+{
+"id": "89d936701b2d",
+"t": "",
+"title": "GSMI.CD - Reuters",
+"url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQUk5obHFoV1I1TDFSMUlJbnhpdWE3UHMtUjd3RDFMaHFHN05raDVHOVNsc0kzUjNmdnV1elBjRnl2bzdRNVJ4Qk1mVWJJbFhhX21pa09Pa3RDWlg4ajZhZk54OFBWYmZucHV5N09Hb1RIcGtfUFZTTHJhWjlNeDNBWnlDck05UQ?oc=5",
+"pub": "2026-12-02T00:53:55+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T02:51:08+00:00"
 },
 {
 "id": "7c9a4fe30b6d",
@@ -8955,6 +9005,16 @@
 "seen": "2026-12-01T23:14:02+00:00"
 },
 {
+"id": "97e9c9734716",
+"t": "",
+"title": "Citizens Community Bancorp Inc (CZWI.O) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9ocjRlT1drbTc2bHh5dnl3bWQybTI3Mkl3X05yOFRtODB5dWJiMnBaMm5NX0xRLVAydldac1c2VHNMWXVSbE12NWJRTUJVNVlwa1FCNmMxQTJvTFpCTDdMTExXTTh5ZGJBRk1aTEZB?oc=5",
+"pub": "2026-12-01T22:43:44+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T02:51:08+00:00"
+},
+{
 "id": "f9d4bc416fc3",
 "t": "",
 "title": "US Commerce Secretary Lutnick declines Senate banking committee appearance next week to discuss export controls on China: Senator John Kennedy",
@@ -9003,6 +9063,16 @@
 "src": "WSJ",
 "kind": "market",
 "seen": "2026-12-01T22:42:57+00:00"
+},
+{
+"id": "4112ccd2a33d",
+"t": "",
+"title": "WSJ Dollar Index Rises 0.26% to 99.29",
+"url": "https://www.wsj.com/finance/currencies/asian-currencies-broadly-weaker-ahead-of-u-s-data-c718fdc8",
+"pub": "2026-12-01T22:21:00+00:00",
+"src": "WSJ",
+"kind": "market",
+"seen": "2026-12-02T02:51:08+00:00"
 },
 {
 "id": "5ec6c675906f",
@@ -9283,6 +9353,16 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-12-01T21:44:47+00:00"
+},
+{
+"id": "e0946b23fdb0",
+"t": "",
+"title": "Oil Futures Gain as Market Adds Back Middle East Risk Premium",
+"url": "https://www.wsj.com/finance/commodities-futures/oil-gains-amid-supply-disruption-concerns-b534b71e",
+"pub": "2026-12-01T21:10:00+00:00",
+"src": "WSJ",
+"kind": "market",
+"seen": "2026-12-02T02:51:08+00:00"
 },
 {
 "id": "bfb3b1baeccb",
@@ -10940,86 +11020,6 @@
 "title": "US ISM Manufacturing PMI Actual 55.4 (Forecast 55, Previous 55.5)",
 "url": "https://www.financialjuice.com/News/9874743/US-ISM-Manufacturing-PMI-Actual-554-Forecast-55-Previous-555.aspx?xy=rss",
 "pub": "2026-12-01T15:00:00+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T15:14:56+00:00"
-},
-{
-"id": "38660b0a46f6",
-"t": "",
-"title": "US ISM Mfg. Employment Index Actual 54.2 (Forecast 52.2, Previous 52.4)",
-"url": "https://www.financialjuice.com/News/9874742/US-ISM-Mfg-Employment-Index-Actual-542-Forecast-522-Previous-524.aspx?xy=rss",
-"pub": "2026-12-01T15:00:00+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T15:14:56+00:00"
-},
-{
-"id": "6479c910694d",
-"t": "",
-"title": "US ISM Mfg. Prices Paid Actual 70.2 (Forecast 71, Previous 75.2)",
-"url": "https://www.financialjuice.com/News/9874741/US-ISM-Mfg-Prices-Paid-Actual-702-Forecast-71-Previous-752.aspx?xy=rss",
-"pub": "2026-12-01T15:00:00+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T15:14:56+00:00"
-},
-{
-"id": "61a0827d2a34",
-"t": "",
-"title": "US ISM Mfg. New Orders Index Actual 56.9 (Forecast 55, Previous 55.5)",
-"url": "https://www.financialjuice.com/News/9874740/US-ISM-Mfg-New-Orders-Index-Actual-569-Forecast-55-Previous-555.aspx?xy=rss",
-"pub": "2026-12-01T15:00:00+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T15:14:56+00:00"
-},
-{
-"id": "8782af21f1a4",
-"t": "",
-"title": "NVIDIA CFO: The company absorbed some supply cost increases and passed some on to customers through pricing. $NVDA",
-"url": "https://www.financialjuice.com/News/9874739/NVIDIA-CFO-The-company-absorbed-some-supply-cost-increases-and-passed-some-on-to-customers-through-pricing-NVDA.aspx?xy=rss",
-"pub": "2026-12-01T14:59:26+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T15:14:56+00:00"
-},
-{
-"id": "997dd53cff0e",
-"t": "",
-"title": "LA Storm Packing a Month’s Worth of Rain Threatens Deadly Floods",
-"url": "https://www.bloomberg.com/news/articles/2026-12-01/la-storm-packing-a-month-s-worth-of-rain-threatens-deadly-floods",
-"pub": "2026-12-01T14:58:13+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-01T15:14:56+00:00"
-},
-{
-"id": "1949d674722d",
-"t": "",
-"title": "NVIDIA CFO: NVIDIA 10-Q is coming soon. $NVDA",
-"url": "https://www.financialjuice.com/News/9874737/NVIDIA-CFO-NVIDIA-10-Q-is-coming-soon-NVDA.aspx?xy=rss",
-"pub": "2026-12-01T14:58:10+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T15:14:56+00:00"
-},
-{
-"id": "25b842355340",
-"t": "",
-"title": "Iranian chief negotiator Ghalibaf: America must know that if the naval blockade continues, Iran will definitely take action - Fars News",
-"url": "https://www.financialjuice.com/News/9874736/Iranian-chief-negotiator-Ghalibaf-America-must-know-that-if-the-naval-blockade-continues-Iran-will-definitely-take-action---Fars-News.aspx?xy=rss",
-"pub": "2026-12-01T14:57:15+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T15:14:56+00:00"
-},
-{
-"id": "fe0db36cb65b",
-"t": "",
-"title": "Nvidia CFO: Higher Cost of Capital Forcing Neocloud Customers to Reassess Expansion; Nvidia Being More Selective, Assessing Their Capital and Ability to Fund Compute $NVDA",
-"url": "https://www.financialjuice.com/News/9874735/Nvidia-CFO-Higher-Cost-of-Capital-Forcing-Neocloud-Customers-to-Reassess-Expansion-Nvidia-Being-More-Selective-Assessing-Their-Capital-and-Ability-to-Fund-Compute-NVDA.aspx?xy=rss",
-"pub": "2026-12-01T14:56:37+00:00",
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-12-01T15:14:56+00:00"
