@@ -1,16 +1,16 @@
 {
-"updated_kst": "2026-12-02 13:44",
-"rot": 90,
+"updated_kst": "2026-12-02 13:55",
+"rot": 150,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
-"Yahoo Finance": "120종목 확인 · 실패 0",
+"Yahoo Finance": "119종목 확인 · 실패 1",
 "GlobeNewswire": "실패 HTTPError",
 "PR Newswire": "0건",
 "Business Wire": "0건",
 "CNBC": "63건",
 "Bloomberg": "40건",
 "WSJ": "61건",
-"Reuters": "69건",
+"Reuters": "57건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
@@ -25,6 +25,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-02T04:44:19+00:00"
+},
+{
+"id": "885d56efabfd",
+"t": "VRTX",
+"title": "Vertex Pharmaceuticals (VRTX) Fell On An FDA Delay, Is It Still 12% Below Fair Value?",
+"url": "https://finance.yahoo.com/healthcare/articles/vertex-pharmaceuticals-vrtx-fell-fda-043331459.html",
+"pub": "2026-12-02T04:33:31+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T04:55:13+00:00"
 },
 {
 "id": "dd0f6421680d",
@@ -47,6 +57,46 @@
 "seen": "2026-12-02T04:44:19+00:00"
 },
 {
+"id": "ba08ff82e44c",
+"t": "ON",
+"title": "ON Semiconductor (ON) Stock Looks Rich Based On Cash Flow",
+"url": "https://finance.yahoo.com/markets/stocks/articles/semiconductor-stock-looks-rich-based-043032340.html",
+"pub": "2026-12-02T04:30:32+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T04:55:13+00:00"
+},
+{
+"id": "2349d9ee848a",
+"t": "BRKB",
+"title": "My Favorite Lessons from Warren Buffett -- In Investing and Life",
+"url": "https://www.fool.com/investing/2026/12/01/my-favorite-lessons-from-warren-buffett-in-investing-and-life/",
+"pub": "2026-12-02T04:29:38+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T04:55:13+00:00"
+},
+{
+"id": "0215f8a8ebd5",
+"t": "GS",
+"title": "Morgan Stanley Stock And 2 Big US Banks Facing A New Stress Test",
+"url": "https://finance.yahoo.com/markets/stocks/articles/morgan-stanley-stock-2-big-042740545.html",
+"pub": "2026-12-02T04:27:40+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T04:55:13+00:00"
+},
+{
+"id": "4d48d477c74b",
+"t": "PLTR",
+"title": "Palantir Technologies (PLTR) Signs First Multi Year AI Deal In Pharmaceutical Manufacturing",
+"url": "https://finance.yahoo.com/technology/ai/articles/palantir-technologies-pltr-signs-first-042623418.html",
+"pub": "2026-12-02T04:26:23+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T04:55:13+00:00"
+},
+{
 "id": "ba816ee9e521",
 "t": "NVDA",
 "title": "‘A Corporate Matter’: Marco Rubio Says He Had ‘Nothing to Do’ With Jensen Huang’s Return as Crypto Bettors Wager on Nvidia CEO’s Exit",
@@ -57,6 +107,26 @@
 "seen": "2026-12-02T04:44:19+00:00"
 },
 {
+"id": "5893de4edb9f",
+"t": "BRKB",
+"title": "Warren Buffett Bought His First Stock at 11 and Never Left His $31,500 Omaha House. He Died Worth About $160 Billion, With 99% of It Pledged to Charity",
+"url": "https://247wallst.com/investing/2026/12/01/warren-buffett-bought-his-first-stock-at-11-and-never-left-his-31500-omaha-house-he-died-worth-about-160-billion-with-99-of-it-pledged-to-charity/",
+"pub": "2026-12-02T04:23:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T04:55:13+00:00"
+},
+{
+"id": "ab5cd75e0d02",
+"t": "CSCO",
+"title": "Cisco Systems Sees AI Fueling Optics Growth as Hyperscaler Demand Ramps Up",
+"url": "https://www.marketbeat.com/instant-alerts/event-cisco-systems-sees-ai-fueling-optics-growth-as-hyperscaler-demand-ramps-up-2026-12-01/",
+"pub": "2026-12-02T04:12:09+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T04:55:13+00:00"
+},
+{
 "id": "5940bc795021",
 "t": "NVDA",
 "title": "Bank of America sends a strong signal to Nvidia stock investors",
@@ -65,6 +135,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-02T04:14:37+00:00"
+},
+{
+"id": "c97767b017cd",
+"t": "BRKB",
+"title": "Berkshire Hathaway (BRK-B) Keeps Cash Deployment in Focus",
+"url": "https://finance.yahoo.com/markets/stocks/articles/berkshire-hathaway-brk-b-keeps-040357619.html",
+"pub": "2026-12-02T04:03:47+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T04:55:13+00:00"
 },
 {
 "id": "4a7427634b93",
@@ -95,6 +175,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-02T04:14:37+00:00"
+},
+{
+"id": "cb2fc41aa6e1",
+"t": "CME",
+"title": "Glassnode Highlights 4 Bitcoin Bottom Signals After a Shallow Drop: Is This Capitulation?",
+"url": "https://beincrypto.com/bitcoin-bottom-signals-shallow-drop-capitulation/",
+"pub": "2026-12-02T04:00:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T04:55:13+00:00"
 },
 {
 "id": "68581cd6aea7",
@@ -2067,6 +2157,16 @@
 "seen": "2026-12-01T22:13:59+00:00"
 },
 {
+"id": "df7b8c96101f",
+"t": "SPCX",
+"title": "Stock Market Today: Dow Up, Nvidia Pops As Jensen Huang Says This; AI Play Offers Entry",
+"url": "https://finance.yahoo.com/m/f2e0a298-4338-38d4-9367-cf8d288fe159/stock-market-today%3A-dow-up%2C.html",
+"pub": "2026-12-01T21:57:09+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T04:55:13+00:00"
+},
+{
 "id": "c9313d18d437",
 "t": "GOOGL",
 "title": "The Best 3 Tech Stocks to Buy for 2027",
@@ -2285,6 +2385,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-01T21:44:47+00:00"
+},
+{
+"id": "77c3fc42be75",
+"t": "BABA",
+"title": "A $13.3 Billion Red Flag for Nvidia Stock",
+"url": "https://www.barchart.com/story/news/9087773/a-13-3-billion-red-flag-for-nvidia-stock",
+"pub": "2026-12-01T21:43:05+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T04:55:13+00:00"
 },
 {
 "id": "e4055cf3650d",
@@ -7914,114 +8024,44 @@
 "seen": "2026-12-01T17:14:06+00:00"
 },
 {
-"id": "d3ee49f0375b",
-"t": "HONA",
-"title": "George Soros, Seth Klarman and 2 Other Famous Investors Own Honeywell Aerospace. Here’s Who Bought and Sold Recently",
-"url": "https://www.tikr.com/blog/george-soros-seth-klarman-and-2-other-famous-investors-own-honeywell-aerospace-heres-who-bought-and-sold-recently",
-"pub": "2026-12-01T15:45:50+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T17:14:06+00:00"
+"id": "712a73989b5f",
+"t": "",
+"title": "Japan top economic panel member Nagahama: risk of Japan returning to deflation is quite low",
+"url": "https://www.financialjuice.com/News/9875720/Japan-top-economic-panel-member-Nagahama-risk-of-Japan-returning-to-deflation-is-quite-low.aspx?xy=rss",
+"pub": "2026-12-02T04:52:09+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-02T04:55:13+00:00"
 },
 {
-"id": "4a06d8fe467d",
-"t": "MU",
-"title": "Samsung and SK Hynix Are Sold Out Too: Here’s Why I Can’t Stop Buying Micron",
-"url": "https://247wallst.com/investing/2026/12/01/samsung-and-sk-hynix-are-sold-out-too-heres-why-i-cant-stop-buying-micron/",
-"pub": "2026-12-01T15:45:38+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T16:15:07+00:00"
+"id": "3f7e038c345e",
+"t": "",
+"title": "Japan government may review joint statement with BoJ pledging to fight deflation: top economic panel member Nagahama",
+"url": "https://www.financialjuice.com/News/9875719/Japan-government-may-review-joint-statement-with-BoJ-pledging-to-fight-deflation-top-economic-panel-member-Nagahama.aspx?xy=rss",
+"pub": "2026-12-02T04:52:08+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-02T04:55:13+00:00"
 },
 {
-"id": "851c0b139c3e",
-"t": "NVDA",
-"title": "Why Palantir Stock Just Popped",
-"url": "https://www.fool.com/investing/2026/12/01/why-palantir-stock-just-popped/",
-"pub": "2026-12-01T15:45:35+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T16:15:07+00:00"
+"id": "7eb430c6b07d",
+"t": "",
+"title": "South Korea presidential office: North Korea-China talks may aid peace on Korean peninsula - news1",
+"url": "https://www.financialjuice.com/News/9875718/South-Korea-presidential-office-North-Korea-China-talks-may-aid-peace-on-Korean-peninsula---news1.aspx?xy=rss",
+"pub": "2026-12-02T04:52:03+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-02T04:55:13+00:00"
 },
 {
-"id": "8399be35068f",
-"t": "SPCX",
-"title": "Dan Loeb Is Betting Big on SpaceX: His Stake Grew 5.4x Last Quarter to $148 Million",
-"url": "https://www.tikr.com/blog/dan-loeb-is-betting-big-on-spacex-his-stake-grew-5-4x-last-quarter-to-148-million",
-"pub": "2026-12-01T15:45:16+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T16:15:07+00:00"
-},
-{
-"id": "4e936df2ea08",
-"t": "MU",
-"title": "Why the market hasn’t plunged despite AI worries",
-"url": "https://finance.yahoo.com/video/why-the-market-hasnt-plunged-despite-ai-worries-154509217.html",
-"pub": "2026-12-01T15:45:09+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T16:15:07+00:00"
-},
-{
-"id": "83a9626efe4b",
-"t": "NTAP",
-"title": "Seagate Technology Cratered Nearly 20% Over a Month: This Wall Street Team Expects It to Double From Here",
-"url": "https://247wallst.com/investing/2026/12/01/seagate-technology-cratered-nearly-20-over-a-month-this-wall-street-team-expects-it-to-double-from-here/",
-"pub": "2026-12-01T15:45:07+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T16:44:54+00:00"
-},
-{
-"id": "cd88db530518",
-"t": "NVDA",
-"title": "Abdul El-Sayed wants to pause AI and tax AI stocks — Anthropic staff sent his fundraising committee $87,800",
-"url": "https://finance.yahoo.com/technology/ai/articles/abdul-el-sayed-wants-pause-154500546.html",
-"pub": "2026-12-01T15:45:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T16:15:07+00:00"
-},
-{
-"id": "29c2a221dad7",
-"t": "SPCX",
-"title": "Satellite Direct-to-Device (D2D) Report Forecasts Operator Wholesale Revenue Growth from $0.91 Billion (2025) to $3.79 Billion by 2030, Profiling SpaceX, AST SpaceMobile, Globalstar & 11 Other Key Players",
-"url": "https://finance.yahoo.com/technology/articles/satellite-direct-device-d2d-report-154300651.html",
-"pub": "2026-12-01T15:43:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T16:15:07+00:00"
-},
-{
-"id": "7454309b9dc0",
-"t": "GOOGL",
-"title": "No Turnaround For Netflix",
-"url": "https://247wallst.com/investing/2026/12/01/no-turnaround-for-netflix/",
-"pub": "2026-12-01T15:41:32+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T16:15:07+00:00"
-},
-{
-"id": "eb7d3e8fe5f2",
-"t": "NVDA",
-"title": "Mosaic Clinical Technologies Advances Access to AI-Powered Radiology With NVIDIA",
-"url": "https://finance.yahoo.com/healthcare/articles/mosaic-clinical-technologies-advances-access-154100680.html",
-"pub": "2026-12-01T15:41:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T16:15:07+00:00"
-},
-{
-"id": "9ce92627662f",
-"t": "NVDA",
-"title": "Megaspeed Made $13 Billion Worth of Deals With Nvidia for AI-Related Hardware: Report",
-"url": "https://www.ibtimes.com/megaspeed-nvidia-ai-hardware-contracts-reuters-3810353",
-"pub": "2026-12-01T15:40:27+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T15:44:01+00:00"
+"id": "533134760247",
+"t": "",
+"title": "Trump: once these leaders' firms open, right after facilities are established, there will be no tariffs on products made in U.S.A.",
+"url": "https://www.financialjuice.com/News/9875717/Trump-once-these-leaders-firms-open-right-after-facilities-are-established-there-will-be-no-tariffs-on-products-made-in-USA.aspx?xy=rss",
+"pub": "2026-12-02T04:51:49+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-02T04:55:13+00:00"
 },
 {
 "id": "43219ef91587",
@@ -8272,6 +8312,26 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-12-02T02:51:08+00:00"
+},
+{
+"id": "9826086e5250",
+"t": "",
+"title": "NXGT.PK - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBrdjhFWlFDbGNPaThyNTIxd0lzbE9SSVNfZkZac0FKYUxqOHpWalpVR1pfbmRVWmpiUGY3aG9UX1VXLUV0X1YwY3pzSmsybmdybHhwTml3Smphak4zcnZZaGhuZTBnSWI4aDNBR0NiNTNsTVdQaUEtUnBB?oc=5",
+"pub": "2026-12-02T02:44:22+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T04:55:13+00:00"
+},
+{
+"id": "092405e746c4",
+"t": "",
+"title": "DANTco.TRU - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPdW80d2tYa1JpaEVMUEx5bHpWMjNXWndxcWFfZWVyWkdxanRUQ3dFTGZ6UmF0U25uWFctbTVSY2FROVRjV1JXUFh1dDZoYXhBZDlFYWtCTTN6MXBUNTdfZFh1OTh0d3pqOGVmbTdkbEUta2kwZm1kcDdtaTVTTTdxM3hrS3ZHOFpy?oc=5",
+"pub": "2026-12-02T02:43:47+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T04:55:13+00:00"
 },
 {
 "id": "64c738aaf971",
@@ -8874,6 +8934,16 @@
 "seen": "2026-12-02T01:15:02+00:00"
 },
 {
+"id": "db7a86fa13ed",
+"t": "",
+"title": "GGF.CD - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFA4SksyakJQUnhoRXdwSHVtZVVRaUlJYXhMbE8tTWxjaHJTdU9IS0padkR5SW1QT3Q4TWxRUlBaVGNWNjZta2FrWTNyOHdBVEVsRGpjdEdkU2k1Q1R6aUZwNGFDTEY3TmEzeGRFZUxn?oc=5",
+"pub": "2026-12-02T00:43:47+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T04:55:13+00:00"
+},
+{
 "id": "528746c3da3a",
 "t": "",
 "title": "Japan finance minister Katayama: stance unchanged, ready for decisive action if needed",
@@ -9214,6 +9284,16 @@
 "seen": "2026-12-01T23:44:23+00:00"
 },
 {
+"id": "9587b0b35fdd",
+"t": "",
+"title": "EQB Inc. (V22.SG) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9VYVlubVZZQXVRMkFreVc3ZEpWazZZc191UDhfMXpwLUdBTWQzMjdFQVFRb3oxUWJKZVAtYmRvMUZBbnZrcWxRdzB4ZHlXX09NN3BoQzVIN3ZnYnd6S0E?oc=5",
+"pub": "2026-12-01T23:24:38+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T04:55:13+00:00"
+},
+{
 "id": "fde98ad74246",
 "t": "",
 "title": "Meta Health receives listing and quotation notice for planned placement and share issuance to Dr Bernard Ng",
@@ -9252,6 +9332,16 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-12-01T23:14:02+00:00"
+},
+{
+"id": "b38d2c50b43f",
+"t": "",
+"title": "Traton SE (8TRA.DE) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5XWjRjU1R0YXFHc1lWdGw4Q2oxNGh4dldiQ1BUVkRSZkdtcUs1SW9qLTExQTctbGxEMnFQbUF0UGhqUnpMRmRlSWNIZUItVDZqRDBQSkNwQ05PTVVKUWRr?oc=5",
+"pub": "2026-12-01T23:03:47+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T04:55:13+00:00"
 },
 {
 "id": "2ec19b0d3da0",
@@ -10929,96 +11019,6 @@
 "title": "National Retail Federation Economist: Consumers are choosing to spend rather than save despite higher costs due to tariffs, inflation and energy cost",
 "url": "https://www.financialjuice.com/News/9874856/National-Retail-Federation-Economist-Consumers-are-choosing-to-spend-rather-than-save-despite-higher-costs-due-to-tariffs-inflation-and-energy-cost.aspx?xy=rss",
 "pub": "2026-12-01T16:10:41+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T16:15:07+00:00"
-},
-{
-"id": "0273c3c0b1de",
-"t": "",
-"title": "Socar’s Refinery in Turkey Ditches Russian Crude for Iraqi Oil",
-"url": "https://www.bloomberg.com/news/articles/2026-12-01/socar-s-refinery-in-turkey-ditches-russian-crude-for-iraqi-oil",
-"pub": "2026-12-01T16:10:23+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-01T16:44:54+00:00"
-},
-{
-"id": "6bc814997261",
-"t": "",
-"title": "Nvidia CEO Jensen Huang Arrives on Capitol Hill for Day One of Testimony",
-"url": "https://www.bloomberg.com/news/videos/2026-12-01/bloomberg-surveillance-12-1-2026-video",
-"pub": "2026-12-01T16:10:17+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-01T17:14:06+00:00"
-},
-{
-"id": "eedb067ca605",
-"t": "",
-"title": "U.S. Natural Gas Futures Rebound With Help From Weather",
-"url": "https://www.wsj.com/finance/commodities-futures/u-s-natural-gas-futures-rebound-with-help-from-weather-8119d62e",
-"pub": "2026-12-01T16:08:00+00:00",
-"src": "WSJ",
-"kind": "market",
-"seen": "2026-12-01T16:15:07+00:00"
-},
-{
-"id": "e9e8acefd4f6",
-"t": "",
-"title": "Dangote Makes Historywith Africa’s BiggestDebut After Record IPO",
-"url": "https://www.bloomberg.com/news/videos/2026-12-01/dangote-makes-history-with-africa-s-biggest-ipo-debut-video",
-"pub": "2026-12-01T16:07:33+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-01T16:15:07+00:00"
-},
-{
-"id": "b25239d4175a",
-"t": "",
-"title": "House Representative Moreno: Bill to ban Chinese cars to get vote in House next week",
-"url": "https://www.financialjuice.com/News/9874854/House-Representative-Moreno-Bill-to-ban-Chinese-cars-to-get-vote-in-House-next-week--.aspx?xy=rss",
-"pub": "2026-12-01T16:05:22+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T16:15:07+00:00"
-},
-{
-"id": "1b5e8a40d675",
-"t": "",
-"title": "China tested new space weapon in Earth's orbit in October - four sources.",
-"url": "https://www.financialjuice.com/News/9874853/China-tested-new-space-weapon-in-Earths-orbit-in-October---four-sources.aspx?xy=rss",
-"pub": "2026-12-01T16:02:38+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T16:15:07+00:00"
-},
-{
-"id": "d41887be4c23",
-"t": "",
-"title": "Japan to set first defense export target at $6.3bn by 2035 - Nikkei",
-"url": "https://www.financialjuice.com/News/9874837/Japan-to-set-first-defense-export-target-at-63bn-by-2035---Nikkei.aspx?xy=rss",
-"pub": "2026-12-01T16:02:23+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T16:15:07+00:00"
-},
-{
-"id": "7d30c9b15829",
-"t": "",
-"title": "US to sell $100 bln 4-week bills on December 3rd, to settle on December 8th",
-"url": "https://www.financialjuice.com/News/9874836/US-to-sell-100-bln-4-week-bills-on-December-3rd-to-settle-on-December-8th.aspx?xy=rss",
-"pub": "2026-12-01T16:01:15+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T16:15:07+00:00"
-},
-{
-"id": "e1a693941359",
-"t": "",
-"title": "AMD and Waymo in multiyear embedded compute pact $AMD",
-"url": "https://www.financialjuice.com/News/9874832/AMD-and-Waymo-in-multiyear-embedded-compute-pact-AMD.aspx?xy=rss",
-"pub": "2026-12-01T15:59:26+00:00",
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-12-01T16:15:07+00:00"
