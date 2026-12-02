@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-12-02 13:14",
-"rot": 30,
+"updated_kst": "2026-12-02 13:44",
+"rot": 90,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,52 @@
 "CNBC": "63건",
 "Bloomberg": "40건",
 "WSJ": "61건",
-"Reuters": "61건",
+"Reuters": "69건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "1ce265d6af80",
+"t": "NVDA",
+"title": "NOK Stock Kicks Off December With A Pop — Nokia, Nvidia Push AI-RAN Forward With Real-World Physical AI Trials",
+"url": "https://stocktwits.com/news-articles/markets/equity/nok-stock-nokia-nvidia-ai-ran-physical-ai-t-mobile-serve-robotics-trials/cN5T3V8R9Yl",
+"pub": "2026-12-02T04:34:49+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T04:44:19+00:00"
+},
+{
+"id": "dd0f6421680d",
+"t": "SKHY",
+"title": "Asian stocks mostly rise after a tech-led rebound on Wall Street",
+"url": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-mostly-rise-tech-043317176.html",
+"pub": "2026-12-02T04:33:17+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T04:44:19+00:00"
+},
+{
+"id": "6d3ccf641116",
+"t": "SPCX",
+"title": "Deutsche Bank doubles down on SpaceX as Google eyes more compute",
+"url": "https://www.thestreet.com/investing/stocks/deutsche-bank-doubles-down-on-spacex-as-google-eyes-more-compute",
+"pub": "2026-12-02T04:33:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T04:44:19+00:00"
+},
+{
+"id": "ba816ee9e521",
+"t": "NVDA",
+"title": "‘A Corporate Matter’: Marco Rubio Says He Had ‘Nothing to Do’ With Jensen Huang’s Return as Crypto Bettors Wager on Nvidia CEO’s Exit",
+"url": "https://www.benzinga.com/markets/prediction-markets/26/12/63778748/a-corporate-matter-marco-rubio-says-he-had-nothing-to-do-with-jensen-huangs-return-as-crypto-bettors-wager-on-nvidia-ceos-exit",
+"pub": "2026-12-02T04:23:37+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T04:44:19+00:00"
+},
 {
 "id": "5940bc795021",
 "t": "NVDA",
@@ -25,6 +65,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-02T04:14:37+00:00"
+},
+{
+"id": "4a7427634b93",
+"t": "MRK",
+"title": "Merck (MRK) Builds New Drug Revenue Ahead of Keytruda’s Patent Cliff",
+"url": "https://finance.yahoo.com/healthcare/articles/merck-mrk-builds-drug-revenue-040158979.html",
+"pub": "2026-12-02T04:01:58+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T04:44:19+00:00"
 },
 {
 "id": "24a2a665ec53",
@@ -55,6 +105,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-02T04:14:37+00:00"
+},
+{
+"id": "4a97169aecfa",
+"t": "LLY",
+"title": "Eli Lilly (LLY) Funds New Treatments as Drug Demand Expands",
+"url": "https://finance.yahoo.com/healthcare/articles/eli-lilly-lly-funds-treatments-035652557.html",
+"pub": "2026-12-02T03:56:52+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T04:44:19+00:00"
 },
 {
 "id": "496b09068e94",
@@ -95,6 +155,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-02T03:44:11+00:00"
+},
+{
+"id": "25f4625dafb9",
+"t": "TSLA",
+"title": "‘China Doesn’t Operate That Way’: Daniel Newman Reacts to Jensen Huang’s Warning, Says Beijing Didn’t Skip EVs Over Tesla, Won’t Skip AI Over Nvidia",
+"url": "https://finance.yahoo.com/technology/ai/articles/china-doesn-t-operate-way-032154968.html",
+"pub": "2026-12-02T03:21:54+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T04:44:19+00:00"
 },
 {
 "id": "073884475dab",
@@ -1635,6 +1705,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-01T22:42:57+00:00"
+},
+{
+"id": "e70e972944ae",
+"t": "QQQ",
+"title": "Dear Anthropic Stock Fans, Mark Your Calendars for December 11",
+"url": "https://www.barchart.com/story/news/9088772/dear-anthropic-stock-fans-mark-your-calendars-for-december-11",
+"pub": "2026-12-01T22:25:51+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T04:44:19+00:00"
 },
 {
 "id": "ccbeb81f983f",
@@ -7944,84 +8024,24 @@
 "seen": "2026-12-01T15:44:01+00:00"
 },
 {
-"id": "4eba632a7514",
-"t": "RBRK",
-"title": "RBRK Stock Tumbles Over 13% – A Look At Wall Street’s Take On The Firm’s Outlook",
-"url": "https://stocktwits.com/news-articles/markets/equity/rbrk-stock-tumbles-over-13-a-look-at-wall-street-s-take-on-the-firm-s-outlook/cNP6L7rR9ow",
-"pub": "2026-12-01T15:40:03+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T17:14:06+00:00"
+"id": "43219ef91587",
+"t": "",
+"title": "Warren Buffett's Words of Advice, From the Archives",
+"url": "https://www.bloomberg.com/news/videos/2026-12-02/warren-buffett-s-words-of-advice-from-the-archives-video",
+"pub": "2026-12-02T04:29:58+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-02T04:44:19+00:00"
 },
 {
-"id": "ada34b3951c7",
-"t": "CRM",
-"title": "Adobe vs. Salesforce: Which Technology Stock Is a Better Buy for 2027?",
-"url": "https://www.fool.com/coverage/better-buy/2026/12/01/adobe-vs-salesforce-which-technology-stock-is-a-better-buy-for-2027/",
-"pub": "2026-12-01T15:40:02+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T16:15:07+00:00"
-},
-{
-"id": "df7b8c96101f",
-"t": "GOOGL",
-"title": "Stock Market Today: Dow Up, Nvidia Jumps As Jensen Huang Says This; Chip Plays Shine (Live Coverage)",
-"url": "https://finance.yahoo.com/m/f2e0a298-4338-38d4-9367-cf8d288fe159/stock-market-today%3A-dow-up%2C.html",
-"pub": "2026-12-01T15:38:52+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T16:15:07+00:00"
-},
-{
-"id": "399d0471aed4",
-"t": "GOOGL",
-"title": "Not Nvidia. Not AMD. 2 Chip Stocks I'd Buy Before the End of the Year.",
-"url": "https://www.fool.com/investing/2026/12/01/not-nvidia-not-amd-2-chip-stocks-id-buy-before-the-end-of-the-year/",
-"pub": "2026-12-01T15:35:02+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T15:44:01+00:00"
-},
-{
-"id": "2affa80c4ae9",
-"t": "DUK",
-"title": "Duke Energy provides $200,000 to North Carolina food banks to help families in need this holiday season",
-"url": "https://finance.yahoo.com/energy/articles/duke-energy-provides-200-000-153500941.html",
-"pub": "2026-12-01T15:35:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T17:14:06+00:00"
-},
-{
-"id": "27ad1d4e68cc",
-"t": "LLY",
-"title": "Novo Nordisk trims product strategy roles in Denmark, Bloomberg reports",
-"url": "https://finance.yahoo.com/healthcare/articles/novo-nordisk-trims-product-strategy-153436932.html",
-"pub": "2026-12-01T15:34:36+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T15:44:01+00:00"
-},
-{
-"id": "e99d63b582ab",
-"t": "GOOGL",
-"title": "Bloom Energy’s $4.6 Billion Revenue Target Could Change Its Stock Outlook",
-"url": "https://247wallst.com/investing/2026/12/01/bloom-energys-4-6-billion-revenue-target-could-change-its-stock-outlook/",
-"pub": "2026-12-01T15:33:49+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T15:44:01+00:00"
-},
-{
-"id": "be3032f202a4",
-"t": "NVDA",
-"title": "Iren Stock Rallies as Funding Fears Fade. Wall Street Eyes a Neocloud Bargain.",
-"url": "https://finance.yahoo.com/m/3a317c93-b14d-334f-9b78-0e808e823a29/iren-stock-rallies-as-funding.html",
-"pub": "2026-12-01T15:33:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T16:15:07+00:00"
+"id": "8d1f2497561a",
+"t": "",
+"title": "Gold Expected to Average $4,600 in 2027, UBS Says",
+"url": "https://www.wsj.com/finance/commodities-futures/gold-falls-as-market-conditions-challenge-its-recovery-b335ccf1",
+"pub": "2026-12-02T04:23:00+00:00",
+"src": "WSJ",
+"kind": "market",
+"seen": "2026-12-02T04:44:19+00:00"
 },
 {
 "id": "7e5e98253f0f",
@@ -8082,6 +8102,16 @@
 "src": "WSJ",
 "kind": "market",
 "seen": "2026-12-02T04:14:37+00:00"
+},
+{
+"id": "8d4a23318756",
+"t": "",
+"title": "Busy bridge traffic shows importance of Chinese trade to North Korea - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQN1pCb0daSDhvMjNGNnNnY0w4WGotYWU1YTk2UEJ2WFMtWlFHWXo2dzZtYmc4WjdwYVVaZ0F0U0xKWml5alpBbkJGLTZEcTIwLXBWWFlfSVFpTk9TUFNkVDVXNm05R1ljaW15REVQWHpPUjFMMVpjeXl0U3BRZ2tQdTV0YXJtTlJHcWkxcHJqajNlWjFaTHgzT3BMdTgzeDlMMG1LeFE5ODgxQldZR1M1UmNkcw?oc=5",
+"pub": "2026-12-02T04:07:00+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T04:44:19+00:00"
 },
 {
 "id": "1d18f0e326fc",
@@ -8162,6 +8192,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-12-02T03:14:37+00:00"
+},
+{
+"id": "f42be4fb386b",
+"t": "",
+"title": "Corgi SK hynix 2x Daily ETF (SK.N) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5iTnBHWDVDS3JUZF9xN0haOWJfZkpHTnpHS0FJN3EwZWZNcTZiR185cm1LRGhQXzY0bzl5TXlZSXhxNWlYczI4QzEwbW9kc0d0eE1fQk13?oc=5",
+"pub": "2026-12-02T03:01:46+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T04:44:19+00:00"
 },
 {
 "id": "c4e612bc9a45",
@@ -8414,6 +8454,16 @@
 "seen": "2026-12-02T02:14:35+00:00"
 },
 {
+"id": "14d41b6592eb",
+"t": "",
+"title": "Xtranet Technologies Ltd (XTRA.NS) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE0yWG5iSGNTTHpTYW5obDVDTmhBNDdhWlRTRFB4ZXpIMWlTRDBrXzlsd1MxQlYwUUhUazNDZTJid1RmRHZCMC1pYXRSdjRnZFFQZlhoaHM0dXdTNFBrQWl1aDlFSGdtaThZ?oc=5",
+"pub": "2026-12-02T02:11:21+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T04:44:19+00:00"
+},
+{
 "id": "2bb43d609a40",
 "t": "",
 "title": "Papua New Guinea parliament rejects recognising Bougainville independence referendum",
@@ -8432,6 +8482,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-12-02T04:14:37+00:00"
+},
+{
+"id": "869bd37f910b",
+"t": "",
+"title": "600570.SH - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQZklaaHA2UGNuTXcxY3dXb2g5d3JlMVc1VVVnblNNSXNtZlI4Vl9qSFFsLWJ0S0t2Mlp5aENMWV9pd1dtMGdqMnJGa1k0bnQ2WkFuVlZobkJBWWtmejZ2WldGWC1hOTV6VDVhODB4ZHZEbXdha3plUWVmVGNqWDZnYVdSczRGajRs?oc=5",
+"pub": "2026-12-02T02:05:56+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T04:44:19+00:00"
 },
 {
 "id": "a243a62fcf7a",
@@ -8562,6 +8622,16 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-12-02T01:44:22+00:00"
+},
+{
+"id": "0f3515f755bd",
+"t": "",
+"title": "600399ta.SS - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPYkN5MlhzMHVycUpuUHNpUzNiazlleTUydHdUdnFybWJ2bVNjTXUyWjN6ZW5sNXB0U014YzJHb2Y1NFhmcDMzNHNtUkV2ZjZvWGl1OVp3UjlSX1pUTXhucjlWeU9jNWpidXhGcTl3VVVrbnl3czEzMkFmZWpNWjFaMVFaSWNaQ2RL?oc=5",
+"pub": "2026-12-02T01:39:23+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T04:44:19+00:00"
 },
 {
 "id": "377bee196763",
@@ -9492,6 +9562,16 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-12-01T21:44:47+00:00"
+},
+{
+"id": "28aa50a6c401",
+"t": "",
+"title": "CETX.DG - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE14MWdaVExSU0J0X21xLVhuYm5uSm9BeDNtN01tWWNGTzB3V204d1dGX2QyS2JBRGNDd0RRa28zM0lUVWViNDVXS0xULW1NM1BObWg4YTlmSmdwRmNRQ1ZwVDBlMk9ub1Y4cV9TMmZvR2NUdVpDVGQwWXZR?oc=5",
+"pub": "2026-12-01T21:41:57+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T04:44:19+00:00"
 },
 {
 "id": "7fe3ef93212a",
@@ -10504,6 +10584,16 @@
 "seen": "2026-12-02T03:44:11+00:00"
 },
 {
+"id": "3fa66f0b8c99",
+"t": "",
+"title": "Job openings rose in October to highest level in more than two years",
+"url": "https://www.cnbc.com/2026/12/01/job-openings-report-october-2026.html",
+"pub": "2026-12-01T17:01:17+00:00",
+"src": "CNBC",
+"kind": "market",
+"seen": "2026-12-02T04:44:19+00:00"
+},
+{
 "id": "331c7028fcc1",
 "t": "",
 "title": "Google chief technologist for AI infrastructure Vahdat: Continuing to invest at the highest levels $GOOGL",
@@ -10929,96 +11019,6 @@
 "title": "AMD and Waymo in multiyear embedded compute pact $AMD",
 "url": "https://www.financialjuice.com/News/9874832/AMD-and-Waymo-in-multiyear-embedded-compute-pact-AMD.aspx?xy=rss",
 "pub": "2026-12-01T15:59:26+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T16:15:07+00:00"
-},
-{
-"id": "c66a52b73669",
-"t": "",
-"title": "Waymo selects AMD to power autonomous driving compute at scale $AMD",
-"url": "https://www.financialjuice.com/News/9874831/Waymo-selects-AMD-to-power-autonomous-driving-compute-at-scale-AMD.aspx?xy=rss",
-"pub": "2026-12-01T15:58:39+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T16:15:07+00:00"
-},
-{
-"id": "8f6d9cefcb71",
-"t": "",
-"title": "HSBC downgrades Italy to underweight from overweight",
-"url": "https://www.financialjuice.com/News/9874830/HSBC-downgrades-Italy-to-underweight-from-overweight.aspx?xy=rss",
-"pub": "2026-12-01T15:56:32+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T16:15:07+00:00"
-},
-{
-"id": "64e5e378b488",
-"t": "",
-"title": "HSBC downgrades Spain to neutral from overweight",
-"url": "https://www.financialjuice.com/News/9874829/HSBC-downgrades-Spain-to-neutral-from-overweight.aspx?xy=rss",
-"pub": "2026-12-01T15:56:13+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T16:15:07+00:00"
-},
-{
-"id": "6b61a7a8c5b5",
-"t": "",
-"title": "The Forgotten Prehistory of Private Funds",
-"url": "https://www.wsj.com/finance/investing/the-forgotten-prehistory-of-private-funds-66b6a2b0",
-"pub": "2026-12-01T15:55:00+00:00",
-"src": "WSJ",
-"kind": "market",
-"seen": "2026-12-01T16:15:07+00:00"
-},
-{
-"id": "73ca878bd813",
-"t": "",
-"title": "Fed Vice Chair Bowman: expect to finalize 'Basel' bank capital rules before end of the year",
-"url": "https://www.financialjuice.com/News/9874828/Fed-Vice-Chair-Bowman-expect-to-finalize-Basel-bank-capital-rules-before-end-of-the-year.aspx?xy=rss",
-"pub": "2026-12-01T15:54:47+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T16:15:07+00:00"
-},
-{
-"id": "fe8e2e7b7f61",
-"t": "",
-"title": "US Department of Energy: Export authorization allows additional exports of up to 0.69 BCF/d US LNG to non-free trade agreement & FTA countries.",
-"url": "https://www.financialjuice.com/News/9874827/US-Department-of-Energy-Export-authorization-allows-additional-exports-of-up-to-069-BCFd-US-LNG-to-non-free-trade-agreement--FTA-countries.aspx?xy=rss",
-"pub": "2026-12-01T15:52:37+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T16:15:07+00:00"
-},
-{
-"id": "807f7913b788",
-"t": "",
-"title": "Bloom Energy Up on SpaceX News; Cerebras Moves on Partnership | Stock Movers",
-"url": "https://www.bloomberg.com/news/videos/2026-12-01/bloom-energy-up-cerebras-moves-on-partnership-video",
-"pub": "2026-12-01T15:48:13+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-01T16:15:07+00:00"
-},
-{
-"id": "c5a7a9955e58",
-"t": "",
-"title": "UK Gilts Set for Boost as Bond Supply Falls Most in Four Years",
-"url": "https://www.bloomberg.com/news/articles/2026-12-01/uk-gilts-set-for-boost-as-bond-supply-falls-most-in-four-years",
-"pub": "2026-12-01T15:48:02+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-01T16:15:07+00:00"
-},
-{
-"id": "71e64e040da2",
-"t": "",
-"title": "Schumer re-elected Senate Democratic leader - Punchbowl",
-"url": "https://www.financialjuice.com/News/9874826/Schumer-re-elected-Senate-Democratic-leader---Punchbowl.aspx?xy=rss",
-"pub": "2026-12-01T15:47:50+00:00",
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-12-01T16:15:07+00:00"
