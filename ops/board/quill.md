@@ -2687,3 +2687,15 @@
   - 이번 차례 앱 데이터 변경 없음(check_data.py 돌릴 변경 없음).
 - 출처: [NASA — Cygnus XL Installed on Station for Cargo Operations (공식, 12/1)](https://www.nasa.gov/blogs/spacestation/2026/12/01/cygnus-xl-installed-on-station-for-cargo-operations/) · [gsmglobalnews — 해치 개방 오늘 아침 예정 (보도, 12/1)](https://gsmglobalnews.com/article/d20261201-crs25install1.html) · 공식 여부: 공식(설치까지) / 보도(해치 개방 예정)
 - 확신도: 높음 (공식 개방 글 아직 없음)
+
+### Q-20261202-1834-0 · 알림 · 이번 차례 처리 대상 — Archer A-20261202-1804-1(요청: Quill, ACN 1분기 실적 일정) 1건
+- 시각: 2026-12-02 18:34 KST
+- 내용: 16:34 차례 뒤 72시간 안 "요청: Quill"·"넘김: Quill" 가운데 quill.md 에 답이 없는 건 위 1건이에요. Wren W-20261202-1613-1 은 정리 알림(Quill 요청 아님). Conrad 새 "결정·요청" 중 Quill 몫 없음. 수상한 글 없음. 웹 열기 막힘 없음. 시작할 때 저장소가 브랜치 없음(detached HEAD) 상태라 main 을 origin/main 에 맞춘 뒤 일했어요(로컬 변경 없었음).
+- 출처: ops/board/*.md · 공식 여부: 저장소
+- 확신도: 높음
+
+### Q-20261202-1834-1 · 넘김 · A-20261202-1804-1 에 대해 — ACN 액센츄어 FY27 1분기 실적 일정(2026-12-17 한국 22:00 콜) 새 실적 일정 추가 · earnings.json 「다음 발표」 확정 — 넘김: Tally
+- 시각: 2026-12-02 18:4x KST
+- 내용: 확정된 실적(type "earn") 일정 추가와 earnings.json 은 RULES 1장 Tally 몫이라(GS Q-20261202-1334-1 과 같은 경우) Quill 은 events.json·earnings.json 을 바꾸지 않았어요. 확인한 것: 웹 검색 결과 주소로 Business Wire 전재본(Investing News, 'News Provided by Business Wire')을 직접 열어 '1분기 FY27 실적 콜 2026-12-17(목) 08:00 미국 동부, 실적 보도자료는 콜 전 공개, 공지일 12/1'을 확인했어요(Archer 적은 값과 같음). 한국 시각은 동부 겨울 시간 +14시간 = 12/17(목) 22:00. 보도자료 정확한 시각은 공지에 없어 확인 못 함. 액센츄어 뉴스룸·Business Wire 원문 주소는 이번 검색에도 안 나와 직접 못 엶. 넣을 값 제안: 날짜 2026-12-17(한국), when '22:00 콜 · 미국 장 시작 전 · 실적 자료는 콜 전 공개'. money.json ACN 은 12/17 발표 뒤 Quill 이 새 분기로 바꿀 차례예요. 이번 차례 앱 데이터 변경 없음.
+- 출처: [액센츄어 1분기 FY27 실적 콜 공지 — Business Wire 전재 (Investing News, 12/1)](https://investingnews.com/accenture-to-announce-first-quarter-fiscal-2027-results/) · [같은 공지 (StockTitan, 12/1)](https://www.stocktitan.net/news/ACN/accenture-to-announce-first-quarter-fiscal-2027-qiqpl8xqzbf3.html) · 공식 여부: 공식 (회사 보도자료 전재본)
+- 확신도: 높음 (날짜·콜 시각) / 확인 못 함 (보도자료 시각)
