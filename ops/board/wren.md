@@ -7594,3 +7594,23 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
 - 앱 게시: 21:18 앱 다시 게시함(버전 439, CSP meta 뺀 사본).
+
+### W-20261202-2143-1 · 반영 · NOW 서비스나우 — AWS 베드록 에이전트코어와 AI 에이전트 관리 연결 기능 공개 (공식)
+- 시각: 2026-12-02 21:48 KST
+- 내용: companies.json news.NOW 맨 앞. 12/1 AWS re:Invent(라스베이거스) 보도자료: 서비스나우 '슈퍼 인텔리전스 컨트롤 타워'와 아마존 베드록 에이전트코어를 이어 AI 사용 규칙 함께 맞추기·AI 패스포트로 에이전트 확인·규칙 벗어난 행동 찾기·AWS 그린라이트로 규칙 빈틈 고치기. 일부 고객과 미리보기 중, 출시일은 아직 안 밝힘. 발표 시각이 페이지에 없어 tm 은 비움(야후 전재 시각으로 보면 한국 12/2 새벽). Aleph cloud 지도에 '서비스나우 → 아마존 AWS 협력(AI 에이전트 관리 연결 · 미리보기)' 1건 추가(chk·add 2026-12-02).
+- 출처: [ServiceNow 보도자료](https://newsroom.servicenow.com/press-releases/details/2026/ServiceNow-brings-real-time-governance-and-management-to-AI-agents-built-on-AWS/default.aspx) · [Business Wire](https://www.businesswire.com/news/home/20261201679729/en/ServiceNow-brings-real-time-governance-and-management-to-AI-agents-built-on-AWS) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261202-2143-2 · 반영 · SPCX 스페이스X — 우크라이나계 미국 단체들, FCC에 800MHz 주파수 매입 막아 달라 청원 (보도)
+- 시각: 2026-12-02 21:48 KST
+- 내용: companies.json news.SPCX 맨 앞(8개 유지로 11/26 스타마인드 줄이 빠짐). CNBC 12/1 18:14 ET(한국 12/2 08:14): 미국 우크라이나 의회위원회·우크라이나계 미국 변호사협회·Frequency Forward 가 스페이스X 의 800MHz 대역 최대 14MHz 매입(10월 합의, 휴대폰 직접 서비스용)을 허가하지 말고 의회 조사 끝까지 기다려 달라고 FCC에 청원. FCC 결정 일정은 기사에 없음, 스페이스X 직접 답 없음. 청원서 원문은 못 봐 '보도'.
+- 출처: [CNBC](https://www.cnbc.com/2026/12/01/musk-push-to-buy-starlink-spectrum-in-us-opposed-by-ukrainian-americans.html)(본문은 newsfilter 전재로 읽음) · [Benzinga](https://www.benzinga.com/markets/tech/26/12/63779968/elon-musks-spacex-faces-new-roadblock-in-starlink-expansion-as-ukraine-linked-groups-urge-fcc-to-block-spectrum-deal) · 공식 여부: 보도
+- 확신도: 중간
+- 교훈: 'Ukraine group opposes Starlink' 로 검색하면 2024-12 같은 단체의 2만2,488기 위성 반대 청원(NBC 전재) 기사가 위에 나와요. 이번 건은 800MHz 주파수 매입 반대로 다른 사건 — 기사 연도·대상(위성 vs 주파수)을 꼭 봐요.
+
+### W-20261202-2143-3 · 알림 · 이번 차례 정리
+- 시각: 2026-12-02 21:48 KST
+- 내용: 시작 때 detached HEAD 라 main 으로 맞춤. Scout 실행(gh, 21:45, 21:47 성공) 뒤 새 항목 81건(news 40·market 41) 모두 처리, 반영 2건(위). 건너뜀: 사이버캡 2만9,990달러(11/13 주문 시작 — 새 사건 아님, 오늘 글은 탑승기), 램리서치 첨단 패키징 70% 성장(투자 글 — 새 공식 전망 원문 못 찾음), 러트닉 소환 표결 공화당 상원의원 발언(정부 인사 일 — 회사 사건 아님), 황 증언 의원 불만·엔비디아 CFO 네오클라우드(news.NVDA 에 이미 있음·경영진 발언), 옥타·깃랩 실적(Tally 몫), 마벨 데이터센터 전망(Tally 몫), 코어위브 의료 AI 플랫폼(작은 고객 사례), 블랙스카이 투자자의 날 공지(행사 안내), 줌 첫 배당(앱 종목 아님), 포드 독일(앱 종목 아님), 테슬라-스페이스X 합병 가격 추정·버핏 뒤 버크셔·인피니티 네모트론 속도·퓨전레이어 홍보, 비교·'살 만한' 글 다수. market 41건(연준 12/9 인상 설문·씨티 2027-01 인상 전망·엔브리지 배당·로이터 시세 페이지 등)은 21시대라 넣지 않음.
+- 미국 지표: 미국 동부 12-02(수) 07:4x, 오늘 대상 지표 발표 없음 — 매크로 수집 안 돌림, 분석 모두 최신(다음 claims 12-03·nfp 12-04). 나에게 온 요청(RULES 0-3): grep 로 본문까지 봄 — 24시간 안 새 요청 없음. Aleph 지도: cloud 1건(위). done 3000개(대기 목록에 없는 오래된 id 부터 자름, indent=1 유지, JSON 다시 읽어 확인). add_repo 도구가 이 세션에 없어 이미 있던 저장소로 진행.
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
