@@ -1,5 +1,5 @@
 {
- "generated_at_kst": "2026-12-01 08:35",
+ "generated_at_kst": "2026-12-02 09:12",
  "etfs": {
   "360750": {
    "kind": "index",
@@ -7,101 +7,101 @@
    "name": "TIGER 미국S&P500",
    "index": "S&P500",
    "proxy": "SPY",
-   "asof": "2026-12-01 받음",
+   "asof": "2026-12-02 받음",
    "n_total": 505,
    "top": [
     {
      "ticker": "AAPL",
      "name": "Apple Inc",
      "ko": "",
-     "weight": 8.303
-    },
-    {
-     "ticker": "MSFT",
-     "name": "Microsoft Corp",
-     "ko": "",
-     "weight": 5.807
+     "weight": 8.145
     },
     {
      "ticker": "NVDA",
      "name": "Nvidia Corp",
      "ko": "",
-     "weight": 5.779
+     "weight": 5.82
+    },
+    {
+     "ticker": "MSFT",
+     "name": "Microsoft Corp",
+     "ko": "",
+     "weight": 5.703
     },
     {
      "ticker": "AMZN",
      "name": "Amazon.Com Inc",
      "ko": "",
-     "weight": 3.958
+     "weight": 4.004
     },
     {
      "ticker": "GOOGL",
      "name": "Alphabet Inc Cl A",
      "ko": "",
-     "weight": 2.56
+     "weight": 2.731
     },
     {
      "ticker": "AVGO",
      "name": "Broadcom Inc",
      "ko": "",
-     "weight": 2.358
+     "weight": 2.433
     },
     {
      "ticker": "META",
      "name": "Meta Platforms Inc Class A",
      "ko": "",
-     "weight": 2.201
+     "weight": 2.202
     },
     {
      "ticker": "GOOG",
      "name": "Alphabet Inc Cl C",
      "ko": "",
-     "weight": 2.055
+     "weight": 2.187
     },
     {
      "ticker": "TSLA",
      "name": "Tesla Inc",
      "ko": "",
-     "weight": 1.789
+     "weight": 1.838
     },
     {
      "ticker": "LLY",
      "name": "Eli Lilly + Co",
      "ko": "",
-     "weight": 1.768
+     "weight": 1.759
     },
     {
      "ticker": "BRK-B",
      "name": "Berkshire Hathaway Inc Cl B",
      "ko": "",
-     "weight": 1.716
+     "weight": 1.686
     },
     {
      "ticker": "JPM",
      "name": "Jpmorgan Chase + Co",
      "ko": "",
-     "weight": 1.362
-    },
-    {
-     "ticker": "V",
-     "name": "Visa Inc Class A Shares",
-     "ko": "",
-     "weight": 1.162
+     "weight": 1.351
     },
     {
      "ticker": "MU",
      "name": "Micron Technology Inc",
      "ko": "",
-     "weight": 1.159
+     "weight": 1.229
+    },
+    {
+     "ticker": "V",
+     "name": "Visa Inc Class A Shares",
+     "ko": "",
+     "weight": 1.152
     },
     {
      "ticker": "AMD",
      "name": "Advanced Micro Devices",
      "ko": "",
-     "weight": 1.1
+     "weight": 1.101
     }
    ],
-   "top_weight": 43.08,
+   "top_weight": 43.34,
    "cash_weight": 0,
    "asia_weight": 0,
    "asia": [],
@@ -116,101 +116,101 @@
    "name": "KODEX 미국S&P500",
    "index": "S&P500",
    "proxy": "SPY",
-   "asof": "2026-12-01 받음",
+   "asof": "2026-12-02 받음",
    "n_total": 505,
    "top": [
     {
      "ticker": "AAPL",
      "name": "Apple Inc",
      "ko": "",
-     "weight": 8.303
-    },
-    {
-     "ticker": "MSFT",
-     "name": "Microsoft Corp",
-     "ko": "",
-     "weight": 5.807
+     "weight": 8.145
     },
     {
      "ticker": "NVDA",
      "name": "Nvidia Corp",
      "ko": "",
-     "weight": 5.779
+     "weight": 5.82
+    },
+    {
+     "ticker": "MSFT",
+     "name": "Microsoft Corp",
+     "ko": "",
+     "weight": 5.703
     },
     {
      "ticker": "AMZN",
      "name": "Amazon.Com Inc",
      "ko": "",
-     "weight": 3.958
+     "weight": 4.004
     },
     {
      "ticker": "GOOGL",
      "name": "Alphabet Inc Cl A",
      "ko": "",
-     "weight": 2.56
+     "weight": 2.731
     },
     {
      "ticker": "AVGO",
      "name": "Broadcom Inc",
      "ko": "",
-     "weight": 2.358
+     "weight": 2.433
     },
     {
      "ticker": "META",
      "name": "Meta Platforms Inc Class A",
      "ko": "",
-     "weight": 2.201
+     "weight": 2.202
     },
     {
      "ticker": "GOOG",
      "name": "Alphabet Inc Cl C",
      "ko": "",
-     "weight": 2.055
+     "weight": 2.187
     },
     {
      "ticker": "TSLA",
      "name": "Tesla Inc",
      "ko": "",
-     "weight": 1.789
+     "weight": 1.838
     },
     {
      "ticker": "LLY",
      "name": "Eli Lilly + Co",
      "ko": "",
-     "weight": 1.768
+     "weight": 1.759
     },
     {
      "ticker": "BRK-B",
      "name": "Berkshire Hathaway Inc Cl B",
      "ko": "",
-     "weight": 1.716
+     "weight": 1.686
     },
     {
      "ticker": "JPM",
      "name": "Jpmorgan Chase + Co",
      "ko": "",
-     "weight": 1.362
-    },
-    {
-     "ticker": "V",
-     "name": "Visa Inc Class A Shares",
-     "ko": "",
-     "weight": 1.162
+     "weight": 1.351
     },
     {
      "ticker": "MU",
      "name": "Micron Technology Inc",
      "ko": "",
-     "weight": 1.159
+     "weight": 1.229
+    },
+    {
+     "ticker": "V",
+     "name": "Visa Inc Class A Shares",
+     "ko": "",
+     "weight": 1.152
     },
     {
      "ticker": "AMD",
      "name": "Advanced Micro Devices",
      "ko": "",
-     "weight": 1.1
+     "weight": 1.101
     }
    ],
-   "top_weight": 43.08,
+   "top_weight": 43.34,
    "cash_weight": 0,
    "asia_weight": 0,
    "asia": [],
@@ -225,101 +225,101 @@
    "name": "ACE 미국S&P500",
    "index": "S&P500",
    "proxy": "SPY",
-   "asof": "2026-12-01 받음",
+   "asof": "2026-12-02 받음",
    "n_total": 505,
    "top": [
     {
      "ticker": "AAPL",
      "name": "Apple Inc",
      "ko": "",
-     "weight": 8.303
-    },
-    {
-     "ticker": "MSFT",
-     "name": "Microsoft Corp",
-     "ko": "",
-     "weight": 5.807
+     "weight": 8.145
     },
     {
      "ticker": "NVDA",
      "name": "Nvidia Corp",
      "ko": "",
-     "weight": 5.779
+     "weight": 5.82
+    },
+    {
+     "ticker": "MSFT",
+     "name": "Microsoft Corp",
+     "ko": "",
+     "weight": 5.703
     },
     {
      "ticker": "AMZN",
      "name": "Amazon.Com Inc",
      "ko": "",
-     "weight": 3.958
+     "weight": 4.004
     },
     {
      "ticker": "GOOGL",
      "name": "Alphabet Inc Cl A",
      "ko": "",
-     "weight": 2.56
+     "weight": 2.731
     },
     {
      "ticker": "AVGO",
      "name": "Broadcom Inc",
      "ko": "",
-     "weight": 2.358
+     "weight": 2.433
     },
     {
      "ticker": "META",
      "name": "Meta Platforms Inc Class A",
      "ko": "",
-     "weight": 2.201
+     "weight": 2.202
     },
     {
      "ticker": "GOOG",
      "name": "Alphabet Inc Cl C",
      "ko": "",
-     "weight": 2.055
+     "weight": 2.187
     },
     {
      "ticker": "TSLA",
      "name": "Tesla Inc",
      "ko": "",
-     "weight": 1.789
+     "weight": 1.838
     },
     {
      "ticker": "LLY",
      "name": "Eli Lilly + Co",
      "ko": "",
-     "weight": 1.768
+     "weight": 1.759
     },
     {
      "ticker": "BRK-B",
      "name": "Berkshire Hathaway Inc Cl B",
      "ko": "",
-     "weight": 1.716
+     "weight": 1.686
     },
     {
      "ticker": "JPM",
      "name": "Jpmorgan Chase + Co",
      "ko": "",
-     "weight": 1.362
-    },
-    {
-     "ticker": "V",
-     "name": "Visa Inc Class A Shares",
-     "ko": "",
-     "weight": 1.162
+     "weight": 1.351
     },
     {
      "ticker": "MU",
      "name": "Micron Technology Inc",
      "ko": "",
-     "weight": 1.159
+     "weight": 1.229
+    },
+    {
+     "ticker": "V",
+     "name": "Visa Inc Class A Shares",
+     "ko": "",
+     "weight": 1.152
     },
     {
      "ticker": "AMD",
      "name": "Advanced Micro Devices",
      "ko": "",
-     "weight": 1.1
+     "weight": 1.101
     }
    ],
-   "top_weight": 43.08,
+   "top_weight": 43.34,
    "cash_weight": 0,
    "asia_weight": 0,
    "asia": [],
@@ -334,72 +334,72 @@
    "name": "SOL 미국우주항공TOP10",
    "index": "미국 우주항공 TOP10",
    "proxy": "",
-   "asof": "2026-12-01 받음",
+   "asof": "2026-12-02 받음",
    "n_total": 10,
    "top": [
     {
      "ticker": "RKLB",
      "name": "Rocket Lab USA Inc",
      "ko": "",
-     "weight": 25.26
+     "weight": 25.41
     },
     {
      "ticker": "SPCX",
      "name": "Space Exploration Technologies Corp",
      "ko": "",
-     "weight": 24.33
+     "weight": 23.7
     },
     {
      "ticker": "VSAT",
      "name": "Viasat Inc",
      "ko": "",
-     "weight": 11.86
+     "weight": 12.78
     },
     {
      "ticker": "ASTS",
      "name": "AST SpaceMobile Inc",
      "ko": "",
-     "weight": 8.32
+     "weight": 8.36
     },
     {
      "ticker": "FLY",
      "name": "Firefly Aerospace Inc",
      "ko": "",
-     "weight": 7.86
+     "weight": 7.65
     },
     {
      "ticker": "PL",
      "name": "Planet Labs PBC",
      "ko": "",
-     "weight": 7.04
+     "weight": 6.97
     },
     {
      "ticker": "LUNR",
      "name": "Intuitive Machines Inc",
      "ko": "",
-     "weight": 5.86
+     "weight": 6.05
     },
     {
      "ticker": "RDW",
      "name": "Redwire Corp",
      "ko": "",
-     "weight": 5.15
+     "weight": 5.08
     },
     {
      "ticker": "BKSY",
      "name": "BlackSky Technology Inc",
      "ko": "",
-     "weight": 2.35
+     "weight": 2.32
     },
     {
      "ticker": "SATL",
      "name": "Satellogic Inc",
      "ko": "",
-     "weight": 1.38
+     "weight": 1.36
     }
    ],
-   "top_weight": 99.41,
-   "cash_weight": 0.59,
+   "top_weight": 99.68,
+   "cash_weight": 0.32,
    "asia_weight": 0,
    "asia": [],
    "rest_weight": 0.0,
@@ -413,10 +413,101 @@
    "name": "TIGER 미국나스닥100",
    "index": "나스닥100",
    "proxy": "QQQ",
-   "asof": "2026-11-29",
-   "n_total": 0,
-   "top": [],
-   "top_weight": 0,
+   "asof": "2026-11-30",
+   "n_total": 103,
+   "top": [
+    {
+     "ticker": "AAPL",
+     "name": "Apple Inc",
+     "ko": "",
+     "weight": 8.806
+    },
+    {
+     "ticker": "NVDA",
+     "name": "Nvidia Corp",
+     "ko": "",
+     "weight": 6.266
+    },
+    {
+     "ticker": "MSFT",
+     "name": "Microsoft Corp",
+     "ko": "",
+     "weight": 6.179
+    },
+    {
+     "ticker": "AMZN",
+     "name": "Amazon.Com Inc",
+     "ko": "",
+     "weight": 4.757
+    },
+    {
+     "ticker": "TSLA",
+     "name": "Tesla Inc",
+     "ko": "",
+     "weight": 3.705
+    },
+    {
+     "ticker": "MU",
+     "name": "Micron Technology Inc",
+     "ko": "",
+     "weight": 3.669
+    },
+    {
+     "ticker": "AMD",
+     "name": "Advanced Micro Devices Inc",
+     "ko": "",
+     "weight": 3.286
+    },
+    {
+     "ticker": "META",
+     "name": "Meta Platforms Inc",
+     "ko": "",
+     "weight": 3.211
+    },
+    {
+     "ticker": "WMT",
+     "name": "Walmart Inc",
+     "ko": "",
+     "weight": 2.976
+    },
+    {
+     "ticker": "GOOGL",
+     "name": "Alphabet Inc Class A",
+     "ko": "",
+     "weight": 2.952
+    },
+    {
+     "ticker": "SPCX",
+     "name": "Space Exploration Technologies Corp",
+     "ko": "",
+     "weight": 2.784
+    },
+    {
+     "ticker": "GOOG",
+     "name": "Alphabet Inc Class C",
+     "ko": "",
+     "weight": 2.749
+    },
+    {
+     "ticker": "AVGO",
+     "name": "Broadcom Inc",
+     "ko": "",
+     "weight": 2.63
+    },
+    {
+     "ticker": "COST",
+     "name": "Costco Wholesale Corp",
+     "ko": "",
+     "weight": 2.315
+    },
+    {
+     "ticker": "PLTR",
+     "name": "Palantir Technologies Inc",
+     "ko": "",
+     "weight": 1.823
+    }
+   ],
+   "top_weight": 58.11,
    "cash_weight": 0,
    "asia_weight": 0,
    "asia": [],
@@ -431,10 +522,101 @@
    "name": "KODEX 미국나스닥100",
    "index": "나스닥100",
    "proxy": "QQQ",
-   "asof": "2026-11-29",
-   "n_total": 0,
-   "top": [],
-   "top_weight": 0,
+   "asof": "2026-11-30",
+   "n_total": 103,
+   "top": [
+    {
+     "ticker": "AAPL",
+     "name": "Apple Inc",
+     "ko": "",
+     "weight": 8.806
+    },
+    {
+     "ticker": "NVDA",
+     "name": "Nvidia Corp",
+     "ko": "",
+     "weight": 6.266
+    },
+    {
+     "ticker": "MSFT",
+     "name": "Microsoft Corp",
+     "ko": "",
+     "weight": 6.179
+    },
+    {
+     "ticker": "AMZN",
+     "name": "Amazon.Com Inc",
+     "ko": "",
+     "weight": 4.757
+    },
+    {
+     "ticker": "TSLA",
+     "name": "Tesla Inc",
+     "ko": "",
+     "weight": 3.705
+    },
+    {
+     "ticker": "MU",
+     "name": "Micron Technology Inc",
+     "ko": "",
+     "weight": 3.669
+    },
+    {
+     "ticker": "AMD",
+     "name": "Advanced Micro Devices Inc",
+     "ko": "",
+     "weight": 3.286
+    },
+    {
+     "ticker": "META",
+     "name": "Meta Platforms Inc",
+     "ko": "",
+     "weight": 3.211
+    },
+    {
+     "ticker": "WMT",
+     "name": "Walmart Inc",
+     "ko": "",
+     "weight": 2.976
+    },
+    {
+     "ticker": "GOOGL",
+     "name": "Alphabet Inc Class A",
+     "ko": "",
+     "weight": 2.952
+    },
+    {
+     "ticker": "SPCX",
+     "name": "Space Exploration Technologies Corp",
+     "ko": "",
+     "weight": 2.784
+    },
+    {
+     "ticker": "GOOG",
+     "name": "Alphabet Inc Class C",
+     "ko": "",
+     "weight": 2.749
+    },
+    {
+     "ticker": "AVGO",
+     "name": "Broadcom Inc",
+     "ko": "",
+     "weight": 2.63
+    },
+    {
+     "ticker": "COST",
+     "name": "Costco Wholesale Corp",
+     "ko": "",
+     "weight": 2.315
+    },
+    {
+     "ticker": "PLTR",
+     "name": "Palantir Technologies Inc",
+     "ko": "",
+     "weight": 1.823
+    }
+   ],
+   "top_weight": 58.11,
    "cash_weight": 0,
    "asia_weight": 0,
    "asia": [],
@@ -597,101 +779,101 @@
    "name": "RISE 미국S&P500",
    "index": "S&P500",
    "proxy": "SPY",
-   "asof": "2026-12-01 받음",
+   "asof": "2026-12-02 받음",
    "n_total": 505,
    "top": [
     {
      "ticker": "AAPL",
      "name": "Apple Inc",
      "ko": "",
-     "weight": 8.303
-    },
-    {
-     "ticker": "MSFT",
-     "name": "Microsoft Corp",
-     "ko": "",
-     "weight": 5.807
+     "weight": 8.145
     },
     {
      "ticker": "NVDA",
      "name": "Nvidia Corp",
      "ko": "",
-     "weight": 5.779
+     "weight": 5.82
+    },
+    {
+     "ticker": "MSFT",
+     "name": "Microsoft Corp",
+     "ko": "",
+     "weight": 5.703
     },
     {
      "ticker": "AMZN",
      "name": "Amazon.Com Inc",
      "ko": "",
-     "weight": 3.958
+     "weight": 4.004
     },
     {
      "ticker": "GOOGL",
      "name": "Alphabet Inc Cl A",
      "ko": "",
-     "weight": 2.56
+     "weight": 2.731
     },
     {
      "ticker": "AVGO",
      "name": "Broadcom Inc",
      "ko": "",
-     "weight": 2.358
+     "weight": 2.433
     },
     {
      "ticker": "META",
      "name": "Meta Platforms Inc Class A",
      "ko": "",
-     "weight": 2.201
+     "weight": 2.202
     },
     {
      "ticker": "GOOG",
      "name": "Alphabet Inc Cl C",
      "ko": "",
-     "weight": 2.055
+     "weight": 2.187
     },
     {
      "ticker": "TSLA",
      "name": "Tesla Inc",
      "ko": "",
-     "weight": 1.789
+     "weight": 1.838
     },
     {
      "ticker": "LLY",
      "name": "Eli Lilly + Co",
      "ko": "",
-     "weight": 1.768
+     "weight": 1.759
     },
     {
      "ticker": "BRK-B",
      "name": "Berkshire Hathaway Inc Cl B",
      "ko": "",
-     "weight": 1.716
+     "weight": 1.686
     },
     {
      "ticker": "JPM",
      "name": "Jpmorgan Chase + Co",
      "ko": "",
-     "weight": 1.362
-    },
-    {
-     "ticker": "V",
-     "name": "Visa Inc Class A Shares",
-     "ko": "",
-     "weight": 1.162
+     "weight": 1.351
     },
     {
      "ticker": "MU",
      "name": "Micron Technology Inc",
      "ko": "",
-     "weight": 1.159
+     "weight": 1.229
+    },
+    {
+     "ticker": "V",
+     "name": "Visa Inc Class A Shares",
+     "ko": "",
+     "weight": 1.152
     },
     {
      "ticker": "AMD",
      "name": "Advanced Micro Devices",
      "ko": "",
-     "weight": 1.1
+     "weight": 1.101
     }
    ],
-   "top_weight": 43.08,
+   "top_weight": 43.34,
    "cash_weight": 0,
    "asia_weight": 0,
    "asia": [],
@@ -706,101 +888,101 @@
    "name": "1Q 미국S&P500",
    "index": "S&P500",
    "proxy": "SPY",
-   "asof": "2026-12-01 받음",
+   "asof": "2026-12-02 받음",
    "n_total": 505,
    "top": [
     {
      "ticker": "AAPL",
      "name": "Apple Inc",
      "ko": "",
-     "weight": 8.303
-    },
-    {
-     "ticker": "MSFT",
-     "name": "Microsoft Corp",
-     "ko": "",
-     "weight": 5.807
+     "weight": 8.145
     },
     {
      "ticker": "NVDA",
      "name": "Nvidia Corp",
      "ko": "",
-     "weight": 5.779
+     "weight": 5.82
+    },
+    {
+     "ticker": "MSFT",
+     "name": "Microsoft Corp",
+     "ko": "",
+     "weight": 5.703
     },
     {
      "ticker": "AMZN",
      "name": "Amazon.Com Inc",
      "ko": "",
-     "weight": 3.958
+     "weight": 4.004
     },
     {
      "ticker": "GOOGL",
      "name": "Alphabet Inc Cl A",
      "ko": "",
-     "weight": 2.56
+     "weight": 2.731
     },
     {
      "ticker": "AVGO",
      "name": "Broadcom Inc",
      "ko": "",
-     "weight": 2.358
+     "weight": 2.433
     },
     {
      "ticker": "META",
      "name": "Meta Platforms Inc Class A",
      "ko": "",
-     "weight": 2.201
+     "weight": 2.202
     },
     {
      "ticker": "GOOG",
      "name": "Alphabet Inc Cl C",
      "ko": "",
-     "weight": 2.055
+     "weight": 2.187
     },
     {
      "ticker": "TSLA",
      "name": "Tesla Inc",
      "ko": "",
-     "weight": 1.789
+     "weight": 1.838
     },
     {
      "ticker": "LLY",
      "name": "Eli Lilly + Co",
      "ko": "",
-     "weight": 1.768
+     "weight": 1.759
     },
     {
      "ticker": "BRK-B",
      "name": "Berkshire Hathaway Inc Cl B",
      "ko": "",
-     "weight": 1.716
+     "weight": 1.686
     },
     {
      "ticker": "JPM",
      "name": "Jpmorgan Chase + Co",
      "ko": "",
-     "weight": 1.362
-    },
-    {
-     "ticker": "V",
-     "name": "Visa Inc Class A Shares",
-     "ko": "",
-     "weight": 1.162
+     "weight": 1.351
     },
     {
      "ticker": "MU",
      "name": "Micron Technology Inc",
      "ko": "",
-     "weight": 1.159
+     "weight": 1.229
+    },
+    {
+     "ticker": "V",
+     "name": "Visa Inc Class A Shares",
+     "ko": "",
+     "weight": 1.152
     },
     {
      "ticker": "AMD",
      "name": "Advanced Micro Devices",
      "ko": "",
-     "weight": 1.1
+     "weight": 1.101
     }
    ],
-   "top_weight": 43.08,
+   "top_weight": 43.34,
    "cash_weight": 0,
    "asia_weight": 0,
    "asia": [],
@@ -815,101 +997,101 @@
    "name": "SOL 미국S&P500",
    "index": "S&P500",
    "proxy": "SPY",
-   "asof": "2026-12-01 받음",
+   "asof": "2026-12-02 받음",
    "n_total": 505,
    "top": [
     {
      "ticker": "AAPL",
      "name": "Apple Inc",
      "ko": "",
-     "weight": 8.303
-    },
-    {
-     "ticker": "MSFT",
-     "name": "Microsoft Corp",
-     "ko": "",
-     "weight": 5.807
+     "weight": 8.145
     },
     {
      "ticker": "NVDA",
      "name": "Nvidia Corp",
      "ko": "",
-     "weight": 5.779
+     "weight": 5.82
+    },
+    {
+     "ticker": "MSFT",
+     "name": "Microsoft Corp",
+     "ko": "",
+     "weight": 5.703
     },
     {
      "ticker": "AMZN",
      "name": "Amazon.Com Inc",
      "ko": "",
-     "weight": 3.958
+     "weight": 4.004
     },
     {
      "ticker": "GOOGL",
      "name": "Alphabet Inc Cl A",
      "ko": "",
-     "weight": 2.56
+     "weight": 2.731
     },
     {
      "ticker": "AVGO",
      "name": "Broadcom Inc",
      "ko": "",
-     "weight": 2.358
+     "weight": 2.433
     },
     {
      "ticker": "META",
      "name": "Meta Platforms Inc Class A",
      "ko": "",
-     "weight": 2.201
+     "weight": 2.202
     },
     {
      "ticker": "GOOG",
      "name": "Alphabet Inc Cl C",
      "ko": "",
-     "weight": 2.055
+     "weight": 2.187
     },
     {
      "ticker": "TSLA",
      "name": "Tesla Inc",
      "ko": "",
-     "weight": 1.789
+     "weight": 1.838
     },
     {
      "ticker": "LLY",
      "name": "Eli Lilly + Co",
      "ko": "",
-     "weight": 1.768
+     "weight": 1.759
     },
     {
      "ticker": "BRK-B",
      "name": "Berkshire Hathaway Inc Cl B",
      "ko": "",
-     "weight": 1.716
+     "weight": 1.686
     },
     {
      "ticker": "JPM",
      "name": "Jpmorgan Chase + Co",
      "ko": "",
-     "weight": 1.362
-    },
-    {
-     "ticker": "V",
-     "name": "Visa Inc Class A Shares",
-     "ko": "",
-     "weight": 1.162
+     "weight": 1.351
     },
     {
      "ticker": "MU",
      "name": "Micron Technology Inc",
      "ko": "",
-     "weight": 1.159
+     "weight": 1.229
+    },
+    {
+     "ticker": "V",
+     "name": "Visa Inc Class A Shares",
+     "ko": "",
+     "weight": 1.152
     },
     {
      "ticker": "AMD",
      "name": "Advanced Micro Devices",
      "ko": "",
-     "weight": 1.1
+     "weight": 1.101
     }
    ],
-   "top_weight": 43.08,
+   "top_weight": 43.34,
    "cash_weight": 0,
    "asia_weight": 0,
    "asia": [],
@@ -924,10 +1106,101 @@
    "name": "ACE 미국나스닥100",
    "index": "나스닥100",
    "proxy": "QQQ",
-   "asof": "2026-11-29",
-   "n_total": 0,
-   "top": [],
-   "top_weight": 0,
+   "asof": "2026-11-30",
+   "n_total": 103,
+   "top": [
+    {
+     "ticker": "AAPL",
+     "name": "Apple Inc",
+     "ko": "",
+     "weight": 8.806
+    },
+    {
+     "ticker": "NVDA",
+     "name": "Nvidia Corp",
+     "ko": "",
+     "weight": 6.266
+    },
+    {
+     "ticker": "MSFT",
+     "name": "Microsoft Corp",
+     "ko": "",
+     "weight": 6.179
+    },
+    {
+     "ticker": "AMZN",
+     "name": "Amazon.Com Inc",
+     "ko": "",
+     "weight": 4.757
+    },
+    {
+     "ticker": "TSLA",
+     "name": "Tesla Inc",
+     "ko": "",
+     "weight": 3.705
+    },
+    {
+     "ticker": "MU",
+     "name": "Micron Technology Inc",
+     "ko": "",
+     "weight": 3.669
+    },
+    {
+     "ticker": "AMD",
+     "name": "Advanced Micro Devices Inc",
+     "ko": "",
+     "weight": 3.286
+    },
+    {
+     "ticker": "META",
+     "name": "Meta Platforms Inc",
+     "ko": "",
+     "weight": 3.211
+    },
+    {
+     "ticker": "WMT",
+     "name": "Walmart Inc",
+     "ko": "",
+     "weight": 2.976
+    },
+    {
+     "ticker": "GOOGL",
+     "name": "Alphabet Inc Class A",
+     "ko": "",
+     "weight": 2.952
+    },
+    {
+     "ticker": "SPCX",
+     "name": "Space Exploration Technologies Corp",
+     "ko": "",
+     "weight": 2.784
+    },
+    {
+     "ticker": "GOOG",
+     "name": "Alphabet Inc Class C",
+     "ko": "",
+     "weight": 2.749
+    },
+    {
+     "ticker": "AVGO",
+     "name": "Broadcom Inc",
+     "ko": "",
+     "weight": 2.63
+    },
+    {
+     "ticker": "COST",
+     "name": "Costco Wholesale Corp",
+     "ko": "",
+     "weight": 2.315
+    },
+    {
+     "ticker": "PLTR",
+     "name": "Palantir Technologies Inc",
+     "ko": "",
+     "weight": 1.823
+    }
+   ],
+   "top_weight": 58.11,
    "cash_weight": 0,
    "asia_weight": 0,
    "asia": [],
@@ -942,10 +1215,101 @@
    "name": "RISE 미국나스닥100",
    "index": "나스닥100",
    "proxy": "QQQ",
-   "asof": "2026-11-29",
-   "n_total": 0,
-   "top": [],
-   "top_weight": 0,
+   "asof": "2026-11-30",
+   "n_total": 103,
+   "top": [
+    {
+     "ticker": "AAPL",
+     "name": "Apple Inc",
+     "ko": "",
+     "weight": 8.806
+    },
+    {
+     "ticker": "NVDA",
+     "name": "Nvidia Corp",
+     "ko": "",
+     "weight": 6.266
+    },
+    {
+     "ticker": "MSFT",
+     "name": "Microsoft Corp",
+     "ko": "",
+     "weight": 6.179
+    },
+    {
+     "ticker": "AMZN",
+     "name": "Amazon.Com Inc",
+     "ko": "",
+     "weight": 4.757
+    },
+    {
+     "ticker": "TSLA",
+     "name": "Tesla Inc",
+     "ko": "",
+     "weight": 3.705
+    },
+    {
+     "ticker": "MU",
+     "name": "Micron Technology Inc",
+     "ko": "",
+     "weight": 3.669
+    },
+    {
+     "ticker": "AMD",
+     "name": "Advanced Micro Devices Inc",
+     "ko": "",
+     "weight": 3.286
+    },
+    {
+     "ticker": "META",
+     "name": "Meta Platforms Inc",
+     "ko": "",
+     "weight": 3.211
+    },
+    {
+     "ticker": "WMT",
+     "name": "Walmart Inc",
+     "ko": "",
+     "weight": 2.976
+    },
+    {
+     "ticker": "GOOGL",
+     "name": "Alphabet Inc Class A",
+     "ko": "",
+     "weight": 2.952
+    },
+    {
+     "ticker": "SPCX",
+     "name": "Space Exploration Technologies Corp",
+     "ko": "",
+     "weight": 2.784
+    },
+    {
+     "ticker": "GOOG",
+     "name": "Alphabet Inc Class C",
+     "ko": "",
+     "weight": 2.749
+    },
+    {
+     "ticker": "AVGO",
+     "name": "Broadcom Inc",
+     "ko": "",
+     "weight": 2.63
+    },
+    {
+     "ticker": "COST",
+     "name": "Costco Wholesale Corp",
+     "ko": "",
+     "weight": 2.315
+    },
+    {
+     "ticker": "PLTR",
+     "name": "Palantir Technologies Inc",
+     "ko": "",
+     "weight": 1.823
+    }
+   ],
+   "top_weight": 58.11,
    "cash_weight": 0,
    "asia_weight": 0,
    "asia": [],
@@ -960,10 +1324,101 @@
    "name": "1Q 미국나스닥100",
    "index": "나스닥100",
    "proxy": "QQQ",
-   "asof": "2026-11-29",
-   "n_total": 0,
-   "top": [],
-   "top_weight": 0,
+   "asof": "2026-11-30",
+   "n_total": 103,
+   "top": [
+    {
+     "ticker": "AAPL",
+     "name": "Apple Inc",
+     "ko": "",
+     "weight": 8.806
+    },
+    {
+     "ticker": "NVDA",
+     "name": "Nvidia Corp",
+     "ko": "",
+     "weight": 6.266
+    },
+    {
+     "ticker": "MSFT",
+     "name": "Microsoft Corp",
+     "ko": "",
+     "weight": 6.179
+    },
+    {
+     "ticker": "AMZN",
+     "name": "Amazon.Com Inc",
+     "ko": "",
+     "weight": 4.757
+    },
+    {
+     "ticker": "TSLA",
+     "name": "Tesla Inc",
+     "ko": "",
+     "weight": 3.705
+    },
+    {
+     "ticker": "MU",
+     "name": "Micron Technology Inc",
+     "ko": "",
+     "weight": 3.669
+    },
+    {
+     "ticker": "AMD",
+     "name": "Advanced Micro Devices Inc",
+     "ko": "",
+     "weight": 3.286
+    },
+    {
+     "ticker": "META",
+     "name": "Meta Platforms Inc",
+     "ko": "",
+     "weight": 3.211
+    },
+    {
+     "ticker": "WMT",
+     "name": "Walmart Inc",
+     "ko": "",
+     "weight": 2.976
+    },
+    {
+     "ticker": "GOOGL",
+     "name": "Alphabet Inc Class A",
+     "ko": "",
+     "weight": 2.952
+    },
+    {
+     "ticker": "SPCX",
+     "name": "Space Exploration Technologies Corp",
+     "ko": "",
+     "weight": 2.784
+    },
+    {
+     "ticker": "GOOG",
+     "name": "Alphabet Inc Class C",
+     "ko": "",
+     "weight": 2.749
+    },
+    {
+     "ticker": "AVGO",
+     "name": "Broadcom Inc",
+     "ko": "",
+     "weight": 2.63
+    },
+    {
+     "ticker": "COST",
+     "name": "Costco Wholesale Corp",
+     "ko": "",
+     "weight": 2.315
+    },
+    {
+     "ticker": "PLTR",
+     "name": "Palantir Technologies Inc",
+     "ko": "",
+     "weight": 1.823
+    }
+   ],
+   "top_weight": 58.11,
    "cash_weight": 0,
    "asia_weight": 0,
    "asia": [],
@@ -3060,7 +3515,7 @@
    "name": "ACE 미국30년국채액티브(H)",
    "index": "미국 30년 국채 (환헤지)",
    "proxy": "TLT",
-   "asof": "2026-12-01 확인",
+   "asof": "2026-12-02 확인",
    "n_total": 0,
    "top": [],
    "top_weight": 0,
