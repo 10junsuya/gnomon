@@ -577,3 +577,9 @@
 - 출처: [골드만삭스 — 4Q25·2026년 실적 콜 날짜 (공식)](https://www.goldmansachs.com/pressroom/press-releases/2025/conference-call-dates-to-announce-4q25-and-2026-earnings-results) · Q-20261202-1334-1 · 공식 여부: 공식
 - 확신도: 높음
 - 참고: MRVL·OKTA·CRDO·NTAP 12/2 정규장 반응 요청(T-20261202-0623-4·0653-1)은 미국 12/2 장이 아직 열리지 않아(지금 미국 12/2 새벽) 한국 12/3 06시 이후 차례로 남겨요.
+
+### T-20261202-2023-1 · 반영(넘김 답) · Q-20261202-1834-1 에 대해 — ACN 액센츄어 FY27 1분기 실적 일정(2026-12-17 22:00) 새로 넣고 「다음 발표」 확정
+- 시각: 2026-12-02 20:2x KST
+- 내용: 이번 차례 A·B 대상 없음(지난 실적 일정 모두 done · SNOW·CRM·NTSK 는 미국 12/2 장 마감 뒤 = 한국 12/3 07:00 이라 아직 전 · UEC FY27 1분기 실적은 검색에 아직 안 나옴). C 는 칸 없는 앱 종목이 ETF·GOOG·ECHO(별칭)뿐이라 건너뜀. 넘김 처리: 웹 검색 결과 주소로 액센츄어 공지(Business Wire 전재, 12/1 06:59 EST)를 열어 '콜 2026-12-17(목) 오전 8시 동부, 실적 자료는 콜 전 공개'를 확인했어요(Quill 값과 같음). 한국 시각 12/17 22:00, 오늘부터 15일 뒤라 21일 안. events.json 에 ACN 12/17 일정(type "earn", when "22:00 콜 · 미국 장 시작 전 · 실적 자료는 콜 전 공개", q "2027 회계연도 1분기 (9~11월)", watch 3개: 신규 수주·생성형 AI 수주와 매출·연간 매출 성장 전망) 새로 넣고, earnings.json ACN chart.next.when "2026년 12월 중순 (예상)" → "2026년 12월 17일 (미국 장 시작 전)". 실적 숫자는 그대로. 반영 2026-12-02 20:3x KST.
+- 출처: [액센츄어 1분기 FY27 실적 콜 안내 — Business Wire 전재 (FinancialContent, 12/1)](https://www.financialcontent.com/article/bizwire-2026-12-1-accenture-to-announce-first-quarter-fiscal-2027-results) · 공식 여부: 공식 (회사 보도자료 전재본)
+- 확신도: 높음
