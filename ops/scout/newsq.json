@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-12-02 16:16",
-"rot": 152,
+"updated_kst": "2026-12-02 16:44",
+"rot": 33,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,32 @@
 "CNBC": "63건",
 "Bloomberg": "40건",
 "WSJ": "61건",
-"Reuters": "52건",
+"Reuters": "84건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "1f9e045984a4",
+"t": "VRTX",
+"title": "Vertex Pharmaceuticals (VRTX) Stock May Be A Bargain After FDA Review Delay",
+"url": "https://finance.yahoo.com/markets/stocks/articles/vertex-pharmaceuticals-vrtx-stock-may-071417086.html",
+"pub": "2026-12-02T07:14:17+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T07:44:49+00:00"
+},
+{
+"id": "e16693065ed6",
+"t": "JOBY",
+"title": "Joby Aviation (JOBY) Stock Looks Rich As Dubai Air Taxi Tests Near",
+"url": "https://finance.yahoo.com/markets/stocks/articles/joby-aviation-joby-stock-looks-071327394.html",
+"pub": "2026-12-02T07:13:27+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T07:44:49+00:00"
+},
 {
 "id": "87265bab3de0",
 "t": "SPCX",
@@ -45,6 +65,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-02T07:16:45+00:00"
+},
+{
+"id": "62b94d4bf535",
+"t": "SPCX",
+"title": "Tesla and SpaceX Are Reportedly in Merger Talks. Here's Which Stock I'd Rather Own Ahead of a Deal.",
+"url": "https://www.fool.com/investing/2026/12/02/tesla-and-spacex-are-reportedly-in-merger-talks-here-s-which-stock-i-d-rather-own-ahead-of-a-deal/",
+"pub": "2026-12-02T07:07:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T07:44:49+00:00"
 },
 {
 "id": "705216d69385",
@@ -7994,34 +8024,124 @@
 "seen": "2026-12-01T16:44:54+00:00"
 },
 {
-"id": "9993dbca9d25",
-"t": "AAPL",
-"title": "Michael Burry Just Shorted Coca-Cola, A Stock Warren Buffett Has Held For More Than 35 Years. The ‘Big Short’ Investor Says Even Wall Street’s Safest Stocks Are Too Expensive",
-"url": "https://247wallst.com/investing/2026/12/01/michael-burry-just-shorted-coca-cola-a-stock-warren-buffett-has-held-for-more-than-35-years-the-big-short-investor-says-even-wall-streets-safest-stocks-are-too-expensive/",
-"pub": "2026-12-01T16:04:53+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T16:44:54+00:00"
+"id": "4b063fd9d3cf",
+"t": "",
+"title": "French Budget Balance Actual -134.172B (Forecast -, Previous -159.17B)",
+"url": "https://www.financialjuice.com/News/9875914/French-Budget-Balance-Actual--134172B-Forecast---Previous--15917B.aspx?xy=rss",
+"pub": "2026-12-02T07:45:00+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-02T07:44:49+00:00"
 },
 {
-"id": "47bcbb242ef8",
-"t": "RKLB",
-"title": "Rocket Lab’s $3.57 Billion Opportunity Could Make 2027 a Defining Year for Investors",
-"url": "https://247wallst.com/investing/2026/12/01/rocket-labs-3-57-billion-opportunity-could-make-2027-a-defining-year-for-investors/",
-"pub": "2026-12-01T16:04:31+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T16:44:54+00:00"
+"id": "67b0f41e7207",
+"t": "",
+"title": "Sterling Under Pressure Against Strong US Dollar",
+"url": "https://www.bloomberg.com/news/newsletters/2026-12-02/sterling-under-pressure-against-strong-us-dollar",
+"pub": "2026-12-02T07:38:42+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-02T07:44:49+00:00"
 },
 {
-"id": "0f7c3f7bf369",
-"t": "STRL",
-"title": "Sterling's $6.14B Combined Backlog: What Does It Signal for 2027?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/sterlings-6-14b-combined-backlog-160400036.html",
-"pub": "2026-12-01T16:04:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T18:44:27+00:00"
+"id": "c0a1ad56fb98",
+"t": "",
+"title": "Europe’s Gas Buffers Are Plunging at Fastest Pace in a Decade",
+"url": "https://www.bloomberg.com/news/articles/2026-12-02/europe-s-gas-buffers-are-plunging-at-fastest-pace-in-a-decade",
+"pub": "2026-12-02T07:37:59+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-02T07:44:49+00:00"
+},
+{
+"id": "1f1c6649d5f6",
+"t": "",
+"title": "Horizons Middle East & Africa 12/2/2026 (Video)",
+"url": "https://www.bloomberg.com/news/videos/2026-12-02/horizons-middle-east-africa-12-2-2026-video",
+"pub": "2026-12-02T07:34:42+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-02T07:44:49+00:00"
+},
+{
+"id": "3725ff8a7a68",
+"t": "",
+"title": "Swiss CPI YoY Actual 1.4% (Forecast 1.4%, Previous 1.5%)",
+"url": "https://www.financialjuice.com/News/9875899/Swiss-CPI-YoY-Actual-14-Forecast-14-Previous-15.aspx?xy=rss",
+"pub": "2026-12-02T07:30:32+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-02T07:44:49+00:00"
+},
+{
+"id": "bb22d3793795",
+"t": "",
+"title": "Swiss CPI MoM Actual -0.3% (Forecast -0.2%, Previous 0.2%)",
+"url": "https://www.financialjuice.com/News/9875898/Swiss-CPI-MoM-Actual--03-Forecast--02-Previous-02.aspx?xy=rss",
+"pub": "2026-12-02T07:30:32+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-02T07:44:49+00:00"
+},
+{
+"id": "a9c426519a6c",
+"t": "",
+"title": "Swiss Core CPI YoY Actual 0.6% (Forecast 0.6%, Previous 0.5%)",
+"url": "https://www.financialjuice.com/News/9875900/Swiss-Core-CPI-YoY-Actual-06-Forecast-06-Previous-05.aspx?xy=rss",
+"pub": "2026-12-02T07:30:28+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-02T07:44:49+00:00"
+},
+{
+"id": "90eb62880e29",
+"t": "",
+"title": "Swiss Inflation Slowed in November for First Time in Four Months",
+"url": "https://www.bloomberg.com/news/articles/2026-12-02/swiss-inflation-slowed-in-november-for-first-time-in-four-months",
+"pub": "2026-12-02T07:30:00+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-02T07:44:49+00:00"
+},
+{
+"id": "95a1d353292a",
+"t": "",
+"title": "U.S. Treasury Yields Rise Amid Equity Optimism, Fed Rate Hike Outlook",
+"url": "https://www.wsj.com/finance/investing/u-s-treasury-yields-rise-amid-equity-optimism-fed-rate-hike-outlook-37c8f46b",
+"pub": "2026-12-02T07:30:00+00:00",
+"src": "WSJ",
+"kind": "market",
+"seen": "2026-12-02T07:44:49+00:00"
+},
+{
+"id": "a27a5fc71cea",
+"t": "",
+"title": "What Set Warren Buffett Apart as an Investor?",
+"url": "https://www.bloomberg.com/news/videos/2026-12-02/what-set-warren-buffett-apart-as-an-investor-video",
+"pub": "2026-12-02T07:26:12+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-02T07:44:49+00:00"
+},
+{
+"id": "79569e6849f1",
+"t": "",
+"title": "How Warren Buffett Influenced Chinese Investing",
+"url": "https://www.bloomberg.com/news/videos/2026-12-02/how-warren-buffett-influenced-chinese-investing-video",
+"pub": "2026-12-02T07:24:32+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-02T07:44:49+00:00"
+},
+{
+"id": "ee4f434176a4",
+"t": "",
+"title": "Stock Bulls Look Wary of Betting 2026 Gains on Year-End Rally",
+"url": "https://www.bloomberg.com/news/articles/2026-12-02/bulls-look-wary-of-betting-gains-on-year-end-rally-taking-stock",
+"pub": "2026-12-02T07:17:16+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-02T07:44:49+00:00"
 },
 {
 "id": "163ce150cec4",
@@ -8474,6 +8594,26 @@
 "seen": "2026-12-02T05:14:44+00:00"
 },
 {
+"id": "b056b13938c5",
+"t": "",
+"title": "Wise Group PLC (WISEa.L) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1WNHpjQjV4Z1JEczZxT0lxeFJWUXp6OE9PQ0FwZ1FqREFubkEtcjRnWUttN2VvckMtM1pCcWFIbnJOOXhmTllCLUM4RHJhMmQ1R1hHS0VJbmkwSC1xYnFR?oc=5",
+"pub": "2026-12-02T05:06:17+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T07:44:49+00:00"
+},
+{
+"id": "e2a6e6cfcd74",
+"t": "",
+"title": "T Rowe Price High Income Municipal ETF (THYM.OQ) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5McTdXSHgyUklsRGVXSFpxVHd1enhwMl84ekczNDBKb2VGcnZSTHNpMk9Lc0pDS1lvSm1Xa1BBQjZZQmVfM2VpSDhnQXIwdVQxdGRMRUhsc1dIdw?oc=5",
+"pub": "2026-12-02T05:03:48+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T07:44:49+00:00"
+},
+{
 "id": "6f63cbc19570",
 "t": "",
 "title": "Russian Defence Ministry: hit gas distribution hub in Ukraine's Poltava region",
@@ -8592,6 +8732,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-12-02T05:44:35+00:00"
+},
+{
+"id": "3ab8f3dd56e3",
+"t": "",
+"title": "Counterpoint Quantitative Large Equity ETF (CPQL.N) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFA5OWI0cjlFYWJRNlFkWE5ialEyb3YyYktwdzVNWFZTN0k5NFlJeHZfdThSSGtvR3ByNUpWVE1lUk10LWVoeXpLeHNSTlNMcHA0M0lLOVFqUVZXZV9L?oc=5",
+"pub": "2026-12-02T04:40:00+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T07:44:49+00:00"
 },
 {
 "id": "921e9546668f",
@@ -8784,6 +8934,16 @@
 "seen": "2026-12-02T06:14:47+00:00"
 },
 {
+"id": "df09486332af",
+"t": "",
+"title": "ESTARva.BK - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQQ0RGZENYUUd5NVpJTFpsVnVqMG1FanZ5WHZNMk45VXo3SGd0Y0sxWU5aTGJGUU5qWjljc3F0b0J1TGhvSWlmMk5YcnFGeG4ybnNKcGphTzktX3JFd0lHb0E4MXA4OFFiN0Jxd3NiSks0UEp5SFdOYVFacFV6TURkMw?oc=5",
+"pub": "2026-12-02T03:38:33+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T07:44:49+00:00"
+},
+{
 "id": "a8cc92736ecf",
 "t": "",
 "title": "Amazon prices $13 billion 0.75% convertible senior notes due 2030",
@@ -8802,6 +8962,16 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-12-02T03:44:11+00:00"
+},
+{
+"id": "a29906893d37",
+"t": "",
+"title": "7409.JAX - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNOEJVdnpHYm1PUGdRMGpUenBORnM4YzJaUWYxOTQ1OEJ0M0JpVExWSHZoczc0WERQckZwTVdvV0xfSWFjdXlBTDVHdS1mY0RaeUxXUmRvNXpxa1ZyUE51cTVnVllMRUloUkoxRTdJNnNmR0NUVW9WRUkwaWlOU0NNeDNPUjNpVlJISFFLT0ZhRDI?oc=5",
+"pub": "2026-12-02T03:37:53+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T07:44:49+00:00"
 },
 {
 "id": "443319e409f6",
@@ -8832,6 +9002,16 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-12-02T03:44:11+00:00"
+},
+{
+"id": "b258f76eb7cf",
+"t": "",
+"title": "Direxion Daily S&P Oil & Gas Exp & Prod Bl 2X ETF (GUSH.P) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE51X1pkQWdkaVMzUy1ieEE2XzA5QUVyTjAta2hkWFV6N25XSUVyZzZZVHBVQ1o2T2hlT2N1Ukt5TmlhWVFNWUdIWXNkNnEyeDFMNWJiX1lKUFBCQWY5WFhGY3pXU0xqX2FRM1M0Rnhn?oc=5",
+"pub": "2026-12-02T03:08:00+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T07:44:49+00:00"
 },
 {
 "id": "9ddd368aba4e",
@@ -8882,6 +9062,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-12-02T05:44:35+00:00"
+},
+{
+"id": "72c2e573d22f",
+"t": "",
+"title": "5CSf.TRE%5EK19 - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9MR2FDQVRmbVQ3Q0VKbzI0dkFWMFFlcVM4aGlaRkZDMnZHY1FvMmZhQ3Q0eTBGSGN3WFlPT190UU1SUThvelVjRzhvbE12Ynd5UGVESjJvZG92T2xxYkh0R3ZoUTh2Vzl5MzdSeXBzLS1wb0lJbmFXSA?oc=5",
+"pub": "2026-12-02T02:57:00+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T07:44:49+00:00"
 },
 {
 "id": "2d2966c55617",
@@ -8962,6 +9152,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-12-02T04:55:13+00:00"
+},
+{
+"id": "d8e599da0163",
+"t": "",
+"title": "EBS.MW - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPQ1dYZWY3R2dncnRFbmczWjZNb2NOcEtRRFN0MEF3ekpNcTB0dnBkU1JlN1VJR2xhX1VYbVVtNmRpZjR4YUZncy1UdDBFMVN5S2JabncxS1A5d3l2d1ZZal9KZ1FEc09hSk5odU04V0NTUEZPMWdFZkpVNjF5SmRUQlNB?oc=5",
+"pub": "2026-12-02T02:44:03+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T07:44:49+00:00"
 },
 {
 "id": "79a9854304a9",
@@ -9204,6 +9404,16 @@
 "seen": "2026-12-02T04:14:37+00:00"
 },
 {
+"id": "53507ff99136",
+"t": "",
+"title": "Zug Estates Holding AG (ZUGN.S) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBlTjA1aXAzNXp0RUREV0hONlUtRjJXNFNCenpkZURKdWxnYUlzMEVGREtaVGJfSndVZFN1ZTVWQkRWR0hiWkJCb3VHcFFONGUzdHhWdGI3b1QtQ0ZDdDBRNGNrcUJaVmI5WE5V?oc=5",
+"pub": "2026-12-02T02:08:29+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T07:44:49+00:00"
+},
+{
 "id": "869bd37f910b",
 "t": "",
 "title": "600570.SH - | Stock Price & Latest News - Reuters",
@@ -9362,6 +9572,16 @@
 "src": "WSJ",
 "kind": "market",
 "seen": "2026-12-02T01:44:22+00:00"
+},
+{
+"id": "475c8536c8f2",
+"t": "",
+"title": "RCMT.DY - Reuters",
+"url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNSm42WS1JZlFfLUw4UV81MF9FSE85WGZ4ZWdERU1tN0c1R3BSUVZidmJkZzlsNzlXc2t1eTU3ZjNZd2oxWkl2U3R6WGQ0RGhaZUNZd0RES25WelVCLU1NMzhJTjVXeVpPRXN2eXFvMEJtdS1GQUVkTzVwMVRMd3JHSFVVdTBFUQ?oc=5",
+"pub": "2026-12-02T01:40:54+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T07:44:49+00:00"
 },
 {
 "id": "c1423f304b65",
@@ -9542,6 +9762,16 @@
 "src": "CNBC",
 "kind": "market",
 "seen": "2026-12-02T01:15:02+00:00"
+},
+{
+"id": "5263410137c6",
+"t": "",
+"title": "Xtrackers MSCI USA Screened UCITS 1C ETF (XRSM.MU) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9mM0xIcXp6dXU2QmtkZHBrVjZSQ3RZejR0VmlkMmNwbnRrYWtoc2pYa19rM3k0MjFXZFo0YTR4dk9OdXdhbUV4ZVNLbGlEN0puelZRYmQ0Mmk1NzVfVFd1QWxkNUdjX3cySzZUUl9fdw?oc=5",
+"pub": "2026-12-02T01:15:05+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T07:44:49+00:00"
 },
 {
 "id": "81eac7a96eba",
@@ -9732,6 +9962,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-12-02T04:55:13+00:00"
+},
+{
+"id": "77393f794634",
+"t": "",
+"title": "KBANK.SI - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBhZUJHOV9mZmdVendPZV9rQS1LZUdXaF9veWszcnhFODJ3QWdrQy1CZFo5YUMtN0FDajFPQi1iZWRCUElNdklQT1dad0EtRDBDZ0ZGQ3hvTlowUW56UEZVWE5udWRrcUZHQzBpTHJOUEM?oc=5",
+"pub": "2026-12-02T00:42:00+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T07:44:49+00:00"
 },
 {
 "id": "528746c3da3a",
@@ -10782,246 +11022,6 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-12-01T20:14:37+00:00"
-},
-{
-"id": "8fc2e22f7e72",
-"t": "",
-"title": "Venezuela's Rodriguez: Oil output hit 1.288m b/d",
-"url": "https://www.financialjuice.com/News/9875155/Venezuelas-Rodriguez-Oil-output-hit-1288m-bd.aspx?xy=rss",
-"pub": "2026-12-01T20:04:45+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T20:14:37+00:00"
-},
-{
-"id": "8e0d18d93e2a",
-"t": "",
-"title": "U.S. Treasury Yields Rise on Wall Street Optimism; Eurozone Yields Shake off Lower Inflation Data",
-"url": "https://www.wsj.com/finance/investing/u-s-treasury-yields-rise-amid-wall-street-optimism-fed-rate-hike-expectations-78a22b93",
-"pub": "2026-12-01T20:03:00+00:00",
-"src": "WSJ",
-"kind": "market",
-"seen": "2026-12-01T23:44:23+00:00"
-},
-{
-"id": "c40192b3dbfb",
-"t": "",
-"title": "South Africa Central Bank Moves to Unlock Billions for Short-Term Funding",
-"url": "https://www.bloomberg.com/news/articles/2026-12-01/south-africa-central-bank-to-free-up-billions-to-boost-short-term-funding",
-"pub": "2026-12-01T20:02:27+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-01T20:14:37+00:00"
-},
-{
-"id": "07f4b6ba9b85",
-"t": "",
-"title": "It’s Prime Time for Charity Scams. Here’s How to Spot Them.",
-"url": "https://www.wsj.com/personal-finance/charity-scams-holidays-1fb1905f",
-"pub": "2026-12-01T20:00:00+00:00",
-"src": "WSJ",
-"kind": "market",
-"seen": "2026-12-01T20:14:37+00:00"
-},
-{
-"id": "4f2290a117c5",
-"t": "",
-"title": "Amazon job cuts impact hundreds of white collar workers - source. $AMZN",
-"url": "https://www.financialjuice.com/News/9875135/Amazon-job-cuts-impact-hundreds-of-white-collar-workers---source-AMZN.aspx?xy=rss",
-"pub": "2026-12-01T19:57:54+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T20:14:37+00:00"
-},
-{
-"id": "bd3e72f57762",
-"t": "",
-"title": "Amazon confirms job cuts in stores, human resources units. $AMZN",
-"url": "https://www.financialjuice.com/News/9875134/Amazon-confirms-job-cuts-in-stores-human-resources-units-AMZN.aspx?xy=rss",
-"pub": "2026-12-01T19:57:38+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T20:14:37+00:00"
-},
-{
-"id": "7641fa654d11",
-"t": "",
-"title": "Brent Crude futures settle at $94.79/bbl, up $4.35, 4.81%",
-"url": "https://www.financialjuice.com/News/9875133/Brent-Crude-futures-settle-at-9479bbl-up-435-481.aspx?xy=rss",
-"pub": "2026-12-01T19:54:51+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T20:14:37+00:00"
-},
-{
-"id": "10df05408f33",
-"t": "",
-"title": "Massive LA Storm Charged by El Niño Threatens Deadly Floods",
-"url": "https://www.bloomberg.com/news/videos/2026-12-01/massive-la-storm-fueled-by-el-nino-risks-deadly-floods-video",
-"pub": "2026-12-01T19:47:20+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-01T20:14:37+00:00"
-},
-{
-"id": "b5c969e8ee05",
-"t": "",
-"title": "Authorities probe suspicious package at UK air base used by US forces after it tested positive for a chemical substance, sources cited by WSJ",
-"url": "https://www.financialjuice.com/News/9875114/Authorities-probe-suspicious-package-at-UK-air-base-used-by-US-forces-after-it-tested-positive-for-a-chemical-substance-sources-cited-by-WSJ.aspx?xy=rss",
-"pub": "2026-12-01T19:38:12+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T19:44:07+00:00"
-},
-{
-"id": "fe8952afe298",
-"t": "",
-"title": "NYMEX Nat Gas Jan. futures settle at $3.4850/MMBtu",
-"url": "https://www.financialjuice.com/News/9875108/NYMEX-Nat-Gas-Jan-futures-settle-at-34850MMBtu.aspx?xy=rss",
-"pub": "2026-12-01T19:31:57+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T19:44:07+00:00"
-},
-{
-"id": "2b69ef008d8a",
-"t": "",
-"title": "NYMEX gasoline Jan. futures settle at $2.5338 a gallon",
-"url": "https://www.financialjuice.com/News/9875107/NYMEX-gasoline-Jan-futures-settle-at-25338-a-gallon.aspx?xy=rss",
-"pub": "2026-12-01T19:31:28+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T19:44:07+00:00"
-},
-{
-"id": "6fd6217e7e79",
-"t": "",
-"title": "NYMEX diesel Jan. futures settle at $3.7557 a gallon",
-"url": "https://www.financialjuice.com/News/9875106/NYMEX-diesel-Jan-futures-settle-at-37557-a-gallon.aspx?xy=rss",
-"pub": "2026-12-01T19:31:19+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T19:44:07+00:00"
-},
-{
-"id": "16a8597e8329",
-"t": "",
-"title": "NYMEX WTI crude Jan. futures settle at $86.41 a barrel, up $4.01, 4.87%",
-"url": "https://www.financialjuice.com/News/9875105/NYMEX-WTI-crude-Jan-futures-settle-at-8641-a-barrel-up-401-487.aspx?xy=rss",
-"pub": "2026-12-01T19:31:09+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T19:44:07+00:00"
-},
-{
-"id": "3391ee797735",
-"t": "",
-"title": "CVS Health Corporation (CVS) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMi0AJBVV95cUxQbWJuVThWTklTWXVfYUxRMHJEQ1Atd1llWldjaTRGNHk0cVU0bE82a210UW9jNzJtWnJQQzZNaWt2MGZya18zWmJaNUMzSzNvdllCelpUZi03UjNUaWotMHN4cDR1N3Y5N25pOUxFVEtDQzB0TmpxSzZJZ3F0bFhwd1d6R0VYVWtxc0VFSkkwak8tQ1hhSENfRGt1UEtUYzdYb0ZnWXdWSnlxeGxneVBadzRES20yRnBFazZyc002NjF6MGU2ai1vWm83OW9nN3BzNS1wX0p1UHdtYUhIWmd6UnEteExqZmhjVXJSNkxVSDNUT0dlMVRMSWo0TER3RHNMTWVBREhVUFgyR1FRQlI4YXFuNWxfOVUyal9DMjhMT0xVV1pNc19ScnNGN1lTWjMyYUVhUkhxMEN4RkZEWklrTzBwMWtDUDR1SjZ0MFdEYU4?oc=5",
-"pub": "2026-12-01T19:26:58+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-01T23:44:23+00:00"
-},
-{
-"id": "960bb592f6ee",
-"t": "",
-"title": "Trump’s immigration crackdown is slowing the economy and shrinking the population, report says",
-"url": "https://www.cnbc.com/2026/12/01/trump-immigration-gdp-population-growth.html",
-"pub": "2026-12-01T19:24:52+00:00",
-"src": "CNBC",
-"kind": "market",
-"seen": "2026-12-01T19:44:07+00:00"
-},
-{
-"id": "02b21da3422c",
-"t": "",
-"title": "Canadian dollar steadies against US counterpart as oil prices jump - Reuters",
-"url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQeGRWNENmOHhCNFI2aG9IRmx0V0gzLWxNZ29ySDdvaGVYR1lDckhqWDc4R201RWdkQ2NUM3UzT2pfMk45aGU2aWVYZ0tsVVFMNk1LTzVEbWo5NkZ1ZnkzbV9Pcy1HT1Atek9Ba2xFVUk5ZG5zZkhCSnVsR0duTktWUHNKLUIyUUpkLWZFc3FrUGdWa1FxVlJtNmxOOUNSaUR4VlhmTGZBX2tGUjBtQ1hF?oc=5",
-"pub": "2026-12-01T19:21:43+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-01T20:14:37+00:00"
-},
-{
-"id": "fed12fe7dc76",
-"t": "",
-"title": "Nasdaq Rises as Markets Continue to Stabilize",
-"url": "https://www.wsj.com/finance/stocks/stock-futures-hold-on-to-gains-as-nvidia-ceo-readies-for-congress-d8c80e62",
-"pub": "2026-12-01T19:20:00+00:00",
-"src": "WSJ",
-"kind": "market",
-"seen": "2026-12-01T20:54:22+00:00"
-},
-{
-"id": "7b9b29e37d5f",
-"t": "",
-"title": "Americans worry about losing health insurance. Here is how to pay less for it - Reuters",
-"url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQemVHRW9Pcjk3OWU4QnJNOFR1U2Q0Z2lYcDRMYTVrZ25wUy13Y3VEbXliVDJ4RUlfVFVnOFptYlY0Y1pLYU1STHVwaDFzN1VETWtSeEJWQVVvSnpSNXZ4UUNreU5JYkhQMjluVEoxMWxsUTdZOGVLdWtRa05YWWk3bjI4Nks5aVRKcXA5cXZ1aWE1RVkyN1k5TzBQaVpuWFVVLUdHYzQxM2M0cEFwbHdxbEFDdVJKdnRHVTRfN2lmdmFpSHRD?oc=5",
-"pub": "2026-12-01T19:18:30+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-01T20:14:37+00:00"
-},
-{
-"id": "e54d634ab31e",
-"t": "",
-"title": "Gold Settles Lower As Yields, U.S. Dollar Rise",
-"url": "https://www.wsj.com/finance/commodities-futures/gold-slips-on-stronger-dollar-hawkish-fed-expectations-96c8267a",
-"pub": "2026-12-01T19:13:00+00:00",
-"src": "WSJ",
-"kind": "market",
-"seen": "2026-12-01T20:14:37+00:00"
-},
-{
-"id": "71ee8e216c16",
-"t": "",
-"title": "Cyber Monday online shopping hits record $15.6B as AI tools reshape how consumers find deals",
-"url": "https://www.foxbusiness.com/economy/cyber-monday-online-shopping-hits-record-ai-tools-reshape-how-consumers-find-deals",
-"pub": "2026-12-01T19:11:41+00:00",
-"src": "Fox Business",
-"kind": "market",
-"seen": "2026-12-01T19:14:35+00:00"
-},
-{
-"id": "68d9f64c41cf",
-"t": "",
-"title": "Two Trump-Linked Crypto Firms Soar After AI Restructuring Deal",
-"url": "https://www.bloomberg.com/news/articles/2026-12-01/two-trump-linked-crypto-firms-soar-after-ai-restructuring-deal",
-"pub": "2026-12-01T19:11:41+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-01T19:44:07+00:00"
-},
-{
-"id": "164346dae594",
-"t": "",
-"title": "OpenAI: Fix has been deployed for issues with Chat and Dots",
-"url": "https://www.financialjuice.com/News/9875087/OpenAI-Fix-has-been-deployed-for-issues-with-Chat-and-Dots.aspx?xy=rss",
-"pub": "2026-12-01T19:10:42+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T19:14:35+00:00"
-},
-{
-"id": "d57088b15247",
-"t": "",
-"title": "Landmark energy permit bill clears key House procedural vote",
-"url": "https://www.financialjuice.com/News/9875086/Landmark-energy-permit-bill-clears-key-House-procedural-vote.aspx?xy=rss",
-"pub": "2026-12-01T19:09:36+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T19:14:35+00:00"
-},
-{
-"id": "bc46de86745c",
-"t": "",
-"title": "Mexico’s Weaker Peso Leads to $6 Billion Haul in Remittances",
-"url": "https://www.bloomberg.com/news/articles/2026-12-01/mexico-s-weaker-peso-leads-to-6-billion-haul-in-remittances",
-"pub": "2026-12-01T19:08:59+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-01T19:44:07+00:00"
 }
 ]
 }
