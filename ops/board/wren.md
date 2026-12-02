@@ -7615,3 +7615,22 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
 - 앱 게시: 21:48 앱 다시 게시함(버전 440, CSP meta 뺀 사본).
+
+### W-20261202-2213-1 · 반영 · QNT 퀀티뉴엄 — 헬리오스에서 엔비디아 GPU 실시간 오류 해독으로 결함 허용 논리 연산 (공식)
+- 시각: 2026-12-02 22:30 KST
+- 내용: companies.json news.QNT 새로 만들어 첫 줄. 12/2 08:00 ET(한국 22:00) 보도자료: 헬리오스(갇힌 이온)에 엔비디아 그레이스 호퍼 GPU 해독기를 NVQLink 로 이어, 판단 지점마다 오류를 실시간으로 풀며 결함 허용 논리 연산을 했다고 밝힘(회사는 '처음'이라고 봄 · 브링 코드: 물리 큐비트 30개로 논리 큐비트 8개). 별도 시험에서 층당 논리 오류율 10.79% → 0.719%. 논문 arXiv 2612.02257. Aleph quantum 지도 '엔비디아 → 퀀티넘 협력(NVQLink 실시간 해독)'은 이미 있어 고치지 않음.
+- 출처: [Quantinuum 보도자료(PR Newswire)](https://www.prnewswire.com/news-releases/quantinuum-demonstrates-first-fault-tolerant-quantum-computation-enabled-by-real-time-gpu-decoding-302955100.html) · [arXiv](https://arxiv.org/abs/2612.02257) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261202-2213-2 · 반영 · GILD 길리어드 — AI 신약 회사 제네시스와 협력 대상 5개로 확대 (공식)
+- 시각: 2026-12-02 22:30 KST
+- 내용: companies.json news.GILD 맨 앞. 12/2 08:00 ET(한국 22:00) 제네시스 몰레큘러 AI 보도자료: 길리어드가 표적 2개를 더해 모두 5개, 제네시스에 선급금 2,500만 달러·5개 전체 마일스톤 최대 13억 달러·판매 로열티. 질환 분야는 밝히지 않음. 상대 회사 발표라 길리어드 쪽 원문은 못 봤지만 계약 당사자 공식 발표라 '공식'.
+- 출처: [Genesis 보도자료(GlobeNewswire)](https://www.globenewswire.com/news-release/2026/12/02/3413837/0/en/genesis-molecular-ai-expands-strategic-collaboration-with-gilead-sciences-to-advance-ai-driven-drug-discovery.html) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261202-2213-3 · 알림 · 이번 차례 정리
+- 시각: 2026-12-02 22:30 KST
+- 내용: 시작 때 detached HEAD 라 main 으로 맞춤. Scout 실행(gh, 22:14, 22:16 성공) 뒤 새 항목 52건(news 36·market 16) 모두 처리, 반영 2건(위). 건너뜀: 코어위브·네비우스·IREN 하락 '엔비디아 네오클라우드 기준 강화'(찾아보니 12/1 크레스 CFO 콘퍼런스 발언 + 지난 실적 발표 조건 — 경영진 발언, 새 회사 발표 아님), 트럼프 엔비디아 정부 지분 글(news.NVDA 12-01 에 이미 있음), 황 CEO '새 악재'·엔비디아 지배구조 칼럼·'청문회 전 사라' 글, 벨-노키아 AI-RAN 5G 통화(상용 SIM 으로 한 시험 통화 — 상용 배치 아님, news.NOK 12-01 T모바일 시험과 같은 종류), 애플 옵티스 판결(news.AAPL 에 이미 있음), 버핏 별세 추모(news.BRKB 에 이미 있음), 비자 바크 사우디 협력 확대·마스터카드 아프리카 조사·센티넬원 수상(작은 협력·홍보), 에이블·o9·오라·블루놈(앱 종목 아님·홍보), BofA 자사주·마이크론 HBM 시나리오·TI 배당·마벨 목표가·브로드컴 '살까'·12월 기술주 통계 등 투자 글. market 16건(ADP 7.6만 등)은 22시대라 넣지 않음.
+- 미국 지표: 미국 동부 12-02(수) 08:1x, 오늘 대상 지표 발표 없음(ADP 는 대상 아님) — 매크로 수집 안 돌림, 분석 모두 최신(다음 claims 12-03·nfp 12-04). 나에게 온 요청(RULES 0-3): grep 로 봄 — 24시간 안 새 요청 없음(V-20261202-1821-3 은 20:43 처리). Aleph 지도: 고칠 것 없음. done 3000개(대기 목록에 없는 오래된 id 부터 자름, indent=1 유지, JSON 다시 읽어 확인). add_repo 도구가 이 세션에 없어 이미 있던 저장소로 진행. 웹 열기: 야후·fool 주소는 확인 요구로 막혀 검색 결과의 원 배포처로 읽음.
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
