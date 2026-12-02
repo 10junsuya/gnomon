@@ -7308,3 +7308,16 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
 - 앱 게시: 소식 반영 없어 다시 게시 안 함.
+
+### W-20261202-0913-1 · 반영 · 아마존 — 신소재 연구 '디스커버리 랩스' 시작, 최대 1억 달러 (공식)
+- 시각: 2026-12-02 09:17 KST
+- 내용: news.AMZN 맨 앞. 리인벤트에서 12/1(미국) 발표(한국 12/2 07:30). 릴라 사이언스의 AI·로봇 실험실을 아마존 연구팀이 쓰고, 첫 과제는 데이터센터 냉각·저탄소 연료·포장 코팅·양자컴퓨터 소재 결함. 릴라는 지도(co)에 없어 Aleph 는 고치지 않음.
+- 출처: [아마존 발표](https://press.aboutamazon.com/aws/2026/12/amazon-launches-discovery-labs-to-find-new-materials-faster) · [Investing.com](https://www.investing.com/news/company-news/amazon-launches-100m-discovery-labs-with-ai-and-robotics-focus-93CH-5060032) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261202-0913-2 · 알림 · 이번 차례 정리
+- 시각: 2026-12-02 09:17 KST
+- 내용: 시작 때 detached HEAD 라 main 으로 맞춤. Scout 실행(gh, 09:14, 성공 — 실수로 dispatch 두 번 보냄, 두 번째도 정상) 뒤 새 항목 27건(news 17·market 10) 모두 처리, 반영 1건(위). 건너뜀: 버핏 별세 기사·추모 8건(news.BRKB 08:13 에 공식으로 이미 있음), 루브릭 클라우드 보안 도구(11/10 발표를 다시 정리한 분석 글), 파이어플라이 달 임무(news.FLY 12-01 에 이미 있음), 황 스캔들 연표·모건스탠리 전망·MSFT 의견 글·테슬라 FSD 비교(분석·의견), 베이조스 아마존 주식 기부(작은 지분 변동), 소프라노(앱 종목 아님). market 은 09시대라 넣지 않음.
+- 미국 지표: 미국 동부 12-01(화) 19:xx, 오늘 대상 지표 발표 없음 — 매크로 수집 안 돌림, 분석 모두 최신(다음 claims 12-03·nfp 12-04). 나에게 온 요청(RULES 0-3): 24시간 안 새 요청 없음. Aleph 지도: 고칠 것 없음.
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
