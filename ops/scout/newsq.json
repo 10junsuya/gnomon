@@ -1,21 +1,41 @@
 {
-"updated_kst": "2026-12-02 13:55",
-"rot": 150,
+"updated_kst": "2026-12-02 14:14",
+"rot": 31,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
-"Yahoo Finance": "119종목 확인 · 실패 1",
+"Yahoo Finance": "120종목 확인 · 실패 0",
 "GlobeNewswire": "실패 HTTPError",
 "PR Newswire": "0건",
 "Business Wire": "0건",
 "CNBC": "63건",
 "Bloomberg": "40건",
 "WSJ": "61건",
-"Reuters": "57건",
+"Reuters": "71건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "db7b98a93073",
+"t": "NVDA",
+"title": "Asian stocks lose momentum as Nvidia scrutiny revives AI trade jitters",
+"url": "https://finance.yahoo.com/technology/ai/articles/asian-stocks-lose-momentum-nvidia-045452618.html",
+"pub": "2026-12-02T04:54:52+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T05:14:44+00:00"
+},
+{
+"id": "a59a0d24fb95",
+"t": "SMR",
+"title": "OKLO, SMR Stocks Slump Overnight After Analyst Slashes Price Targets On The Nuclear Companies",
+"url": "https://stocktwits.com/news-articles/markets/equity/oklo-smr-stocks-slump-overnight-after-analyst-slashes-price-targets-on-the-nuclear-companies/cN5T3zeR9Ym",
+"pub": "2026-12-02T04:47:23+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T05:14:44+00:00"
+},
 {
 "id": "1ce265d6af80",
 "t": "NVDA",
@@ -1765,6 +1785,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-01T22:44:14+00:00"
+},
+{
+"id": "122fbe7fea52",
+"t": "PANW",
+"title": "How to Play the Fear-Driven Rally in Palo Alto Networks Stock",
+"url": "https://www.barchart.com/story/news/9088825/how-to-play-the-fear-driven-rally-in-palo-alto-networks-stock",
+"pub": "2026-12-01T22:29:51+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T05:14:44+00:00"
 },
 {
 "id": "ceb7c76215a2",
@@ -7994,34 +8024,74 @@
 "seen": "2026-12-01T16:15:07+00:00"
 },
 {
-"id": "61b680e8bab6",
-"t": "NVDA",
-"title": "ASUS Unveils NVIDIA Vera RTX PRO Server with New XA P8N-E2X for Agentic AI at NVIDIA GTC Washington, D.C. 2026",
-"url": "https://finance.yahoo.com/technology/ai/articles/asus-unveils-nvidia-vera-rtx-154600078.html",
-"pub": "2026-12-01T15:46:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T16:15:07+00:00"
+"id": "13157c00efc5",
+"t": "",
+"title": "RBI to hold second overnight variable rate repo auction under LAF for 500 billion rupees",
+"url": "https://www.financialjuice.com/News/9875754/RBI-to-hold-second-overnight-variable-rate-repo-auction-under-LAF-for-500-billion-rupees.aspx?xy=rss",
+"pub": "2026-12-02T05:07:39+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-02T05:14:44+00:00"
 },
 {
-"id": "f4f7286bf2cc",
-"t": "ORCL",
-"title": "Beaten-Down Nebius Packs More December Bounce Potential Than Oracle",
-"url": "https://247wallst.com/investing/2026/12/01/beaten-down-nebius-packs-more-december-bounce-potential-than-oracle/",
-"pub": "2026-12-01T15:45:55+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T16:15:07+00:00"
+"id": "6f63cbc19570",
+"t": "",
+"title": "Russian Defence Ministry: hit gas distribution hub in Ukraine's Poltava region",
+"url": "https://www.financialjuice.com/News/9875753/Russian-Defence-Ministry-hit-gas-distribution-hub-in-Ukraines-Poltava-region.aspx?xy=rss",
+"pub": "2026-12-02T05:03:46+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-02T05:14:44+00:00"
 },
 {
-"id": "85bba2937291",
-"t": "ASX",
-"title": "Asian Equities Traded in the US as American Depositary Receipts Rise in Tuesday Trading",
-"url": "https://finance.yahoo.com/markets/world-indices/articles/asian-equities-traded-us-american-154552443.html",
-"pub": "2026-12-01T15:45:52+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T17:14:06+00:00"
+"id": "fe5f3d5878e6",
+"t": "",
+"title": "Russian Defence Ministry: Struck ship carrying cargo for Ukrainian forces in Black Sea",
+"url": "https://www.financialjuice.com/News/9875752/Russian-Defence-Ministry-Struck-ship-carrying-cargo-for-Ukrainian-forces-in-Black-Sea.aspx?xy=rss",
+"pub": "2026-12-02T05:03:10+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-02T05:14:44+00:00"
+},
+{
+"id": "1baa7bef2471",
+"t": "",
+"title": "Mitsui OSK CEO Sees Shift to Shorter Tanker Deals",
+"url": "https://www.bloomberg.com/news/videos/2026-12-02/mitsui-osk-ceo-sees-shift-to-shorter-tanker-deals-video",
+"pub": "2026-12-02T05:01:07+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-02T05:14:44+00:00"
+},
+{
+"id": "5c02b2535015",
+"t": "",
+"title": "Kyrgyzstan’s Economy Reaps Rewards as Russia Sanctions Spur Growth",
+"url": "https://www.bloomberg.com/news/features/2026-12-02/kyrgyzstan-s-economy-reaps-rewards-as-russia-sanctions-spur-growth",
+"pub": "2026-12-02T05:00:23+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-02T05:14:44+00:00"
+},
+{
+"id": "7f61c1defa22",
+"t": "",
+"title": "Japanese Consumer Confidence Actual 34.5 (Forecast 34.7, Previous 35.0)",
+"url": "https://www.financialjuice.com/News/9875721/Japanese-Consumer-Confidence-Actual-345-Forecast-347-Previous-350.aspx?xy=rss",
+"pub": "2026-12-02T05:00:05+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-02T05:14:44+00:00"
+},
+{
+"id": "2e5cec745633",
+"t": "",
+"title": "Warren Buffett’s Advice for Living a Financially Savvy Life",
+"url": "https://www.wsj.com/finance/investing/warren-buffetts-advice-for-living-a-financially-savvy-life-637ec488",
+"pub": "2026-12-02T04:59:00+00:00",
+"src": "WSJ",
+"kind": "market",
+"seen": "2026-12-02T05:14:44+00:00"
 },
 {
 "id": "712a73989b5f",
@@ -8062,6 +8132,26 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-12-02T04:55:13+00:00"
+},
+{
+"id": "7746849ed60c",
+"t": "",
+"title": "Indonesia’s Danantara Faces ‘Leadership Vacuum’ After CIO Exit",
+"url": "https://www.bloomberg.com/news/articles/2026-12-02/indonesia-s-danantara-faces-leadership-vacuum-after-cio-exit",
+"pub": "2026-12-02T04:49:52+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-02T05:14:44+00:00"
+},
+{
+"id": "921e9546668f",
+"t": "",
+"title": "Counterpoint Quantitative International Equity ETF (CPQI.N) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE44WXUxdGJRaFktWW0wekJMX1MxeDNDbmw5NzJneEh4ZnhMdE1hVXc2QVZkbHZWYmxGM2FrSkEtU3dYNzdlN0FYS0NTZlFINlQwcE9vTGNya1dvcXBxTE5sZlY3R3R1WkhNREZNcg?oc=5",
+"pub": "2026-12-02T04:32:45+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T05:14:44+00:00"
 },
 {
 "id": "43219ef91587",
@@ -8162,6 +8252,16 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-12-02T04:14:37+00:00"
+},
+{
+"id": "3787310905c8",
+"t": "",
+"title": "5975.JSF - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNN0htZHBORmNPVVpZZGE0THFibG50RVc3V2REaTJXTXltMkMyNmFPdEY2d3JPMUstaG90aGE0OUQxeEJnaGcxSXZBOEtldDlXZ2ZVdUZyU0pMWWlWWDFTWmQxSGROVlpDYzlNXzBOSXJGRll4VWNYZVNpZWZNSzRRZlpmMklYNkU?oc=5",
+"pub": "2026-12-02T03:44:24+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T05:14:44+00:00"
 },
 {
 "id": "e5eff73335e4",
@@ -8332,6 +8432,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-12-02T04:55:13+00:00"
+},
+{
+"id": "ef564b9163ac",
+"t": "",
+"title": "GRMI.V - Reuters",
+"url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOUEpWYXB6MGRrWU1tQy10c0FpM1pDdk9xRGZBMHFxWlo1dXFhc1RqejZkWE04X1RYbHpONVlNcU5MYjI0YWN0c3FqZjFYZ09NU1VzTkZRTHpoSHBrV0xYRzNSRjdIUnNraWR3T05TOF9jdmJCUjQ2b3ppV0xCWE1YWg?oc=5",
+"pub": "2026-12-02T02:43:35+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T05:14:44+00:00"
 },
 {
 "id": "64c738aaf971",
@@ -9824,6 +9934,16 @@
 "seen": "2026-12-01T21:14:46+00:00"
 },
 {
+"id": "eedb067ca605",
+"t": "",
+"title": "U.S. Natural Gas Futures Gain on Colder Weather Forecasts",
+"url": "https://www.wsj.com/finance/commodities-futures/u-s-natural-gas-futures-rebound-with-help-from-weather-8119d62e",
+"pub": "2026-12-01T21:07:00+00:00",
+"src": "WSJ",
+"kind": "market",
+"seen": "2026-12-02T05:14:44+00:00"
+},
+{
 "id": "2ffaa2abb40a",
 "t": "",
 "title": "$MRVL Marvell Technology Q3 2026 Earnings",
@@ -10902,126 +11022,6 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-12-01T16:44:54+00:00"
-},
-{
-"id": "70afc1bf2039",
-"t": "",
-"title": "Trump on Iran: We want to end it long term.",
-"url": "https://www.financialjuice.com/News/9874886/Trump-on-Iran-We-want-to-end-it-long-term.aspx?xy=rss",
-"pub": "2026-12-01T16:27:24+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T16:44:54+00:00"
-},
-{
-"id": "cc321a063c84",
-"t": "",
-"title": "Trump: We'll see what happens with Iran",
-"url": "https://www.financialjuice.com/News/9874885/Trump-Well-see-what-happens-with-Iran.aspx?xy=rss",
-"pub": "2026-12-01T16:27:14+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T16:44:54+00:00"
-},
-{
-"id": "c66eed571a92",
-"t": "",
-"title": "Bond Traders Eye Jobs for Fed Rate-Hike Path Clues",
-"url": "https://www.bloomberg.com/news/videos/2026-12-01/bond-traders-eye-jobs-for-fed-rate-hike-path-clues-video",
-"pub": "2026-12-01T16:27:12+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-01T16:44:54+00:00"
-},
-{
-"id": "384f942d2ffe",
-"t": "",
-"title": "US Construction Spending on Data Centers Eclipses $100 Billion",
-"url": "https://www.bloomberg.com/news/articles/2026-12-01/us-construction-spending-on-data-centers-eclipses-100-billion",
-"pub": "2026-12-01T16:27:11+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-01T16:44:54+00:00"
-},
-{
-"id": "c7ecc7ffbd18",
-"t": "",
-"title": "Exxon seeks Iraq expansion with 1m barrel a day oil field $XOM",
-"url": "https://www.financialjuice.com/News/9874884/Exxon-seeks-Iraq-expansion-with-1m-barrel-a-day-oil-field-XOM.aspx?xy=rss",
-"pub": "2026-12-01T16:26:42+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T16:44:54+00:00"
-},
-{
-"id": "7821c91f99af",
-"t": "",
-"title": "Trump: Iran is in very bad shape right now.",
-"url": "https://www.financialjuice.com/News/9874883/Trump-Iran-is-in-very-bad-shape-right-now.aspx?xy=rss",
-"pub": "2026-12-01T16:26:27+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T16:44:54+00:00"
-},
-{
-"id": "d3a1af8885c6",
-"t": "",
-"title": "Exxon Seeks Iraq Expansion With 1 Million Barrel a Day Oil Field",
-"url": "https://www.bloomberg.com/news/articles/2026-12-01/exxon-seeks-iraq-expansion-with-1-million-barrel-a-day-oil-field",
-"pub": "2026-12-01T16:26:06+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-01T16:44:54+00:00"
-},
-{
-"id": "21e95d6674a4",
-"t": "",
-"title": "Trump Participates in a Bilateral Meeting with the President of Azerbaijan",
-"url": "https://www.financialjuice.com/News/9874870/Trump-Participates-in-a-Bilateral-Meeting-with-the-President-of-Azerbaijan.aspx?xy=rss",
-"pub": "2026-12-01T16:17:26+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T16:44:54+00:00"
-},
-{
-"id": "5bbd95d80bde",
-"t": "",
-"title": "US Ex AI Czar: The government doesn't have technical expertise to review models.",
-"url": "https://www.financialjuice.com/News/9874859/US-Ex-AI-Czar-The-government-doesnt-have-technical-expertise-to-review-models.aspx?xy=rss",
-"pub": "2026-12-01T16:15:19+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T16:15:07+00:00"
-},
-{
-"id": "585a8765a665",
-"t": "",
-"title": "Trump: Signing a big trade deal today",
-"url": "https://www.financialjuice.com/News/9874858/Trump-Signing-a-big-trade-deal-today.aspx?xy=rss",
-"pub": "2026-12-01T16:15:15+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T16:15:07+00:00"
-},
-{
-"id": "62c987f28e73",
-"t": "",
-"title": "National Retail Federation Economist: 154.3 million or 70% of Thanksgiving weekend shoppers were in stores, up from 64% last year",
-"url": "https://www.financialjuice.com/News/9874857/National-Retail-Federation-Economist-1543-million-or-70-of-Thanksgiving-weekend-shoppers-were-in-stores-up-from-64-last-year.aspx?xy=rss",
-"pub": "2026-12-01T16:12:16+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T16:15:07+00:00"
-},
-{
-"id": "90b1ecffd0e5",
-"t": "",
-"title": "National Retail Federation Economist: Consumers are choosing to spend rather than save despite higher costs due to tariffs, inflation and energy cost",
-"url": "https://www.financialjuice.com/News/9874856/National-Retail-Federation-Economist-Consumers-are-choosing-to-spend-rather-than-save-despite-higher-costs-due-to-tariffs-inflation-and-energy-cost.aspx?xy=rss",
-"pub": "2026-12-01T16:10:41+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T16:15:07+00:00"
 }
 ]
 }
