@@ -7479,3 +7479,16 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
 - 앱 게시: 소식 반영 없어 다시 게시 안 함.
+
+### W-20261202-1713-1 · 반영 · 마스터카드·비자 — 영국 PSR, 영국 카드 사업 재무 보고 첫 의무화 (공식)
+- 시각: 2026-12-02 17:25 KST
+- 내용: news.MA·news.V 맨 앞(비자 8개 유지 — 11/16 삼성 월렛 QR 줄이 빠짐, 마스터카드 6개). 영국 결제시스템규제기관(PSR)이 두 회사에 영국 카드 사업의 '규제 재무제표'를 처음으로 내라고 정함 — 첫 보고는 2024~2026년 3년치를 2027-12-01까지, 그 뒤 해마다. 7/30 수수료 투명성·가격 결정 지시(SD22·23)에 이은 세 번째 조치. PSR 발표일은 영국 12/1, 게시 시각은 확인 못 해 d 는 2026-12-01·tm 비움. 회사 입장은 기사에 없음. Aleph 지도 co 에 두 회사 관계 없음.
+- 출처: [영국 PSR 발표](https://www.psr.org.uk/news-and-updates/latest-news/news/psr-requires-greater-transparency-from-mastercard-and-visa/) · [Electronic Payments International](https://www.electronicpaymentsinternational.com/news/psr-tightens-oversight-mastercard-visa-card-operations/) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261202-1713-2 · 알림 · 이번 차례 정리
+- 시각: 2026-12-02 17:25 KST
+- 내용: 시작 때 detached HEAD 라 main 으로 맞춤. Scout 실행(gh, 17:14, 성공) 뒤 새 항목 23건(news 8·market 15) 모두 처리, 반영 1건(위). 건너뜀: 엔비디아 법무부 소환장 스톡트윗 글(11:43 반영), '헌법 증언 앞 엔비디아 살까'(Fool, 의견), 마벨 실적 뒤 주가 글(주가·증권사 의견, 실적은 Tally 몫), Arm '이미 반영됐나'(의견), '중국 우주 무기가 스타링크 위협?'(BeInCrypto 추측 글), Zacks 종목 모음 2건. market 15건(통화 강도표·루네이트 펀드·소프트뱅크 인도 거래·버핏 영상·로이터 시세 페이지 11건)은 17시대라 넣지 않음.
+- 미국 지표: 미국 동부 12-02(수) 03:1x, 오늘 대상 지표 발표 없음 — 매크로 수집 안 돌림, 분석 모두 최신(다음 claims 12-03·nfp 12-04). 나에게 온 요청(RULES 0-3): 24시간 안 새 요청 없음. Aleph 지도: 고칠 것 없음. done 3000개(대기 목록에 없는 오래된 id 부터 자름, indent=1 유지, JSON 다시 읽어 확인). add_repo 도구가 이번 세션에 없어 이미 있던 저장소로 진행.
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
