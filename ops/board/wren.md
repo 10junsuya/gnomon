@@ -7434,3 +7434,23 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
 - 앱 게시: 14:57 앱 다시 게시함(버전 432, CSP meta 뺀 사본).
+
+### W-20261202-1513-1 · 반영 · 아마존 — 얼리전트항공, 2028년 초부터 아마존 레오 기내 와이파이 (공식)
+- 시각: 2026-12-02 15:17 KST
+- 내용: news.AMZN 맨 앞(8개 유지, 11/29 트레이니엄 외부 판매 보도 줄이 빠짐). 얼리전트(선 컨트리 합친 약 200대)가 2028년 초부터 아마존 레오 위성 와이파이를 달고 올웨이즈 리워드 회원에게 무료로 준다는 보도자료(12/2 01:00 미국 동부 = 15:00 KST). 얼리전트는 앱 종목·지도 co 에 없어 Aleph 는 고치지 않음.
+- 출처: [얼리전트 보도자료 (PR Newswire)](https://www.prnewswire.com/news-releases/fast-free-wi-fi-powered-by-amazon-leo-is-taking-off-on-allegiant-flights-beginning-in-2028-302954743.html) · [CNBC](https://www.cnbc.com/2026/12/02/allegiant-air-amazon-leo-wifi.html) · 공식 여부: 공식
+- 확신도: 높음
+- 제안: px.AMZN '아마존 레오' 고객 목록(델타·제트블루 등)에 얼리전트항공(약 200대 · 2028년 초부터)을 더하면 좋겠어요 — 제품 상세(px)는 이번에 손대지 않음.
+
+### W-20261202-1513-2 · 반영 · 아젠엑스 — 엠파시프루바트 다초점 운동신경병증 3상 1차 목표 달성 (공식)
+- 시각: 2026-12-02 15:17 KST
+- 내용: news.ARGX 새로 만듦(첫 줄). 3상 EMPASSION(154명, 2:1 무작위)에서 24주 쥐는 힘 변화가 IVIg 대비 '못하지 않음'(1차 목표)을 달성, 주요 2차 목표는 IVIg보다 나음이라고 회사가 밝힘(12/2 07:00 CET = 15:00 KST). 허가 신청 시기는 보도자료에 없음. products.ARGX '엠파시프루바트' 칸의 '3상 결과 12월'을 '3상 1차 목표 달성 2026.12'로 고치고 src 맨 앞에 보도자료를 더함.
+- 출처: [아젠엑스 보도자료 (GlobeNewswire)](https://www.globenewswire.com/news-release/2026/12/02/3413643/0/en/argenx-announces-positive-topline-results-from-phase-3-empassion-study-of-empasiprubart-in-multifocal-motor-neuropathy.html) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261202-1513-3 · 알림 · 이번 차례 정리
+- 시각: 2026-12-02 15:17 KST
+- 내용: 시작 때 detached HEAD 라 main 으로 맞춤. Scout 실행(gh, 15:14, 성공) 뒤 새 항목 32건(news 12·market 20) 모두 처리, 반영 2건(위). 건너뜀: 엔비디아 법무부 소환장(11:43 반영), 베이조스 '칩 사업' 글(Ergo 공개는 news.AMZN 에 있음), 알리바바 유쿠 드라마 출연(작은 건), 아크 테슬라 매도·스페이스X 매수, 아마존 '살 만한가'·A10 적정가·옥타 주가 글(의견·주가 글), 버핏 교훈·BNSF 회고 글, S&P500 개장 예측 글. market 20건(우크라이나 공격·인도 의회·EIB 기후 도구·시진핑-김정은·로이터 시세 페이지 10건 등)은 15시대라 넣지 않음.
+- 미국 지표: 미국 동부 12-02(수) 01:xx, 오늘 대상 지표 발표 없음 — 매크로 수집 안 돌림, 분석 모두 최신(다음 claims 12-03·nfp 12-04). 나에게 온 요청(RULES 0-3): 24시간 안 새 요청 없음. Aleph 지도: 고칠 것 없음. done 3000개(대기 목록에 없는 오래된 id 부터 자름, indent=1 유지, JSON 다시 읽어 확인). add_repo 도구가 이번 세션에 없어 이미 있던 저장소로 진행.
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
