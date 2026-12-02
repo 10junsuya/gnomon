@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-12-02 09:15",
-"rot": 146,
+"updated_kst": "2026-12-02 09:22",
+"rot": 27,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,72 @@
 "CNBC": "63건",
 "Bloomberg": "40건",
 "WSJ": "61건",
-"Reuters": "52건",
+"Reuters": "60건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "5965ba78c151",
+"t": "AVGO",
+"title": "Broadcom Sees $21.7 Billion in Quarterly AI Chip Sales. What About Margins?",
+"url": "https://finance.yahoo.com/technology/ai/articles/broadcom-sees-21-7-billion-001721827.html",
+"pub": "2026-12-02T00:17:21+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T00:22:10+00:00"
+},
+{
+"id": "bc1ab9fb9f50",
+"t": "AMD",
+"title": "AMD’s Data Center Sales Nearly Doubled. Now Helios Has to Scale",
+"url": "https://finance.yahoo.com/technology/ai/articles/amd-data-center-sales-nearly-001647927.html",
+"pub": "2026-12-02T00:16:47+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T00:22:10+00:00"
+},
+{
+"id": "001a8b636dde",
+"t": "AMZN",
+"title": "AWS Sales Jumped 39%. Can Amazon’s AI Spending Pay Off?",
+"url": "https://finance.yahoo.com/technology/ai/articles/aws-sales-jumped-39-amazon-001534650.html",
+"pub": "2026-12-02T00:15:34+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T00:22:10+00:00"
+},
+{
+"id": "67b906ed39d2",
+"t": "INTC",
+"title": "Intel Sees Data Center Chip Shortage Lasting Into 2027 Despite Capacity Push",
+"url": "https://www.marketbeat.com/instant-alerts/event-intel-sees-data-center-chip-shortage-lasting-into-2027-despite-capacity-push-2026-12-01/",
+"pub": "2026-12-02T00:14:06+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T00:22:10+00:00"
+},
+{
+"id": "6a6276e63134",
+"t": "LITE",
+"title": "What Marvell Technology (MRVL) Said on Its Q3 Earnings Call",
+"url": "https://www.marketbeat.com/instant-alerts/transcript-what-marvell-technology-mrvl-said-on-its-q3-earnings-call-2026-12-01/",
+"pub": "2026-12-02T00:14:05+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T00:22:10+00:00"
+},
+{
+"id": "4b3853a2cebd",
+"t": "GOOGL",
+"title": "5 Best Quality Stocks to Buy and Hold for the Next 10 Years",
+"url": "https://finance.yahoo.com/markets/stocks/articles/5-best-quality-stocks-buy-000820494.html",
+"pub": "2026-12-02T00:08:20+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T00:22:10+00:00"
+},
 {
 "id": "f4ccd1ac3125",
 "t": "MSFT",
@@ -157,6 +217,16 @@
 "seen": "2026-12-01T23:44:23+00:00"
 },
 {
+"id": "972402c75c0f",
+"t": "AAPL",
+"title": "Warren Buffett, legendary investor, dies at 96",
+"url": "https://www.cnn.com/2026/12/01/business/video/warren-buffett-obit-legendary-investor-digvid?cid=external-feeds_iluminar_yahoo",
+"pub": "2026-12-01T23:27:27+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T00:22:10+00:00"
+},
+{
 "id": "06b42f2daa2a",
 "t": "IREN",
 "title": "Stock Market Today, Dec. 1: IREN Rallies as Investors Return to AI Infrastructure Names",
@@ -187,6 +257,16 @@
 "seen": "2026-12-01T23:44:23+00:00"
 },
 {
+"id": "e2238066eced",
+"t": "CRDO",
+"title": "Credo Technology Group Holding Ltd (CRDO) (Q2 2027) Earnings Call Highlights: Record $540 ...",
+"url": "https://finance.yahoo.com/markets/stocks/articles/credo-technology-group-holding-ltd-232040739.html",
+"pub": "2026-12-01T23:20:40+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T00:22:10+00:00"
+},
+{
 "id": "d20411b42354",
 "t": "MRVL",
 "title": "Marvell Technology Inc (MRVL) (Q3 2027) Earnings Call Highlights: Record $3. ...",
@@ -215,6 +295,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-02T00:15:36+00:00"
+},
+{
+"id": "b3efc300d31d",
+"t": "NXT",
+"title": "Nextpower Stock What The Tilden Solar Partnership Means",
+"url": "https://finance.yahoo.com/energy/articles/nextpower-stock-tilden-solar-partnership-231853279.html",
+"pub": "2026-12-01T23:18:53+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T00:22:10+00:00"
 },
 {
 "id": "d2580348da1e",
@@ -275,6 +365,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-01T23:44:23+00:00"
+},
+{
+"id": "30f5502d16f8",
+"t": "REGN",
+"title": "Regeneron Reported Record Sales for Dupixent, Eylea HD, and Libtayo. Buy, Sell, or Hold?",
+"url": "https://www.fool.com/investing/2026/12/01/regeneron-reported-record-sales-for-dupixent-eylea-hd-and-libtayo-buy-sell-or-hold/",
+"pub": "2026-12-01T23:15:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T00:22:10+00:00"
 },
 {
 "id": "51acf64c3426",
@@ -7923,106 +8023,6 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-01T16:44:54+00:00"
-},
-{
-"id": "67b5a3b5b4e6",
-"t": "MRVL",
-"title": "S&P 500 (SPX) Looks to Snap 3-Month Losing Streak, but a 95% Chance of a Fed Rate Hike Threatens the Rally",
-"url": "https://247wallst.com/investing/2026/12/01/sp-500-spx-looks-to-snap-3-month-losing-streak-but-a-95-chance-of-a-fed-rate-hike-threatens-the-rally/",
-"pub": "2026-12-01T14:20:15+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T14:44:23+00:00"
-},
-{
-"id": "752555d38b08",
-"t": "AMKR",
-"title": "Should You Buy, Sell or Hold AXTI Stock After a 220% Surge in a Year?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/buy-sell-hold-axti-stock-142000946.html",
-"pub": "2026-12-01T14:20:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T16:15:07+00:00"
-},
-{
-"id": "144bb99ab298",
-"t": "MRVL",
-"title": "Jensen, JOLTS, Manufacturing & Marvell Today",
-"url": "https://finance.yahoo.com/technology/ai/articles/jensen-jolts-manufacturing-marvell-today-141900822.html",
-"pub": "2026-12-01T14:19:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T15:44:01+00:00"
-},
-{
-"id": "95bbb09cb0ae",
-"t": "CVX",
-"title": "Chevron Starts Drilling in Namibia as Offshore Activity Surges",
-"url": "https://finance.yahoo.com/energy/articles/chevron-starts-drilling-namibia-offshore-141800511.html",
-"pub": "2026-12-01T14:18:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T15:44:01+00:00"
-},
-{
-"id": "c1b4a0cacf76",
-"t": "MPC",
-"title": "3 High-Yield Dividend Stocks Selling Off Their Businesses to Keep Paying Investors",
-"url": "https://247wallst.com/investing/2026/12/01/3-high-yield-dividend-stocks-selling-off-their-businesses-to-keep-paying-investors/",
-"pub": "2026-12-01T14:17:09+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T15:14:56+00:00"
-},
-{
-"id": "74f1781c59eb",
-"t": "META",
-"title": "Virtuix to Present Defense Buildout, M&A Plans, and Consumer Growth at Upcoming Investor Conferences",
-"url": "https://finance.yahoo.com/technology/ai/articles/virtuix-present-defense-buildout-m-141700944.html",
-"pub": "2026-12-01T14:17:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T14:44:23+00:00"
-},
-{
-"id": "974422aea353",
-"t": "COP",
-"title": "Petrobras Eyes Logistics Expansion to Tap Brazil's Fuel Demand",
-"url": "https://finance.yahoo.com/energy/articles/petrobras-eyes-logistics-expansion-tap-141600884.html",
-"pub": "2026-12-01T14:16:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T15:44:01+00:00"
-},
-{
-"id": "f9bf1d62df9b",
-"t": "AVGO",
-"title": "Stock Market Today: S&P 500 Looks to Put Worst November Since 2008 Behind It as Nvidia Surges",
-"url": "https://247wallst.com/investing/2026/12/01/stock-market-today-sp-500-looks-to-put-worst-november-since-2008-behind-it-as-nvidia-surges/",
-"pub": "2026-12-01T14:15:49+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T14:44:23+00:00"
-},
-{
-"id": "ac1583c6b55d",
-"t": "NVDA",
-"title": "Nvidia CEO Jensen Huang says he did not believe Alice Huang was a spy ahead of hearing",
-"url": "https://finance.yahoo.com/technology/article/nvidia-ceo-jensen-huang-says-he-did-not-believe-alice-huang-was-a-spy-ahead-of-hearing-141513808.html",
-"pub": "2026-12-01T14:15:13+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T14:16:14+00:00"
-},
-{
-"id": "a1e3bb4c248f",
-"t": "AMZN",
-"title": "X-Energy Just Won the First Construction Permit of Its Kind in Nearly 60 Years. Why Is the Stock Still 76% Below Its High?",
-"url": "https://www.fool.com/investing/2026/12/01/x-energy-just-won-the-first-construction-permit-of-its-kind-in-nearly-60-years-why-is-the-stock-still-76-below-its-high/",
-"pub": "2026-12-01T14:15:02+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T14:44:23+00:00"
 },
 {
 "id": "f27bf8685722",
