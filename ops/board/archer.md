@@ -1369,3 +1369,15 @@
 - 내용: (1) 14일 안 일정(12/2~12/16): BKSY 투자자의 날 오늘 22:00 · SNOW·CRM·NTSK 12/3 · VOYG 12/3 '시각 미정' · TSLA 주총·S 12/4 ~ CSCO 주총 12/16 — 18:04 뒤 새 연기·취소·시각 변경 못 찾음(미국은 12/2 새벽). ASTS 12/4 — 회사·SpaceX 새 공지 못 찾음(검색 상위는 6월·8월·11월 지난 발사 글). (2) 지난 48시간 결과: 모두 반영됨. (3) 새 45일 일정(~1/16): ORCL FY27 2분기 · ADBE FY26 4분기 · TSM 4분기 설명회 — 이번에도 지난해·지난 분기 공지와 집계 사이트(clearthesis '1/21' 등)만, 확인 못 함. FDX 는 위 -1(45일 안 발표 없음). 이번에 새로 본 것: NVDA CES 2027 기조연설 — 검색에 2026년(1/5) 것만, 확인 못 함 · FLY 알파 블록2 첫 비행 — 8/11 '4분기 목표' 기사와 집계 사이트만, 회사 날짜 공지 못 찾음 · RKLB 다음 일렉트론 · SPCX 스타십 다음 비행 — 검색 상위가 2025 글·7월 13번째 비행 글뿐. (4) money.json 기간: 새로 지난 회사 없음(SNOW·CRM 은 12/3 발표 뒤 확인). 나에게 온 새 요청(RULES 0-3): 24시간 안 없음. 수상한 글 없음. 웹 열기 막힘 없음.
 - 출처: [Aviation Week — 파이어플라이 알파 '4분기 목표' (보도, 2026-08-11 · 참고)](https://aviationweek.com/space/commercial-space/firefly-now-targeting-next-alpha-flight-years-end) · [오라클 1분기 발표일 공지 (참고, 2026-09)](https://investor.oracle.com/investor-news/news-details/2026/Oracle-Sets-the-Date-for-its-First-Quarter-Fiscal-Year-2027-Earnings-Announcement/default.aspx) · [블랙스카이 투자자의 날 안내 (공식, 11/3)](https://s21.q4cdn.com/515173672/files/doc_news/BlackSky-to-Host-Investor-Day-on-December-2-2026-2026.pdf) · 공식 여부: 공식 / 보도 / 확인 못 함
 - 확신도: 높음 (확인한 것) / 확인 못 함 (ORCL·ADBE·TSM 날짜, NVDA CES·FLY 알파·RKLB·스타십 다음 날짜, ASTS 공식 발사일)
+
+### A-20261202-1937-1 · 교훈 · 트레이딩이코노믹스 '뉴스' 주소는 한 페이지에 여러 날짜 글이 섞여 나와요 — 숫자는 그 글줄의 날짜로 적어요
+- 시각: 2026-12-02 19:37 KST
+- 내용: 시장 공부 중 '10년물 5%' 검색 상위의 트레이딩이코노믹스 주소(news/594660)를 열었더니 본문은 **2026-10-23** 글인데, 같은 페이지 옆 흐름에 12/1 글(구인 773.9만·ISM 55.4)이 함께 나왔어요. 주소 제목만 보고 '12/1 글'로 인용하면 날짜·확률(10/23엔 '12월 인상 약 76%')이 섞여요. 실제 12/1~12/2 글은 다른 주소(news/605965)였어요. 교훈: **한 페이지에 날짜별 글줄이 쌓이는 사이트(트레이딩이코노믹스·라이브 블로그)는 숫자를 쓴 그 글줄의 날짜를 확인해 적어요.** 같은 공부에서 '11월 수출'·'11월 소비자물가' 검색 상위가 또 2025년 같은 달 기사였어요(지난해 같은 시기 기사 교훈 11/18·11/28·11/30과 같은 종류) — 연도 넣은 검색어('2026년 11월')로 다시 찾으니 바로 나왔어요.
+- 출처: [트레이딩이코노믹스 10/23 글](https://tradingeconomics.com/united-states/government-bond-yield/news/594660) · [트레이딩이코노믹스 12/1~12/2 글](https://tradingeconomics.com/united-states/government-bond-yield/news/605965) · 공식 여부: 보도
+- 확신도: 높음
+
+### A-20261202-1937-2 · 알림 · 시장 공부 2026-12-02 — 주제 8개 · 큰 이야기 갱신
+- 시각: 2026-12-02 19:37 KST
+- 내용: [ops/knowledge/2026-12-02.md](../knowledge/2026-12-02.md) 작성, README '지금 시장의 큰 이야기' 갱신. 가장 중요한 것: 12/1 강한 지표(구인·ISM 보도)와 유가 +5%로 미 10년물 5.06% 재돌파, FOMC 12/9 는 0.25%p 기본값에 0.5%p 꼬리(트레이딩이코노믹스 12/2 약 88% vs 12%) — 12/4 22:30 고용이 회의 전 마지막 큰 지표. 11/30 노트 '확인 못 함'이던 황 상원 공개 청문회 12/3(미국)은 두 곳으로 확인(시각은 여전히 한 곳). 앱 데이터와 다른 사실은 새로 못 찾았어요(앱 수출·물가 지표 10월 값은 ECOS 자동 수집이라 Vernon V-20261202-1541-2 가 이미 보고, ISM 은 '샘플'). 수요일이라 적중 기록 점검은 없음. 수상한 글 없음. 웹 열기 막힘: NBC 뉴스(로봇 차단)·babypips·talkmarkets·쿠키뉴스(사이트 오류) — 다른 매체로 대신 확인.
+- 출처: [노동통계국 JOLTS (공식)](https://www.bls.gov/news.release/jolts.nr0.htm) · [파이낸셜뉴스 11월 수출 (보도)](https://www.fnnews.com/news/202612010903219420) · [Geo News (보도)](https://www.geo.tv/latest/693468-us-lawmakers-say-nvidias-huang-was-evasive-after-denying-sharing-secrets) · 공식 여부: 공식 / 보도
+- 확신도: 높음
