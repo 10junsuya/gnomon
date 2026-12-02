@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-12-02 16:14",
-"rot": 92,
+"updated_kst": "2026-12-02 16:16",
+"rot": 152,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,42 @@
 "CNBC": "63건",
 "Bloomberg": "40건",
 "WSJ": "61건",
-"Reuters": "54건",
+"Reuters": "52건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "87265bab3de0",
+"t": "SPCX",
+"title": "Lockheed Martin Targets $500 Billion Backlog as Missile Production Ramps Up",
+"url": "https://www.marketbeat.com/instant-alerts/event-lockheed-martin-targets-500-billion-backlog-as-missile-production-ramps-up-2026-12-02/",
+"pub": "2026-12-02T07:12:17+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T07:16:45+00:00"
+},
+{
+"id": "13466b61a35f",
+"t": "BRKB",
+"title": "Investing legend and billionaire philantropist Warren Buffett dies at age 96",
+"url": "https://www.euronews.com/2026/12/02/investing-legend-and-billionaire-philantropist-warren-buffett-dies-at-age-96",
+"pub": "2026-12-02T07:11:18+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T07:16:45+00:00"
+},
+{
+"id": "338bc089ab25",
+"t": "BABA",
+"title": "DISAM Gains Alibaba.Com Qualified Supplier Status After SGS On-Site Assessment, Strengthening UHO Wellness' Phoenix Cancer Patient Program Supply Chain",
+"url": "https://finance.yahoo.com/healthcare/articles/disam-gains-alibaba-com-qualified-070900118.html",
+"pub": "2026-12-02T07:09:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T07:16:45+00:00"
+},
 {
 "id": "705216d69385",
 "t": "NVDA",
@@ -7994,34 +8024,14 @@
 "seen": "2026-12-01T18:44:27+00:00"
 },
 {
-"id": "02d3c100d55d",
-"t": "AVGO",
-"title": "Broadcom Stock Jumps on Potential New Google Chip Win Through 2031",
-"url": "https://finance.yahoo.com/technology/articles/broadcom-stock-jumps-potential-google-160307534.html",
-"pub": "2026-12-01T16:03:07+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T16:15:07+00:00"
-},
-{
-"id": "d2d6c4aaf922",
-"t": "NVDA",
-"title": "This December, Download the Dip With a Tech ETF That Costs Just 0.09%",
-"url": "https://www.fool.com/investing/2026/12/01/this-december-download-the-dip-with-a-tech-etf-that-costs-just-0-09/",
-"pub": "2026-12-01T16:03:02+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T16:44:54+00:00"
-},
-{
-"id": "5138b17acf94",
-"t": "PANW",
-"title": "The One Thing To Settle Before Buying PANW Stock",
-"url": "https://www.trefis.com/stock/panw/articles/630104/the-one-thing-to-settle-before-buying-panw-stock/2026-12-01",
-"pub": "2026-12-01T16:02:22+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T16:44:54+00:00"
+"id": "163ce150cec4",
+"t": "",
+"title": "UK AI Minister: The UK seeks to fill \"unique gap\" on global AI policy",
+"url": "https://www.financialjuice.com/News/9875886/UK-AI-Minister-The-UK-seeks-to-fill-unique-gap-on-global-AI-policy.aspx?xy=rss",
+"pub": "2026-12-02T07:16:29+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-02T07:16:45+00:00"
 },
 {
 "id": "73ecd2f761a3",
@@ -8312,6 +8322,16 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-12-02T06:45:06+00:00"
+},
+{
+"id": "1ec503e8db09",
+"t": "",
+"title": "TW0006202005=TWEA%5EI20 - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPWnoyZE9rWHU1WmNGRFZDTnR0QzZITlV0NF9SR3Y2bEhCYjlRdFlSNFpGRVMtUmVQMkdZUTJKSzZHcm1oZWNKTnk2SXZVdGNCSUo5T3VHbkw2NUs0YVEyM1dFaWNacDVnTEVnOWdqbi14MmZZSGdhcEttanN0YUFRSXdralNjMk1QMG9RSHZPYw?oc=5",
+"pub": "2026-12-02T05:51:11+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T07:16:45+00:00"
 },
 {
 "id": "2d1a62569526",
@@ -11002,26 +11022,6 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-12-01T19:44:07+00:00"
-},
-{
-"id": "5d95dfb499be",
-"t": "",
-"title": "EXCLUSIVE: Brazil eyes solo trade deal with Canada, breaking with Mercosur, sources say - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPYVh2MTk2Q3lkMzdibTlabDl5al9HVm84b2NTaU9XRUJpTldtdDF6Q0REeEhwckJsaWZxUmxRcXNFYlR2WlNoR3Z2SGNMMEg4eXRBQURqVDhVX2hwa2x1NkQ2NUwxdE13WlBlTk5pQkc3bXlzYmYxU3BlRGtiUWlGdkhhc05odmx2cVNVZFhYRkVtSUNfM0RVWXpCZU9sN1pVZVpwMld4eHRna00zNS1BVkYxYkQ5UndIaGRSUEVaNldETUFUbVFEc1VR?oc=5",
-"pub": "2026-12-01T19:03:13+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-01T19:14:35+00:00"
-},
-{
-"id": "f37ee283aa2f",
-"t": "",
-"title": "Vanguard’s Davis Says Buy Government Bonds as Hedge Against AI",
-"url": "https://www.bloomberg.com/news/articles/2026-12-01/vanguard-s-davis-says-buy-government-bonds-as-hedge-against-ai",
-"pub": "2026-12-01T18:58:45+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-01T19:14:35+00:00"
 }
 ]
 }
