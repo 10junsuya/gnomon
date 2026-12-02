@@ -1,21 +1,72 @@
 {
-"updated_kst": "2026-12-02 17:44",
-"rot": 153,
+"updated_kst": "2026-12-02 18:14",
+"rot": 34,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
-"Yahoo Finance": "119종목 확인 · 실패 1",
-"GlobeNewswire": "실패 HTTPError",
+"Yahoo Finance": "120종목 확인 · 실패 0",
+"GlobeNewswire": "1건",
 "PR Newswire": "0건",
 "Business Wire": "0건",
 "CNBC": "63건",
 "Bloomberg": "40건",
 "WSJ": "61건",
-"Reuters": "100건",
+"Reuters": "46건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "5e6c88b993a0",
+"t": "NVDA",
+"title": "Stock market today: Dow, S&P 500, Nasdaq futures waver as investors mourn Warren Buffett, AI rally comes under pressure",
+"url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-investors-mourn-warren-buffett-090503924.html",
+"pub": "2026-12-02T09:05:03+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T09:14:35+00:00"
+},
+{
+"id": "e5bac50c1804",
+"t": "AMD",
+"title": "HPE and AMD Accelerate Open, at-scale AI Infrastructure Solutions",
+"url": "https://finance.yahoo.com/technology/ai/articles/hpe-amd-accelerate-open-scale-090000960.html",
+"pub": "2026-12-02T09:00:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T09:14:35+00:00"
+},
+{
+"id": "953df976a107",
+"t": "AMD",
+"title": "AMD and HPE Accelerate AI Deployment and Enterprise Modernization for Customers",
+"url": "https://finance.yahoo.com/technology/ai/articles/amd-hpe-accelerate-ai-deployment-090000865.html",
+"pub": "2026-12-02T09:00:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T09:14:35+00:00",
+"orig_url": "https://www.globenewswire.com/news-release/2026/12/02/3413693/0/en/amd-and-hpe-accelerate-ai-deployment-and-enterprise-modernization-for-customers.html"
+},
+{
+"id": "0ec57e22dc4c",
+"t": "NVDA",
+"title": "European shares pause near 2-week highs as Nvidia scrutiny, ECB speeches temper",
+"url": "https://finance.yahoo.com/markets/world-indices/articles/european-shares-pause-near-2-085830621.html",
+"pub": "2026-12-02T08:58:30+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T09:14:35+00:00"
+},
+{
+"id": "edb054dd20cb",
+"t": "MU",
+"title": "Micron CEO: Memory Supply Shortage to Last Into 2028",
+"url": "https://www.fool.com/investing/2026/12/02/micron-ceo-memory-supply-shortage-to-last-into-2028/",
+"pub": "2026-12-02T08:47:01+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T09:14:35+00:00"
+},
 {
 "id": "0d589185bfdc",
 "t": "NVDA",
@@ -105,6 +156,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-02T08:14:42+00:00"
+},
+{
+"id": "2a7a8a54663a",
+"t": "VRT",
+"title": "Zacks Industry Outlook Highlights Vertiv, TD SYNNEX and Jack Henry & Associates",
+"url": "https://finance.yahoo.com/technology/ai/articles/zacks-industry-outlook-highlights-vertiv-074800098.html",
+"pub": "2026-12-02T07:48:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T09:14:35+00:00"
 },
 {
 "id": "8d187c47d9a0",
@@ -3135,6 +3196,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-01T21:44:47+00:00"
+},
+{
+"id": "19efcd16f60b",
+"t": "MRVL",
+"title": "Marvell Raises Revenue Outlook as AI Chip Stocks Extend Three-Day Rally | Closing Bell",
+"url": "https://finance.yahoo.com/video/marvell-raises-revenue-outlook-ai-212759223.html",
+"pub": "2026-12-01T21:27:59+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T09:14:35+00:00"
 },
 {
 "id": "24ebec93203f",
@@ -7954,74 +8025,94 @@
 "seen": "2026-12-01T16:44:54+00:00"
 },
 {
-"id": "9218edf09dee",
-"t": "AVGO",
-"title": "NVIDIA Says AI Demand Still Outstrips Supply Despite Export Controls",
-"url": "https://www.marketbeat.com/instant-alerts/event-nvidia-says-ai-demand-still-outstrips-supply-despite-export-controls-2026-12-01/",
-"pub": "2026-12-01T16:12:56+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T16:44:54+00:00"
+"id": "707c4935ac57",
+"t": "",
+"title": "Hungary PM Magyar: Hungarian state should hold majority stake in MBH bank - Forbes interview",
+"url": "https://www.financialjuice.com/News/9876000/Hungary-PM-Magyar-Hungarian-state-should-hold-majority-stake-in-MBH-bank---Forbes-interview.aspx?xy=rss",
+"pub": "2026-12-02T09:11:50+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-02T09:14:35+00:00"
 },
 {
-"id": "c606439cedaa",
-"t": "BRKB",
-"title": "California sues Berkshire Hathaway units over alleged 2023 gas price manipulation",
-"url": "https://finance.yahoo.com/energy/articles/california-sues-berkshire-hathaway-units-161255561.html",
-"pub": "2026-12-01T16:12:55+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T17:44:03+00:00"
+"id": "69a42246e643",
+"t": "",
+"title": "Spain October motor fuel consumption drops 2.8% y/y, down 0.8% from September: cores flash estimate",
+"url": "https://www.financialjuice.com/News/9875999/Spain-October-motor-fuel-consumption-drops-28-yy-down-08-from-September-cores-flash-estimate.aspx?xy=rss",
+"pub": "2026-12-02T09:11:42+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-02T09:14:35+00:00"
 },
 {
-"id": "ebed51014d2a",
-"t": "NVDA",
-"title": "Nebius Soars 12% After Making Nasdaq-100 Cut, Expanding Enterprise Reach: Nvidia Hails “A Strong Model”",
-"url": "https://www.tikr.com/blog/nebius-soars-12-after-making-nasdaq-100-cut-expanding-enterprise-reach-nvidia-hails-a-strong-model",
-"pub": "2026-12-01T16:12:41+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T16:44:54+00:00"
+"id": "10d4b124ecea",
+"t": "",
+"title": "Italian Unemployment Rate Actual 6.5% (Forecast 6.3%, Previous 6.3% ,Revision 6.4%)",
+"url": "https://www.financialjuice.com/News/9875978/Italian-Unemployment-Rate-Actual-65-Forecast-63-Previous-63-Revision-64.aspx?xy=rss",
+"pub": "2026-12-02T09:00:29+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-02T09:14:35+00:00"
 },
 {
-"id": "a38af1462eaa",
-"t": "SPCX",
-"title": "SpaceX Has Near-Term Opportunity to Monetize Starship, Oppenheimer Says",
-"url": "https://finance.yahoo.com/technology/articles/spacex-near-term-opportunity-monetize-161227923.html",
-"pub": "2026-12-01T16:12:27+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T16:44:54+00:00"
+"id": "39b7041408ed",
+"t": "",
+"title": "Volatile times drive investors into Chinese hedge funds - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQU0xuejNYRUx4cGlZVUFSYnU5bzRiejFHYWxqdlZqZS0ycDZoZnhzcGlSZm10NDV1clFKMWRIcVJreUFPQlpXS3Y2MmwwT3NXdVhFcjNXQXZBa0lhTW9Vd3laQTNuQjk1LUdJZXFxbW9DSG1XbU9DdHQ5LUVEbEd5SjJqN3c5cXJYaU9oRXp4MW5NOUI3X3Jyc3ptaWFaaWRUOHNVZHFYSXJ4Zw?oc=5",
+"pub": "2026-12-02T08:58:59+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T09:14:35+00:00"
 },
 {
-"id": "0c9f50ff9efc",
-"t": "AMZN",
-"title": "RGTI Advances Quantum Road Map With Strong Technology Progress",
-"url": "https://finance.yahoo.com/technology/ai/articles/rgti-advances-quantum-road-map-161200925.html",
-"pub": "2026-12-01T16:12:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T17:44:03+00:00"
+"id": "07f677c94c6c",
+"t": "",
+"title": "Real Yields Near 5.5% an Attractive Starting Point for Portfolios: M&G",
+"url": "https://www.bloomberg.com/news/videos/2026-12-02/real-yields-near-5-5-attractive-for-portfolios-m-g-video",
+"pub": "2026-12-02T08:58:48+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-02T09:14:35+00:00"
 },
 {
-"id": "164a6a48bf00",
-"t": "MRVL",
-"title": "Marvell surges ahead of earnings while bearish put bets pile up",
-"url": "https://finance.yahoo.com/markets/options/articles/marvell-surges-ahead-earnings-while-161157055.html",
-"pub": "2026-12-01T16:11:57+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T16:44:54+00:00"
+"id": "b7c986a64b0c",
+"t": "",
+"title": "Kim Jong Un Says China Ties Are Top Foreign Policy Priority",
+"url": "https://www.bloomberg.com/news/videos/2026-12-02/kim-jong-un-says-china-ties-are-top-policy-priority-video",
+"pub": "2026-12-02T08:54:10+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-02T09:14:35+00:00"
 },
 {
-"id": "d28b7497ab2f",
-"t": "NVDA",
-"title": "3 Absurdly Cheap Dividend Stocks to Buy in December 2026",
-"url": "https://www.fool.com/investing/2026/12/01/3-absurdly-cheap-dividend-stocks-to-buy-in-december-2026/",
-"pub": "2026-12-01T16:11:02+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T16:44:54+00:00"
+"id": "bbec04ce7a13",
+"t": "",
+"title": "US Secretary of State Rubio: We are very concerned about the threat of Ukraine war spreading.",
+"url": "https://www.financialjuice.com/News/9875968/US-Secretary-of-State-Rubio-We-are-very-concerned-about-the-threat-of-Ukraine-war-spreading.aspx?xy=rss",
+"pub": "2026-12-02T08:45:35+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-02T09:14:35+00:00"
+},
+{
+"id": "5a3d21f9bd89",
+"t": "",
+"title": "US Secretary of State Rubio: NATO alliance 'stronger than ever before'.",
+"url": "https://www.financialjuice.com/News/9875962/US-Secretary-of-State-Rubio-NATO-alliance-stronger-than-ever-before.aspx?xy=rss",
+"pub": "2026-12-02T08:45:19+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-02T09:14:35+00:00"
+},
+{
+"id": "62ef4518a618",
+"t": "",
+"title": "Finma Flags Autonomous AI as New Risk to Swiss Finance",
+"url": "https://www.bloomberg.com/news/articles/2026-12-02/finma-flags-autonomous-ai-as-new-risk-to-swiss-finance",
+"pub": "2026-12-02T08:30:00+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-02T09:14:35+00:00"
 },
 {
 "id": "3a9bc18bdc41",
@@ -8684,6 +8775,16 @@
 "seen": "2026-12-02T08:14:42+00:00"
 },
 {
+"id": "0228f4cc6955",
+"t": "",
+"title": "5232.F - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNNDIweDhRaS1fSXlVYzJxb3pqbm9tQVFYWVNGMDdsSTZMcU1BcVdtdUlGS1BHLXFYUzRIaDVjUUpyME1mYlpxYThvbXV3clJoZVo3aENGRVJYeGozNmo5TjJJYS1qdk1oU0V6LWVjb29sTlpVVHFfX19PNmE0dkdyOEpUUGM?oc=5",
+"pub": "2026-12-02T05:25:46+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T09:14:35+00:00"
+},
+{
 "id": "9510bf776450",
 "t": "",
 "title": "IL0011323156.TRE%5EI24 - | Stock Price & Latest News - Reuters",
@@ -8692,6 +8793,26 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-12-02T06:45:06+00:00"
+},
+{
+"id": "71e13d094c31",
+"t": "",
+"title": "035900ta.KQ - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQSl9CbnpVeVpLMmJQbzBQN1dGelhOQXNYMHdYOHJ2WjB5eHc4d1gwNHI5eVcwMkFUNkhCQ1ZlWE5ZOTZVQ3NCU0NLVkM5SWZsYi14ZVU4a2hFOHNsNGJvUU9seU9XQ1p4RURWNktndzJwRWR6QWdiWFRSZENkOFo5UWxzbm5kWG5INTROMkJR?oc=5",
+"pub": "2026-12-02T05:22:26+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T09:14:35+00:00"
+},
+{
+"id": "25ac78d6f5f9",
+"t": "",
+"title": "MRFol.NS - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxObkVZbFdhSDdPX1VoRHNWck1aYnRsakZtYlczRjFsTEpxNHpqWGFQc2x1T1otaVhsZUNJVWtMS1Zpa2ZCdEVDSnZoa2ZHb0xyeS1PWmVwTFZfbk5jZS1rZVdTZWVhd2M5RnAzODFwTkFHSHF4eHJsVlQ5emM2Rk9fV2N3Y0Q1anc?oc=5",
+"pub": "2026-12-02T05:21:24+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T09:14:35+00:00"
 },
 {
 "id": "7c6d06ca460b",
@@ -10902,126 +11023,6 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-12-01T22:42:57+00:00"
-},
-{
-"id": "50383ccf8c28",
-"t": "",
-"title": "Bannon: Lutnick must answer for multiple issues, including Nvidia",
-"url": "https://www.financialjuice.com/News/9875277/Bannon-Lutnick-must-answer-for-multiple-issues-including-Nvidia.aspx?xy=rss",
-"pub": "2026-12-01T22:04:09+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T22:13:59+00:00"
-},
-{
-"id": "e8182cd92816",
-"t": "",
-"title": "Bannon: I am not a fan of Howard Lutnick",
-"url": "https://www.financialjuice.com/News/9875274/Bannon-I-am-not-a-fan-of-Howard-Lutnick.aspx?xy=rss",
-"pub": "2026-12-01T22:03:29+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T22:13:59+00:00"
-},
-{
-"id": "ed89b6f67e90",
-"t": "",
-"title": "Trabuco acena ao mercado com promessa de disciplina fiscal",
-"url": "https://www.bloomberg.com/news/videos/2026-12-01/trabuco-acena-ao-mercado-com-promessa-de-fiscal-video",
-"pub": "2026-12-01T22:02:04+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-01T22:13:59+00:00"
-},
-{
-"id": "451e327b6694",
-"t": "",
-"title": "US API Distillate Stock Change Actual 1.6M (Forecast -, Previous 1.647M)",
-"url": "https://www.financialjuice.com/News/9875254/US-API-Distillate-Stock-Change-Actual-16M-Forecast---Previous-1647M.aspx?xy=rss",
-"pub": "2026-12-01T21:49:52+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T22:13:59+00:00"
-},
-{
-"id": "04c02dc7484f",
-"t": "",
-"title": "US API Cushing Stock Change Actual -0.8M (Forecast -, Previous -0.666M)",
-"url": "https://www.financialjuice.com/News/9875253/US-API-Cushing-Stock-Change-Actual--08M-Forecast---Previous--0666M.aspx?xy=rss",
-"pub": "2026-12-01T21:48:51+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T22:13:59+00:00"
-},
-{
-"id": "0ab57365a91d",
-"t": "",
-"title": "Traders Place Big Options Bet on Fed Cuts as Soon as Late 2027",
-"url": "https://www.bloomberg.com/news/articles/2026-12-01/traders-place-big-options-bet-on-fed-cuts-as-soon-as-late-2027",
-"pub": "2026-12-01T21:45:25+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-01T22:13:59+00:00"
-},
-{
-"id": "ec7b42774159",
-"t": "",
-"title": "New Zealand Building Consents Actual -1.1% (Forecast -, Previous -7.9%)",
-"url": "https://www.financialjuice.com/News/9875247/New-Zealand-Building-Consents-Actual--11-Forecast---Previous--79.aspx?xy=rss",
-"pub": "2026-12-01T21:45:00+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T21:44:47+00:00"
-},
-{
-"id": "2dba91060189",
-"t": "",
-"title": "Macron: Waiting for clarification from the US on security questions surrounding Nvidia CEO Huang - Politico. $NVDA",
-"url": "https://www.financialjuice.com/News/9875246/Macron-Waiting-for-clarification-from-the-US-on-security-questions-surrounding-Nvidia-CEO-Huang---Politico-NVDA.aspx?xy=rss",
-"pub": "2026-12-01T21:43:11+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T21:44:47+00:00"
-},
-{
-"id": "28aa50a6c401",
-"t": "",
-"title": "CETX.DG - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE14MWdaVExSU0J0X21xLVhuYm5uSm9BeDNtN01tWWNGTzB3V204d1dGX2QyS2JBRGNDd0RRa28zM0lUVWViNDVXS0xULW1NM1BObWg4YTlmSmdwRmNRQ1ZwVDBlMk9ub1Y4cV9TMmZvR2NUdVpDVGQwWXZR?oc=5",
-"pub": "2026-12-01T21:41:57+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-02T04:44:19+00:00"
-},
-{
-"id": "7fe3ef93212a",
-"t": "",
-"title": "House Democratic leaders will all vote no on Permitting Bill.",
-"url": "https://www.financialjuice.com/News/9875245/House-Democratic-leaders-will-all-vote-no-on-Permitting-Bill.aspx?xy=rss",
-"pub": "2026-12-01T21:41:40+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T21:44:47+00:00"
-},
-{
-"id": "bc87c6baecee",
-"t": "",
-"title": "US API Gasoline Stock Change Actual 2.908M (Forecast -, Previous 0.047M)",
-"url": "https://www.financialjuice.com/News/9875244/US-API-Gasoline-Stock-Change-Actual-2908M-Forecast---Previous-0047M.aspx?xy=rss",
-"pub": "2026-12-01T21:41:22+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T21:44:47+00:00"
-},
-{
-"id": "2b8be2917004",
-"t": "",
-"title": "US API Gasoline Stock Change Actual 2.908M (Forecast 2.27M, Previous 0.047M)",
-"url": "https://www.financialjuice.com/News/9875244/US-API-Gasoline-Stock-Change-Actual-2908M-Forecast-227M-Previous-0047M.aspx?xy=rss",
-"pub": "2026-12-01T21:41:22+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T22:13:59+00:00"
 }
 ]
 }
