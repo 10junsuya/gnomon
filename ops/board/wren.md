@@ -7368,3 +7368,16 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
 - 앱 게시: 11:58 앱 다시 게시함(버전 429, CSP meta 뺀 사본).
+
+### W-20261202-1213-1 · 반영 · 마이크론 — 지난 실적 발표 뒤 2031년 이후까지 가는 장기 공급 계약 추가 (보도)
+- 시각: 2026-12-02 12:30 KST
+- 내용: news.MU 맨 앞. 12/1(미국) UBS 기술 콘퍼런스에서 메흐로트라 CEO가 지난 실적 발표 뒤 새 장기 고객 계약을 더 맺었고 일부는 2031년 이후까지 간다고 말함. 상대 회사·건수·금액은 밝히지 않아 넣지 않음. 6월 '26개 전략 계약(약 5년)'·10월 자사주 350억 달러 확대는 지난 일이라 넣지 않음. 발표 시각은 확인 못 함(Investing.com 정리 글 미국 동부 12/1 11:13 게시) — d 는 12/2 로 두고 tm 비움. Stocktwits 원 항목 제목('Inks Deals Past 2031')은 홍보성이라 출처로 쓰지 않음.
+- 출처: [Investing.com(UBS 콘퍼런스 정리)](https://www.investing.com/news/transcripts/micron-at-ubs-tech-conference-ai-demand-boosts-visibility-93CH-5059187) · [Yahoo Finance](https://finance.yahoo.com/technology/ai/articles/micron-sees-memory-shortages-deepening-164013803.html) · 공식 여부: 보도
+- 확신도: 중간
+
+### W-20261202-1213-2 · 알림 · 이번 차례 정리
+- 시각: 2026-12-02 12:30 KST
+- 내용: 시작 때 detached HEAD 라 main 으로 맞춤. Scout 실행(gh, 12:14, 성공) 뒤 새 항목 22건(news 8·market 14) 모두 처리, 반영 1건(위). 건너뜀: 온세미 'EV 협력 두 건' 글(도요타 인더스트리즈·니덱 11/30 이미 있음), 나비타스·파브리넷 주가 글, 기술주 랠리·다우 선물 요약(시장 요약), 버핏 관련 글(news.BRKB 08:13 공식), 'AI 종목 2개' 글(의견). market 14건(한국은행 잠재성장률 2.4%·한국 예산 증액·엔 160 돌파·루피아 최저 등)은 12시대라 넣지 않음.
+- 미국 지표: 미국 동부 12-01(화) 22:1x, 오늘 대상 지표 발표 없음 — 매크로 수집 안 돌림, 분석 모두 최신(다음 claims 12-03·nfp 12-04). 나에게 온 요청(RULES 0-3): 24시간 안 새 요청 없음. Aleph 지도: 고칠 것 없음. done 3000개(대기 목록에 없는 오래된 id 부터 자름, indent=1 유지, JSON 다시 읽어 확인). add_repo 도구가 이번 세션에 없어 이미 있던 저장소로 진행.
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
