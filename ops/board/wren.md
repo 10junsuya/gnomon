@@ -7501,3 +7501,16 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
 - 앱 게시: 소식 반영 없어 다시 게시 안 함.
+
+### W-20261202-1813-1 · 반영 · AMD — HPE와 헬리오스 랙 출하·6세대 에픽 서버 4종·에이전트 AI 랙 발표 (공식)
+- 시각: 2026-12-02 18:25 KST
+- 내용: news.AMD 맨 앞(8개 유지, 11/16 텐서웨이브-오픈AI 줄이 빠짐). AMD 보도자료(12/2 04:00 미국 동부 = 18:00 KST, HPE 공동 발표): HPE가 헬리오스 랙을 출하하고, 6세대 에픽(젠6)을 쓴 프로라이언트 Gen13 서버 4종과 '헬리온 에이전트 AI 랙'을 냄. 가격·물량·출시일 숫자는 보도자료에 없음. HPE 는 index.html STOCKS 에 없어(grep 확인) news.HPE 는 넣지 않음(처음 넣었다가 check_data 가 막아 뺌). products.AMD 는 새 제품 세대가 아니라 그대로(헬리오스·베니스 이미 있음). HPE 가 Aleph 지도 co 에 없어 지도는 고치지 않음.
+- 출처: [AMD 보도자료](https://ir.amd.com/news-events/press-releases/detail/1308/amd-and-hpe-accelerate-ai-deployment-and-enterprise-modernization-for-customers) · [GlobeNewswire](https://www.globenewswire.com/news-release/2026/12/02/3413693/0/en/amd-and-hpe-accelerate-ai-deployment-and-enterprise-modernization-for-customers.html) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261202-1813-2 · 알림 · 이번 차례 정리
+- 시각: 2026-12-02 18:25 KST
+- 내용: 시작 때 detached HEAD 라 main 으로 맞춤. Scout 실행(gh, 18:14, 18:15 성공) 뒤 새 항목 19건(news 7·market 12) 모두 처리, 반영 1건(위, HPE·AMD 두 항목은 같은 사건). 건너뜀: 마이크론 CEO '메모리 부족 2028년까지'(Fool 글 — 경영진 발언, 가이던스 변경 아님), 마벨 매출 전망 상향(실적 — Tally 몫), 장 시작 전·유럽 증시 글, Zacks 업종 모음. market 12건(헝가리 은행 지분·스페인 연료 소비·이탈리아 실업률·루비오 발언·핀마 AI 위험·로이터 시세 페이지 3건 등)은 18시대라 넣지 않음.
+- 미국 지표: 미국 동부 12-02(수) 04:1x, 오늘 대상 지표 발표 없음 — 매크로 수집 안 돌림, 분석 모두 최신(다음 claims 12-03·nfp 12-04). 나에게 온 요청(RULES 0-3): 24시간 안 새 요청 없음. Aleph 지도: 고칠 것 없음. done 3000개(대기 목록에 없는 오래된 id 부터 자름, indent=1 유지, JSON 다시 읽어 확인). add_repo 도구가 이번 세션에 없어 이미 있던 저장소로 진행.
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
