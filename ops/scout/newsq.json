@@ -1,9 +1,9 @@
 {
-"updated_kst": "2026-12-02 09:45",
-"rot": 87,
+"updated_kst": "2026-12-02 10:15",
+"rot": 147,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
-"Yahoo Finance": "119종목 확인 · 실패 1",
+"Yahoo Finance": "120종목 확인 · 실패 0",
 "GlobeNewswire": "실패 HTTPError",
 "PR Newswire": "0건",
 "Business Wire": "0건",
@@ -17,6 +17,56 @@
 },
 "items": [
 {
+"id": "3d169f95c9a1",
+"t": "AXP",
+"title": "Update: Update: Warren Buffett, 'Oracle of Omaha,' Chairman Emertius of Berkshire Hathaway, Dies At 96",
+"url": "https://finance.yahoo.com/markets/stocks/articles/warren-buffett-apos-oracle-omaha-010121832.html",
+"pub": "2026-12-02T01:01:21+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T01:15:02+00:00"
+},
+{
+"id": "4764847f1c9f",
+"t": "BRKB",
+"title": "Warren Buffett Dead at 96: Will the Berkshire Hathaway Premium Now Fade?",
+"url": "https://beincrypto.com/berkshire-hathaway-stock-buffett-death-next/",
+"pub": "2026-12-02T00:55:09+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T01:15:02+00:00"
+},
+{
+"id": "2d5b4ecaa894",
+"t": "BRKB",
+"title": "Warren Buffet's legacy: 'The greatest investor of all time'",
+"url": "https://www.usatoday.com/story/money/2026/12/01/warren-buffett-dies-investing-legacy/93040684007/",
+"pub": "2026-12-02T00:54:43+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T01:15:02+00:00"
+},
+{
+"id": "44512871a4ee",
+"t": "NVDA",
+"title": "Is OpenAI Accidentally Making the Case for Anthropic?",
+"url": "https://www.fool.com/investing/2026/12/01/is-openai-accidentally-making-the-case-for-anthropic/",
+"pub": "2026-12-02T00:50:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T01:15:02+00:00"
+},
+{
+"id": "f48ee1ec6aa6",
+"t": "SPCX",
+"title": "The FCC Just Gave SpaceX the Green Light to Launch 1 Million Orbital Artificial Intelligence (AI) Data Centers Into Space. Is SpaceX Stock a Buy Right Now?",
+"url": "https://www.fool.com/investing/2026/12/01/the-fcc-just-gave-spacex-the-green-light-to-launch-1-million-orbital-artificial-intelligence-ai-data-centers-into-space-is-spacex-stock-a-buy-right-now/",
+"pub": "2026-12-02T00:44:09+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T01:15:02+00:00"
+},
+{
 "id": "493cd23eaa69",
 "t": "GOOGL",
 "title": "Microsoft CEO Satya Nadella honors Warren Buffett",
@@ -27,6 +77,26 @@
 "seen": "2026-12-02T00:45:25+00:00"
 },
 {
+"id": "36e19e0ba7d6",
+"t": "MU",
+"title": "Nvidia Says Micron Will Put Over $250 Billion Into U.S. Memory Manufacturing. That Competes With Its Buyback",
+"url": "https://www.tikr.com/blog/nvidia-says-micron-will-put-over-250-billion-into-u-s-memory-manufacturing-that-competes-with-its-buyback",
+"pub": "2026-12-02T00:40:49+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T01:15:02+00:00"
+},
+{
+"id": "c49aa005b6ec",
+"t": "BRKB",
+"title": "Wall Street will remember Warren Buffett as an investing genius. I'll remember the man.",
+"url": "https://finance.yahoo.com/markets/article/wall-street-will-remember-warren-buffett-as-an-investing-genius-ill-remember-the-man-003503037.html",
+"pub": "2026-12-02T00:35:03+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T01:15:02+00:00"
+},
+{
 "id": "97e3248ed7cf",
 "t": "AMZN",
 "title": "Amazon.com Launches Trainium3SR Chip Package, Unveils Ergo Open-Weight Model At re:Invent",
@@ -35,6 +105,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-02T00:45:25+00:00"
+},
+{
+"id": "df0b92d72b13",
+"t": "BRKB",
+"title": "Berkshire Hathaway Stock Falls After Warren Buffett’s Death",
+"url": "https://finance.yahoo.com/m/25d53b25-da02-3865-90a8-62af17f59d48/berkshire-hathaway-stock.html",
+"pub": "2026-12-02T00:32:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T01:15:02+00:00"
 },
 {
 "id": "5142c6f43a3a",
@@ -67,6 +147,16 @@
 "seen": "2026-12-02T00:45:25+00:00"
 },
 {
+"id": "b1f017d4179f",
+"t": "BRKB",
+"title": "How Warren Buffett made his mark on banking",
+"url": "https://www.americanbanker.com/news/how-warren-buffett-made-his-mark-on-banking",
+"pub": "2026-12-02T00:29:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T01:15:02+00:00"
+},
+{
 "id": "a4a6711cb8b7",
 "t": "MU",
 "title": "Micron Has Deals for Most of Its 2027 HBM Supply. Now It Has to Ramp Up Production",
@@ -85,6 +175,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-02T00:45:25+00:00"
+},
+{
+"id": "59c4a27996e1",
+"t": "CAT",
+"title": "Caterpillar’s 2-Gigawatt Data Center Order Brings a 2027 Execution Test",
+"url": "https://finance.yahoo.com/technology/ai/articles/caterpillar-2-gigawatt-data-center-002650386.html",
+"pub": "2026-12-02T00:26:50+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T01:15:02+00:00"
 },
 {
 "id": "ca007e3ab3e7",
@@ -117,6 +217,16 @@
 "seen": "2026-12-02T00:45:25+00:00"
 },
 {
+"id": "242ca6773e48",
+"t": "NVDA",
+"title": "Cerebras Shares Jump 17% as Nvidia Turns AI Chip Rival Into Partner",
+"url": "https://www.cryptoprowl.com/releases/cerebras-shares-jump-17-as-nvidia-turns-ai-chip-rival-into-partner-8171",
+"pub": "2026-12-02T00:19:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T01:15:02+00:00"
+},
+{
 "id": "d0ef086a01a6",
 "t": "NBIS",
 "title": "Nebius Targets Up to $13 Billion in 2027 Sales. Can Capacity Catch Up?",
@@ -125,6 +235,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-02T00:45:25+00:00"
+},
+{
+"id": "dac189779f50",
+"t": "JPM",
+"title": "Anthropic Raised $91.6 Billion in Its IPO. Its Compute Bill Is Climbing",
+"url": "https://finance.yahoo.com/technology/ai/articles/anthropic-raised-91-6-billion-001802600.html",
+"pub": "2026-12-02T00:18:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T01:15:02+00:00"
 },
 {
 "id": "5965ba78c151",
@@ -167,6 +287,16 @@
 "seen": "2026-12-02T00:22:10+00:00"
 },
 {
+"id": "ac77262b8fc7",
+"t": "BRKB",
+"title": "What a 1980s Client and 3 Shares of Berkshire Hathaway Taught This Merrill Veteran About Value",
+"url": "https://finance.yahoo.com/m/8bb752cd-bfbd-35f7-beab-1db200f265aa/what-a-1980s-client-and-3.html",
+"pub": "2026-12-02T00:15:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T01:15:02+00:00"
+},
+{
 "id": "67b906ed39d2",
 "t": "INTC",
 "title": "Intel Sees Data Center Chip Shortage Lasting Into 2027 Despite Capacity Push",
@@ -185,6 +315,26 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-02T00:22:10+00:00"
+},
+{
+"id": "40849757813d",
+"t": "BRKB",
+"title": "Investing legend Warren Buffett dead at 96",
+"url": "https://finance.yahoo.com/markets/stocks/articles/investing-legend-warren-buffett-dead-001253516.html",
+"pub": "2026-12-02T00:12:53+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T01:15:02+00:00"
+},
+{
+"id": "51f8920e3d89",
+"t": "BRKB",
+"title": "Warren Buffett Dies At 96. Here Are 20 Lessons We Learned From The Greatest Investor Of All Time",
+"url": "https://247wallst.com/investing/2026/12/01/warren-buffett-dies-at-96-here-are-20-lessons-we-learned-from-the-greatest-investor-of-all-time/",
+"pub": "2026-12-02T00:12:41+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T01:15:02+00:00"
 },
 {
 "id": "4b3853a2cebd",
@@ -1047,6 +1197,16 @@
 "seen": "2026-12-01T22:13:59+00:00"
 },
 {
+"id": "ed017791e58f",
+"t": "IREN",
+"title": "Hut 8 Sparks Rally, Swaps American Bitcoin For $7.2 Bil AI Lease",
+"url": "https://finance.yahoo.com/m/1bfb94fd-1c59-34e7-b3e3-f51aa6274a35/hut-8-sparks-rally%2C-swaps.html",
+"pub": "2026-12-01T21:55:51+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T01:15:02+00:00"
+},
+{
 "id": "76a5e068af2c",
 "t": "MU",
 "title": "SK Hynix Soars 5%, Micron Up 6% on Record Korean Chip Exports and HBM Pricing",
@@ -1675,6 +1835,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-01T21:44:47+00:00"
+},
+{
+"id": "e17dd3f40162",
+"t": "MSFT",
+"title": "Michael Burry: Nvidia “a Heck of a Trade” as Earnings Estimates Hit a Record",
+"url": "https://www.tikr.com/blog/michael-burry-nvidia-a-heck-of-a-trade-as-earnings-estimates-hit-a-record",
+"pub": "2026-12-01T21:10:45+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T01:15:02+00:00"
 },
 {
 "id": "b56c6bbdd9ff",
@@ -7855,174 +8025,104 @@
 "seen": "2026-12-01T14:44:23+00:00"
 },
 {
-"id": "d1810d125059",
-"t": "CRCL",
-"title": "Strategy Soars 7% as Bitcoin Rebounds: Cryptographer Calls Anthropic Encryption Rumor “Silly to Begin With”",
-"url": "https://www.tikr.com/blog/strategy-soars-7-as-bitcoin-rebounds-cryptographer-calls-anthropic-encryption-rumor-silly-to-begin-with",
-"pub": "2026-12-01T14:33:29+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T15:14:56+00:00"
+"id": "5e353cb19790",
+"t": "",
+"title": "Australia's growth slows to more than 1-year low at 1.9% in third quarter, missing estimates",
+"url": "https://www.cnbc.com/2026/12/02/australia-gdp-q3-growth-economy-.html",
+"pub": "2026-12-02T01:15:17+00:00",
+"src": "CNBC",
+"kind": "market",
+"seen": "2026-12-02T01:15:02+00:00"
 },
 {
-"id": "bc9af6d28f2a",
-"t": "GOOGL",
-"title": "Prediction: Alphabet Stock Could Be One of 2027’s Biggest AI Winners",
-"url": "https://247wallst.com/investing/2026/12/01/prediction-alphabet-stock-could-be-one-of-2027s-biggest-ai-winners/",
-"pub": "2026-12-01T14:33:24+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T14:51:01+00:00"
+"id": "3ff6fb6990d0",
+"t": "",
+"title": "Why Buffett’s Philosophy Is More Relevant Than Ever",
+"url": "https://www.wsj.com/finance/investing/why-buffetts-philosophy-is-more-relevant-than-ever-895dba62",
+"pub": "2026-12-02T01:07:00+00:00",
+"src": "WSJ",
+"kind": "market",
+"seen": "2026-12-02T01:15:02+00:00"
 },
 {
-"id": "289977ddec5f",
-"t": "NVDA",
-"title": "Graphics Processing Unit (GPU) for Artificial Intelligence Market Global Report 2026 | Capitalize on 16.4% CAGR in Edge and Generative AI with NVIDIA, AMD, Intel, Biren and MetaX",
-"url": "https://finance.yahoo.com/technology/ai/articles/graphics-processing-unit-gpu-artificial-143300761.html",
-"pub": "2026-12-01T14:33:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T14:44:23+00:00"
+"id": "88ca6c3e9afd",
+"t": "",
+"title": "Taiwan overnight interbank rate starts at 0.805% unchanged from previous session open",
+"url": "https://www.financialjuice.com/News/9875472/Taiwan-overnight-interbank-rate-starts-at-0805-unchanged-from-previous-session-open.aspx?xy=rss",
+"pub": "2026-12-02T01:04:42+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-02T01:15:02+00:00"
 },
 {
-"id": "bf7bde58bf3c",
-"t": "SPCX",
-"title": "Bloom Energy Soars 13% on SpaceX’s 4.3GW Data Center Plan: Musk Eyes “8 to 10GW”",
-"url": "https://www.tikr.com/blog/bloom-energy-soars-13-on-spacexs-4-3gw-data-center-plan-musk-eyes-8-to-10gw",
-"pub": "2026-12-01T14:32:51+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T14:44:23+00:00"
+"id": "24b61d2ba978",
+"t": "",
+"title": "Warren Buffett's Life Summed Up in Less Than 3 Minutes",
+"url": "https://www.bloomberg.com/news/videos/2026-12-02/warren-buffett-s-life-summed-up-in-less-than-3-minutes-video",
+"pub": "2026-12-02T01:01:24+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-02T01:15:02+00:00"
 },
 {
-"id": "a3fc927415fa",
-"t": "NVDA",
-"title": "Update: Market Chatter: Nvidia, Megaspeed Record Over $13 Billion in Deals With Alibaba Subsidiary",
-"url": "https://finance.yahoo.com/technology/ai/articles/market-chatter-nvidia-megaspeed-record-143249738.html",
-"pub": "2026-12-01T14:32:49+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T14:44:23+00:00"
+"id": "7c9a4fe30b6d",
+"t": "",
+"title": "OpenAI discusses placing its Jalapeno AI chips in SB Energy data center - The Information",
+"url": "https://www.financialjuice.com/News/9875454/OpenAI-discusses-placing-its-Jalapeno-AI-chips-in-SB-Energy-data-center---The-Information.aspx?xy=rss",
+"pub": "2026-12-02T00:53:53+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-02T01:15:02+00:00"
 },
 {
-"id": "27a0fab8d7bf",
-"t": "JPM",
-"title": "Retirees: 4 High-Yield Financial Stocks Built to Keep Paying Through Any Market Downturn",
-"url": "https://247wallst.com/investing/2026/12/01/retirees-4-high-yield-financial-stocks-built-to-keep-paying-through-any-market-downturn/",
-"pub": "2026-12-01T14:32:31+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T14:51:01+00:00"
+"id": "998b5a9fc56c",
+"t": "",
+"title": "OpenAI discusses deploying 300 MW of Jalapeno chips at SB Energy data center: The Information",
+"url": "https://www.financialjuice.com/News/9875453/OpenAI-discusses-deploying-300-MW-of-Jalapeno-chips-at-SB-Energy-data-center-The-Information.aspx?xy=rss",
+"pub": "2026-12-02T00:53:49+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-02T01:15:02+00:00"
 },
 {
-"id": "a5fa5be8017a",
-"t": "TSLA",
-"title": "Tesla's Cybercab Fleet Is Growing Fast, but Top Analyst Says More Driverless Cars Won't Guarantee More Paying Riders: ‘It’s Demand That Drives Revenues and Earnings’",
-"url": "https://finance.yahoo.com/technology/articles/teslas-cybercab-fleet-growing-fast-143007082.html",
-"pub": "2026-12-01T14:30:07+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T15:44:01+00:00"
+"id": "a19905ce517d",
+"t": "",
+"title": "Bearish Bets Could Fuel Hang Seng, Kospi Rally",
+"url": "https://www.wsj.com/finance/stocks/bearish-bets-could-fuel-hang-seng-kospi-rally-b5748b06",
+"pub": "2026-12-02T00:53:00+00:00",
+"src": "WSJ",
+"kind": "market",
+"seen": "2026-12-02T01:15:02+00:00"
 },
 {
-"id": "5f6df564a716",
-"t": "NVDA",
-"title": "Global Robotics Carrier Boards Market Report 2026: Size, Trends and Forecast to 2030 | Capitalize on AI Robotics at 14.1% CAGR with NVIDIA, Advantech, Auvidea and SolidRun",
-"url": "https://finance.yahoo.com/technology/ai/articles/global-robotics-carrier-boards-market-143000143.html",
-"pub": "2026-12-01T14:30:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T14:44:23+00:00"
+"id": "7a7937a5f5c9",
+"t": "",
+"title": "Candidate for Mayor Wins Election in Ecuador From Jail Cell in Panama",
+"url": "https://www.bloomberg.com/news/articles/2026-12-02/candidate-for-mayor-wins-election-in-ecuador-from-jail-cell-in-panama",
+"pub": "2026-12-02T00:49:45+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-02T01:15:02+00:00"
 },
 {
-"id": "eba6a7e7299e",
-"t": "NVDA",
-"title": "What Jensen Huang’s return as Nvidia CEO means for corporate governance",
-"url": "https://www.esgdive.com/news/what-jensen-huangs-return-as-nvidia-ceo-means-for-corporate-governance/875929/",
-"pub": "2026-12-01T14:30:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T14:51:01+00:00"
+"id": "4b80eab53073",
+"t": "",
+"title": "Japan’s Katayama Says Will Take Bold FX Action If Necessary",
+"url": "https://www.bloomberg.com/news/articles/2026-12-02/japan-s-katayama-says-will-take-bold-action-on-fx-if-necessary",
+"pub": "2026-12-02T00:48:22+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-02T01:15:02+00:00"
 },
 {
-"id": "2d48b800578f",
-"t": "CME",
-"title": "Farmer sentiment rises in November despite growing policy concerns",
-"url": "https://finance.yahoo.com/economy/policy/articles/farmer-sentiment-rises-november-despite-143000178.html",
-"pub": "2026-12-01T14:30:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T14:51:01+00:00"
-},
-{
-"id": "132f07e2f643",
-"t": "NVDA",
-"title": "Will Tilray's Stock Rebound in 2027?",
-"url": "https://www.fool.com/investing/2026/12/01/will-tilray-s-stock-rebound-in-2027/",
-"pub": "2026-12-01T14:29:02+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T14:44:23+00:00"
-},
-{
-"id": "d61178b4f6a7",
-"t": "AVGO",
-"title": "Chip Stocks Just Fell More Than 10% for a Second Straight Month, a First Since 2008",
-"url": "https://247wallst.com/investing/2026/12/01/chip-stocks-just-fell-more-than-10-for-a-second-straight-month-a-first-since-2008/",
-"pub": "2026-12-01T14:28:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T14:44:23+00:00"
-},
-{
-"id": "9227d9259ee9",
-"t": "ORCL",
-"title": "Artificial Intelligence (AI) for Customer Service Market Report 2026 | Capture the $51.21B Market by 2030 as Microsoft, IBM, Oracle, Salesforce and ServiceNow Scale Generative AI",
-"url": "https://finance.yahoo.com/technology/ai/articles/artificial-intelligence-ai-customer-market-142800267.html",
-"pub": "2026-12-01T14:28:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T14:44:23+00:00"
-},
-{
-"id": "a03efdb4e102",
-"t": "STRL",
-"title": "Sterling Infrastructure: an undervalued midcap with strong analyst upside",
-"url": "https://finance.yahoo.com/markets/stocks/articles/sterling-infrastructure-undervalued-midcap-strong-142739479.html",
-"pub": "2026-12-01T14:27:39+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T14:44:23+00:00"
-},
-{
-"id": "e7b803ba102e",
-"t": "NVDA",
-"title": "Nvidia’s Huang defends China policy, warns US risks ceding AI leadership to Huawei",
-"url": "https://finance.yahoo.com/technology/ai/articles/nvidia-huang-defends-china-policy-142728171.html",
-"pub": "2026-12-01T14:27:28+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T14:44:23+00:00"
-},
-{
-"id": "5f2c0c167162",
-"t": "NTSK",
-"title": "Three U.S. stocks with strong momentum: REGN, INSM, and NTSK",
-"url": "https://finance.yahoo.com/markets/stocks/articles/three-u-stocks-strong-momentum-142700462.html",
-"pub": "2026-12-01T14:27:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T14:44:23+00:00"
-},
-{
-"id": "a31c3b8c067b",
-"t": "NOC",
-"title": "Can Strategic Communications Modernization Drive NOC's Growth?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/strategic-communications-modernization-drive-nocs-142700910.html",
-"pub": "2026-12-01T14:27:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T15:44:01+00:00"
+"id": "0eb24a919edd",
+"t": "",
+"title": "Senate banking chair prepared to compel Lutnick to testify on Nvidia",
+"url": "https://www.financialjuice.com/News/9875451/Senate-banking-chair-prepared-to-compel-Lutnick-to-testify-on-Nvidia.aspx?xy=rss",
+"pub": "2026-12-02T00:48:03+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-02T01:15:02+00:00"
 },
 {
 "id": "528746c3da3a",
@@ -10920,106 +11020,6 @@
 "title": "Nvidia's Huang: Restricting US suppliers to China can give companies such as Huawei a protected home market to build scale $NVDA",
 "url": "https://www.financialjuice.com/News/9874622/Nvidias-Huang-Restricting-US-suppliers-to-China-can-give-companies-such-as-Huawei-a-protected-home-market-to-build-scale-NVDA.aspx?xy=rss",
 "pub": "2026-12-01T13:50:05+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T14:16:14+00:00"
-},
-{
-"id": "148b48820189",
-"t": "",
-"title": "NVIDIA's Huang: There are earnest policy debates on how America can win the AI race, including its approach to China and open models.",
-"url": "https://www.financialjuice.com/News/9874621/NVIDIAs-Huang-There-are-earnest-policy-debates-on-how-America-can-win-the-AI-race-including-its-approach-to-China-and-open-models.aspx?xy=rss",
-"pub": "2026-12-01T13:49:35+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T14:16:14+00:00"
-},
-{
-"id": "12552738054b",
-"t": "",
-"title": "Huang: Nvidia has not sold restricted chips to China $NVDA",
-"url": "https://www.financialjuice.com/News/9874620/Huang-Nvidia-has-not-sold-restricted-chips-to-China-NVDA.aspx?xy=rss",
-"pub": "2026-12-01T13:49:25+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T14:16:14+00:00"
-},
-{
-"id": "6458064045fc",
-"t": "",
-"title": "Nvidia's CEO Huang: I believe America is stronger when uUs companies compete $NVDA",
-"url": "https://www.financialjuice.com/News/9874619/Nvidias-CEO-Huang-I-believe-America-is-stronger-when-uUs-companies-compete-NVDA.aspx?xy=rss",
-"pub": "2026-12-01T13:49:10+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T14:16:14+00:00"
-},
-{
-"id": "9416efaa0059",
-"t": "",
-"title": "JPMorgan: Oil Risks Persist While Tech Rebound Looks Mostly Technical - FJElite",
-"url": "https://www.financialjuice.com/News/9874618/JPMorgan-Oil-Risks-Persist-While-Tech-Rebound-Looks-Mostly-Technical---FJElite.aspx?xy=rss",
-"pub": "2026-12-01T13:48:55+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T14:16:14+00:00"
-},
-{
-"id": "14c14eec3954",
-"t": "",
-"title": "Huang: Access to advanced technology carries risks $NVDA",
-"url": "https://www.financialjuice.com/News/9874617/Huang-Access-to-advanced-technology-carries-risks-NVDA.aspx?xy=rss",
-"pub": "2026-12-01T13:48:50+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T14:16:14+00:00"
-},
-{
-"id": "30cc9c205db5",
-"t": "",
-"title": "Jensen Huang: US winning AI competition is vital for national security.",
-"url": "https://www.financialjuice.com/News/9874616/Jensen-Huang-US-winning-AI-competition-is-vital-for-national-security.aspx?xy=rss",
-"pub": "2026-12-01T13:48:44+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T14:16:14+00:00"
-},
-{
-"id": "70a2b3376dc5",
-"t": "",
-"title": "Nvidia's CEO Huang: Nvidia has complied with all applicable export controls $NVDA",
-"url": "https://www.financialjuice.com/News/9874615/Nvidias-CEO-Huang-Nvidia-has-complied-with-all-applicable-export-controls-NVDA.aspx?xy=rss",
-"pub": "2026-12-01T13:48:44+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T14:16:14+00:00"
-},
-{
-"id": "64f0877c3947",
-"t": "",
-"title": "Huang: Megaspeed did not divert chips to China $NVDA",
-"url": "https://www.financialjuice.com/News/9874614/Huang-Megaspeed-did-not-divert-chips-to-China-NVDA.aspx?xy=rss",
-"pub": "2026-12-01T13:48:34+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T14:16:14+00:00"
-},
-{
-"id": "7a9776b04f87",
-"t": "",
-"title": "Huang to say he never got defensive briefing from US - FT $NVDA",
-"url": "https://www.financialjuice.com/News/9874612/Huang-to-say-he-never-got-defensive-briefing-from-US---FT-NVDA.aspx?xy=rss",
-"pub": "2026-12-01T13:48:17+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-01T14:16:14+00:00"
-},
-{
-"id": "435eb7b6513c",
-"t": "",
-"title": "Huang to say he doesn't think he gave sensitive info - FT.",
-"url": "https://www.financialjuice.com/News/9874609/Huang-to-say-he-doesnt-think-he-gave-sensitive-info---FT.aspx?xy=rss",
-"pub": "2026-12-01T13:47:42+00:00",
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-12-01T14:16:14+00:00"
