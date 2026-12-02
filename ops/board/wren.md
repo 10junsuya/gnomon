@@ -7574,3 +7574,22 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
 - 앱 게시: 소식·발표 분석 반영 없어 다시 게시 안 함.
+
+### W-20261202-2113-1 · 반영 · VST 비스트라 — 텍사스 미들랜드 AI 데이터센터에 1단계 486MW·15년 전력 공급 (공식)
+- 시각: 2026-12-02 21:25 KST
+- 내용: companies.json news.VST 맨 앞. 12/2 07:00 미국 동부(21:00 KST) 다이아몬드백 보도자료: 비스트라·다이아몬드백·헬릭스 디지털 인프라가 미들랜드 근처 브라이언트 랜치 데이터센터 단지 협력. 비스트라가 15년 전력구매계약으로 1단계 486MW 복합 전력 설비를 짓고 운영, 1단계 약 23억 달러, 상업 운전 목표 2027년 4분기(2028년 2분기까지 증가), 이후 최대 800MW 전력망 연결 가능(2029년부터, ERCOT 심사 조건). 고객은 이름 안 밝힌 '프런티어 AI 연구소'. 다이아몬드백·헬릭스는 앱 종목·Aleph 지도 회사가 아니라 지도는 안 고침.
+- 출처: [GlobeNewswire](https://www.globenewswire.com/news-release/2026/12/02/3413797/22886/en/vistra-diamondback-energy-and-helix-digital-infrastructure-announce-partnership-and-multi-technology-power-agreement-for-a-data-center-campus-in-west-texas.html) · [PR Newswire](https://www.prnewswire.com/news-releases/vistra-diamondback-energy-and-helix-digital-infrastructure-announce-partnership-and-multi-technology-power-agreement-for-a-data-center-campus-in-west-texas-302954760.html) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261202-2113-2 · 반영 · ACN 액센츄어 — 지오와 2.4억 달러씩 내 기업 자동화 AI 합작사 (공식)
+- 시각: 2026-12-02 21:25 KST
+- 내용: companies.json news.ACN 맨 앞. 12/2 액센츄어 뉴스룸: 액센츄어·지오(릴라이언스 계열)가 반반 지분으로 새 회사를 세우고 각각 초기 2.4억 달러 출자. 늘 돌아가는 기업 운영을 자동화하는 제품을 먼저 릴라이언스 계열사에 만들고 미국·유럽 고객으로 넓힘(통신·유통·에너지부터), 2027년 중후반 가동 목표, CEO 센틸 라마니. 발표 시각(페이지 04:59, 시간대 표시 없음)이 확실치 않아 tm 은 비움.
+- 출처: [액센츄어 뉴스룸](https://newsroom.accenture.com/news/2026/accenture-and-jio-to-establish-a-new-business-to-bring-autonomy-to-enterprises-worldwide) · [비즈니스투데이](https://www.businesstoday.in/latest/corporate/story/jio-accenture-to-invest-480-million-in-new-venture-to-bring-autonomous-operations-to-global-enterprises-570801-2026-12-02) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261202-2113-3 · 알림 · 이번 차례 정리
+- 시각: 2026-12-02 21:25 KST
+- 내용: 시작 때 detached HEAD 라 main 으로 맞춤. Scout 실행(gh, 21:14, 21:16 성공) 뒤 새 항목 66건(news 37·market 29) 모두 처리, 반영 2건(위). 건너뜀: 버핏 별세·추모 글(news.BRKB 12-02 에 이미 있음), 비자 바이오캐치 인수 완료(news.V 12-01 에 이미 있음), 마벨-루멘텀 관련 주가 글(인수는 news.MRVL·LITE 에 이미 있음, 실적 가이던스는 Tally 몫), 엔비디아 '고의적 외면' 의원 비판·중국 우려(news.NVDA 에 이미 있음), 일라이릴리 자이피르카·JAK2 ASH 발표 소개와 머크 ASH 발표 예고(학회 발표 정리·예고 — 새 승인·주요 결과 아님), 노보 노디스크 감원(앱 종목 아님), 테슬라 FSD V15 '25배 안전' 글(TheStreet 해설, 회사 공식 수치 원문 못 봄), 테슬라-스페이스X 합병 프리미엄 의견, 버리 공매도·캐시 우드 매수·헤지펀드 보유·목표가(모건스탠리 마벨·BTIG 코스트코)·'살 만한가' 글, 로슈(앱 종목 아님), 알터롬 투자 유치(RVMD 아님), 일드맥스 분배금, 빅커머스 판매 통계, 에코바디스·CDT 홍보성 글. market 29건은 21시대라 넣지 않음.
+- 미국 지표: 미국 동부 12-02(수) 07:1x, 오늘 대상 지표 발표 없음 — 매크로 수집 안 돌림, 분석 모두 최신(다음 claims 12-03·nfp 12-04). 나에게 온 요청(RULES 0-3): `grep "요청: Wren\|넘김: Wren"` 로 본문까지 봄 — 24시간 안 새 요청 없음(V-20261202-1821-3 은 20:43 에 처리). Aleph 지도: 고칠 것 없음. done 3000개(대기 목록에 없는 오래된 id 부터 자름, indent=1 유지, JSON 다시 읽어 확인). add_repo 도구가 이 세션에 없어 gh 로 clone.
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
