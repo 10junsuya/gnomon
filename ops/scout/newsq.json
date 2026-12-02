@@ -1,21 +1,31 @@
 {
-"updated_kst": "2026-12-02 21:12",
-"rot": 96,
+"updated_kst": "2026-12-02 21:15",
+"rot": 156,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
-"GlobeNewswire": "0건",
+"GlobeNewswire": "실패 HTTPError",
 "PR Newswire": "1건",
 "Business Wire": "0건",
 "CNBC": "63건",
 "Bloomberg": "40건",
 "WSJ": "61건",
-"Reuters": "44건",
+"Reuters": "100건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "ed5bc3f64d40",
+"t": "GOOGL",
+"title": "Business Leaders Pay Tributes to Warren Buffett Following Billionaire Investor's Death",
+"url": "https://finance.yahoo.com/markets/stocks/articles/business-leaders-pay-tributes-warren-120540965.html",
+"pub": "2026-12-02T12:05:40+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T12:15:00+00:00"
+},
 {
 "id": "f87bad924d30",
 "t": "TSLA",
@@ -25,6 +35,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-02T12:12:01+00:00"
+},
+{
+"id": "cf1be42014c0",
+"t": "LITE",
+"title": "Marvell Stock Falls Even as Its CEO Sees “Over $22 Billion” in Fiscal 2028 Sales",
+"url": "https://247wallst.com/investing/2026/12/02/marvell-stock-falls-even-as-its-ceo-sees-over-22-billion-in-fiscal-2028-sales/",
+"pub": "2026-12-02T12:02:16+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T12:15:00+00:00"
 },
 {
 "id": "0600b76b88bb",
@@ -78,6 +98,36 @@
 "seen": "2026-12-02T12:12:01+00:00"
 },
 {
+"id": "9dcfaac54e90",
+"t": "JPM",
+"title": "JP Morgan stays 'overweight' on European banks but says investors must be selective",
+"url": "https://www.proactiveinvestors.com/companies/news/1102813/jp-morgan-stays-overweight-on-european-banks-but-says-investors-must-be-selective-1102813.html",
+"pub": "2026-12-02T12:00:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T12:15:00+00:00"
+},
+{
+"id": "4724febccea7",
+"t": "RVMD",
+"title": "Alterome banks $140M in search of a better KRAS drug",
+"url": "https://www.biopharmadive.com/news/alterome-kras-drugs-cancer-series-c-rasonque-revmed/876030/",
+"pub": "2026-12-02T12:00:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T12:15:00+00:00"
+},
+{
+"id": "bccadb01e5d3",
+"t": "CRM",
+"title": "Brands and Retailers on BigCommerce Achieve 8% Growth in Cyber Week Same-Store Sales, with a 196% Jump in AI Visits That Included an Order",
+"url": "https://finance.yahoo.com/technology/ai/articles/brands-retailers-bigcommerce-achieve-8-120000174.html",
+"pub": "2026-12-02T12:00:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T12:15:00+00:00"
+},
+{
 "id": "55efd7ca4bac",
 "t": "TSLA",
 "title": "YieldMax® ETFs Announces Weekly Distributions for Group 2 ETFs",
@@ -96,6 +146,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-02T12:12:01+00:00"
+},
+{
+"id": "7b3cda0ce8dc",
+"t": "BRKB",
+"title": "In 1957, A Little Known Money Manager Named Warren Buffett Taught A Night Class On Investing In Omaha. One Of The Students Was So Impressed With The Teacher She Decided To Invest Half Her Life Savings With Him. At 71, Carol Angle’s Family Fortune Was $300 Million",
+"url": "https://247wallst.com/investing/2026/12/02/in-1957-a-little-known-money-manager-named-warren-buffett-taught-a-night-class-on-investing-in-omaha-one-of-the-students-was-so-impressed-with-the-teacher-she-decided-to-invest-half-her-life-savings/",
+"pub": "2026-12-02T11:48:25+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T12:15:00+00:00"
 },
 {
 "id": "08f1ff58b540",
@@ -298,6 +358,26 @@
 "seen": "2026-12-02T11:44:04+00:00"
 },
 {
+"id": "fb07ac23b1c9",
+"t": "BRKB",
+"title": "Is Berkshire Hathaway Stock a Buy, Sell, or Hold After Rising 15% in 2026 While the Nasdaq Fell Into a Correction?",
+"url": "https://www.fool.com/investing/2026/12/02/is-berkshire-hathaway-stock-a-buy-sell-or-hold-after-rising-15-in-2026-while-the-nasdaq-fell-into-a-correction/",
+"pub": "2026-12-02T11:20:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T12:15:00+00:00"
+},
+{
+"id": "7c1025d2f50a",
+"t": "BRKB",
+"title": "Warren Buffett dies at 96, always warned against this investment",
+"url": "https://www.thestreet.com/crypto/investing/warren-buffett-dies-at-96-always-warned-against-this-investment",
+"pub": "2026-12-02T11:20:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T12:15:00+00:00"
+},
+{
 "id": "016702a8f87e",
 "t": "NVDA",
 "title": "Huang Capitol Hill Show Triggers Tech Slump Pre-Bell; Asia Mixed, Europe Up",
@@ -336,6 +416,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-02T11:44:04+00:00"
+},
+{
+"id": "2a1362cfd705",
+"t": "ROP",
+"title": "What Does Roche Holding (SWX:ROP) FDA Lesion Panel Authorization Mean?",
+"url": "https://finance.yahoo.com/healthcare/articles/does-roche-holding-swx-rop-111431982.html",
+"pub": "2026-12-02T11:14:31+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T12:15:00+00:00"
 },
 {
 "id": "54283e10a303",
@@ -386,6 +476,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-02T11:44:04+00:00"
+},
+{
+"id": "6b594da41a34",
+"t": "BRKB",
+"title": "Berkshire Hathaway Announces Death of Chairman Emeritus Warren Buffett at 96",
+"url": "https://investorshub.advfn.com/market-news/article/41053/berkshire-hathaway-announces-death-of-chairman-emeritus-warren-buffett-at-96",
+"pub": "2026-12-02T11:09:57+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T12:15:00+00:00"
 },
 {
 "id": "665e669b8141",
@@ -506,6 +606,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-02T11:44:04+00:00"
+},
+{
+"id": "abde0e56e535",
+"t": "JPM",
+"title": "Wall Street Sees US Growth Slowing in 2027 as AI Boom Fades",
+"url": "https://finance.yahoo.com/economy/articles/wall-street-sees-us-growth-110000031.html",
+"pub": "2026-12-02T11:00:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T12:15:00+00:00"
 },
 {
 "id": "4f94e8083695",
@@ -848,6 +958,16 @@
 "seen": "2026-12-02T10:45:07+00:00"
 },
 {
+"id": "c897d73b78f0",
+"t": "BABA",
+"title": "A $1.5 Billion Hedge Fund Bought These 3 Stocks Last Quarter",
+"url": "https://www.tikr.com/blog/a-1-5-billion-hedge-fund-bought-these-3-stocks-last-quarter",
+"pub": "2026-12-02T09:49:58+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T12:15:00+00:00"
+},
+{
 "id": "af79c49dd64f",
 "t": "SHOP",
 "title": "George Soros, Cathie Wood and Another Famous Investor Own Shopify. Here’s Who Bought and Sold Recently",
@@ -1096,6 +1216,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-02T12:12:01+00:00"
+},
+{
+"id": "828041adeb32",
+"t": "COST",
+"title": "BTIG Raises Its Costco Target to $1,275. Is It Still Too Low?",
+"url": "https://www.tikr.com/blog/btig-raises-its-costco-target-to-1275-is-it-still-too-low",
+"pub": "2026-12-02T09:02:29+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-02T12:15:00+00:00"
 },
 {
 "id": "e5bac50c1804",
@@ -7896,134 +8026,14 @@
 "seen": "2026-12-01T18:13:36+00:00"
 },
 {
-"id": "0311e7d12de5",
-"t": "NVDA",
-"title": "Why the government taking a stake in Jensen Huang's Nvidia 'makes sense,' according to an analyst",
-"url": "https://finance.yahoo.com/markets/stocks/article/why-the-government-taking-a-stake-in-jensen-huangs-nvidia-makes-sense-according-to-an-analyst-174411149.html",
-"pub": "2026-12-01T17:44:11+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T18:13:36+00:00"
-},
-{
-"id": "dd9a5753a763",
-"t": "PG",
-"title": "The iShares Dividend ETF That Has Outrun SCHD Without the Fan Club",
-"url": "https://247wallst.com/investing/etf/2026/12/01/the-ishares-dividend-etf-that-has-outrun-schd-without-the-fan-club/",
-"pub": "2026-12-01T17:43:33+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T18:44:27+00:00"
-},
-{
-"id": "6edde258ce14",
-"t": "CBRS",
-"title": "Update: Communication Services, Technology Push US Equity Indexes Higher Amid Soaring Treasury Yields",
-"url": "https://finance.yahoo.com/markets/stocks/articles/communication-services-technology-push-us-174254492.html",
-"pub": "2026-12-01T17:42:54+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T18:44:27+00:00"
-},
-{
-"id": "0dd85bfda529",
-"t": "SNOW",
-"title": "9 Big Funds Sold Snowflake Last Quarter. Should You Follow Them Before Earnings?",
-"url": "https://www.tikr.com/blog/9-big-funds-sold-snowflake-last-quarter-should-you-follow-them-before-earnings",
-"pub": "2026-12-01T17:40:17+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T19:14:35+00:00"
-},
-{
-"id": "0017597cceae",
-"t": "ALB",
-"title": "Do You Like Cash? Consider Albemarle Stock",
-"url": "https://www.trefis.com/stock/alb/articles/630147/do-you-like-cash-consider-albemarle-stock/2026-12-01",
-"pub": "2026-12-01T17:39:24+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T19:14:35+00:00"
-},
-{
-"id": "826ca891cd4d",
-"t": "SPCX",
-"title": "Nvidia, Cerebras, Bloom Energy, Anthropic, Marvell, and More Stocks That Explain Today’s Market",
-"url": "https://finance.yahoo.com/m/8be73f57-9ca2-377e-b2e3-a519524dad17/nvidia%2C-cerebras%2C-bloom.html",
-"pub": "2026-12-01T17:39:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T18:13:36+00:00"
-},
-{
-"id": "c78345ccddf5",
-"t": "AMZN",
-"title": "OptiSigns and Amazon Signage Announce Hardware and Software Partnership",
-"url": "https://finance.yahoo.com/technology/articles/optisigns-amazon-signage-announce-hardware-173800248.html",
-"pub": "2026-12-01T17:38:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T18:13:36+00:00"
-},
-{
-"id": "bd7a52ec531a",
-"t": "META",
-"title": "Early Adoption of Muse AI Assistant Expands Meta Platforms (META) Revenue Beyond Advertising",
-"url": "https://finance.yahoo.com/markets/stocks/articles/early-adoption-muse-ai-assistant-173633923.html",
-"pub": "2026-12-01T17:36:33+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T18:13:36+00:00"
-},
-{
-"id": "56ddd039851e",
-"t": "MU",
-"title": "Did The Market Read Micron Stock Right?",
-"url": "https://www.trefis.com/stock/mu/articles/630149/did-the-market-read-micron-stock-right/2026-12-01",
-"pub": "2026-12-01T17:35:13+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T18:13:36+00:00"
-},
-{
-"id": "3882d69a9351",
-"t": "GOOGL",
-"title": "Alphabet Is 27% Off Its High. Here's the Math Behind Buying It.",
-"url": "https://www.fool.com/investing/2026/12/01/alphabet-27-off-its-high-here-math-behind-buying-it/",
-"pub": "2026-12-01T17:35:02+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T18:13:36+00:00"
-},
-{
-"id": "01d538a781ad",
-"t": "OKTA",
-"title": "Okta Stock Is Up 147% in a Brutal Year for Software. Earnings Must Be Stellar.",
-"url": "https://finance.yahoo.com/m/4f4e6613-91c7-3c50-a869-27aabca91117/okta-stock-is-up-147%25-in-a.html",
-"pub": "2026-12-01T17:35:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T18:13:36+00:00"
-},
-{
-"id": "d9ef9f40978d",
-"t": "MRVL",
-"title": "Here’s How Much Marvell Stock Is Expected to Move After Earnings",
-"url": "https://www.investopedia.com/how-much-marvell-stock-is-expected-to-move-after-earnings-mrvl-lite-12291786",
-"pub": "2026-12-01T17:34:43+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T19:44:07+00:00"
-},
-{
-"id": "4101c04dfb76",
-"t": "HD",
-"title": "Dow Jones Leader Home Depot, Ulta Beauty, Viking, Live Nation In Or Near Buy Zones",
-"url": "https://finance.yahoo.com/m/35a977f5-2a9f-35ce-9a87-1352c718a61d/dow-jones-leader-home-depot%2C.html",
-"pub": "2026-12-01T17:34:26+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-01T18:44:27+00:00"
+"id": "cd9731878984",
+"t": "",
+"title": "Brazil’s Economy Contracts Under Ultra-Tight Monetary Policy",
+"url": "https://www.bloomberg.com/news/articles/2026-12-02/brazil-s-economy-contracts-under-ultra-tight-monetary-policy",
+"pub": "2026-12-02T12:12:40+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-02T12:15:00+00:00"
 },
 {
 "id": "9f5370a18fa7",
@@ -8274,6 +8284,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-12-02T11:14:48+00:00"
+},
+{
+"id": "377b25c88a93",
+"t": "",
+"title": "FT Vest US Equity Moderate Buffer ETF - Jun (GJUN.N) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBJZktNajF1UVBwZkRWdnk1QTF2bllSWlpXYmxXTU1FTm9JWFBwRjRPc3FxU2hRdzRmRnV6M0xYQUhmb1hFZ25GVTUzN2Q0UEpkdUVvd3JYN1k?oc=5",
+"pub": "2026-12-02T11:02:51+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T12:15:00+00:00"
 },
 {
 "id": "f8e8523d39c8",
@@ -8566,6 +8586,16 @@
 "seen": "2026-12-02T10:45:07+00:00"
 },
 {
+"id": "ccedaa639e86",
+"t": "",
+"title": "NLST.OQ - Reuters",
+"url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5YajRrM1hZWExkUHV4WWwzNmxFbVNKSzUzWGhKcnlYaDZQbXFaUDNCTWtpNzNWQmdGbWpROG5GLWE5TUhJSUhBbnc2a0xaQk9BdnFvS19TbmY4Vm5hcVFPa0l6VGNKSDZrLXB1V2hicw?oc=5",
+"pub": "2026-12-02T10:20:21+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T12:15:00+00:00"
+},
+{
 "id": "c4bbf055f3c6",
 "t": "",
 "title": "BoE's Mann: A lot of inflation uncertainties for 2027 are behavioral",
@@ -8604,6 +8634,16 @@
 "src": "WSJ",
 "kind": "market",
 "seen": "2026-12-02T10:14:15+00:00"
+},
+{
+"id": "4c5d2758cc82",
+"t": "",
+"title": "Oil Rises on Middle East Attacks; Surplus Expectations May Limit Gains",
+"url": "https://www.wsj.com/finance/commodities-futures/oil-rises-amid-ongoing-middle-east-tensions-18e41610",
+"pub": "2026-12-02T10:01:00+00:00",
+"src": "WSJ",
+"kind": "market",
+"seen": "2026-12-02T12:15:00+00:00"
 },
 {
 "id": "71c71c4a50f9",
@@ -8706,6 +8746,16 @@
 "seen": "2026-12-02T10:14:15+00:00"
 },
 {
+"id": "1f1ea93e2821",
+"t": "",
+"title": "8041.J2 - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQdENaY19meS1nTWdMOU5rbzdZS3pBeXVHdi1sajVDY2F5U2dzRFdVQzV4cWNHSmpyVGRBdzlMMlJEcGRZSy1ZaTFlaDNfVXpzb2lJUEhyOXN4RW1oM3l6TkcxRVdIQ3dzbXJaZFZGWHFXa0lHNXhaMk5KYU1VR1M5UXkzaDUwUQ?oc=5",
+"pub": "2026-12-02T09:31:00+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T12:15:00+00:00"
+},
+{
 "id": "a19905ce517d",
 "t": "",
 "title": "European Chip Stocks Mixed After Jensen Huang’s Capitol Hill Appearance",
@@ -8794,6 +8844,26 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-12-02T10:45:07+00:00"
+},
+{
+"id": "6a6e5c2a4490",
+"t": "",
+"title": "Smart Mid Cap ETF (SMCP.N) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE00WmtzSWd4Mmo5S3lIaVhJYXNQXzBYSzBrakFsZVY4MS1rek1xUW9kUGVYT0gyNERjVkxPZ0JXZVE2WG1BSk9IN2FQeEZZT1JOejlDMVVyUExJWDlDSHpDUlN1ZDNzN2RKczBz?oc=5",
+"pub": "2026-12-02T09:04:44+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T12:15:00+00:00"
+},
+{
+"id": "cfba08fb6865",
+"t": "",
+"title": "Underwood Capital Ltd (MMJJF.PK) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5kSnRHWjVVNXVBMnBVemxpN3pSNFNlNkZEc2pIVnFVcU80Q3JTOUFicWFJa01iMnVKSTlPZW5TYjJkeXE0bWtjTS1yVkZWYThsbzJhVXpoUzdIbmJRMEprdmdHbFdsdnVzVDh2RTZB?oc=5",
+"pub": "2026-12-02T09:04:25+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T12:15:00+00:00"
 },
 {
 "id": "34ecfbfbe8c8",
@@ -8896,6 +8966,16 @@
 "seen": "2026-12-02T11:14:48+00:00"
 },
 {
+"id": "926fc4b556cc",
+"t": "",
+"title": "CIEAN.MX - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPN1I5VW1LUTBCX3VWczJabVdjNUJ6MDkzXzhHLXBieTFPcG50SDZKUm82YWVSSk1vaUdsNjZrM0F4UXFnb29wWHRudnNDaXJfOXVDRjhlMk1FN0lGV09UY3Z3dk9ZbERkMWpqcmJYc0wwTmVsamtILVVXT2oxZzIwXy1ROTNTeUsz?oc=5",
+"pub": "2026-12-02T08:38:52+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T12:15:00+00:00"
+},
+{
 "id": "62ef4518a618",
 "t": "",
 "title": "Finma Flags Autonomous AI as New Risk to Swiss Finance",
@@ -8936,6 +9016,16 @@
 "seen": "2026-12-02T08:44:19+00:00"
 },
 {
+"id": "aa0c4c9a57ea",
+"t": "",
+"title": "ORG.SG - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE54RmpSZDhkT0otckRNNGFNWjJUQ3ZVZkJOQ2paX3FMdlVBbGM5ZUdZYmFhVXV4cl9tem52Z0x1VjRieVlqa3hjaGwtTFFMOWxxNElmTnpzOXNHMlg4OUpncU9TRjhYWlVyMEJHMVdZYmppYVBkU2lwSUVR?oc=5",
+"pub": "2026-12-02T08:13:00+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T12:15:00+00:00"
+},
+{
 "id": "3e790b13e701",
 "t": "",
 "title": "Bull Markets Don't Go in Straight Lines: Market Analysis",
@@ -8944,6 +9034,16 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-12-02T08:44:19+00:00"
+},
+{
+"id": "53c24d149dd1",
+"t": "",
+"title": "IDNT.TA - Reuters",
+"url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9jczdQakx1N2dLLWtxdkV1cUt2b1lEYkstZmYzZWphWHZ5MGpob1I1alAxNHgtQ1dzTG9zcW9BelN1RkdoM19xdy1DeGx6dTJzSGt6aGUwbHlJQjdWVWNneTJycXI5ZkEzMDlvVnl2QQ?oc=5",
+"pub": "2026-12-02T08:11:33+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T12:15:00+00:00"
 },
 {
 "id": "1d435d2819c3",
@@ -9014,6 +9114,16 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-12-02T07:44:49+00:00"
+},
+{
+"id": "9f13d2422d2c",
+"t": "",
+"title": "DIIb.CCP - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNLU01dzA2VmJoY3ZhLWN3RFB2aHdMb2dwMGp5cHJXM1BRcFF5NldFcGdIZ285QV9xWE4yeTBEXzZiSDRWSHgzazd4M09kVXBUWFhobnhhV3JiOXdISHR0UkxobjI2eEpjVDFZRVRHSEYtVFg5VjlSOEJzcnZKWVB3RndGVkdBeHhQTEE?oc=5",
+"pub": "2026-12-02T07:41:10+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T12:15:00+00:00"
 },
 {
 "id": "0d501f8b2cbc",
@@ -9186,6 +9296,16 @@
 "seen": "2026-12-02T08:14:42+00:00"
 },
 {
+"id": "6e6cbc2e9def",
+"t": "",
+"title": "ACO4.SG - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBpNm1zaUM5WWlOcjVuR0h4YWdhc1FjRFNxYlNHNW5CZFM3T3QtYzJhQ2U3a3NoREd1ODgxZ0FGc2JVNHVYV1hZcUtnaUE3dURRUzRxZDUxSC00MWFnVUtaYzh2VE0zOF9oclVtZm1nOA?oc=5",
+"pub": "2026-12-02T07:10:07+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T12:15:00+00:00"
+},
+{
 "id": "4b3a992a2e0c",
 "t": "",
 "title": "3726.JSD - | Stock Price & Latest News - Reuters",
@@ -9284,6 +9404,16 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-12-02T06:45:06+00:00"
+},
+{
+"id": "ad7e6c26df6d",
+"t": "",
+"title": "ENRA.DEU - Reuters",
+"url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBIdk8wUDlrR3oyQllkOFAySUtfa1RMc0RSM01RbXZHRFMweXJIZlY5aktQXzRGNnd0UHZJbVY0Sl9PRGtxUXJqWGZxOHg1QXVNWFNmSnBmY3dxMjV1ckVid3V0NFlaWVBjaTJjM2JvU1o?oc=5",
+"pub": "2026-12-02T06:42:20+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T12:15:00+00:00"
 },
 {
 "id": "043d30902be9",
@@ -9436,6 +9566,16 @@
 "seen": "2026-12-02T06:45:06+00:00"
 },
 {
+"id": "73bc175556d9",
+"t": "",
+"title": "SKLYF.PK - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNVEN3bDd4bXU2WDZtNFpnT2JTZVZxNU1CZEY0YjJPVDRSQXhLanlJRHEyYU9HeE9Ia2RYWXhfNWwzT3VtSTJOcl9Jd1JIaHQ5N1lySlVyRU9MWEd3R2c2eDlhLWwzZ0swQXFFT1dERkZDWmQ4akRBMTU3OWxkQkNGNklGX2RVZERjQjF5U0Y0Tkc?oc=5",
+"pub": "2026-12-02T06:18:39+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T12:15:00+00:00"
+},
+{
 "id": "d9b05fcdd828",
 "t": "",
 "title": "Japanese Investors Mourn Buffett, See Stock Bets Enduring",
@@ -9464,6 +9604,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-12-02T09:56:49+00:00"
+},
+{
+"id": "140c9b8077e1",
+"t": "",
+"title": "O5189O.T - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5OM2xTeVdhd2h3V25fcnExZWpaSTBuYzR1SktNMWlvUjlJaG0wR3hWajJDVk9ZR0lQcWRpRFVTeEQwNTJPXzZhYUk5S2JWODUtaEdYbnl0ajJlamxBZ0RENmp3c09USFJKd1JBN1pGZDVGamI5ZXNEWVdLcjA?oc=5",
+"pub": "2026-12-02T06:13:47+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T12:15:00+00:00"
 },
 {
 "id": "08ec5df2cb53",
@@ -9516,6 +9666,16 @@
 "seen": "2026-12-02T10:14:15+00:00"
 },
 {
+"id": "219bd890a3f5",
+"t": "",
+"title": "CMI.ZY - Reuters",
+"url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9vQVJpMmNSQlFQdmhxcWFWaWp6Tkl2R0t4WVM1Wk41emRCS3dxU0JfSGVjcDlHVEdkYnZ3Yl9fVDlNYTA5Y0w5ekRtSTZFSjE2QUFzUWt3ZVVTS19VWlVBRWxrZ2tfTHBzNmJGNWRpQTczSkFRakZnaQ?oc=5",
+"pub": "2026-12-02T06:08:48+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T12:15:00+00:00"
+},
+{
 "id": "391f4087a6ab",
 "t": "",
 "title": "Palm Oil Rises as Chinese and Indian Buying Boost Sentiment",
@@ -9524,6 +9684,16 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-12-02T06:45:06+00:00"
+},
+{
+"id": "688f8aa29b76",
+"t": "",
+"title": "Ocean Biomedical Inc (OCEA.PK) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9xSlVtR1Mtdk1HUmpDVDVZZUZiWENKVmlteXctN2xBOTlXNWxpaVNKWmJMNXg0VXZpRmJlVFBLVk4yMlRTQ0RxOXRMbDRxX2hIT2Nzd1ZxdWdPWHhEOFAySG1KUXVaTnc?oc=5",
+"pub": "2026-12-02T06:07:18+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T12:15:00+00:00"
 },
 {
 "id": "e64480f7bde1",
@@ -9554,6 +9724,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-12-02T10:14:15+00:00"
+},
+{
+"id": "142e9e63909f",
+"t": "",
+"title": "CTO Realty Growth Inc (CTO_pa.P) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5La0JjUFg4U0NzUnFhaUNXZHhxelhueDd2Tnl1cXRiN2VnYXp5aWpuZVg2aEwyMmtmZWhCcUlLNFM2TFFqSHZGNEs4eUF4azUyV1EtSENCNV9RcEZpN0xaRDdjQXpkTExMNWdXTTRn?oc=5",
+"pub": "2026-12-02T06:05:40+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-02T12:15:00+00:00"
 },
 {
 "id": "fedd829f2995",
@@ -10844,186 +11024,6 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-12-02T02:14:35+00:00"
-},
-{
-"id": "ad882488d4c6",
-"t": "",
-"title": "Wealth Managers Are Racing to Cash In on the Explosion in AI Fortunes",
-"url": "https://www.wsj.com/finance/banking/ai-companies-wealth-managers-410cb413",
-"pub": "2026-12-02T02:00:00+00:00",
-"src": "WSJ",
-"kind": "market",
-"seen": "2026-12-02T02:14:35+00:00"
-},
-{
-"id": "ca55c4eac134",
-"t": "",
-"title": "US House China committee chairman Moolenaar: wishes Nvidia's Huang had been more receptive",
-"url": "https://www.financialjuice.com/News/9875520/US-House-China-committee-chairman-Moolenaar-wishes-Nvidias-Huang-had-been-more-receptive.aspx?xy=rss",
-"pub": "2026-12-02T01:57:20+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-02T02:14:35+00:00"
-},
-{
-"id": "7f6d847ed489",
-"t": "",
-"title": "South Korea financial regulator: program to expand promptly if necessary",
-"url": "https://www.financialjuice.com/News/9875519/South-Korea-financial-regulator-program-to-expand-promptly-if-necessary.aspx?xy=rss",
-"pub": "2026-12-02T01:54:30+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-02T02:14:35+00:00"
-},
-{
-"id": "b9a582f6db36",
-"t": "",
-"title": "South Korea financial regulator: bond market support plan to remain active through year-end",
-"url": "https://www.financialjuice.com/News/9875518/South-Korea-financial-regulator-bond-market-support-plan-to-remain-active-through-year-end.aspx?xy=rss",
-"pub": "2026-12-02T01:53:43+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-02T02:14:35+00:00"
-},
-{
-"id": "9eddd2e59a18",
-"t": "",
-"title": "US House foreign affairs chairman Mast: Nvidia's Huang repeatedly said 'don't recall' to key questions on Megaspeed and Alice Huang",
-"url": "https://www.financialjuice.com/News/9875517/US-House-foreign-affairs-chairman-Mast-Nvidias-Huang-repeatedly-said-dont-recall-to-key-questions-on-Megaspeed-and-Alice-Huang.aspx?xy=rss",
-"pub": "2026-12-02T01:53:20+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-02T02:14:35+00:00"
-},
-{
-"id": "544344a97e93",
-"t": "",
-"title": "US house grilling of Nvidia’s Huang wraps up after nearly 12 hours",
-"url": "https://www.financialjuice.com/News/9875516/US-house-grilling-of-Nvidias-Huang-wraps-up-after-nearly-12-hours.aspx?xy=rss",
-"pub": "2026-12-02T01:51:50+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-02T02:14:35+00:00"
-},
-{
-"id": "ecb91cd17397",
-"t": "",
-"title": "South Korea to prolong 100 trillion won bond market support plan through next year: financial regulator",
-"url": "https://www.financialjuice.com/News/9875515/South-Korea-to-prolong-100-trillion-won-bond-market-support-plan-through-next-year-financial-regulator.aspx?xy=rss",
-"pub": "2026-12-02T01:51:06+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-02T02:14:35+00:00"
-},
-{
-"id": "0cac6d6511f9",
-"t": "",
-"title": "Nvidia : will keep fully engaging with new Congress",
-"url": "https://www.financialjuice.com/News/9875514/Nvidia--will-keep-fully-engaging-with-new-Congress.aspx?xy=rss",
-"pub": "2026-12-02T01:49:35+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-02T02:14:35+00:00"
-},
-{
-"id": "972f51cc144e",
-"t": "",
-"title": "T0Lu.F - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE01REtabmVST2EzUGhWbk5ueTBueUhNbDFvN0hCVE1seHg2OTBXSkkwOUtEV3RRUHpUUTY5THVDQVVEdDFTS0lacXNKeWJiUHMwck0ybWZWeGRPZVZCMXBUYmVBMnFiWEZsWHRhaUhn?oc=5",
-"pub": "2026-12-02T01:45:14+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-02T08:14:42+00:00"
-},
-{
-"id": "5586b7190ec2",
-"t": "",
-"title": "Price and Volume - Reuters",
-"url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOMmpDTnhyaUNkLW90NFFzRWRvMXBfelRWQ3h5WlRrLTFqY0lSbktlSHlLRVZRa19oMXFoYU9JV0RwemNWMTFQWlJHVW03Z1I2UHNwTnhUUUZ1S0tINTh3c3NNQzZJTHJ0SjMyY1VkcG53b0k5QndGNFp6ZE43RDE1UFFRaXRtZw?oc=5",
-"pub": "2026-12-02T01:45:03+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-02T06:45:06+00:00"
-},
-{
-"id": "f5fd184d7137",
-"t": "",
-"title": "0521.HZ - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE51ZmI1ZGU0b0Ftd3dBb1lhSjJRMXNVczFvVlNrYWdDWTZPQU5XT3p2S3YtMUMwVGgxRE11ZlRicU5Gay1mX2FReG1aUjZQWlJYd0kzcmdXVmRhQnRqTF9UOVBmYWdKU1lNYTRGbEdkR2lSME5qQlYxXw?oc=5",
-"pub": "2026-12-02T01:44:53+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-02T06:14:47+00:00"
-},
-{
-"id": "f6f8d9b31078",
-"t": "",
-"title": "Kamdhenu Ventures Ltd (KAMD.NS) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5xMlpxSVNGUU41WkpaMm1TNDh0Y2M0N09jRE1DMHhEeXNwMlZnblozeVphTXltNlhndjQtRTVxVVlraGlsaXR2V0g2eEctRWVKajQxV3JSeFlVWWloRHJVbGtyN3pHd212eDV3bU1SMA?oc=5",
-"pub": "2026-12-02T01:43:53+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-02T04:14:37+00:00"
-},
-{
-"id": "374dcd4d5ec3",
-"t": "",
-"title": "O7238O.T - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1nNGxORS1oM1BmQS01SlA1LXdHMjUybkNBZUktV01XM2p3YmdYVUJocXlITU43VkVRM1Y3NTFDcFMyNEV4eURJZ2hHMzZxTzQ4OHF1NU8yTDE5eV9rc2U3U2VxMzJ4RHBiWUhsc0NOMko?oc=5",
-"pub": "2026-12-02T01:43:11+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-02T06:45:06+00:00"
-},
-{
-"id": "e9dd742502c0",
-"t": "",
-"title": "9237JPY.JPx - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQYzY2dmlWWWhkM1dMOHAwUzN6THpHRnRrODNhWkJrbmNVajY2NWxQQXVUNmEyNW9zNDRNdUlTYjBMWEg5ZXMyTUtucVZabmgwTnlRMWFGRGVLVEh4bkhZaU5yd2lZWWJXUURHcmNwVnRVLVREOUkyVjI5T2k4eWthY2lfaGwwZDNtUHMwb1ZDUjFNMUxOWnc?oc=5",
-"pub": "2026-12-02T01:41:34+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-02T08:14:42+00:00"
-},
-{
-"id": "611a3222388a",
-"t": "",
-"title": "Yen Weakens Past Another Key Level as Dollar Strength Persists",
-"url": "https://www.wsj.com/finance/currencies/japan-may-opt-to-save-firepower-despite-yen-slide-eff1467d",
-"pub": "2026-12-02T01:41:00+00:00",
-"src": "WSJ",
-"kind": "market",
-"seen": "2026-12-02T01:44:22+00:00"
-},
-{
-"id": "475c8536c8f2",
-"t": "",
-"title": "RCMT.DY - Reuters",
-"url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNSm42WS1JZlFfLUw4UV81MF9FSE85WGZ4ZWdERU1tN0c1R3BSUVZidmJkZzlsNzlXc2t1eTU3ZjNZd2oxWkl2U3R6WGQ0RGhaZUNZd0RES25WelVCLU1NMzhJTjVXeVpPRXN2eXFvMEJtdS1GQUVkTzVwMVRMd3JHSFVVdTBFUQ?oc=5",
-"pub": "2026-12-02T01:40:54+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-02T07:44:49+00:00"
-},
-{
-"id": "c1423f304b65",
-"t": "",
-"title": "CAPMANhe.TRE - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNVnNqZ3BuYXYzcFJHUHBNWF9oZzdOTkF0akpPQ2RJek5DY0w5aVpYRGJwY2c3ejVlZnduVnFQVjBROG1Hb0FzRGduS2JSZDY0ZmNqLUk4MFNaN0w2MnhwVlRDWUx4RWlIbkJEUmlmTm05bjdCUGRQZEVMaXd6allvVWNuaTFxU0c4aTVEMUhn?oc=5",
-"pub": "2026-12-02T01:40:23+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-02T06:45:06+00:00"
-},
-{
-"id": "4b6ce0d1077e",
-"t": "",
-"title": "S.Korea central bank : sells 1-year monetary stabilisation bonds at 3.750% yield",
-"url": "https://www.financialjuice.com/News/9875498/SKorea-central-bank--sells-1-year-monetary-stabilisation-bonds-at-3750-yield.aspx?xy=rss",
-"pub": "2026-12-02T01:40:04+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-02T01:44:22+00:00"
 }
 ]
 }
