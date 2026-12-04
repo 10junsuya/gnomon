@@ -119,10 +119,32 @@ def main():
                 "src": pr.get("src", []) + (x.get("src") or []),
                 "loc": x.get("loc", ""), "lead": x.get("lead", ""), "size": x.get("size", ""), "money": x.get("money", ""),
                 "with": x.get("with", ""), "about": x.get("about", ""), "steps": x.get("steps", []),
-                "sites": [{k: s.get(k, "") for k in ("n", "loc", "by", "size", "st", "note", "ev")} for s in (x.get("sites") or [])],
-                "sitesNote": x.get("sitesNote", ""),
+                "sites": x.get("sites") or [], "sitesNote": x.get("sitesNote", ""),
+                "sitesTitle": x.get("sitesTitle", ""), "sitesK": x.get("sitesK"), "sitesUnit": x.get("sitesUnit", ""), "sitesL": x.get("sitesL"),
+                "art": x.get("art", ""), "img": x.get("img"), "bars": x.get("bars"), "fabs": x.get("fabs") or [], "country": x.get("country", ""),
+                "lay": x.get("lay"), "fig": x.get("fig", ""), "figT": x.get("figT", ""), "figU": x.get("figU", ""), "rounds": x.get("rounds"),
+                "fl": x.get("fl") or [], "flT": x.get("flT", ""), "flU": x.get("flU", ""), "flEv": x.get("flEv", ""),
             })
     parts.append(("__PROJECTS__", embed(proj)))
+    # 프로젝트 그림·지도·단계 이름: 원래 앱에서 그대로 읽어 와요 (복사만)
+    for key, name in (("__AM_ART__", "AM_ART"), ("__AM_PATH__", "AM_PATH"), ("__AM_STG__", "AM_STG"), ("__FIG__", "FIG")):
+        mm = re.search(r"const %s\s*=\s*\{" % name, app)
+        if not mm:
+            print("index.html 에서 %s 를 못 찾았어요." % name)
+            return 1
+        obj = js_object(app, mm.end() - 1)
+        if "</script" in obj.lower():
+            print("%s 안에 </script 가 있어서 멈춰요." % name)
+            return 1
+        if name == "FIG":   # 나중에 FIG.이름 = {...} 로 덧붙인 그림도 함께
+            extra = []
+            for m2 in re.finditer(r"\bFIG(?:\.([A-Za-z0-9_]+)|\[\"([A-Za-z0-9_]+)\"\])\s*=\s*\{", app):
+                extra.append("%s: %s" % (json.dumps(m2.group(1) or m2.group(2)), js_object(app, m2.end() - 1)))
+            if extra:
+                obj = "Object.assign(%s, {%s})" % (obj, ", ".join(extra))
+        parts.append((key, obj))
+    mm = re.search(r'const AM_US_DOTS\s*=\s*"([^"]*)"', app)
+    parts.append(("__AM_US_DOTS__", json.dumps(mm.group(1) if mm else "")))
     struct = map_struct(read("aleph", "parts", "promap.html"))
     parts.append(("__MAPDATA__", embed(struct)))
     for key, val in [("__DATA__", embed(slim)), ("__QUARTERLY__", embed(quarterly)), ("__NAMES__", embed(names)), ("__ART__", art)] + parts:
