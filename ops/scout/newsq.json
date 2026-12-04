@@ -1,21 +1,101 @@
 {
-"updated_kst": "2026-12-04 18:51",
-"rot": 47,
+"updated_kst": "2026-12-04 19:14",
+"rot": 107,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
-"GlobeNewswire": "실패 HTTPError",
+"GlobeNewswire": "0건",
 "PR Newswire": "1건",
 "Business Wire": "0건",
 "CNBC": "63건",
 "Bloomberg": "40건",
 "WSJ": "61건",
-"Reuters": "53건",
+"Reuters": "100건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "1ba5a0da9462",
+"t": "GOOGL",
+"title": "'Code red': Coinbase CEO sounds the alarm as bitcoin's collapse deepens",
+"url": "https://finance.yahoo.com/markets/crypto/article/code-red-coinbase-ceo-sounds-the-alarm-as-bitcoins-collapse-deepens-100824267.html",
+"pub": "2026-12-04T10:08:24+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T10:14:01+00:00"
+},
+{
+"id": "59367e27d173",
+"t": "MSFT",
+"title": "Market Chatter: Disclosures From Anthropic, OpenAI Led to US NSA's Encryption Warnings",
+"url": "https://finance.yahoo.com/technology/ai/articles/market-chatter-disclosures-anthropic-openai-100342139.html",
+"pub": "2026-12-04T10:03:42+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T10:14:01+00:00"
+},
+{
+"id": "ad5ca241a55e",
+"t": "GOOGL",
+"title": "Market Chatter: Alphabet's Saudi Data Centers Secure Political Violence Insurance Ahead of Refinancing",
+"url": "https://finance.yahoo.com/technology/articles/market-chatter-alphabet-apos-saudi-095520518.html",
+"pub": "2026-12-04T09:55:20+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T10:14:01+00:00"
+},
+{
+"id": "0aa3be3c0c82",
+"t": "NVDA",
+"title": "Stocks Falls as OpenAI Revenue Fears Spark Another Tech Rout",
+"url": "https://finance.yahoo.com/m/f8435e45-81be-3f26-9f9c-cda44356c95e/stocks-falls-as-openai.html",
+"pub": "2026-12-04T09:53:35+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T10:14:01+00:00"
+},
+{
+"id": "b54215f1e1a1",
+"t": "NVDA",
+"title": "Robert Kiyosaki Says ‘Nvidia Is the First AI Major to Fall’ as He Warns a Crash Worse Than 1929 Has Begun",
+"url": "https://247wallst.com/investing/2026/12/04/robert-kiyosaki-says-nvidia-is-the-first-ai-major-to-fall-as-he-warns-a-crash-worse-than-1929-has-begun/",
+"pub": "2026-12-04T09:52:09+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T10:14:01+00:00"
+},
+{
+"id": "a7176b5a00f3",
+"t": "NVDA",
+"title": "Nvidia Stock Drops. It’s More Than Just Huang’s Bruising Trip to Congress.",
+"url": "https://finance.yahoo.com/m/f0363f37-a907-3488-80bd-cb1c375d4eb1/nvidia-stock-drops.-it%E2%80%99s-more.html",
+"pub": "2026-12-04T09:50:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T10:14:01+00:00"
+},
+{
+"id": "30369f7c6a22",
+"t": "WMT",
+"title": "Walmart Offers to Buy Back Flipkart Employee Shares as IPO Plans Delayed",
+"url": "https://finance.yahoo.com/markets/stocks/articles/walmart-offers-buy-back-flipkart-094748703.html",
+"pub": "2026-12-04T09:47:48+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T10:14:01+00:00"
+},
+{
+"id": "d2d8dd5ea210",
+"t": "NVDA",
+"title": "US Stock Futures Fall as OpenAI Revenue Concerns and Bitcoin Sell-Off Weigh on Markets Ahead of Jobs Report: Dow Jones, S&P, Nasdaq, Wall Street",
+"url": "https://investorshub.advfn.com/market-news/article/41253/us-stock-futures-fall-as-openai-revenue-concerns-and-bitcoin-sell-off-weigh-on-markets-ahead-of-jobs-report-dow-jones-sp-nasdaq-wall-street",
+"pub": "2026-12-04T09:42:35+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T10:14:01+00:00"
+},
 {
 "id": "b81c12f7bd36",
 "t": "NVDA",
@@ -45,6 +125,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-04T09:51:06+00:00"
+},
+{
+"id": "9af3318f1e26",
+"t": "SPCX",
+"title": "Number of billionaires surges past 3,000 as their wealth hits nearly $20 trillion",
+"url": "https://nypost.com/2026/12/04/business/the-number-of-billionaires-surges-past-3000-as-their-wealth-hits-nearly-20-trillion/",
+"pub": "2026-12-04T09:34:06+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T10:14:01+00:00"
 },
 {
 "id": "a41e6b5618d7",
@@ -97,6 +187,16 @@
 "seen": "2026-12-04T09:44:02+00:00"
 },
 {
+"id": "ffdf97b05eca",
+"t": "WMT",
+"title": "Walmart-owned Flipkart names Rohit Bhagat as CEO",
+"url": "https://www.retail-insight-network.com/news/flipkart-names-rohit-bhagat-ceo/",
+"pub": "2026-12-04T09:24:37+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T10:14:01+00:00"
+},
+{
 "id": "3b4c22528791",
 "t": "MRNA",
 "title": "Why Is Everyone Talking About Moderna Stock?",
@@ -115,6 +215,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-04T09:44:02+00:00"
+},
+{
+"id": "b17144d29ed5",
+"t": "SNPS",
+"title": "Synopsys (SNPS) Stock Could Be 17% Overvalued After Earnings Optimism",
+"url": "https://finance.yahoo.com/markets/stocks/articles/synopsys-snps-stock-could-17-091527501.html",
+"pub": "2026-12-04T09:15:27+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T10:14:01+00:00"
 },
 {
 "id": "e4892690280f",
@@ -168,6 +278,16 @@
 "seen": "2026-12-04T09:15:07+00:00"
 },
 {
+"id": "810422686d3e",
+"t": "UNH",
+"title": "The 3 Highest-Yielding Dividend Stocks Among Ken Fisher’s Top Holdings",
+"url": "https://www.tikr.com/blog/the-3-highest-yielding-dividend-stocks-among-ken-fishers-top-holdings-3",
+"pub": "2026-12-04T08:51:59+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T10:14:01+00:00"
+},
+{
 "id": "75dc4b5c121d",
 "t": "SPCX",
 "title": "Could Buying SpaceX Stock for Your Kids Today Set Them Up for Life?",
@@ -216,6 +336,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-04T09:51:06+00:00"
+},
+{
+"id": "3b72d11437c6",
+"t": "DELL",
+"title": "New Strong Buy Stocks for December 4th",
+"url": "https://finance.yahoo.com/markets/stocks/articles/strong-buy-stocks-december-4th-084300331.html",
+"pub": "2026-12-04T08:43:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T10:14:01+00:00"
 },
 {
 "id": "184c2ed9bc3a",
@@ -926,6 +1056,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-04T06:59:35+00:00"
+},
+{
+"id": "e0c2e81529df",
+"t": "CRWV",
+"title": "The “Bank of Nvidia” Is Closing Its Windows. CoreWeave Leans on a $6.3 Billion Backstop",
+"url": "https://www.tikr.com/blog/the-bank-of-nvidia-is-closing-its-windows-coreweave-leans-on-a-6-3-billion-backstop",
+"pub": "2026-12-04T04:19:46+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T10:14:01+00:00"
 },
 {
 "id": "269a4299568e",
@@ -7883,144 +8023,204 @@
 "seen": "2026-12-03T19:33:10+00:00"
 },
 {
-"id": "137892a4161c",
-"t": "BRKB",
-"title": "Buffett's investment principles offer lessons for investors navigating market volatility, says UBS",
-"url": "https://www.proactiveinvestors.com/companies/news/1102908/buffett-s-investment-principles-offer-lessons-for-investors-navigating-market-volatility-says-ubs-1102908.html",
-"pub": "2026-12-03T15:30:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T17:46:17+00:00"
+"id": "7af34b8b86da",
+"t": "",
+"title": "OECD forecasts Eurozone GDP growth of 1.0% in 2026 (unchanged vs September), 1.1% in 2027 (vs 1.0%), 1.3% in 2028",
+"url": "https://www.financialjuice.com/News/9879859/OECD-forecasts-Eurozone-GDP-growth-of-10-in-2026-unchanged-vs-September-11-in-2027-vs-10-13-in-2028.aspx?xy=rss",
+"pub": "2026-12-04T10:01:55+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-04T10:14:01+00:00"
 },
 {
-"id": "7b47f13b158a",
-"t": "POWL",
-"title": "Here's Why You Should Retain XRX Stock in Your Portfolio for Now",
-"url": "https://finance.yahoo.com/markets/stocks/articles/heres-why-retain-xrx-stock-153000711.html",
-"pub": "2026-12-03T15:30:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T19:33:10+00:00"
+"id": "85659d034d40",
+"t": "",
+"title": "OECD forecasts UK growth of 1.6% in 2026 (vs 1.1% in September), 1.2% in 2027 (vs 1.0%), 1.3% in 2028",
+"url": "https://www.financialjuice.com/News/9879858/OECD-forecasts-UK-growth-of-16-in-2026-vs-11-in-September-12-in-2027-vs-10-13-in-2028.aspx?xy=rss",
+"pub": "2026-12-04T10:01:42+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-04T10:14:01+00:00"
 },
 {
-"id": "2f1088fcec6e",
-"t": "ORCL",
-"title": "Oracle Stocks Slide 2.5% as Ellison's Pledged Shares Climb to 413 Million",
-"url": "https://finance.yahoo.com/markets/stocks/articles/oracle-stocks-slide-2-5-152944187.html",
-"pub": "2026-12-03T15:29:44+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T15:43:08+00:00"
+"id": "80d964db2d40",
+"t": "",
+"title": "OECD forecasts Japan's GDP growth of 0.9% in 2026 (vs 0.8% in September), 0.8% in 2027 (vs 0.7%), 0.7% in 2028",
+"url": "https://www.financialjuice.com/News/9879857/OECD-forecasts-Japans-GDP-growth-of-09-in-2026-vs-08-in-September-08-in-2027-vs-07-07-in-2028.aspx?xy=rss",
+"pub": "2026-12-04T10:01:31+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-04T10:14:01+00:00"
 },
 {
-"id": "318dc09ee52e",
-"t": "GEV",
-"title": "GE Vernova sees 5-10 year window for getting SMR costs down: CEO",
-"url": "https://www.utilitydive.com/news/ge-vernova-smr-nuclear-constellation-vistra/876154/",
-"pub": "2026-12-03T15:29:19+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T15:43:08+00:00"
+"id": "256691eef71e",
+"t": "",
+"title": "OECD forecasts US GDP growth of 2.5% in 2026 (vs 2.2% in September), 2.4% in 2027 (vs 2.1%), 2.2% in 2028",
+"url": "https://www.financialjuice.com/News/9879856/OECD-forecasts-US-GDP-growth-of-25-in-2026-vs-22-in-September-24-in-2027-vs-21-22-in-2028.aspx?xy=rss",
+"pub": "2026-12-04T10:01:17+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-04T10:14:01+00:00"
 },
 {
-"id": "f4d623d1b0de",
-"t": "NVDA",
-"title": "Nvidia CEO Jensen Huang tells Senate: 'America's national security comes first'",
-"url": "https://finance.yahoo.com/video/nvidia-ceo-jensen-huang-tells-senate-americas-national-security-comes-first-152850409.html",
-"pub": "2026-12-03T15:28:50+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T15:43:08+00:00"
+"id": "80beb2d5ff02",
+"t": "",
+"title": "Italian Retail Sales NSA YoY Actual 0.90% (Forecast -, Previous 1.60%)",
+"url": "https://www.financialjuice.com/News/9879853/Italian-Retail-Sales-NSA-YoY-Actual-090-Forecast---Previous-160.aspx?xy=rss",
+"pub": "2026-12-04T10:01:11+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-04T10:14:01+00:00"
 },
 {
-"id": "a553721bcf8a",
-"t": "SNOW",
-"title": "Snowflake (SNOW) Q3 2027 Earnings Call Transcript",
-"url": "https://www.fool.com/earnings/call-transcripts/2026/12/03/snowflake-snow-q3-2027-earnings-call-transcript/",
-"pub": "2026-12-03T15:28:50+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T17:46:17+00:00"
+"id": "9bb85f1548f3",
+"t": "",
+"title": "OECD forecasts China's GDP growth of 4.6% in 2026 (vs 4.5% in September), 4.3% in 2027 (vs 4.2%), 4.1% in 2028",
+"url": "https://www.financialjuice.com/News/9879855/OECD-forecasts-Chinas-GDP-growth-of-46-in-2026-vs-45-in-September-43-in-2027-vs-42-41-in-2028.aspx?xy=rss",
+"pub": "2026-12-04T10:01:05+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-04T10:14:01+00:00"
 },
 {
-"id": "fe36f36ba23b",
-"t": "CRM",
-"title": "Salesforce (CRM) Q3 2027 Earnings Call Transcript",
-"url": "https://www.fool.com/earnings/call-transcripts/2026/12/03/salesforce-crm-q3-2027-earnings-call-transcript/",
-"pub": "2026-12-03T15:28:50+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T17:46:17+00:00"
+"id": "6c53cb5dcb26",
+"t": "",
+"title": "Italian Retail Sales MoM Actual -0.20% (Forecast -, Previous 0.10%)",
+"url": "https://www.financialjuice.com/News/9879851/Italian-Retail-Sales-MoM-Actual--020-Forecast---Previous-010.aspx?xy=rss",
+"pub": "2026-12-04T10:01:05+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-04T10:14:01+00:00"
 },
 {
-"id": "4de809037b92",
-"t": "ORCL",
-"title": "Snowflake Stock Pops After Hours as Growth Speeds Up for a 4th Straight Quarter",
-"url": "https://247wallst.com/investing/2026/12/03/snowflake-stock-pops-after-hours-as-growth-speeds-up-for-a-4th-straight-quarter/",
-"pub": "2026-12-03T15:28:19+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T15:43:08+00:00"
+"id": "b1561b388eed",
+"t": "",
+"title": "OECD: Risks to global economy tilted to the downside",
+"url": "https://www.financialjuice.com/News/9879854/OECD-Risks-to-global-economy-tilted-to-the-downside.aspx?xy=rss",
+"pub": "2026-12-04T10:00:47+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-04T10:14:01+00:00"
 },
 {
-"id": "30fba332563f",
-"t": "CVX",
-"title": "Chevron's 2027 Capex Plan: Can Capital Discipline Fuel Growth?",
-"url": "https://finance.yahoo.com/energy/articles/chevrons-2027-capex-plan-capital-152800876.html",
-"pub": "2026-12-03T15:28:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T21:37:48+00:00"
+"id": "168d29ecf929",
+"t": "",
+"title": "OECD raises 2026 UK growth forecast to 1.6% from 1.1%",
+"url": "https://www.financialjuice.com/News/9879852/OECD-raises-2026-UK-growth-forecast-to-16-from-11.aspx?xy=rss",
+"pub": "2026-12-04T10:00:35+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-04T10:14:01+00:00"
 },
 {
-"id": "ef116c33f428",
-"t": "META",
-"title": "Zocdoc Brings Seamless, Reliable Appointment Booking to Muse, from Meta",
-"url": "https://finance.yahoo.com/healthcare/articles/zocdoc-brings-seamless-reliable-appointment-152700227.html",
-"pub": "2026-12-03T15:27:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T15:43:08+00:00"
+"id": "db0d27116699",
+"t": "",
+"title": "How 23/5 Stock Market Trading Could Reshape Financial Markets",
+"url": "https://www.bloomberg.com/news/articles/2026-12-04/how-23-5-stock-market-trading-could-reshape-financial-markets",
+"pub": "2026-12-04T10:00:27+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-04T10:14:01+00:00"
 },
 {
-"id": "7241b1bb0694",
-"t": "COST",
-"title": "AI cyberattacks are evolving into 'machines-to-machines' threats",
-"url": "https://finance.yahoo.com/video/ai-cyberattacks-are-evolving-into-machines-to-machines-threats-152549068.html",
-"pub": "2026-12-03T15:25:49+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T17:46:17+00:00"
+"id": "9dd3b29213a2",
+"t": "",
+"title": "Eurozone Retail Sales YoY Actual 0.1% (Forecast 0.3%, Previous 0.4%)",
+"url": "https://www.financialjuice.com/News/9879844/Eurozone-Retail-Sales-YoY-Actual-01-Forecast-03-Previous-04.aspx?xy=rss",
+"pub": "2026-12-04T10:00:01+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-04T10:14:01+00:00"
 },
 {
-"id": "66fe28529541",
-"t": "GS",
-"title": "AI is starting to take American jobs: Goldman Sachs",
-"url": "https://finance.yahoo.com/video/ai-is-starting-to-take-american-jobs-goldman-sachs-152542892.html",
-"pub": "2026-12-03T15:25:42+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T17:46:17+00:00"
+"id": "70fdc4fad9f0",
+"t": "",
+"title": "Eurozone Retail Sales MoM Actual 0.4% (Forecast 0.3%, Previous -0.7%)",
+"url": "https://www.financialjuice.com/News/9879843/Eurozone-Retail-Sales-MoM-Actual-04-Forecast-03-Previous--07.aspx?xy=rss",
+"pub": "2026-12-04T10:00:01+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-04T10:14:01+00:00"
 },
 {
-"id": "f8e495841311",
-"t": "BRKB",
-"title": "Warren Buffett’s Legacy: 3 Top Investing Lessons to Remember in 2027 and Beyond",
-"url": "https://www.fool.com/investing/2026/12/03/warren-buffett-s-legacy-3-top-investing-lessons-to-remember-in-2027-and-beyond/",
-"pub": "2026-12-03T15:25:02+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T17:46:17+00:00"
+"id": "b43ae257c4e7",
+"t": "",
+"title": "Global Growth Resilient But AI Risks to Test Buffers, OECD Says",
+"url": "https://www.bloomberg.com/news/articles/2026-12-04/global-growth-resilient-but-ai-risks-to-test-buffers-oecd-says",
+"pub": "2026-12-04T10:00:00+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-04T10:14:01+00:00"
 },
 {
-"id": "70c1a7950e46",
-"t": "JPM",
-"title": "Goldman Acquires NEOS Investments: Can It Gain Ground in Active ETFs?",
-"url": "https://finance.yahoo.com/markets/options/articles/goldman-acquires-neos-investments-gain-152500520.html",
-"pub": "2026-12-03T15:25:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T17:46:17+00:00"
+"id": "2c2cd08ca12b",
+"t": "",
+"title": "Britain Needs £13 Billion Just to Refinance Its Debts, OECD Says",
+"url": "https://www.bloomberg.com/news/articles/2026-12-04/britain-needs-13-billion-just-to-refinance-its-debts-oecd-says",
+"pub": "2026-12-04T10:00:00+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-04T10:14:01+00:00"
+},
+{
+"id": "54f677c67efe",
+"t": "",
+"title": "Bridgewater China Mulls New Tools as Macro Funds Post Losses",
+"url": "https://www.bloomberg.com/news/articles/2026-12-04/bridgewater-china-mulls-new-tools-as-macro-funds-post-losses",
+"pub": "2026-12-04T09:57:53+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-04T10:14:01+00:00"
+},
+{
+"id": "77ae2d0434f7",
+"t": "",
+"title": "ING: The EUR - FJElite",
+"url": "https://www.financialjuice.com/News/9879842/ING-The-EUR---FJElite.aspx?xy=rss",
+"pub": "2026-12-04T09:57:17+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-04T10:14:01+00:00"
+},
+{
+"id": "233d60d1e99e",
+"t": "",
+"title": "ING: The USD - FJElite",
+"url": "https://www.financialjuice.com/News/9879841/ING-The-USD---FJElite.aspx?xy=rss",
+"pub": "2026-12-04T09:56:46+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-04T10:14:01+00:00"
+},
+{
+"id": "3086caa058d3",
+"t": "",
+"title": "The Mishal Husain Show: Brand’s Trial Reveals Lack Of Progress Since MeToo",
+"url": "https://www.bloomberg.com/news/videos/2026-12-04/brand-s-trial-reveals-lack-of-progress-since-metoo-video",
+"pub": "2026-12-04T09:55:19+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-04T10:14:01+00:00"
+},
+{
+"id": "2b908311b19e",
+"t": "",
+"title": "Global Food Prices Ease on Cheaper Sugar, Cereal, UN Says",
+"url": "https://www.wsj.com/economy/global/global-food-prices-ease-on-cheaper-sugar-cereal-un-says-77c319d5",
+"pub": "2026-12-04T09:52:00+00:00",
+"src": "WSJ",
+"kind": "market",
+"seen": "2026-12-04T10:14:01+00:00"
+},
+{
+"id": "5492d5f54fe6",
+"t": "",
+"title": "German chemical industry mood improves slightly in November, but winter slowdown looms - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOT3FmQ2N6RHZxOEppZWpFVThPTHVfR2lLa01MSlZQX3RyN0pDSUxkYl9hZ2NfN01pbThMMnVWUGdvbmxBTzB3TlRXRXNwckxEeWwzM1RJV3FaREV0S1h2Ukk4RHlqc2F3b0NqVlZYYkxXalF1NmpuMHpWUmJtb0NTckxPTG9lMjUzZmhOeFRsNkFuM0lnc3NSQkxndzYzV3ZOdWVtQmpCeXFkRDQyLWgxYW1iV3lOUWxlN2hCMm1ZbDNIcXFzVlBZMg?oc=5",
+"pub": "2026-12-04T09:50:20+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T10:14:01+00:00"
 },
 {
 "id": "2275585621e2",
@@ -8041,6 +8241,46 @@
 "src": "CNBC",
 "kind": "market",
 "seen": "2026-12-04T09:51:06+00:00"
+},
+{
+"id": "1e3afd4ff814",
+"t": "",
+"title": "Groups in Biggest EU Party Seek to Delay Vote on Carbon Reform",
+"url": "https://www.bloomberg.com/news/articles/2026-12-04/groups-in-biggest-eu-party-seek-to-delay-vote-on-carbon-reform",
+"pub": "2026-12-04T09:44:18+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-04T10:14:01+00:00"
+},
+{
+"id": "243ec99a1216",
+"t": "",
+"title": "Malawi Plans $6.3 Billion Debt Reprofile to Halve Interest Costs",
+"url": "https://www.bloomberg.com/news/articles/2026-12-04/malawi-plans-6-3-billion-debt-reprofile-to-halve-interest-costs",
+"pub": "2026-12-04T09:44:15+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-04T10:14:01+00:00"
+},
+{
+"id": "a0ce59ff7dda",
+"t": "",
+"title": "RBI Delivers Surprise Jumbo Rate Hike as Inflation Bites",
+"url": "https://www.bloomberg.com/news/videos/2026-12-04/insight-with-haslinda-amin-12-4-2026-video",
+"pub": "2026-12-04T09:40:36+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-04T10:14:01+00:00"
+},
+{
+"id": "e1784a994531",
+"t": "",
+"title": "China central bank official says trade imbalance debate too focused on surpluses - Reuters",
+"url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNNmZIZzljXy1DZ1FtM1EzN2I1cHRKREdpYVRvNElpbHp0Tm02VE5xdHhmQ3BhczhsVXhBaVFZQ3NnVENZR2hKR1FGRHlLa2syejBxMnZQNjNyVDI2QV9sSGFMbThLR0V5OVhCN253cGFSTTRlWnRIY1U3N3lJcERHT3FlNnBtT2diMVVXMnduVXI1RGNxdDFHYlo1ZWk0V0paWmlPdzJnS0hsT05keTZaajlXOTJaek9MLXRaaHpwcHRVa0Vu?oc=5",
+"pub": "2026-12-04T09:35:02+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T10:14:01+00:00"
 },
 {
 "id": "ec98254bc0be",
@@ -8081,6 +8321,16 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-12-04T09:44:02+00:00"
+},
+{
+"id": "57e1e9839b2d",
+"t": "",
+"title": "India’s RBI Backs Listing of Large Shadow Lenders to Cut Risks",
+"url": "https://www.bloomberg.com/news/articles/2026-12-04/india-s-rbi-backs-listing-of-large-shadow-lenders-to-cut-risks",
+"pub": "2026-12-04T09:26:49+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-04T10:14:01+00:00"
 },
 {
 "id": "cb5489be19ca",
@@ -8313,6 +8563,16 @@
 "seen": "2026-12-04T08:34:27+00:00"
 },
 {
+"id": "cedd91611e3d",
+"t": "",
+"title": "603139.SHh - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5OR2VneGpOelpPNWxTa0JYeWtyUU9Wekx5aDhuTEZMZTRSZXYzMzdQNjZIOVdNbV81OXdkLTVva19ZMjU1X0htOHZCOGV5WUZVdkJoQUhWUEZva1NLdTFOa1oyYjg0VU9ERnlsRTV6Rm1tWUpJYm5tbEtvVm1hZw?oc=5",
+"pub": "2026-12-04T07:35:22+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T10:14:01+00:00"
+},
+{
 "id": "c8aaa6ef0eb5",
 "t": "",
 "title": "Tesla Inc (TSLA.O) | Stock Price & Latest News - Reuters",
@@ -8533,6 +8793,16 @@
 "seen": "2026-12-04T06:59:35+00:00"
 },
 {
+"id": "65307776d2b4",
+"t": "",
+"title": "GBXC.F - Reuters",
+"url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNNGU0V2sxcUdXWHRtZlA5bmg2Qlp5aFhtcFhfTFdTaW10ajdyWGZvVG5ZZVhkTjcwZWZweVdFdUxLVVlRS2xyNl9ZWTRzdVlOaGllYncxaUdaaDhHUExWUTlWcno0UmpKbERTMHNXMzEwNk90ZGptTDF4dFJPQXJ1bTFTbjlYRzNyMVFVV213?oc=5",
+"pub": "2026-12-04T06:31:11+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T10:14:01+00:00"
+},
+{
 "id": "7cc8ebeff3f0",
 "t": "",
 "title": "Commodities Implied Volatility",
@@ -8681,6 +8951,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-12-04T09:51:06+00:00"
+},
+{
+"id": "556aa349d79a",
+"t": "",
+"title": "Phenom Resources Corp (PHNM.V) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5lX0hiWVowNmNZX21nNFBjc3p5YURubW1NaE9KcjJaSU5mcmVGNWw1QktsNm02MzF6UDhOR3Y0Q1J1TlBmbUhEbVlmYzU3cEdpVHgzdEZRZkUxYXYxRjcyV2FCay1WVXQ4N1RQYlpB?oc=5",
+"pub": "2026-12-04T05:56:40+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T10:14:01+00:00"
 },
 {
 "id": "40de83380a4e",
@@ -9583,6 +9863,16 @@
 "seen": "2026-12-04T04:50:56+00:00"
 },
 {
+"id": "c0d283c90dd0",
+"t": "",
+"title": "7185.JSD - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNQi1NN0cwZ2VYN25aQVVXVndrbWl6YmZhaU50QlJvTTFNMjdFSjBvampJRFZNWWxpS3F4YlNCM2R5cnpTV2E3R08tSXZUTWhzRExuMEx3dlc2OUgwTGJ4Vk8wVHd6dWhlaEp0QjkzNTFSZXlWZkxRdEVrazNTSjJTMElWOFB4QXJSbGZXcEJHV3BDUQ?oc=5",
+"pub": "2026-12-04T04:38:24+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T10:14:01+00:00"
+},
+{
 "id": "c0bb6f45d5ad",
 "t": "",
 "title": "RBI chief: high-frequency indicators point to broadly resilient economic activity",
@@ -10023,6 +10313,16 @@
 "seen": "2026-12-04T06:59:35+00:00"
 },
 {
+"id": "4406b8e9cd2f",
+"t": "",
+"title": "CIEAN.MX - Reuters",
+"url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFA2WlpvQW5kdjJCNzhOV0pnNmd2Qlp0SE1rdl9talhiMUxJU2dYNVQ5NTIzNUdiRWt0ZGpydGswV2xBeVFnMmpfQ0s5UEdjN3RBbUljWURVcWZ1Q3JvZG9VWkpCX3FTZUV5b3Zj?oc=5",
+"pub": "2026-12-04T04:29:00+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T10:14:01+00:00"
+},
+{
 "id": "c6f21c218cce",
 "t": "",
 "title": "Super Retail Group Limited (SUL.AX) | Stock Price & Latest News - Reuters",
@@ -10091,6 +10391,26 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-12-04T04:50:56+00:00"
+},
+{
+"id": "2eb9c778a910",
+"t": "",
+"title": "iShares Aaa - A Rated Corporate Bond ETF (QLTA.N) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA5Y2lUbi1WUTR1UUo0RlNXQXZtLXo5aC1YRERGUTNMaVlrekQtbUtVVHRUQmlVVkNPZlFoVHZlZm5FRDNsSjJEd0pzZlByWl9ZTXVGV2J1TFZLY1pOUGxtX3dreFgzMWJWX1A5OQ?oc=5",
+"pub": "2026-12-04T03:36:28+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T10:14:01+00:00"
+},
+{
+"id": "561df69549fa",
+"t": "",
+"title": "State Street SPDR Portfolio Devt World ex-US ETF (SPDW.N) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1vZEplcWZPbGc0N1E2Rmw5OG5zZmJXa0tCeU5lRWVIYXNBeWg4Ynhsb3hveWl1bmp4YkZhZXZKeFdYQUNYMFZoQWluWmlQb3dvR29GVWgwZlF0MjRhdElaczhreFRrUWVnOHpN?oc=5",
+"pub": "2026-12-04T03:36:12+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T10:14:01+00:00"
 },
 {
 "id": "5e11096289eb",
@@ -10213,6 +10533,16 @@
 "seen": "2026-12-04T08:34:27+00:00"
 },
 {
+"id": "491ecf2aebcb",
+"t": "",
+"title": "BUUU Group Ltd (BUUU.OQ) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFB1a0JnakFoYUtsNnNmcVo0OEowWlJFTUg2aGtVYnB4clJYMTEyRURZQ2duYWRKVHhqNWZ5MzZpaUVjdTcyQVBMQk5TMUsxZUp1T3BVempWUUliWDMtbkRzc21sV2xRUWRzbndMVHl3UQ?oc=5",
+"pub": "2026-12-04T02:34:19+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T10:14:01+00:00"
+},
+{
 "id": "0553b2b1d617",
 "t": "",
 "title": "India Bond Traders Divided Over the Size of RBI’s Rate Hike",
@@ -10241,6 +10571,26 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-12-04T03:26:21+00:00"
+},
+{
+"id": "f80bbb16febe",
+"t": "",
+"title": "6039JPY.JPx - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxONFB3Z3owN2pHS0p5bE1QRXNTV3hTS3prT2s3d1BqVW9IVzhVU3NwV2RGeDFZME5nbW5od0x6LWdsSmJ3YjZlN3hTRmNEZUtIWmhzZklWcVlyMEhvNGNhUDNDeTFtdUFSSXQ1Um1rLXd1Vy0ySTdOd0EtVFBNUmNnam5sa2xneE1MNHhj?oc=5",
+"pub": "2026-12-04T02:27:47+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T10:14:01+00:00"
+},
+{
+"id": "0acb7a557610",
+"t": "",
+"title": "Shanghai Mechanical & Electrical Industry Co Ltd (900925.SS) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBrNWU0ajk4WUZVVjhTMW5ieTB2UFhwNU5IcEgzLTF0RlJRUk5RQmgzZTRha0dnbzNZWUhTeXV3VnFUNHM4Q2NGdFF0cVo1ZnRNRDl0QVNQVElZYWRCa3V3eV9DTzJkT2ctcVY1N2JlMA?oc=5",
+"pub": "2026-12-04T02:27:32+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T10:14:01+00:00"
 },
 {
 "id": "a1d3fa2d0afc",
@@ -10353,6 +10703,16 @@
 "seen": "2026-12-04T04:50:56+00:00"
 },
 {
+"id": "f9df0de1593e",
+"t": "",
+"title": "Empire State Realty Trust, Inc. (ESRT.A) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9DZnFpNnVpQnBUQ0poRS1mUk42YUMzNHp6WEVvbEVFWHpJQVJoUFkyb0ljN01feVg2RFpPdXhnYnlnemx1LVNnall6NmJRS3JqdkpKUTh3TUV6MVJlY0gyMS1PemhYUE5XSVdlOGdR?oc=5",
+"pub": "2026-12-04T01:51:32+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T10:14:01+00:00"
+},
+{
 "id": "11897b284749",
 "t": "",
 "title": "NOL8 Ltd (NL8.AX) | Stock Price & Latest News - Reuters",
@@ -10411,6 +10771,16 @@
 "src": "WSJ",
 "kind": "market",
 "seen": "2026-12-04T01:39:26+00:00"
+},
+{
+"id": "90d3cf80a846",
+"t": "",
+"title": "Alignment Healthcare, Inc. (ALHC.ZY) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBYWVc5SGpTQm9zWjh5S0lLc3BpMjF5Q2FKeUpHZGtoSEFFdjMyOXNQanpqbzBESDZmN29aYVlvVFg5RnhHZUpvc2xRZFE3eDFfbkFGaTUxUS1HNGNHN2NGWXFGajNMYlczNUlSX2V0VQ?oc=5",
+"pub": "2026-12-04T01:28:28+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T10:14:01+00:00"
 },
 {
 "id": "55d75b8a15d6",
@@ -10563,6 +10933,16 @@
 "seen": "2026-12-04T01:39:26+00:00"
 },
 {
+"id": "0533b37e20b3",
+"t": "",
+"title": "SCSTs.CHI - Reuters",
+"url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNTjVmQWNGT2llTTdyWUt0WVY5dG1xNk9WdjZETTFRd3dYTi1mb3pfWFhTRDlmTUZvUmFwLWEzUmVRT0xhTVFveWMwWWEtVGJsZnFzNHVfZWtTWHRWLWp5MUpzdnVBdFdya1RXTGJ3OFB5UGh0NmlRX1FrMG80M2pkMXh4aDFuSXBkSF9iTzZFa1o2Skk?oc=5",
+"pub": "2026-12-04T00:35:23+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T10:14:01+00:00"
+},
+{
 "id": "1cc557557260",
 "t": "",
 "title": "The Berkeley Group Holdings plc (BKGH.L) | Stock Price & Latest News - Reuters",
@@ -10581,6 +10961,16 @@
 "src": "WSJ",
 "kind": "market",
 "seen": "2026-12-04T01:39:26+00:00"
+},
+{
+"id": "c4c5d550f561",
+"t": "",
+"title": "BNNn.H - Reuters",
+"url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPUW1pbS1wSzBWZzJZQjhqSUdHRm1HTEttSV80aVZCNUVXdHZmUFY5bVd2MmFyT1ItY3RHN0wySHV5eEdBVnlvOTdfaDQzeTFFU3JabjhIcWRtZXNlN2J4YXBKR0R2MUF4N2dOajFsZV9YMFBvc004NHJTVlBRU3ZzMDBEajI?oc=5",
+"pub": "2026-12-04T00:28:25+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T10:14:01+00:00"
 },
 {
 "id": "45bfed237115",
@@ -10631,396 +11021,6 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-12-04T01:39:26+00:00"
-},
-{
-"id": "585a38993e01",
-"t": "",
-"title": "ESI.OMG - Reuters",
-"url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9QOWMzbnZtb3lkTjVXem8wMnFYV0JVUzZFekxZX0VHREJtVXRISjFRM245UVMyQU55TFR1REFyU3Nlb2ZpMmpKRkE3RnVvNEpZbE1PYWVLUVF2bklqWjI2VThqZ3J1RjF0d01qVGZfSTlZbnlUa0N2Nmk2SGk?oc=5",
-"pub": "2026-12-03T23:54:24+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T08:34:27+00:00"
-},
-{
-"id": "51a831d4bdb9",
-"t": "",
-"title": "Gold Holds Gains as AI-Driven Crypto Rout Revives Haven Demand",
-"url": "https://www.bloomberg.com/news/articles/2026-12-03/gold-holds-gain-as-ai-driven-crypto-rout-revives-haven-demand",
-"pub": "2026-12-03T23:49:51+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-04T01:39:26+00:00"
-},
-{
-"id": "9826086e5250",
-"t": "",
-"title": "NXGT.PK - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBrdjhFWlFDbGNPaThyNTIxd0lzbE9SSVNfZkZac0FKYUxqOHpWalpVR1pfbmRVWmpiUGY3aG9UX1VXLUV0X1YwY3pzSmsybmdybHhwTml3Smphak4zcnZZaGhuZTBnSWI4aDNBR0NiNTNsTVdQaUEtUnBB?oc=5",
-"pub": "2026-12-03T23:45:16+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T04:50:56+00:00"
-},
-{
-"id": "dc7f94bddb5f",
-"t": "",
-"title": "A5G.MU - Reuters",
-"url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1SYlBGaUZiNWxWajY0bmNrOXM0d29Hc0hIOVBqRUpiYXp5cURkT01TTXJaUmNHV2NYX19ZcThfT1VMWUR1MEtjd0xiY18tcTVYTXZ3bmVCR3ZURGNJSWFlUFA3Q2I4Nm1VdUF2M2NMS1VaWUVXTlNN?oc=5",
-"pub": "2026-12-03T23:42:30+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T03:26:21+00:00"
-},
-{
-"id": "3dc1000e5a12",
-"t": "",
-"title": "Nvidia Fallout Hastens Global Investor Exodus From TSMC Shares",
-"url": "https://www.bloomberg.com/news/articles/2026-12-03/nvidia-fallout-hastens-global-investor-exodus-from-tsmc-shares",
-"pub": "2026-12-03T23:30:36+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-04T01:39:26+00:00"
-},
-{
-"id": "492f80669a40",
-"t": "",
-"title": "Dollar Strongest in 19 Months",
-"url": "https://www.wsj.com/finance/currencies/intervention-trigger-not-yet-in-sight-for-yen-99825d03",
-"pub": "2026-12-03T23:07:00+00:00",
-"src": "WSJ",
-"kind": "market",
-"seen": "2026-12-04T04:50:56+00:00"
-},
-{
-"id": "471f9b319ba4",
-"t": "",
-"title": "Latest Oil Market News and Analysis for Dec. 4",
-"url": "https://www.bloomberg.com/news/articles/2026-12-03/latest-oil-market-news-and-analysis-for-dec-4",
-"pub": "2026-12-03T23:02:34+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-03T23:26:17+00:00"
-},
-{
-"id": "a4b4b03ae56f",
-"t": "",
-"title": "Meta declares quarterly cash dividend of $0.525 a share payable Dec. 22, 2026",
-"url": "https://www.financialjuice.com/News/9879021/Meta-declares-quarterly-cash-dividend-of-0525-a-share-payable-Dec-22-2026.aspx?xy=rss",
-"pub": "2026-12-03T23:00:09+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-03T23:26:17+00:00"
-},
-{
-"id": "7023810ed46e",
-"t": "",
-"title": "China Set to Map Out 2027 Economic Plans Under US Tech Pressure",
-"url": "https://www.bloomberg.com/news/articles/2026-12-03/china-set-to-map-out-2027-economic-plans-under-us-tech-pressure",
-"pub": "2026-12-03T23:00:00+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-03T23:26:17+00:00"
-},
-{
-"id": "b75928df0e7a",
-"t": "",
-"title": "Bored Crew on Stranded Odyssey Play Waiting Game Off Singapore",
-"url": "https://www.bloomberg.com/news/articles/2026-12-03/bored-crew-on-stranded-odyssey-play-waiting-game-off-singapore",
-"pub": "2026-12-03T23:00:00+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-03T23:26:17+00:00"
-},
-{
-"id": "d8278762d7cb",
-"t": "",
-"title": "Venezuela central bank chief: country to meet IMF Article IV obligations by mid-2027",
-"url": "https://www.financialjuice.com/News/9879020/Venezuela-central-bank-chief-country-to-meet-IMF-Article-IV-obligations-by-mid-2027.aspx?xy=rss",
-"pub": "2026-12-03T22:56:42+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-03T23:26:17+00:00"
-},
-{
-"id": "19a73cd60c57",
-"t": "",
-"title": "Trump says he received phone call from Warsh ahead of Fed meeting",
-"url": "https://www.cnbc.com/2026/12/03/trump-says-he-received-phone-call-from-warsh-ahead-of-fed-meeting.html",
-"pub": "2026-12-03T22:50:01+00:00",
-"src": "CNBC",
-"kind": "market",
-"seen": "2026-12-04T09:51:06+00:00"
-},
-{
-"id": "c4a9163f27d3",
-"t": "",
-"title": "Smith & Wesson Ups Target on Higher Demand As Gun Debate Unfolds",
-"url": "https://www.bloomberg.com/news/articles/2026-12-03/smith-wesson-ups-target-on-higher-demand-as-gun-debate-unfolds",
-"pub": "2026-12-03T22:40:56+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-03T23:26:17+00:00"
-},
-{
-"id": "87f6bd2b91f4",
-"t": "",
-"title": "LNG Producers Bet on Floating Export Plants in Rush to Market",
-"url": "https://www.bloomberg.com/news/articles/2026-12-03/lng-producers-bet-on-floating-export-plants-in-rush-to-market",
-"pub": "2026-12-03T22:36:13+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-03T23:26:17+00:00"
-},
-{
-"id": "87dc7d0f6b30",
-"t": "",
-"title": "Tesla 2026 annual shareholder meeting concludes",
-"url": "https://www.financialjuice.com/News/9879005/Tesla-2026-annual-shareholder-meeting-concludes.aspx?xy=rss",
-"pub": "2026-12-03T22:33:24+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-03T23:26:17+00:00"
-},
-{
-"id": "9de5de0de6bd",
-"t": "",
-"title": "Nvidia offering one-time stock awards to some employees after market slump",
-"url": "https://www.financialjuice.com/News/9879004/Nvidia-offering-one-time-stock-awards-to-some-employees-after-market-slump.aspx?xy=rss",
-"pub": "2026-12-03T22:33:09+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-03T23:26:17+00:00"
-},
-{
-"id": "640bf1b36d02",
-"t": "",
-"title": "Bank Groups to Drop Lawsuit Against Fed Over Stress Tests",
-"url": "https://www.bloomberg.com/news/articles/2026-12-03/bank-groups-to-drop-suit-against-fed-after-stress-test-changes",
-"pub": "2026-12-03T22:32:00+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-03T23:26:17+00:00"
-},
-{
-"id": "717a6dfca9c6",
-"t": "",
-"title": "Asian Stocks to Track US Chip Rally, Bitcoin Sinks: Markets Wrap",
-"url": "https://www.bloomberg.com/news/articles/2026-12-03/stock-market-today-dow-s-p-live-updates",
-"pub": "2026-12-03T22:25:57+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-03T23:26:17+00:00"
-},
-{
-"id": "7e0a72d4d006",
-"t": "",
-"title": "White House Energy Dominance Director on Permitting Bill",
-"url": "https://www.bloomberg.com/news/videos/2026-12-03/white-house-energy-dominance-director-on-permitting-bill-video",
-"pub": "2026-12-03T22:25:30+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-03T23:26:17+00:00"
-},
-{
-"id": "4652d8171c87",
-"t": "",
-"title": "0KGQco.TRE - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPSmxRMWFXbFJjaGowck1CM1lHd0pfTU1zWWttQW8yaVE2OHRTcEFHMTNjS2pOb3NEbl92bnEwUl9NTG9GYjVsMGVvcERtZXpWeW5WNUYtX1pEUlUzaHo1M1hPa01KT3Q0RGQ1UkxaYmhMa2p6Y25SN3JGSnRFcUxFMlNWQTBUU09D?oc=5",
-"pub": "2026-12-03T22:23:17+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T08:34:27+00:00"
-},
-{
-"id": "c6cd4b08fba8",
-"t": "",
-"title": "Danone Deputy CEO on Made Deal, Growing Protein Demand",
-"url": "https://www.bloomberg.com/news/videos/2026-12-03/danone-deputy-ceo-on-made-deal-growing-protein-demand-video",
-"pub": "2026-12-03T22:18:46+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-03T23:26:17+00:00"
-},
-{
-"id": "e2305cc8776a",
-"t": "",
-"title": "Innate Pharma SA (IPH.D) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5uWUVFbXVWV2F0SjVXcUtUVHlhTTJNVWFyVHlKbDR2Y0YtclZmRFNzOHM1S1FBZ0hpbjdFWFJpODlJaFZ5djA4TlhQTVcyQWhFcWdVd0dkOU9HMzhxYVNDQ2gxbEtidw?oc=5",
-"pub": "2026-12-03T22:11:19+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T04:50:56+00:00"
-},
-{
-"id": "fe73110521a5",
-"t": "",
-"title": "Japanese Firms’ Foreign-Currency Bond Sales Reach $130 Billion",
-"url": "https://www.bloomberg.com/news/articles/2026-12-03/japanese-firms-foreign-currency-bond-sales-reach-130-billion",
-"pub": "2026-12-03T22:00:32+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-03T23:26:17+00:00"
-},
-{
-"id": "fd5ca1b53161",
-"t": "",
-"title": "US Stock Exchanges Prepare for 23-Hour Trading as Wall Street Warns of Risks",
-"url": "https://www.bloomberg.com/news/features/2026-12-03/us-stock-exchanges-prepare-for-23-hour-trading-as-wall-street-warns-of-risks",
-"pub": "2026-12-03T22:00:21+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-03T23:26:17+00:00"
-},
-{
-"id": "1e07163da968",
-"t": "",
-"title": "US Envoy Witkoff: Had productive meeting with European national security advisers.",
-"url": "https://www.financialjuice.com/News/9878957/US-Envoy-Witkoff-Had-productive-meeting-with-European-national-security-advisers.aspx?xy=rss",
-"pub": "2026-12-03T21:57:04+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-03T23:26:17+00:00"
-},
-{
-"id": "8f1d7624a15a",
-"t": "",
-"title": "Health Care Roundup: Market Talk",
-"url": "https://www.wsj.com/business/health-care-roundup-market-talk-23fb50d7",
-"pub": "2026-12-03T21:57:00+00:00",
-"src": "WSJ",
-"kind": "market",
-"seen": "2026-12-03T23:26:17+00:00"
-},
-{
-"id": "6bf84aa61848",
-"t": "",
-"title": "SKYT.Z - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPN2ZWb1RvSUppWEs2Vi1UN0d2MGRxYkFtMjlCSUdZbFBNN1dhLXh5VkNpM0FOaS1VaUVGeGRQbm45T2xGZmhQbHZpRUZndl82TXo5Si04aTZ4NlRXQUJscUFoQW5QcFNwTlduX1pKOC1QR3hlTzhFZGxMWFZPSlFMS3d0enI?oc=5",
-"pub": "2026-12-03T21:56:16+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T08:34:27+00:00"
-},
-{
-"id": "cecd72dcbd9f",
-"t": "",
-"title": "AI Is Threatening to Swallow the Crypto Trade",
-"url": "https://www.wsj.com/finance/currencies/ai-is-threatening-to-swallow-the-crypto-trade-b7b83c8e",
-"pub": "2026-12-03T21:55:00+00:00",
-"src": "WSJ",
-"kind": "market",
-"seen": "2026-12-03T23:26:17+00:00"
-},
-{
-"id": "2ee8433a843c",
-"t": "",
-"title": "Basic Materials Roundup: Market Talk",
-"url": "https://www.wsj.com/business/basic-materials-roundup-market-talk-1a98249c",
-"pub": "2026-12-03T21:55:00+00:00",
-"src": "WSJ",
-"kind": "market",
-"seen": "2026-12-03T23:26:17+00:00"
-},
-{
-"id": "3a4331231280",
-"t": "",
-"title": "Energy & Utilities Roundup: Market Talk",
-"url": "https://www.wsj.com/business/energy-utilities-roundup-market-talk-c6a02732",
-"pub": "2026-12-03T21:55:00+00:00",
-"src": "WSJ",
-"kind": "market",
-"seen": "2026-12-03T23:26:17+00:00"
-},
-{
-"id": "bb0cf9d083cb",
-"t": "",
-"title": "Tech, Media & Telecom Roundup: Market Talk",
-"url": "https://www.wsj.com/business/tech-media-telecom-roundup-market-talk-e090743b",
-"pub": "2026-12-03T21:55:00+00:00",
-"src": "WSJ",
-"kind": "market",
-"seen": "2026-12-03T23:26:17+00:00"
-},
-{
-"id": "96b7cf67fa96",
-"t": "",
-"title": "Financial Services Roundup: Market Talk",
-"url": "https://www.wsj.com/business/financial-services-roundup-market-talk-a2cce236",
-"pub": "2026-12-03T21:53:00+00:00",
-"src": "WSJ",
-"kind": "market",
-"seen": "2026-12-03T23:26:17+00:00"
-},
-{
-"id": "1d9a563bb14c",
-"t": "",
-"title": "Why Ukraine Is Bracing For Its Toughest Winter",
-"url": "https://www.bloomberg.com/news/videos/2026-12-03/why-ukraine-is-bracing-for-its-toughest-winter-video",
-"pub": "2026-12-03T21:51:00+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-03T23:26:17+00:00"
-},
-{
-"id": "fa463d9eb99f",
-"t": "",
-"title": "Energy Transfer Urges US to Clear Oracle’s AI Gas Pipeline",
-"url": "https://www.bloomberg.com/news/articles/2026-12-03/energy-transfer-urges-us-to-clear-oracle-s-ai-gas-pipeline",
-"pub": "2026-12-03T21:49:10+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-03T23:26:17+00:00"
-},
-{
-"id": "6d617636f01a",
-"t": "",
-"title": "DOJ: Will not act as a general regulator of AI",
-"url": "https://www.financialjuice.com/News/9878936/DOJ-Will-not-act-as-a-general-regulator-of-AI.aspx?xy=rss",
-"pub": "2026-12-03T21:42:13+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-03T23:26:17+00:00"
-},
-{
-"id": "8ce25aa008ec",
-"t": "",
-"title": "DOJ issues guidance for corporate compliance with AI",
-"url": "https://www.financialjuice.com/News/9878935/DOJ-issues-guidance-for-corporate-compliance-with-AI.aspx?xy=rss",
-"pub": "2026-12-03T21:40:34+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-03T23:26:17+00:00"
-},
-{
-"id": "2ea128e8afa0",
-"t": "",
-"title": "Tesla CEO Elon Musk: Will probably get approval for FSD in EU, China this month. $TSLA",
-"url": "https://www.financialjuice.com/News/9878934/Tesla-CEO-Elon-Musk-Will-probably-get-approval-for-FSD-in-EU-China-this-month-TSLA.aspx?xy=rss",
-"pub": "2026-12-03T21:36:46+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-03T21:37:48+00:00"
-},
-{
-"id": "b9dd7efd43a5",
-"t": "",
-"title": "The big November jobs report will be released Friday. Here's what to expect",
-"url": "https://www.cnbc.com/2026/12/03/jobs-report-november-2026-expectation.html",
-"pub": "2026-12-03T21:28:10+00:00",
-"src": "CNBC",
-"kind": "market",
-"seen": "2026-12-03T23:26:17+00:00"
-},
-{
-"id": "7572a55a414f",
-"t": "",
-"title": "Jensen Huang Faces Tough Questions",
-"url": "https://www.wsj.com/finance/stocks/jensen-huang-faces-tough-questions-dbbcefdd",
-"pub": "2026-12-03T21:28:00+00:00",
-"src": "WSJ",
-"kind": "market",
-"seen": "2026-12-03T21:37:48+00:00"
 }
 ]
 }
