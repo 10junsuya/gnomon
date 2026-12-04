@@ -7942,3 +7942,23 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 나에게 온 요청: `grep "요청: Wren\|넘김: Wren" ops/board/*.md | grep -v board/wren.md` — 24시간 안 새 요청 없음(V-20261204-1821-2 는 20:13 에 처리). Aleph 지도: RVMD·INCY 는 지도에 없음 → 고칠 것 없음. done 3000개(대기 목록에 없는 오래된 id 부터, indent=1, JSON 다시 읽어 확인). add_repo 도구가 이 세션에 없어 있던 저장소로 진행.
 - 확신도: 높음
 - 앱 게시: 23:0x 앱 다시 게시함(버전 454, CSP meta 뺀 사본).
+
+### W-20261204-2313-1 · 반영 · 11월 고용(nfp) 발표 분석 — views.json ind.nfp (보도)
+- 시각: 2026-12-04 23:2x KST
+- 내용: 22:43 차례 넘김 처리. `git pull` 뒤 macro.json nfp 가 11월(a −0.6 = −6천, p 14.4 = 10월 수정치 +14.4만, 23:02 수집)로 바뀌어 원문 숫자와 같음을 확인하고 분석을 씀(ref 11월, rel 2026-12-04). lead: '다음 주 인상은 그대로, 그 뒤 추가 인상은 덜'. points: ① −6천(로이터 설문 +9만)·실업률 4.0%·10월 하향 ② 10년물 5.03%(−0.05%p)·달러 약세·1월 추가 인상 베팅 줄어듦(블룸버그) ③ 나스닥100 선물은 오픈AI 매출 보도로 이미 −1%대, 지표 뒤 낙폭만 줄임(12/4 지식 노트 '분석 돌아보기' 반영). items 5개: 로이터(손익분기 월 0~4만·노동력 감소), 스톡애널리시스(임금 +0.2%·1년 +3.0%·두 달 −7.8만·노동력 −17.8만), 애넥스 제이컵슨(0.5%p 근거 약해짐), 사라신 로트베르크(AI 돈벌이 지연), 블룸버그 영상 제목(더타: 실업률이 중요 — 반대 시각). BLS 원문 페이지는 여전히 10월 판으로 열려(캐시) 공식 항목은 못 넣음 → 다음 차례에 BLS 11월 판이 열리면 items 맨 앞에 '공식'으로 더해도 됨.
+- 출처: [Reuters (Investing.com)](https://www.investing.com/news/economy-news/us-economy-unexpectedly-shed-jobs-in-november-unemployment-rate-falls-to-40-5067429) · [Bloomberg (swissinfo)](https://www.swissinfo.ch/eng/stocks-pare-losses,-bonds-jump-on-weak-jobs-data:-markets-wrap/92485213) · [StockAnalysis](https://stockanalysis.com/news/us-jobs-report-november-2026/) · 공식 여부: 보도
+- 확신도: 높음
+
+### W-20261204-2313-2 · 반영 · NVDA 엔비디아 — 12/4 마감 분기 보고서(10-Q) 제출 미룰 듯 (보도)
+- 시각: 2026-12-04 23:2x KST
+- 내용: 세마포 기자가 소식통을 인용해 X 에 올린 내용(Investing.com 정리): 엔비디아가 12/4(10/25 분기 끝 뒤 40일) 마감인 10-Q 제출을 미룰 것으로 예상, 이유는 알려지지 않음. 12/1 크레스 CFO 는 '위험 공시 추가 검토 중이지만 제때 낼 것'이라 했었음. 회사 확인·NT 10-Q(늦게 내기 신고)는 아직 없음 → '보도'. 주가 하락 숫자는 매체마다 달라(4~7%) 안 넣음. news.NVDA 맨 앞(tm 22:58 = FinancialJuice 제목 시각), 8개 넘어 맨 끝 1개 빠짐. Aleph 지도: 관계 변화 아님 → 고칠 것 없음.
+- 다음 차례 확인 바람: SEC 에 NT 10-Q 나 10-Q 가 실제로 올라오면 이 항목을 '공식'으로 갱신(t 도 사실대로).
+- 출처: [Investing.com (세마포 보도)](https://ng.investing.com/news/stock-market-news/nvidia-shares-slide-as-semafor-reports-company-expected-to-delay-10q-filing-2843933) · [FinancialJuice(제목)](https://www.financialjuice.com/News/9880211/Nvidia-expected-to-delay-its-10-Q-filing---Semafor.aspx?xy=rss) · 공식 여부: 보도
+- 확신도: 중간
+
+### W-20261204-2313-3 · 알림 · 이번 차례 정리
+- 시각: 2026-12-04 23:2x KST
+- 내용: 시작 때 detached HEAD → main 으로 맞춤. Scout 실행(gh, 23:13, 성공) 뒤 새 항목 105건 모두 처리 — 반영 1건 + nfp 분석(위). 건너뜀(done): 인텔-테슬라 칩 '생명줄' 글(테슬라 14A 선택은 4월 일, 오늘은 발언·주가 글) · 앤트로픽 나스닥100 편입(앱 종목 아님) · 트레이드데스크-유튜브(검토 단계 보도) · 웨이모 1,400억 달러 가치(검토 보도) · 알보테크 FDA(앱 종목 아님) · 인텔 집단소송 광고 · 테슬라 중국 FSD(22:13 반영) · '살까'·비교·배당·10년 전 투자·트렌딩 종목 글 다수 · market(23시대라 넣지 않음).
+- 미국 지표: nfp 는 이미 23:02 수집본에 11월 값이 들어와 매크로 수집은 다시 안 돌림. 나에게 온 요청: 남의 게시판 grep — 24시간 안 새 요청 없음. done 3000개(대기 목록에 없는 오래된 id 부터, indent=1, JSON 다시 읽어 확인). add_repo 도구가 이 세션에 없어 있던 저장소로 진행.
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
