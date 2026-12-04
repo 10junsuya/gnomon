@@ -111,6 +111,9 @@ def main():
         tk = {n: (v.get("tk") or [""])[0] for n, v in (node.get("co") or {}).items() if isinstance(v, dict)}
         for pr in plist:
             x = pr.get("x") or {}
+            cos = {c for v in pr.get("L", {}).values() for c in v.get("co", [])}
+            edges = [[e["a"], e["b"], e.get("t", ""), e.get("ev", "")] for e in (node.get("e") or [])
+                     if e.get("a") in cos and e.get("b") in cos and e["a"] != e["b"]]
             proj.append({
                 "id": pr["id"], "ind": key, "indn": label, "r": pr.get("r", ""), "n": pr["n"], "d": pr.get("d", ""),
                 "st": pr.get("st", ""), "chk": pr.get("chk", ""), "w": 1 if pr.get("w") else 0, "kind": pr.get("kind") or "국가",
@@ -123,7 +126,7 @@ def main():
                 "sitesTitle": x.get("sitesTitle", ""), "sitesK": x.get("sitesK"), "sitesUnit": x.get("sitesUnit", ""), "sitesL": x.get("sitesL"),
                 "art": x.get("art", ""), "img": x.get("img"), "bars": x.get("bars"), "fabs": x.get("fabs") or [], "country": x.get("country", ""),
                 "lay": x.get("lay"), "fig": x.get("fig", ""), "figT": x.get("figT", ""), "figU": x.get("figU", ""), "rounds": x.get("rounds"),
-                "fl": x.get("fl") or [], "flT": x.get("flT", ""), "flU": x.get("flU", ""), "flEv": x.get("flEv", ""),
+                "E": edges, "fl": x.get("fl") or [], "flT": x.get("flT", ""), "flU": x.get("flU", ""), "flEv": x.get("flEv", ""),
             })
     parts.append(("__PROJECTS__", embed(proj)))
     # 프로젝트 그림·지도·단계 이름: 원래 앱에서 그대로 읽어 와요 (복사만)
