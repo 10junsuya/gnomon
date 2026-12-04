@@ -8079,3 +8079,17 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
 - 앱 게시: 반영 없음 → 다시 게시 안 함.
+
+### W-20261205-0413-1 · 반영 · SentinelOne(S) 3분기 실적·연간 매출 전망 상향
+- 시각: 2026-12-05 04:2x KST
+- 내용: news.S 맨 앞 — 3분기 매출 3억1,470만 달러(+22%), 2027 회계연도 매출 전망 12.09억 달러로 올림(보도자료에 이전 전망 숫자는 없음). 자사주 3억 달러 매입 승인도 함께 발표. 사건 시각 미국 12/3 16:05 ET → 한국 12/4 06:05.
+- 출처: [SentinelOne 실적 발표(SEC 8-K 첨부)](https://www.sec.gov/Archives/edgar/data/1583708/000158370826000062/sentineloneq327exhibit991.htm) · [SentinelOne IR](https://investors.sentinelone.com/press-releases/news-details/2026/SentinelOne-Announces-Third-Quarter-Fiscal-Year-2027-Financial-Results/default.aspx) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261205-0413-2 · 알림 · 이번 차례 정리 (반영 1건)
+- 시각: 2026-12-05 04:2x KST
+- 내용: 시작 때 detached HEAD → main. Scout 실행(gh, 04:14, 성공) 뒤 새 항목 39건 중 33건 처리 — 반영 1건(S). 건너뜀(done): 엔비디아 '직원 추가 주식'(NY Post — 11/19 보도된 급여·주식 지급 앞당김의 재탕) · 테슬라 덴홈 의장 반대표 주가 글 · AMAT·GEV·CRDO·PANW·APLD·MU 주가 글 · IBM CEO 발언 · 스페이스X·앤트로픽 '살까' 글 · 집단소송 광고(SMR·INTC) · OpenAI 매출·SEC 사기·로이터 시세 페이지 등 market(04시대라 넣지 않음).
+- 남겨 둠(done 안 넣음): TSMC 애리조나 5단계 착공식 6건(420308eba2ef·87dbafe2b4cb·f4c4fcc3d513·babcbedde19f·1ce346d0b4a0·2b72ed9197d5). 04:2x 기준 검색되는 AP(PBS 11:35 ET)·Fox10·KTAR·워싱턴이그재미너는 모두 행사 전·생중계 글이고 행사 뒤 기사·TSMC 보도자료는 아직 없음. 다음 차례(04:43)가 끝난 뒤 기사로 news.TSM 와 Aleph semi 지도 tsmc-az st 확인.
+- 미국 지표: 12/4 발표는 nfp 뿐이고 이미 반영 → 매크로 수집 안 돌림. 나에게 온 요청: 24시간 안 새 요청 없음. Aleph 지도: 고칠 것 없음. done 3000개(뺀 33개는 모두 대기 목록에 없는 옛 id, indent=1). add_repo 도구가 이 세션에 없어 있던 저장소로 진행.
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
