@@ -167,10 +167,8 @@ table.vs thead th a{text-decoration:none; color:var(--ink)}
 table.vs tbody th{width:170px; font-weight:400; color:var(--muted); font-size:13px}
 table.vs td.n{font-family:var(--mono)}
 .pinds{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:40px; border-top:2px solid var(--ink)}
-.pinds a{display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:14px; row-gap:2px; align-items:baseline; padding:16px 4px 15px; border-bottom:1px solid var(--line); color:var(--ink); text-decoration:none}
-.pinds a:hover{background:#FAFAFA} .pinds a:hover b{text-decoration:underline}
-.pinds b{font-size:20px; font-weight:700} .pinds em{font-style:normal; font-size:20px; font-weight:600; text-align:right}
-.pinds span{font-size:13px; color:var(--tx2); grid-column:2; grid-row:2; text-align:right} .pinds small{font-size:13px; color:var(--muted); grid-column:1; grid-row:2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.pinds a{display:block; padding:17px 4px 16px; border-bottom:1px solid var(--line); color:var(--ink); text-decoration:none; font-size:20px; font-weight:700}
+.pinds a:hover{background:#FAFAFA; text-decoration:underline}
 .pindtabs{display:flex; flex-wrap:wrap; gap:0 22px; border-bottom:1px solid var(--line)} .pindtabs a{padding:8px 0 9px; font-size:14px; color:var(--tx2); text-decoration:none; border-bottom:2px solid transparent; margin-bottom:-1px}
 .pindtabs a:hover{color:var(--ink)} .pindtabs a.on{color:var(--ink); font-weight:700; border-bottom-color:var(--ink)}
 @media (max-width:820px){ .pinds{grid-template-columns:1fr} }
@@ -1612,11 +1610,9 @@ function projTable(list, withInd){
 const PINDS = [...new Map(PROJ.map((p) => [p.ind, p.indn])).entries()];
 /* 프로젝트 첫 화면: 산업을 먼저 골라요 */
 function projHome(){
-  return crumb([["알레프", "#/"], ["프로젝트"]]) + `<header class="head"><div class="row"><h1>프로젝트</h1><span class="meta">${PROJ.length}개 · 산업 ${PINDS.length}개</span></div>
-    <p>나라와 회사가 벌이는 큰 사업이에요. 산업을 고르면 그 산업의 프로젝트가 나와요.</p></header>
-    <div class="pinds">${PINDS.map(([k, n]) => { const L = PROJ.filter((p) => p.ind === k), nat = L.filter((p) => p.kind === "국가").length;
-      return `<a href="#/proj/in/${esc(k)}"><b>${esc(n)}</b><em>${L.length}</em><span>${nat ? `국가 ${nat}` : ""}${nat && L.length - nat ? " · " : ""}${L.length - nat ? `민간 ${L.length - nat}` : ""}</span><small>${L.slice(0, 3).map((p) => esc(p.n)).join(", ")}${L.length > 3 ? " 등" : ""}</small></a>`; }).join("")}</div>
-    <a href="#/proj/in/all" style="font-size:13.5px">산업 구분 없이 ${PROJ.length}개 모두 보기</a>`;
+  return crumb([["알레프", "#/"], ["프로젝트"]]) + `<header class="head"><div class="row"><h1>프로젝트</h1></div></header>
+    <div class="pinds">${PINDS.map(([k, n]) => `<a href="#/proj/in/${esc(k)}">${esc(n)}</a>`).join("")}</div>
+    <a href="#/proj/in/all" style="font-size:13.5px">산업 구분 없이 모두 보기</a>`;
 }
 function projList(ind){
   const all = ind === "all", name = all ? "모든 산업" : (PINDS.find((x) => x[0] === ind) || [])[1];
