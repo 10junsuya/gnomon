@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-12-04 14:51",
-"rot": 45,
+"updated_kst": "2026-12-04 15:59",
+"rot": 105,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,92 @@
 "CNBC": "63건",
 "Bloomberg": "40건",
 "WSJ": "61건",
-"Reuters": "46건",
+"Reuters": "100건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "6d9eea59de49",
+"t": "SPCX",
+"title": "Anthropic vs. SpaceX: Which Stock Will Rise 100% First?",
+"url": "https://www.fool.com/investing/2026/12/04/anthropic-vs-spacex-which-stock-will-rise-100-first/",
+"pub": "2026-12-04T06:20:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T06:59:35+00:00"
+},
+{
+"id": "cdcfa6414b23",
+"t": "MSFT",
+"title": "Bytes Technology Group (LSE:BYIT) Stock Looks Discounted Despite Its 24% One Year Run",
+"url": "https://finance.yahoo.com/markets/stocks/articles/bytes-technology-group-lse-byit-061540565.html",
+"pub": "2026-12-04T06:15:40+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T06:59:35+00:00"
+},
+{
+"id": "6dfb2997b7ce",
+"t": "AAPL",
+"title": "Apple (AAPL) Stock Could Be 31% Overvalued Following Encryption Push",
+"url": "https://finance.yahoo.com/markets/stocks/articles/apple-aapl-stock-could-31-061518354.html",
+"pub": "2026-12-04T06:15:18+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T06:59:35+00:00"
+},
+{
+"id": "4e740b66a02c",
+"t": "AVGO",
+"title": "NVDA, CRWV, ORCL, AMD, AVGO Stocks Plunge After Report Says OpenAI Trails Internal Sales Target",
+"url": "https://stocktwits.com/news-articles/markets/equity/nvda-crwv-orcl-amd-avgo-stocks-plunge-after-report-says-open-ai-trails-internal-sales-target/cN54V1bR9rW",
+"pub": "2026-12-04T06:10:13+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T06:59:35+00:00"
+},
+{
+"id": "9293795d4dfc",
+"t": "GOOGL",
+"title": "WULF Stock Slumps 4% Overnight: Anthropic Partner TeraWulf Reportedly Looks To Raise $5B In Bonds",
+"url": "https://stocktwits.com/news-articles/markets/equity/wulf-stock-slumps-4-overnight-anthropic-partner-tera-wulf-reportedly-looks-to-raise-5-b-in-bonds/cN54V0CR9rg",
+"pub": "2026-12-04T06:09:48+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T06:59:35+00:00"
+},
+{
+"id": "d91865d026d6",
+"t": "SPCX",
+"title": "Anthropic Wins Nasdaq-100 Spot: So Why Is ANT Stock Falling on Overnight Markets?",
+"url": "https://beincrypto.com/anthropic-nasdaq-100-ant-stock-falling/",
+"pub": "2026-12-04T06:04:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T06:59:35+00:00"
+},
+{
+"id": "f9d8ad9dec0a",
+"t": "NVDA",
+"title": "Stock Market: Will S&P 500 Open Up or Down Today?",
+"url": "https://www.benzinga.com/markets/prediction-markets/26/12/63861647/stock-market-will-sp-500-open-up-or-down-today-88",
+"pub": "2026-12-04T05:58:39+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T06:59:35+00:00"
+},
+{
+"id": "423bd40dc1dc",
+"t": "NVDA",
+"title": "Want to Get Better at Buying Stocks? Learn What an Income Statement Can Hide.",
+"url": "https://www.fool.com/investing/2026/12/04/want-to-get-better-at-buying-stocks-learn-what-an-income-statement-can-hide/",
+"pub": "2026-12-04T05:53:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T06:59:35+00:00"
+},
 {
 "id": "04856f146f93",
 "t": "NVDA",
@@ -37,6 +117,16 @@
 "seen": "2026-12-04T05:51:56+00:00"
 },
 {
+"id": "3c83fe8c1f71",
+"t": "JPM",
+"title": "JPMorgan Sees Near-Term Bitcoin and Gold Recovery as Momentum Traders Cover Shorts",
+"url": "https://www.cryptoprowl.com/releases/jpmorgan-sees-near-term-bitcoin-and-gold-recovery-as-momentum-traders-cover-shorts-8216",
+"pub": "2026-12-04T05:26:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T06:59:35+00:00"
+},
+{
 "id": "220ca05ef85b",
 "t": "SPCX",
 "title": "SpaceX’s Week Brings An Nvidia Orbital Computer And Tesla Merger Talks — But RKLB, FLY And ASTS Leave It In The Dust",
@@ -45,6 +135,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-04T05:51:56+00:00"
+},
+{
+"id": "416779e6e8a1",
+"t": "S",
+"title": "Is SentinelOne (S) Still Undervalued After Its $300 Million Buyback?",
+"url": "https://finance.yahoo.com/markets/stocks/articles/sentinelone-still-undervalued-300-million-052212160.html",
+"pub": "2026-12-04T05:22:12+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T06:59:35+00:00"
 },
 {
 "id": "815d23446a95",
@@ -177,6 +277,16 @@
 "seen": "2026-12-04T04:50:56+00:00"
 },
 {
+"id": "c69a19ded158",
+"t": "MO",
+"title": "KT&G Launches LOOP Nicotine Pouches at Incheon International Airport Duty-Free Stores",
+"url": "https://finance.yahoo.com/healthcare/articles/kt-g-launches-loop-nicotine-042100449.html",
+"pub": "2026-12-04T04:21:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T06:59:35+00:00"
+},
+{
 "id": "269a4299568e",
 "t": "NVDA",
 "title": "Bitcoin's Plunge on Quantum Fears Is a Warning, Not a Reason to Sell",
@@ -205,6 +315,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-04T04:50:56+00:00"
+},
+{
+"id": "091971cd6768",
+"t": "PEP",
+"title": "PepsiCo (PEP): Elliott’s Turnaround Push Faces a Profitability Test",
+"url": "https://finance.yahoo.com/markets/stocks/articles/pepsico-pep-elliott-turnaround-push-040502684.html",
+"pub": "2026-12-04T04:05:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T06:59:35+00:00"
 },
 {
 "id": "12782b39bf03",
@@ -7902,124 +8022,234 @@
 "seen": "2026-12-03T15:43:08+00:00"
 },
 {
-"id": "487186b4825e",
-"t": "MRNA",
-"title": "RNA Therapy Clinical Trials - Global Strategic Business Report 2026: Capitalize on the $3.4 Billion Market Shift by 2032 with Alnylam, Moderna, BioNTech, Ionis, and Arrowhead",
-"url": "https://finance.yahoo.com/healthcare/articles/rna-therapy-clinical-trials-global-150100477.html",
-"pub": "2026-12-03T15:01:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T19:33:10+00:00"
+"id": "b6282749dc07",
+"t": "",
+"title": "FTSE 100 Live: UK Stocks to Dodge OpenAI-Driven Tech Selloff",
+"url": "https://www.bloomberg.com/news/live-blog/2026-12-04/ftse-100-live-pound-gilts-openai-nvidia-pmi-data-ab-foods-boe-what-s-moving-uk-markets-right-now-markets-today",
+"pub": "2026-12-04T06:52:44+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-04T06:59:35+00:00"
 },
 {
-"id": "fbdd747998e0",
-"t": "LLY",
-"title": "Novo Wins FDA Nod for Higher-Dose Ozempic Pill for Type 2 Diabetes",
-"url": "https://finance.yahoo.com/healthcare/articles/novo-wins-fda-nod-higher-150100046.html",
-"pub": "2026-12-03T15:01:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T19:33:10+00:00"
+"id": "62246a67797a",
+"t": "",
+"title": "Oil Falls on Expectations of Supply Glut Rest",
+"url": "https://www.bloomberg.com/news/videos/2026-12-04/oil-falls-on-expectations-of-supply-glut-rest-video",
+"pub": "2026-12-04T06:46:24+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-04T06:59:35+00:00"
 },
 {
-"id": "aab0eaeea350",
-"t": "TSLA",
-"title": "Subaru, BMW top Consumer Reports' auto brands again; Tesla notches best-ever finish",
-"url": "https://finance.yahoo.com/markets/stocks/article/subaru-bmw-top-consumer-reports-auto-brands-again-tesla-notches-best-ever-finish-150000734.html",
-"pub": "2026-12-03T15:00:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T15:43:08+00:00"
+"id": "8da0dd63f03d",
+"t": "",
+"title": "SNB Interest Rate Probabilities",
+"url": "https://www.financialjuice.com/News/9879653/SNB-Interest-Rate-Probabilities.aspx?xy=rss",
+"pub": "2026-12-04T06:34:11+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-04T06:59:35+00:00"
 },
 {
-"id": "b85fe6767fd4",
-"t": "ABT",
-"title": "VDyne raises $167M for head-to-head trial against Edwards device",
-"url": "https://www.medtechdive.com/news/vdyne-raises-167m-for-head-to-head-trial-against-edwards-device/876244/",
-"pub": "2026-12-03T15:00:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T15:43:08+00:00"
+"id": "00511e8b1159",
+"t": "",
+"title": "RBNZ Interest Rate Probabilities",
+"url": "https://www.financialjuice.com/News/9879652/RBNZ-Interest-Rate-Probabilities.aspx?xy=rss",
+"pub": "2026-12-04T06:33:51+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-04T06:59:35+00:00"
 },
 {
-"id": "40b6a3e1eaae",
-"t": "OKTA",
-"title": "Yardstik Launches Embedded to Put Background Checks Inside Platforms, Names Former Okta and LinkedIn Engineering Leader Adam Trachtenberg CTO",
-"url": "https://finance.yahoo.com/technology/articles/yardstik-launches-embedded-put-background-150000821.html",
-"pub": "2026-12-03T15:00:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T19:33:10+00:00"
+"id": "f602009f965f",
+"t": "",
+"title": "RBA Interest Rate Probabilities",
+"url": "https://www.financialjuice.com/News/9879651/RBA-Interest-Rate-Probabilities.aspx?xy=rss",
+"pub": "2026-12-04T06:33:29+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-04T06:59:35+00:00"
 },
 {
-"id": "0e91e29ae33e",
-"t": "LMT",
-"title": "Lockheed’s New Missile Shows a Path Forward for Defense Primes",
-"url": "https://finance.yahoo.com/m/046272ab-4a14-3ac7-96b8-8c9c179f27c4/lockheed%E2%80%99s-new-missile-shows.html",
-"pub": "2026-12-03T15:00:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T19:33:10+00:00"
+"id": "28e184f337e5",
+"t": "",
+"title": "BoJ Interest Rate Probabilities",
+"url": "https://www.financialjuice.com/News/9879650/BoJ-Interest-Rate-Probabilities.aspx?xy=rss",
+"pub": "2026-12-04T06:33:10+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-04T06:59:35+00:00"
 },
 {
-"id": "780cef6f5c4b",
-"t": "META",
-"title": "Meta Faces Potential EU Fine Over Alleged Failures to Address Scam Advertisements on Facebook and Instagram",
-"url": "https://investorshub.advfn.com/market-news/article/41211/meta-faces-potential-eu-fine-over-alleged-failures-to-address-scam-advertisements-on-facebook-and-instagram",
-"pub": "2026-12-03T14:58:21+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T15:43:08+00:00"
+"id": "824545b5f697",
+"t": "",
+"title": "BoC Interest Rate Probabilities",
+"url": "https://www.financialjuice.com/News/9879649/BoC-Interest-Rate-Probabilities.aspx?xy=rss",
+"pub": "2026-12-04T06:32:49+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-04T06:59:35+00:00"
 },
 {
-"id": "90e59016fb2d",
-"t": "SPCX",
-"title": "Elon Musk Says Bitcoin Is ‘Safe For Now’",
-"url": "https://www.cryptoprowl.com/releases/elon-musk-says-bitcoin-is-safe-for-now-8192",
-"pub": "2026-12-03T14:58:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T15:43:08+00:00"
+"id": "24e8ef660b31",
+"t": "",
+"title": "BoE Interest Rate Probabilities",
+"url": "https://www.financialjuice.com/News/9879648/BoE-Interest-Rate-Probabilities.aspx?xy=rss",
+"pub": "2026-12-04T06:32:28+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-04T06:59:35+00:00"
 },
 {
-"id": "c84a1f73feaa",
-"t": "COST",
-"title": "Costco November net sales rise 11.9% to $26.45bn",
-"url": "https://www.retail-insight-network.com/news/costco-november-net-sales-rise-11-9/",
-"pub": "2026-12-03T14:57:45+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T17:46:17+00:00"
+"id": "6b70e0f4c0ca",
+"t": "",
+"title": "ECB Interest Rate Probabilities",
+"url": "https://www.financialjuice.com/News/9879637/ECB-Interest-Rate-Probabilities.aspx?xy=rss",
+"pub": "2026-12-04T06:32:09+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-04T06:59:35+00:00"
 },
 {
-"id": "4784f6209601",
-"t": "CRM",
-"title": "Salesforce Sinks 10% on Soft Fourth-Quarter Guidance: Analyst Calls It “A Good House in a Bad Neighborhood”",
-"url": "https://www.tikr.com/blog/salesforce-sinks-10-on-soft-fourth-quarter-guidance-analyst-calls-it-a-good-house-in-a-bad-neighborhood",
-"pub": "2026-12-03T14:57:18+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T17:46:17+00:00"
+"id": "6b7705827bdc",
+"t": "",
+"title": "Fed Interest Rate Probabilities",
+"url": "https://www.financialjuice.com/News/9879636/Fed-Interest-Rate-Probabilities.aspx?xy=rss",
+"pub": "2026-12-04T06:31:49+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-04T06:59:35+00:00"
 },
 {
-"id": "7a6fb32ff881",
-"t": "SPCX",
-"title": "Can Starlink Keep Paying for SpaceX's (SPCX) Massive AI Build-Out?",
-"url": "https://www.trefis.com/stock/spcx/articles/631036/is-starlink-carrying-spacex-spcx-stock/2026-12-03",
-"pub": "2026-12-03T14:57:08+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T15:43:08+00:00"
+"id": "7cc8ebeff3f0",
+"t": "",
+"title": "Commodities Implied Volatility",
+"url": "https://www.financialjuice.com/News/9879635/Commodities-Implied-Volatility.aspx?xy=rss",
+"pub": "2026-12-04T06:31:00+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-04T06:59:35+00:00"
 },
 {
-"id": "bc6ad8f03b04",
-"t": "GOOGL",
-"title": "Qtonic Quantum Corp Adds Retired General Who Helped Run the Pentagon's Networks, One Day After NSA Says Accelerate",
-"url": "https://finance.yahoo.com/technology/ai/articles/qtonic-quantum-corp-adds-retired-145700860.html",
-"pub": "2026-12-03T14:57:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T15:43:08+00:00"
+"id": "caf08f632159",
+"t": "",
+"title": "FX Implied Volatility",
+"url": "https://www.financialjuice.com/News/9879634/FX-Implied-Volatility.aspx?xy=rss",
+"pub": "2026-12-04T06:30:42+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-04T06:59:35+00:00"
+},
+{
+"id": "4345b62c064d",
+"t": "",
+"title": "US Index Futures Implied Volatility",
+"url": "https://www.financialjuice.com/News/9879633/US-Index-Futures-Implied-Volatility.aspx?xy=rss",
+"pub": "2026-12-04T06:30:27+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-04T06:59:35+00:00"
+},
+{
+"id": "8480d93c6ab7",
+"t": "",
+"title": "Top S&P 500 Stock Names Implied Volatility",
+"url": "https://www.financialjuice.com/News/9879626/Top-SP-500-Stock-Names-Implied-Volatility.aspx?xy=rss",
+"pub": "2026-12-04T06:30:09+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-04T06:59:35+00:00"
+},
+{
+"id": "ccff12f49ea8",
+"t": "",
+"title": "120-Day Correlaion Matrix",
+"url": "https://www.financialjuice.com/News/9879625/120-Day-Correlaion-Matrix.aspx?xy=rss",
+"pub": "2026-12-04T06:29:02+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-04T06:59:35+00:00"
+},
+{
+"id": "cae0e075585e",
+"t": "",
+"title": "90-Day Correlation Matrix",
+"url": "https://www.financialjuice.com/News/9879624/90-Day-Correlation-Matrix.aspx?xy=rss",
+"pub": "2026-12-04T06:28:44+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-04T06:59:35+00:00"
+},
+{
+"id": "141b1ecf2bd8",
+"t": "",
+"title": "60-Day Correlation Matrix",
+"url": "https://www.financialjuice.com/News/9879623/60-Day-Correlation-Matrix.aspx?xy=rss",
+"pub": "2026-12-04T06:28:26+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-04T06:59:35+00:00"
+},
+{
+"id": "d0300e7aa762",
+"t": "",
+"title": "30-Day Correlation Matrix",
+"url": "https://www.financialjuice.com/News/9879622/30-Day-Correlation-Matrix.aspx?xy=rss",
+"pub": "2026-12-04T06:27:57+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-04T06:59:35+00:00"
+},
+{
+"id": "41b7450d8e75",
+"t": "",
+"title": "Nvidia's Huang Faces Tough Questions From US Lawmakers Over China Risks",
+"url": "https://www.bloomberg.com/news/videos/2026-12-04/the-china-show-12-4-2026-video",
+"pub": "2026-12-04T06:27:04+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-04T06:59:35+00:00"
+},
+{
+"id": "0dd02fd19fb4",
+"t": "",
+"title": "Oil Glut Seen by Macquarie After Year of ‘Head-Spinning’ Twists",
+"url": "https://www.bloomberg.com/news/articles/2026-12-04/oil-glut-seen-by-macquarie-as-banks-line-up-to-flag-2027-surplus",
+"pub": "2026-12-04T06:18:31+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-04T06:59:35+00:00"
+},
+{
+"id": "b56324e18427",
+"t": "",
+"title": "Jensen Huang Grilled by US Senate Over Chips, Infidelity",
+"url": "https://www.bloomberg.com/news/videos/2026-12-04/the-asia-trade-12-4-2026-video",
+"pub": "2026-12-04T06:18:09+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-04T06:59:35+00:00"
+},
+{
+"id": "98830dd54983",
+"t": "",
+"title": "RBI Hikes Rate by 50 bps to 6%, Flags Global Risks",
+"url": "https://www.bloomberg.com/news/videos/2026-12-04/rbi-hikes-rate-by-50-bps-to-6-flags-global-risks-video",
+"pub": "2026-12-04T06:09:49+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-04T06:59:35+00:00"
+},
+{
+"id": "9952951655ce",
+"t": "",
+"title": "Helena Kennedy on UK’s Weinstein Moment",
+"url": "https://www.bloomberg.com/news/videos/2026-12-04/helena-kennedy-on-uk-s-weinstein-moment",
+"pub": "2026-12-04T06:02:18+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-04T06:59:35+00:00"
 },
 {
 "id": "40de83380a4e",
@@ -8032,6 +8262,16 @@
 "seen": "2026-12-04T05:51:56+00:00"
 },
 {
+"id": "26d602c6a671",
+"t": "",
+"title": "UK new car sales rise 5% to strongest November since 2017, SMMT data shows - Reuters",
+"url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNQkFadkZrRnQ2emNFa2VFYm5RZDdYWTBTc2NGRjVVT3hiek5wdlF5UlhkTkpjZnp2MHNTSmFxS1NYYncycEtQY1hlLTY3Vnh4bkgzdHhVSVFUSFV5RnZuNG5kcVc1cFFhZjAzbXA3ZjkwdDR2LXNzUWlYdC1yVl9JbVFNUFgtVG51ZkZ2cFJGSHVMTS1rdDRzZ005X1hhS2ljZzFSX2gzYWRRemdXMnZCZnBLTE9ncTVuMkJtbg?oc=5",
+"pub": "2026-12-04T05:40:46+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T06:59:35+00:00"
+},
+{
 "id": "5a4c54d6889d",
 "t": "",
 "title": "From AI jitters to crypto nerves - Reuters",
@@ -8040,6 +8280,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-12-04T05:51:56+00:00"
+},
+{
+"id": "921e9546668f",
+"t": "",
+"title": "Counterpoint Quantitative International Equity ETF (CPQI.N) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE44WXUxdGJRaFktWW0wekJMX1MxeDNDbmw5NzJneEh4ZnhMdE1hVXc2QVZkbHZWYmxGM2FrSkEtU3dYNzdlN0FYS0NTZlFINlQwcE9vTGNya1dvcXBxTE5sZlY3R3R1WkhNREZNcg?oc=5",
+"pub": "2026-12-04T05:36:03+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T06:59:35+00:00"
 },
 {
 "id": "61bbb74bec31",
@@ -8882,6 +9132,16 @@
 "seen": "2026-12-04T04:50:56+00:00"
 },
 {
+"id": "a7b4270b23ac",
+"t": "",
+"title": "T Rowe Financials ETF (TFNS.O) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9HMmJyc21XTHVCV3hEZUFHZlRQTUx6RElxcUI2UWRVT1RJTjY0X0daTEZHSG5EY2NfY2J2clVzOVBFRGF3YW9WeGp6cVdQQnhhcEcwamlUSnc?oc=5",
+"pub": "2026-12-04T04:37:46+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T06:59:35+00:00"
+},
+{
 "id": "c16ae6538a71",
 "t": "",
 "title": "RBI chief: private spending stays resilient despite rising inflation",
@@ -9262,6 +9522,36 @@
 "seen": "2026-12-04T04:50:56+00:00"
 },
 {
+"id": "c30b4960a6b6",
+"t": "",
+"title": "Boozt AB (BOOZT.ST) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBKM3AtVUV3RndtZUxuR19BSmp1Rlh4ZHFIZ1c0Mk5pcXRXc0lGdU5DYlh2eXRvaVpxLUt0QzZLN2JJQzJZYl9MMDlaUUpPR1hCWmx0ZkdlMzFpNE9KNFo1d3JjSVRDNXJDU1VGWlJFX2Q?oc=5",
+"pub": "2026-12-04T04:31:10+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T06:59:35+00:00"
+},
+{
+"id": "7d3674a75403",
+"t": "",
+"title": "T-Mobile US Inc (T1MU34.SA) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5SSjRCVkt1RFVkRDdxa3NkN2FlTjh4QXFqOWhiU3M1WGNHNkV6RC1yeDluWnp0TzJ1Nkl4SUxydTdjRGNCWWNXYzdLYUh1SzhPQnZkOTRHWlNUT3RHR1FUWC1uWjNyYU45WkRpc1k2NFhSdw?oc=5",
+"pub": "2026-12-04T04:31:00+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T06:59:35+00:00"
+},
+{
+"id": "edc7b321d0d4",
+"t": "",
+"title": "iShares iBonds Dec 2035 Term Corporate ETF (IBCA.N) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1PWGMyTkVZa1kyZGswQ3VYeDhLTnRzSGJWUDNRNVpoSTBXVmNwY0h3Z3NJaUMyRE1TSG83UVNPdmlsYmxaSnA0VmNtb296Z3RDLWRmblFfWFBNNW9UekV4Wk1LREU4d2FJMjlV?oc=5",
+"pub": "2026-12-04T04:30:36+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T06:59:35+00:00"
+},
+{
 "id": "4542c1ef662a",
 "t": "",
 "title": "UBS's Zuercher: Rate-Hike Cycle Nearing End",
@@ -9392,6 +9682,16 @@
 "seen": "2026-12-04T03:26:21+00:00"
 },
 {
+"id": "c618daa89af2",
+"t": "",
+"title": "Black Diamond Resources Tbk PT (COAL.JK) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5OeHhUcnRSbFU2MEE2VTZpN1BFT0Z4VEJXSVhIZjgyRlJ0MWFNN3U5OWNEaW5XVTJoSFlOU2FaS1ZFQW13UmJPTHRpRGlyMDhZTFR6XzZkaHBkNnA3RElNZnBuZW5NS1U?oc=5",
+"pub": "2026-12-04T03:00:36+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T06:59:35+00:00"
+},
+{
 "id": "0553b2b1d617",
 "t": "",
 "title": "India Bond Traders Divided Over the Size of RBI’s Rate Hike",
@@ -9480,6 +9780,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-12-04T04:50:56+00:00"
+},
+{
+"id": "014a8dadedcb",
+"t": "",
+"title": "Hillstone Networks Co Ltd (688030.SS) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9nc2JIelJaNVlJSlFrQnphNGtYelVaZGRaX1ZhcHZuSVJYSTNGOE9QNklLRV9qSkV5Z2pUcjFfR3F3aGpxRjhjWGMwX09uWlZRaU9OQU9sYk9OT2E0T3RUSVpB?oc=5",
+"pub": "2026-12-04T01:57:32+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T06:59:35+00:00"
 },
 {
 "id": "42f8c72f1fc1",
@@ -9592,6 +9902,16 @@
 "seen": "2026-12-04T01:39:26+00:00"
 },
 {
+"id": "4e76148ece13",
+"t": "",
+"title": "1049ta.HZ - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNTHd2b2JEUjUyMG9LYnFkWF96Nlc0d0NJS1c1X0xGSTBCdVAxLUp1ZXY5LTVOUHBNTXRLaDlTeE9DWkkwZGMzS0VDXzRRb19lMU5IWnhQVHdKX0VZbXhodFlKTnlNSzN0NE5IUU8wQTJ6MmR5Rzd5eFA0dHVjaXNSMDNzOGwydFNF?oc=5",
+"pub": "2026-12-04T01:11:48+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T06:59:35+00:00"
+},
+{
 "id": "65d17355d7ee",
 "t": "",
 "title": "Gold Drops Amid Interest-Rate Headwinds",
@@ -9690,6 +10010,16 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-12-04T01:39:26+00:00"
+},
+{
+"id": "1cc557557260",
+"t": "",
+"title": "The Berkeley Group Holdings plc (BKGH.L) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1jWE9JMUF5RUl3RVNOOVYxVFVnNmp0WjNET3lQbUFRSzZIdUZ0MWl6Z2pRblVxX3pZNGJQeDZHcWRKNEJoMnJzWjh1ZnppN3hYRDVTRTczYlRFU1NMLUE?oc=5",
+"pub": "2026-12-04T00:33:49+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T06:59:35+00:00"
 },
 {
 "id": "c0689cb1bfa6",
@@ -10502,6 +10832,16 @@
 "seen": "2026-12-03T21:37:48+00:00"
 },
 {
+"id": "9ee6018fcd47",
+"t": "",
+"title": "Transamerica Large Value Active ETF (TALV.N) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5WUDUwTDdGRjliSk9kaWVwRVJ5UzUxalNYU21iZ0RmS2xEQkxlWVZjbkpYSmxsNVFLWFhkS1g0VGFjNHZ5dWFDcWg5cENnODFZNU1ORWMwTzRyalFLTHM1SDJTcEYtZThzWEoxYg?oc=5",
+"pub": "2026-12-03T19:57:22+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T06:59:35+00:00"
+},
+{
 "id": "45aa0e6d93a0",
 "t": "",
 "title": "Trump: Warsh called this morning.",
@@ -10677,346 +11017,6 @@
 "title": "YouTube TV raises base plan to $89.99/mo from $82.99 - TechCrunch. $GOOGL",
 "url": "https://www.financialjuice.com/News/9878769/YouTube-TV-raises-base-plan-to-8999mo-from-8299---TechCrunch-GOOGL.aspx?xy=rss",
 "pub": "2026-12-03T19:15:04+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-03T19:33:10+00:00"
-},
-{
-"id": "ffb33a0690c7",
-"t": "",
-"title": "YouTube TV’s base plan price increasing by $7 - TechCrunch. $GOOGL",
-"url": "https://www.financialjuice.com/News/9878768/YouTube-TVs-base-plan-price-increasing-by-7---TechCrunch-GOOGL.aspx?xy=rss",
-"pub": "2026-12-03T19:13:40+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-03T19:33:10+00:00"
-},
-{
-"id": "3e8f218239f1",
-"t": "",
-"title": "Goldman’s Flood Says Stock Investors Are Ready to Reload on Risk",
-"url": "https://www.bloomberg.com/news/articles/2026-12-03/goldman-s-flood-says-stock-investors-are-ready-to-reload-on-risk",
-"pub": "2026-12-03T19:11:56+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-03T19:33:10+00:00"
-},
-{
-"id": "3210de8da409",
-"t": "",
-"title": "WATCH LIVE: Trump Speaks At Interior Department 2:15 PM ET",
-"url": "https://www.financialjuice.com/News/9878766/WATCH-LIVE-Trump-Speaks-At-Interior-Department-215-PM-ET.aspx?xy=rss",
-"pub": "2026-12-03T19:05:07+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-03T19:33:10+00:00"
-},
-{
-"id": "6748df5d2ed1",
-"t": "",
-"title": "Treasury receives $25.653b of offers for buyback, accepts $12.5b. Accepts 22 of 39 eligible issues in debt buyback. Debt buyback targets coupons maturing in 2027 - 2028",
-"url": "https://www.financialjuice.com/News/9878765/Treasury-receives-25653b-of-offers-for-buyback-accepts-125b-Accepts-22-of-39-eligible-issues-in-debt-buyback-Debt-buyback-targets-coupons-maturing-in-2027---2028.aspx?xy=rss",
-"pub": "2026-12-03T19:04:54+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-03T19:33:10+00:00"
-},
-{
-"id": "168a29af4f53",
-"t": "",
-"title": "Cable One Lays Groundwork for Possible Bankruptcy as Deal Stalls",
-"url": "https://www.bloomberg.com/news/articles/2026-12-03/cable-one-lays-groundwork-for-possible-bankruptcy-as-deal-stalls",
-"pub": "2026-12-03T19:04:48+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-03T19:33:10+00:00"
-},
-{
-"id": "836717995d1d",
-"t": "",
-"title": "Prio SA (PRIO3.SA) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1ubHNNOXE2VlZxUEdlOHdzTW5meGZ0LU1kUXM3dHkwb29UZ19wVHNjaUFIR0E1bkNIcXpYY2JUN18xUU1sRWZoVWNua1BZRlo4dGUzWkxsak9KaU5fdlQ5NQ?oc=5",
-"pub": "2026-12-03T19:01:15+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T01:39:26+00:00"
-},
-{
-"id": "095e2d295a3a",
-"t": "",
-"title": "How Well Did You Follow the Stock Market This Year? Take Our Quiz",
-"url": "https://www.wsj.com/finance/stocks/stock-market-2026-quiz-f3ac090e",
-"pub": "2026-12-03T19:00:00+00:00",
-"src": "WSJ",
-"kind": "market",
-"seen": "2026-12-03T19:33:10+00:00"
-},
-{
-"id": "13c44ca251ca",
-"t": "",
-"title": "Litgrid AB (LGD1L.VL) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1pcmJ2WUlfVWJpck1US05FLXBwYk9veHp5SHVEdThlcHdISDFoU0NKMDVpc0lwNXM3SnZLNm5ZTHNKTWJ4QkpCRmplWkw4SE8wQlVUSUh6TjZwNUpJUEV1X1huQmxLM0ZZZWx1NUlB?oc=5",
-"pub": "2026-12-03T18:59:57+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T03:26:21+00:00"
-},
-{
-"id": "6aa8ac515303",
-"t": "",
-"title": "Bitcoin Drops on NSA Encryption Warning",
-"url": "https://www.wsj.com/finance/investing/bitcoin-sinks-below-56-000-as-cryptography-fears-grow-678bbc1c",
-"pub": "2026-12-03T18:55:00+00:00",
-"src": "WSJ",
-"kind": "market",
-"seen": "2026-12-03T21:37:48+00:00"
-},
-{
-"id": "0c3932a9a1e5",
-"t": "",
-"title": "IBM CEO urges immediate action on post-quantum security.",
-"url": "https://www.financialjuice.com/News/9878754/IBM-CEO-urges-immediate-action-on-post-quantum-security.aspx?xy=rss",
-"pub": "2026-12-03T18:48:59+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-03T19:33:10+00:00"
-},
-{
-"id": "443f3c8b7612",
-"t": "",
-"title": "Chiyoda Integre Co Ltd (6915.T) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBYQ3QzVUY2dUVuSkRHMHVzQWRXU0RHWUlQcWw0RHNTTGFROG1EOUdHVzA3NGZMQ2VJVGI5TVA2X0lsT2FRal9fNTVWWVpMdEZObnFkYnVseHpRRXkzRWc?oc=5",
-"pub": "2026-12-03T18:33:28+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T01:39:26+00:00"
-},
-{
-"id": "d2002b06d9da",
-"t": "",
-"title": "CFTC Moves to Add Stronger Prediction Market Advertising Rules",
-"url": "https://www.bloomberg.com/news/articles/2026-12-03/cftc-moves-to-add-stronger-prediction-market-advertising-rules",
-"pub": "2026-12-03T18:30:16+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-03T19:33:10+00:00"
-},
-{
-"id": "712673014fa0",
-"t": "",
-"title": "SolarWindow Technologies Inc (WNDW.PK) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5PZDREb3AxUjhZanRsZ3VUQkZ0aDN2TDBsSkVWNi01WGVscmRPbnczRGY1Z0xmVnktNW1qWnpZeDNmckVldW05VXQ5VnBnckk3bDZQNzV0VWpKa1BjbE5XZThyekNHSklHVE1jTHhpOA?oc=5",
-"pub": "2026-12-03T18:26:50+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T03:26:21+00:00"
-},
-{
-"id": "0d8ebac313aa",
-"t": "",
-"title": "Berkshire After Buffett",
-"url": "https://www.bloomberg.com/news/videos/2026-12-03/berkshire-after-buffett-video",
-"pub": "2026-12-03T18:26:07+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-03T19:33:10+00:00"
-},
-{
-"id": "75716855e22d",
-"t": "",
-"title": "Pro-Ship Inc (PSHPF.PK) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9ydjh6SkxjOFRVOUIzcUo2ZGEyTkIyZnJfTlpDVGllcWdEaW1CWG51Z2wxUGlhZWdiTEI0OG5ERC02eVA1cVpXZ2hSaUNtb3N3RjVSQkZkdmlENFVlTjh4RVQxMlBqVnNMcUVWUnV3?oc=5",
-"pub": "2026-12-03T18:26:04+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T04:50:56+00:00"
-},
-{
-"id": "f39b1caad8f4",
-"t": "",
-"title": "Democratic Senators call for NVIDIA’s internal investigation. $NVDA",
-"url": "https://www.financialjuice.com/News/9878725/Democratic-Senators-call-for-NVIDIAs-internal-investigation-NVDA.aspx?xy=rss",
-"pub": "2026-12-03T18:25:42+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-03T19:33:10+00:00"
-},
-{
-"id": "006b3af0d8e8",
-"t": "",
-"title": "YouTube will pay $415 million over a five-year deal starting in 2029 for exclusive worldwide rights to the Oscars - WSJ. $GOOGL",
-"url": "https://www.financialjuice.com/News/9878724/YouTube-will-pay-415-million-over-a-five-year-deal-starting-in-2029-for-exclusive-worldwide-rights-to-the-Oscars---WSJ-GOOGL.aspx?xy=rss",
-"pub": "2026-12-03T18:24:47+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-03T19:33:10+00:00"
-},
-{
-"id": "14c65a69f2d1",
-"t": "",
-"title": "BSEHF.PK%5EH09 - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNQ1dsUjRYZjJiMTA4aDZIOWpQcGFEYXJMcmNEdnRZT1hqcEdOWks1QTIwNTZCUWIxdzJYWjJISFRWVU5rVElfZzRWOWtNRFBUdzJodFVleGNsQ2ROcWNSbkhMVHhiTGhaQ3M4R0FpaElpQU1ZTEgySFVPUF9lVXJRUXJtNA?oc=5",
-"pub": "2026-12-03T18:24:41+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T04:50:56+00:00"
-},
-{
-"id": "948bc4b83999",
-"t": "",
-"title": "Trump: Senators should do what they need to on Huang - NYT. $NVDA",
-"url": "https://www.financialjuice.com/News/9878723/Trump-Senators-should-do-what-they-need-to-on-Huang---NYT-NVDA.aspx?xy=rss",
-"pub": "2026-12-03T18:20:03+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-03T19:33:10+00:00"
-},
-{
-"id": "5ae8a78bc186",
-"t": "",
-"title": "Trump continues to support Huang - NYT. $NVDA",
-"url": "https://www.financialjuice.com/News/9878722/Trump-continues-to-support-Huang---NYT-NVDA.aspx?xy=rss",
-"pub": "2026-12-03T18:18:55+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-03T19:33:10+00:00"
-},
-{
-"id": "4e5e8fa67bc6",
-"t": "",
-"title": "Nvidia’s Huang Says He Doesn’t Know Details of SEC Conversations",
-"url": "https://www.bloomberg.com/news/articles/2026-12-03/nvidia-s-huang-says-he-doesn-t-know-details-of-sec-conversations",
-"pub": "2026-12-03T18:15:51+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-03T19:33:10+00:00"
-},
-{
-"id": "3addef3f4de3",
-"t": "",
-"title": "Nvidia's CEO Huang's hearing with the Senate Banking Panel ends. $NVDA",
-"url": "https://www.financialjuice.com/News/9878701/Nvidias-CEO-Huangs-hearing-with-the-Senate-Banking-Panel-ends-NVDA.aspx?xy=rss",
-"pub": "2026-12-03T18:13:11+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-03T19:33:10+00:00"
-},
-{
-"id": "3e3fb941cc21",
-"t": "",
-"title": "Senate Banking Committee votes to authorize subpoena of Commerce Secretary Lutnick if he does not appear for December 17th hearing on Nvidia.",
-"url": "https://www.financialjuice.com/News/9878700/Senate-Banking-Committee-votes-to-authorize-subpoena-of-Commerce-Secretary-Lutnick-if-he-does-not-appear-for-December-17th-hearing-on-Nvidia.aspx?xy=rss",
-"pub": "2026-12-03T18:12:24+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-03T19:33:10+00:00"
-},
-{
-"id": "bc91a24646fd",
-"t": "",
-"title": "Big Banks See Treasury Rebound in 2027 as Fed Concludes Hikes",
-"url": "https://www.bloomberg.com/news/articles/2026-12-03/big-banks-see-treasury-rebound-in-2027-as-fed-concludes-hikes",
-"pub": "2026-12-03T18:12:20+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-03T19:33:10+00:00"
-},
-{
-"id": "35bd8b603970",
-"t": "",
-"title": "Port Authority’s $1.1 Billion Muni Deal Attracts Solid Demand",
-"url": "https://www.bloomberg.com/news/articles/2026-12-03/port-authority-s-1-1-billion-muni-deal-attracts-solid-demand",
-"pub": "2026-12-03T18:12:15+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-03T21:37:48+00:00"
-},
-{
-"id": "6a3a94a5b91e",
-"t": "",
-"title": "TD Bank Dividend Lifted as Quarterly Earnings Climb",
-"url": "https://www.wsj.com/finance/banking/td-bank-dividend-lifted-as-quarterly-earnings-climb-c392663b",
-"pub": "2026-12-03T18:10:00+00:00",
-"src": "WSJ",
-"kind": "market",
-"seen": "2026-12-04T01:39:26+00:00"
-},
-{
-"id": "c8aaa6ef0eb5",
-"t": "",
-"title": "Tesla Inc (TSLA.O) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1NVlA5X1VtZkpsMHdqSUN2bm1IWm1lcmFLVjZqaWFMOEd1X2FpRVoxQ05WOUc2VWV0QVZONE5aazJuLWZSTHNNcHlDSHJKcnhtS3dmaUZhU2tGY29JNWc?oc=5",
-"pub": "2026-12-03T18:09:43+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-03T19:33:10+00:00"
-},
-{
-"id": "1bdbe19183c9",
-"t": "",
-"title": "US Sen. Tillis calls up a request to subpoena US Commerce Secretary Lutnick.",
-"url": "https://www.financialjuice.com/News/9878697/US-Sen-Tillis-calls-up-a-request-to-subpoena-US-Commerce-Secretary-Lutnick.aspx?xy=rss",
-"pub": "2026-12-03T18:08:34+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-03T19:33:10+00:00"
-},
-{
-"id": "52368fe89320",
-"t": "",
-"title": "EXCLUSIVE: Copper smelters encouraged to deal directly with miners at rare meeting - Reuters",
-"url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOckNNdVo4eXZmdERPUUhSNGZBV01DRTFjQk03cG1KRUx6R1hKMy1MMm5Fbm5wQ0lvT1JoTDVmcDU2TTJzTVV0VHFqdi15Rlpsel9jbVlDdTEzSVhPVnNBejE0ZUU0R0pLaXlXeXJzdnRsMkxESnZrOGl4Y0hHQ0dUemRLbndpUTh3UExwTVk4bUI5WXJVZ0Z4ZTk1NDNtemlHZlJqME90SVJBMzVYT21vSHdoY1VSNHctY1dvZFJ3?oc=5",
-"pub": "2026-12-03T18:07:11+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-03T19:33:10+00:00"
-},
-{
-"id": "ebf099de2eab",
-"t": "",
-"title": "Nvidia's Huang: We're part of, supporting and doing probes on smuggling. $NVDA",
-"url": "https://www.financialjuice.com/News/9878695/Nvidias-Huang-Were-part-of-supporting-and-doing-probes-on-smuggling-NVDA.aspx?xy=rss",
-"pub": "2026-12-03T18:06:27+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-03T19:33:10+00:00"
-},
-{
-"id": "c884afa4208c",
-"t": "",
-"title": "Nvidia's Huang: We're in communications with the DOJ and SEC. $NVDA",
-"url": "https://www.financialjuice.com/News/9878694/Nvidias-Huang-Were-in-communications-with-the-DOJ-and-SEC-NVDA.aspx?xy=rss",
-"pub": "2026-12-03T18:04:00+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-03T19:33:10+00:00"
-},
-{
-"id": "8915aaa49b60",
-"t": "",
-"title": "Nvidia's Huang: Do not recall being questioned by DOJ, FBI or Homeland Security about chip smuggling.",
-"url": "https://www.financialjuice.com/News/9878691/Nvidias-Huang-Do-not-recall-being-questioned-by-DOJ-FBI-or-Homeland-Security-about-chip-smuggling.aspx?xy=rss",
-"pub": "2026-12-03T18:03:03+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-03T19:33:10+00:00"
-},
-{
-"id": "3c092128c43e",
-"t": "",
-"title": "Nvidia's CEO Huang: Alice thought the Nvidia China position needed enhancement.",
-"url": "https://www.financialjuice.com/News/9878688/Nvidias-CEO-Huang-Alice-thought-the-Nvidia-China-position-needed-enhancement.aspx?xy=rss",
-"pub": "2026-12-03T18:02:35+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-03T19:33:10+00:00"
-},
-{
-"id": "0811cc8689f2",
-"t": "",
-"title": "Nvidia's Huang: Last time I saw Alice Huang she had resigned from Megaspeed and was thinking about what else to do",
-"url": "https://www.financialjuice.com/News/9878675/Nvidias-Huang-Last-time-I-saw-Alice-Huang-she-had-resigned-from-Megaspeed-and-was-thinking-about-what-else-to-do.aspx?xy=rss",
-"pub": "2026-12-03T18:01:14+00:00",
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-12-03T19:33:10+00:00"
