@@ -1,5 +1,5 @@
 {
-"updated_kst": "2026-12-04 18:14",
+"updated_kst": "2026-12-04 18:15",
 "rot": 106,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
@@ -10,7 +10,7 @@
 "CNBC": "63건",
 "Bloomberg": "40건",
 "WSJ": "61건",
-"Reuters": "100건",
+"Reuters": "실패 HTTPError",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
@@ -24,7 +24,7 @@
 "pub": "2026-12-04T09:04:32+00:00",
 "src": "Yahoo Finance",
 "kind": "news",
-"seen": "2026-12-04T09:14:04+00:00"
+"seen": "2026-12-04T09:15:07+00:00"
 },
 {
 "id": "4ed84f2ceb6c",
@@ -35,7 +35,7 @@
 "src": "PR Newswire",
 "kind": "news",
 "orig": true,
-"seen": "2026-12-04T09:14:04+00:00"
+"seen": "2026-12-04T09:15:07+00:00"
 },
 {
 "id": "b90951367a0a",
@@ -45,7 +45,7 @@
 "pub": "2026-12-04T08:58:02+00:00",
 "src": "Yahoo Finance",
 "kind": "news",
-"seen": "2026-12-04T09:14:04+00:00"
+"seen": "2026-12-04T09:15:07+00:00"
 },
 {
 "id": "75dc4b5c121d",
@@ -55,7 +55,7 @@
 "pub": "2026-12-04T08:50:02+00:00",
 "src": "Yahoo Finance",
 "kind": "news",
-"seen": "2026-12-04T09:14:04+00:00"
+"seen": "2026-12-04T09:15:07+00:00"
 },
 {
 "id": "d6c383bed4bb",
@@ -65,7 +65,7 @@
 "pub": "2026-12-04T08:48:59+00:00",
 "src": "Yahoo Finance",
 "kind": "news",
-"seen": "2026-12-04T09:14:04+00:00"
+"seen": "2026-12-04T09:15:07+00:00"
 },
 {
 "id": "ec4d6c535b9b",
@@ -75,7 +75,7 @@
 "pub": "2026-12-04T08:40:44+00:00",
 "src": "Yahoo Finance",
 "kind": "news",
-"seen": "2026-12-04T09:14:04+00:00"
+"seen": "2026-12-04T09:15:07+00:00"
 },
 {
 "id": "30e9e5e0286c",
@@ -185,7 +185,7 @@
 "pub": "2026-12-04T07:55:00+00:00",
 "src": "Yahoo Finance",
 "kind": "news",
-"seen": "2026-12-04T09:14:04+00:00"
+"seen": "2026-12-04T09:15:07+00:00"
 },
 {
 "id": "4507a2b3b998",
@@ -225,7 +225,7 @@
 "pub": "2026-12-04T07:46:00+00:00",
 "src": "Yahoo Finance",
 "kind": "news",
-"seen": "2026-12-04T09:14:04+00:00"
+"seen": "2026-12-04T09:15:07+00:00"
 },
 {
 "id": "b7bdd1774317",
@@ -235,7 +235,7 @@
 "pub": "2026-12-04T07:41:24+00:00",
 "src": "Yahoo Finance",
 "kind": "news",
-"seen": "2026-12-04T09:14:04+00:00"
+"seen": "2026-12-04T09:15:07+00:00"
 },
 {
 "id": "e599e056cacf",
@@ -255,7 +255,7 @@
 "pub": "2026-12-04T07:38:00+00:00",
 "src": "Yahoo Finance",
 "kind": "news",
-"seen": "2026-12-04T09:14:04+00:00"
+"seen": "2026-12-04T09:15:07+00:00"
 },
 {
 "id": "018132521c75",
@@ -315,7 +315,7 @@
 "pub": "2026-12-04T07:15:53+00:00",
 "src": "Yahoo Finance",
 "kind": "news",
-"seen": "2026-12-04T09:14:04+00:00"
+"seen": "2026-12-04T09:15:07+00:00"
 },
 {
 "id": "ec66e0a720d0",
@@ -345,7 +345,7 @@
 "pub": "2026-12-04T07:13:00+00:00",
 "src": "Yahoo Finance",
 "kind": "news",
-"seen": "2026-12-04T09:14:04+00:00"
+"seen": "2026-12-04T09:15:07+00:00"
 },
 {
 "id": "a1ac91093592",
@@ -415,7 +415,7 @@
 "pub": "2026-12-04T06:50:02+00:00",
 "src": "Yahoo Finance",
 "kind": "news",
-"seen": "2026-12-04T09:14:04+00:00"
+"seen": "2026-12-04T09:15:07+00:00"
 },
 {
 "id": "8fc5d0aff984",
@@ -425,7 +425,7 @@
 "pub": "2026-12-04T06:26:00+00:00",
 "src": "Yahoo Finance",
 "kind": "news",
-"seen": "2026-12-04T09:14:04+00:00"
+"seen": "2026-12-04T09:15:07+00:00"
 },
 {
 "id": "6d9eea59de49",
@@ -8030,7 +8030,7 @@
 "pub": "2026-12-04T09:08:04+00:00",
 "src": "FinancialJuice",
 "kind": "market",
-"seen": "2026-12-04T09:14:04+00:00"
+"seen": "2026-12-04T09:15:07+00:00"
 },
 {
 "id": "e62378155f32",
@@ -8040,7 +8040,7 @@
 "pub": "2026-12-04T09:00:26+00:00",
 "src": "Bloomberg",
 "kind": "market",
-"seen": "2026-12-04T09:14:04+00:00"
+"seen": "2026-12-04T09:15:07+00:00"
 },
 {
 "id": "7918404b8cbc",
@@ -8050,7 +8050,7 @@
 "pub": "2026-12-04T09:00:00+00:00",
 "src": "Bloomberg",
 "kind": "market",
-"seen": "2026-12-04T09:14:04+00:00"
+"seen": "2026-12-04T09:15:07+00:00"
 },
 {
 "id": "f68f44e7db65",
@@ -8060,7 +8060,7 @@
 "pub": "2026-12-04T08:58:39+00:00",
 "src": "FinancialJuice",
 "kind": "market",
-"seen": "2026-12-04T09:14:04+00:00"
+"seen": "2026-12-04T09:15:07+00:00"
 },
 {
 "id": "632e845d4962",
@@ -8070,7 +8070,7 @@
 "pub": "2026-12-04T08:34:19+00:00",
 "src": "Bloomberg",
 "kind": "market",
-"seen": "2026-12-04T09:14:04+00:00"
+"seen": "2026-12-04T09:15:07+00:00"
 },
 {
 "id": "badefe214e63",
@@ -8681,16 +8681,6 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-12-04T08:43:52+00:00"
-},
-{
-"id": "ea38442548d4",
-"t": "",
-"title": "HAIDEy.BCU - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOMVFheEtzMU1XS1FNX1JyOVFJMXhJNi1jcnpGZzFaeU9rd0FNdjVaWlE2Qi1Ya090dUJCNmUtYUR5STBhZDR3WHJHRXdoMVFYNlU4bHdSUmtWWDZieEw4QndNbGpFWk1VNHA4TUlFeHdVbkRtNThWTjNodmFZMktCMA?oc=5",
-"pub": "2026-12-04T05:08:48+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T09:14:04+00:00"
 },
 {
 "id": "da9b4c41d391",
@@ -9483,16 +9473,6 @@
 "seen": "2026-12-04T04:50:56+00:00"
 },
 {
-"id": "e44fcd1e0e96",
-"t": "",
-"title": "600822ta.SH - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOWHZUNWJ6OFV2MEU4eS1RWmN3UUZualB1ZmFDNWtMdDdHNWc1SVdhak82TGVFcGk1UTVrNnp4REdOcEpuSmxBV3pod2pXMlgxOE9MVm9xQlAyN1hwRGFDalhsR21ERG9Ja2lCX3pXeUNsTGZIOE9Kc01JaThaSGRZS3ExTW1LbTNT?oc=5",
-"pub": "2026-12-04T04:38:21+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T09:14:04+00:00"
-},
-{
 "id": "c0bb6f45d5ad",
 "t": "",
 "title": "RBI chief: high-frequency indicators point to broadly resilient economic activity",
@@ -9941,16 +9921,6 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-12-04T08:34:27+00:00"
-},
-{
-"id": "2a376bc1504e",
-"t": "",
-"title": "7031.JNU - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQSGZWRU0wdkVMR1c2Z1lLa3BfVkN4M1pFTUJSdkl2MmxsbGhBRkJwUWwyWm04WGctVDhOclMtX2lvdlFReFZBTWNfeUJ5WWpHSmNvcTJ5QjE4anJYbzE3NXBmMkpVOEZjQXB0eGQzSXZsMnZhQ1NBaHdFZkJ2WllmQU42NA?oc=5",
-"pub": "2026-12-04T04:12:55+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T09:14:04+00:00"
 },
 {
 "id": "4542c1ef662a",
@@ -11021,6 +10991,36 @@
 "src": "CNBC",
 "kind": "market",
 "seen": "2026-12-03T21:37:48+00:00"
+},
+{
+"id": "7f7f9fce88f1",
+"t": "",
+"title": "Tesla Chair: Musk and Co will not address questions on SpaceX merger talks at annual meeting. $TSLA $SPCX",
+"url": "https://www.financialjuice.com/News/9878892/Tesla-Chair-Musk-and-Co-will-not-address-questions-on-SpaceX-merger-talks-at-annual-meeting-TSLA-SPCX.aspx?xy=rss",
+"pub": "2026-12-03T21:08:46+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-03T21:37:48+00:00"
+},
+{
+"id": "6024e4e9c46a",
+"t": "",
+"title": "Tesla's 2026 annual shareholder meeting begins. $TSLA",
+"url": "https://www.financialjuice.com/News/9878889/Teslas-2026-annual-shareholder-meeting-begins-TSLA.aspx?xy=rss",
+"pub": "2026-12-03T21:02:36+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-03T21:37:48+00:00"
+},
+{
+"id": "cc9ab76cc597",
+"t": "",
+"title": "Natural Gas Gains 3% After Storage Report",
+"url": "https://www.wsj.com/finance/commodities-futures/natural-gas-lower-on-mild-december-weather-outlook-dcd12bc4",
+"pub": "2026-12-03T21:02:00+00:00",
+"src": "WSJ",
+"kind": "market",
+"seen": "2026-12-04T05:51:56+00:00"
 }
 ]
 }
