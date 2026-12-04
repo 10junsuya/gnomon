@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""새 화면 미리 보기(aleph.html)를 만들어요.
+
+aleph/template.html 에 데이터를 넣어 파일 하나로 만들어요. 지금 앱(index.html)은 건드리지 않아요.
+- 회사 정보: data/companies.json
+- 분기 실적: data/quarterly.json
+- 제품 그림(ART)과 회사 한글 이름: index.html 에서 그대로 읽어 와요 (복사만 하고 고치지 않아요)
+
+쓰는 법: python3 scripts/build_aleph.py
+"""
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def read(*p):
+    with open(os.path.join(ROOT, *p), encoding="utf-8") as f:
+        return f.read()
+
+
+def js_object(src, start):
+    """src[start] 의 '{' 부터 짝이 맞는 '}' 까지 잘라요. 문자열 안의 괄호는 세지 않아요."""
+    depth, i, quote = 0, start, None
+    while i < len(src):
+        c = src[i]
+        if quote:
+            if c == "\\":
+                i += 1
+            elif c == quote:
+                quote = None
+        elif c in "\"'`":
+            quote = c
+        elif c == "{":
+            depth += 1
+        elif c == "}":
+            depth -= 1
+            if depth == 0:
+                return src[start:i + 1]
+        i += 1
+    raise ValueError("괄호 짝이 안 맞아요")
+
+
+def embed(obj):
+    """<script type=application/json> 안에 넣어도 안전하게."""
+    return json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+
+def main():
+    app = read("index.html")
+    m = re.search(r"const ART\s*=\s*\{", app)
+    if not m:
+        print("index.html 에서 제품 그림(ART)을 못 찾았어요.")
+        return 1
+    art = js_object(app, m.end() - 1)
+    if "</script" in art.lower():
+        print("제품 그림 안에 </script 가 있어서 멈춰요.")
+        return 1
+
+    data = json.loads(read("data", "companies.json"))
+    tickers = set(data["co"])
+    # 한글 이름: index.html 의  NVDA:["엔비디아", 가격, 등락]  꼴에서 이름만
+    names = {}
+    for t, n in re.findall(r'(?<![A-Za-z0-9_"])([A-Z][A-Z0-9]{0,5}):\["([^"\\]{1,40})",', app):
+        if t in tickers:
+            names.setdefault(t, n)
+    slim = {k: data[k] for k in ("co", "products", "px", "chain", "news")}
+    quarterly = json.loads(read("data", "quarterly.json"))
+
+    html = read("aleph", "template.html")
+    for key, val in (("__DATA__", embed(slim)), ("__QUARTERLY__", embed(quarterly)), ("__NAMES__", embed(names)), ("__ART__", art)):
+        if html.count(key) != 1:
+            print("틀 파일에 %s 자리가 하나가 아니에요." % key)
+            return 1
+        html = html.replace(key, val)
+    out = os.path.join(ROOT, "aleph.html")
+    with open(out, "w", encoding="utf-8") as f:
+        f.write(html)
+    print("aleph.html %.0f KB · 회사 %d곳 · 한글 이름 %d곳 · 실적 %d곳" % (
+        len(html.encode("utf-8")) / 1024, len(tickers), len(names), len(quarterly.get("co", {}))))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

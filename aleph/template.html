@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>노몬 · 새 화면 (미리 보기)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#15171A; --muted:#5A5E65; --soft:#6B6F76; --line:#E4E5E7; --line2:#ECEDEF; --bg:#FFFFFF; --wash:#F6F6F7;
+  --side:#17191D; --side2:#202328; --side3:#33363C; --sidetx:#C9CBD0; --pt:#9A7B3C; --rk:#F3F1EC; --rks:#B9B4A8;
+  --sans:'IBM Plex Sans KR',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif; --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{margin:0; height:100%}
+body{font-family:var(--sans); font-size:14px; line-height:1.6; color:var(--ink); background:var(--bg); -webkit-font-smoothing:antialiased}
+button,input{font:inherit; color:inherit}
+a{color:inherit}
+.app{display:grid; grid-template-columns:248px minmax(0,1fr); min-height:100%}
+
+/* 왼쪽 메뉴 */
+.side{background:var(--side); color:var(--sidetx); display:flex; flex-direction:column; position:sticky; top:0; height:100vh; min-width:0}
+.brand{padding:20px 18px 14px; display:flex; align-items:baseline; gap:8px; text-decoration:none}
+.brand b{color:#fff; font-size:17px; font-weight:600; letter-spacing:.01em}
+.brand span{font-family:var(--mono); font-size:10px; color:#8A8E96; border:1px solid var(--side3); border-radius:3px; padding:1px 5px}
+.find{margin:0 12px 10px; position:relative}
+.find input{width:100%; background:var(--side2); border:1px solid var(--side3); border-radius:6px; padding:8px 10px; color:#fff; outline:none}
+.find input::placeholder{color:#7D8188}
+.find input:focus{border-color:#6B6F76}
+.grp{padding:12px 18px 4px; font-size:11px; color:#7D8188; letter-spacing:.04em}
+.nav{display:flex; flex-direction:column; padding:0 8px}
+.nav a,.nav span.off{display:flex; justify-content:space-between; align-items:center; padding:7px 10px; border-radius:6px; text-decoration:none; color:var(--sidetx)}
+.nav a:hover{background:var(--side2)}
+.nav a.on{background:var(--side2); color:#fff}
+.nav span.off{color:#70747B; cursor:default}
+.nav small{font-family:var(--mono); font-size:10px; color:#7D8188}
+.list{flex:1; overflow:auto; padding:0 8px 12px; min-height:0}
+.list a{display:flex; gap:8px; align-items:baseline; padding:5px 10px; border-radius:6px; text-decoration:none; color:var(--sidetx); white-space:nowrap; overflow:hidden}
+.list a:hover{background:var(--side2)}
+.list a.on{background:var(--side2); color:#fff}
+.list a i{font-style:normal; font-family:var(--mono); font-size:11px; color:#7D8188; flex:none; width:44px}
+.list a em{font-style:normal; overflow:hidden; text-overflow:ellipsis}
+.list .cat{padding:10px 10px 2px; font-size:11px; color:#7D8188}
+.foot{padding:10px 18px 14px; border-top:1px solid var(--side2); font-size:11px; color:#7D8188; line-height:1.5}
+
+/* 본문 */
+main{min-width:0; padding:28px 40px 80px; max-width:1040px}
+.crumb{font-size:12px; color:var(--muted); margin-bottom:10px}
+.crumb a{text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+h1{margin:0; font-size:26px; font-weight:600; letter-spacing:-.01em; line-height:1.25}
+.sub{display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; margin-top:4px; color:var(--muted)}
+.sub .tk{font-family:var(--mono); font-size:12px; color:var(--ink); border:1px solid var(--line); border-radius:4px; padding:0 6px}
+.one{margin:14px 0 0; font-size:16px; max-width:720px}
+.tabs{display:flex; gap:2px; flex-wrap:wrap; border-bottom:1px solid var(--ink); margin:22px 0 0; position:sticky; top:0; background:var(--bg); z-index:2; padding-top:8px}
+.tabs a{padding:8px 14px; text-decoration:none; border-radius:5px 5px 0 0}
+.tabs a:hover{background:var(--wash)}
+.tabs a small{font-family:var(--mono); font-size:11px; color:var(--soft); margin-left:2px}
+.sec{display:grid; grid-template-columns:132px minmax(0,1fr); gap:20px; padding:22px 0; border-bottom:1px solid var(--line); scroll-margin-top:52px}
+.sec>h2{margin:0; font-size:12px; font-weight:500; color:var(--muted); padding-top:2px}
+.sec ul{margin:0; padding-left:18px}
+.sec li{margin:3px 0}
+.note{font-size:12px; color:var(--soft); line-height:1.6}
+.empty{color:var(--soft)}
+
+/* 제품 */
+.gen{margin:0 0 16px; padding:12px 14px; background:var(--wash); border-radius:6px}
+.gen b{font-weight:600; font-size:13px}
+.gen ol{list-style:none; display:flex; flex-wrap:wrap; gap:6px 4px; margin:8px 0 6px; padding:0}
+.gen li{display:flex; flex-direction:column; padding:4px 10px; border:1px solid var(--line); border-radius:5px; background:#fff; margin:0; font-size:13px}
+.gen li small{font-family:var(--mono); font-size:11px; color:var(--soft)}
+.gen li.now{border-color:var(--ink); font-weight:600}
+.gen li.plan{border-style:dashed; color:var(--muted)}
+.pcat{margin:0 0 18px}
+.pcat>h3{margin:0 0 8px; font-size:13px; font-weight:600}
+.pgrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:10px}
+.prod{border:1px solid var(--line); border-radius:8px; background:#fff; text-align:left; padding:0; cursor:pointer; display:flex; flex-direction:column; min-width:0}
+.prod:hover{border-color:#B9BBC0}
+.prod.open{grid-column:1/-1; cursor:default; border-color:var(--ink)}
+.prod .top{display:grid; grid-template-columns:96px minmax(0,1fr); gap:12px; padding:12px; align-items:center}
+.prod .pic{color:var(--ink); background:var(--wash); border-radius:6px; padding:6px}
+.prod .nm{font-weight:600; line-height:1.35}
+.prod .en{font-family:var(--mono); font-size:11px; color:var(--soft)}
+.prod .tg{display:inline-block; margin-top:4px; font-size:11px; border:1px solid var(--line); border-radius:3px; padding:0 6px; color:var(--muted)}
+.prod .o{font-size:13px; color:var(--muted); margin-top:4px}
+.prod .more{display:none; padding:0 12px 14px; border-top:1px solid var(--line2); margin-top:2px}
+.prod.open .more{display:block}
+.prod.open .top{grid-template-columns:180px minmax(0,1fr)}
+.kv{display:grid; grid-template-columns:max-content minmax(0,1fr); gap:4px 16px; margin:12px 0 0; font-size:13px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0}
+.sub2{margin:12px 0 0; font-size:13px}
+.sub2 b{font-weight:600}
+.sub2 table{border-collapse:collapse; margin-top:4px}
+.sub2 td{padding:2px 16px 2px 0; vertical-align:top}
+.sub2 td:last-child{color:var(--muted)}
+.close{float:right; border:0; background:none; cursor:pointer; color:var(--muted); padding:8px 0 0}
+.art{width:100%; height:auto; display:block; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round}
+.art .a{stroke:var(--pt)} .art .f{fill:currentColor; stroke:none} .art .af{fill:var(--pt); stroke:none} .art .t{stroke-width:.9}
+.art .k{fill:var(--rk); stroke-width:1} .art .s{stroke:var(--rks); stroke-width:.8}
+
+/* 실적 */
+.bar{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px}
+.bar b{font-weight:600}
+.seg{display:flex; border:1px solid #D5D7DA; border-radius:5px; overflow:hidden; margin-left:auto}
+.seg button{border:0; background:#fff; padding:5px 12px; font-size:12px; cursor:pointer}
+.seg button.on{background:var(--ink); color:#fff}
+.tw{overflow-x:auto}
+table.q{width:100%; border-collapse:collapse; font-size:13px; min-width:520px}
+table.q th{font-family:var(--mono); font-size:11px; font-weight:500; color:var(--muted); text-align:right; padding:0 10px 8px 0; border-bottom:1px solid var(--line); white-space:nowrap}
+table.q th:first-child,table.q th:nth-child(2){text-align:left}
+table.q td{padding:6px 10px 6px 0; border-bottom:1px solid var(--line2); text-align:right; font-family:var(--mono); white-space:nowrap}
+table.q td:first-child{text-align:left; font-size:12px}
+table.q td:nth-child(2){width:34%; min-width:120px}
+table.q td:last-child,table.q th:last-child{padding-right:0}
+.b{height:10px; background:var(--ink); border-radius:2px; min-width:1px}
+.c{color:var(--soft)}
+.neg{color:#8A2B1E}
+
+/* 거래 상대 · 소식 */
+.cols{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px}
+.cols h3{margin:0 0 6px; font-size:12px; font-weight:500; color:var(--muted)}
+.rel{display:flex; flex-direction:column; gap:6px}
+.rel a,.rel div{display:flex; justify-content:space-between; gap:12px; border:1px solid var(--line); border-radius:6px; padding:8px 12px; text-decoration:none}
+.rel a:hover{border-color:var(--ink)}
+.rel span{color:var(--muted); font-size:13px; text-align:right}
+.news{display:flex; flex-direction:column}
+.news>div{display:grid; grid-template-columns:86px minmax(0,1fr); gap:12px; padding:9px 0; border-bottom:1px solid var(--line2)}
+.news time{font-family:var(--mono); font-size:12px; color:var(--muted)}
+.news .k{font-size:11px; border:1px solid var(--line); border-radius:3px; padding:0 5px; color:var(--muted); margin-right:6px}
+.news .src{font-size:12px; color:var(--soft)}
+
+/* 목록 화면 */
+.home h1{margin-bottom:6px}
+.cg{margin-top:26px}
+.cg h2{font-size:12px; font-weight:500; color:var(--muted); margin:0 0 8px}
+.cgrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:8px}
+.cgrid a{border:1px solid var(--line); border-radius:6px; padding:9px 12px; text-decoration:none; display:block}
+.cgrid a:hover{border-color:var(--ink)}
+.cgrid b{font-weight:600}
+.cgrid i{font-style:normal; font-family:var(--mono); font-size:11px; color:var(--soft); margin-left:6px}
+.cgrid span{display:block; font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+
+@media (max-width:820px){
+  .app{grid-template-columns:1fr}
+  .side{position:static; height:auto}
+  .list{display:none}
+  .side.searching .list{display:block; max-height:50vh}
+  .foot{display:none}
+  main{padding:20px 18px 60px}
+  .sec{grid-template-columns:1fr; gap:8px}
+  .prod.open .top{grid-template-columns:110px minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side">
+    <a class="brand" href="#/"><b>노몬</b><span>미리 보기</span></a>
+    <div class="find"><input id="q" type="search" placeholder="회사 이름이나 기호로 찾기" aria-label="회사 찾기" autocomplete="off"></div>
+    <div class="grp">ALEPH</div>
+    <nav class="nav">
+      <a href="#/" id="nav-co">회사 <small id="n-co"></small></a>
+      <span class="off">산업 지도 <small>준비 중</small></span>
+      <span class="off">Pro workspace <small>준비 중</small></span>
+    </nav>
+    <div class="grp">회사 목록</div>
+    <div class="list" id="list"></div>
+    <div class="foot">정보를 보여 주는 화면이에요. 사라거나 팔라는 뜻이 아니에요.<br><span id="asof"></span></div>
+  </aside>
+  <main id="main"></main>
+</div>
+
+<script type="application/json" id="d-co">__DATA__</script>
+<script type="application/json" id="d-q">__QUARTERLY__</script>
+<script type="application/json" id="d-names">__NAMES__</script>
+<script>
+const ART = __ART__;
+const D = JSON.parse(document.getElementById("d-co").textContent);
+const Q = JSON.parse(document.getElementById("d-q").textContent);
+const NAMES = JSON.parse(document.getElementById("d-names").textContent);
+const SKIP_CAT = "다른 ETF";  // 회사가 아니라서 목록에서 빼요
+
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl = (u) => (typeof u === "string" && /^https:\/\//.test(u) ? u : "");
+const artSvg = (k) => `<svg class="art" viewBox="0 0 120 80" aria-hidden="true">${ART[k] || ART.chip || ""}</svg>`;
+const nameOf = (t) => (D.co[t] && D.co[t].ko) || NAMES[t] || (Q.co[t] && Q.co[t].name) || t;
+const TICKS = Object.keys(D.co).filter((t) => D.co[t].cat !== SKIP_CAT);
+
+/* 숫자 적는 법: 1억 단위. 통화는 공시에 적힌 그대로 */
+const CUR = {USD:"달러", CAD:"캐나다달러", EUR:"유로", JPY:"엔", TWD:"대만달러", CNY:"위안", KRW:"원"};
+function eok(v){
+  if(v == null) return "—";
+  const x = v / 1e8, a = Math.abs(x);
+  const s = a >= 100 ? Math.round(a).toLocaleString("ko-KR") : a >= 1 ? a.toFixed(1) : a.toFixed(2);
+  return (x < 0 ? "−" : "") + s;
+}
+const qLabel = (k) => `${k.slice(0,4)} ${k.slice(5)}분기`;
+
+/* 왼쪽 목록 */
+function drawList(filter){
+  const f = (filter || "").trim().toLowerCase();
+  const by = {};
+  for(const t of TICKS){
+    const n = nameOf(t);
+    if(f && !(t.toLowerCase().includes(f) || n.toLowerCase().includes(f) || (D.co[t].tag||"").toLowerCase().includes(f))) continue;
+    (by[D.co[t].cat] = by[D.co[t].cat] || []).push(t);
+  }
+  const cur = route().t;
+  const cats = Object.keys(by).sort((a,b) => by[b].length - by[a].length || a.localeCompare(b,"ko"));
+  document.getElementById("list").innerHTML = cats.length ? cats.map((c) =>
+    `<div class="cat">${esc(c)}</div>` + by[c].map((t) => `<a href="#/co/${esc(t)}" class="${t===cur?"on":""}"><i>${esc(t)}</i><em>${esc(nameOf(t))}</em></a>`).join("")
+  ).join("") : `<div class="cat">찾는 회사가 없어요</div>`;
+}
+
+/* 화면 */
+function route(){
+  const m = /^#\/co\/([A-Za-z0-9.\-]+)/.exec(location.hash);
+  return {t: m && D.co[m[1].toUpperCase()] ? m[1].toUpperCase() : null};
+}
+
+function home(){
+  const by = {};
+  for(const t of TICKS) (by[D.co[t].cat] = by[D.co[t].cat] || []).push(t);
+  const cats = Object.keys(by).sort((a,b) => by[b].length - by[a].length || a.localeCompare(b,"ko"));
+  return `<div class="home"><h1>회사</h1>
+    <div class="sub">${TICKS.length}곳 · 분야를 고르거나 왼쪽에서 이름으로 찾아요</div>
+    ${cats.map((c) => `<section class="cg"><h2>${esc(c)} · ${by[c].length}</h2><div class="cgrid">${by[c].map((t) =>
+      `<a href="#/co/${esc(t)}"><b>${esc(nameOf(t))}</b><i>${esc(t)}</i><span>${esc(D.co[t].tag||"")}</span></a>`).join("")}</div></section>`).join("")}</div>`;
+}
+
+function genHtml(g){
+  if(!g || !Array.isArray(g.steps)) return "";
+  return `<div class="gen"><b>${esc(g.title||"세대 흐름")}</b><ol>${g.steps.map((s) =>
+    `<li class="${s[2]==="now"?"now":s[2]==="plan"?"plan":""}">${esc(s[0])}<small>${esc(s[1])}${s[2]==="now"?" · 지금":s[2]==="plan"?" · 예정":""}</small></li>`).join("")}</ol>${g.note?`<div class="note">${esc(g.note)}</div>`:""}</div>`;
+}
+
+function productsHtml(t){
+  const P = D.products[t];
+  if(!P) return `<div class="empty">아직 정리한 제품 정보가 없어요.</div>`;
+  const px = D.px[t] || {};
+  let i = 0;
+  const cats = P.cats.map((c) => `<div class="pcat"><h3>${esc(c.k)}</h3><div class="pgrid">${c.items.map((it) => {
+    const detail = px[it.name] || {};
+    const subs = Object.keys(detail).map((k) => {
+      const d = detail[k] || {};
+      return `<div class="sub2"><b>${esc(k)}</b>${d.v?` · ${esc(d.v)}`:""}${Array.isArray(d.list)?`<table>${d.list.map((r) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1]||"")}</td></tr>`).join("")}</table>`:""}${d.note?`<div class="note">${esc(d.note)}</div>`:""}</div>`;
+    }).join("");
+    return `<div class="prod" role="button" tabindex="0" data-p="${i++}" aria-expanded="false">
+      <div class="top"><div class="pic">${artSvg(it.art)}</div><div><div class="nm">${esc(it.name)}</div><div class="en">${esc(it.en||"")}</div>${it.tag?`<span class="tg">${esc(it.tag)}</span>`:""}<div class="o">${esc(it.one||"")}</div></div></div>
+      <div class="more"><button class="close" type="button">접기</button>
+        ${Array.isArray(it.specs)&&it.specs.length?`<dl class="kv">${it.specs.map((s) => `<dt>${esc(s[0])}</dt><dd>${esc(s[1])}</dd>`).join("")}</dl>`:""}
+        ${it.body?`<p style="margin:12px 0 0; max-width:680px">${esc(it.body)}</p>`:""}
+        ${it.gen?`<div style="margin-top:12px">${genHtml(it.gen)}</div>`:""}${subs}</div></div>`;
+  }).join("")}</div></div>`).join("");
+  const src = (P.src||[]).filter((s) => safeUrl(s[1])).map((s) => `<a href="${esc(s[1])}" target="_blank" rel="noopener noreferrer">${esc(s[0])}</a>`).join(" · ");
+  return genHtml(P.gen) + cats + `<div class="note">그림은 이해를 돕는 그림이에요 (실제 모습이 아니에요).${P.asof?` ${esc(P.asof)} 기준.`:""}${src?` 출처: ${src}`:""}</div>`;
+}
+
+let RANGE = 12;
+function earnHtml(t){
+  const E = Q.co[t];
+  if(!E || !E.q.length){
+    const why = (Q.miss||{})[t];
+    return `<div class="empty">분기 실적 숫자가 아직 없어요.${why?` (${esc(why)})`:""}</div>`;
+  }
+  const all = E.q, rows = (RANGE ? all.slice(-RANGE) : all).slice().reverse();
+  const max = Math.max(1, ...rows.map((r) => r[1] || 0));
+  const cur = CUR[E.cur] || E.cur || "";
+  const hasCalc = rows.some((r) => r[4]);
+  const noOp = rows.every((r) => r[2] == null);
+  const body = rows.map((r) => {
+    const m = r[1] && r[2] != null ? (r[2] / r[1] * 100) : null;
+    const neg = (v) => v != null && v < 0 ? ' class="neg"' : "";
+    return `<tr><td>${qLabel(r[0])}${r[4]?' <span class="c">*</span>':""}</td><td>${r[1]>0?`<div class="b" style="width:${Math.max(.5, r[1]/max*100).toFixed(1)}%"></div>`:""}</td>
+      <td${neg(r[1])}>${eok(r[1])}</td><td${neg(r[2])}>${eok(r[2])}</td><td${neg(m)}>${m==null?"—":(m<0?"−":"")+Math.abs(m).toFixed(1)+"%"}</td><td${neg(r[3])}>${eok(r[3])}</td></tr>`;
+  }).join("");
+  const seg = [[4,"1년"],[12,"3년"],[0,`전체 (${all[0][0].slice(0,4)}~)`]].map((s) => `<button type="button" data-r="${s[0]}" class="${RANGE===s[0]?"on":""}">${s[1]}</button>`).join("");
+  return `<div class="bar"><b>분기별 매출과 이익</b><span class="note">${all.length}개 분기 · 단위 억 ${esc(cur)}</span><div class="seg" role="group" aria-label="기간">${seg}</div></div>
+    <div class="tw"><table class="q"><thead><tr><th>분기</th><th>매출</th><th>매출</th><th>영업이익</th><th>영업이익률</th><th>순이익</th></tr></thead><tbody>${body}</tbody></table></div>
+    <div class="note" style="margin-top:10px">공시값 · 미국 증권거래위원회(SEC)에 회사가 낸 숫자 그대로예요. 분기는 달력 기준이에요. 회계연도가 달력과 다른 회사는 가장 가까운 달력 분기에 맞췄어요.
+    ${hasCalc?"<br>* 표시는 회사가 그 분기만 따로 적지 않아서, 연간 숫자에서 나머지 세 분기를 빼서 구한 계산값이에요.":""}
+    ${noOp?"<br>— 영업이익: 이 회사는 공시에 영업이익을 따로 적지 않아요.":"<br>— 표시는 공시 데이터에 그 숫자가 없다는 뜻이에요."}</div>`;
+}
+
+function chainHtml(t){
+  const C = D.chain[t], co = D.co[t];
+  const row = (r) => {
+    const tk = r[1] && D.co[r[1]] && D.co[r[1]].cat !== SKIP_CAT ? r[1] : "";
+    const inner = `<b style="font-weight:500">${esc(r[0])}</b><span>${esc(r[2]||"")}</span>`;
+    return tk ? `<a href="#/co/${esc(tk)}">${inner}</a>` : `<div>${inner}</div>`;
+  };
+  let h = co.chain && co.chain.trim().length > 1 ? `<p style="margin:0 0 14px; max-width:720px">${esc(co.chain)}</p>` : "";
+  if(C){
+    const lab = Array.isArray(C.lab) && C.lab.length === 2 ? C.lab : ["이 회사에 공급하는 곳", "이 회사 것을 사 가는 곳"];
+    h += `<div class="cols"><div><h3>${esc(lab[0])}</h3><div class="rel">${(C.up||[]).map(row).join("") || '<div class="empty">정리한 곳이 없어요</div>'}</div></div>
+      <div><h3>${esc(lab[1])}</h3><div class="rel">${(C.down||[]).map(row).join("") || '<div class="empty">정리한 곳이 없어요</div>'}</div></div></div>
+      <div class="note" style="margin-top:10px">대표적인 상대만 적었어요. 거래 금액은 아직 넣지 않았어요.</div>`;
+  }
+  return h || `<div class="empty">아직 정리한 내용이 없어요.</div>`;
+}
+
+function newsHtml(t){
+  const N = D.news[t];
+  if(!N || !N.length) return `<div class="empty">최근에 정리한 소식이 없어요.</div>`;
+  return `<div class="news">${N.slice(0,8).map((n) => {
+    const src = (n.src||[]).filter((s) => safeUrl(s[1])).map((s) => `<a href="${esc(s[1])}" target="_blank" rel="noopener noreferrer">${esc(s[0])}</a>`).join(" · ");
+    return `<div><time>${esc(n.d)}</time><div><span class="k">${esc(n.kind||"")}</span>${esc(n.t)}<div class="src">${src}</div></div></div>`;
+  }).join("")}</div>`;
+}
+
+function company(t){
+  const co = D.co[t], P = D.products[t];
+  const nProd = P ? P.cats.reduce((a,c) => a + c.items.length, 0) : 0;
+  const nQ = Q.co[t] ? Q.co[t].q.length : 0;
+  const C = D.chain[t], nRel = C ? (C.up||[]).length + (C.down||[]).length : 0;
+  return `<div class="crumb"><a href="#/">회사</a> › ${esc(co.cat)}</div>
+    <h1>${esc(nameOf(t))}</h1>
+    <div class="sub"><span class="tk">${esc(t)}</span><span>${esc(co.tag||"")}</span></div>
+    <p class="one">${esc(co.one||"")}</p>
+    <nav class="tabs" aria-label="회사 페이지 안에서 이동">
+      <a href="#s-does" data-jump>개요</a><a href="#s-prod" data-jump>제품${nProd?` <small>${nProd}</small>`:""}</a>
+      <a href="#s-earn" data-jump>실적${nQ?` <small>${nQ}분기</small>`:""}</a><a href="#s-rel" data-jump>거래 상대${nRel?` <small>${nRel}</small>`:""}</a><a href="#s-news" data-jump>최근 일</a>
+    </nav>
+    <section class="sec" id="s-does"><h2>하는 일</h2><div><ul>${(co.does||[]).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>${co.money?`<p style="margin:12px 0 0"><span style="color:var(--muted)">돈은 어디서 버나 · </span>${esc(co.money)}</p>`:""}</div></section>
+    <section class="sec" id="s-prod"><h2>주요 제품</h2><div>${productsHtml(t)}</div></section>
+    <section class="sec" id="s-earn"><h2>실적</h2><div id="earn">${earnHtml(t)}</div></section>
+    <section class="sec" id="s-rel"><h2>업계에서의 위치</h2><div>${chainHtml(t)}</div></section>
+    <section class="sec" id="s-news" style="border-bottom:0"><h2>최근 일</h2><div>${newsHtml(t)}</div></section>`;
+}
+
+function render(){
+  const r = route(), main = document.getElementById("main");
+  main.innerHTML = r.t ? company(r.t) : home();
+  document.getElementById("nav-co").classList.toggle("on", !r.t);
+  document.title = (r.t ? nameOf(r.t) + " · " : "") + "노몬 (미리 보기)";
+  drawList(document.getElementById("q").value);
+  window.scrollTo(0, 0);
+}
+
+document.getElementById("main").addEventListener("click", (e) => {
+  const j = e.target.closest("[data-jump]");
+  if(j){ e.preventDefault(); const el = document.querySelector(j.getAttribute("href")); if(el) el.scrollIntoView({behavior:"smooth", block:"start"}); return; }
+  const seg = e.target.closest(".seg button");
+  if(seg){ RANGE = +seg.dataset.r; document.getElementById("earn").innerHTML = earnHtml(route().t); return; }
+  if(e.target.closest("a")) return;
+  const p = e.target.closest(".prod");
+  if(p){
+    const close = e.target.closest(".close");
+    if(p.classList.contains("open") && !close) return;
+    const open = !p.classList.contains("open");
+    p.classList.toggle("open", open); p.setAttribute("aria-expanded", open);
+  }
+});
+document.getElementById("main").addEventListener("keydown", (e) => {
+  if((e.key === "Enter" || e.key === " ") && e.target.classList.contains("prod") && !e.target.classList.contains("open")){ e.preventDefault(); e.target.click(); }
+});
+document.getElementById("q").addEventListener("input", (e) => {
+  document.getElementById("side").classList.toggle("searching", !!e.target.value);
+  drawList(e.target.value);
+});
+document.getElementById("list").addEventListener("click", (e) => {
+  if(e.target.closest("a")){ const q = document.getElementById("q"); q.value = ""; document.getElementById("side").classList.remove("searching"); }
+});
+window.addEventListener("hashchange", render);
+document.getElementById("n-co").textContent = TICKS.length;
+document.getElementById("asof").textContent = Q.asof ? "실적 숫자 받은 때 " + Q.asof.slice(0,10) : "";
+render();
+</script>
+</body>
+</html>
