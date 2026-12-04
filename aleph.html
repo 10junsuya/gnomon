@@ -6,14 +6,14 @@
 <title>노몬 · 새 화면 (미리 보기)</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{--ink:#15171A; --tx2:#3B3E44; --muted:#5A5E65; --soft:#6B6F76; --line:#E4E5E7; --line2:#ECEDEF; --btn:#D5D7DA;
+:root{--ink:#222; --tx2:#444; --muted:#666; --soft:#888; --line:#DADDE2; --line2:#E9EBEE; --btn:#C9CDD3; --link:#1B57C4; --up:#D22B2B; --down:#1F5FD0; --th:#F5F6F8;
   --side:#17191D; --side2:#202328; --side3:#33363C; --sidetx:#C4C7CC; --sidemu:#8A8E95; --pt:#9A7B3C; --gold:#7A5F26; --rk:#F3F1EC; --rks:#8A8E95;
   --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',sans-serif; --mono:var(--sans)}
 *{box-sizing:border-box}
 html,body{margin:0; min-height:100%}
 body{font-family:var(--sans); font-size:14px; line-height:1.6; font-variant-numeric:tabular-nums; letter-spacing:-.005em; color:var(--ink); background:#fff; -webkit-font-smoothing:antialiased}
 button,input{font:inherit; color:inherit}
-main a{color:#1D2B4F} main a:hover{color:#0E1630}
+main a{color:var(--link)} main a:hover{text-decoration:underline}
 .mono{font-family:var(--mono)}
 .app{display:flex; flex-wrap:wrap; min-height:100vh}
 
@@ -30,7 +30,7 @@ main a{color:#1D2B4F} main a:hover{color:#0E1630}
 .scope .m{height:3px; background:var(--side3); border-radius:2px}
 .scope .m i{display:block; height:3px; background:#E8E9EB; border-radius:2px}
 .find{display:flex; flex-direction:column; gap:6px; position:relative}
-.find input{background:var(--side2); border:1px solid var(--side3); border-radius:6px; padding:10px 12px; color:#fff; font-size:13px; outline:none; width:100%}
+.find input{background:var(--side2); border:1px solid var(--side3); border-radius:3px; padding:10px 12px; color:#fff; font-size:13px; outline:none; width:100%}
 .find input::placeholder{color:#7D8188}
 .find input:focus{border-color:#6B6F76}
 .list{display:none; flex-direction:column; max-height:260px; overflow:auto; border:1px solid var(--side3); border-radius:6px; background:var(--side2)}
@@ -40,49 +40,49 @@ main a{color:#1D2B4F} main a:hover{color:#0E1630}
 .list a i{font-style:normal; font-family:var(--mono); font-size:11px; color:var(--sidemu); flex:0 0 42px}
 .list a em{font-style:normal; overflow:hidden; text-overflow:ellipsis}
 .list div{padding:8px 10px; font-size:12px; color:var(--sidemu)}
-.sw{display:flex; background:var(--side2); border-radius:6px; padding:3px}
-.sw a{flex:1; text-align:center; border-radius:4px; color:var(--sidemu); font-size:13px; padding:8px 0; text-decoration:none}
+.sw{display:flex; background:var(--side2); border-radius:3px; padding:2px}
+.sw a{flex:1; text-align:center; border-radius:2px; color:var(--sidemu); font-size:13px; padding:8px 0; text-decoration:none}
 .sw a.on{background:#fff; color:var(--ink); font-weight:600}
 .nav{display:flex; flex-direction:column; gap:2px}
 .nav .lab{padding:0 8px 6px}
-.nav a{color:var(--sidetx); text-decoration:none; padding:9px 8px; border-radius:5px; display:flex; justify-content:space-between}
+.nav a{color:var(--sidetx); text-decoration:none; padding:8px 8px; border-radius:3px; display:flex; justify-content:space-between}
 .nav a:hover{background:#22252A}
 .nav a.on{color:#fff; background:#2A2D33; font-weight:600}
 .nav a span{font-family:var(--mono); color:var(--sidemu); font-weight:400}
 .bottom{margin-top:auto; display:flex; flex-direction:column; gap:2px; padding-top:24px}
-.bottom .pro{color:#fff; text-decoration:none; border:1px solid var(--side3); border-radius:6px; padding:11px 12px; font-weight:600; margin-bottom:10px; display:flex; justify-content:space-between}
+.bottom .pro{color:#fff; text-decoration:none; border:1px solid var(--side3); border-radius:3px; padding:11px 12px; font-weight:600; margin-bottom:10px; display:flex; justify-content:space-between}
 .bottom .pro:hover{border-color:#6B6F76}
 .bottom a.s{color:var(--sidetx); text-decoration:none; padding:8px}
 
 /* 본문 */
 main{flex:999 1 560px; min-width:0; display:flex; flex-direction:column}
-.page{max-width:920px; width:100%; padding:28px 40px 48px; display:flex; flex-direction:column; gap:28px}
+.page{max-width:960px; width:100%; padding:24px 40px 48px; display:flex; flex-direction:column; gap:32px}
 .crumb{font-size:13px; color:var(--muted); border-bottom:1px solid var(--line); padding-bottom:12px}
 .crumb a{color:inherit; text-decoration:none} .crumb a:hover{text-decoration:underline} .crumb b{font-weight:400; color:var(--ink)}
 .head{display:flex; flex-direction:column; gap:10px}
 .head .row{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
 h1{margin:0; font-size:30px; font-weight:700; letter-spacing:-.01em; line-height:1.25}
 .head .meta{font-size:13px; color:var(--muted)}
-.btn{border:1px solid var(--btn); background:#fff; border-radius:6px; padding:8px 14px; font-size:13px; cursor:pointer}
+.btn{border:1px solid var(--btn); background:#fff; border-radius:3px; padding:7px 12px; font-size:13px; cursor:pointer}
 .btn:hover{border-color:var(--ink)} .btn.on{background:var(--ink); color:#fff; border-color:var(--ink)}
 .head p{margin:0; font-size:17px; line-height:1.6; max-width:680px}
-.tabs{display:flex; gap:4px; flex-wrap:wrap; border-bottom:1px solid var(--ink)}
-.tabs a{padding:9px 14px; text-decoration:none; color:var(--ink); border-radius:5px 5px 0 0}
-.tabs a.on{color:#fff; background:var(--ink); font-weight:600}
-.tabs a span{font-family:var(--mono); font-size:11px; color:var(--soft)} .tabs a.on span{color:#C4C7CC}
+.tabs{display:flex; gap:22px; flex-wrap:wrap; border-bottom:1px solid var(--line)}
+.tabs a{padding:10px 0; text-decoration:none !important; color:var(--muted); font-size:15px; margin-bottom:-1px}
+.tabs a.on{color:var(--ink); font-weight:700; border-bottom:2px solid var(--ink)}
+.tabs a span{font-size:12px; color:var(--soft); font-weight:400}
 .cmp{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
-.cmp>span{font-size:12px; color:var(--muted)}
-.cmp a,.cmp button{border:1px solid var(--btn); background:#fff; border-radius:6px; padding:7px 12px; cursor:pointer; text-align:left; text-decoration:none; color:var(--ink)}
-.cmp a:hover{border-color:var(--ink); color:var(--ink)}
+.cmp>span{font-size:13px; color:var(--tx2); font-weight:600}
+.cmp a,.cmp button{border:0; background:none; padding:0; cursor:pointer; text-align:left; text-decoration:none; color:var(--link); font-size:14px}
+.cmp a:hover b,.cmp button:hover{text-decoration:underline}
 .cmp a b{font-weight:600} .cmp a span{font-size:12px; color:var(--muted)}
-.cmp button{border-style:dashed; border-color:var(--muted)}
-.cmp input{border:1px solid var(--ink); border-radius:6px; padding:7px 12px; width:220px; outline:none}
-.sec{display:grid; grid-template-columns:140px minmax(0,1fr); gap:20px; border-top:1px solid var(--line); padding-top:20px; scroll-margin-top:16px}
-.sec>h2{margin:0; font-size:12px; font-weight:500; color:var(--muted)}
+.cmp{gap:6px 18px !important; padding:10px 12px; background:var(--th); border:1px solid var(--line2)}
+.cmp input{border:1px solid var(--ink); border-radius:3px; padding:5px 10px; width:220px; outline:none; background:#fff}
+.sec{display:block; scroll-margin-top:16px}
+.sec>h2{margin:0 0 12px; font-size:19px; font-weight:700; color:var(--ink); padding-bottom:8px; border-bottom:2px solid var(--ink)}
 .sec>div{display:flex; flex-direction:column; min-width:0}
 .note{font-size:12px; color:var(--soft); line-height:1.6}
 .empty{color:var(--soft)}
-.does>div{display:grid; grid-template-columns:150px minmax(0,1fr); gap:14px; padding:10px 0; border-bottom:1px solid var(--line2)}
+.does>div{display:grid; grid-template-columns:190px minmax(0,1fr); gap:14px; padding:9px 0; border-bottom:1px solid var(--line2)}
 .does>div.one{grid-template-columns:1fr}
 .does b{font-weight:600} .does span{color:var(--tx2)}
 
@@ -90,25 +90,25 @@ h1{margin:0; font-size:30px; font-weight:700; letter-spacing:-.01em; line-height
 .gen{display:flex; flex-direction:column; gap:8px}
 .gen>b{font-weight:600}
 .gen ol{list-style:none; margin:0; padding:0 0 4px; display:flex; gap:6px; overflow-x:auto}
-.gen li{flex:0 0 auto; border:1px solid var(--line); border-radius:5px; padding:6px 10px; display:flex; flex-direction:column}
+.gen li{flex:0 0 auto; border:1px solid var(--line); border-radius:2px; padding:6px 10px; display:flex; flex-direction:column}
 .gen li b{font-weight:600; white-space:nowrap} .gen li small{font-family:var(--mono); font-size:11px; opacity:.8}
 .gen li.now{background:var(--ink); border-color:var(--ink); color:#fff}
 .gen li.plan{border:1px dashed var(--muted)}
-.pills{display:flex; gap:6px; flex-wrap:wrap}
-.pills button{border:1px solid var(--btn); background:#fff; border-radius:999px; padding:7px 14px; font-size:13px; cursor:pointer}
+.pills{display:flex; gap:0; flex-wrap:wrap}
+.pills button{border:1px solid var(--btn); background:#fff; border-radius:3px; padding:6px 12px; margin-right:-1px; font-size:13px; cursor:pointer}
 .pills button span{font-family:var(--mono); font-size:11px; opacity:.7}
 .pills button.on{border-color:var(--ink); background:var(--ink); color:#fff}
-.plist{display:flex; flex-direction:column; border-top:1px solid var(--ink)}
+.plist{display:flex; flex-direction:column; border-top:1px solid var(--line)}
 .prod{border-bottom:1px solid var(--line2)}
 .prod>button{width:100%; text-align:left; border:0; background:transparent; padding:14px 0; cursor:pointer; display:flex; gap:18px; align-items:center}
 .prod>button .art{width:96px; flex:0 0 96px}
 .prod .tx{flex:1; min-width:0; display:flex; flex-direction:column; gap:3px}
 .prod .nm{font-size:16px; font-weight:600} .prod .en{font-family:var(--mono); font-size:11px; color:var(--soft)}
 .prod .o{color:var(--tx2)}
-.prod .tg{font-family:var(--mono); font-size:11px; color:var(--gold); white-space:nowrap; align-self:flex-start; padding-top:4px}
+.prod .tg{font-size:12px; color:var(--muted); white-space:nowrap; align-self:flex-start; padding-top:4px}
 .prod .more{display:none; gap:24px; flex-wrap:wrap; padding:4px 0 20px; align-items:flex-start}
 .prod.open .more{display:flex}
-.prod .big{flex:0 0 240px; background:#FAFAF8; border:1px solid var(--line2); border-radius:6px; padding:16px; display:flex}
+.prod .big{flex:0 0 240px; background:#FAFAFA; border:1px solid var(--line2); border-radius:3px; padding:16px; display:flex}
 .prod .big .art{width:208px}
 .prod .dt{flex:1 1 280px; min-width:0; display:flex; flex-direction:column; gap:10px}
 .kv{display:flex; flex-direction:column; border-top:1px solid var(--line)}
@@ -123,7 +123,7 @@ h1{margin:0; font-size:30px; font-weight:700; letter-spacing:-.01em; line-height
 
 /* 업계에서의 위치 */
 .flow{display:flex; align-items:stretch; gap:10px; flex-wrap:wrap}
-.flow .bx{flex:1 1 170px; border:1px solid var(--line); border-radius:6px; padding:12px; display:flex; flex-direction:column; gap:6px}
+.flow .bx{flex:1 1 170px; border:1px solid var(--line); border-radius:3px; padding:12px; display:flex; flex-direction:column; gap:6px}
 .flow .bx.me{flex:1 1 130px; border:2px solid var(--ink)}
 .flow .bx>.mono{font-size:11px; color:var(--soft)}
 .flow .bx b{font-weight:600} .flow .bx i{font-style:normal; color:var(--muted)}
@@ -133,28 +133,28 @@ h1{margin:0; font-size:30px; font-weight:700; letter-spacing:-.01em; line-height
 /* 실적 */
 .bar{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
 .bar b{font-weight:600}
-.seg{display:flex; border:1px solid var(--btn); border-radius:5px; overflow:hidden; margin-left:auto}
+.seg{display:flex; border:1px solid var(--btn); border-radius:3px; overflow:hidden; margin-left:auto}
 .seg button{border:0; background:#fff; padding:5px 12px; font-size:12px; cursor:pointer}
 .seg button.on{background:var(--ink); color:#fff}
 .tw{overflow-x:auto}
 table.q{width:100%; border-collapse:collapse; font-size:13px; min-width:520px}
-table.q th{font-family:var(--mono); font-size:11px; font-weight:500; color:var(--muted); text-align:right; padding:0 10px 8px 0; border-bottom:1px solid var(--line); white-space:nowrap}
+table.q th{font-size:12px; font-weight:600; color:var(--tx2); text-align:right; padding:8px 10px; background:var(--th); border-top:1px solid var(--ink); border-bottom:1px solid var(--line); white-space:nowrap}
 table.q th:first-child,table.q th:nth-child(2){text-align:left}
-table.q td{padding:7px 10px 7px 0; border-bottom:1px solid var(--line2); text-align:right; font-family:var(--mono); white-space:nowrap}
-table.q td:first-child{text-align:left; font-size:12px}
+table.q td{padding:7px 10px; border-bottom:1px solid var(--line2); text-align:right; white-space:nowrap}
+table.q td:first-child{text-align:left}
 table.q td:nth-child(2){width:34%; min-width:110px}
-table.q td:last-child,table.q th:last-child{padding-right:0}
-.b{height:10px; background:var(--ink); border-radius:2px; min-width:1px}
-.c{color:var(--soft)} .neg{color:#8A2B1E}
+
+.b{height:9px; background:#5B6470; min-width:1px}
+.c{color:var(--soft)} .neg{color:var(--down)} .up{color:var(--up)}
 
 /* 소식 · 비교 · 목록 */
 .news>div{display:flex; gap:16px; padding:10px 0; border-bottom:1px solid var(--line2)}
-.news time{font-family:var(--mono); font-size:12px; color:var(--muted); flex:0 0 90px}
-.news .k{font-family:var(--mono); font-size:11px; color:var(--gold); margin-right:8px}
+.news time{font-size:13px; color:var(--muted); flex:0 0 90px}
+.news .k{font-size:12px; color:var(--muted); margin-right:8px}
 .news .src{font-size:12px; color:var(--soft)}
 table.vs{width:100%; border-collapse:collapse}
 table.vs th,table.vs td{padding:10px 16px 10px 0; border-bottom:1px solid var(--line2); text-align:left; vertical-align:top}
-table.vs thead th{border-bottom:1px solid var(--ink); font-size:16px; font-weight:600}
+table.vs thead th{border-top:1px solid var(--ink); border-bottom:1px solid var(--line); background:var(--th); font-size:15px; font-weight:700; padding-left:10px}
 table.vs thead th a{text-decoration:none; color:var(--ink)}
 table.vs tbody th{width:170px; font-weight:400; color:var(--muted); font-size:13px}
 table.vs td.n{font-family:var(--mono)}
@@ -166,21 +166,21 @@ table.vs td.n{font-family:var(--mono)}
 .dsec h2{margin:0 0 8px; font-size:18px; font-weight:700; display:flex; align-items:baseline; gap:8px}
 .dsec h2 span{font-size:12px; font-weight:400; color:var(--muted)}
 .dirh,table.dir tr{display:grid; grid-template-columns:minmax(150px,220px) minmax(0,1fr) 120px 90px; gap:16px; align-items:baseline}
-.dirh{font-size:12px; color:var(--muted); padding:0 0 6px; border-bottom:1px solid var(--ink)}
+.dirh{font-size:12px; font-weight:600; color:var(--tx2); padding:8px 10px; background:var(--th); border-top:1px solid var(--ink); border-bottom:1px solid var(--line)}
 .dirh span:nth-child(n+3){text-align:right}
 table.dir{width:100%; border-collapse:collapse; display:block} table.dir tbody{display:block}
-table.dir tr{padding:9px 0; border-bottom:1px solid var(--line2); cursor:pointer}
+table.dir tr{padding:8px 10px; border-bottom:1px solid var(--line2); cursor:pointer}
 table.dir tr:hover{background:#FAFAFA}
 table.dir td{padding:0; display:block; min-width:0}
-table.dir .n a{font-weight:600; color:var(--ink); text-decoration:none} table.dir tr:hover .n a{text-decoration:underline}
+table.dir .n a{font-weight:600; color:var(--link); text-decoration:none} table.dir tr:hover .n a{text-decoration:underline}
 table.dir .n span{font-size:12px; color:var(--soft); margin-left:6px}
 table.dir .d{color:var(--tx2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 table.dir .r{text-align:right}
-footer{margin-top:auto; border-top:1px solid var(--line); padding:12px 40px; font-family:var(--mono); font-size:11px; color:var(--muted); display:flex; gap:20px; flex-wrap:wrap}
+footer{margin-top:auto; border-top:1px solid var(--line); padding:14px 40px; font-size:12px; color:var(--soft); line-height:1.7}
 
 /* 산업 지도 */
 .page.wide{max-width:none}
-.mapwrap{overflow-x:auto; border:1px solid var(--line); border-radius:8px; background:#fff}
+.mapwrap{overflow-x:auto; border:1px solid var(--line); border-radius:3px; background:#fff}
 .mapwrap [data-co]{cursor:pointer; text-decoration:underline; text-decoration-color:#B9BBC0; text-underline-offset:3px}
 .mapwrap [data-co]:hover{border-color:var(--ink) !important}
 .mapwrap [data-basis]{cursor:pointer}
@@ -208,31 +208,31 @@ body.pro .proapp{display:flex}
 .pn a i{font-style:normal; font-size:11px; color:var(--soft); width:10px}
 .pn a em{font-style:normal; margin-left:auto; font-size:11px; color:var(--soft)}
 .pn a em.b{background:var(--ink); color:#fff; border-radius:9px; padding:0 7px; height:18px; display:inline-flex; align-items:center; align-self:center; line-height:1}
-.pn .back{margin-top:auto; padding:20px 8px 2px; color:#1D2B4F}
+.pn .back{margin-top:auto; padding:20px 8px 2px; color:var(--link)}
 .pm{flex:999 1 560px; min-width:0; padding:16px 20px 24px; display:flex; flex-direction:column; gap:14px}
-.pm a{color:#1D2B4F}
+.pm a{color:var(--link)}
 .pm h1{font-size:22px; font-weight:700; letter-spacing:0}
 .pm .hd{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .pm .hd span{font-size:12px; color:var(--muted)}
 .pm .tools{margin-left:auto; display:flex; gap:6px; flex-wrap:wrap; align-items:center}
 .pm .tools input,.pm .tools select{border:1px solid var(--btn); border-radius:5px; padding:6px 9px; background:#fff; font-size:13px}
-.pbtn{border:1px solid var(--btn); background:#fff; border-radius:5px; padding:6px 11px; font-size:13px; cursor:pointer; text-decoration:none; color:var(--ink) !important}
+.pbtn{border:1px solid var(--btn); background:#fff; border-radius:3px; padding:6px 11px; font-size:13px; cursor:pointer; text-decoration:none; color:var(--ink) !important}
 .pbtn:hover{border-color:var(--ink)} .pbtn.k{background:var(--ink); color:#fff !important; border-color:var(--ink)}
-.card{background:#fff; border:1px solid var(--line); border-radius:6px; padding:14px 16px; display:flex; flex-direction:column; gap:10px; min-width:0}
+.card{background:#fff; border:1px solid var(--line); border-radius:3px; padding:14px 16px; display:flex; flex-direction:column; gap:10px; min-width:0}
 .card h2{margin:0; font-size:14px; font-weight:700}
 .card.flat{padding:0; overflow-x:auto}
 .card.flat.st{overflow:visible}
 table.g{width:100%; border-collapse:collapse; font-size:13px}
-table.g th{position:sticky; top:54px; z-index:1; background:#FAFAFA; text-align:right; font-weight:500; font-size:12px; color:var(--muted); padding:8px 12px; border-bottom:1px solid var(--line); white-space:nowrap; cursor:pointer; user-select:none}
+table.g th{position:sticky; top:54px; z-index:1; background:var(--th); text-align:right; font-weight:500; font-size:12px; color:var(--muted); padding:8px 12px; border-bottom:1px solid var(--line); white-space:nowrap; cursor:pointer; user-select:none}
 table.g th.l,table.g td.l{text-align:left}
 table.g th.s{color:var(--ink); font-weight:700}
 table.g td{padding:7px 12px; border-bottom:1px solid var(--line2); text-align:right; white-space:nowrap}
 table.g td.w{white-space:normal; min-width:260px}
 table.g tr:hover td{background:#FAFAFA}
-table.g td a{text-decoration:none; font-weight:600; color:var(--ink)} table.g td a:hover{text-decoration:underline}
-.tier{font-size:11px; border:1px solid var(--line); border-radius:3px; padding:0 5px; color:var(--muted); white-space:nowrap}
+table.g td a{text-decoration:none; font-weight:600; color:var(--link)} table.g td a:hover{text-decoration:underline}
+.tier{font-size:12px; color:var(--soft); white-space:nowrap} .tier::before{content:"("} .tier::after{content:")"}
 .chips{display:flex; gap:6px; flex-wrap:wrap}
-.chips span{display:inline-flex; gap:6px; align-items:center; border:1px solid var(--btn); background:#fff; border-radius:999px; padding:4px 6px 4px 12px}
+.chips span{display:inline-flex; gap:6px; align-items:center; border:1px solid var(--btn); background:#fff; border-radius:3px; padding:4px 6px 4px 12px}
 .chips span button{border:0; background:none; cursor:pointer; color:var(--muted); padding:0 4px}
 .pf{background:#fff; border-top:1px solid var(--line); padding:7px 14px; font-size:11px; color:var(--muted); display:flex; gap:18px; flex-wrap:wrap}
 .pal{position:fixed; inset:0; background:rgba(21,23,26,.35); display:none; align-items:flex-start; justify-content:center; padding-top:12vh; z-index:20}
@@ -245,20 +245,20 @@ table.g td a{text-decoration:none; font-weight:600; color:var(--ink)} table.g td
 .pal li a span{color:var(--soft); font-size:12px}
 
 /* 회사 찾기 */
-.sbar{display:flex; align-items:center; gap:10px; background:#fff; border:1.5px solid var(--ink); border-radius:8px; padding:0 14px; height:48px}
+.sbar{display:flex; align-items:center; gap:10px; background:#fff; border:2px solid var(--ink); border-radius:3px; padding:0 14px; height:48px}
 .sbar svg{flex:none; width:18px; height:18px; stroke:var(--ink); fill:none; stroke-width:2; stroke-linecap:round}
 .sbar input{flex:1; min-width:0; border:0; outline:none; font-size:16px; background:transparent; height:100%}
 .sbar span{font-size:12px; color:var(--muted); white-space:nowrap}
 .sbar:focus-within{box-shadow:0 0 0 3px rgba(21,23,26,.12)}
 .fbar{display:flex; gap:6px; flex-wrap:wrap; align-items:center}
 .fbar>span{font-size:12px; color:var(--muted); margin-right:2px}
-.fbar button,.fbar select{border:1px solid var(--btn); background:#fff; border-radius:999px; padding:5px 12px; font-size:13px; cursor:pointer}
+.fbar button,.fbar select{border:1px solid var(--btn); background:#fff; border-radius:3px; padding:5px 10px; font-size:13px; cursor:pointer}
 .fbar button.on{background:var(--ink); color:#fff; border-color:var(--ink)}
 .fbar .sp{margin-left:auto}
 .addb{border:1px solid var(--btn); background:#fff; border-radius:4px; font-size:11px; padding:1px 7px; cursor:pointer; color:var(--muted)}
 .addb.on{background:var(--ink); color:#fff; border-color:var(--ink)}
 /* 지형도 기준 */
-.bv{background:#fff; border:1px solid var(--line); border-radius:8px; padding:20px 24px; display:flex; flex-direction:column; gap:14px; font-size:13px}
+.bv{background:#fff; border:1px solid var(--line); border-radius:3px; padding:20px 24px; display:flex; flex-direction:column; gap:14px; font-size:13px}
 .bv h2{margin:0; font-size:20px; font-weight:700}
 .chip{display:inline-block; background:#F4F5F6; border:1px solid #D5D7DA; font-weight:600; border-radius:4px; padding:2px 8px; margin:0 6px 6px 0; line-height:22px; white-space:nowrap}
 .chip.kr{background:#FBF3EA; border-color:#A04A00; color:#7A3900}
@@ -289,7 +289,6 @@ table.g td a{text-decoration:none; font-weight:600; color:var(--ink)} table.g td
   .bottom{padding-top:0; margin-top:0} .bottom .pro{margin-bottom:0}
   .page{padding:20px 18px 40px; gap:22px}
   h1{font-size:26px}
-  .sec{grid-template-columns:1fr; gap:10px}
   .dirh{display:none} table.dir tr{grid-template-columns:minmax(0,1fr) 70px 70px} table.dir .d{grid-column:1/-1; order:3; white-space:normal; font-size:13px}
   .does>div{grid-template-columns:1fr; gap:2px}
   .prod>button .art{width:72px; flex-basis:72px}
@@ -302,13 +301,7 @@ table.g td a{text-decoration:none; font-weight:600; color:var(--ink)} table.g td
 <body>
 <div class="app">
   <nav class="side" id="side" aria-label="노몬 메뉴">
-    <a class="brand" href="#/"><b>GNOMON</b><span>노몬 · 미리 보기</span></a>
-    <div class="scope">
-      <span class="lab">지금 다루는 범위</span>
-      <b id="sc-a"></b>
-      <div class="r"><span>분기 실적이 있는 회사</span><span id="sc-b"></span></div>
-      <div class="m"><i id="sc-m"></i></div>
-    </div>
+    <a class="brand" href="#/"><b>GNOMON</b><span>미리 보기</span></a>
     <div class="find">
       <label for="q" class="lab">검색</label>
       <input id="q" type="search" placeholder="회사 이름이나 기호" autocomplete="off">
@@ -327,7 +320,7 @@ table.g td a{text-decoration:none; font-weight:600; color:var(--ink)} table.g td
       <a href="#/soon/ind" data-nav="ind">지표</a>
     </div>
     <div class="bottom">
-      <a class="pro" href="#/pro">Pro workspace <span aria-hidden="true">→</span></a>
+      <a class="pro" href="#/pro">Pro workspace</a>
       <a class="s" href="#/soon/set">설정</a>
       <a class="s" href="#/soon/ask">문의</a>
     </div>
@@ -1189,17 +1182,17 @@ let HOMECAT = "";
 function coTable(list){
   const F = list.map(facts).sort((x, y) => (y.rev || 0) - (x.rev || 0));
   return `<table class="dir"><tbody>${F.map((x) => `<tr data-href="#/co/${esc(x.t)}"><td class="n"><a href="#/co/${esc(x.t)}">${esc(x.name)}</a><span>${esc(x.t)}</span></td><td class="d">${esc(D.co[x.t].one || x.tag)}</td>
-    <td class="r">${x.rev == null ? "—" : eok(x.rev)}</td><td class="r ${x.yoy < 0 ? "neg" : ""}">${x.yoy == null ? "—" : (x.yoy >= 0 ? "+" : "") + pct(x.yoy)}</td></tr>`).join("")}</tbody></table>`;
+    <td class="r">${x.rev == null ? "—" : eok(x.rev)}</td><td class="r ${x.yoy < 0 ? "neg" : x.yoy > 0 ? "up" : ""}">${x.yoy == null ? "—" : (x.yoy >= 0 ? "+" : "") + pct(x.yoy)}</td></tr>`).join("")}</tbody></table>`;
 }
 const dirHead = `<div class="dirh"><span>회사</span><span>하는 일</span><span>최근 분기 매출 (억)</span><span>1년 전 대비</span></div>`;
 function home(){
   const by = byCat();
   const cats = Object.keys(by).sort((a,b) => by[b].length - by[a].length || a.localeCompare(b,"ko"));
   const show = HOMECAT && by[HOMECAT] ? [HOMECAT] : cats;
-  return crumb([["알레프"],["회사"]]) + `<header class="head"><div class="row"><h1>회사</h1><span class="meta">${TICKS.length}곳 · 분야 ${cats.length}개</span>
+  return crumb([["알레프"],["회사"]]) + `<header class="head"><div class="row"><h1>회사</h1><span class="meta">${TICKS.length}곳</span>
       <select id="homecat" class="btn" aria-label="분야 고르기" style="margin-left:auto"><option value="">모든 분야</option>${cats.map((c) => `<option value="${esc(c)}"${c===HOMECAT?" selected":""}>${esc(c)} (${by[c].length})</option>`).join("")}</select></div></header>
     ${show.map((c) => `<section class="dsec"><h2>${esc(c)}<span>${by[c].length}곳</span></h2>${dirHead}${coTable(by[c])}</section>`).join("")}
-    <span class="note">매출은 공시값(SEC), 1년 전 대비는 계산값이에요. 단위는 억이고 통화는 회사 공시 그대로예요(대부분 달러). — 는 공시 데이터에 숫자가 없다는 뜻이에요.</span>`;
+    <span class="note">매출은 미국 증권거래위원회(SEC) 공시 숫자예요. 단위는 억이고 통화는 회사가 공시한 그대로예요(대부분 달러).</span>`;
 }
 
 function watchPage(){
@@ -1218,14 +1211,14 @@ const SOON = {
 function soon(k){
   const S = SOON[k] || ["준비 중", ""];
   return crumb([["노몬"],[S[0]]]) + `<header class="head"><div class="row"><h1>${esc(S[0])}</h1><span class="meta">준비 중</span></div><p>${esc(S[1])}</p>
-    ${S[2] ? `<p style="font-size:14px"><a href="index.html">지금 앱에서 열기 →</a></p>` : ""}</header>`;
+    ${S[2] ? `<p style="font-size:14px"><a href="index.html">지금 앱에서 열기</a></p>` : ""}</header>`;
 }
 
 function genHtml(g){
   if(!g || !Array.isArray(g.steps)) return "";
   return `<div class="gen"><b>${esc(g.title||"세대 흐름")}</b><ol>${g.steps.map((s) =>
     `<li class="${s[2]==="now"?"now":s[2]==="plan"?"plan":""}"><b>${esc(s[0])}</b><small>${esc(s[1])}</small></li>`).join("")}</ol>
-    <span class="note">검은 칸 = 지금 세대 · 점선 = 회사가 발표한 계획${g.note?` · ${esc(g.note)}`:""}</span></div>`;
+    <span class="note">검은 칸이 지금 세대, 점선은 회사가 발표한 계획이에요.${g.note?` ${esc(g.note)}`:""}</span></div>`;
 }
 
 let CAT = 0;
@@ -1275,8 +1268,8 @@ function earnHtml(t){
   const seg = [[4,"1년"],[12,"3년"],[0,`전체 (${all[0][0].slice(0,4)}~)`]].map((s) => `<button type="button" data-r="${s[0]}" class="${RANGE===s[0]?"on":""}">${s[1]}</button>`).join("");
   return `<div style="display:flex; flex-direction:column; gap:10px"><div class="bar"><b>분기별 매출과 영업이익</b><div class="seg" role="group" aria-label="기간">${seg}</div></div>
     <div class="tw"><table class="q"><thead><tr><th>분기</th><th>매출</th><th>매출 (억 ${esc(curOf(t))})</th><th>영업이익</th><th>영업이익률</th><th>순이익</th></tr></thead><tbody>${body}</tbody></table></div>
-    <span class="note">공시값 · 미국 증권거래위원회(SEC) 공시 데이터에서 직접 가져온 숫자예요. ${all[0][0].slice(0,4)}년 ${all[0][0].slice(5)}분기부터 ${all.length}개 분기가 있어요. 분기는 달력 기준이고, 회계연도가 달력과 다른 회사는 가장 가까운 달력 분기에 맞췄어요.
-    ${hasCalc?"<br>* 표시는 회사가 그 분기만 따로 적지 않아서, 연간 숫자에서 나머지 세 분기를 빼서 구한 계산값이에요.":""}
+    <span class="note">미국 증권거래위원회(SEC) 공시 숫자예요. 분기는 달력 기준으로 맞췄어요.
+    ${hasCalc?"<br>* 연간 숫자에서 나머지 세 분기를 빼서 구한 값이에요.":""}
     ${noOp?"<br>— 영업이익: 이 회사는 공시에 영업이익을 따로 적지 않아요.":""}${noRev?"<br>— 매출: 이 회사는 매출을 다른 이름으로 적어서 아직 못 가져왔어요.":""}</span></div>`;
 }
 
@@ -1297,7 +1290,7 @@ function chainHtml(t){
   }
   const rel = (co.rel||[]).filter(isCo);
   if(rel.length) h += `<span style="font-size:13px">경쟁 · 관련 회사: ${rel.map((r) => `<a href="#/co/${esc(r)}">${esc(nameOf(r))}</a>`).join(" · ")}</span>`;
-  h += `<a href="#/map" style="font-size:13px">산업 지도에서 전체 보기 →</a>`;
+  h += `<a href="#/map" style="font-size:13px">산업 지도에서 보기</a>`;
   return `<div style="display:flex; flex-direction:column; gap:12px">${h}</div>`;
 }
 
@@ -1338,20 +1331,20 @@ function company(t){
   const C = D.chain[t], nRel = C ? (C.up||[]).length + (C.down||[]).length : 0;
   const sg = suggest(t), w = WATCH.includes(t);
   return crumb([["알레프", "#/"], [co.cat, "#/"], [nameOf(t)]]) + `
-    <header class="head"><div class="row"><h1>${esc(nameOf(t))}</h1><span class="meta">${esc(t)} · ${esc(co.tag||"")}</span>
+    <header class="head"><div class="row"><h1>${esc(nameOf(t))}</h1><span class="meta">${esc(t)}</span><span class="meta">${esc(co.tag||"")}</span>
       <button type="button" class="btn${w?" on":""}" id="watch" style="margin-left:auto">${w?"관심 회사에 있음":"관심 회사에 추가"}</button></div>
       <p>${esc(co.one||"")}</p></header>
     <nav class="tabs" aria-label="회사 페이지 탭">
       <a href="#s-does" data-jump class="on">개요</a><a href="#s-prod" data-jump>제품${nProd?` <span>${nProd}</span>`:""}</a>
       <a href="#s-earn" data-jump>실적${nQ?` <span>${nQ}분기</span>`:""}</a><a href="#s-rel" data-jump>거래 상대${nRel?` <span>${nRel}</span>`:""}</a><a href="#s-cmp" data-jump>비교</a>
     </nav>
-    <section class="cmp" id="s-cmp"><span>다른 회사와 비교</span>
-      ${sg.map((x) => `<a href="#/vs/${esc(t)}/${esc(x[0])}"><b>${esc(nameOf(x[0]))}</b> <span>· ${esc(x[1])}</span></a>`).join("")}
+    <section class="cmp" id="s-cmp"><span>비교하기</span>
+      ${sg.map((x) => `<a href="#/vs/${esc(t)}/${esc(x[0])}"><b>${esc(nameOf(x[0]))}</b> <span style="color:var(--muted)">${esc(x[1])}</span></a>`).join("")}
       <button type="button" id="pick">직접 고르기</button></section>
     <section class="sec" id="s-does"><h2>하는 일</h2>${doesHtml(co)}</section>
     <section class="sec" id="s-prod"><h2>주요 제품</h2><div id="prod">${productsHtml(t)}</div></section>
     <section class="sec"><h2>돈은 어디서 버나</h2><div><p style="margin:0; line-height:1.6">${esc(co.money||"—")}</p>
-      <span class="note" style="padding-top:4px">— 사업부별 매출 비중은 공시에서 아직 가져오지 않았어요.</span></div></section>
+      <span class="note" style="padding-top:4px">사업부별 매출 비중은 아직 없어요.</span></div></section>
     <section class="sec" id="s-rel"><h2>업계에서의 위치</h2>${chainHtml(t)}</section>
     <section class="sec" id="s-earn"><h2>실적</h2><div id="earn">${earnHtml(t)}</div></section>
     <section class="sec" id="s-news"><h2>최근 일</h2><div>${newsHtml(t)}</div></section>`;
@@ -1464,7 +1457,7 @@ function findTable(){
   const cols = [["","",1],["name","회사",1],["cat","분야",1],["last","최근 분기",0],["rev","매출",0],["op","영업이익",0],["margin","영업이익률",0],["ni","순이익",0],["yoy","매출 1년 전 대비",0],["s4","최근 4분기 매출",0],["up","사 오는 곳",0],["down","파는 곳",0]];
   const rows = findRows();
   return `<table class="g"><thead><tr>${cols.map((c) => c[0] ? `<th data-sort="${c[0]}" class="${c[2]?"l ":""}${FIND.sort===c[0]?"s":""}">${c[1]}${FIND.sort===c[0]?(FIND.dir<0?" ↓":" ↑"):""}</th>` : `<th class="l" style="cursor:default; width:1%">비교</th>`).join("")}</tr></thead><tbody>${rows.map((x) =>
-    `<tr><td class="l"><button type="button" class="addb${GRID.includes(x.t)?" on":""}" data-add="${esc(x.t)}" title="비교 표에 담기">${GRID.includes(x.t)?"담음":"담기"}</button></td><td class="l"><a href="#/co/${esc(x.t)}">${esc(x.name)}</a> <span class="c">${esc(x.t)}</span></td><td class="l">${esc(x.cat)}</td><td>${x.last?qLabel(x.last):"—"}</td><td>${num(x.rev)}</td><td class="${x.op<0?"neg":""}">${num(x.op)}</td><td class="${x.margin<0?"neg":""}">${pct(x.margin)}</td><td class="${x.ni<0?"neg":""}">${num(x.ni)}</td><td class="${x.yoy<0?"neg":""}">${x.yoy==null?"—":(x.yoy>=0?"+":"")+pct(x.yoy)}</td><td>${num(x.s4)}</td><td>${x.up||"—"}</td><td>${x.down||"—"}</td></tr>`).join("") || `<tr><td class="l" colspan="12"><span class="empty">조건에 맞는 회사가 없다. 조건을 줄여 본다.</span></td></tr>`}</tbody></table>`;
+    `<tr><td class="l"><button type="button" class="addb${GRID.includes(x.t)?" on":""}" data-add="${esc(x.t)}" title="비교 표에 담기">${GRID.includes(x.t)?"담음":"담기"}</button></td><td class="l"><a href="#/co/${esc(x.t)}">${esc(x.name)}</a> <span class="c">${esc(x.t)}</span></td><td class="l">${esc(x.cat)}</td><td>${x.last?qLabel(x.last):"—"}</td><td>${num(x.rev)}</td><td class="${x.op<0?"neg":""}">${num(x.op)}</td><td class="${x.margin<0?"neg":""}">${pct(x.margin)}</td><td class="${x.ni<0?"neg":""}">${num(x.ni)}</td><td class="${x.yoy<0?"neg":x.yoy>0?"up":""}">${x.yoy==null?"—":(x.yoy>=0?"+":"")+pct(x.yoy)}</td><td>${num(x.s4)}</td><td>${x.up||"—"}</td><td>${x.down||"—"}</td></tr>`).join("") || `<tr><td class="l" colspan="12"><span class="empty">조건에 맞는 회사가 없다. 조건을 줄여 본다.</span></td></tr>`}</tbody></table>`;
 }
 function findBar(){
   const n = findRows().length, on = (k) => FIND[k] ? " on" : "";
@@ -1782,7 +1775,6 @@ $("main").addEventListener("click", (e) => {
     const el = document.querySelector(j.getAttribute("href")); if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
     return;
   }
-  const cat = e.target.closest("[data-cat]"); if(cat){ e.preventDefault(); HOMECAT = cat.dataset.cat; $("main").innerHTML = home(); return; }
   const tr = e.target.closest("tr[data-href]"); if(tr && !e.target.closest("a")){ location.hash = tr.dataset.href; return; }
   const t = route().t;
   if(e.target.closest("#watch")){ toggleWatch(t); const b = $("watch"), w = WATCH.includes(t); b.classList.toggle("on", w); b.textContent = w ? "관심 회사에 있음" : "관심 회사에 추가"; return; }
@@ -1816,9 +1808,6 @@ window.addEventListener("hashchange", render);
 
 (function init(){
   const withQ = TICKS.filter((t) => Q.co[t] && Q.co[t].q.length).length;
-  $("sc-a").textContent = `회사 ${TICKS.length}곳 · 분야 ${Object.keys(byCat()).length}개`;
-  $("sc-b").textContent = `${withQ} / ${TICKS.length}`;
-  $("sc-m").style.width = Math.round(withQ / TICKS.length * 100) + "%";
   $("n-watch").textContent = WATCH.length;
   $("n-news").textContent = ALLNEWS.filter((n) => n.d === (ALLNEWS[0]||{}).d).length;
   $("n-src").textContent = ALLSRC.length;
@@ -1827,7 +1816,7 @@ window.addEventListener("hashchange", render);
   dl.innerHTML = TICKS.map((t) => `<option value="${esc(nameOf(t))}">${esc(t)}</option>`).join("");
   document.body.appendChild(dl);
   const news = Object.values(D.news).flat().map((n) => n.d).sort().pop() || "";
-  $("foot").innerHTML = `<span>실적 숫자 받은 날 ${esc((Q.asof||"").slice(0,10))}</span><span>최근 소식 ${esc(news)}</span><span>분기 실적 ${withQ}곳</span><span>정보를 보여 주는 화면이에요. 사라거나 팔라는 뜻이 아니에요.</span>`;
+  $("foot").innerHTML = `실적은 ${esc((Q.asof||"").slice(0,10))}에 받은 숫자이고, 소식은 ${esc(news)}까지 정리했어요.<br>정보를 보여 주는 화면이에요. 사라거나 팔라는 뜻이 아니에요.`;
   render();
 })();
 </script>
