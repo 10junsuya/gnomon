@@ -166,9 +166,7 @@ table.vs thead th{border-top:1px solid var(--ink); border-bottom:1px solid var(-
 table.vs thead th a{text-decoration:none; color:var(--ink)}
 table.vs tbody th{width:170px; font-weight:400; color:var(--muted); font-size:13px}
 table.vs td.n{font-family:var(--mono)}
-.pinds{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:40px; border-top:2px solid var(--ink)}
-.pinds a{display:block; padding:17px 4px 16px; border-bottom:1px solid var(--line); color:var(--ink); text-decoration:none; font-size:20px; font-weight:700}
-.pinds a:hover{background:#FAFAFA; text-decoration:underline}
+.names h2 a{display:inline; padding:0; color:inherit !important} .names h2 a:hover{text-decoration:none; color:var(--gold) !important}
 .pindtabs{display:flex; flex-wrap:wrap; gap:0 22px; border-bottom:1px solid var(--line)} .pindtabs a{padding:8px 0 9px; font-size:14px; color:var(--tx2); text-decoration:none; border-bottom:2px solid transparent; margin-bottom:-1px}
 .pindtabs a:hover{color:var(--ink)} .pindtabs a.on{color:var(--ink); font-weight:700; border-bottom-color:var(--ink)}
 @media (max-width:820px){ .pinds{grid-template-columns:1fr} }
@@ -1609,9 +1607,20 @@ function projTable(list, withInd){
 }
 const PINDS = [...new Map(PROJ.map((p) => [p.ind, p.indn])).entries()];
 /* 프로젝트 첫 화면: 산업을 먼저 골라요 */
+let PROJQ = "";
+function projHomeList(){
+  const f = PROJQ.trim().toLowerCase(), by = {};
+  for(const p of PROJ){ if(f && !(p.n.toLowerCase().includes(f) || p.indn.toLowerCase().includes(f) || p.r.toLowerCase().includes(f) || pCos(p).some((c) => c[0].toLowerCase().includes(f)))) continue; (by[p.ind] = by[p.ind] || []).push(p); }
+  const inds = PINDS.filter((x) => by[x[0]]).sort((a, b) => by[b[0]].length - by[a[0]].length);
+  if(!inds.length) return `<p class="empty" style="text-align:center">'${esc(PROJQ)}'에 맞는 프로젝트가 없어요.</p>`;
+  const N = Math.min(homeCols(), 4), cols = Array.from({length:N}, () => []);
+  inds.forEach(([k, n], i) => cols[i % N].push(`<section class="names"><h2><a href="#/proj/in/${esc(k)}">${esc(n)}</a></h2><div>${by[k].map((p) => `<a href="#/proj/${esc(p.id)}">${esc(p.n)}</a>`).join("")}</div></section>`));
+  return `<div class="hgrid" style="grid-template-columns:repeat(${N},${N <= 2 ? "minmax(0,1fr)" : "max-content"})">${cols.map((c) => `<div class="hcol">${c.join("")}</div>`).join("")}</div>`;
+}
 function projHome(){
-  return crumb([["알레프", "#/"], ["프로젝트"]]) + `<header class="head"><div class="row"><h1>프로젝트</h1></div></header>
-    <div class="pinds">${PINDS.map(([k, n]) => `<a href="#/proj/in/${esc(k)}">${esc(n)}</a>`).join("")}</div>`;
+  return `<header class="hsearch"><h1>프로젝트</h1>
+    <label class="gbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="pq" type="search" placeholder="프로젝트 이름이나 산업, 회사로 찾기" value="${esc(PROJQ)}" aria-label="프로젝트 찾기" autocomplete="off"></label></header>
+    <div id="plist">${projHomeList()}</div>`;
 }
 function projList(ind){
   const all = ind === "all", name = all ? "모든 산업" : (PINDS.find((x) => x[0] === ind) || [])[1];
@@ -2155,7 +2164,7 @@ function render(){
   if(r.v === "pro"){ renderPro(r); window.scrollTo(0, 0); return; }
   main.classList.toggle("wide", r.v === "map");
   main.classList.toggle("proj", r.v === "proj" && !!r.id);
-  main.classList.toggle("home", r.v === "home");
+  main.classList.toggle("home", r.v === "home" || (r.v === "proj" && !r.id && !r.ind));
   main.innerHTML = r.v === "co" ? company(r.t) : r.v === "vs" ? versus(r.t, r.u) : r.v === "watch" ? watchPage() : r.v === "soon" ? soon(r.k) : r.v === "map" ? mapPage() : r.v === "proj" ? (r.id && PROJ.find((p) => p.id === r.id) ? projPage(r.id) : r.ind ? projList(r.ind) : projHome()) : home();
   if(r.v === "map") wireMap(main, false);
   const on = r.v === "soon" ? r.k : r.v === "watch" ? "watch" : r.v === "map" ? "map" : r.v === "proj" ? "proj" : "co";
@@ -2206,11 +2215,13 @@ $("main").addEventListener("change", (e) => {
   if(id === "pf-ind") PF.ind0 = PF.ind;
   $("pf-t").innerHTML = projTable(projRows(), !!$("pf-ind")); $("pf-n").textContent = projRows().length + "개";
 });
-$("main").addEventListener("input", (e) => { if(e.target.id === "hq"){ HOMEQ = e.target.value; $("hlist").innerHTML = homeList(); } });
+$("main").addEventListener("input", (e) => { if(e.target.id === "hq"){ HOMEQ = e.target.value; $("hlist").innerHTML = homeList(); }
+  if(e.target.id === "pq"){ PROJQ = e.target.value; $("plist").innerHTML = projHomeList(); } });
+$("main").addEventListener("keydown", (e) => { if(e.target.id === "pq" && e.key === "Enter"){ const a = document.querySelector("#plist .names div a"); if(a) location.hash = a.getAttribute("href"); } });
 $("main").addEventListener("keydown", (e) => { if(e.target.id === "hq" && e.key === "Enter"){ const a = document.querySelector("#hlist a"); if(a) location.hash = a.getAttribute("href"); } });
 window.addEventListener("hashchange", render);
 let HCOLS = 0;
-window.addEventListener("resize", () => { if(route().v !== "home" || !$("hlist")) return; const n = homeCols(); if(n !== HCOLS){ HCOLS = n; $("hlist").innerHTML = homeList(); } });
+window.addEventListener("resize", () => { const n = homeCols(); if(n === HCOLS) return; HCOLS = n; if($("hlist")) $("hlist").innerHTML = homeList(); if($("plist")) $("plist").innerHTML = projHomeList(); });
 
 (function init(){
   const withQ = TICKS.filter((t) => Q.co[t] && Q.co[t].q.length).length;
