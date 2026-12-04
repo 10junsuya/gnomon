@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-12-04 18:15",
-"rot": 106,
+"updated_kst": "2026-12-04 18:44",
+"rot": 166,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,82 @@
 "CNBC": "63건",
 "Bloomberg": "40건",
 "WSJ": "61건",
-"Reuters": "실패 HTTPError",
+"Reuters": "60건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "a41e6b5618d7",
+"t": "SPCX",
+"title": "How to Size Up SpaceX's Lockup Expiry Before Dec. 8",
+"url": "https://www.fool.com/investing/2026/12/04/how-to-size-up-spacex-s-lockup-expiry-before-dec-8/",
+"pub": "2026-12-04T09:31:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T09:44:02+00:00"
+},
+{
+"id": "da810ad45c7f",
+"t": "NVDA",
+"title": "OpenAI Revenue Report Revives Artificial Intelligence Fears; AI Stocks Fall",
+"url": "https://finance.yahoo.com/m/efed5da5-0a61-3c28-b0f3-42ca1bd67437/openai-revenue-report-revives.html",
+"pub": "2026-12-04T09:29:24+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T09:44:02+00:00"
+},
+{
+"id": "f290c26e8f48",
+"t": "NVDA",
+"title": "Warren Buffett's $377 Billion Warning to Wall Street Looms Larger Than Ever After His Passing",
+"url": "https://www.fool.com/investing/2026/12/04/warren-buffett-377-billion-warning-to-wall-street-looms-larger-than-ever-after-his-passing/",
+"pub": "2026-12-04T09:26:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T09:44:02+00:00"
+},
+{
+"id": "ad9e335848d2",
+"t": "NVDA",
+"title": "Is Nvidia Still a Millionaire-Maker Stock?",
+"url": "https://www.fool.com/investing/2026/12/04/is-nvidia-still-a-millionaire-maker-stock/",
+"pub": "2026-12-04T09:25:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T09:44:02+00:00"
+},
+{
+"id": "bc9e13e32b4b",
+"t": "NVDA",
+"title": "OpenAI reportedly trails internal targets; Bitcoin slumps - what’s moving markets",
+"url": "https://finance.yahoo.com/markets/articles/openai-reportedly-trails-internal-targets-092014650.html",
+"pub": "2026-12-04T09:20:14+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T09:44:02+00:00"
+},
+{
+"id": "e4892690280f",
+"t": "NVDA",
+"title": "Nvidia Export Rules Could Lift Dell Stock And Other AI Data Center Picks",
+"url": "https://finance.yahoo.com/technology/ai/articles/nvidia-export-rules-could-lift-091342724.html",
+"pub": "2026-12-04T09:13:42+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T09:44:02+00:00"
+},
+{
+"id": "3f4bb25b2e14",
+"t": "NVDA",
+"title": "2 Beaten-Down Dividend Stocks to Buy and Hold Forever",
+"url": "https://www.fool.com/investing/2026/12/04/2-beaten-down-dividend-stocks-to-buy-and-hold-forever/",
+"pub": "2026-12-04T09:05:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T09:44:02+00:00"
+},
 {
 "id": "0f14a010998a",
 "t": "MU",
@@ -68,6 +138,26 @@
 "seen": "2026-12-04T09:15:07+00:00"
 },
 {
+"id": "a65b13f350bc",
+"t": "PLTR",
+"title": "Cathie Wood Just Sold $7 Million of Palantir Across 2 ARK Funds",
+"url": "https://www.tikr.com/blog/cathie-wood-just-sold-7-million-of-palantir-across-2-ark-funds",
+"pub": "2026-12-04T08:48:01+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T09:44:02+00:00"
+},
+{
+"id": "184c2ed9bc3a",
+"t": "INSM",
+"title": "Berenberg downgrades Sanofi to Hold as Insmed deal poses near-term execution risks",
+"url": "https://finance.yahoo.com/healthcare/articles/berenberg-downgrades-sanofi-hold-insmed-084056899.html",
+"pub": "2026-12-04T08:40:56+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T09:44:02+00:00"
+},
+{
 "id": "ec4d6c535b9b",
 "t": "NVDA",
 "title": "European shares slip as AI doubts and Nvidia grilling snap six-day streak",
@@ -76,6 +166,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-04T09:15:07+00:00"
+},
+{
+"id": "83b2704599e5",
+"t": "CSCO",
+"title": "Is Space Data Centres Altering The Investment Case For Thales Stock (ENXTPA:HO)?",
+"url": "https://finance.yahoo.com/markets/stocks/articles/space-data-centres-altering-investment-081747527.html",
+"pub": "2026-12-04T08:17:47+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T09:44:02+00:00"
 },
 {
 "id": "30e9e5e0286c",
@@ -676,6 +776,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-04T05:51:56+00:00"
+},
+{
+"id": "6a8c08a06d92",
+"t": "CRWV",
+"title": "Rosenblatt’s $160 Target Says CoreWeave’s Selloff Went Too Far",
+"url": "https://www.tikr.com/blog/rosenblatts-160-target-says-coreweaves-selloff-went-too-far",
+"pub": "2026-12-04T04:53:46+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T09:44:02+00:00"
 },
 {
 "id": "1de2a3f84d47",
@@ -7913,114 +8023,44 @@
 "seen": "2026-12-03T17:46:17+00:00"
 },
 {
-"id": "048c50a7c829",
-"t": "GOOGL",
-"title": "Apple, Google, Microsoft Urge Encryption Overhaul Over AI Threat",
-"url": "https://www.benzinga.com/markets/prediction-markets/26/12/63833337/big-tech-ai-encryption-threat",
-"pub": "2026-12-03T15:19:28+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T15:43:08+00:00"
+"id": "ec98254bc0be",
+"t": "",
+"title": "Stock Futures Lower as Tech Jitters Return on OpenAI Revenue Concerns",
+"url": "https://www.wsj.com/finance/stocks/stock-futures-lower-as-tech-jitters-return-on-openai-revenue-concerns-fe673505",
+"pub": "2026-12-04T09:32:00+00:00",
+"src": "WSJ",
+"kind": "market",
+"seen": "2026-12-04T09:44:02+00:00"
 },
 {
-"id": "f158cd57f314",
-"t": "META",
-"title": "Meta faces a potential $12 billion regulatory headache",
-"url": "https://finance.yahoo.com/technology/articles/meta-faces-potential-12-billion-151905188.html",
-"pub": "2026-12-03T15:19:05+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T15:43:08+00:00"
+"id": "4c1ac195d5a4",
+"t": "",
+"title": "Europe Sentiment: Stocks Drop As OpenAI Shows Low Revenue - FJElite",
+"url": "https://www.financialjuice.com/News/9879813/Europe-Sentiment-Stocks-Drop-As-OpenAI-Shows-Low-Revenue---FJElite.aspx?xy=rss",
+"pub": "2026-12-04T09:31:10+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-04T09:44:02+00:00"
 },
 {
-"id": "57c3183f9235",
-"t": "ARGX",
-"title": "Argenx’s Trial Win A ‘Watershed Moment’ For MMN Patients, RBC Capital Says – ARGX Stock Hits Fresh All-Time High",
-"url": "https://stocktwits.com/news-articles/markets/equity/argenx-trial-win-watershed-moment-for-mmn-patients-rbc-capital-says-argx-stock-hits-fresh-all-time-high/cN55tCxR9Ae",
-"pub": "2026-12-03T15:19:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T17:46:17+00:00"
+"id": "2a5133a59d3c",
+"t": "",
+"title": "UK Housebuilding Posts Sharpest Drop in Almost a Year, PMI Shows",
+"url": "https://www.bloomberg.com/news/articles/2026-12-04/uk-housebuilding-posts-sharpest-drop-in-almost-a-year-pmi-shows",
+"pub": "2026-12-04T09:30:00+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-04T09:44:02+00:00"
 },
 {
-"id": "bf268cb5c679",
-"t": "BIIB",
-"title": "Biogen Soars 15% on Skin Lupus Win Despite Systemic Misses: Investigator Sees Potential to “Transform the Treatment”",
-"url": "https://www.tikr.com/blog/biogen-soars-15-on-skin-lupus-win-despite-systemic-misses-investigator-sees-potential-to-transform-the-treatment",
-"pub": "2026-12-03T15:18:47+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T17:46:17+00:00"
-},
-{
-"id": "b0f089671141",
-"t": "MU",
-"title": "Sandisk Soars 9% as Goldman Sachs Favors It Over Newly Upgraded Micron",
-"url": "https://www.tikr.com/blog/sandisk-soars-9-as-goldman-sachs-favors-it-over-newly-upgraded-micron",
-"pub": "2026-12-03T15:18:17+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T15:43:08+00:00"
-},
-{
-"id": "eb49ad2c58af",
-"t": "AAPL",
-"title": "Bitcoin Slides and Cybersecurity Stocks Jump on Encryption Warning",
-"url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-slides-cybersecurity-stocks-jump-151754641.html",
-"pub": "2026-12-03T15:17:54+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T15:43:08+00:00"
-},
-{
-"id": "1bfe761ed505",
-"t": "CRM",
-"title": "Salesforce Cuts Its Share Count 14%, but Growth Is Cooling",
-"url": "https://finance.yahoo.com/markets/stocks/articles/salesforce-cuts-share-count-14-151736731.html",
-"pub": "2026-12-03T15:17:36+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T17:46:17+00:00"
-},
-{
-"id": "4078b8cf3b16",
-"t": "NVDA",
-"title": "Sen. Scott Highlights Bipartisan Push Scrutinizing Nvidia",
-"url": "https://finance.yahoo.com/video/sen-scott-highlights-bipartisan-push-151700438.html",
-"pub": "2026-12-03T15:17:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T15:43:08+00:00"
-},
-{
-"id": "06e68c573199",
-"t": "MRVL",
-"title": "CRDO Optical Ramp Adds Revenue Engines but Tests Near-Term Margins",
-"url": "https://finance.yahoo.com/markets/stocks/articles/crdo-optical-ramp-adds-revenue-151700056.html",
-"pub": "2026-12-03T15:17:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T17:46:17+00:00"
-},
-{
-"id": "6724015c2ea1",
-"t": "LMT",
-"title": "Mission Management Systems - Global Strategic Business Report 2026: Secure Share of a $110.4 Billion Market by 2032 as Lockheed Martin, Northrop Grumman, Honeywell and Thales Accelerate AI Defense",
-"url": "https://finance.yahoo.com/technology/ai/articles/mission-management-systems-global-strategic-151700736.html",
-"pub": "2026-12-03T15:17:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T19:33:10+00:00"
-},
-{
-"id": "b6874cf7bbbc",
-"t": "GOOGL",
-"title": "Your Cubicle Pays Rent to These Landlords: $90,000 Across These 3 Office REITs Pays More Than $4,300 a Year",
-"url": "https://247wallst.com/investing/2026/12/03/your-cubicle-pays-rent-to-these-landlords-90000-across-these-3-office-reits-pays-more-than-4300-a-year/",
-"pub": "2026-12-03T15:16:53+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T15:43:08+00:00"
+"id": "f8de59be02a4",
+"t": "",
+"title": "UK Construction PMI Actual 43 (Forecast 44.3, Previous 43.6)",
+"url": "https://www.financialjuice.com/News/9879801/UK-Construction-PMI-Actual-43-Forecast-443-Previous-436.aspx?xy=rss",
+"pub": "2026-12-04T09:30:00+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-04T09:44:02+00:00"
 },
 {
 "id": "cb5489be19ca",
@@ -8061,6 +8101,16 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-12-04T09:15:07+00:00"
+},
+{
+"id": "529618a65f20",
+"t": "",
+"title": "Warburg-Backed Super-App MoMo Said to Consider Vietnam IPO",
+"url": "https://www.bloomberg.com/news/articles/2026-12-04/warburg-backed-super-app-momo-is-said-to-consider-vietnam-ipo",
+"pub": "2026-12-04T08:57:45+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-04T09:44:02+00:00"
 },
 {
 "id": "632e845d4962",
@@ -8363,6 +8413,16 @@
 "seen": "2026-12-04T06:59:35+00:00"
 },
 {
+"id": "41297fcddb07",
+"t": "",
+"title": "Pathward Financial Inc (FM7.MU) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQa3dfQ2h3V080STVPeFREV2NSR2ZVYlhvX25OYllOa1ZfQUszS1RjTmZ5UXZZY01pT1oyOFpWVThMYUQzQWV3c01uQ1BFYzFhRWxOUGs0U0pycnFKVUx3bG9xN3ZHak9tblAydGxaaEt6VHE0WmdvTDZmXzJwLXFVdGNTSUlueGxm?oc=5",
+"pub": "2026-12-04T06:38:26+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T09:44:02+00:00"
+},
+{
 "id": "0a7bfa934722",
 "t": "",
 "title": "Innovator US Small Cap Power Buffer ETF - January (KJAN.N) | Stock Price & Latest News - Reuters",
@@ -8603,6 +8663,16 @@
 "seen": "2026-12-04T05:51:56+00:00"
 },
 {
+"id": "5e24f730eba0",
+"t": "",
+"title": "Dentas Co Ltd (6174.T) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBlTnM4dXZKVkZzZGw1Ukw1RUt6dU5SUGlIcTFNNjFDXzNnNVR6UzdjZGdwMVRtV1RMWmZEOWtIdDVNVWV4clJ4bVNGV2tYY3g3NEx6SjFCbXdRSUJBYno2MGNzTV8zYndSX1BF?oc=5",
+"pub": "2026-12-04T05:41:51+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T09:44:02+00:00"
+},
+{
 "id": "26d602c6a671",
 "t": "",
 "title": "UK new car sales rise 5% to strongest November since 2017, SMMT data shows - Reuters",
@@ -8771,6 +8841,16 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-12-04T05:51:56+00:00"
+},
+{
+"id": "377bee196763",
+"t": "",
+"title": "Deutsche Bank AG (DBKGn.DE) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9TekJIeWFFNlRLYVp2OUNsZnhBT2ZobnhxRmFzTWJyX1BjWkxNMUtydHBEakM5MnM1c19lcExpMC1jdFBLTk1qVnI5bEtGc2N3U0E3MW5jRk5sU05qdE5QVA?oc=5",
+"pub": "2026-12-04T04:54:06+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T09:44:02+00:00"
 },
 {
 "id": "b85461ff53a2",
@@ -10941,86 +11021,6 @@
 "src": "WSJ",
 "kind": "market",
 "seen": "2026-12-03T21:37:48+00:00"
-},
-{
-"id": "67dab0fca540",
-"t": "",
-"title": "Argentina’s Pampa Energia Nears Deal for $2.7 Billion Fertilizer Plant",
-"url": "https://www.bloomberg.com/news/articles/2026-12-03/argentina-s-pampa-energia-nears-deal-for-2-7-billion-fertilizer-plant",
-"pub": "2026-12-03T21:19:44+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-03T21:37:48+00:00"
-},
-{
-"id": "ae7ac00f4697",
-"t": "",
-"title": "Canada's PM Carney: Will take as much time as necessary on US deal",
-"url": "https://www.financialjuice.com/News/9878908/Canadas-PM-Carney-Will-take-as-much-time-as-necessary-on-US-deal.aspx?xy=rss",
-"pub": "2026-12-03T21:18:21+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-03T21:37:48+00:00"
-},
-{
-"id": "8e0418502df6",
-"t": "",
-"title": "Senator Gallego asks US regulators about rogue AI risk to bank accounts",
-"url": "https://www.financialjuice.com/News/9878905/Senator-Gallego-asks-US-regulators-about-rogue-AI-risk-to-bank-accounts.aspx?xy=rss",
-"pub": "2026-12-03T21:18:02+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-03T21:37:48+00:00"
-},
-{
-"id": "d65ea19fdc52",
-"t": "",
-"title": "Tesla shareholders vote in favor of stock awards for Musk as part of 2025 executive compensation plan. $TSLA",
-"url": "https://www.financialjuice.com/News/9878894/Tesla-shareholders-vote-in-favor-of-stock-awards-for-Musk-as-part-of-2025-executive-compensation-plan-TSLA.aspx?xy=rss",
-"pub": "2026-12-03T21:14:45+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-03T21:37:48+00:00"
-},
-{
-"id": "19a73cd60c57",
-"t": "",
-"title": "Trump says he received phone call from Warsh ahead of Fed meeting",
-"url": "https://www.cnbc.com/2026/12/03/trump-says-he-received-phone-call-from-warsh-ahead-of-fed-meeting.html",
-"pub": "2026-12-03T21:13:49+00:00",
-"src": "CNBC",
-"kind": "market",
-"seen": "2026-12-03T21:37:48+00:00"
-},
-{
-"id": "7f7f9fce88f1",
-"t": "",
-"title": "Tesla Chair: Musk and Co will not address questions on SpaceX merger talks at annual meeting. $TSLA $SPCX",
-"url": "https://www.financialjuice.com/News/9878892/Tesla-Chair-Musk-and-Co-will-not-address-questions-on-SpaceX-merger-talks-at-annual-meeting-TSLA-SPCX.aspx?xy=rss",
-"pub": "2026-12-03T21:08:46+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-03T21:37:48+00:00"
-},
-{
-"id": "6024e4e9c46a",
-"t": "",
-"title": "Tesla's 2026 annual shareholder meeting begins. $TSLA",
-"url": "https://www.financialjuice.com/News/9878889/Teslas-2026-annual-shareholder-meeting-begins-TSLA.aspx?xy=rss",
-"pub": "2026-12-03T21:02:36+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-03T21:37:48+00:00"
-},
-{
-"id": "cc9ab76cc597",
-"t": "",
-"title": "Natural Gas Gains 3% After Storage Report",
-"url": "https://www.wsj.com/finance/commodities-futures/natural-gas-lower-on-mild-december-weather-outlook-dcd12bc4",
-"pub": "2026-12-03T21:02:00+00:00",
-"src": "WSJ",
-"kind": "market",
-"seen": "2026-12-04T05:51:56+00:00"
 }
 ]
 }
