@@ -1,11 +1,11 @@
 {
-"updated_kst": "2026-12-04 20:51",
-"rot": 49,
+"updated_kst": "2026-12-04 21:14",
+"rot": 109,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
 "GlobeNewswire": "실패 HTTPError",
-"PR Newswire": "0건",
+"PR Newswire": "1건",
 "Business Wire": "0건",
 "CNBC": "63건",
 "Bloomberg": "40건",
@@ -17,6 +17,87 @@
 },
 "items": [
 {
+"id": "79bf787d17c0",
+"t": "NVDA",
+"title": "CoreWeave Stock Rallies. Cheaper Debt Is Giving Its AI Expansion a Boost",
+"url": "https://finance.yahoo.com/markets/stocks/articles/coreweave-stock-rallies-cheaper-debt-120414746.html",
+"pub": "2026-12-04T12:04:14+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T12:14:08+00:00"
+},
+{
+"id": "f9e0193ad3bb",
+"t": "SPCX",
+"title": "Bank of America weighs in on Tesla and SpaceX merger talks",
+"url": "https://www.thestreet.com/investing/stocks/bank-of-america-weighs-in-on-tesla-and-spacex-merger-talks",
+"pub": "2026-12-04T12:03:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T12:14:08+00:00"
+},
+{
+"id": "289f3e81d546",
+"t": "MU",
+"title": "Micron Stock Gets Stunning Upgrade at Goldman Sachs",
+"url": "https://finance.yahoo.com/markets/stocks/articles/micron-stock-gets-stunning-upgrade-120216717.html",
+"pub": "2026-12-04T12:02:16+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T12:14:08+00:00"
+},
+{
+"id": "1c36897a6d6b",
+"t": "NVDA",
+"title": "My 3 Top AI Stocks to Buy in December",
+"url": "https://www.fool.com/investing/2026/12/04/my-3-top-ai-stocks-to-buy-in-december/",
+"pub": "2026-12-04T12:01:01+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T12:14:08+00:00"
+},
+{
+"id": "659cbaf1bd15",
+"t": "INSM",
+"title": "Insmed Reports Inducement Grants Under NASDAQ Listing Rule 5635(c)(4)",
+"url": "https://www.prnewswire.com/news-releases/insmed-reports-inducement-grants-under-nasdaq-listing-rule-5635c4-302957703.html",
+"pub": "2026-12-04T12:00:00+00:00",
+"src": "PR Newswire",
+"kind": "news",
+"orig": true,
+"seen": "2026-12-04T12:14:08+00:00"
+},
+{
+"id": "e008a9082461",
+"t": "GOOGL",
+"title": "Buffett on Big Tech’s AI Spending: They’re “Playing a Game They Don’t Want to Play.” Alphabet Is the Test",
+"url": "https://www.tikr.com/blog/buffett-on-big-techs-ai-spending-theyre-playing-a-game-they-dont-want-to-play-alphabet-is-the-test",
+"pub": "2026-12-04T11:57:11+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T12:14:08+00:00"
+},
+{
+"id": "77af00072a91",
+"t": "AAPL",
+"title": "US Department of State Reportedly Concerned Over UK Government Proposal to Extend BBC Licensing Fee to Streaming Platforms",
+"url": "https://finance.yahoo.com/media-advertising/articles/us-department-state-reportedly-concerned-115637722.html",
+"pub": "2026-12-04T11:56:37+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T12:14:08+00:00"
+},
+{
+"id": "4ba6cb23aa98",
+"t": "NVDA",
+"title": "Why 1 Great Bank Stock Can Beat a Bank ETF",
+"url": "https://www.fool.com/investing/2026/12/04/why-1-great-bank-stock-can-beat-a-bank-etf/",
+"pub": "2026-12-04T11:50:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T12:14:08+00:00"
+},
+{
 "id": "89f877b96825",
 "t": "NVDA",
 "title": "Goldman loves Nvidia. But don't expect the stock to beat its peers anytime soon",
@@ -25,6 +106,116 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-04T11:51:08+00:00"
+},
+{
+"id": "90130130fd77",
+"t": "MU",
+"title": "NXP Vs Micron: Which Stock Is The Better Buy?",
+"url": "https://www.trefis.com/stock/nxpi/articles/631311/nxp-vs-micron-which-stock-is-the-better-buy-2/2026-12-04",
+"pub": "2026-12-04T11:49:29+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T12:14:08+00:00"
+},
+{
+"id": "20f85ce18c31",
+"t": "PEP",
+"title": "Warren Buffett Backed Kraft Heinz and Kroger. Here’s How Much You’d Need to Earn $20,000 a Year",
+"url": "https://247wallst.com/investing/2026/12/04/warren-buffett-backed-kraft-heinz-and-kroger-heres-how-much-youd-need-to-earn-20000-a-year/",
+"pub": "2026-12-04T11:47:42+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T12:14:08+00:00"
+},
+{
+"id": "ca6463c1698c",
+"t": "ORCL",
+"title": "Does Intel's Server Boom Outweigh Its PC Slump?",
+"url": "https://www.trefis.com/stock/intc/articles/631348/does-intel-s-server-boom-outweigh-its-pc-slump/2026-12-04",
+"pub": "2026-12-04T11:47:23+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T12:14:08+00:00"
+},
+{
+"id": "dd235de78389",
+"t": "ABT",
+"title": "Is Abbott Stock's Fall A Bargain Or A Warning?",
+"url": "https://www.trefis.com/stock/abt/articles/631339/is-abbott-stocks-fall-a-bargain-or-a-warning/2026-12-04",
+"pub": "2026-12-04T11:47:23+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T12:14:08+00:00"
+},
+{
+"id": "3521e95973da",
+"t": "NVDA",
+"title": "Nvidia Shares Fall More Than 3% as OpenAI Revenue Concerns Renew Scrutiny of AI Investment Returns",
+"url": "https://investorshub.advfn.com/market-news/article/41286/nvidia-shares-fall-more-than-3-as-openai-revenue-concerns-renew-scrutiny-of-ai-investment-returns",
+"pub": "2026-12-04T11:46:12+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T12:14:08+00:00"
+},
+{
+"id": "816912f93832",
+"t": "TSLA",
+"title": "Tesla Shareholders Re-Elect Three Directors and Approve Executive Compensation at Annual Meeting",
+"url": "https://investorshub.advfn.com/market-news/article/41284/tesla-shareholders-re-elect-three-directors-and-approve-executive-compensation-at-annual-meeting",
+"pub": "2026-12-04T11:44:16+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T12:14:08+00:00"
+},
+{
+"id": "ec0e10c80023",
+"t": "SPCX",
+"title": "Tesla At $425 Prices In Four Centuries Of Profit",
+"url": "https://www.trefis.com/stock/tsla/articles/631307/tesla-at-425-prices-in-four-centuries-of-profit/2026-12-04",
+"pub": "2026-12-04T11:43:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T12:14:08+00:00"
+},
+{
+"id": "1c0f96338e9e",
+"t": "PEP",
+"title": "Coca-Cola Just Won Regal’s Movie Theaters Back From Pepsi. For Retirees Living on Dividends, PepsiCo Still Pays Nearly Twice as Much. Here’s the Math on $10,000",
+"url": "https://247wallst.com/investing/2026/12/04/coca-cola-just-won-regals-movie-theaters-back-from-pepsi-for-retirees-living-on-dividends-pepsico-still-pays-nearly-twice-as-much-heres-the-math-on-10000/",
+"pub": "2026-12-04T11:43:01+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T12:14:08+00:00"
+},
+{
+"id": "d5c72d8799b4",
+"t": "NVDA",
+"title": "I’m a CFP®. Here Are 7 Smart Money Moves to Make Before the End of 2026.",
+"url": "https://www.fool.com/investing/2026/12/04/i-m-a-cfp-r-here-are-7-smart-money-moves-to-make-before-the-end-of-2026/",
+"pub": "2026-12-04T11:42:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T12:14:08+00:00"
+},
+{
+"id": "167ed7e69840",
+"t": "AVGO",
+"title": "AI Chips Update - Enhancing AI Safety: ALICE and NVIDIA Collaborate on Datasets",
+"url": "https://finance.yahoo.com/technology/ai/articles/ai-chips-enhancing-ai-safety-114026456.html",
+"pub": "2026-12-04T11:40:26+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T12:14:08+00:00"
+},
+{
+"id": "89dfe54a9023",
+"t": "JOBY",
+"title": "Joby Aviation Stock Has Dropped 36%. Is Now the Time to Buy?",
+"url": "https://www.tikr.com/blog/joby-aviation-stock-has-dropped-36-is-now-the-time-to-buy",
+"pub": "2026-12-04T11:38:42+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T12:14:08+00:00"
 },
 {
 "id": "99f15a1e325d",
@@ -45,6 +236,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-04T11:51:08+00:00"
+},
+{
+"id": "7f21c2917298",
+"t": "GEV",
+"title": "Is GE Vernova Stock Increasing Your Market Risk?",
+"url": "https://www.trefis.com/stock/gev/articles/631296/is-ge-vernova-stock-increasing-your-market-risk/2026-12-04",
+"pub": "2026-12-04T11:34:21+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T12:14:08+00:00"
 },
 {
 "id": "8d71174c65ae",
@@ -207,6 +408,16 @@
 "seen": "2026-12-04T11:44:12+00:00"
 },
 {
+"id": "27b5c8d53604",
+"t": "UNH",
+"title": "UnitedHealth Group (UNH) Puts $3.5 Million Into Georgia Care Workforce And Eases Provider Rules",
+"url": "https://finance.yahoo.com/healthcare/articles/unitedhealth-group-unh-puts-3-111731523.html",
+"pub": "2026-12-04T11:17:31+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T12:14:08+00:00"
+},
+{
 "id": "1459ac038b0a",
 "t": "QQQ",
 "title": "QQQ's Quick Recoveries Hide One 16-Year Wait",
@@ -287,6 +498,16 @@
 "seen": "2026-12-04T11:44:12+00:00"
 },
 {
+"id": "64e2955a89d0",
+"t": "VZ",
+"title": "Is Verizon Communications (VZ) Undervalued On Its New York Subway 5G Expansion?",
+"url": "https://finance.yahoo.com/markets/stocks/articles/verizon-communications-vz-undervalued-york-111301671.html",
+"pub": "2026-12-04T11:13:01+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T12:14:08+00:00"
+},
+{
 "id": "b7ec2d1d5355",
 "t": "TXN",
 "title": "Texas Instruments CEO Sees Broadening Demand as Industrial Revenue Jumps 40%",
@@ -315,6 +536,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-04T11:44:12+00:00"
+},
+{
+"id": "1b83e6f83171",
+"t": "AAPL",
+"title": "Grab These 4 ETFs to Own Apple Like Warren Buffett",
+"url": "https://finance.yahoo.com/markets/stocks/articles/grab-4-etfs-own-apple-110800606.html",
+"pub": "2026-12-04T11:08:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T12:14:08+00:00"
 },
 {
 "id": "d839bd47ff50",
@@ -365,6 +596,26 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-04T11:44:12+00:00"
+},
+{
+"id": "ee96180ed372",
+"t": "CVX",
+"title": "Stamper Oil & Gas Notes Chevron Spuds Nabba-1X Well Near Petroleum Exploration License 107",
+"url": "https://finance.yahoo.com/energy/articles/stamper-oil-gas-notes-chevron-110236253.html",
+"pub": "2026-12-04T11:02:36+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T12:14:08+00:00"
+},
+{
+"id": "cdcaa72af3f1",
+"t": "COP",
+"title": "Williams Expands Power Business With 2.5-Gigawatt Texas Project",
+"url": "https://finance.yahoo.com/energy/articles/williams-expands-power-business-2-110100203.html",
+"pub": "2026-12-04T11:01:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T12:14:08+00:00"
 },
 {
 "id": "588657a0455b",
@@ -455,6 +706,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-04T11:51:08+00:00"
+},
+{
+"id": "ed752cb5224f",
+"t": "JPM",
+"title": "JP Morgan expects sharp divergence across European internet stocks in 2027",
+"url": "https://www.proactiveinvestors.com/companies/news/1102977/jp-morgan-expects-sharp-divergence-across-european-internet-stocks-in-2027-1102977.html",
+"pub": "2026-12-04T11:00:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T12:14:08+00:00"
 },
 {
 "id": "c4958bce692d",
@@ -945,6 +1206,36 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-04T09:44:02+00:00"
+},
+{
+"id": "bd41a932fc20",
+"t": "V",
+"title": "7 Big Funds Bought P&G Last Quarter, While 11 Sold. Who’s Right?",
+"url": "https://www.tikr.com/blog/7-big-funds-bought-pg-last-quarter-while-11-sold-whos-right",
+"pub": "2026-12-04T09:09:25+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T12:14:08+00:00"
+},
+{
+"id": "9ebbbc556ec2",
+"t": "SPCX",
+"title": "Cathie Wood and 4 Other Big Funds Sold HEICO Last Quarter, While 7 Bought. Who’s Right?",
+"url": "https://www.tikr.com/blog/cathie-wood-and-4-other-big-funds-sold-heico-last-quarter-while-7-bought-whos-right",
+"pub": "2026-12-04T09:07:36+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T12:14:08+00:00"
+},
+{
+"id": "481b1aec10bc",
+"t": "CVX",
+"title": "Ken Fisher and 4 Other Big Funds Sold Suncor Energy Last Quarter, While 5 Bought. Who’s Right?",
+"url": "https://www.tikr.com/blog/ken-fisher-and-4-other-big-funds-sold-suncor-energy-last-quarter-while-5-bought-whos-right",
+"pub": "2026-12-04T09:06:28+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T12:14:08+00:00"
 },
 {
 "id": "3f4bb25b2e14",
@@ -1456,6 +1747,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-04T09:15:07+00:00"
+},
+{
+"id": "306278b578c4",
+"t": "SPCX",
+"title": "SpaceX’s 2027 EPS Estimate Rose From 15 Cents to $4.45. At 35x, It Trades Cheaper Than Apple",
+"url": "https://www.tikr.com/blog/spacexs-2027-eps-estimate-rose-from-15-cents-to-4-45-at-35x-it-trades-cheaper-than-apple",
+"pub": "2026-12-04T06:30:47+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T12:14:08+00:00"
 },
 {
 "id": "8fc5d0aff984",
@@ -7723,304 +8024,94 @@
 "seen": "2026-12-03T17:46:17+00:00"
 },
 {
-"id": "dafa17834919",
-"t": "ORCL",
-"title": "Bitcoin Nears ‘Death Cross.’ Crypto’s Existential Threat Could Come Faster Than Anyone Imagined.",
-"url": "https://finance.yahoo.com/m/5a4e1c6f-b3c6-3b29-8cb5-5d65b9150956/bitcoin-nears-%E2%80%98death-cross.%E2%80%99.html",
-"pub": "2026-12-03T16:13:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T17:46:17+00:00"
+"id": "be94e5d68a31",
+"t": "",
+"title": "How Warren Buffett Forced a Rethink Within Japan’s Trading Houses",
+"url": "https://www.bloomberg.com/news/newsletters/2026-12-04/how-warren-buffett-forced-a-rethink-within-japan-s-trading-houses",
+"pub": "2026-12-04T12:13:40+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-04T12:14:08+00:00"
 },
 {
-"id": "2f89b6d6bb69",
-"t": "NET",
-"title": "Netskope Stock Surges 29% as It Turns AI Security Risks Into Growth",
-"url": "https://finance.yahoo.com/m/baadea2f-8b28-3b19-8d20-612418283909/netskope-stock-surges-29%25-as.html",
-"pub": "2026-12-03T16:13:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T19:33:10+00:00"
+"id": "f676380198ce",
+"t": "",
+"title": "German interior minister Dobrindt: The threat situation in Germany is still high; we are not in a war, but there is a shadow front here",
+"url": "https://www.financialjuice.com/News/9880027/German-interior-minister-Dobrindt-The-threat-situation-in-Germany-is-still-high-we-are-not-in-a-war-but-there-is-a-shadow-front-here.aspx?xy=rss",
+"pub": "2026-12-04T12:03:53+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-04T12:14:08+00:00"
 },
 {
-"id": "d712a22f5a91",
-"t": "QBTS",
-"title": "Why D-Wave Quantum Stock Popped Today",
-"url": "https://www.fool.com/investing/2026/12/03/why-d-wave-quantum-stock-popped-today/",
-"pub": "2026-12-03T16:12:20+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T17:46:17+00:00"
+"id": "342c313cd18d",
+"t": "",
+"title": "Cap-Haitien Is Booming Beyond the Grip of Haiti’s Gang Violence",
+"url": "https://www.bloomberg.com/news/features/2026-12-04/cap-haitien-is-booming-beyond-the-grip-of-haiti-s-gang-violence",
+"pub": "2026-12-04T12:00:14+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-04T12:14:08+00:00"
 },
 {
-"id": "2b4bdd37bbc7",
-"t": "CEG",
-"title": "TTE to Expand German Solar Portfolio Through Enerparc Acquisition",
-"url": "https://finance.yahoo.com/energy/articles/tte-expand-german-solar-portfolio-161200876.html",
-"pub": "2026-12-03T16:12:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T17:46:17+00:00"
+"id": "d4ea8b09063d",
+"t": "",
+"title": "Haiti Is Gripped by Violence, But One Safe Haven Is Thriving",
+"url": "https://www.bloomberg.com/news/videos/2026-12-04/haiti-is-gripped-by-violence-but-one-safe-haven-is-thriving",
+"pub": "2026-12-04T12:00:09+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-04T12:14:08+00:00"
 },
 {
-"id": "c8b94fc0cc64",
-"t": "CRWD",
-"title": "CrowdStrike Stocks Jump 11.18% on Encryption Warning With $43.9 Billion Zscaler Deal Pending",
-"url": "https://finance.yahoo.com/news/crowdstrike-stocks-jump-11-18-161129032.html",
-"pub": "2026-12-03T16:11:29+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T19:33:10+00:00"
+"id": "73309a7de151",
+"t": "",
+"title": "How China’s 2027 Economic Plans May Be Shaped by Latest US Action",
+"url": "https://www.bloomberg.com/news/newsletters/2026-12-04/how-china-s-2027-economic-plans-may-be-shaped-by-latest-us-action",
+"pub": "2026-12-04T12:00:00+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-04T12:14:08+00:00"
 },
 {
-"id": "ec15a95d673e",
-"t": "CRM",
-"title": "New Report: 78% of Global Brands Now Use AI-Generated Content, but the Edge Belongs to Teams That Protect Human Talent",
-"url": "https://finance.yahoo.com/technology/ai/articles/report-78-global-brands-now-161100259.html",
-"pub": "2026-12-03T16:11:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T17:46:17+00:00"
+"id": "cbc381b83088",
+"t": "",
+"title": "Seven Favorite Leadership Quotes From Warren Buffett",
+"url": "https://www.wsj.com/cfo-journal/seven-favorite-leadership-quotes-from-warren-buffett-ce64842a",
+"pub": "2026-12-04T12:00:00+00:00",
+"src": "WSJ",
+"kind": "market",
+"seen": "2026-12-04T12:14:08+00:00"
 },
 {
-"id": "185a16951bf6",
-"t": "GOOGL",
-"title": "Jim Cramer Just Weighed In on Warren Buffett’s 5 Biggest Stock Bets. He Likes This One Better Than All of Them.",
-"url": "https://247wallst.com/investing/2026/12/03/jim-cramer-just-weighed-in-on-warren-buffetts-5-biggest-stock-bets-he-likes-this-one-better-than-all-of-them/",
-"pub": "2026-12-03T16:09:20+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T17:46:17+00:00"
+"id": "f5ae24105ffd",
+"t": "",
+"title": "Jobs Data Key for Fed Rate Path",
+"url": "https://www.bloomberg.com/news/videos/2026-12-04/jobs-data-key-for-fed-rate-path-video",
+"pub": "2026-12-04T11:56:34+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-04T12:14:08+00:00"
 },
 {
-"id": "e2a2db6f1b41",
-"t": "AMZN",
-"title": "UPS Stock Rises as Its CEO Sounds Upbeat on Holiday Shipping",
-"url": "https://247wallst.com/investing/2026/12/03/ups-stock-rises-as-its-ceo-sounds-upbeat-on-holiday-shipping/",
-"pub": "2026-12-03T16:07:30+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T17:46:17+00:00"
+"id": "3a5a061b9bc4",
+"t": "",
+"title": "Magyar Outlines Plan to Tap Bank Savings for Economic Revival",
+"url": "https://www.bloomberg.com/news/articles/2026-12-04/magyar-outlines-plan-to-tap-bank-savings-for-economic-revival",
+"pub": "2026-12-04T11:54:28+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-04T12:14:08+00:00"
 },
 {
-"id": "efca6edd1af9",
-"t": "DELL",
-"title": "Dell Stock Rises as Nvidia Partnership Gets a New AI Upgrade",
-"url": "https://finance.yahoo.com/news/dell-stock-rises-nvidia-partnership-160727218.html",
-"pub": "2026-12-03T16:07:27+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T21:37:48+00:00"
-},
-{
-"id": "2543ed14ec77",
-"t": "MRVL",
-"title": "Prediction: Marvell Technology Stock Will Become a Multibagger by 2030",
-"url": "https://www.fool.com/investing/2026/12/03/prediction-marvell-technology-stock-will-become-a-multibagger-by-2030/",
-"pub": "2026-12-03T16:07:02+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T17:46:17+00:00"
-},
-{
-"id": "18b6a4496f52",
-"t": "TSLA",
-"title": "Trends & Strategies in the Solar Powered EV Charging Station Market 2026-2035 Featuring Tesla, ChargePoint, ABB, SolarEdge Technologies, Beam Global, and Blink Charging",
-"url": "https://finance.yahoo.com/energy/articles/trends-strategies-solar-powered-ev-160700430.html",
-"pub": "2026-12-03T16:07:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T17:46:17+00:00"
-},
-{
-"id": "f3b103f8a885",
-"t": "COP",
-"title": "OVV Stock Soars 88.4% YTD: Should Investors Buy or Move On?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/ovv-stock-soars-88-4-160700204.html",
-"pub": "2026-12-03T16:07:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T21:37:48+00:00"
-},
-{
-"id": "6cc5a56c8f3e",
-"t": "COHR",
-"title": "Can Acuity's $675M Parameter Deal Expand Its Data Center Reach?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/acuitys-675m-parameter-deal-expand-160600622.html",
-"pub": "2026-12-03T16:06:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T17:46:17+00:00"
-},
-{
-"id": "f98fb90c1d1a",
-"t": "AVGO",
-"title": "AMD Rises 6%, Intel Advances 4% as Chip Traders Pick Winners; NVIDIA Dips as Jensen Huang Faces Senate Hearing",
-"url": "https://247wallst.com/investing/2026/12/03/amd-rises-6-intel-advances-4-as-chip-traders-pick-winners-nvidia-dips-as-jensen-huang-faces-senate-hearing/",
-"pub": "2026-12-03T16:05:59+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T17:46:17+00:00"
-},
-{
-"id": "9fa16095b7f4",
-"t": "COST",
-"title": "Costco Wholesale's Strong Sales to Support Share Gains, BofA Says",
-"url": "https://finance.yahoo.com/markets/stocks/articles/costco-wholesale-apos-strong-sales-160546959.html",
-"pub": "2026-12-03T16:05:46+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T17:46:17+00:00"
-},
-{
-"id": "287f876632bd",
-"t": "PLTR",
-"title": "Palantir’s Revenue Jumped 96%. Its Bookings Grew 6%. February’s Report Has to Close That Gap",
-"url": "https://www.tikr.com/blog/palantirs-revenue-jumped-96-its-bookings-grew-6-februarys-report-has-to-close-that-gap",
-"pub": "2026-12-03T16:05:39+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T17:46:17+00:00"
-},
-{
-"id": "a3ea8a087b67",
-"t": "META",
-"title": "1 Stat That Makes Meta Platforms Hard to Ignore This December",
-"url": "https://www.fool.com/investing/2026/12/03/1-stat-that-makes-meta-platforms-hard-to-ignore-this-december/",
-"pub": "2026-12-03T16:05:01+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T17:46:17+00:00"
-},
-{
-"id": "0ea224ab23db",
-"t": "CRCL",
-"title": "Strategy, Coinbase Shares Plunge Amid Quantum Security Fears, Gold Surges",
-"url": "https://www.cryptoprowl.com/releases/strategy-coinbase-shares-plunge-amid-quantum-security-fears-gold-surges-8198",
-"pub": "2026-12-03T16:04:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T19:33:10+00:00"
-},
-{
-"id": "0029185f1eda",
-"t": "GOOGL",
-"title": "Prediction: Alphabet Stock Could Deliver 30% Gains Over the Next 12 Months",
-"url": "https://247wallst.com/investing/2026/12/03/prediction-alphabet-stock-could-deliver-30-gains-over-the-next-12-months/",
-"pub": "2026-12-03T16:03:30+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T17:46:17+00:00"
-},
-{
-"id": "806d5c2b2935",
-"t": "MSFT",
-"title": "Desktop Virtualization in Manufacturing Market Forecast to Grow from $1.55 Billion (2025) to $5.26 Billion by 2035, Profiling Microsoft, AWS, Citrix, VMware, Nutanix, Dell & Other Key Players",
-"url": "https://finance.yahoo.com/technology/articles/desktop-virtualization-manufacturing-market-forecast-160200051.html",
-"pub": "2026-12-03T16:02:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T17:46:17+00:00"
-},
-{
-"id": "6a7b3dbd4e50",
-"t": "CRCL",
-"title": "Circle, Nairobi Securities Exchange Explore Stablecoins for Kenyan Markets",
-"url": "https://www.cryptoprowl.com/releases/circle-nairobi-securities-exchange-explore-stablecoins-for-kenyan-markets-8197",
-"pub": "2026-12-03T16:02:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T19:33:10+00:00"
-},
-{
-"id": "9ea4657cf826",
-"t": "RGTI",
-"title": "Why Rigetti Quantum Stock Popped Today",
-"url": "https://www.fool.com/investing/2026/12/03/why-rigetti-quantum-stock-popped-today/",
-"pub": "2026-12-03T16:01:24+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T19:33:10+00:00"
-},
-{
-"id": "57c447d03401",
-"t": "ORCL",
-"title": "$250 billion SAP surveyed over 4,000 workers and managers. It found that bosses are pressing ahead with AI without any clear guidance",
-"url": "https://finance.yahoo.com/technology/ai/articles/250-billion-sap-surveyed-over-160116341.html",
-"pub": "2026-12-03T16:01:16+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T21:37:48+00:00"
-},
-{
-"id": "bf44c0cbfa91",
-"t": "MSFT",
-"title": "Brazil Digital Transformation Market Forecast to Grow from $14.50 Billion (2025) to $51.44 Billion by 2035, Profiling TOTVS, Microsoft, Vivo, Itau Unibanco, Stefanini, Nubank & Other Key Players",
-"url": "https://finance.yahoo.com/technology/articles/brazil-digital-transformation-market-forecast-160100505.html",
-"pub": "2026-12-03T16:01:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T17:46:17+00:00"
-},
-{
-"id": "f4aa376913ef",
-"t": "GOOGL",
-"title": "Is IonQ Stock Worth More Than Its Rivals?",
-"url": "https://www.trefis.com/stock/ionq/articles/630892/is-ionq-stock-worth-more-than-its-rivals/2026-12-03",
-"pub": "2026-12-03T16:00:18+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T17:46:17+00:00"
-},
-{
-"id": "6195a703ec2a",
-"t": "ORCL",
-"title": "Oracle’s Credit Default Swap Spreads Hit Record Highs. What It Means for ORCL Stock.",
-"url": "https://www.barchart.com/story/news/9123389/oracles-credit-default-swap-spreads-hit-record-highs-what-it-means-for-orcl-stock",
-"pub": "2026-12-03T16:00:13+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T23:26:17+00:00"
-},
-{
-"id": "68d445147b89",
-"t": "ADI",
-"title": "Analog Devices (ADI) Upgraded to Strong Buy: Here's What You Should Know",
-"url": "https://finance.yahoo.com/markets/stocks/articles/analog-devices-adi-upgraded-strong-160003992.html",
-"pub": "2026-12-03T16:00:03+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T19:33:10+00:00"
-},
-{
-"id": "304936a9ac29",
-"t": "NNE",
-"title": "Nano Nuclear Energy Inc. (NNE) Upgraded to Buy: Here's What You Should Know",
-"url": "https://finance.yahoo.com/markets/stocks/articles/nano-nuclear-energy-inc-nne-160003299.html",
-"pub": "2026-12-03T16:00:03+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T21:37:48+00:00"
-},
-{
-"id": "a70732a69a16",
-"t": "TKR",
-"title": "Timken Named to Newsweek's America's Most Responsible Companies List for Seventh Time",
-"url": "https://finance.yahoo.com/small-business/articles/timken-named-newsweeks-americas-most-160000244.html",
-"pub": "2026-12-03T16:00:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T17:46:17+00:00"
-},
-{
-"id": "3dbce4928828",
-"t": "STM",
-"title": "Switching Regulators Power Management IC Market Forecast to Grow from $15 Billion (2025) to $30 Billion by 2035, Profiling Texas Instruments, Analog Devices, Infineon, STMicroelectronics & Other Key Players",
-"url": "https://finance.yahoo.com/technology/articles/switching-regulators-power-management-ic-160000830.html",
-"pub": "2026-12-03T16:00:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T19:33:10+00:00"
+"id": "e55bbe8925be",
+"t": "",
+"title": "India’s Growth Boom Gives RBI Room to Get Tough on Inflation",
+"url": "https://www.bloomberg.com/news/articles/2026-12-04/india-s-growth-boom-gives-rbi-room-to-get-tough-on-inflation",
+"pub": "2026-12-04T11:49:54+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-04T12:14:08+00:00"
 },
 {
 "id": "40f0e7b8f494",
@@ -8061,6 +8152,16 @@
 "src": "WSJ",
 "kind": "market",
 "seen": "2026-12-04T11:44:12+00:00"
+},
+{
+"id": "ba2abf10b1ce",
+"t": "",
+"title": "Bitcoin Extends Losses, OpenAI Report Revives Payoff Fears",
+"url": "https://www.bloomberg.com/news/videos/2026-12-04/the-opening-trade-12-04-2026-video",
+"pub": "2026-12-04T11:29:44+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-04T12:14:08+00:00"
 },
 {
 "id": "b9e5a5266da2",
@@ -8111,6 +8212,16 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-12-04T11:44:12+00:00"
+},
+{
+"id": "8f7642026806",
+"t": "",
+"title": "Novo Nordisk A/S (NOVOb.CO) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1GZjVCS2cyMm90UU8xM05DVDhoZnZnTUxWNzJ0UmhfSFBtT2FobDBxVWVvb1BZcERrWGlmV1c2VFJOcnJHcUk0R2JaUnZuOFZJeWdMMzNidjR6YVR5OVhMQw?oc=5",
+"pub": "2026-12-04T11:13:54+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T12:14:08+00:00"
 },
 {
 "id": "dc47a43152e4",
@@ -8613,6 +8724,16 @@
 "seen": "2026-12-04T09:15:07+00:00"
 },
 {
+"id": "f30a478450d4",
+"t": "",
+"title": "TW0002207008.TXEA%5EK23 - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQOG5CaXpPaEZKeTM1Vzh3RWxzeFpIWHJIWTFYdkFJcDlDQXcwRnR4VlJzM05QcFFISGN3a3o2WjByTGhZbS15aDNDckxLSjVReDNMakNUZkZRdTRaM2dzMHNzWFNQbXJ2YndwMjk5V3lLX3NuWTlBajVJdjFIWV9fUWMxM2s?oc=5",
+"pub": "2026-12-04T09:04:46+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T12:14:08+00:00"
+},
+{
 "id": "e62378155f32",
 "t": "",
 "title": "Bing Gordon on the Gamification of Everything",
@@ -9021,6 +9142,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-12-04T11:13:43+00:00"
+},
+{
+"id": "a72a076ca083",
+"t": "",
+"title": "SPORTS.BIV - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNakVQb3B5STh4Um5vRHFOUDBLcmhIanJEaU5wMDllT2dqcTNiSGc3eDA2bUNTczNvczNOV0JnNGM1MXNKNWN4QnBhSUZiOXZYUlZrdkJaSmtCRnljNWNHVEJMTjVzQ1hMaVU2T2RjSlVvTkpFdGstRmRrc1NMMmtLVDYtZ0J0eHdZZzNYMXRfNWtscUtO?oc=5",
+"pub": "2026-12-04T06:43:35+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T12:14:08+00:00"
 },
 {
 "id": "7860e3c8529c",
@@ -10891,136 +11022,6 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-12-04T03:26:21+00:00"
-},
-{
-"id": "2e08b561dad2",
-"t": "",
-"title": "Bank of Japan deputy governor Himino: BoJ's previous monetary easing and government actions boosted economy, supported modest wage and inflation gains",
-"url": "https://www.financialjuice.com/News/9879311/Bank-of-Japan-deputy-governor-Himino-BoJs-previous-monetary-easing-and-government-actions-boosted-economy-supported-modest-wage-and-inflation-gains.aspx?xy=rss",
-"pub": "2026-12-04T03:07:10+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-04T03:26:21+00:00"
-},
-{
-"id": "668ecd044e78",
-"t": "",
-"title": "Yen Risks Further Slide as Payrolls Loom After US-Japan Talks",
-"url": "https://www.bloomberg.com/news/articles/2026-12-04/yen-risks-further-slide-as-payrolls-loom-after-us-japan-talks",
-"pub": "2026-12-04T03:02:16+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-04T03:26:21+00:00"
-},
-{
-"id": "c618daa89af2",
-"t": "",
-"title": "Black Diamond Resources Tbk PT (COAL.JK) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5OeHhUcnRSbFU2MEE2VTZpN1BFT0Z4VEJXSVhIZjgyRlJ0MWFNN3U5OWNEaW5XVTJoSFlOU2FaS1ZFQW13UmJPTHRpRGlyMDhZTFR6XzZkaHBkNnA3RElNZnBuZW5NS1U?oc=5",
-"pub": "2026-12-04T03:00:36+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T06:59:35+00:00"
-},
-{
-"id": "811433c8e19d",
-"t": "",
-"title": "Allane SE (LNSX.HA) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5xYmdPWTdLTmY4a2plX0QxRjBFMEpwbHNqZGYyMUxtVnZfRUUyaTFQU2UtLWhydER2YWNiNHVaUUt4Rk4tWEpTcHhnTnhYN2JWd003RHcwT2tNaW1kYWpIamRxNk1QV3Zq?oc=5",
-"pub": "2026-12-04T02:56:25+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T11:13:43+00:00"
-},
-{
-"id": "5e8b338c690c",
-"t": "",
-"title": "9235.JSA - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNMUE0S1ctNHBPUUM3aElyLVdkSXRYYjZlaTNFU3VSbnEyNWJzdy13alo2ektJY29fVHFiMDBiVldlSm1LTHpUM1pjX3JkclRmT3p3WjdsamJFbzlhZVMzd0VENUNOczhKUllOa01CWkxLRkktRkFtcnhwb3J5LVhNV3JSZ0U5NjFFbnJjOVNQZzA?oc=5",
-"pub": "2026-12-04T02:54:50+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T09:51:06+00:00"
-},
-{
-"id": "d83dfe4e20a1",
-"t": "",
-"title": "FT Vest US Equity Deep Buffer ETF - April (DAPR.N) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5xYlVQc29RTTNnZGZaT0d5bHFIMjFyam1zUDVsNnZCU0NsVDRRX0dCU2ZvUEVocEhXRURxNE5ELVBYY0lLQTQ1Smdob3ljQ2hXUmVhMkhIcWlub0VabmIyalJsSFd2ZUQtVE5Z?oc=5",
-"pub": "2026-12-04T02:52:33+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T08:34:27+00:00"
-},
-{
-"id": "a41354b861ad",
-"t": "",
-"title": "NLST.OQ - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5mY1M2eVNWVEIxVGtORE9uc1Q5cWp1bVpDSm5IMlZ6YVhJQXZ2VmhTelNQeWtJRENaNkg3UVhJLW1UcEgxNlhWZXlJUXBteFRfV19NYml2N2xjRGJCMzFYTHVqd0NXVW9XWWpqVDVTS0JvbkVlTnVndHd3?oc=5",
-"pub": "2026-12-04T02:39:25+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T11:13:43+00:00"
-},
-{
-"id": "491ecf2aebcb",
-"t": "",
-"title": "BUUU Group Ltd (BUUU.OQ) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFB1a0JnakFoYUtsNnNmcVo0OEowWlJFTUg2aGtVYnB4clJYMTEyRURZQ2duYWRKVHhqNWZ5MzZpaUVjdTcyQVBMQk5TMUsxZUp1T3BVempWUUliWDMtbkRzc21sV2xRUWRzbndMVHl3UQ?oc=5",
-"pub": "2026-12-04T02:34:19+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T10:14:01+00:00"
-},
-{
-"id": "0553b2b1d617",
-"t": "",
-"title": "India Bond Traders Divided Over the Size of RBI’s Rate Hike",
-"url": "https://www.bloomberg.com/news/newsletters/2026-12-04/india-bond-traders-divided-over-the-size-of-rbi-s-rate-hike",
-"pub": "2026-12-04T02:32:19+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-04T03:26:21+00:00"
-},
-{
-"id": "e867dabbc608",
-"t": "",
-"title": "Bottled sparkling water recalled nationwide over laceration hazard",
-"url": "https://www.foxbusiness.com/economy/bottled-sparkling-water-recalled-nationwide-over-laceration-hazard",
-"pub": "2026-12-04T02:31:39+00:00",
-"src": "Fox Business",
-"kind": "market",
-"seen": "2026-12-04T03:26:21+00:00"
-},
-{
-"id": "1fa094726c83",
-"t": "",
-"title": "Venezuela opposition leader Gonzalez returns to country",
-"url": "https://www.financialjuice.com/News/9879290/Venezuela-opposition-leader-Gonzalez-returns-to-country.aspx?xy=rss",
-"pub": "2026-12-04T02:30:43+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-04T03:26:21+00:00"
-},
-{
-"id": "f80bbb16febe",
-"t": "",
-"title": "6039JPY.JPx - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxONFB3Z3owN2pHS0p5bE1QRXNTV3hTS3prT2s3d1BqVW9IVzhVU3NwV2RGeDFZME5nbW5od0x6LWdsSmJ3YjZlN3hTRmNEZUtIWmhzZklWcVlyMEhvNGNhUDNDeTFtdUFSSXQ1Um1rLXd1Vy0ySTdOd0EtVFBNUmNnam5sa2xneE1MNHhj?oc=5",
-"pub": "2026-12-04T02:27:47+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T10:14:01+00:00"
-},
-{
-"id": "0acb7a557610",
-"t": "",
-"title": "Shanghai Mechanical & Electrical Industry Co Ltd (900925.SS) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBrNWU0ajk4WUZVVjhTMW5ieTB2UFhwNU5IcEgzLTF0RlJRUk5RQmgzZTRha0dnbzNZWUhTeXV3VnFUNHM4Q2NGdFF0cVo1ZnRNRDl0QVNQVElZYWRCa3V3eV9DTzJkT2ctcVY1N2JlMA?oc=5",
-"pub": "2026-12-04T02:27:32+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T10:14:01+00:00"
 }
 ]
 }
