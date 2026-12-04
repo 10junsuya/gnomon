@@ -5,6 +5,7 @@ aleph/template.html 에 데이터를 넣어 파일 하나로 만들어요. 지�
 - 회사 정보: data/companies.json
 - 분기 실적: data/quarterly.json
 - 제품 그림(ART)과 회사 한글 이름: index.html 에서 그대로 읽어 와요 (복사만 하고 고치지 않아요)
+- 산업 지도·관계 상세·계약 장부 화면 조각: aleph/parts/*.html
 
 쓰는 법: python3 scripts/build_aleph.py
 """
@@ -70,7 +71,18 @@ def main():
     quarterly = json.loads(read("data", "quarterly.json"))
 
     html = read("aleph", "template.html")
-    for key, val in (("__DATA__", embed(slim)), ("__QUARTERLY__", embed(quarterly)), ("__NAMES__", embed(names)), ("__ART__", art)):
+    parts = []
+    for key, name in (("__P_MAP__", "map"), ("__P_PROMAP__", "promap"), ("__P_REL__", "rel"), ("__P_LEDGER__", "ledger")):
+        frag = read("aleph", "parts", name + ".html")
+        if "<script" in frag.lower() or "</template" in frag.lower():
+            print("화면 조각 %s 에 넣으면 안 되는 태그가 있어요." % name)
+            return 1
+        # 글꼴은 앱과 같은 것 하나만 써요 (고정폭 글꼴·넓은 자간은 빼요)
+        frag = frag.replace("font-family: 'IBM Plex Mono', monospace", "font-family: inherit")
+        frag = frag.replace("font-family: 'IBM Plex Sans KR', system-ui, sans-serif", "font-family: inherit")
+        frag = re.sub(r"letter-spacing: 0\.0[4-8]em;?\s*", "", frag)
+        parts.append((key, frag))
+    for key, val in [("__DATA__", embed(slim)), ("__QUARTERLY__", embed(quarterly)), ("__NAMES__", embed(names)), ("__ART__", art)] + parts:
         if html.count(key) != 1:
             print("틀 파일에 %s 자리가 하나가 아니에요." % key)
             return 1

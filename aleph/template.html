@@ -4,16 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>노몬 · 새 화면 (미리 보기)</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{--ink:#15171A; --tx2:#3B3E44; --muted:#5A5E65; --soft:#6B6F76; --line:#E4E5E7; --line2:#ECEDEF; --btn:#D5D7DA;
   --side:#17191D; --side2:#202328; --side3:#33363C; --sidetx:#C4C7CC; --sidemu:#8A8E95; --pt:#9A7B3C; --gold:#7A5F26; --rk:#F3F1EC; --rks:#8A8E95;
-  --sans:'IBM Plex Sans KR',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif; --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace}
+  --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',sans-serif; --mono:var(--sans)}
 *{box-sizing:border-box}
 html,body{margin:0; min-height:100%}
-body{font-family:var(--sans); font-size:14px; line-height:1.6; color:var(--ink); background:#fff; -webkit-font-smoothing:antialiased}
+body{font-family:var(--sans); font-size:14px; line-height:1.6; font-variant-numeric:tabular-nums; letter-spacing:-.005em; color:var(--ink); background:#fff; -webkit-font-smoothing:antialiased}
 button,input{font:inherit; color:inherit}
 main a{color:#1D2B4F} main a:hover{color:#0E1630}
 .mono{font-family:var(--mono)}
@@ -22,9 +20,9 @@ main a{color:#1D2B4F} main a:hover{color:#0E1630}
 /* 왼쪽 메뉴 */
 .side{flex:0 0 248px; max-width:100%; background:var(--side); color:var(--sidetx); padding:20px 16px; display:flex; flex-direction:column; gap:18px; position:sticky; top:0; height:100vh; overflow-y:auto}
 .brand{display:flex; align-items:baseline; gap:8px; text-decoration:none}
-.brand b{font-weight:700; font-size:17px; letter-spacing:.08em; color:#fff}
+.brand b{font-weight:700; font-size:17px; letter-spacing:.02em; color:#fff}
 .brand span{font-size:12px; color:var(--sidemu)}
-.lab{font-family:var(--mono); font-size:11px; letter-spacing:.06em; color:var(--sidemu)}
+.lab{font-size:12px; color:var(--sidemu)}
 .scope{border:1px solid var(--side3); background:var(--side2); border-radius:6px; padding:12px; display:flex; flex-direction:column; gap:8px}
 .scope b{font-weight:600; color:#fff}
 .scope .r{display:flex; justify-content:space-between; font-size:12px}
@@ -59,12 +57,12 @@ main a{color:#1D2B4F} main a:hover{color:#0E1630}
 /* 본문 */
 main{flex:999 1 560px; min-width:0; display:flex; flex-direction:column}
 .page{max-width:920px; width:100%; padding:28px 40px 48px; display:flex; flex-direction:column; gap:28px}
-.crumb{font-family:var(--mono); font-size:12px; color:var(--muted); letter-spacing:.04em; border-bottom:1px solid var(--line); padding-bottom:12px}
+.crumb{font-size:13px; color:var(--muted); border-bottom:1px solid var(--line); padding-bottom:12px}
 .crumb a{color:inherit; text-decoration:none} .crumb a:hover{text-decoration:underline} .crumb b{font-weight:400; color:var(--ink)}
 .head{display:flex; flex-direction:column; gap:10px}
 .head .row{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
 h1{margin:0; font-size:30px; font-weight:700; letter-spacing:-.01em; line-height:1.25}
-.head .meta{font-family:var(--mono); font-size:12px; color:var(--muted)}
+.head .meta{font-size:13px; color:var(--muted)}
 .btn{border:1px solid var(--btn); background:#fff; border-radius:6px; padding:8px 14px; font-size:13px; cursor:pointer}
 .btn:hover{border-color:var(--ink)} .btn.on{background:var(--ink); color:#fff; border-color:var(--ink)}
 .head p{margin:0; font-size:17px; line-height:1.6; max-width:680px}
@@ -168,6 +166,71 @@ table.vs td.n{font-family:var(--mono)}
 .cgrid span{display:block; font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 footer{margin-top:auto; border-top:1px solid var(--line); padding:12px 40px; font-family:var(--mono); font-size:11px; color:var(--muted); display:flex; gap:20px; flex-wrap:wrap}
 
+/* 산업 지도 */
+.page.wide{max-width:none}
+.mapwrap{overflow-x:auto; border:1px solid var(--line); border-radius:8px; background:#fff}
+.mapwrap [data-co]{cursor:pointer; text-decoration:underline; text-decoration-color:#B9BBC0; text-underline-offset:3px}
+.mapwrap [data-co]:hover{border-color:var(--ink) !important}
+.mapwrap [data-basis]{cursor:pointer}
+
+/* Pro workspace */
+body.pro .app{display:none}
+.proapp{display:none; min-height:100vh; flex-direction:column; background:#F4F5F6; font-size:13px}
+body.pro .proapp{display:flex}
+.ph{background:var(--side); color:var(--sidetx); display:flex; align-items:stretch; padding:0 12px; flex-wrap:wrap}
+.ph .logo{display:flex; align-items:center; gap:10px; padding:10px 14px 10px 0; text-decoration:none}
+.ph .logo b{font-weight:700; letter-spacing:.02em; color:#fff; font-size:15px}
+.ph .logo span{font-size:11px; color:var(--side); background:#E8E9EB; border-radius:3px; padding:1px 6px; font-weight:600}
+.ph .tabs2{display:flex; align-items:flex-end; gap:2px; flex:1 1 400px; min-width:0; flex-wrap:wrap}
+.ph .tabs2 a{background:var(--side2); color:var(--sidetx); text-decoration:none; padding:9px 14px; border-radius:6px 6px 0 0}
+.ph .tabs2 a.on{background:#F4F5F6; color:var(--ink); font-weight:600}
+.ph .cmd{display:flex; align-items:center; padding:8px 0}
+.ph .cmd button{display:flex; align-items:center; gap:10px; background:var(--side2); border:1px solid var(--side3); border-radius:6px; padding:7px 10px; color:var(--sidemu); cursor:pointer}
+.ph .cmd kbd{font:inherit; font-size:11px; border:1px solid var(--side3); border-radius:4px; padding:1px 6px}
+.pb{flex:1; display:flex; flex-wrap:wrap; align-items:stretch}
+.pn{flex:0 0 196px; max-width:100%; background:#fff; border-right:1px solid var(--line); padding:14px 8px; display:flex; flex-direction:column; gap:1px}
+.pn .lab{color:var(--muted); padding:14px 8px 6px} .pn .lab:first-child{padding-top:0}
+.pn a{color:var(--tx2); text-decoration:none; padding:7px 8px; border-radius:4px; display:flex; gap:8px; justify-content:flex-start}
+.pn a:hover{background:#F4F5F6}
+.pn a.on{color:var(--ink); background:var(--line2); font-weight:600}
+.pn a i{font-style:normal; font-size:11px; color:var(--soft); width:10px}
+.pn a em{font-style:normal; margin-left:auto; font-size:11px; color:var(--soft)}
+.pn a em.b{background:var(--ink); color:#fff; border-radius:9px; padding:0 7px; line-height:18px; align-self:center}
+.pn .back{margin-top:auto; padding:20px 8px 2px; color:#1D2B4F}
+.pm{flex:999 1 560px; min-width:0; padding:16px 20px 24px; display:flex; flex-direction:column; gap:14px}
+.pm a{color:#1D2B4F}
+.pm h1{font-size:22px; font-weight:700; letter-spacing:0}
+.pm .hd{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
+.pm .hd span{font-size:12px; color:var(--muted)}
+.pm .tools{margin-left:auto; display:flex; gap:6px; flex-wrap:wrap; align-items:center}
+.pm .tools input,.pm .tools select{border:1px solid var(--btn); border-radius:5px; padding:6px 9px; background:#fff; font-size:13px}
+.pbtn{border:1px solid var(--btn); background:#fff; border-radius:5px; padding:6px 11px; font-size:13px; cursor:pointer; text-decoration:none; color:var(--ink) !important}
+.pbtn:hover{border-color:var(--ink)} .pbtn.k{background:var(--ink); color:#fff !important; border-color:var(--ink)}
+.card{background:#fff; border:1px solid var(--line); border-radius:6px; padding:14px 16px; display:flex; flex-direction:column; gap:10px; min-width:0}
+.card h2{margin:0; font-size:14px; font-weight:700}
+.card.flat{padding:0; overflow:auto}
+table.g{width:100%; border-collapse:collapse; font-size:13px}
+table.g th{position:sticky; top:0; background:#FAFAFA; text-align:right; font-weight:500; font-size:12px; color:var(--muted); padding:8px 12px; border-bottom:1px solid var(--line); white-space:nowrap; cursor:pointer; user-select:none}
+table.g th.l,table.g td.l{text-align:left}
+table.g th.s{color:var(--ink); font-weight:700}
+table.g td{padding:7px 12px; border-bottom:1px solid var(--line2); text-align:right; white-space:nowrap}
+table.g td.w{white-space:normal; min-width:260px}
+table.g tr:hover td{background:#FAFAFA}
+table.g td a{text-decoration:none; font-weight:600; color:var(--ink)} table.g td a:hover{text-decoration:underline}
+.tier{font-size:11px; border:1px solid var(--line); border-radius:3px; padding:0 5px; color:var(--muted); white-space:nowrap}
+.chips{display:flex; gap:6px; flex-wrap:wrap}
+.chips span{display:inline-flex; gap:6px; align-items:center; border:1px solid var(--btn); background:#fff; border-radius:999px; padding:4px 6px 4px 12px}
+.chips span button{border:0; background:none; cursor:pointer; color:var(--muted); padding:0 4px}
+.pf{background:#fff; border-top:1px solid var(--line); padding:7px 14px; font-size:11px; color:var(--muted); display:flex; gap:18px; flex-wrap:wrap}
+.pal{position:fixed; inset:0; background:rgba(21,23,26,.35); display:none; align-items:flex-start; justify-content:center; padding-top:12vh; z-index:20}
+.pal.on{display:flex}
+.pal>div{width:min(560px,92vw); background:#fff; border-radius:8px; box-shadow:0 12px 40px rgba(0,0,0,.25); overflow:hidden; font-size:14px}
+.pal input{width:100%; border:0; border-bottom:1px solid var(--line); padding:14px 16px; outline:none; font-size:15px}
+.pal ul{list-style:none; margin:0; padding:6px; max-height:46vh; overflow:auto}
+.pal li a{display:flex; justify-content:space-between; gap:12px; padding:8px 10px; border-radius:5px; text-decoration:none; color:var(--ink)}
+.pal li a.on,.pal li a:hover{background:#F4F5F6}
+.pal li a span{color:var(--soft); font-size:12px}
+
 @media (max-width:820px){
   .side{flex:1 1 100%; position:static; height:auto; gap:12px; padding:14px 16px}
   .side .scope,.side .sw,.side .nav.macro,.side .bottom a.s{display:none}
@@ -201,8 +264,8 @@ footer{margin-top:auto; border-top:1px solid var(--line); padding:12px 40px; fon
     </div>
     <div class="sw" role="group" aria-label="Aleph 보기 전환"><a href="#/" class="on">산업</a><a href="#/soon/geo">국제 정세</a></div>
     <div class="nav">
-      <span class="lab">ALEPH</span>
-      <a href="#/soon/map" data-nav="map">산업 지도</a>
+      <span class="lab">알레프</span>
+      <a href="#/map" data-nav="map">산업 지도</a>
       <a href="#/" data-nav="co">회사</a>
       <a href="#/watch" data-nav="watch">관심 회사 <span id="n-watch">0</span></a>
     </div>
@@ -212,13 +275,43 @@ footer{margin-top:auto; border-top:1px solid var(--line); padding:12px 40px; fon
       <a href="#/soon/ind" data-nav="ind">지표</a>
     </div>
     <div class="bottom">
-      <a class="pro" href="#/soon/pro">Pro workspace <span aria-hidden="true">→</span></a>
+      <a class="pro" href="#/pro">Pro workspace <span aria-hidden="true">→</span></a>
       <a class="s" href="#/soon/set">설정</a>
       <a class="s" href="#/soon/ask">문의</a>
     </div>
   </nav>
   <main><div class="page" id="main"></div><footer id="foot"></footer></main>
 </div>
+
+<div class="proapp">
+  <header class="ph">
+    <a class="logo" href="#/pro"><b>GNOMON</b><span>PRO</span></a>
+    <div class="tabs2" id="ptabs"></div>
+    <div class="cmd"><button type="button" id="cmd">명령 · 검색 <kbd>Ctrl K</kbd></button></div>
+  </header>
+  <div class="pb">
+    <nav class="pn" aria-label="워크스페이스 메뉴">
+      <span class="lab">작업 순서</span>
+      <a href="#/pro" data-p="map"><i>1</i>산업 지형도</a>
+      <a href="#/pro/find" data-p="find"><i>2</i>회사 찾기</a>
+      <a href="#/pro/rel" data-p="rel"><i>3</i>관계 추적</a>
+      <a href="#/pro/grid" data-p="grid"><i>4</i>비교 표</a>
+      <a href="#/pro/out" data-p="out"><i>5</i>내보내기</a>
+      <span class="lab">지켜보기</span>
+      <a href="#/pro/ledger" data-p="ledger">계약 장부</a>
+      <a href="#/pro/news" data-p="news">바뀐 것 <em class="b" id="n-news"></em></a>
+      <a href="#/pro/src" data-p="src">출처 목록 <em id="n-src"></em></a>
+      <a class="back" href="#/">← 일반 화면</a>
+    </nav>
+    <main class="pm" id="pmain"></main>
+  </div>
+  <footer class="pf" id="pfoot"></footer>
+</div>
+<div class="pal" id="pal"><div><input id="palq" type="search" placeholder="회사 이름, 기호, 화면 이름" aria-label="명령 · 검색" autocomplete="off"><ul id="pall"></ul></div></div>
+<template id="p-map">__P_MAP__</template>
+<template id="p-promap">__P_PROMAP__</template>
+<template id="p-rel">__P_REL__</template>
+<template id="p-ledger">__P_LEDGER__</template>
 
 <script type="application/json" id="d-co">__DATA__</script>
 <script type="application/json" id="d-q">__QUARTERLY__</script>
@@ -276,6 +369,9 @@ function route(){
   if(m && isCo(m[1].toUpperCase())) return {v:"co", t:m[1].toUpperCase()};
   m = /^#\/vs\/([A-Za-z0-9.\-]+)\/([A-Za-z0-9.\-]+)/.exec(h);
   if(m && isCo(m[1].toUpperCase()) && isCo(m[2].toUpperCase())) return {v:"vs", t:m[1].toUpperCase(), u:m[2].toUpperCase()};
+  m = /^#\/pro(?:\/([a-z]+))?(?:\/([A-Za-z0-9.\-]+))?(?:\/([A-Za-z0-9.\-]+))?/.exec(h);
+  if(m) return {v:"pro", k:m[1] || "map", a:(m[2]||"").toUpperCase(), b:(m[3]||"").toUpperCase()};
+  if(/^#\/map/.test(h)) return {v:"map"};
   m = /^#\/soon\/([a-z]+)/.exec(h);
   if(m) return {v:"soon", k:m[1]};
   if(/^#\/watch/.test(h)) return {v:"watch"};
@@ -288,23 +384,21 @@ const card = (t) => `<a href="#/co/${esc(t)}"><b>${esc(nameOf(t))}</b><i>${esc(t
 function home(){
   const by = byCat();
   const cats = Object.keys(by).sort((a,b) => by[b].length - by[a].length || a.localeCompare(b,"ko"));
-  return crumb([["ALEPH"],["회사"]]) + `<header class="head"><div class="row"><h1>회사</h1><span class="meta">${TICKS.length}곳 · 분야 ${cats.length}개</span></div>
+  return crumb([["알레프"],["회사"]]) + `<header class="head"><div class="row"><h1>회사</h1><span class="meta">${TICKS.length}곳 · 분야 ${cats.length}개</span></div>
     <p>분야를 고르거나 왼쪽 검색에서 이름으로 찾아요.</p></header>
     ${cats.map((c) => `<section class="cg"><h2>${esc(c)} · ${by[c].length}</h2><div class="cgrid">${by[c].map(card).join("")}</div></section>`).join("")}`;
 }
 
 function watchPage(){
-  return crumb([["ALEPH"],["관심 회사"]]) + `<header class="head"><div class="row"><h1>관심 회사</h1><span class="meta">${WATCH.length}곳</span></div>
+  return crumb([["알레프"],["관심 회사"]]) + `<header class="head"><div class="row"><h1>관심 회사</h1><span class="meta">${WATCH.length}곳</span></div>
     <p>${WATCH.length ? "회사 페이지에서 추가한 회사예요. 이 브라우저에만 저장돼요." : "아직 없어요. 회사 페이지 오른쪽 위의 '관심 회사에 추가'를 누르면 여기에 모여요."}</p></header>
     <div class="cgrid">${WATCH.map(card).join("")}</div>`;
 }
 
 const SOON = {
-  map:["산업 지도", "상자와 화살표로 산업 전체를 보여 주는 지형도예요. 시안은 정해졌고, 다음 차례로 만들어요."],
   geo:["국제 정세", "산업이 아니라 나라·정책을 기준으로 보는 화면이에요. 아직 만들지 않았어요."],
   cal:["발표 캘린더", "지금 앱에 있는 발표 일정이에요. 새 화면으로는 아직 옮기지 않았어요.", true],
   ind:["지표", "지금 앱에 있는 매크로 지표예요. 새 화면으로는 아직 옮기지 않았어요.", true],
-  pro:["Pro workspace", "실무자용 화면이에요. 관계 숫자, 계약 장부, 비교 표, 내보내기가 들어가요. 한국 공시 데이터를 받은 뒤에 만들어요."],
   set:["설정", "아직 바꿀 수 있는 설정이 없어요."],
   ask:["문의", "문의 창구는 앱을 공개할 때 열어요."],
 };
@@ -390,7 +484,7 @@ function chainHtml(t){
   }
   const rel = (co.rel||[]).filter(isCo);
   if(rel.length) h += `<span style="font-size:13px">경쟁 · 관련 회사: ${rel.map((r) => `<a href="#/co/${esc(r)}">${esc(nameOf(r))}</a>`).join(" · ")}</span>`;
-  h += `<a href="#/soon/map" style="font-size:13px">산업 지도에서 전체 보기 →</a>`;
+  h += `<a href="#/map" style="font-size:13px">산업 지도에서 전체 보기 →</a>`;
   return `<div style="display:flex; flex-direction:column; gap:12px">${h}</div>`;
 }
 
@@ -430,7 +524,7 @@ function company(t){
   const nQ = Q.co[t] ? Q.co[t].q.length : 0;
   const C = D.chain[t], nRel = C ? (C.up||[]).length + (C.down||[]).length : 0;
   const sg = suggest(t), w = WATCH.includes(t);
-  return crumb([["ALEPH", "#/"], [co.cat, "#/"], [nameOf(t)]]) + `
+  return crumb([["알레프", "#/"], [co.cat, "#/"], [nameOf(t)]]) + `
     <header class="head"><div class="row"><h1>${esc(nameOf(t))}</h1><span class="meta">${esc(t)} · ${esc(co.tag||"")}</span>
       <button type="button" class="btn${w?" on":""}" id="watch" style="margin-left:auto">${w?"관심 회사에 있음":"관심 회사에 추가"}</button></div>
       <p>${esc(co.one||"")}</p></header>
@@ -462,7 +556,7 @@ function versus(a, b){
   const nprod = (t) => { const P = D.products[t]; return P ? P.cats.reduce((s,c) => s + c.items.length, 0) + "개" : "—"; };
   const links = (t) => { const C = D.chain[t]; if(!C) return "—"; return esc((C.up||[]).map((r) => r[0]).join(", ") || "—"); };
   const links2 = (t) => { const C = D.chain[t]; if(!C) return "—"; return esc((C.down||[]).map((r) => r[0]).join(", ") || "—"); };
-  return crumb([["ALEPH", "#/"], [nameOf(a), "#/co/" + a], ["비교"]]) + `
+  return crumb([["알레프", "#/"], [nameOf(a), "#/co/" + a], ["비교"]]) + `
     <header class="head"><div class="row"><h1>${esc(nameOf(a))} · ${esc(nameOf(b))}</h1><span class="meta">비교</span>
       <a class="btn" href="#/vs/${esc(b)}/${esc(a)}" style="margin-left:auto; text-decoration:none; color:var(--ink)">좌우 바꾸기</a></div>
       <p>같은 칸에 같은 기준의 숫자를 나란히 놓았어요. 어느 쪽이 낫다는 판단은 넣지 않았어요.</p></header>
@@ -484,11 +578,259 @@ function versus(a, b){
     <span class="note">실적은 공시값(SEC)이고, '계산값'이라고 적힌 줄은 공시값으로 계산했어요. 두 회사의 최근 분기가 다를 수 있으니 '최근 분기' 줄을 같이 봐 주세요. — 표시는 공시 데이터에 없다는 뜻이에요.</span>`;
 }
 
+/* ---------- 산업 지도 ---------- */
+const ALIAS = {"어플라이드":"AMAT","구글":"GOOGL","델":"DELL","아리스타":"ANET","버티브":"VRT","TSMC":"TSM","ASE":"ASX","KLA":"KLAC","마벨":"MRVL","앰코":"AMKR","SK하이닉스":"SKHY","메타":"META","아마존":"AMZN","오라클":"ORCL","코어위브":"CRWV","시스코":"CSCO","램리서치":"LRCX"};
+const NAME2T = (() => { const m = {}; for(const t of TICKS) m[nameOf(t)] = t; for(const k in ALIAS) if(isCo(ALIAS[k])) m[k] = ALIAS[k]; return m; })();
+const part = (id) => document.getElementById(id).innerHTML;
+const BASES = ["공정 흐름","중심 하나","층","회사 중심","국가","이익 풀"];
+function wireMap(root, pro){
+  root.querySelectorAll(".mapwrap").forEach((w) => { w.innerHTML = w.innerHTML.replace(/\[날짜\]/g, esc((Q.asof||"").slice(0,10))).replace(/\[[^\]<>]{1,12}\]/g, "…"); });
+  root.querySelectorAll(".mapwrap span").forEach((el) => {
+    if(!/nowrap/.test(el.getAttribute("style") || "")) return;
+    const first = el.firstChild, tx = (first && first.nodeType === 3 ? first.textContent : el.textContent).trim();
+    if(NAME2T[tx]){ el.dataset.co = NAME2T[tx]; el.setAttribute("role", "link"); el.tabIndex = 0; el.title = tx + " 회사 페이지 열기"; }
+  });
+  if(!pro) return;
+  root.querySelectorAll(".mapwrap button").forEach((el) => {
+    const tx = el.textContent.trim();
+    if(BASES.includes(tx)){ el.dataset.basis = tx; paintBasis(el); }
+    else if(/^표로 보기/.test(tx)) el.dataset.go = "#/pro/find";
+    else if(/^PPT로/.test(tx)){ el.dataset.go = "#/pro/out"; el.textContent = "내보내기"; }
+    else el.dataset.basis = "?" + tx.replace(/\s*▾$/, "");
+  });
+}
+function paintBasis(el){ const on = el.dataset.basis === BASIS; el.style.background = on ? "#15171A" : "#FFFFFF"; el.style.color = on ? "#FFFFFF" : "#15171A"; el.style.borderColor = on ? "#15171A" : "#D5D7DA"; el.style.fontWeight = on ? "600" : "400"; }
+function mapPage(){
+  return crumb([["알레프", "#/"], ["산업 지도"]]) + `<header class="head"><div class="row"><h1>산업 지도</h1><span class="meta">AI 산업 · 한 장</span></div>
+    <p>칩이 만들어져 AI 서비스가 되기까지를 한 장에 그렸어요. 밑줄이 있는 회사는 누르면 회사 페이지가 열려요.</p></header>
+    <div class="mapwrap">${part("p-map")}</div>
+    <span class="note">지금은 AI 산업 한 장만 있어요. 밑줄이 없는 회사는 아직 노몬에 정보가 없는 회사예요. 더 자세한 지형도와 다른 기준은 <a href="#/pro">Pro workspace</a>에 있어요.</span>`;
+}
+
+/* ---------- Pro workspace ---------- */
+const csvCell = (v) => { const s = v == null ? "" : String(v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+function download(name, rows){
+  const blob = new Blob(["﻿" + rows.map((r) => r.map(csvCell).join(",")).join("\r\n")], {type:"text/csv;charset=utf-8"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+const QQ = (t) => Q.co[t] && Q.co[t].q.length ? Q.co[t].q : null;
+function facts(t){
+  const q = QQ(t), r = q ? q[q.length-1] : null;
+  let yoy = null, s4 = null;
+  if(r){ const k = (+r[0].slice(0,4) - 1) + r[0].slice(4); const p = q.find((x) => x[0] === k); if(p && p[1] > 0 && r[1] != null) yoy = (r[1] / p[1] - 1) * 100;
+    const x = q.slice(-4); if(x.length === 4 && x.every((y) => y[1] != null)) s4 = x.reduce((a,y) => a + y[1], 0); }
+  const C = D.chain[t] || {};
+  return {t, name:nameOf(t), cat:D.co[t].cat, tag:D.co[t].tag||"", last:r ? r[0] : "", rev:r ? r[1] : null, op:r ? r[2] : null, ni:r ? r[3] : null,
+    margin:r && r[1] && r[2] != null ? r[2] / r[1] * 100 : null, yoy, s4, cur:Q.co[t] ? Q.co[t].cur : "", nq:q ? q.length : 0, up:(C.up||[]).length, down:(C.down||[]).length};
+}
+const op4 = (t) => { const q = QQ(t); if(!q) return null; const x = q.slice(-4); return x.length === 4 && x.every((y) => y[2] != null) ? x.reduce((a,y) => a + y[2], 0) : null; };
+
+/* 누가 이 회사를 거래 상대로 적었나 (역방향) */
+const REV = (() => { const m = {}; for(const t of TICKS){ const C = D.chain[t]; if(!C) continue;
+  for(const [side, arr] of [["up", C.up||[]], ["down", C.down||[]]]) for(const r of arr){ const key = isCo(r[1]) ? r[1] : (NAME2T[r[0]] || null); if(key && key !== t) (m[key] = m[key] || []).push({from:t, side, what:r[2]||""}); } }
+  return m; })();
+const ALLNEWS = (() => { const a = []; for(const t of TICKS) for(const n of (D.news[t]||[])) a.push({...n, t, text:n.t}); return a.sort((x,y) => (y.d + (y.tm||"")).localeCompare(x.d + (x.tm||""))); })();
+const ALLSRC = (() => { const m = new Map(); const add = (s, t, kind) => { const u = safeUrl(s[1]); if(!u) return; const e = m.get(u) || {u, name:s[0], co:new Set(), kind}; e.co.add(t); m.set(u, e); };
+  for(const t of TICKS){ for(const n of (D.news[t]||[])) for(const s of (n.src||[])) add(s, t, "소식"); for(const s of ((D.products[t]||{}).src||[])) add(s, t, "제품"); }
+  return [...m.values()]; })();
+
+let FIND = {q:"", cat:"", sort:"rev", dir:-1};
+let GRID = [];
+try { GRID = (JSON.parse(localStorage.getItem("gnomon.grid") || "[]") || []).filter(isCo); } catch(e) { GRID = []; }
+const saveGrid = () => { try { localStorage.setItem("gnomon.grid", JSON.stringify(GRID)); } catch(e) {} };
+let NEWSW = false, BASIS = "공정 흐름";
+
+const PT = {map:"AI 산업 지형도", find:"회사 찾기", rel:"관계 추적", grid:"비교 표", out:"내보내기", ledger:"계약 장부 · SK하이닉스", news:"바뀐 것", src:"출처 목록"};
+const hd = (title, sub, tools) => `<div class="hd"><h1>${esc(title)}</h1><span>${sub||""}</span>${tools?`<div class="tools">${tools}</div>`:""}</div>`;
+const num = (v) => v == null ? "—" : eok(v);
+
+function findRows(){
+  const f = FIND.q.trim().toLowerCase();
+  let rows = TICKS.map(facts).filter((x) => (!FIND.cat || x.cat === FIND.cat) && (!f || x.t.toLowerCase().includes(f) || x.name.toLowerCase().includes(f) || x.tag.toLowerCase().includes(f)));
+  const k = FIND.sort, d = FIND.dir;
+  rows.sort((a,b) => { const x = a[k], y = b[k]; if(typeof x === "string" || typeof y === "string") return d * String(x||"").localeCompare(String(y||""), "ko"); if(x == null) return 1; if(y == null) return -1; return d * (x - y); });
+  return rows;
+}
+function findTable(){
+  const cols = [["name","회사",1],["cat","분야",1],["last","최근 분기",0],["rev","매출",0],["op","영업이익",0],["margin","영업이익률",0],["ni","순이익",0],["yoy","매출 1년 전 대비",0],["s4","최근 4분기 매출",0],["up","사 오는 곳",0],["down","파는 곳",0]];
+  const rows = findRows();
+  return `<table class="g"><thead><tr>${cols.map((c) => `<th data-sort="${c[0]}" class="${c[2]?"l ":""}${FIND.sort===c[0]?"s":""}">${c[1]}${FIND.sort===c[0]?(FIND.dir<0?" ↓":" ↑"):""}</th>`).join("")}</tr></thead><tbody>${rows.map((x) =>
+    `<tr><td class="l"><a href="#/co/${esc(x.t)}">${esc(x.name)}</a> <span class="c">${esc(x.t)}</span></td><td class="l">${esc(x.cat)}</td><td>${x.last?qLabel(x.last):"—"}</td><td>${num(x.rev)}</td><td class="${x.op<0?"neg":""}">${num(x.op)}</td><td class="${x.margin<0?"neg":""}">${pct(x.margin)}</td><td class="${x.ni<0?"neg":""}">${num(x.ni)}</td><td class="${x.yoy<0?"neg":""}">${x.yoy==null?"—":(x.yoy>=0?"+":"")+pct(x.yoy)}</td><td>${num(x.s4)}</td><td>${x.up||"—"}</td><td>${x.down||"—"}</td></tr>`).join("")}</tbody></table>`;
+}
+function pFind(){
+  const cats = Object.keys(byCat()).sort((a,b) => a.localeCompare(b,"ko"));
+  return hd("회사 찾기", `${TICKS.length}곳 · 숫자 단위 억 (통화는 회사 공시 그대로, 대부분 달러) · 제목을 누르면 정렬`,
+    `<input id="fq" type="search" placeholder="이름 · 기호 · 하는 일" value="${esc(FIND.q)}"><select id="fc"><option value="">모든 분야</option>${cats.map((c) => `<option${c===FIND.cat?" selected":""}>${esc(c)}</option>`).join("")}</select><button type="button" class="pbtn" id="fx">엑셀용 파일로 받기</button>`)
+    + `<div class="card flat" id="ft">${findTable()}</div><span class="note">매출·영업이익·순이익은 공시값(SEC), 영업이익률·1년 전 대비·4분기 합은 그 숫자로 계산한 값이다. — 은 공시 데이터에 없다는 뜻이다. 사 오는 곳·파는 곳은 노몬에 정리된 거래 상대 수다.</span>`;
+}
+
+function relList(t){
+  const C = D.chain[t] || {}, rv = REV[t] || [];
+  const row = (r) => { const u = isCo(r[1]) ? r[1] : (NAME2T[r[0]] || ""); return `<tr><td class="l">${u ? `<a href="#/pro/rel/${esc(u)}">${esc(r[0])}</a>` : esc(r[0])}</td><td class="l">${esc(r[2]||"")}</td><td><span class="tier">${u ? "노몬 정리" : "이름만"}</span></td></tr>`; };
+  const tb = (arr) => arr.length ? `<table class="g"><tbody>${arr.map(row).join("")}</tbody></table>` : `<span class="empty">정리된 곳이 없다</span>`;
+  const special = (t === "NVDA" || t === "SKHY") ? `<div class="card" style="border-color:var(--ink)"><h2>숫자까지 확인한 관계</h2><a href="#/pro/rel/SKHY/NVDA" style="text-decoration:none; font-weight:600">SK하이닉스 → 엔비디아 · HBM 공급 →</a><span class="note">양쪽 공시를 맞대어 금액과 비중을 확인한 예시 한 건이다.</span></div>` : "";
+  return hd("관계 추적", "한 회사를 가운데 두고, 사 오는 곳 · 파는 곳 · 이 회사를 거래 상대로 적은 회사를 본다",
+    `<input id="rq" type="search" list="all-co" placeholder="회사 바꾸기" aria-label="회사 바꾸기"><a class="pbtn" href="#/co/${esc(t)}">회사 페이지</a>`)
+    + `<div class="card"><h2>${esc(nameOf(t))} <span class="c" style="font-weight:400">${esc(t)} · ${esc((C.role)||D.co[t].tag||"")}</span></h2><span>${esc(D.co[t].chain && D.co[t].chain.length > 1 ? D.co[t].chain : D.co[t].one)}</span></div>
+    ${special}
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px">
+      <div class="card"><h2>사 오는 곳 <span class="c" style="font-weight:400">${(C.up||[]).length}</span></h2>${tb(C.up||[])}</div>
+      <div class="card"><h2>파는 곳 <span class="c" style="font-weight:400">${(C.down||[]).length}</span></h2>${tb(C.down||[])}</div>
+    </div>
+    <div class="card"><h2>이 회사를 거래 상대로 적은 회사 <span class="c" style="font-weight:400">${rv.length} · 역방향</span></h2>
+      ${rv.length ? `<table class="g"><thead><tr><th class="l">회사</th><th class="l">그 회사 쪽에서 본 관계</th><th class="l">무엇을</th></tr></thead><tbody>${rv.map((x) => `<tr><td class="l"><a href="#/pro/rel/${esc(x.from)}">${esc(nameOf(x.from))}</a> <span class="c">${esc(x.from)}</span></td><td class="l">${x.side==="up" ? `${esc(nameOf(t))}에서 사 온다` : `${esc(nameOf(t))}에 판다`}</td><td class="l">${esc(x.what)}</td></tr>`).join("")}</tbody></table>` : `<span class="empty">다른 회사 페이지에서 이 회사를 거래 상대로 적은 곳이 아직 없다</span>`}
+      <span class="note">회사 자신의 목록에는 없지만, 다른 회사 쪽 목록에 이 회사가 적혀 있는 경우다. 한쪽에만 적힌 관계를 찾을 때 쓴다.</span></div>
+    <span class="note">'노몬 정리' = 노몬에 회사 페이지가 있는 상대. '이름만' = 이름이나 종류만 적혀 있고 아직 연결되지 않은 상대. 거래 금액은 위 예시 한 건 말고는 아직 없다.</span>`;
+}
+function pRel(r){
+  if(r.a === "SKHY" && r.b === "NVDA") return part("p-rel").replace(/\[날짜\]/g, "…").replace(/\[N\]/g, "…");
+  return relList(isCo(r.a) ? r.a : "NVDA");
+}
+
+function pGrid(){
+  const rows = [["분야", (x) => esc(x.cat), 1], ["하는 일", (x) => esc(D.co[x.t].one||""), 2], ["최근 분기", (x) => x.last ? qLabel(x.last) : "—"], ["매출", (x) => num(x.rev)], ["영업이익", (x) => num(x.op)], ["영업이익률 (계산값)", (x) => pct(x.margin)], ["순이익", (x) => num(x.ni)],
+    ["매출 1년 전 대비 (계산값)", (x) => x.yoy == null ? "—" : (x.yoy >= 0 ? "+" : "") + pct(x.yoy)], ["최근 4분기 매출 (계산값)", (x) => num(x.s4)], ["실적 있는 분기 수", (x) => x.nq || "—"],
+    ["사 오는 곳", (x) => esc(((D.chain[x.t]||{}).up||[]).map((r) => r[0]).join(", ") || "—"), 2], ["파는 곳", (x) => esc(((D.chain[x.t]||{}).down||[]).map((r) => r[0]).join(", ") || "—"), 2], ["통화", (x) => esc(CUR[x.cur] || x.cur || "—")]];
+  const F = GRID.map(facts);
+  return hd("비교 표", "회사를 가로로, 같은 질문을 세로로 놓는다 · 숫자 단위 억 · 최대 6곳",
+    `<input id="gq" type="search" list="all-co" placeholder="회사 추가"><button type="button" class="pbtn" id="gw">관심 회사 넣기</button><button type="button" class="pbtn" id="gx">엑셀용 파일로 받기</button>`)
+    + (F.length ? `<div class="chips">${F.map((x) => `<span>${esc(x.name)}<button type="button" data-rm="${esc(x.t)}" aria-label="${esc(x.name)} 빼기">✕</button></span>`).join("")}</div>
+      <div class="card flat"><table class="g"><thead><tr><th class="l"></th>${F.map((x) => `<th class="l"><a href="#/co/${esc(x.t)}" style="color:var(--ink); text-decoration:none">${esc(x.name)}</a></th>`).join("")}</tr></thead><tbody>
+      ${rows.map((r) => `<tr><td class="l" style="color:var(--muted)">${r[0]}</td>${F.map((x) => `<td class="l${r[2]===2?" w":""}">${r[1](x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+      <span class="note">실적은 공시값(SEC)이다. '계산값'이라고 적힌 줄은 공시값으로 계산했다. 회사마다 최근 분기가 다를 수 있다. 판단이나 순위는 넣지 않는다.</span>`
+      : `<div class="card"><span class="empty">아직 고른 회사가 없다. 위 칸에서 회사를 추가하거나, 관심 회사를 한 번에 넣는다.</span></div>`);
+}
+function gridCsv(){
+  const F = GRID.map(facts);
+  return [["항목", ...F.map((x) => x.name)], ["기호", ...F.map((x) => x.t)], ["분야", ...F.map((x) => x.cat)], ["최근 분기", ...F.map((x) => x.last)], ["통화", ...F.map((x) => x.cur)],
+    ["매출", ...F.map((x) => x.rev)], ["영업이익", ...F.map((x) => x.op)], ["순이익", ...F.map((x) => x.ni)], ["영업이익률(%) 계산값", ...F.map((x) => x.margin == null ? "" : x.margin.toFixed(1))],
+    ["매출 1년 전 대비(%) 계산값", ...F.map((x) => x.yoy == null ? "" : x.yoy.toFixed(1))], ["최근 4분기 매출 계산값", ...F.map((x) => x.s4)]];
+}
+
+function pOut(){
+  const item = (id, t, d) => `<div class="card" style="flex-direction:row; align-items:center; gap:16px"><div style="flex:1; min-width:0"><h2>${t}</h2><span class="note">${d}</span></div><button type="button" class="pbtn k" data-out="${id}">받기</button></div>`;
+  return hd("내보내기", "엑셀에서 바로 열리는 파일(CSV)로 받는다")
+    + item("co", "회사 목록", `${TICKS.length}곳 · 분야, 하는 일, 최근 분기 매출·영업이익·순이익, 계산값`)
+    + item("q", "분기 실적 전체", `${Object.keys(Q.co).filter(isCo).length}곳의 모든 분기 · 한 줄에 회사 한 곳의 한 분기 · 계산값 표시 포함`)
+    + item("rel", "거래 관계 전체", "회사, 방향(사 오는 곳·파는 곳), 상대 이름, 무엇을 · 노몬에 정리된 것 전부")
+    + item("grid", "비교 표", GRID.length ? `지금 비교 표에 담긴 ${GRID.length}곳` : "비교 표에 회사를 먼저 담아야 한다")
+    + item("news", "바뀐 것", `최근 소식 ${ALLNEWS.length}건 · 날짜, 회사, 한 줄, 출처 주소`)
+    + `<span class="note">파일 안의 금액은 공시에 적힌 통화의 원 단위 숫자 그대로다(억 단위로 줄이지 않았다). PPT로 내보내기와 지형도 그림 저장은 아직 없다.</span>`;
+}
+function outRows(id){
+  if(id === "co") return [["기호","회사","분야","하는 일","최근 분기","통화","매출","영업이익","순이익","영업이익률(%) 계산값","매출 1년 전 대비(%) 계산값","최근 4분기 매출 계산값"],
+    ...TICKS.map(facts).map((x) => [x.t, x.name, x.cat, D.co[x.t].one||"", x.last, x.cur, x.rev, x.op, x.ni, x.margin == null ? "" : x.margin.toFixed(1), x.yoy == null ? "" : x.yoy.toFixed(1), x.s4])];
+  if(id === "q"){ const a = [["기호","회사","분기","통화","매출","영업이익","순이익","계산값(1=연간에서 뺀 값)"]]; for(const t of TICKS){ const q = QQ(t); if(q) for(const r of q) a.push([t, nameOf(t), r[0], Q.co[t].cur, r[1], r[2], r[3], r[4]]); } return a; }
+  if(id === "rel"){ const a = [["기호","회사","방향","상대 이름","상대 기호","무엇을"]]; for(const t of TICKS){ const C = D.chain[t]; if(!C) continue; for(const r of (C.up||[])) a.push([t, nameOf(t), "사 오는 곳", r[0], r[1]||"", r[2]||""]); for(const r of (C.down||[])) a.push([t, nameOf(t), "파는 곳", r[0], r[1]||"", r[2]||""]); } return a; }
+  if(id === "grid") return GRID.length ? gridCsv() : null;
+  if(id === "news") return [["날짜","기호","회사","종류","내용","출처","주소"], ...ALLNEWS.map((n) => { const s = (n.src||[])[0] || []; return [n.d, n.t, nameOf(n.t), n.kind||"", n.text, s[0]||"", safeUrl(s[1])]; })];
+  return null;
+}
+
+function pNews(){
+  const list = (NEWSW ? ALLNEWS.filter((n) => WATCH.includes(n.t)) : ALLNEWS).slice(0, 120);
+  return hd("바뀐 것", `정리된 소식 ${ALLNEWS.length}건 · 최근 순`, `<button type="button" class="pbtn${NEWSW?"":" k"}" data-nw="0">전체</button><button type="button" class="pbtn${NEWSW?" k":""}" data-nw="1">관심 회사만 ${WATCH.length}</button>`)
+    + `<div class="card flat"><table class="g"><thead><tr><th class="l">날짜</th><th class="l">회사</th><th class="l">종류</th><th class="l">무슨 일</th><th class="l">출처</th></tr></thead><tbody>${list.map((n) => {
+      const s = (n.src||[]).filter((x) => safeUrl(x[1]))[0];
+      return `<tr><td class="l">${esc(n.d)}</td><td class="l"><a href="#/co/${esc(n.t)}">${esc(nameOf(n.t))}</a></td><td class="l"><span class="tier">${esc(n.kind||"")}</span></td><td class="l w">${esc(n.text)}</td><td class="l">${s?`<a href="${esc(s[1])}" target="_blank" rel="noopener noreferrer" style="font-weight:400">${esc(s[0])}</a>`:"—"}</td></tr>`; }).join("") || `<tr><td class="l" colspan="5"><span class="empty">${NEWSW?"관심 회사의 소식이 없다. 일반 화면의 회사 페이지에서 관심 회사를 추가한다.":"소식이 없다"}</span></td></tr>`}</tbody></table></div>
+    <span class="note">'공식' = 회사 발표나 공시, '보도' = 언론 보도. 거래 관계나 계약이 바뀐 것을 자동으로 잡아내는 기능은 아직 없고, 지금은 정리된 소식을 모아 보여 준다.</span>`;
+}
+function pSrc(){
+  const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch(e) { return ""; } };
+  const by = {}; for(const s of ALLSRC){ const h = host(s.u); (by[h] = by[h] || []).push(s); }
+  const hosts = Object.keys(by).sort((a,b) => by[b].length - by[a].length);
+  return hd("출처 목록", `문서 ${ALLSRC.length}개 · 사이트 ${hosts.length}곳 · 많이 쓰인 순`)
+    + `<div class="card flat"><table class="g"><thead><tr><th class="l">사이트</th><th>문서 수</th><th class="l">쓰인 회사</th><th class="l">예시</th></tr></thead><tbody>${hosts.slice(0, 150).map((h) => {
+      const cos = [...new Set(by[h].flatMap((s) => [...s.co]))];
+      return `<tr><td class="l">${esc(h)}</td><td>${by[h].length}</td><td class="l w">${cos.slice(0,6).map((t) => `<a href="#/co/${esc(t)}" style="font-weight:400">${esc(nameOf(t))}</a>`).join(", ")}${cos.length>6?` 외 ${cos.length-6}곳`:""}</td><td class="l"><a href="${esc(by[h][0].u)}" target="_blank" rel="noopener noreferrer" style="font-weight:400">${esc(by[h][0].name)}</a></td></tr>`; }).join("")}</tbody></table></div>
+    <span class="note">소식과 제품 정보에 달린 출처를 모았다. 분기 실적의 출처는 모두 미국 증권거래위원회(SEC) 공시 데이터다.</span>`;
+}
+
+const STAGES = [["메모리", ["MU","SKHY"], ["삼성전자","키옥시아"]], ["파운드리 · 패키징", ["TSM","ASX","AMKR","INTC"], ["삼성전자"]], ["AI 칩", ["NVDA","AMD","AVGO","MRVL"], []],
+  ["데이터센터 · 클라우드", ["MSFT","AMZN","GOOGL","ORCL","CRWV"], ["네이버클라우드"]], ["소재 · 장비", ["ASML","AMAT","LRCX","KLAC"], ["도쿄일렉트론","한미반도체"]], ["데이터센터 설비", ["DELL","ANET","CSCO","VRT"], ["슈퍼마이크로","HPE","이튼"]]];
+function poolHtml(){
+  const rows = STAGES.map(([name, ts, extra]) => { const have = ts.filter((t) => isCo(t) && op4(t) != null), miss = ts.filter((t) => !have.includes(t)).map((t) => isCo(t) ? nameOf(t) : t).concat(extra);
+    return {name, have, miss, sum:have.reduce((a,t) => a + op4(t), 0)}; });
+  const max = Math.max(1, ...rows.map((r) => r.sum));
+  return `<div class="card"><h2>이익 풀 기준 <span class="c" style="font-weight:400">단계별 영업이익 합 · 최근 4개 분기 · 억 달러 · 계산값</span></h2>
+    <table class="g"><thead><tr><th class="l">단계</th><th class="l" style="width:34%">크기</th><th>영업이익 합</th><th class="l">넣은 회사</th><th class="l">빠진 회사 (공시 숫자 없음)</th></tr></thead><tbody>${rows.map((r) =>
+      `<tr><td class="l" style="font-weight:600">${esc(r.name)}</td><td class="l"><div class="b" style="width:${Math.max(.5, r.sum / max * 100).toFixed(1)}%"></div></td><td>${eok(r.sum)}</td><td class="l w">${r.have.map((t) => `<a href="#/co/${esc(t)}" style="font-weight:400">${esc(nameOf(t))}</a> ${eok(op4(t))}`).join(" · ") || "—"}</td><td class="l w" style="color:var(--muted)">${esc(r.miss.join(", ") || "—")}</td></tr>`).join("")}</tbody></table>
+    <span class="note">주의: 회사 전체 영업이익을 더한 값이다. AI와 관계없는 사업의 이익도 들어 있어서(예: 마이크로소프트·아마존 전체), 'AI 산업 안에서의 이익'과는 다르다. 빠진 회사가 있는 단계는 실제보다 작게 나온다. 사업부별 숫자와 한국·대만 회사 공시를 넣으면 고쳐진다.</span></div>`;
+}
+function pMap(){
+  return hd("AI 산업 지형도", "묶음 7 · 세부 22 · 기준을 누르면 보는 방식이 바뀐다")
+    + `<div class="mapwrap" id="promap">${part("p-promap")}</div><div id="basis">${BASIS === "이익 풀" ? poolHtml() : ""}</div>`;
+}
+
+function renderPro(r){
+  const k = PT[r.k] ? r.k : "map", m = $("pmain");
+  const detail = k === "rel" && r.a === "SKHY" && r.b === "NVDA";
+  m.style.padding = detail || k === "ledger" ? "16px 20px 24px" : "";
+  m.innerHTML = k === "find" ? pFind() : k === "rel" ? pRel(r) : k === "grid" ? pGrid() : k === "out" ? pOut() : k === "news" ? pNews() : k === "src" ? pSrc() : k === "ledger" ? part("p-ledger").replace(/\[날짜\]/g, "…").replace(/\[N\]/g, "…") : pMap();
+  if(k === "map") wireMap(m, true);
+  document.querySelectorAll(".pn a[data-p]").forEach((a) => a.classList.toggle("on", a.dataset.p === k));
+  $("ptabs").innerHTML = `<a href="#/pro" class="${k==="map"?"on":""}">AI 산업 지형도</a>` + (k !== "map" ? `<a class="on" href="${esc(location.hash)}">${esc(detail ? "SK하이닉스 → 엔비디아" : k === "rel" ? "관계 추적 · " + nameOf(isCo(r.a) ? r.a : "NVDA") : PT[k])}</a>` : "");
+  document.title = PT[k] + " · 노몬 Pro (미리 보기)";
+}
+
+$("pmain").addEventListener("click", (e) => {
+  const r = route();
+  const co = e.target.closest("[data-co]"); if(co){ location.hash = "#/co/" + co.dataset.co; return; }
+  const go = e.target.closest("[data-go]"); if(go){ location.hash = go.dataset.go; return; }
+  const bs = e.target.closest("[data-basis]");
+  if(bs){
+    const v = bs.dataset.basis;
+    if(v[0] === "?"){ $("basis").innerHTML = `<div class="card"><span class="empty">'${esc(v.slice(1))}' 기능은 아직 만들지 않았다.</span></div>`; }
+    else { BASIS = v; document.querySelectorAll("#promap [data-basis]").forEach((b) => { if(b.dataset.basis[0] !== "?") paintBasis(b); });
+      $("basis").innerHTML = BASIS === "이익 풀" ? poolHtml() : BASIS === "공정 흐름" ? "" : `<div class="card"><span class="empty">'${esc(BASIS)}' 기준은 아직 만들지 않았다. 지금은 공정 흐름(위 그림)과 이익 풀(표) 두 가지를 볼 수 있다.</span></div>`; }
+    if($("basis").innerHTML) $("basis").scrollIntoView({behavior:"smooth", block:"start"});
+    return;
+  }
+  const th = e.target.closest("th[data-sort]"); if(th && r.k === "find"){ const k = th.dataset.sort; FIND.dir = FIND.sort === k ? -FIND.dir : (k === "name" || k === "cat" ? 1 : -1); FIND.sort = k; $("ft").innerHTML = findTable(); return; }
+  if(e.target.closest("#fx")){ const rows = findRows(); download("노몬 회사 찾기.csv", [["기호","회사","분야","최근 분기","통화","매출","영업이익","영업이익률(%) 계산값","순이익","매출 1년 전 대비(%) 계산값","최근 4분기 매출 계산값"], ...rows.map((x) => [x.t, x.name, x.cat, x.last, x.cur, x.rev, x.op, x.margin == null ? "" : x.margin.toFixed(1), x.ni, x.yoy == null ? "" : x.yoy.toFixed(1), x.s4])]); return; }
+  const rm = e.target.closest("[data-rm]"); if(rm){ GRID = GRID.filter((t) => t !== rm.dataset.rm); saveGrid(); $("pmain").innerHTML = pGrid(); return; }
+  if(e.target.closest("#gw")){ for(const t of WATCH) if(!GRID.includes(t) && GRID.length < 6) GRID.push(t); saveGrid(); $("pmain").innerHTML = pGrid(); return; }
+  if(e.target.closest("#gx")){ if(GRID.length) download("노몬 비교 표.csv", gridCsv()); return; }
+  const out = e.target.closest("[data-out]"); if(out){ const rows = outRows(out.dataset.out); if(rows) download({co:"노몬 회사 목록", q:"노몬 분기 실적", rel:"노몬 거래 관계", grid:"노몬 비교 표", news:"노몬 바뀐 것"}[out.dataset.out] + ".csv", rows); return; }
+  const nw = e.target.closest("[data-nw]"); if(nw){ NEWSW = nw.dataset.nw === "1"; $("pmain").innerHTML = pNews(); return; }
+});
+const pickCo = (v) => { v = (v||"").trim().toLowerCase(); if(!v) return null; return TICKS.find((x) => x.toLowerCase() === v || nameOf(x).toLowerCase() === v) || TICKS.find((x) => nameOf(x).toLowerCase().includes(v)) || null; };
+$("pmain").addEventListener("input", (e) => {
+  if(e.target.id === "fq"){ FIND.q = e.target.value; $("ft").innerHTML = findTable(); }
+});
+$("pmain").addEventListener("change", (e) => {
+  if(e.target.id === "fc"){ FIND.cat = e.target.value; $("ft").innerHTML = findTable(); }
+  if(e.target.id === "rq"){ const t = pickCo(e.target.value); if(t) location.hash = "#/pro/rel/" + t; }
+  if(e.target.id === "gq"){ const t = pickCo(e.target.value); if(t && !GRID.includes(t) && GRID.length < 6){ GRID.push(t); saveGrid(); } $("pmain").innerHTML = pGrid(); }
+});
+$("main").addEventListener("click", (e) => { const co = e.target.closest("[data-co]"); if(co) location.hash = "#/co/" + co.dataset.co; });
+document.addEventListener("keydown", (e) => { if(e.key === "Enter" && e.target.dataset && e.target.dataset.co) location.hash = "#/co/" + e.target.dataset.co; });
+
+/* 명령 · 검색 (Ctrl K) */
+const CMDS = [["산업 지형도","#/pro"],["회사 찾기","#/pro/find"],["관계 추적","#/pro/rel"],["비교 표","#/pro/grid"],["내보내기","#/pro/out"],["계약 장부","#/pro/ledger"],["바뀐 것","#/pro/news"],["출처 목록","#/pro/src"],["일반 화면 · 회사","#/"],["일반 화면 · 산업 지도","#/map"],["관심 회사","#/watch"]];
+function palDraw(){
+  const f = $("palq").value.trim().toLowerCase();
+  const a = CMDS.filter((c) => !f || c[0].toLowerCase().includes(f)).map((c) => [c[0], c[1], "화면"]);
+  const b = f ? TICKS.filter((t) => t.toLowerCase().includes(f) || nameOf(t).toLowerCase().includes(f)).slice(0, 12).map((t) => [nameOf(t), "#/co/" + t, t + " · " + D.co[t].cat]) : [];
+  $("pall").innerHTML = b.concat(a).map((x, i) => `<li><a href="${esc(x[1])}" class="${i===0?"on":""}">${esc(x[0])}<span>${esc(x[2])}</span></a></li>`).join("") || `<li><a><span>찾는 것이 없다</span></a></li>`;
+}
+const palOpen = (on) => { $("pal").classList.toggle("on", on); if(on){ $("palq").value = ""; palDraw(); $("palq").focus(); } };
+$("cmd").addEventListener("click", () => palOpen(true));
+$("pal").addEventListener("click", (e) => { if(e.target === $("pal") || e.target.closest("a")) palOpen(false); });
+$("palq").addEventListener("input", palDraw);
+$("palq").addEventListener("keydown", (e) => { if(e.key === "Escape") palOpen(false); if(e.key === "Enter"){ const a = document.querySelector("#pall a[href]"); if(a){ location.hash = a.getAttribute("href"); palOpen(false); } } });
+document.addEventListener("keydown", (e) => { if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){ e.preventDefault(); palOpen(!$("pal").classList.contains("on")); } });
+
 function render(){
   const r = route(), main = $("main");
   CAT = 0;
-  main.innerHTML = r.v === "co" ? company(r.t) : r.v === "vs" ? versus(r.t, r.u) : r.v === "watch" ? watchPage() : r.v === "soon" ? soon(r.k) : home();
-  const on = r.v === "soon" ? r.k : r.v === "watch" ? "watch" : "co";
+  document.body.classList.toggle("pro", r.v === "pro");
+  if(r.v === "pro"){ renderPro(r); window.scrollTo(0, 0); return; }
+  main.classList.toggle("wide", r.v === "map");
+  main.innerHTML = r.v === "co" ? company(r.t) : r.v === "vs" ? versus(r.t, r.u) : r.v === "watch" ? watchPage() : r.v === "soon" ? soon(r.k) : r.v === "map" ? mapPage() : home();
+  if(r.v === "map") wireMap(main, false);
+  const on = r.v === "soon" ? r.k : r.v === "watch" ? "watch" : r.v === "map" ? "map" : "co";
   document.querySelectorAll("[data-nav]").forEach((a) => a.classList.toggle("on", a.dataset.nav === on));
   document.title = (r.v === "co" ? nameOf(r.t) + " · " : "") + "노몬 (미리 보기)";
   window.scrollTo(0, 0);
@@ -537,6 +879,9 @@ window.addEventListener("hashchange", render);
   $("sc-b").textContent = `${withQ} / ${TICKS.length}`;
   $("sc-m").style.width = Math.round(withQ / TICKS.length * 100) + "%";
   $("n-watch").textContent = WATCH.length;
+  $("n-news").textContent = ALLNEWS.filter((n) => n.d === (ALLNEWS[0]||{}).d).length;
+  $("n-src").textContent = ALLSRC.length;
+  $("pfoot").innerHTML = `<span>실적 숫자 받은 날 ${esc((Q.asof||"").slice(0,10))}</span><span>빈 칸 표기: — 공시에 없음 · … 확인 전</span><span>공시값 · 계산값 · 노몬 정리를 구분해 적는다</span><span>명령 · 검색 Ctrl K</span>`;
   const dl = document.createElement("datalist"); dl.id = "all-co";
   dl.innerHTML = TICKS.map((t) => `<option value="${esc(nameOf(t))}">${esc(t)}</option>`).join("");
   document.body.appendChild(dl);
