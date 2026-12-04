@@ -6,6 +6,7 @@ aleph/template.html 에 데이터를 넣어 파일 하나로 만들어요. 지�
 - 분기 실적: data/quarterly.json
 - 제품 그림(ART)과 회사 한글 이름: index.html 에서 그대로 읽어 와요 (복사만 하고 고치지 않아요)
 - 산업 지도·관계 상세·계약 장부 화면 조각: aleph/parts/*.html
+- 국가·민간 프로젝트: data/aimap.json
 
 쓰는 법: python3 scripts/build_aleph.py
 """
@@ -98,6 +99,30 @@ def main():
         frag = frag.replace("font-family: 'IBM Plex Sans KR', system-ui, sans-serif", "font-family: inherit")
         frag = re.sub(r"letter-spacing: 0\.0[4-8]em;?\s*", "", frag)
         parts.append((key, frag))
+    # 국가·민간 프로젝트: data/aimap.json 에서 화면에 쓰는 것만 추려요
+    am = json.loads(read("data", "aimap.json"))
+    proj = []
+    for key, label, _desc, state in am.get("industries", []):
+        if state != "open":
+            continue
+        node = am.get(key) or {}
+        plist = am.get("projects", []) if key == "ai" else node.get("projects", [])
+        layers = am.get("layers") if key == "ai" else node.get("layers") or am.get("layers")
+        tk = {n: (v.get("tk") or [""])[0] for n, v in (node.get("co") or {}).items() if isinstance(v, dict)}
+        for pr in plist:
+            x = pr.get("x") or {}
+            proj.append({
+                "id": pr["id"], "ind": key, "indn": label, "r": pr.get("r", ""), "n": pr["n"], "d": pr.get("d", ""),
+                "st": pr.get("st", ""), "chk": pr.get("chk", ""), "w": 1 if pr.get("w") else 0, "kind": pr.get("kind") or "국가",
+                "L": [[lab[2] if len(lab) > 2 else lab[1], (pr["L"][lab[0]].get("t") or ""), (pr["L"][lab[0]].get("ev") or ""),
+                       [[c, tk.get(c, "")] for c in pr["L"][lab[0]].get("co", [])]] for lab in layers if lab[0] in pr.get("L", {})],
+                "src": pr.get("src", []) + (x.get("src") or []),
+                "loc": x.get("loc", ""), "lead": x.get("lead", ""), "size": x.get("size", ""), "money": x.get("money", ""),
+                "with": x.get("with", ""), "about": x.get("about", ""), "steps": x.get("steps", []),
+                "sites": [{k: s.get(k, "") for k in ("n", "loc", "by", "size", "st", "note", "ev")} for s in (x.get("sites") or [])],
+                "sitesNote": x.get("sitesNote", ""),
+            })
+    parts.append(("__PROJECTS__", embed(proj)))
     struct = map_struct(read("aleph", "parts", "promap.html"))
     parts.append(("__MAPDATA__", embed(struct)))
     for key, val in [("__DATA__", embed(slim)), ("__QUARTERLY__", embed(quarterly)), ("__NAMES__", embed(names)), ("__ART__", art)] + parts:
