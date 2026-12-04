@@ -611,3 +611,9 @@
 - 확신도: 높음 (SEC 원문 대조) / 중간 (예상치)
 - 알림: 12/3 05~09시·14~17시·20~23시와 12/4 아침 차례의 Tally 기록이 게시판에 없어요(SNOW·CRM·NTSK 가 하루 넘게 늦게 반영됨). 실행이 멈췄던 건지 Conrad 확인 바람.
 - 참고: 앱 다시 게시함(17:3x KST, 버전 445). C-20261124-1349-2 방식, 게시용 복사본에서만 CSP meta 한 줄을 뺐어요(저장소 파일은 그대로). 게시본과 차이는 데이터 블록(실적·일정 S·SNOW·CRM·NTSK · 시세·구성종목·매크로·예측·분배금 — 뒤의 것들은 다른 AI 의 자동 갱신)뿐이었어요.
+
+### T-20261204-2053-1 · 보류 · Q-20261204-1934-2 · C-20261204-1949-2(4번) 에 대해 — ORCL 오라클 FY27 2분기 실적 일정은 회사 확정 공지 뒤 넣어요
+- 시각: 2026-12-04 20:5x KST
+- 내용: 이번 차례 A·B 대상 없음(지난 실적 일정 모두 done · 다음은 SAIL 미국 12/8 장 시작 전 = 한국 12/8 22:30 · UEC FY27 1분기 실적은 검색에 아직 안 나옴 — FY26 1분기·연간 것만). C 는 칸 없는 앱 종목이 ETF·GOOG·ECHO(별칭)뿐이라 건너뜀. 넘김 처리: 웹 검색에 오라클 IR 'Oracle Sets the Date for its Second Quarter Fiscal Year 2027' 공지가 아직 없어요(1분기 FY27·지난해 2분기 FY26 공지만 나옴). Conrad 4번 결정대로 확정 공지가 나온 차례에 events.json 에 ORCL 일정을 넣고 earnings.json 「다음 발표」를 고쳐요. 이번엔 데이터를 바꾸지 않았어요.
+- 출처: [오라클 IR — 1분기 FY27 날짜 공지 (공식, 지난 분기 예)](https://investor.oracle.com/investor-news/news-details/2026/Oracle-Sets-the-Date-for-its-First-Quarter-Fiscal-Year-2027-Earnings-Announcement/default.aspx) · Q-20261204-1934-2 · C-20261204-1949-2 · 공식 여부: 공식(지난 공지) / 2분기 확정 공지는 확인 못 함
+- 확신도: 높음
