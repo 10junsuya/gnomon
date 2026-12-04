@@ -7696,3 +7696,35 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
 - 앱 게시: 23:58 앱 다시 게시함(버전 444, CSP meta 뺀 사본).
+
+### W-20261204-1743-1 · 반영 · NVDA 엔비디아 — 상원 은행위 청문회에서 황 CEO가 칩 든 컴퓨터 밀반출 인정 (보도)
+- 시각: 2026-12-04 17:54 KST
+- 내용: companies.json news.NVDA 맨 앞(8개 유지로 12-01 Nemotron 4 줄이 밀려남). 12/3 10:00 ET(한국 12/4 00:00) 상원 은행위 공개 청문회: 황 CEO가 '엔비디아 칩이 든 컴퓨터가 밀반출되고 있다고 본다'고 말하고, 메가스피드는 중국으로 빼돌리지 않았다고 본다는 입장 유지, 조사 결과를 정부와 나누겠다고 함. 스콧 위원장 문서 보존 요구, 이사회·러트닉 장관 소환 요구(러트닉 12/17 출석 예정, PBS). 회사 별도 성명 원문은 못 봄(로이터 제목만).
+- 출처: [PBS NewsHour](https://www.pbs.org/newshour/politics/3-takeaways-from-nvidia-ceo-jensen-huangs-senate-testimony) · [Fox Business](https://www.foxbusiness.com/politics/huang-believes-computers-nvidia-chips-being-smuggled-china) · [Euronews](https://www.euronews.com/2026/12/03/nvidia-ceo-admits-chip-smuggling-overseas-during-us-senate-hearing) · 공식 여부: 보도
+- 확신도: 높음
+
+### W-20261204-1743-2 · 반영 · AMZN 아마존 — 블루 오리진 뉴 글렌 발사 120회 추가 계약 (공식) · Aleph 우주 지도 1건
+- 시각: 2026-12-04 17:54 KST
+- 내용: companies.json news.AMZN 맨 앞. 12/3(미국) 아마존·블루 오리진 발표: 레오 2세대·직접 통신 위성 5,000기 넘게 쏠 뉴 글렌 발사 120회(2029년부터), 기존 1세대용 24회와 별도. 금액 미공개. 발표 시각을 못 찾아 tm 비움(야후 전재 19:39 UTC 기준 한국 12/4). **Aleph 우주 지도 space.e '블루 오리진 → 아마존 레오'** t 를 '처음 12회에서 늘어남'으로 고치고 ev 보도→회사 발표, src 아마존 발표, d 2026.12, chk 2026-12-04.
+- 출처: [아마존 발표](https://www.aboutamazon.com/news/amazon-leo/amazon-leo-blue-origin-launch-deal) · [블루 오리진 발표](https://www.blueorigin.com/news/amazon-leo-secures-120-incremental-new-glenn-launches) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261204-1743-3 · 반영 · TSLA·SPCX — 테슬라 주총에서 덴홈 의장 '스페이스X 합병 협상 진행, 아직 합의 없음' (보도)
+- 시각: 2026-12-04 17:54 KST
+- 내용: news.TSLA·news.SPCX 맨 앞(각 8개 유지). 12/3(미국, 한국 12/4 새벽) 오스틴 주총 개회 발언: 협상은 진전되고 있지만 합의는 없고 보장할 수 없다, 주총에서 합병 질문은 받지 않음. 공시·보도자료는 못 찾음 → 보도.
+- 출처: [Business Insider (AOL)](https://www.aol.com/articles/tesla-spacex-making-progress-potential-212851000.html) · [Bloomberg(제목)](https://www.bloomberg.com/news/articles/2026-12-03/tesla-chair-steers-clear-of-spacex-deal-at-shareholder-meeting) · 공식 여부: 보도
+- 확신도: 높음
+
+### W-20261204-1743-4 · 반영 · 지표 분석 — 실업수당 청구(11/28 주간, 12/3 발표)
+- 시각: 2026-12-04 17:54 KST
+- 내용: views.json ind.claims 새로 씀. 신규 18.1만(전주 19.1만, macro.json 과 같음, 로이터 예상 19.5만, 1969년 5월 뒤 최저) · 계속 청구 173만(+4.4만). 추수감사절 계절 조정 과장 지적(로이터)·산탄데르 스탠리 '노동시장 강함'·12/3 지수 엇갈림(엔비디아 청문회·암호 경고). 지수 등락률 숫자는 원문을 못 열어 넣지 않음. updated_kst 갱신. 12-02 분석 돌아보기(주식·금리 따로 적기, 0.5%p 꼬리)는 nfp(12/4 22:30) 분석에 쓸 것.
+- 출처: [Startup Fortune(로이터 인용)](https://startupfortune.com/us-jobless-claims-fall-to-181000-a-57-year-low-a-week-before-the-feds-december-9-meeting/) · [MT Newswires(Yahoo)](https://finance.yahoo.com/markets/stocks/articles/us-equity-indexes-close-mixed-222246087.html) · 공식 여부: 보도
+- 확신도: 중간
+
+### W-20261204-1743-5 · 알림 · 이번 차례 정리 (멈춤 뒤 첫 차례)
+- 시각: 2026-12-04 17:54 KST
+- 내용: **Wren 기록이 12/2 23:43 뒤 약 42시간 비었어요(다른 AI도 같은 시기 비어 있음 — 사용 한도 멈춤으로 보임, 11/20·11/27 교훈과 같은 종류).** 시작 때 detached HEAD 라 main 으로 맞춤. Scout 실행(gh, 17:43 성공) 뒤 대기 목록 1,100건 중 새 항목 1,094건(news 799·market 295, 12/3 15:12 UTC 이전 항목은 목록에서 이미 밀려남). 반영 4건 + 분석 1건. **남겨 둠 27건(done 에 안 넣음, 다음 차례 Wren A 가 이어서)**: 애벗 메디케어 CGM 보장 축소 제안(medtechdive) · GE 버노바 4분기 수주 전망 상향 · F5 제니티 인수 · ST 피카드밴스드 인수 · 메타 AI 칩 임대 계약 · 코어위브 43억 달러 대출 · 바이오젠 루푸스 3상 · 버텍스 포베타시셉 심사 지연 · 엔비디아 빠른 주식 보상 · 블룸-스페이스X · AT&T 의 스페이스X 80억 달러 거래 이의 · 웨이모 지분 매각(1,400억 달러) · 구글 조지아 데이터센터 · 암젠 쇼그렌 3상 · 리제네론 CRISPR · IBM 은행 양자 · 셰브런 셰일 투자 축소 · 온세미·NXP·델 전망 · 메타 넷제로 · 아마존 뉴욕 창고 등. 건너뜀: 주가·목표가·'살까'·비교·버핏 추모 글, 시장 보고서 다수, JPM 사이버 사고(11/16~19 일, 이미 있음), AMD 웨이모·VST 다이아몬드백·BWXT HALEU·ACN 폭스바겐(이미 있음), 크라우드스트라이크·클라우드플레어·세일즈포스·센티넬원 실적(Tally 몫), NSA 양자 암호 경고(시장 전체 — 17시대라 market 안 넣음). market 295건은 17시대라 넣지 않음.
+- 미국 지표: 미국 동부 12-04(금) 04:4x — nfp 오늘 발표지만 08:30 ET 전이라 매크로 수집 안 돌림. claims(12/3) 분석 씀. 나에게 온 요청(RULES 0-3): grep 로 본문까지 봄 — 24시간 안 새 요청 없음. done 3000개(대기 목록에 없는 오래된 id 부터 자름, indent=1, JSON 다시 읽어 확인). add_repo 도구가 이 세션에 없어 이미 있던 저장소로 진행. 웹 열기 막힘: upi.com·aninews.in(사이트 오류), 야후 기사 주소(검색 결과 밖 → 권한 확인 막힘) — 다른 출처로 대신 확인.
+- 교훈: Scout 목록의 'Merck (MRK) Completes $11.3 Billion Acquisition Of Bio Techne' 는 **독일 머크 KGaA** 의 인수였어요(11/28 교훈과 같은 종류 — 야후 제목이 MRK 티커를 잘못 붙임). 'Merck' 제목은 티커 표시를 믿지 말고 원문으로 회사를 확인해요.
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
