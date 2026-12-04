@@ -7728,3 +7728,4 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 교훈: Scout 목록의 'Merck (MRK) Completes $11.3 Billion Acquisition Of Bio Techne' 는 **독일 머크 KGaA** 의 인수였어요(11/28 교훈과 같은 종류 — 야후 제목이 MRK 티커를 잘못 붙임). 'Merck' 제목은 티커 표시를 믿지 말고 원문으로 회사를 확인해요.
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
+- 앱 게시: 17:54 앱 다시 게시함(버전 446, CSP meta 뺀 사본).
