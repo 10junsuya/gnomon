@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """수집기의 분기 계산을 가짜 자료로 시험해요. 인터넷과 키가 필요 없어요.  python scripts/test_collectors.py"""
+import json
 import os
 import sys
 
@@ -98,6 +99,30 @@ def test_kr_detail():
     assert [g(x, "sga") for x in labs] == [20, 20, 20, 140]
     assert [g(x, "cfo") for x in labs] == [30, 40, 50, 80] and m("2025Q2", "cfo") and not m("2025Q1", "cfo")
     assert g("2025Q3", "ni") is None and g("2025Q1", "eq") == 4000
+
+
+def test_kr_account_pairs():
+    """계정 이름 짝 모으기: 종류·이름·ID 별로 회사 수를 세고, 예전 파일과 합칠 때 큰 쪽을 써요"""
+    import tempfile
+    seen = {}
+    rows = [{"sj_div": "IS", "account_id": "ifrs-full_Revenue", "account_nm": "매출액"},
+            {"sj_div": "IS", "account_id": "-표준계정코드 미사용-", "account_nm": "  기타  영업수익 "},
+            {"sj_div": "SCE", "account_id": "ifrs-full_Equity", "account_nm": "자본총계"},
+            {"sj_div": "BS", "account_id": "x", "account_nm": ""}]
+    KD.note_accounts(rows, "000001", seen)
+    KD.note_accounts(rows[:1], "000002", seen)
+    assert seen[("IS", "매출액", "ifrs-full_Revenue")] == {"000001", "000002"}
+    assert ("IS", "기타 영업수익", "-표준계정코드 미사용-") in seen and len(seen) == 2   # 자본변동표와 빈 이름은 빼요
+    keep = KD.ACC
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            KD.ACC = os.path.join(d, "accounts.json")
+            json.dump({"pairs": [["IS", "매출액", "ifrs-full_Revenue", 9], ["BS", "자산총계", "ifrs-full_Assets", 3]]}, open(KD.ACC, "w", encoding="utf-8"))
+            assert KD.save_accounts(seen) == 3
+            got = {tuple(p[:3]): p[3] for p in json.load(open(KD.ACC, encoding="utf-8"))["pairs"]}
+            assert got[("IS", "매출액", "ifrs-full_Revenue")] == 9 and got[("BS", "자산총계", "ifrs-full_Assets")] == 3
+    finally:
+        KD.ACC = keep
 
 
 if __name__ == "__main__":

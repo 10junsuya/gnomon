@@ -32,12 +32,12 @@ jobs:
       - run: python scripts/test_collectors.py
       - name: 전체 상장사 주요 숫자
         if: ${{ github.event.inputs.only != 'detail' }}
-        run: python scripts/fetch_kr_all.py
+        run: python -u scripts/fetch_kr_all.py
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
       - name: 큰 회사 자세한 항목
         if: ${{ github.event.inputs.only != 'list' }}
-        run: python scripts/fetch_kr_detail.py
+        run: python -u scripts/fetch_kr_detail.py
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
       - name: 저장
