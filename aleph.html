@@ -164,10 +164,10 @@ table.vs td.n{font-family:var(--mono)}
 .gbox svg{flex:none; width:18px; height:18px; stroke:var(--ink); fill:none; stroke-width:2; stroke-linecap:round}
 .gbox input{flex:1; min-width:0; border:0; outline:none; font-size:16px; background:transparent; height:100%}
 .gbox input::-webkit-search-cancel-button{cursor:pointer}
-.hgrid{display:grid; gap:0 48px; align-items:start}
+.hgrid{display:grid; gap:0 clamp(24px,3.6vw,64px); align-items:start; justify-content:center}
 .page.home{max-width:1480px; margin:0 auto}
-@media (max-width:820px){ .hgrid{gap:0 20px} }
-.names{break-inside:avoid; margin:0 0 34px; display:inline-block; width:100%}
+@media (max-width:820px){ .hgrid{gap:0 24px} }
+.names{break-inside:avoid; margin:0 0 34px; display:block}
 .names h2{display:inline-block; margin:0 0 10px; font-size:16px; font-weight:700; padding-bottom:3px; border-bottom:2px solid var(--ink)}
 .names div{display:flex; flex-direction:column}
 .names a{display:block; padding:4px 0; color:var(--ink) !important; text-decoration:none}
@@ -238,9 +238,11 @@ body.pro .proapp{display:flex}
 .card h2{margin:0; font-size:14px; font-weight:700}
 .card.flat{padding:0; overflow-x:auto}
 .card.flat.st{overflow:visible}
+.card.flat:not(.st) table.g th{position:static}
 table.g{width:100%; border-collapse:collapse; font-size:13px}
 table.g th{position:sticky; top:54px; z-index:1; background:var(--th); text-align:right; font-weight:500; font-size:12px; color:var(--muted); padding:8px 12px; border-bottom:1px solid var(--line); white-space:nowrap; cursor:pointer; user-select:none}
 table.g th.l,table.g td.l{text-align:left}
+table.g th:not([data-sort]){cursor:default}
 table.g th.s{color:var(--ink); font-weight:700}
 table.g td{padding:7px 12px; border-bottom:1px solid var(--line2); text-align:right; white-space:nowrap}
 table.g td.w{white-space:normal; min-width:260px}
@@ -1203,10 +1205,10 @@ function homeList(){
   // 큰 분야부터 왼쪽→오른쪽으로 한 칸씩 놓아요 (첫 줄에 가장 큰 분야 셋이 나란히)
   const N = homeCols(), cols = Array.from({length:N}, () => []);
   cats.forEach((c, i) => cols[i % N].push(`<section class="names"><h2>${esc(c)}</h2><div>${by[c].sort((x,y) => nameOf(x).localeCompare(nameOf(y),"ko")).map((t) => `<a href="#/co/${esc(t)}">${esc(nameOf(t))}<span>${esc(t)}</span></a>`).join("")}</div></section>`));
-  return `<div class="hgrid" style="grid-template-columns:repeat(${N},minmax(0,1fr))">${cols.map((c) => `<div class="hcol">${c.join("")}</div>`).join("")}</div>`;
+  return `<div class="hgrid" style="grid-template-columns:repeat(${N},${N <= 2 ? "minmax(0,1fr)" : "max-content"})">${cols.map((c) => `<div class="hcol">${c.join("")}</div>`).join("")}</div>`;
 }
 /* 화면 너비에 맞춰 줄 수를 정해요: 넓으면 4줄, 보통 3줄, 좁으면 2줄 */
-function homeCols(){ const w = $("main").clientWidth || 1000; return w >= 1400 ? 5 : w >= 1040 ? 4 : w >= 700 ? 3 : 2; }
+function homeCols(){ const w = $("main").clientWidth || 1000; return w >= 1500 ? 5 : w >= 1060 ? 4 : w >= 760 ? 3 : 2; }
 function home(){
   return `<header class="hsearch"><h1>회사</h1>
     <label class="gbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="hq" type="search" placeholder="회사 이름이나 분야로 찾기" value="${esc(HOMEQ)}" aria-label="회사 찾기" autocomplete="off"></label></header>
@@ -1633,7 +1635,7 @@ function outRows(id){
 function pNews(){
   const list = (NEWSW ? ALLNEWS.filter((n) => WATCH.includes(n.t)) : ALLNEWS).slice(0, 120);
   return hd("바뀐 것", `정리된 소식 ${ALLNEWS.length}건 · 최근 순`, `<button type="button" class="pbtn${NEWSW?"":" k"}" data-nw="0">전체</button><button type="button" class="pbtn${NEWSW?" k":""}" data-nw="1">관심 회사만 ${WATCH.length}</button>`)
-    + `<div class="card flat"><table class="g"><thead><tr><th class="l">날짜</th><th class="l">회사</th><th class="l">종류</th><th class="l">무슨 일</th><th class="l">출처</th></tr></thead><tbody>${list.map((n) => {
+    + `<div class="card flat st"><table class="g"><thead><tr><th class="l">날짜</th><th class="l">회사</th><th class="l">종류</th><th class="l">무슨 일</th><th class="l">출처</th></tr></thead><tbody>${list.map((n) => {
       const s = (n.src||[]).filter((x) => safeUrl(x[1]))[0];
       return `<tr><td class="l">${esc(n.d)}</td><td class="l"><a href="#/co/${esc(n.t)}">${esc(nameOf(n.t))}</a></td><td class="l"><span class="tier">${esc(n.kind||"")}</span></td><td class="l w">${esc(n.text)}</td><td class="l">${s?`<a href="${esc(s[1])}" target="_blank" rel="noopener noreferrer" style="font-weight:400">${esc(s[0])}</a>`:"—"}</td></tr>`; }).join("") || `<tr><td class="l" colspan="5"><span class="empty">${NEWSW?"관심 회사의 소식이 없다. 일반 화면의 회사 페이지에서 관심 회사를 추가한다.":"소식이 없다"}</span></td></tr>`}</tbody></table></div>
     <span class="note">'공식' = 회사 발표나 공시, '보도' = 언론 보도. 거래 관계나 계약이 바뀐 것을 자동으로 잡아내는 기능은 아직 없고, 지금은 정리된 소식을 모아 보여 준다.</span>`;
@@ -1643,7 +1645,7 @@ function pSrc(){
   const by = {}; for(const s of ALLSRC){ const h = host(s.u); (by[h] = by[h] || []).push(s); }
   const hosts = Object.keys(by).sort((a,b) => by[b].length - by[a].length);
   return hd("출처 목록", `문서 ${ALLSRC.length}개 · 사이트 ${hosts.length}곳 · 많이 쓰인 순`)
-    + `<div class="card flat"><table class="g"><thead><tr><th class="l">사이트</th><th>문서 수</th><th class="l">쓰인 회사</th><th class="l">예시</th></tr></thead><tbody>${hosts.slice(0, 150).map((h) => {
+    + `<div class="card flat st"><table class="g"><thead><tr><th class="l">사이트</th><th>문서 수</th><th class="l">쓰인 회사</th><th class="l">예시</th></tr></thead><tbody>${hosts.slice(0, 150).map((h) => {
       const cos = [...new Set(by[h].flatMap((s) => [...s.co]))];
       return `<tr><td class="l">${esc(h)}</td><td>${by[h].length}</td><td class="l w">${cos.slice(0,6).map((t) => `<a href="#/co/${esc(t)}" style="font-weight:400">${esc(nameOf(t))}</a>`).join(", ")}${cos.length>6?` 외 ${cos.length-6}곳`:""}</td><td class="l"><a href="${esc(by[h][0].u)}" target="_blank" rel="noopener noreferrer" style="font-weight:400">${esc(by[h][0].name)}</a></td></tr>`; }).join("")}</tbody></table></div>
     <span class="note">소식과 제품 정보에 달린 출처를 모았다. 분기 실적의 출처는 모두 미국 증권거래위원회(SEC) 공시 데이터다.</span>`;
