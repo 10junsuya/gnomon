@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-12-04 19:44",
-"rot": 167,
+"updated_kst": "2026-12-04 19:49",
+"rot": 48,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,22 @@
 "CNBC": "63건",
 "Bloomberg": "40건",
 "WSJ": "61건",
-"Reuters": "55건",
+"Reuters": "52건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "f399af6f5ad6",
+"t": "AVGO",
+"title": "Global AI chip stocks fall on report OpenAI revenue missed internal target",
+"url": "https://finance.yahoo.com/technology/ai/articles/global-ai-chip-stocks-fall-104210466.html",
+"pub": "2026-12-04T10:42:10+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T10:49:59+00:00"
+},
 {
 "id": "4f695ba23a2d",
 "t": "NVDA",
@@ -65,6 +75,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-04T10:44:30+00:00"
+},
+{
+"id": "fa11c0fa0a2a",
+"t": "LMT",
+"title": "Is Missile Expansion Altering The Investment Case For Lockheed Martin (LMT)?",
+"url": "https://finance.yahoo.com/markets/stocks/articles/missile-expansion-altering-investment-case-101312673.html",
+"pub": "2026-12-04T10:13:12+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T10:49:59+00:00"
 },
 {
 "id": "d15d421a3241",
@@ -295,6 +315,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-04T09:51:06+00:00"
+},
+{
+"id": "e5f17b7d07be",
+"t": "TXN",
+"title": "Best Income Stocks to Buy for December 4th",
+"url": "https://finance.yahoo.com/markets/stocks/articles/best-income-stocks-buy-december-092900627.html",
+"pub": "2026-12-04T09:29:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T10:49:59+00:00"
 },
 {
 "id": "f290c26e8f48",
@@ -628,6 +658,16 @@
 "seen": "2026-12-04T08:34:27+00:00"
 },
 {
+"id": "5f7667dffc3f",
+"t": "PLTR",
+"title": "Palantir’s Louis Mosley reveals his AI fear: ‘What if we no longer live in a world where the West can be sovereign over its own fate?’",
+"url": "https://finance.yahoo.com/technology/ai/articles/palantir-louis-mosley-reveals-ai-080000591.html",
+"pub": "2026-12-04T08:00:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T10:49:59+00:00"
+},
+{
 "id": "648bf4dba061",
 "t": "FFIV",
 "title": "SailPoint, Inc.  (SAIL) Soars 17.7%: Is Further Upside Left in the Stock?",
@@ -958,6 +998,16 @@
 "seen": "2026-12-04T06:59:35+00:00"
 },
 {
+"id": "cd16d8392f86",
+"t": "TSLA",
+"title": "Musk Promises Robotaxi “Highway Operations Coming Soon” as Tesla Passes 10 Million Autonomous Miles",
+"url": "https://www.tikr.com/blog/musk-promises-robotaxi-highway-operations-coming-soon-as-tesla-passes-10-million-autonomous-miles",
+"pub": "2026-12-04T06:06:57+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T10:49:59+00:00"
+},
+{
 "id": "d91865d026d6",
 "t": "SPCX",
 "title": "Anthropic Wins Nasdaq-100 Spot: So Why Is ANT Stock Falling on Overnight Markets?",
@@ -1216,6 +1266,26 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-04T08:34:27+00:00"
+},
+{
+"id": "669bc7333026",
+"t": "ORCL",
+"title": "Opinion: Oracle’s Abilene AI Data Center Will Earn “Nothing”, Just 10-11 Billion a Year on a $70 Billion Build, per Ed Zitron",
+"url": "https://www.tikr.com/blog/opinion-oracles-abilene-ai-data-center-will-earn-nothing-just-10-11-billion-a-year-on-a-70-billion-build-per-ed-zitron",
+"pub": "2026-12-04T04:29:35+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T10:49:59+00:00"
+},
+{
+"id": "6cdcbd24b4ab",
+"t": "TSM",
+"title": "“The Entire AI Bubble Rests on Nvidia” Selling $670 Billion of GPUs Next Year, Warns Ed Zitron",
+"url": "https://www.tikr.com/blog/the-entire-ai-bubble-rests-on-nvidia-selling-670-billion-of-gpus-next-year-warns-ed-zitron",
+"pub": "2026-12-04T04:27:32+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T10:49:59+00:00"
 },
 {
 "id": "9c52ca6af2de",
@@ -7953,74 +8023,14 @@
 "seen": "2026-12-03T19:33:10+00:00"
 },
 {
-"id": "940e0511658e",
-"t": "GS",
-"title": "BlackRock Bets on ETIFs: Can Private Markets Fuel Further Growth?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/blackrock-bets-etifs-private-markets-153500146.html",
-"pub": "2026-12-03T15:35:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T17:46:17+00:00"
-},
-{
-"id": "2abab507dae8",
-"t": "DUK",
-"title": "Duke Energy shares 6 simple ways to save energy and money during the holidays",
-"url": "https://finance.yahoo.com/energy/articles/duke-energy-shares-6-simple-153400881.html",
-"pub": "2026-12-03T15:34:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T15:43:08+00:00"
-},
-{
-"id": "d2d3a97fac10",
-"t": "GOOGL",
-"title": "If I Had $9,000 to Invest Today, These Are the 3 Stocks I’d Consider",
-"url": "https://247wallst.com/investing/2026/12/03/if-i-had-9000-to-invest-today-these-are-the-3-stocks-id-consider/",
-"pub": "2026-12-03T15:33:23+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T15:43:08+00:00"
-},
-{
-"id": "9517ea4baf43",
-"t": "LMT",
-"title": "3 Defense Stocks That Pay Reliable Dividends",
-"url": "https://247wallst.com/investing/2026/12/03/3-defense-stocks-that-pay-reliable-dividends/",
-"pub": "2026-12-03T15:32:55+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T19:33:10+00:00"
-},
-{
-"id": "d466206f3d76",
-"t": "QNT",
-"title": "Palo Alto, CrowdStrike, Strategy, Quantinuum, Nvidia, Salesforce, Tesla, and More Stocks That Explain Today’s Market",
-"url": "https://finance.yahoo.com/m/152bfac6-7cfb-3377-8d7c-dae287979aeb/palo-alto%2C-crowdstrike%2C.html",
-"pub": "2026-12-03T15:32:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T17:46:17+00:00"
-},
-{
-"id": "350163748f80",
-"t": "BRKB",
-"title": "Octane and Forest River Expand Captive-as-a-Service™ Partnership to the Marine Market",
-"url": "https://finance.yahoo.com/small-business/articles/octane-forest-river-expand-captive-153100642.html",
-"pub": "2026-12-03T15:31:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T17:46:17+00:00"
-},
-{
-"id": "8f5bb423659d",
-"t": "SNOW",
-"title": "Snowflake Earnings Countdown Begins: Wall Street Has Big Expectations",
-"url": "https://finance.yahoo.com/markets/stocks/articles/snowflake-earnings-countdown-begins-wall-153049367.html",
-"pub": "2026-12-03T15:30:49+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T17:46:17+00:00"
+"id": "4e27186b7fbe",
+"t": "",
+"title": "ECB’s Radev Says Another Rate Hike Is a Real Possibility",
+"url": "https://www.bloomberg.com/news/articles/2026-12-04/ecb-s-radev-says-another-rate-hike-is-a-real-possibility",
+"pub": "2026-12-04T10:44:52+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-04T10:49:59+00:00"
 },
 {
 "id": "6bf9fe90038a",
@@ -8431,6 +8441,16 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-12-04T09:44:02+00:00"
+},
+{
+"id": "c0689cb1bfa6",
+"t": "",
+"title": "European Markets Open Mixed, FTSE 100 Continues Record Run",
+"url": "https://www.wsj.com/finance/stocks/asian-stocks-rally-need-fundamentals-beyond-buybacks-support-measures-ca8bdc4b",
+"pub": "2026-12-04T08:38:00+00:00",
+"src": "WSJ",
+"kind": "market",
+"seen": "2026-12-04T10:49:59+00:00"
 },
 {
 "id": "632e845d4962",
@@ -11001,26 +11021,6 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-12-04T01:39:26+00:00"
-},
-{
-"id": "0533b37e20b3",
-"t": "",
-"title": "SCSTs.CHI - Reuters",
-"url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNTjVmQWNGT2llTTdyWUt0WVY5dG1xNk9WdjZETTFRd3dYTi1mb3pfWFhTRDlmTUZvUmFwLWEzUmVRT0xhTVFveWMwWWEtVGJsZnFzNHVfZWtTWHRWLWp5MUpzdnVBdFdya1RXTGJ3OFB5UGh0NmlRX1FrMG80M2pkMXh4aDFuSXBkSF9iTzZFa1o2Skk?oc=5",
-"pub": "2026-12-04T00:35:23+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T10:14:01+00:00"
-},
-{
-"id": "1cc557557260",
-"t": "",
-"title": "The Berkeley Group Holdings plc (BKGH.L) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1jWE9JMUF5RUl3RVNOOVYxVFVnNmp0WjNET3lQbUFRSzZIdUZ0MWl6Z2pRblVxX3pZNGJQeDZHcWRKNEJoMnJzWjh1ZnppN3hYRDVTRTczYlRFU1NMLUE?oc=5",
-"pub": "2026-12-04T00:33:49+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T06:59:35+00:00"
 }
 ]
 }
