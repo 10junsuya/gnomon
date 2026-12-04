@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-12-04 18:44",
-"rot": 166,
+"updated_kst": "2026-12-04 18:51",
+"rot": 47,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -10,12 +10,42 @@
 "CNBC": "63건",
 "Bloomberg": "40건",
 "WSJ": "61건",
-"Reuters": "60건",
+"Reuters": "53건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "b81c12f7bd36",
+"t": "NVDA",
+"title": "Jensen Huang’s Grilling By Congress, AI Encryption Warning And Salesforce Results Kept Investors Busy",
+"url": "https://stocktwits.com/news-articles/markets/equity/jensen-huang-s-grilling-by-congress-ai-encryption-warning-and-salesforce-results-kept-investors-busy/cN54r5LR9rn",
+"pub": "2026-12-04T09:42:08+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T09:51:06+00:00"
+},
+{
+"id": "1e8fbefa3518",
+"t": "ASML",
+"title": "Update: Market Chatter: ASML Reduces Planned Job Cuts at Dutch Tech Unit",
+"url": "https://finance.yahoo.com/markets/stocks/articles/market-chatter-asml-reduces-planned-094016380.html",
+"pub": "2026-12-04T09:40:16+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T09:51:06+00:00"
+},
+{
+"id": "bfe2b23f61ce",
+"t": "TSM",
+"title": "Market Chatter: Taiwan Semiconductor Manufacturing to Reassess Taiwan Expansion Sites Following Longtan Park Approval",
+"url": "https://finance.yahoo.com/markets/stocks/articles/market-chatter-taiwan-semiconductor-manufacturing-093507597.html",
+"pub": "2026-12-04T09:35:07+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T09:51:06+00:00"
+},
 {
 "id": "a41e6b5618d7",
 "t": "SPCX",
@@ -37,6 +67,16 @@
 "seen": "2026-12-04T09:44:02+00:00"
 },
 {
+"id": "1dbae8b98f9b",
+"t": "LMT",
+"title": "The “Dogs” Dividend ETF That Pays More Than SCHD",
+"url": "https://247wallst.com/investing/etf/2026/12/04/the-dogs-dividend-etf-that-pays-more-than-schd/",
+"pub": "2026-12-04T09:29:15+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T09:51:06+00:00"
+},
+{
 "id": "f290c26e8f48",
 "t": "NVDA",
 "title": "Warren Buffett's $377 Billion Warning to Wall Street Looms Larger Than Ever After His Passing",
@@ -55,6 +95,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-04T09:44:02+00:00"
+},
+{
+"id": "3b4c22528791",
+"t": "MRNA",
+"title": "Why Is Everyone Talking About Moderna Stock?",
+"url": "https://www.fool.com/investing/2026/12/04/why-is-everyone-talking-about-moderna-stock/",
+"pub": "2026-12-04T09:22:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T09:51:06+00:00"
 },
 {
 "id": "bc9e13e32b4b",
@@ -146,6 +196,26 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-04T09:44:02+00:00"
+},
+{
+"id": "ea97b8b7f06c",
+"t": "CRCL",
+"title": "Cathie Wood Just Bought $13 Million of Circle Internet Across 2 ARK Funds",
+"url": "https://www.tikr.com/blog/cathie-wood-just-bought-13-million-of-circle-internet-across-2-ark-funds",
+"pub": "2026-12-04T08:46:43+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T09:51:06+00:00"
+},
+{
+"id": "a6ad7bbba42f",
+"t": "NET",
+"title": "Cathie Wood Just Sold $22 Million of Cloudflare Across 3 ARK Funds",
+"url": "https://www.tikr.com/blog/cathie-wood-just-sold-22-million-of-cloudflare-across-3-ark-funds",
+"pub": "2026-12-04T08:45:50+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T09:51:06+00:00"
 },
 {
 "id": "184c2ed9bc3a",
@@ -3299,6 +3369,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-04T01:39:26+00:00"
+},
+{
+"id": "e95de8b14007",
+"t": "LLY",
+"title": "FDA Signs Off On Novo's New Pill, But Lilly's Lead May Be Ironclad",
+"url": "https://finance.yahoo.com/m/6888743f-8d93-3a27-85b8-d434c0b20a40/fda-signs-off-on-novo%27s-new.html",
+"pub": "2026-12-03T21:12:44+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T09:51:06+00:00"
 },
 {
 "id": "cca6cab7424c",
@@ -7943,84 +8023,24 @@
 "seen": "2026-12-03T17:46:17+00:00"
 },
 {
-"id": "3a373c094453",
-"t": "CRCL",
-"title": "Strategy Sinks 14% as Bitcoin Plunges on Quantum Encryption Warning: Cloudflare CEO Says “No Longer a Drill”",
-"url": "https://www.tikr.com/blog/strategy-sinks-14-as-bitcoin-plunges-on-quantum-encryption-warning-cloudflare-ceo-says-no-longer-a-drill",
-"pub": "2026-12-03T15:24:54+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T19:33:10+00:00"
+"id": "2275585621e2",
+"t": "",
+"title": "Credit Ágricole: FX Weekly - FJElite",
+"url": "https://www.financialjuice.com/News/9879840/Credit-%c3%81gricole-FX-Weekly---FJElite.aspx?xy=rss",
+"pub": "2026-12-04T09:47:32+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-04T09:51:06+00:00"
 },
 {
-"id": "c66c69efb0cd",
-"t": "NVDA",
-"title": "Stock Market Today: Dow Falls As Bitcoin Dives, Cybersecurity Stocks Jump; Huang Faces Senate (Live Coverage)",
-"url": "https://finance.yahoo.com/m/a8b17762-be21-3a91-8e30-eb7651528f27/stock-market-today%3A-dow-falls.html",
-"pub": "2026-12-03T15:24:37+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T15:43:08+00:00"
-},
-{
-"id": "67809cdd59cb",
-"t": "FTNT",
-"title": "Anthropic Soars 6% on NSA Encryption Warning as Cloudflare CEO Says “Do Not Ignore This”",
-"url": "https://www.tikr.com/blog/anthropic-soars-6-on-nsa-encryption-warning-as-cloudflare-ceo-says-do-not-ignore-this",
-"pub": "2026-12-03T15:24:17+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T19:33:10+00:00"
-},
-{
-"id": "1862dcfe5786",
-"t": "ORCL",
-"title": "Has Buying Oracle Stock's Dips Paid Off?",
-"url": "https://www.trefis.com/stock/orcl/articles/630872/has-buying-oracle-stocks-dips-paid-off/2026-12-03",
-"pub": "2026-12-03T15:22:45+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T17:46:17+00:00"
-},
-{
-"id": "56ca0d995b1c",
-"t": "NVDA",
-"title": "Alibaba Stocks Edge Lower as It Shifts Nvidia Budget to T-Head Chips",
-"url": "https://finance.yahoo.com/markets/stocks/articles/alibaba-stocks-edge-lower-shifts-152210986.html",
-"pub": "2026-12-03T15:22:10+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T15:43:08+00:00"
-},
-{
-"id": "76eb3f557a4e",
-"t": "MRNA",
-"title": "MRNA Stock In Spotlight: Deutsche Bank Downgrades Moderna To Sell, Sees Limited Upside At Current Valuation",
-"url": "https://stocktwits.com/news-articles/markets/equity/mrna-stock-in-spotlight-deutsche-bank-downgrades-moderna-to-sell-sees-limited-upside-at-current-valuation/cN55Mb4R9A7",
-"pub": "2026-12-03T15:20:41+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T19:33:10+00:00"
-},
-{
-"id": "970769330af1",
-"t": "NFLX",
-"title": "Netflix Has Crashed Before. Here’s What Buyers Got After the 2022 Collapse.",
-"url": "https://247wallst.com/investing/2026/12/03/netflix-has-crashed-before-heres-what-buyers-got-after-the-2022-collapse/",
-"pub": "2026-12-03T15:20:25+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T15:43:08+00:00"
-},
-{
-"id": "0709d19f34de",
-"t": "JPM",
-"title": "You Have $1 Million in Company Stock. Would You Sell It or Keep Betting on Your Employer?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/1-million-company-stock-sell-151945076.html",
-"pub": "2026-12-03T15:19:45+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-03T17:46:17+00:00"
+"id": "9c5b7cb2b0af",
+"t": "",
+"title": "Global economy to add 89 million net new jobs by 2032 — but worker skills gap looms",
+"url": "https://www.cnbc.com/2026/12/03/global-economy-jobs-skills-gap.html",
+"pub": "2026-12-04T09:46:44+00:00",
+"src": "CNBC",
+"kind": "market",
+"seen": "2026-12-04T09:51:06+00:00"
 },
 {
 "id": "ec98254bc0be",
@@ -8651,6 +8671,16 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-12-04T06:59:35+00:00"
+},
+{
+"id": "ebdcfa2252df",
+"t": "",
+"title": "IReader Technology Co., Ltd. (603533.SS) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5zeGJvQjh3VENReC1EN0tYOFdQMmpkdVhVYUFaeWNPNVR3ZjBCcjRVeU5YQ0JySE5zajhQbXZSbnhmVWZnVjVCbnRmazNtZE1idnFuekJEYXpQZGp0R3NwYXZpZ3U5cU43amlKczVzdw?oc=5",
+"pub": "2026-12-04T05:56:43+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T09:51:06+00:00"
 },
 {
 "id": "40de83380a4e",
@@ -10163,6 +10193,16 @@
 "seen": "2026-12-04T06:59:35+00:00"
 },
 {
+"id": "5e8b338c690c",
+"t": "",
+"title": "9235.JSA - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNMUE0S1ctNHBPUUM3aElyLVdkSXRYYjZlaTNFU3VSbnEyNWJzdy13alo2ektJY29fVHFiMDBiVldlSm1LTHpUM1pjX3JkclRmT3p3WjdsamJFbzlhZVMzd0VENUNOczhKUllOa01CWkxLRkktRkFtcnhwb3J5LVhNV3JSZ0U5NjFFbnJjOVNQZzA?oc=5",
+"pub": "2026-12-04T02:54:50+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T09:51:06+00:00"
+},
+{
 "id": "d83dfe4e20a1",
 "t": "",
 "title": "FT Vest US Equity Deep Buffer ETF - April (DAPR.N) | Stock Price & Latest News - Reuters",
@@ -10703,6 +10743,16 @@
 "seen": "2026-12-03T23:26:17+00:00"
 },
 {
+"id": "19a73cd60c57",
+"t": "",
+"title": "Trump says he received phone call from Warsh ahead of Fed meeting",
+"url": "https://www.cnbc.com/2026/12/03/trump-says-he-received-phone-call-from-warsh-ahead-of-fed-meeting.html",
+"pub": "2026-12-03T22:50:01+00:00",
+"src": "CNBC",
+"kind": "market",
+"seen": "2026-12-04T09:51:06+00:00"
+},
+{
 "id": "c4a9163f27d3",
 "t": "",
 "title": "Smith & Wesson Ups Target on Higher Demand As Gun Debate Unfolds",
@@ -10968,56 +11018,6 @@
 "title": "Jensen Huang Faces Tough Questions",
 "url": "https://www.wsj.com/finance/stocks/jensen-huang-faces-tough-questions-dbbcefdd",
 "pub": "2026-12-03T21:28:00+00:00",
-"src": "WSJ",
-"kind": "market",
-"seen": "2026-12-03T21:37:48+00:00"
-},
-{
-"id": "bbd953f2118f",
-"t": "",
-"title": "Canada's PM Carney: Any Chinese automaker seeking to operate in Canada would have to follow high labor standards.",
-"url": "https://www.financialjuice.com/News/9878911/Canadas-PM-Carney-Any-Chinese-automaker-seeking-to-operate-in-Canada-would-have-to-follow-high-labor-standards.aspx?xy=rss",
-"pub": "2026-12-03T21:27:45+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-03T21:37:48+00:00"
-},
-{
-"id": "598d90f29f89",
-"t": "",
-"title": "Canada's PM Carney: Any investment by a Chinese automaker in Canada would have to have substantial Canadian value-added content, above 50%",
-"url": "https://www.financialjuice.com/News/9878910/Canadas-PM-Carney-Any-investment-by-a-Chinese-automaker-in-Canada-would-have-to-have-substantial-Canadian-value-added-content-above-50.aspx?xy=rss",
-"pub": "2026-12-03T21:26:12+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-03T21:37:48+00:00"
-},
-{
-"id": "dacac159f3d6",
-"t": "",
-"title": "Le Pen's economic strategist warns markets will punish failure to cut deficit - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQLUhXdWFIR0FQcnRvNlZxNy1DLTFJb21qR1BJbHc1ZThVNm8yNHNMY0ZvOUlCSlVNa21CZlBmX2lzMHl1UGlYZmNKNjdzelUwVnV4LWRDM0Q0aVBySmxwV1B0cUc1cVBmSi1mamNUTE1hVUhvdEZGNHh6R2s4R2VZbVJ0T3BleDM2X2ZvNE9ZWTN1MnRwUmloejJDUHkwSW9ONmxPcUtPSW5SUlFXX0dYRmoxQzAwWi1LNThJVlJZVEQwZw?oc=5",
-"pub": "2026-12-03T21:24:36+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T01:39:26+00:00"
-},
-{
-"id": "cdce99a0cf45",
-"t": "",
-"title": "Nvidia Faces Bipartisan Scrutiny Over China Chip Exports as Jensen Huang Testifies | Closing Bell",
-"url": "https://www.bloomberg.com/news/videos/2026-12-03/nvidia-faces-china-chip-scrutiny-closing-bell-video",
-"pub": "2026-12-03T21:24:15+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-03T21:37:48+00:00"
-},
-{
-"id": "c728988c0092",
-"t": "",
-"title": "U.S. Stocks Mixed After Nvidia CEO’s Senate Testimony",
-"url": "https://www.wsj.com/finance/stocks/u-s-stocks-mixed-after-nvidia-ceos-senate-testimony-e08c4470",
-"pub": "2026-12-03T21:23:00+00:00",
 "src": "WSJ",
 "kind": "market",
 "seen": "2026-12-03T21:37:48+00:00"
