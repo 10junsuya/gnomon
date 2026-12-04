@@ -1,16 +1,16 @@
 {
-"updated_kst": "2026-12-05 03:44",
-"rot": 115,
+"updated_kst": "2026-12-05 03:46",
+"rot": 175,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
-"Yahoo Finance": "119종목 확인 · 실패 1",
+"Yahoo Finance": "120종목 확인 · 실패 0",
 "GlobeNewswire": "실패 HTTPError",
 "PR Newswire": "1건",
 "Business Wire": "0건",
 "CNBC": "63건",
 "Bloomberg": "40건",
 "WSJ": "61건",
-"Reuters": "48건",
+"Reuters": "100건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
@@ -46,6 +46,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-04T18:44:12+00:00"
+},
+{
+"id": "2346def48f0f",
+"t": "AMD",
+"title": "Why Advanced Micro Devices Stock Is Down Today",
+"url": "https://www.fool.com/investing/2026/12/04/why-advanced-micro-devices-stock-is-down-today/",
+"pub": "2026-12-04T18:35:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T18:46:10+00:00"
 },
 {
 "id": "9eeb1821c25a",
@@ -238,6 +248,36 @@
 "seen": "2026-12-04T18:44:12+00:00"
 },
 {
+"id": "37f93e1c2951",
+"t": "INCY",
+"title": "Incyte: 3 Key Takeaways for Long-Term Investors",
+"url": "https://www.fool.com/earnings/takeaways/2026/12/04/incyte-3-key-takeaways-for-long-term-investors/",
+"pub": "2026-12-04T18:16:11+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T18:46:10+00:00"
+},
+{
+"id": "ba07020cf25a",
+"t": "TSLA",
+"title": "Elon Musk Says Bitcoin Faces 'No Immediate Risk' From AI as Crypto Security Fears Mount",
+"url": "https://decrypt.co/384573/elon-muskbitcoin-faces-no-immediate-risk-ai-crypto-security-fears",
+"pub": "2026-12-04T18:15:47+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T18:46:10+00:00"
+},
+{
+"id": "cf04caaa09cb",
+"t": "KEYS",
+"title": "Keysight Technologies (KEYS) Stock Trades Below Fair Value Following Its 114% Run",
+"url": "https://finance.yahoo.com/markets/stocks/articles/keysight-technologies-keys-stock-trades-181511092.html",
+"pub": "2026-12-04T18:15:11+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T18:46:10+00:00"
+},
+{
 "id": "9f9017a9d74d",
 "t": "NVDA",
 "title": "Nvidia Stock And AI Platform Leaders Facing New Rules Investors Should Watch",
@@ -266,6 +306,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-04T18:44:12+00:00"
+},
+{
+"id": "dd0d50d9aeac",
+"t": "DNN",
+"title": "Mkango Magnetic Materials And 2 Canadian Growth Stocks To Kickstart Your Portfolio",
+"url": "https://finance.yahoo.com/markets/stocks/articles/mkango-magnetic-materials-2-canadian-181313459.html",
+"pub": "2026-12-04T18:13:13+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T18:46:10+00:00"
 },
 {
 "id": "7612813a6046",
@@ -416,6 +466,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-04T18:14:09+00:00"
+},
+{
+"id": "4914a9a65d51",
+"t": "APH",
+"title": "Data Center Leader Bucks AI Trade Unwind; Amps Up Near Highs",
+"url": "https://finance.yahoo.com/m/2c0f86e0-c5b7-3706-9b56-ff5f1d36d0aa/data-center-leader-bucks-ai.html",
+"pub": "2026-12-04T17:55:06+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T18:46:10+00:00"
 },
 {
 "id": "599ec76a1794",
@@ -1248,6 +1308,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-04T17:13:58+00:00"
+},
+{
+"id": "2c0fc82b3cd5",
+"t": "CME",
+"title": "5 Stocks to Watch as Tokenized Securities Gain Market Momentum",
+"url": "https://finance.yahoo.com/markets/stocks/articles/5-stocks-watch-tokenized-securities-170000043.html",
+"pub": "2026-12-04T17:00:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T18:46:10+00:00"
 },
 {
 "id": "bed78ad5949f",
@@ -5493,6 +5563,16 @@
 "seen": "2026-12-04T14:13:57+00:00"
 },
 {
+"id": "18dae04a073f",
+"t": "BRKB",
+"title": "The Bulk of Buffett’s Fortune Could Be in the Hands of This Little-Known Philanthropist",
+"url": "https://finance.yahoo.com/m/743d93b2-ca97-37b5-b9bc-af9813ea9b55/the-bulk-of-buffett%E2%80%99s-fortune.html",
+"pub": "2026-12-04T13:44:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T18:46:10+00:00"
+},
+{
 "id": "b06158b2728b",
 "t": "FFIV",
 "title": "Why Is F5 (FFIV) Stock Going Up?",
@@ -7944,86 +8024,6 @@
 "seen": "2026-12-04T13:44:22+00:00"
 },
 {
-"id": "7f21c2917298",
-"t": "GEV",
-"title": "Is GE Vernova Stock Increasing Your Market Risk?",
-"url": "https://www.trefis.com/stock/gev/articles/631296/is-ge-vernova-stock-increasing-your-market-risk/2026-12-04",
-"pub": "2026-12-04T11:34:21+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-04T12:14:08+00:00"
-},
-{
-"id": "8d71174c65ae",
-"t": "CRCL",
-"title": "Bitcoin Nears $50K, Hits Over 2-Year Low As Quantum Fears, Metaplanet Sale Plan Trigger $3B In Liquidations",
-"url": "https://stocktwits.com/news-articles/markets/cryptocurrency/bitcoin-price-50k-quantum-fears-metaplanet-btc-sale-liquidations/cN54H2xR9rM",
-"pub": "2026-12-04T11:33:34+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-04T11:44:12+00:00"
-},
-{
-"id": "081bf4c22fdf",
-"t": "NVDA",
-"title": "Dow Jones Futures Rise But Techs Tumble As OpenAI News Hit Anthropic, Nvidia, Other AI Stocks",
-"url": "https://finance.yahoo.com/m/5f57383d-d872-3c97-b1dd-a5bcf9a1aa43/dow-jones-futures-rise-but.html",
-"pub": "2026-12-04T11:33:05+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-04T11:44:12+00:00"
-},
-{
-"id": "4268a16e3501",
-"t": "STX",
-"title": "What Are Seagate Investors Betting On?",
-"url": "https://www.trefis.com/stock/stx/articles/631298/what-are-seagate-investors-betting-on/2026-12-04",
-"pub": "2026-12-04T11:32:13+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-04T12:44:40+00:00"
-},
-{
-"id": "8112fe7dd089",
-"t": "PLTR",
-"title": "Can You Justify Buying Palantir Stock Today?",
-"url": "https://www.trefis.com/stock/pltr/articles/631301/can-you-justify-buying-palantir-stock-today-2/2026-12-04",
-"pub": "2026-12-04T11:30:04+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-04T11:44:12+00:00"
-},
-{
-"id": "c158c2d5983b",
-"t": "PLTR",
-"title": "Surf Air Mobility Provides Commercial Progress Update and Highlights SurfOS Efficiencies For On Demand and Airline Businesses",
-"url": "https://finance.yahoo.com/technology/articles/surf-air-mobility-provides-commercial-113000600.html",
-"pub": "2026-12-04T11:30:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-04T11:44:12+00:00"
-},
-{
-"id": "5e6fffb35c8f",
-"t": "TSLA",
-"title": "Tesla Stock Flashes Signal That Preceded a 12% Rally(edit1)",
-"url": "https://finance.yahoo.com/markets/stocks/articles/tesla-stock-flashes-signal-preceded-112925351.html",
-"pub": "2026-12-04T11:29:25+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-04T11:44:12+00:00"
-},
-{
-"id": "75dd8c7912c9",
-"t": "SPCX",
-"title": "Anthropic Stock Will Join the Nasdaq 100 Early. There’s More Good News.",
-"url": "https://finance.yahoo.com/m/61368f56-8916-3e60-b060-beb7c4056e0d/anthropic-stock-will-join-the.html",
-"pub": "2026-12-04T11:28:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-04T11:51:08+00:00"
-},
-{
 "id": "c8aaa6ef0eb5",
 "t": "",
 "title": "Tesla Inc (TSLA.O) | Stock Price & Latest News - Reuters",
@@ -8614,6 +8614,16 @@
 "seen": "2026-12-04T16:13:48+00:00"
 },
 {
+"id": "303b072b7681",
+"t": "",
+"title": "BMO MSCI EAFE Small-Mid Cap Index ETF (ZESM.TO) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5ZQnp3VDR3eGlnX3hOMXZ1TUVRUS1nWkhzOHMzd2ZqT1VRTWZLMDRoMTR4V2czMlJCSlVZSWVleEFvMHZMb3FfNFF5UmZ5N0NxODU4Z1V4eFpOeEdEamJzUjV3UHBYckMyaUx3Zw?oc=5",
+"pub": "2026-12-04T15:48:22+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T18:46:10+00:00"
+},
+{
 "id": "36b60614fe66",
 "t": "",
 "title": "WH Sr. Adviser Hassett flags analysis showing low rates could reduce inflation",
@@ -9134,6 +9144,16 @@
 "seen": "2026-12-04T15:14:12+00:00"
 },
 {
+"id": "f4ac2e6707db",
+"t": "",
+"title": "CANEX Metals Inc (NOMNF.PK) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5WY2VzSzJxN1laQW1HbGp3QVdlSEMzNTRHdHRvTXNGX1V0OHdjM0xpY1UyeWlMVGM3V3Q4ZVFUaGhDMVFyS1lzU2d3azNwMzVTejdpYktzclZheWtfRnh1NlJ4UVBsdkU3TmthdmRsSWI?oc=5",
+"pub": "2026-12-04T14:47:01+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T18:46:10+00:00"
+},
+{
 "id": "33d89fbc7b22",
 "t": "",
 "title": "93510.KS%5EJ97 - | Stock Price & Latest News - Reuters",
@@ -9154,6 +9174,26 @@
 "seen": "2026-12-04T15:14:12+00:00"
 },
 {
+"id": "6dd9ce0046d0",
+"t": "",
+"title": "ROK.DY - Reuters",
+"url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1QTWM0eEFtbmlsUEVOOHBBNjBUM3dWZkZkTnpOek1ySUh4MmVmLTBaeEtiZ0xuUHU1eko2TkVkdXRuMF94UG9uRlNmSFE0aFJCcExrNnFrYUVMaGRUNTNRQlB5dFNHLWlWV2hvU1JjVVhid0xHbU82UlZRdw?oc=5",
+"pub": "2026-12-04T14:45:25+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T18:46:10+00:00"
+},
+{
+"id": "e09c98d63d47",
+"t": "",
+"title": "Solusi Bangun Indonesia Tbk PT (SMCB.JK) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5HcWFHcTN4Vmt1dV9EZGpXc2FYOVd6bDVRSlFvZ2cwSHE4RmZEbnY5b2dSXzBBRWlYRkFWbXpfelp5ZGVtc0xHT3JDcXZLdFVvWGw0ZDl0eWlHajg3ZDA0SUtGSzR2bzBCbVZUdA?oc=5",
+"pub": "2026-12-04T14:45:24+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T18:46:10+00:00"
+},
+{
 "id": "b696d9ccf15a",
 "t": "",
 "title": "US Sentiment: Weak NFP Crushes DXY, Nvidia Delayed Filing Creates Doubts - FJElite",
@@ -9162,6 +9202,46 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-12-04T15:14:12+00:00"
+},
+{
+"id": "a3188922931d",
+"t": "",
+"title": "Bukit Sembawang Estates Ltd (BSES.SI) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE44VVU0NmJFQmkxWHhwc1hGZmJ6bm0wX2J4VTRlSU4tT0Y4Z3pQZjFhcnZlYVJ1cEYwT25wNC1uVERlekoxYXJYdDJ6Vm5QUER1TlVDNWxhVmZjVUVaakpCZmN1Zi1tdHA5WTlNSE51UQ?oc=5",
+"pub": "2026-12-04T14:42:24+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T18:46:10+00:00"
+},
+{
+"id": "be5007b77b50",
+"t": "",
+"title": "6923.JSFx - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFB6bG41TVY0T091Zkw1ekE1X3VDaWVWVTIteTR0ZjBtUmFsaUZQektTSjRlTzFIZzlwbGprblJGc0tzSUduMnpwUkNDWHg0LWhYOUxiMkl1RnVfX0p3YlVFcXN0b0I5VWRMV0NxSzdLc1I4SDhxRG5oRWtWTDQ?oc=5",
+"pub": "2026-12-04T14:42:19+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T18:46:10+00:00"
+},
+{
+"id": "33ce9a77343a",
+"t": "",
+"title": "EXLS.D - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBBYUpUbDhtRnhTNkpqMjZuUDFXLWpqTHpZQkxyZGZXY3dTb0lzSFpoWXIwWUpDY2c1WEllRkUxd0lST0lCME1rWjI4aVUyMGNRWHpQRm15YXJLYWdwMFVuc205WmZMcWRt?oc=5",
+"pub": "2026-12-04T14:42:08+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T18:46:10+00:00"
+},
+{
+"id": "dd489a7e1ef3",
+"t": "",
+"title": "Msa Safety Inc (MSA) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5QNEdhT3J5cTA1YklodkVTNUpBVjlnOGhjR0kzYjhwdWlXYk0ySjJYTnNCLWdFQWhCbk12VkFIMFRaeDU5RkpveVFianZIVGx5cXF1d2d4Mk9qcUdnZXNabmFnSDRGX3pnZXc?oc=5",
+"pub": "2026-12-04T14:40:40+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T18:46:10+00:00"
 },
 {
 "id": "eb22a5a9e1a6",
@@ -9292,6 +9372,16 @@
 "src": "WSJ",
 "kind": "market",
 "seen": "2026-12-04T16:44:30+00:00"
+},
+{
+"id": "8f2600a22876",
+"t": "",
+"title": "4825.JSD - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPeFRwaUQtWFVPaEZva3ZTYUNiQ0RBZGhaRlVEY1RyaFdxRFBXcDhTcTJrTTAyN1FhMm42WTYzTXFUcXNCUXFmSjQ5VjNpckZKNzFLdTVBNExzRVI4X0lmUGFSR0pvWDUxMmNVUUtzU0o3aGlDbWg4SG94TVlrTV9XUHRUbTNDQmMxaGc?oc=5",
+"pub": "2026-12-04T14:10:29+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T18:46:10+00:00"
 },
 {
 "id": "8ca87262a9e0",
@@ -9794,6 +9884,16 @@
 "seen": "2026-12-04T15:38:59+00:00"
 },
 {
+"id": "1635776dc3d3",
+"t": "",
+"title": "5009.ODX - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOSjdNRG1OLXM5SEhBZDZ2WTFVcmloY2Uwa195VkN2SEhHVC1Sa0JVWjQ5QWh3b1p6QkZFdmg2b29mazN1N250SnRzTVZPU2JaaDJjaWJJbDZfU2NzdTVIbzhoQ0RmOTlvM1ZDVjVtcGdwY08wUk1zeDBXQUVPdnBNVzVYLWZsX2dUSkZncjJPQWo?oc=5",
+"pub": "2026-12-04T13:19:25+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T18:46:10+00:00"
+},
+{
 "id": "ea3ea5ccf37d",
 "t": "",
 "title": "Usha Martin Ltd (USBL.BO) | Stock Price & Latest News - Reuters",
@@ -9934,6 +10034,16 @@
 "seen": "2026-12-04T13:14:31+00:00"
 },
 {
+"id": "03b7a391057c",
+"t": "",
+"title": "Cion Investment Corp (CION.P) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE12VWZobElnTnlFZTVOdUdxamw4Q3RJd2c0T2ctNEJjVVlyTnVMSjFJUVcxSTBBbzZ1bTRqbW0wTS1BbGtXTlE3bkdFSnR4UWpIVmVxSEg3VGFKb2EwM0c1eUhUSWtPZE15R2lr?oc=5",
+"pub": "2026-12-04T13:03:48+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T18:46:10+00:00"
+},
+{
 "id": "cf740d76f17d",
 "t": "",
 "title": "US November Employment Situation Crib Sheet - FJElite",
@@ -10022,6 +10132,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-12-04T15:38:59+00:00"
+},
+{
+"id": "19fccafce168",
+"t": "",
+"title": "HRL.TH - Reuters",
+"url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQMEhWdkVFckxlSWFzdENVZXZGcFF6QVpDMGJicUVmQ1VodGRHWGdzLXVubGVWc3VVTlBTN3VFSjBRX3MxZm45VTMybUU4eGRuUmxWUW1GX1lxaWNDVEEzSi0zVnFQSnBvRTJ2a0cwNjh5UFV0b1h5QTlBa3FRMjZOV2MzcU8?oc=5",
+"pub": "2026-12-04T12:49:31+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T18:46:10+00:00"
 },
 {
 "id": "26a20639bbb4",
@@ -10154,6 +10274,16 @@
 "seen": "2026-12-04T12:44:40+00:00"
 },
 {
+"id": "e97e2035de5b",
+"t": "",
+"title": "Ubicom Holdings Inc (3937.T) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE40bEhsUGdYVUJMYno1THY5eEZDcnBadGxJbVAtM3pVR21kZEVHeHh3akdwWi1xc1g1d0ppVzd6NDFFNHU5X2pJSmVSeTBYU2pVclZmTkRDdDBXWC1SZ1p6MXVUNGt1Q3UtOHk1dG5B?oc=5",
+"pub": "2026-12-04T12:41:44+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T18:46:10+00:00"
+},
+{
 "id": "ee7f754caaf5",
 "t": "",
 "title": "Asia Energy Logistics Group Ltd (0351.HK) | Stock Price & Latest News - Reuters",
@@ -10162,6 +10292,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-12-04T17:13:58+00:00"
+},
+{
+"id": "eb39abf00031",
+"t": "",
+"title": "Talon Capital Corp (TLNC.OQ) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE53R0JLamdrTXFHa0ZrXzAyeWxheVZEemo3NThmdDRhLXBGNWtrNUxoT1BQVlNrUXBRMGNybDMyd1M5OTZhQ0NjTG9iOEhwRUFybVM2QU81Zk1XQnpaRWRleGNlSW90NnpXQ1h3cQ?oc=5",
+"pub": "2026-12-04T12:40:30+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T18:46:10+00:00"
 },
 {
 "id": "278a4d00f859",
@@ -10192,6 +10332,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-12-04T15:14:12+00:00"
+},
+{
+"id": "4a826dab7fb4",
+"t": "",
+"title": "Princes Group PLC (7XN.F) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE95OFNvTFpQRllTcmVzcFR6ZjY0QXhXb2MyYlFvYWRJYW1abEhCbEMtS0pORmdYdnJ3M1NZUzVIMDlQanBQakVzMU93YkJUNnp0M2ZRellrMjFPRjd0NFpqUUJvRzY5T1Q5UHFmYQ?oc=5",
+"pub": "2026-12-04T12:39:51+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T18:46:10+00:00"
 },
 {
 "id": "2d087461cc8f",
@@ -10869,156 +11019,6 @@
 "title": "Element79 Gold Corp (ELMGF.PK) | Stock Price & Latest News - Reuters",
 "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5neGxHVUNaamdTcWMwelFaMHNLaHlaRU16OEJYVTFvVm1PaHZJNTNCNXpyZHNSbTJhQ3hsVWF6TGlGMHdHVHN0VjUwd3pHQ2p6UXVRaG40Z0FHUFBIOXZfM29YOXVJZFE5TVE?oc=5",
 "pub": "2026-12-04T11:14:21+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T16:40:06+00:00"
-},
-{
-"id": "8f7642026806",
-"t": "",
-"title": "Novo Nordisk A/S (NOVOb.CO) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1GZjVCS2cyMm90UU8xM05DVDhoZnZnTUxWNzJ0UmhfSFBtT2FobDBxVWVvb1BZcERrWGlmV1c2VFJOcnJHcUk0R2JaUnZuOFZJeWdMMzNidjR6YVR5OVhMQw?oc=5",
-"pub": "2026-12-04T11:13:54+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T12:14:08+00:00"
-},
-{
-"id": "635d51923639",
-"t": "",
-"title": "BIM Birlesik Magazalar A.S. (BMBRF.PK) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9JU016a1hRX2FMcnd0TXJDcXVxbjlCakIxS3NuSEQwYkc1Y1RsdkNaVVhmb3RpcGk3QlEyQVZTU3JUaWI4UXZfQ1ZySDZpSlBxMWV6azB0Q0Juc2xQTVlBMjFZY2pPblpSMm8xUXRn?oc=5",
-"pub": "2026-12-04T11:13:10+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T15:14:12+00:00"
-},
-{
-"id": "b4cf5cfa0726",
-"t": "",
-"title": "Decoy Therapeutics Inc (DCOY.OQ) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1DSlFyME5PNGo1aXp0M2t3UmszVGQxOS1meUwwMTBucFBaVG1MY2JhWWMtMy1PYnNTZ0ZNUm5SczVGcVo2VkdPRUJJM0N1N0ZaOWcxaWVnVjdyZ1dfOTRRXzdwQVItY2M?oc=5",
-"pub": "2026-12-04T11:11:40+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T16:40:06+00:00"
-},
-{
-"id": "604102879213",
-"t": "",
-"title": "Reliance Industrial Infrastructure Ltd (REII.BO) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9QQTFObTc2X215VWhWZ2QybVNxNmEwcm1vVUpJcDg3dTlHY0Nsa2IxREN6NFg3emhxcHg3ZXZDQ2JrUUNkVHZwSEdGSFg5OWk2ZzFSbkJoVGN2WUhjX2t0X2g3d2RuQllUcE1ZRg?oc=5",
-"pub": "2026-12-04T11:10:43+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T15:14:12+00:00"
-},
-{
-"id": "0cef906122fb",
-"t": "",
-"title": "IncomeQ Nasdaq 100 Premium Income ETF (IQQI.OQ) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBHYU9mT21fQWV4OFdiTjZVSkRFdE1URWhaeHRYb1M0THc3SmFDWFNoTUt4R1VVcTM3SXNBMldYZHAyRTViak9ZQ21PanNzSWFENUVnbk01MUF0NUg1RWc?oc=5",
-"pub": "2026-12-04T11:09:52+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T16:40:06+00:00"
-},
-{
-"id": "ec73f2cb514d",
-"t": "",
-"title": "7213.JAX - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5HdGU1UEZ0WjJHWFZxcEl5TkM0S3RPS181SWNGMk1GQTZOcXA4MTNvS0tfaEdnQ0dFcG4tVlRiUHlycmVKZ0p3MFlIMW15bjh3MTZaaUVDRHZ0R3JXaDVpVTVFaXpzTHRIV3k2NzJWLXY?oc=5",
-"pub": "2026-12-04T11:08:51+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T14:44:00+00:00"
-},
-{
-"id": "ea96d9368e90",
-"t": "",
-"title": "ULH.NB - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE15bXdzdjN2ZDVOQ3k2Y3BGMFE2M2xhMXhBTkhoY1Q1QWVqem04dkNpRlE2djlfa0ViMHplWjFFM1FZbmVSYzhrTHRFZzItVUdjekl5OWRQQS1ZNnhOQ0FwakpNb3FvRTVQNXJPWXZLNUZldGdmcGVaVmk1SQ?oc=5",
-"pub": "2026-12-04T11:08:22+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T16:13:48+00:00"
-},
-{
-"id": "dc47a43152e4",
-"t": "",
-"title": "Germans Face Biggest Increase in Energy Bills Since 2022",
-"url": "https://www.bloomberg.com/news/articles/2026-12-04/germans-face-biggest-increase-in-energy-bills-since-2022",
-"pub": "2026-12-04T11:06:09+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-04T11:44:12+00:00"
-},
-{
-"id": "1fe791453339",
-"t": "",
-"title": "Sterling heads for steepest weekly loss against dollar since May - Reuters",
-"url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPdEFkX3QyOHlCVVlTZGc4ODhpc2U4emRVNXBhTk1RcngybjNvMXNLaFYtY2RjMnJ3dXBFU2FYaHV5SXlnRjJfakZPdkFfTmhjRlpnb25ydDB0ak13U1ZqYkxvX3I3TEVCc3ZkNGhEQ2cxaFBGMTQzWnJlN2plOWlxUHBfejgwOWdYV2Fud0lBS3Jsb0VmamN4YkhwbWRkYjhlbWV3aXBwU1V6NzVoNVYxZw?oc=5",
-"pub": "2026-12-04T11:04:29+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T11:44:12+00:00"
-},
-{
-"id": "26b3a3320c39",
-"t": "",
-"title": "Pudumjee Paper Products Ltd (PUDJ.BO) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5FM2FlX1htMnY5VlFqVHBDOFZfeFJ5WTVSNU5CSWlhVV9EVUhHWTJzZWdpNHcxM0lVYjdrQVc3SDdqSV9lTDJidmh3RW1XTWZKczFhTEFCMEhmbDQtZGo0dVJfX01zMWZ0?oc=5",
-"pub": "2026-12-04T11:03:11+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T16:40:06+00:00"
-},
-{
-"id": "16965df17227",
-"t": "",
-"title": "R091.TWO%5EH02 - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBBc3BOamF6TlRGZWhZRnN5bC1JMTlXVkZFUWU3cEZoYzJSMWhjSWJ5dnpYdnN3d1JrbTRMcEVlT2h6VFBDZHF3bGVpci1feXBUVzgwb2FaVGc2OW0xNGZEMkFCNHJVa1lGTkVudFVwdHN6MGlUZ2k2Vw?oc=5",
-"pub": "2026-12-04T11:01:58+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T14:25:47+00:00"
-},
-{
-"id": "5a289d6dad41",
-"t": "",
-"title": "0054.HK - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPQ3pwQ3BmRWJQUlRhWWpVRUVmeUhFNFFiT04za2p3WXUtazROTDhsMjcwSEc4R0lrclhtNjIxTUg3WEpBeFlsSEdwQktrVl9JdEJxMUFFRFd2X1QwS3A0VGtfRG5EZE5lV0lHNFdZNmFwdmVXcjMwNnlKM19aZjhRMThJRFNncmxX?oc=5",
-"pub": "2026-12-04T11:01:41+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T15:38:59+00:00"
-},
-{
-"id": "5cddd1daa374",
-"t": "",
-"title": "VERv.BS - Reuters",
-"url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1FdGdHV2pMZkhQdnpwX3lNNFlrdFZ4emp1TFVMbGdOZjBleGI1ZWNUU1NkelZBcUtEemlDWnhseXFMQzJ0WVlMNzVEZmtDMW5jcVFQYXRKUGhGb3l5RGpKcHJJWXBqSWZtbjF5UGhadVdtcUhma3Fz?oc=5",
-"pub": "2026-12-04T11:01:33+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T15:38:59+00:00"
-},
-{
-"id": "1249352b1efe",
-"t": "",
-"title": "BFb.F - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1SeE9uaG5vUnV6RXd1WkY2TU9ZeHFMMDI0OHZfeGlBcXNPeEY1QlFPV0o3bHFkVHVFa21SemlzZV9Cd3pKTTQtN09Pek1wMG9hd3NHcUppWHBmbUQxQUhCZ08wN2h5N3k2X3pBVTZxQmhwVFpa?oc=5",
-"pub": "2026-12-04T11:01:28+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T15:38:59+00:00"
-},
-{
-"id": "71a5f7801026",
-"t": "",
-"title": "1930.JSFx - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1tSzYwUmhsbmNheU9zUkpYaEJXOWV6dnhfVlhJSVpDTjFVYWJNV2gteWFoNXAxRHlDaHBnRkVqcVlMb3B0elBHbVhLWUs4dzNSNERTbUs4eVVPOWU3blFnQlNRVkFzVUVRNXUxUDBwVHVrMkU2NWJxY0F6MA?oc=5",
-"pub": "2026-12-04T11:01:19+00:00",
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-12-04T16:40:06+00:00"
