@@ -4330,7 +4330,123 @@
         "스노우플레이크 3분기 실적 발표일 안내 — 미국 12/2 장 마감 뒤, 콜 오후 2시(태평양) (회사 보도자료, 공식)",
         "https://www.snowflake.com/en/news/press-releases/fy27-q3-earnings-date-announcement/"
       ]
-    ]
+    ],
+    "done": true,
+    "card": {
+      "real": true,
+      "asof": "2026-12-04",
+      "sum": "제품 매출은 16.82억 달러로 애널리스트 예상(15.9억)을 크게 넘었고 연간 전망도 올렸지만, 조정 EPS는 0.57달러로 예상(0.60)에 못 미쳤어요. AI 데이터 작업 수요로 성장은 빨라졌지만 이익률은 아직 부담이라는 뜻이에요.",
+      "tiles": [
+        [
+          "제품 매출",
+          "16.82억 달러",
+          "예상 15.9억 달러 크게 상회 · 1년 전보다 +45%",
+          [
+            16.82,
+            15.9
+          ]
+        ],
+        [
+          "조정 주당순이익 (EPS)",
+          "0.57달러",
+          "예상 0.60달러 하회",
+          [
+            0.57,
+            0.6
+          ]
+        ],
+        [
+          "순매출 유지율",
+          "129%",
+          "직전 분기 126%에서 올랐어요 · 100만 달러 넘는 고객 906곳"
+        ],
+        [
+          "다음 분기 제품 매출 전망",
+          "17.19억~17.24억 달러",
+          "1년 전보다 +40~41%"
+        ]
+      ],
+      "check": [
+        [
+          "제품 매출",
+          "제품 매출 증가율이 45%로 높아졌고, 기존 고객이 1년 전보다 29% 더 썼어요(순매출 유지율 129%)."
+        ],
+        [
+          "연간 전망",
+          "FY27 제품 매출 전망을 62.32억 달러(이전 60.70억), 조정 영업이익률을 15.0%(이전 14.5%)로 올렸어요."
+        ],
+        [
+          "다음 볼 것",
+          "남은 계약(RPO)은 95.7억 달러로 21% 늘어 매출보다 느렸어요. 마이크로소프트 애저 다년 사용 약정과 오라클 클라우드 제공이 실제 매출로 이어지는지 봐야 해요."
+        ]
+      ],
+      "detail": [
+        "스노우플레이크는 회사들의 데이터를 클라우드에 모아 분석하고 AI에 쓰게 해 주는 데이터 플랫폼이에요. 쓴 만큼 돈을 내는 방식이라 제품 매출이 고객 사용량을 그대로 보여 줘요.",
+        "이번 분기 조정 영업이익률은 16.6%, 잉여현금흐름은 1.66억 달러였어요. 회계 기준(GAAP) 순손실은 2.29억 달러로 1년 전 2.92억 달러보다 줄었어요."
+      ],
+      "src": [
+        [
+          "스노우플레이크 3분기 실적 발표 (SEC 8-K)",
+          "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm"
+        ],
+        [
+          "스노우플레이크 3분기 실적 발표 (Business Wire · Yahoo)",
+          "https://finance.yahoo.com/markets/stocks/articles/snowflake-reports-financial-results-third-210500698.html"
+        ],
+        [
+          "예상치와 비교 (Zacks · Yahoo)",
+          "https://finance.yahoo.com/markets/stocks/articles/compared-estimates-snowflake-snow-q3-220003205.html"
+        ]
+      ],
+      "views": {
+        "asof": "2026-12-04",
+        "lead": "매출은 크게 넘었지만 이익이 예상에 못 미쳐, 시간외 급등이 다음 날 5% 하락으로 바뀌었어요.",
+        "points": [
+          [
+            "결과",
+            "제품 매출 16.82억으로 예상 15.9억을 넘었지만 조정 EPS 0.57달러는 예상 0.60 아래였어요"
+          ],
+          [
+            "주가 반응",
+            "12/2 시간외 약 8.6% 올랐다가 12/3 정규장 5.1% 내린 283.61달러(노몬 시세)"
+          ],
+          [
+            "업종·ETF",
+            "세일즈포스 실망에 소프트웨어주가 약했다는 해석, 증권사는 긍정 유지 · TIME 글로벌AI인공지능액티브 2.5%"
+          ]
+        ],
+        "items": [
+          {
+            "t": "매출·전망은 좋았지만 세일즈포스 여파의 소프트웨어 약세와 이익률·현금흐름 하락이 주가를 눌렀다고 봄",
+            "src": "Investing.com",
+            "url": "https://ng.investing.com/news/stock-market-news/snowflake-earnings-analysis-questions-answered-and-next-catalysts-93CH-2841928",
+            "d": "2026-12-03",
+            "tag": "보도"
+          },
+          {
+            "t": "주가는 5% 내렸지만 제퍼리스·에버코어·씨티 등은 긍정 의견을 유지했다고 전함",
+            "src": "Seeking Alpha (TradingView)",
+            "url": "https://www.tradingview.com/news/seekingalpha:dd8e47e41094b:0-snowflake-s-ai-momentum-wins-over-analysts-after-strong-earnings-beat/",
+            "d": "2026-12-03",
+            "tag": "보도"
+          },
+          {
+            "t": "매출은 넘고 전망은 올렸지만 EPS 미달과 이익률 하락이 눈에 띈다고 정리",
+            "src": "stockanalysis.com",
+            "url": "https://stockanalysis.com/news/snow-q3-fy2027-earnings-forecast-raise/",
+            "d": "2026-12-02",
+            "tag": "보도"
+          },
+          {
+            "t": "매출 예상 상회·EPS 3센트 미달·전망 상향, 마이크로소프트 애저 약정 확대를 짚음",
+            "src": "Proactive (Yahoo)",
+            "url": "https://finance.yahoo.com/technology/ai/articles/snowflake-shares-rise-revenue-beat-135000678.html",
+            "d": "2026-12-03",
+            "tag": "보도"
+          }
+        ]
+      }
+    }
   },
   {
     "d": "2026-12-03",
@@ -4349,7 +4465,127 @@
         "세일즈포스 3분기 실적 발표일 안내 — 미국 12/2 장 마감 뒤, 웹캐스트 오후 2시(태평양) (회사 IR, 공식)",
         "https://investor.salesforce.com/news/news-details/2026/Salesforce-Announces-Date-of-Third-Quarter-Fiscal-2027-Earnings-Release-and-Webcast/default.aspx"
       ]
-    ]
+    ],
+    "done": true,
+    "card": {
+      "real": true,
+      "asof": "2026-12-04",
+      "sum": "매출은 116.3억 달러로 애널리스트 예상(114.6억)을 넘었지만, 다음 분기 매출 전망(121.4억~122.9억)은 예상(123.4억)보다 낮았어요. 인수한 인포매티카 덕분에 숫자는 커졌지만, AI가 아직 성장을 빠르게 만들지는 못했다는 뜻으로 읽혔어요.",
+      "tiles": [
+        [
+          "매출",
+          "116.3억 달러",
+          "예상 114.6억 달러 상회 · 1년 전보다 +13%",
+          [
+            116.3,
+            114.6
+          ]
+        ],
+        [
+          "조정 주당순이익 (EPS)",
+          "4.14달러",
+          "예상 3.43달러 상회 · 1년 전 3.25달러",
+          [
+            4.14,
+            3.43
+          ]
+        ],
+        [
+          "1년 안 남은 계약 (cRPO)",
+          "336억 달러",
+          "1년 전보다 +14%"
+        ],
+        [
+          "다음 분기 매출 전망",
+          "121.4억~122.9억 달러",
+          "가운데 122.2억, 예상 123.4억 달러보다 낮아요",
+          [
+            122.15,
+            123.4
+          ]
+        ]
+      ],
+      "check": [
+        [
+          "인포매티카",
+          "인수한 인포매티카가 이번 분기 매출 4.7억 달러를 보탰고, 연간 성장률의 3%포인트 남짓이 이 인수분이에요."
+        ],
+        [
+          "다음 분기",
+          "다음 분기 매출 증가율 전망은 8~10%로 이번 분기(13%)보다 낮고, cRPO 증가율도 약 9%로 내다봤어요."
+        ],
+        [
+          "다음 볼 것",
+          "현금흐름이 1년 전보다 29% 줄었어요. 12월 7일 회사 설명회에서 AI 에이전트(에이전트포스) 수익화 계획을 봐야 해요."
+        ]
+      ],
+      "detail": [
+        "세일즈포스는 고객 관리(CRM) 소프트웨어 1위 회사로, 최근 AI 에이전트 '에이전트포스'와 데이터 플랫폼을 키우고 있어요.",
+        "이번 분기 조정 영업이익률은 36.4%였어요. 회사는 FY27 매출 전망을 462.5억~464.0억 달러(이전 461억~464억)로 조금 올렸지만, 달러 강세로 환율 효과가 줄었다고 밝혔어요. 250억 달러 규모 자사주 매입도 마무리했어요."
+      ],
+      "src": [
+        [
+          "세일즈포스 3분기 실적 발표 (SEC 8-K)",
+          "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm"
+        ],
+        [
+          "실적·전망 vs 예상 (Zacks · Yahoo)",
+          "https://uk.finance.yahoo.com/news/salesforce-crm-stock-slides-q3-235900262.html"
+        ],
+        [
+          "다음 분기 예상 (로이터 · Investing.com)",
+          "https://www.investing.com/news/stock-market-news/salesforce-tumbles-snowflake-surges-as-investors-weigh-ai-payoffs-5064446"
+        ]
+      ],
+      "views": {
+        "asof": "2026-12-04",
+        "lead": "실적은 예상을 넘었지만 다음 분기 전망이 예상에 못 미쳐 주가가 5% 내렸어요.",
+        "points": [
+          [
+            "결과",
+            "매출 116.3억으로 예상을 넘었지만 다음 분기 전망 가운데 122.2억은 예상 123.4억 아래였어요"
+          ],
+          [
+            "주가 반응",
+            "12/2 시간외 약 10% 내렸고, 12/3 정규장은 4.9% 내린 182.88달러(노몬 시세)"
+          ],
+          [
+            "업종·ETF",
+            "워크데이·오토데스크도 5% 넘게 내렸다는 보도(로이터) · TIME 글로벌AI인공지능액티브 2.2%"
+          ]
+        ],
+        "items": [
+          {
+            "t": "다음 분기 전망이 LSEG 예상에 못 미치고 cRPO 둔화로 AI 효과가 아직 안 보인다고 봄",
+            "src": "로이터 (Investing.com)",
+            "url": "https://www.investing.com/news/stock-market-news/salesforce-tumbles-snowflake-surges-as-investors-weigh-ai-payoffs-5064446",
+            "d": "2026-12-03",
+            "tag": "보도"
+          },
+          {
+            "t": "매출·EPS는 넘었지만 약한 다음 분기 전망이 실망을 줬다고 정리",
+            "src": "Zacks (Yahoo)",
+            "url": "https://uk.finance.yahoo.com/news/salesforce-crm-stock-slides-q3-235900262.html",
+            "d": "2026-12-03",
+            "tag": "보도"
+          },
+          {
+            "t": "현금흐름 33% 감소와 cRPO 전망이 걱정거리, 인수 없이 성장이 빨라지는지는 아직이라고 봄",
+            "src": "24/7 Wall St",
+            "url": "https://247wallst.com/investing/2026/12/03/sam-altman-showed-up-on-salesforces-earnings-call-crm-stock-still-sank-10/",
+            "d": "2026-12-03",
+            "tag": "보도"
+          },
+          {
+            "t": "다음 분기 전망이 좋지만 완벽하지 않다며 목표가를 낮춤(제목)",
+            "src": "CNBC 인베스팅 클럽",
+            "url": "https://www.cnbc.com/investingclub/2026/12/02/were-cutting-our-salesforce-price-target-after-good-but-not-perfect-guidance.html",
+            "d": "2026-12-02",
+            "tag": "보도"
+          }
+        ]
+      }
+    }
   },
   {
     "d": "2026-12-03",
@@ -4368,7 +4604,123 @@
         "넷스코프 3분기 실적 발표일 안내 — 미국 12/2 장 마감 뒤, 콜 오후 2시(태평양) (회사 보도자료, GlobeNewswire 전재)",
         "https://finviz.com/news/415452/netskope-to-report-fiscal-third-quarter-2027-financial-results-on-december-2-2026"
       ]
-    ]
+    ],
+    "done": true,
+    "card": {
+      "real": true,
+      "asof": "2026-12-04",
+      "sum": "매출은 2.33억 달러로 애널리스트 예상(2.28억)을 넘었고, 다음 분기 전망(2.44억~2.46억)도 예상(2.40억)보다 높았어요. AI 보안 수요로 새 계약이 빠르게 늘고 손실은 크게 줄었다는 뜻이에요.",
+      "tiles": [
+        [
+          "매출",
+          "2.33억 달러",
+          "예상 2.28억 달러 상회 · 1년 전보다 +27%",
+          [
+            2.333,
+            2.283
+          ]
+        ],
+        [
+          "조정 주당순이익 (EPS)",
+          "−0.01달러",
+          "예상 −0.03달러보다 손실이 작아요 · 1년 전 −0.10달러",
+          [
+            -0.01,
+            -0.03
+          ]
+        ],
+        [
+          "연간 반복 매출 (ARR)",
+          "9.6억 달러",
+          "1년 전보다 +27%"
+        ],
+        [
+          "다음 분기 매출 전망",
+          "2.44억~2.46억 달러",
+          "가운데 2.45억, 예상 2.40억 달러보다 높아요",
+          [
+            2.45,
+            2.401
+          ]
+        ]
+      ],
+      "check": [
+        [
+          "새 계약",
+          "새로 늘어난 연간 반복 매출이 1년 전보다 30% 많아 분기 최대였다고 회사가 밝혔어요."
+        ],
+        [
+          "연간 전망",
+          "FY27 매출 전망을 8.99억~9.01억 달러(이전 8.88억~8.92억)로 올렸고, 조정 영업이익률은 약 −7%로 봤어요."
+        ],
+        [
+          "다음 볼 것",
+          "12월 2일 새 CFO가 정해졌어요. 다음 분기에도 손실이 계속 줄어드는지 봐야 해요."
+        ]
+      ],
+      "detail": [
+        "넷스코프는 회사 직원이 어디서든 인터넷·클라우드 앱을 안전하게 쓰도록 클라우드에서 지켜 주는 보안 회사예요. 2025년 9월 미국 나스닥에 상장했어요.",
+        "이번 분기 조정 영업손실은 785만 달러(매출의 −3%)로 1년 전 2,820만 달러(−15%)보다 크게 줄었고, 잉여현금흐름은 2,510만 달러(매출의 11%)였어요."
+      ],
+      "src": [
+        [
+          "넷스코프 3분기 실적 발표 (SEC 8-K)",
+          "https://www.sec.gov/Archives/edgar/data/2063196/000119312526485197/ntsk-ex99_1.htm"
+        ],
+        [
+          "실적 vs 예상 (Zacks · Yahoo)",
+          "https://finance.yahoo.com/markets/stocks/articles/netskope-ntsk-reports-q3-loss-212503943.html"
+        ]
+      ],
+      "views": {
+        "asof": "2026-12-04",
+        "lead": "예상을 넘은 실적과 올린 연간 전망에, 다음 날 주가가 31% 뛰었어요.",
+        "points": [
+          [
+            "결과",
+            "매출 2.33억으로 예상 2.28억을 넘었고 다음 분기 전망 2.45억(가운데)도 예상 2.40억 위였어요"
+          ],
+          [
+            "주가 반응",
+            "12/3 정규장 30.8% 오른 37.03달러(노몬 시세), 같은 날 QQQ +0.9%"
+          ],
+          [
+            "업종·ETF",
+            "목표가는 올랐지만 주가가 이미 그 위라는 지적도(The Inference) · TIGER 글로벌AI사이버보안 4.1%"
+          ]
+        ],
+        "items": [
+          {
+            "t": "오펜하이머·BMO 등 목표가를 올리며 AI 보안 구매 증가와 새 CFO를 긍정적으로 봄",
+            "src": "Parameter",
+            "url": "https://parameter.io/netskope-ntsk-stock-jumps-29-to-record-high-as-ai-security-deals-pile-up/",
+            "d": "2026-12-03",
+            "tag": "보도"
+          },
+          {
+            "t": "하루 31% 올라 매출 대비 몸값이 높아졌고, 다음 분기가 시험대라고 봄",
+            "src": "The Inference",
+            "url": "https://theinference.org/article/netskope-beats-estimates-and-adds-a-record-61-million-of-new-annual-recurring-revenue",
+            "d": "2026-12-04",
+            "tag": "보도"
+          },
+          {
+            "t": "실적 상회·전망 상향에 시간외 11% 올랐다고 전함",
+            "src": "IBTimes",
+            "url": "https://www.ibtimes.com.au/netskope-shares-surge-earnings-beat-revenue-outlook-1879761",
+            "d": "2026-12-03",
+            "tag": "보도"
+          },
+          {
+            "t": "BTIG·캔터 피츠제럴드가 목표가를 36달러로 올렸다고 전함",
+            "src": "MarketBeat",
+            "url": "https://www.marketbeat.com/instant-alerts/analyst-netskope-nasdaq-ntsk-stock-price-expected-to-rise-btig-research-analyst-says-2026-12-03/",
+            "d": "2026-12-03",
+            "tag": "보도"
+          }
+        ]
+      }
+    }
   },
   {
     "d": "2026-12-03",
@@ -4430,7 +4782,127 @@
         "센티넬원 3분기 실적 콜 안내 — 미국 12/3 장 마감 뒤, 콜 오후 2시(태평양) (회사 보도자료, Business Wire 전재)",
         "https://finviz.com/news/422106/sentinelone-announces-date-of-fiscal-third-quarter-2027-financial-results-conference-call-and-participation-in-upcoming-investor-conference"
       ]
-    ]
+    ],
+    "done": true,
+    "card": {
+      "real": true,
+      "asof": "2026-12-04",
+      "sum": "매출은 3.15억 달러로 애널리스트 예상(3.10억)을 넘었고, 연간 매출 전망도 12.09억 달러로 올렸어요. 조정 영업이익률이 1년 전 6.8%에서 14.4%로 올라 성장과 이익을 함께 늘리고 있다는 뜻이에요.",
+      "tiles": [
+        [
+          "매출",
+          "3.15억 달러",
+          "예상 3.10억 달러 상회 · 1년 전보다 +22%",
+          [
+            3.147,
+            3.102
+          ]
+        ],
+        [
+          "조정 주당순이익 (EPS)",
+          "0.11달러",
+          "예상 0.09달러 상회 · 1년 전 0.07달러",
+          [
+            0.11,
+            0.09
+          ]
+        ],
+        [
+          "연간 반복 매출 (ARR)",
+          "12.76억 달러",
+          "1년 전보다 +21% · 10만 달러 넘는 고객 1,754곳(+12%)"
+        ],
+        [
+          "다음 분기 매출 전망",
+          "3.26억 달러",
+          "예상 3.26억 달러와 같아요",
+          [
+            3.26,
+            3.26
+          ]
+        ]
+      ],
+      "check": [
+        [
+          "ARR",
+          "연간 반복 매출이 12.76억 달러로 21% 늘었고, 회사는 3분기 순신규 ARR이 3분기 기준 가장 많았다고 밝혔어요(금액은 공개 안 함)."
+        ],
+        [
+          "연간 전망",
+          "FY27 매출 전망을 12.09억 달러(이전 12.02억~12.07억), 조정 영업이익을 1.32억 달러로 올렸어요."
+        ],
+        [
+          "다음 볼 것",
+          "새로 승인한 3억 달러 자사주 매입과, 다음 분기에도 이익률 개선이 이어지는지 봐야 해요."
+        ]
+      ],
+      "detail": [
+        "센티넬원은 AI로 PC·서버·클라우드를 지키는 보안 소프트웨어 회사예요. 고객이 구독료를 내는 방식이라 연간 반복 매출(ARR)이 성장을 보여 주는 핵심 숫자예요.",
+        "이번 분기 회계 기준(GAAP) 영업이익률은 −13.1%로 1년 전 −28.3%에서 손실 폭이 줄었고, 잉여현금흐름은 2,790만 달러(매출의 9%)였어요."
+      ],
+      "src": [
+        [
+          "센티넬원 3분기 실적 발표 (SEC 8-K)",
+          "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000062/sentineloneq327exhibit991.htm"
+        ],
+        [
+          "매출 vs IBES 예상 (rallies.ai)",
+          "https://rallies.ai/news/sentinelone-q3-revenue-3147-million-vs-ibes-estimate-of-3102-million-3f7aa16b475c4388"
+        ],
+        [
+          "4분기 전망 vs 예상 (MarketBeat)",
+          "https://www.marketbeat.com/instant-alerts/guidance-sentinelone-nyse-s-issues-q4-2027-earnings-guidance-2026-12-03/"
+        ]
+      ],
+      "views": {
+        "asof": "2026-12-04",
+        "lead": "예상을 넘은 실적과 올린 연간 전망에, 시간외 주가가 13~15% 뛰었어요.",
+        "points": [
+          [
+            "결과",
+            "매출 3.15억 달러로 예상 3.10억을 넘었고, 4분기 전망 3.26억은 예상과 같았어요"
+          ],
+          [
+            "주가 반응",
+            "12/3 정규장 3.7% 오른 26.58달러(노몬 시세), 발표 뒤 시간외 13~15% 올랐다는 보도"
+          ],
+          [
+            "업종·ETF",
+            "같은 날 소프트웨어 실적이 엇갈렸다는 평가(JBizNews) · TIGER 글로벌AI사이버보안 4.4%"
+          ]
+        ],
+        "items": [
+          {
+            "t": "매출·이익이 예상을 넘고 연간 전망을 올려 시간외 주가가 13% 가까이 올랐다고 전함",
+            "src": "Investing.com",
+            "url": "https://www.investing.com/news/earnings/sentinelone-climbs-on-earnings-beat-and-raised-outlook-5065505",
+            "d": "2026-12-03",
+            "tag": "보도"
+          },
+          {
+            "t": "시간외 13% 넘게 올라 30달러 가까이 갔다고 정리",
+            "src": "Finexus",
+            "url": "https://api.finexus.net/api/news/earnings/132624/html",
+            "d": "2026-12-03",
+            "tag": "보도"
+          },
+          {
+            "t": "센티넬원은 시간외 오르고 베바는 내려, 소프트웨어 실적 반응이 갈렸다고 봄",
+            "src": "JBizNews",
+            "url": "https://jbiznews.com/sentinelone-jumps-and-veeva-slides-after-hours-as-software-earnings-split/",
+            "d": "2026-12-03",
+            "tag": "보도"
+          },
+          {
+            "t": "3분기 매출 3.147억 달러, IBES 예상 3.102억 달러",
+            "src": "rallies.ai",
+            "url": "https://rallies.ai/news/sentinelone-q3-revenue-3147-million-vs-ibes-estimate-of-3102-million-3f7aa16b475c4388",
+            "d": "2026-12-03",
+            "tag": "보도"
+          }
+        ]
+      }
+    }
   },
   {
     "d": "2026-12-04",

@@ -1353,52 +1353,57 @@
   }
  },
  "NTSK": {
-  "p": "2분기 · 2026년 5~7월",
-  "tag": "+29%",
+  "p": "3분기 · 2026년 8~10월",
+  "tag": "+27%",
   "rows": [
    [
     "매출",
-    "2.205억 달러 (+29%)"
+    "2.333억 달러 (+27%)"
    ],
    [
-    "연간 반복 매출",
-    "8.99억 달러 (+27%)"
+    "연간 반복 매출(ARR)",
+    "9.6억 달러 (+27%)"
    ],
    [
     "영업손실(조정)",
-    "1,930만 달러 · 이익률 −9% (1년 전 −20%)"
+    "785만 달러 · 이익률 −3% (1년 전 −15%)"
    ],
    [
     "FY27(2026년 2월~2027년 1월) 매출 전망",
-    "8.88억~8.92억 달러"
+    "8.99억~9.01억 달러 (이전 8.88억~8.92억)"
    ]
   ],
-  "note": "클라우드 보안 구독이 늘며 매출이 29% 늘었고, 조정 영업손실률은 1년 전 −20%에서 −9%로 줄었어요. 9월 2일 발표된 분기이고 8~10월 실적은 12월 2일(미국 장 마감 후, 한국 12월 3일 아침)에 나와요. 발표 전 애널리스트 예상은 숫자를 확인하지 못해 뺐어요.",
+  "note": "AI 보안 수요로 새로 늘어난 연간 반복 매출이 1년 전보다 30% 많았고, 조정 영업손실률은 −15%에서 −3%로 줄었어요. 발표 전 매출 예상 2.283억 달러와 다음 분기 예상 2.401억 달러는 Zacks 숫자예요. 같은 날 새 최고재무책임자(CFO)가 정해졌어요.",
   "src": [
    [
-    "넷스코프 2분기 실적 발표",
-    "https://investors.netskope.com/news-releases/news-release-details/netskope-announces-strong-second-quarter-fiscal-2027-financial"
+    "넷스코프 3분기 실적 발표 (SEC 8-K)",
+    "https://www.sec.gov/Archives/edgar/data/2063196/000119312526485197/ntsk-ex99_1.htm"
+   ],
+   [
+    "실적 vs 예상 (Zacks · Yahoo)",
+    "https://finance.yahoo.com/markets/stocks/articles/netskope-ntsk-reports-q3-loss-212503943.html"
    ]
   ],
   "chart": {
    "cur": "usd",
    "now": [
-    "5~7월",
-    220.5
+    "8~10월",
+    233.3
    ],
-   "est": null,
+   "est": 228.3,
    "next": {
-    "label": "8~10월",
+    "label": "11~1월",
     "guide": [
-     227,
-     229
+     244,
+     246
     ],
-    "cons": null,
-    "when": "2026년 12월 2일 (미국 장 마감 후)"
+    "cons": 240.1,
+    "when": "2027년 3월 (예상 · 회사 발표일 공지 전)",
+    "asof": "12/2"
    },
    "prev": [
     "1년 전",
-    170.8
+    184.2
    ]
   }
  },
@@ -1825,62 +1830,62 @@
   }
  },
  "S": {
-  "p": "2분기 · 2026년 5~7월",
-  "tag": "+21%",
+  "p": "3분기 · 2026년 8~10월",
+  "tag": "+22%",
   "rows": [
    [
-    "2분기 매출",
-    "2.92억 달러 (+21%)"
+    "3분기 매출",
+    "3.147억 달러 (+22%)"
    ],
    [
-    "순신규 ARR",
-    "5,600만 달러"
+    "연간 반복 매출(ARR)",
+    "12.76억 달러 (+21%)"
    ],
    [
-    "남은 계약(RPO)",
-    "17억 달러 (+45%)"
+    "영업이익률(조정)",
+    "14.4% (1년 전 6.8%)"
    ],
    [
-    "올해 목표",
-    "12.02억~12.07억 달러"
+    "FY27(2026년 2월~2027년 1월) 매출 전망",
+    "12.09억 달러 (이전 12.02억~12.07억)"
    ]
   ],
-  "note": "",
+  "note": "보안 플랫폼 구독이 늘며 매출이 22% 늘었고, 조정 영업이익률은 1년 전 6.8%에서 14.4%로 올랐어요. 발표 전 매출 예상은 3.100억~3.102억 달러로 출처마다 조금 달라 LSEG(IBES) 숫자를 썼고, 다음 분기 예상 3.26억 달러는 MarketBeat 숫자예요. 회사는 4분기 전망을 범위 없이 한 숫자(3.26억 달러)로 냈어요.",
   "src": [
    [
-    "센티넬원 2분기 콜(MarketBeat)",
-    "https://www.marketbeat.com/instant-alerts/transcript-sentinelone-q2-earnings-call-highlights-2026-08-27/"
+    "센티넬원 3분기 실적 발표 (SEC 8-K)",
+    "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000062/sentineloneq327exhibit991.htm"
    ],
    [
-    "2분기 정리(Zacks)",
-    "https://www.zacks.com/stock/news/2982088/sentinelone-q2-earnings-beat-as-platform-growth-drives-outlook-raise"
+    "매출 vs IBES 예상 (rallies.ai)",
+    "https://rallies.ai/news/sentinelone-q3-revenue-3147-million-vs-ibes-estimate-of-3102-million-3f7aa16b475c4388"
    ],
    [
-    "센티넬원 2분기(Earnings Whispers)",
-    "https://www.earningswhispers.com/epsdetails/S/202607"
+    "4분기 전망 vs 예상 (MarketBeat)",
+    "https://www.marketbeat.com/instant-alerts/guidance-sentinelone-nyse-s-issues-q4-2027-earnings-guidance-2026-12-03/"
    ]
   ],
   "chart": {
    "cur": "usd",
+   "now": [
+    "8~10월",
+    314.7
+   ],
+   "est": 310.2,
+   "next": {
+    "label": "11~1월",
+    "guide": [
+     326,
+     326
+    ],
+    "cons": 326.0,
+    "when": "2027년 3월 (예상 · 회사 발표일 공지 전)",
+    "asof": "12/3"
+   },
    "prev": [
     "1년 전",
-    242.2
-   ],
-   "now": [
-    "5~7월",
-    292.0
-   ],
-   "est": 290.0,
-   "next": {
-    "label": "8~10월",
-    "guide": [
-     309,
-     311
-    ],
-    "cons": 309.5,
-    "when": "2026년 12월 3일 (미국 장 마감 후)",
-    "asof": "8/27"
-   }
+    258.9
+   ]
   }
  },
  "GEN": {
@@ -2491,118 +2496,118 @@
   }
  },
  "SNOW": {
-  "p": "2분기 · 2026년 5~7월",
-  "tag": "가이던스 상향",
+  "p": "3분기 · 2026년 8~10월",
+  "tag": "+45%",
   "rows": [
    [
-    "2분기 매출",
-    "15.5억 달러 (+35%)"
+    "3분기 제품 매출",
+    "16.82억 달러 (+45%)"
+   ],
+   [
+    "전체 매출",
+    "17.35억 달러 (+43%)"
    ],
    [
     "남은 계약(RPO)",
-    "90억 달러 (+30%)"
+    "95.7억 달러 (+21%)"
    ],
    [
-    "올해 제품 매출 목표",
-    "60.7억 달러 (+36%)"
+    "FY27(2026년 2월~2027년 1월) 제품 매출 전망",
+    "62.32억 달러 (이전 60.70억)"
    ]
   ],
-  "note": "",
+  "note": "AI 데이터 작업 사용량이 늘며 제품 매출 증가율이 45%로 높아졌어요. 발표 전 제품 매출 예상 15.9억 달러는 Zacks 숫자(전체 매출 예상 16.5억)이고, 조정 EPS 0.57달러는 예상 0.60달러에 못 미쳤어요. 다음 분기 제품 매출 애널리스트 예상은 숫자를 확인하지 못해 뺐어요.",
   "src": [
    [
-    "스노우플레이크 2분기 실적",
-    "https://seekingalpha.com/pr/20639002"
+    "스노우플레이크 3분기 실적 발표 (SEC 8-K)",
+    "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm"
    ],
    [
-    "2분기 정리(IT Brief)",
-    "https://itbrief.com.au/story/snowflake-raises-outlook-after-37-product-revenue-growth"
-   ],
-   [
-    "스노우플레이크 2분기(Futurum)",
-    "https://futurumgroup.com/?p=95206"
-   ],
-   [
-    "예상치(iTiger·INDmoney)",
-    "https://www.indmoney.com/blog/us-stocks/snowflake-stock-q2-earnings-analysis-snow-stock"
+    "예상치와 비교 (Zacks · Yahoo)",
+    "https://finance.yahoo.com/markets/stocks/articles/compared-estimates-snowflake-snow-q3-220003205.html"
    ]
   ],
   "chart": {
    "cur": "usd",
-   "metric": "제품 매출",
+   "now": [
+    "8~10월",
+    1681.7
+   ],
+   "est": 1590,
+   "next": {
+    "label": "11~1월",
+    "guide": [
+     1719,
+     1724
+    ],
+    "cons": null,
+    "when": "2027년 3월 초 (예상 · 회사 발표일 공지 전)",
+    "asof": "12/2"
+   },
    "prev": [
     "1년 전",
-    1089
+    1158.4
    ],
-   "now": [
-    "5~7월",
-    1491.9
-   ],
-   "est": 1420,
-   "next": {
-    "label": "8~10월",
-    "guide": [
-     1588,
-     1593
-    ],
-    "cons": 1500,
-    "asof": "9/2",
-    "when": "2026년 12월 2일 (미국 장 마감 후)"
-   }
+   "metric": "제품 매출"
   }
  },
  "CRM": {
-  "p": "2분기 · 2026년 5~7월",
-  "tag": "+11%",
+  "p": "3분기 · 2026년 8~10월",
+  "tag": "+13%",
   "rows": [
    [
-    "2분기 매출",
-    "113.5억 달러 (+11%)"
+    "3분기 매출",
+    "116.3억 달러 (+13%)"
    ],
    [
     "1년 안 남은 계약(cRPO)",
-    "335억 달러 (+14%)"
+    "336억 달러 (+14%)"
    ],
    [
-    "올해 목표",
-    "461억~464억 달러"
+    "다음 분기 매출 전망",
+    "121.4억~122.9억 달러 (+8~10%)"
+   ],
+   [
+    "FY27(2026년 2월~2027년 1월) 매출 전망",
+    "462.5억~464.0억 달러"
    ]
   ],
-  "note": "",
+  "note": "인포매티카 인수분 4.7억 달러가 더해져 매출이 13% 늘었어요. 발표 전 매출 예상은 114.5억~114.7억 달러로 출처마다 조금 달라 Zacks 숫자(114.6억)를 썼고, 다음 분기 예상 123.4억 달러는 LSEG(로이터) 숫자로 회사 전망 위쪽 끝보다 높아요.",
   "src": [
    [
-    "세일즈포스 IR",
-    "https://investor.salesforce.com"
+    "세일즈포스 3분기 실적 발표 (SEC 8-K)",
+    "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm"
    ],
    [
-    "세일즈포스 2분기(Futurum)",
-    "https://futurumgroup.com/insights/salesforce-q2-fy-2027-can-agentforce-drive-revenue-reacceleration/"
+    "실적·전망 vs 예상 (Zacks · Yahoo)",
+    "https://uk.finance.yahoo.com/news/salesforce-crm-stock-slides-q3-235900262.html"
    ],
    [
-    "2분기(Walnut)",
-    "https://walnutinvest.com/stocks/crm/earnings"
+    "다음 분기 예상 (로이터 · Investing.com)",
+    "https://www.investing.com/news/stock-market-news/salesforce-tumbles-snowflake-surges-as-investors-weigh-ai-payoffs-5064446"
    ]
   ],
   "chart": {
    "cur": "usd",
+   "now": [
+    "8~10월",
+    11630
+   ],
+   "est": 11460,
+   "next": {
+    "label": "11~1월",
+    "guide": [
+     12140,
+     12290
+    ],
+    "cons": 12340,
+    "when": "2027년 2월 말 (예상 · 회사 발표일 공지 전)",
+    "asof": "12/2"
+   },
    "prev": [
     "1년 전",
-    10236
-   ],
-   "now": [
-    "5~7월",
-    11345
-   ],
-   "est": 11300,
-   "next": {
-    "label": "8~10월",
-    "guide": [
-     11420,
-     11500
-    ],
-    "cons": 11420,
-    "asof": "8/26",
-    "when": "2026년 12월 2일 (미국 장 마감 후)"
-   }
+    10259
+   ]
   }
  },
  "NOW": {

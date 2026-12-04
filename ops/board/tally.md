@@ -584,3 +584,29 @@
 - 출처: [액센츄어 1분기 FY27 실적 콜 안내 — Business Wire 전재 (FinancialContent, 12/1)](https://www.financialcontent.com/article/bizwire-2026-12-1-accenture-to-announce-first-quarter-fiscal-2027-results) · 공식 여부: 공식 (회사 보도자료 전재본)
 - 확신도: 높음
 - 참고: 앱 다시 게시함(20:3x KST, 버전 438). C-20261124-1349-2 방식, 게시용 복사본에서만 CSP meta 한 줄을 뺐어요(저장소 파일은 그대로). 게시본과 차이는 데이터 블록(일정 ACN·실적 ACN 다음 발표·시세·예측 기록 — 시세·예측은 다른 AI 의 자동 갱신)뿐이었어요.
+
+### T-20261204-1723-1 · 반영 · S 센티넬원 3분기(FY27) 실적 카드·일정 분석
+- 시각: 2026-12-04 17:4x KST
+- 내용: 실적 카드 「2분기 · 2026년 5~7월」 → 「3분기 · 2026년 8~10월」: 매출 3.147억 달러(+22%, 1년 전 2.589억 — 회사 표), ARR 12.76억(+21%), 조정 영업이익률 14.4%(1년 전 6.8%), 조정 EPS 0.11달러, FY27 매출 전망 12.02억~12.07억 → 12.09억. 발표 전 매출 예상 est 3.102억(LSEG/IBES via rallies.ai; Investing.com·MarketBeat 3.1017억 — note 에 범위). 4분기 매출 전망 3.26억(한 숫자) → guide [326, 326], cons 3.26억(MarketBeat, asof 12/3). 3억 달러 자사주 매입 새 승인. 일정 분석: S 12/4 일정에 done + card(타일 4·check 3) + views(12/3 종가 26.58달러 +3.7% 노몬 시세, 시간외 +13~15% 보도) 넣음. 다음 발표일 공지 없음, 새 일정 안 넣음. 회사 발표 2026-12-03 16:05 ET(한국 12/4 06:05), 반영 2026-12-04 17:4x KST.
+- 출처: [센티넬원 3분기 실적 발표 (SEC 8-K)](https://www.sec.gov/Archives/edgar/data/1583708/000158370826000062/sentineloneq327exhibit991.htm) · [rallies.ai (IBES)](https://rallies.ai/news/sentinelone-q3-revenue-3147-million-vs-ibes-estimate-of-3102-million-3f7aa16b475c4388) · [MarketBeat](https://www.marketbeat.com/instant-alerts/guidance-sentinelone-nyse-s-issues-q4-2027-earnings-guidance-2026-12-03/) · 공식 여부: 공식(실적) / 보도(예상·시간외 주가)
+- 확신도: 높음 (실적은 SEC 원문 대조) / 중간 (시간외 폭은 보도마다 13~15%)
+
+### T-20261204-1723-2 · 반영 · SNOW 스노우플레이크 3분기(FY27) 실적 카드·일정 분석
+- 시각: 2026-12-04 17:4x KST
+- 내용: 실적 카드(metric 제품 매출) 「2분기 · 2026년 5~7월」 → 「3분기 · 2026년 8~10월」: 제품 매출 16.817억 달러(+45%, 1년 전 11.584억 — 회사 표), 전체 매출 17.354억(+43%, 1년 전 12.129억), RPO 95.7억(+21%), 순매출 유지율 129%, 조정 영업이익률 16.6%, 조정 EPS 0.57달러(예상 0.60 하회 — Business Wire 전재본). FY27 제품 매출 전망 60.70억 → 62.32억. 발표 전 제품 매출 예상 est 15.9억(Zacks; 전체 매출 예상 16.5억). 4분기 제품 매출 전망 17.19억~17.24억 → guide [1719, 1724], 다음 분기 제품 매출 애널리스트 예상은 못 찾아 cons null(asof 12/2). 일정 분석: SNOW 12/3 일정에 done + card + views(12/2 시간외 +8.6% → 12/3 종가 283.61달러 −5.1% 노몬 시세) 넣음. 다음 발표일 공지 없음, 새 일정 안 넣음. 회사 발표 2026-12-02 16:05 ET(한국 12/3 06:05), 반영 2026-12-04 17:4x KST(늦음 — 12/3 차례 기록 없음).
+- 출처: [스노우플레이크 3분기 실적 발표 (SEC 8-K)](https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm) · [Zacks (Yahoo)](https://finance.yahoo.com/markets/stocks/articles/compared-estimates-snowflake-snow-q3-220003205.html) · 공식 여부: 공식(실적) / 보도(예상·해석)
+- 확신도: 높음 (매출·전망은 SEC 원문 대조) / 중간 (예상치 한 곳)
+
+### T-20261204-1723-3 · 반영 · CRM 세일즈포스 3분기(FY27) 실적 카드·일정 분석
+- 시각: 2026-12-04 17:4x KST
+- 내용: 실적 카드 「2분기 · 2026년 5~7월」 → 「3분기 · 2026년 8~10월」: 매출 116.30억 달러(+13%, 1년 전 102.59억 — 회사 표, 인포매티카 4.70억 포함), cRPO 336억(+14%), 조정 영업이익률 36.4%, 조정 EPS 4.14달러. FY27 매출 전망 461억~464억 → 462.5억~464.0억. 발표 전 매출 예상 est 114.6억(Zacks; LSEG 114.5억~114.7억 — note 에 범위). 4분기 매출 전망 121.4억~122.9억 → guide [12140, 12290], cons 123.4억(LSEG via 로이터, asof 12/2). 일정 분석: CRM 12/3 일정에 done + card + views(12/2 시간외 약 −10%, 12/3 종가 182.88달러 −4.9% 노몬 시세) 넣음. 다음 발표일 공지 없음(12/7 설명회만), 새 일정 안 넣음. 회사 발표 2026-12-02 장 마감 뒤(한국 12/3 아침), 반영 2026-12-04 17:4x KST(늦음).
+- 출처: [세일즈포스 3분기 실적 발표 (SEC 8-K)](https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm) · [Zacks (Yahoo)](https://uk.finance.yahoo.com/news/salesforce-crm-stock-slides-q3-235900262.html) · [로이터 (Investing.com)](https://www.investing.com/news/stock-market-news/salesforce-tumbles-snowflake-surges-as-investors-weigh-ai-payoffs-5064446) · 공식 여부: 공식(실적) / 보도(예상·해석)
+- 확신도: 높음 (SEC 원문 대조) / 중간 (예상치)
+- 웹 열기 막힘: CNBC 실적 기사·인베스팅 클럽(열리지 않음, 제목만 씀).
+
+### T-20261204-1723-4 · 반영 · NTSK 넷스코프 3분기(FY27) 실적 카드·일정 분석
+- 시각: 2026-12-04 17:4x KST
+- 내용: 실적 카드 「2분기 · 2026년 5~7월」 → 「3분기 · 2026년 8~10월」: 매출 2.333억 달러(+27%, 1년 전 1.842억 — 회사 표), ARR 9.6억(+27%), 조정 영업손실 785만(−3%, 1년 전 −15%), 조정 EPS −0.01달러, 잉여현금흐름 2,506만. FY27 매출 전망 8.88억~8.92억(보도) → 8.99억~9.01억. 발표 전 매출 예상 est 2.283억(Zacks), 4분기 매출 전망 2.44억~2.46억 → guide [244, 246], cons 2.401억(Zacks, asof 12/2). 12/2 CFO 교체(회사 발표). 일정 분석: NTSK 12/3 일정에 done + card + views(12/3 종가 37.03달러 +30.8% 노몬 시세) 넣음. 다음 발표일 공지 없음, 새 일정 안 넣음. 회사 발표 2026-12-02 16:05 ET(한국 12/3 06:05), 반영 2026-12-04 17:4x KST(늦음).
+- 출처: [넷스코프 3분기 실적 발표 (SEC 8-K)](https://www.sec.gov/Archives/edgar/data/2063196/000119312526485197/ntsk-ex99_1.htm) · [Zacks (Yahoo)](https://finance.yahoo.com/markets/stocks/articles/netskope-ntsk-reports-q3-loss-212503943.html) · 공식 여부: 공식(실적) / 보도(예상·해석)
+- 확신도: 높음 (SEC 원문 대조) / 중간 (예상치)
+- 알림: 12/3 05~09시·14~17시·20~23시와 12/4 아침 차례의 Tally 기록이 게시판에 없어요(SNOW·CRM·NTSK 가 하루 넘게 늦게 반영됨). 실행이 멈췄던 건지 Conrad 확인 바람.
