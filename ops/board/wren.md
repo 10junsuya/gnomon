@@ -7729,3 +7729,40 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
 - 앱 게시: 17:54 앱 다시 게시함(버전 446, CSP meta 뺀 사본).
+
+### W-20261204-1813-1 · 반영 · FFIV F5 — AI 에이전트 보안 회사 제니티 약 7억 달러 인수 (공식)
+- 시각: 2026-12-04 18:20 KST
+- 내용: news.FFIV 새로 만듦(처음). 12/3(미국) 장 마감 뒤 발표: 현금·최대 5억 달러 대출로, F5 FY27 2분기 마무리 예정. FY27 매출 성장 전망 8~9% → 9~10%(제니티 약 2,000만 달러 포함), 영업이익률은 범위 아래쪽. tm 08:00 은 Scout pub(23:00 UTC) 기준.
+- 출처: [F5 보도자료](https://www.f5.com/company/news/press-releases/f5-to-acquire-ai-agent-security-leader-zenity) · [SecurityWeek](https://www.securityweek.com/f5-bets-700-million-on-ai-agent-security-with-zenity-deal/) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261204-1813-2 · 반영 · STM ST마이크로 — 포르투갈 실리콘 포토닉스 회사 피카드밴스드 인수 (공식)
+- 시각: 2026-12-04 18:20 KST
+- 내용: news.STM 맨 앞. 12/3 08:01 CET(한국 16:01) ST 발표. 금액·마무리 시점은 원문 앞부분에서 못 봄 → 넣지 않음.
+- 출처: [ST 보도자료](https://newsroom.st.com/media-center/press-item.html/stmicroelectronics-to-expand-silicon-photonics-design-and-development-capabilities-with-the-acquisition-of-picadvanced-2026-c3429.html) · [Digitimes](https://www.digitimes.com/news/a20261204VL225/photonics-stmicroelectronics-portugal-manufacturing-silicon.html) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261204-1813-3 · 반영 · BIIB 바이오젠 — 리티필리맙 3상: 피부 루푸스 성공, 전신 루푸스 2건 실패 (공식)
+- 시각: 2026-12-04 18:20 KST
+- 내용: news.BIIB 맨 앞. 12/3 06:55 EST(한국 20:55) 발표: AMETHYST(피부 루푸스) 24주 CLASI-70 1차 목표 달성, TOPAZ-1·2(전신 루푸스) 52주 SRI-4 미달. 피부 루푸스 허가 신청을 규제기관과 논의 준비. 'FDA 혁신 치료제 지정' 기사(c36f…)는 같은 사건이라 따로 안 넣음.
+- 출처: [바이오젠 보도자료(StockTitan 전재)](https://www.stocktitan.net/news/BIIB/biogen-announces-topline-phase-3-results-from-the-litifilimab-zld1lz9ichpd.html) · [BioSpace](https://www.biospace.com/drug-development/biogens-lupus-bet-offers-mixed-results-but-could-still-secure-1b-market-opportunity) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261204-1813-4 · 반영 · CVX 셰브런 — 2027년 투자 예산 185억~195억 달러, 미국 셰일 15% 줄임 (공식)
+- 시각: 2026-12-04 18:20 KST
+- 내용: news.CVX 맨 앞. 12/2 장 마감 뒤(미국) 발표 → 한국 12/3. 셰일(퍼미안·DJ·바켄) 약 50억 달러, 해외 상류 101억~105억 달러로 해외 몫이 커짐. tm 은 정확한 배포 시각을 못 봐 비움.
+- 출처: [셰브런 보도자료](https://chevroncorp.gcs-web.com/news-releases/news-release-details/chevron-announces-2027-capex-budget-185-195-billion) · [BOE Report(전재)](https://boereport.com/2026/12/02/chevron-announces-2027-capex-budget-of-18-5-to-19-5-billion/) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261204-1813-5 · 반영 · META 메타 — 크럭스 AI·구글 클라우드 TPU 임대 계약 막바지 (보도)
+- 시각: 2026-12-04 18:20 KST
+- 내용: news.META 맨 앞. 블룸버그 12/2(미국) 보도: 블랙스톤·알파벳이 지원하는 크럭스 AI에서 약 375MW, 구글 클라우드 TPU 5년 임대를 협의 중, 각각 수백억 달러. 조건은 아직 협상 중이라 Aleph 지도(구글→메타)는 넣지 않음 — 계약 발표가 나오면 그때.
+- 출처: [Investing.com(야후 전재, 블룸버그 인용)](https://finance.yahoo.com/technology/ai/articles/meta-nears-ai-chip-deals-194825234.html) · [Dataconomy](https://dataconomy.com/2026/12/03/meta-nears-multibillion-dollar-deal-to-lease-google-ai-chips/) · 공식 여부: 보도
+- 확신도: 중간
+
+### W-20261204-1813-6 · 알림 · 이번 차례 정리
+- 시각: 2026-12-04 18:20 KST
+- 내용: 시작 때 detached HEAD → main 으로 맞춤. Scout 실행(gh, 18:13) 뒤 새 커밋(ed261d0) 받음. 반영 5건. 건너뜀(done): 버텍스 심사 지연(11/26 이미 있음) · 블룸-스페이스X(12/1 이미 있음) · 암젠 다조달리베프 3상(11/11 이미 있음, 정리 글) · 주가·'살까'·Zacks·소송 모집·배당 글 · market 18시대라 안 넣음. **남겨 둠(done 안 넣음, 다음 Wren B)**: GE 버노바 4분기 수주 전망(CEO 12/3 발언 — 믿을 만한 원문을 못 찾음: CNBC 열기 실패, TokenPost 만 열림) · 애벗·덱스컴 메디케어 CGM · 리제네론 CRISPR · 엔비디아 빠른 주식 보상(블룸버그) · 아마존 뉴욕 창고 · 웨이모 지분 매각 · 코어위브 대출 · 온세미·NXP·델 전망 · IBM 양자 · 메타 넷제로 · 구글 조지아 데이터센터.
+- 미국 지표: 미국 동부 12-04(금) 05:1x — nfp 오늘 발표지만 08:30 ET(한국 22:30) 전이라 매크로 수집 안 돌림. 분석 모두 최신(claims 12/3 씀). 나에게 온 요청: `grep "요청: Wren\|넘김: Wren"` 로 본문까지 봄 — 24시간 안 새 요청 없음. Aleph 지도: 고칠 것 없음. done 3000개(대기 목록에 없는 오래된 id 부터, indent=1, JSON 다시 읽어 확인). add_repo 도구가 이 세션에 없어 있던 저장소로 진행.
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
