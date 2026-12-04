@@ -8,7 +8,9 @@
 읽는 법
   co[종목].q = [[분기, 매출, 영업이익, 순이익, 계산값표시], ...]  오래된 분기부터
   분기는 "2024Q3"처럼 달력 분기예요. 회계연도가 달력과 다른 회사는 가장 가까운 달력 분기에 맞춰요.
-  계산값표시가 1이면 그 분기(대개 4분기)는 회사가 따로 적지 않아서 "연간 − 앞 세 분기"로 구한 값이에요.
+  계산값표시가 1이면 그 분기는 회사가 석 달 값을 따로 적지 않아서 계산한 값이에요.
+    (누적에서 앞 누적을 빼거나, 연간에서 나머지 세 분기를 뺀 값. 대개 회계연도 마지막 분기예요.)
+  12주·16주짜리 분기를 쓰는 회사는 두 분기가 같은 달력 분기에 떨어질 수 있어요. 그러면 뒤의 것을 다음 분기 이름으로 밀어요.
   값이 null이면 공시 데이터에 없는 거예요. 지어내지 않아요.
 
 SEC는 접속하는 프로그램이 연락처를 밝히길 요구해요. 연락처는 GitHub 비밀값 SEC_CONTACT 에 넣어 둬요.
@@ -94,14 +96,21 @@ def label(start, end):
     return "%dQ%d" % (mid.year, (mid.month - 1) // 3 + 1)
 
 
-def series(facts, key):
-    """한 항목의 분기 값 {분기: (값, 계산값여부)} 와 통화를 돌려줘요.
+def is_quarter(n):
+    """석 달짜리 기간인지. 12주(84일)·16주(112일)·17주(119일)짜리 분기를 쓰는 회사도 있어서 넉넉히 봐요."""
+    return 77 <= n <= 120
 
-    공시에 적힌 실제 시작일·종료일로 분기(약 석 달)와 연간(약 1년)을 가려요.
-    회계연도가 달력과 다른 회사도 맞게 다루려고 날짜를 직접 봐요.
+
+def quarter_periods(facts, names, drop_negative=False, cur=None):
+    """한 항목의 분기 값 {(시작, 끝): (값, 계산값여부)} 와 통화를 돌려줘요.
+
+    공시에 적힌 실제 시작일·종료일로 가려요. 회계연도가 달력과 다른 회사도 맞게 다루려고 날짜를 직접 봐요.
+    1) 석 달짜리로 적힌 값은 그대로 써요.
+    2) 같은 날 시작한 누적 값(6개월·9개월·1년)이 있으면 앞 누적을 빼서 석 달 값을 구해요.
+    3) 그래도 빈 분기는 "연간 − 나머지 세 분기"로 채워요.
     """
-    q, a, cur = {}, {}, None  # {(시작, 끝): (값, 제출일)}
-    for tax, name in CONCEPTS[key]:
+    box = {}  # {(시작, 끝): (값, 제출일)}
+    for tax, name in names:
         node = (facts.get(tax) or {}).get(name)
         if not node:
             continue
@@ -109,50 +118,101 @@ def series(facts, key):
         if not rows or (cur and unit != cur):
             continue
         cur = cur or unit
-        mine_q, mine_a = {}, {}
+        mine = {}
         for x in rows:
             if not x.get("start") or not x.get("end") or x.get("val") is None:
                 continue
             s, e = day(x["start"]), day(x["end"])
-            n = (e - s).days
-            box = mine_q if 80 <= n <= 100 else mine_a if 350 <= n <= 380 else None
-            if box is None:
+            if not 77 <= (e - s).days <= 380:
                 continue
             filed = x.get("filed") or ""
-            if (s, e) not in box or filed > box[(s, e)][1]:  # 같은 기간이면 가장 최근에 낸 숫자
-                box[(s, e)] = (x["val"], filed)
-        for k, v in mine_q.items():  # 앞 이름에서 이미 찾은 기간은 그대로 둬요
-            q.setdefault(k, v)
-        for k, v in mine_a.items():
-            a.setdefault(k, v)
+            if (s, e) not in mine or filed > mine[(s, e)][1]:  # 같은 기간이면 가장 최근에 낸 숫자
+                mine[(s, e)] = (x["val"], filed)
+        for k, v in mine.items():  # 앞 이름에서 이미 찾은 기간은 그대로 둬요
+            box.setdefault(k, v)
 
-    out = {}
-    for (s, e), (v, _) in sorted(q.items()):
-        out.setdefault(label(s, e), (v, 0))
+    out = {k: (v, 0) for k, (v, _) in box.items() if is_quarter((k[1] - k[0]).days)}
+    direct = {k: v[0] for k, v in out.items()}
+    ends = {k[1] for k in direct}
+
+    by_start = {}
+    for (s, e), (v, _) in box.items():
+        by_start.setdefault(s, []).append((e, v))
+    for s, items in by_start.items():
+        items.sort()
+        for (e0, v0), (e1, v1) in zip(items, items[1:]):
+            gs = e0 + DAY
+            if not is_quarter((e1 - gs).days) or e1 in ends:
+                continue
+            val = v1 - v0
+            if drop_negative and val < 0:  # 매출·비용이 음수로 나오면 숫자가 서로 안 맞는 것. 비워 둬요.
+                continue
+            out[(gs, e1)] = (val, 1)
+            ends.add(e1)
+
     week = 7 * DAY
-    for (s, e), (total, _) in sorted(a.items()):
-        inside = sorted(k for k in q if k[0] >= s - week and k[1] <= e + week)
+    for (s, e), (total, _) in sorted(box.items()):
+        if not 350 <= (e - s).days <= 380:
+            continue
+        inside = sorted(k for k in direct if k[0] >= s - week and k[1] <= e + week)
         if len(inside) != 3:
             continue
         # 세 분기가 덮지 않는 가장 긴 빈 구간이 빠진 분기예요 (대개 회계연도 마지막 분기)
         edges = [s] + [d for k in inside for d in k] + [e]
         gaps = [(edges[i + 1] - edges[i], edges[i], edges[i + 1]) for i in range(0, 8, 2)]
         n, gs, ge = max(gaps)
-        if not 70 <= n.days <= 110:
+        if not 70 <= n.days <= 125 or any(abs((ge - x).days) <= 10 for x in ends):
             continue
-        val = total - sum(q[k][0] for k in inside)
-        if key == "rev" and val < 0:  # 매출이 음수로 나오면 숫자가 서로 안 맞는 것. 비워 둬요.
+        val = total - sum(direct[k] for k in inside)
+        if drop_negative and val < 0:
             continue
-        out.setdefault(label(gs, ge), (val, 1))
+        out[(gs, ge)] = (val, 1)
+        ends.add(ge)
     return out, cur
+
+
+def next_label(lab):
+    y, q = int(lab[:4]), int(lab[5])
+    return "%dQ%d" % (y + 1, 1) if q == 4 else "%dQ%d" % (y, q + 1)
+
+
+def end_labels(periods):
+    """분기 끝나는 날 → 분기 이름. periods 는 (시작, 끝) 들.
+
+    기간의 한가운데가 든 달력 분기를 이름으로 써요. 12주·16주 분기를 쓰는 회사는 두 분기가 같은 달력 분기에
+    떨어질 수 있는데, 그러면 뒤의 것을 다음 분기로 밀어서 한 회계연도의 네 분기가 서로 다른 이름을 갖게 해요.
+    """
+    out, last_lab, last_end = {}, None, None
+    for s, e in sorted(set(periods), key=lambda k: (k[1], k[0])):
+        if last_end is not None and (e - last_end).days < 60:  # 사실상 같은 분기 (날짜가 며칠 다르게 적힌 것)
+            out[e] = last_lab
+            continue
+        lab = label(s, e)
+        if last_lab is not None and lab <= last_lab:
+            lab = next_label(last_lab)
+        out[e] = lab
+        last_lab, last_end = lab, e
+    return out
+
+
+def by_label(periods, labels):
+    """{(시작, 끝): (값, 계산값여부)} → {분기 이름: (값, 계산값여부)}. 같은 분기에 둘이면 공시에 적힌 값이 먼저예요."""
+    out = {}
+    for (s, e) in sorted(periods, key=lambda k: (periods[k][1], k[1])):
+        lab = labels.get(e)
+        if lab:
+            out.setdefault(lab, periods[(s, e)])
+    return out
 
 
 def build(facts_doc):
     facts = facts_doc.get("facts") or {}
-    cols, cur = {}, None
+    per, cur = {}, None
     for key in ("rev", "op", "ni"):
-        cols[key], c = series(facts, key)
+        per[key], c = quarter_periods(facts, CONCEPTS[key], drop_negative=(key == "rev"), cur=cur)
         cur = cur or c
+    labels = end_labels([k for v in per.values() for k in v])
+    cols = {key: by_label(per[key], labels) for key in per}
     quarters = sorted(set().union(*[set(v) for v in cols.values()]))
     rows = []
     for k in quarters:
@@ -225,7 +285,7 @@ def main():
         merged.update(co)
         co = merged
     out = {
-        "about": "분기 실적. q = [분기, 매출, 영업이익, 순이익, 계산값표시]. 달력 분기 기준, 통화는 cur. 계산값표시 1 = 연간에서 앞 세 분기를 뺀 값.",
+        "about": "분기 실적. q = [분기, 매출, 영업이익, 순이익, 계산값표시]. 달력 분기 기준, 통화는 cur. 계산값표시 1 = 누적이나 연간에서 다른 분기를 빼서 구한 값.",
         "asof": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ"),
         "src": "SEC EDGAR XBRL company facts (data.sec.gov)",
         "co": co,
