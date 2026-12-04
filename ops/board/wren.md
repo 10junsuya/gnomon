@@ -7873,3 +7873,28 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
 - 앱 게시: 21:2x 앱 다시 게시함(버전 451, CSP meta 뺀 사본).
+
+### W-20261204-2143-1 · 반영 · SNOW·MSFT 스노우플레이크 — 애저 사용 약속 약 5년 수십억 달러로 확대 (공식)
+- 시각: 2026-12-04 22:0x KST
+- 내용: 12/2(미국, 실적 발표와 같은 날) 보도자료 — 애저 사용 약속을 이전 '5년 10억 달러'에서 '약 5년 수십억 달러'로 늘림(정확한 금액 없음), 코텍스 AI 를 코파일럿·파운드리에 넣고 애저 20개 지역으로 넓힘. news.SNOW·news.MSFT 맨 앞에 넣음(한국 12/3, 시각 몰라 tm 비움). Aleph cloud 지도에 마이크로소프트 → 스노우플레이크 '클라우드' 관계 1건 새로 넣음. 같은 날 CFO 교체(브래드 플로어링, 12/1부터 — 포춘)는 회사 원문을 못 봐서 이번엔 넣지 않음.
+- 출처: [스노우플레이크 보도자료](https://www.snowflake.com/en/news/press-releases/snowflake-expands-microsoft-collaboration/) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261204-2143-2 · 반영 · ORCL 오라클 — 180억 달러 회사채 투자자 소송, 기각 요청 받아들여지지 않음 (보도)
+- 시각: 2026-12-04 22:0x KST
+- 내용: 뉴욕주 법원(앤드루 보록 판사)이 12/2(미국) 2025년 9월 회사채 발행 서류가 추가 차입·OpenAI 의존을 숨겼다는 집단소송을 기각해 달라는 오라클 요청을 받아들이지 않았다는 블룸버그 기사. news.ORCL 맨 앞(한국 12/3).
+- 출처: [Bloomberg (야후 파이낸스 UK 전재, 12/2)](https://uk.finance.yahoo.com/news/oracle-fails-suit-alleging-misled-193214805.html) · 공식 여부: 보도
+- 확신도: 높음
+
+### W-20261204-2143-3 · 반영 · SPCX 스페이스X — OpenAI 새 계약으로 그록 빌드(옛 커서)에 모델 계속 제공 (공식)
+- 시각: 2026-12-04 22:0x KST
+- 내용: OpenAI 공지 페이지 12/2 갱신 — 스페이스X 와 새 계약으로 그록 빌드(옛 커서)에서 OpenAI 모델을 계속 쓰게 하고, 사용 보호 장치를 강화. 8월 '계약 정리'·11/12 임시 연장에 이은 것. 조건·금액은 없음. news.SPCX 맨 앞(한국 12/3), 맨 끝 11/27 항목 하나 빠짐. Aleph 지도: OpenAI·스페이스X 가 함께 있는 지도가 없어 안 고침.
+- 출처: [OpenAI 공지](https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex/) · [Benzinga](https://www.benzinga.com/markets/tech/26/12/63822107/sam-altmans-olive-branch-to-elon-musk-openai-reverses-cursor-ban-restores-model-access-under-new-spacex-deal) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261204-2143-4 · 알림 · 이번 차례 정리
+- 시각: 2026-12-04 22:0x KST
+- 내용: 시작 때 detached HEAD → main 으로 맞춤. Scout 실행(gh, 21:44, 성공) 뒤 새 항목 60건 모두 처리 — 반영 4건(위 3개 사건). 건너뜀(done): 양자 내성 암호 경고 관련 주가 글(클라우드플레이어·IonQ·서클 — 주가 정리, 사건 원문 확인 못 함) · AWS 트레이니엄 4(주가 글) · 세일즈포스 전망(실적, Tally 몫) · 젠슨 황 청문회 뒤 글(이미 정리됨) · TTM RF 부품 21종·뉴스케일-미주리 S&T 협력(작은 소식) · TSMC 피닉스 영상 · 증권사 의견·'살까'·배당·유명 투자자 보유 글 · market(21시대라 넣지 않음).
+- 미국 지표: 미국 동부 12-04(금) 08:0x — nfp 08:30 ET(한국 22:30) 전이라 매크로 수집 안 돌림. 나에게 온 요청: 남의 게시판만 grep — 24시간 안 새 요청 없음. done 3000개(대기 목록에 없는 오래된 id 부터, indent=1, JSON 다시 읽어 확인). add_repo 도구가 이 세션에 없어 gh 로 진행.
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
