@@ -49,10 +49,6 @@ CONCEPTS = {
         ("ifrs-full", "ProfitLoss"),
     ],
 }
-Q_RE = re.compile(r"^CY(\d{4})Q([1-4])$")
-Y_RE = re.compile(r"^CY(\d{4})$")
-
-
 def get(url, tries=3):
     for i in range(tries):
         try:
@@ -83,9 +79,26 @@ def pick_unit(units):
     return k, money[k]
 
 
+DAY = datetime.timedelta(days=1)
+
+
+def day(x):
+    return datetime.date.fromisoformat(x)
+
+
+def label(start, end):
+    """기간의 한가운데가 들어 있는 달력 분기 이름. 예: 2025-11 ~ 2026-01 → 2025Q4"""
+    mid = start + (end - start) / 2
+    return "%dQ%d" % (mid.year, (mid.month - 1) // 3 + 1)
+
+
 def series(facts, key):
-    """한 항목의 분기 값 {분기: (값, 계산값여부)} 와 통화를 돌려줘요."""
-    q, a, cur = {}, {}, None
+    """한 항목의 분기 값 {분기: (값, 계산값여부)} 와 통화를 돌려줘요.
+
+    공시에 적힌 실제 시작일·종료일로 분기(약 석 달)와 연간(약 1년)을 가려요.
+    회계연도가 달력과 다른 회사도 맞게 다루려고 날짜를 직접 봐요.
+    """
+    q, a, cur = {}, {}, None  # {(시작, 끝): (값, 제출일)}
     for tax, name in CONCEPTS[key]:
         node = (facts.get(tax) or {}).get(name)
         if not node:
@@ -94,24 +107,41 @@ def series(facts, key):
         if not rows or (cur and unit != cur):
             continue
         cur = cur or unit
+        mine_q, mine_a = {}, {}
         for x in rows:
-            f, v = x.get("frame"), x.get("val")
-            if not f or v is None:
+            if not x.get("start") or not x.get("end") or x.get("val") is None:
                 continue
-            m = Q_RE.match(f)
-            if m:
-                q.setdefault("%sQ%s" % m.groups(), v)  # 앞 이름에서 이미 찾았으면 그대로 둬요
+            s, e = day(x["start"]), day(x["end"])
+            n = (e - s).days
+            box = mine_q if 80 <= n <= 100 else mine_a if 350 <= n <= 380 else None
+            if box is None:
                 continue
-            m = Y_RE.match(f)
-            if m:
-                a.setdefault(m.group(1), v)
-    out = {k: (v, 0) for k, v in q.items()}
-    for y, total in a.items():
-        ks = ["%sQ%d" % (y, i) for i in (1, 2, 3, 4)]
-        have = [k for k in ks if k in q]
-        if len(have) == 3:  # 한 분기만 비었으면 연간에서 나머지를 빼서 채워요
-            miss = [k for k in ks if k not in q][0]
-            out[miss] = (total - sum(q[k] for k in have), 1)
+            filed = x.get("filed") or ""
+            if (s, e) not in box or filed > box[(s, e)][1]:  # 같은 기간이면 가장 최근에 낸 숫자
+                box[(s, e)] = (x["val"], filed)
+        for k, v in mine_q.items():  # 앞 이름에서 이미 찾은 기간은 그대로 둬요
+            q.setdefault(k, v)
+        for k, v in mine_a.items():
+            a.setdefault(k, v)
+
+    out = {}
+    for (s, e), (v, _) in sorted(q.items()):
+        out.setdefault(label(s, e), (v, 0))
+    week = 7 * DAY
+    for (s, e), (total, _) in sorted(a.items()):
+        inside = sorted(k for k in q if k[0] >= s - week and k[1] <= e + week)
+        if len(inside) != 3:
+            continue
+        # 세 분기가 덮지 않는 가장 긴 빈 구간이 빠진 분기예요 (대개 회계연도 마지막 분기)
+        edges = [s] + [d for k in inside for d in k] + [e]
+        gaps = [(edges[i + 1] - edges[i], edges[i], edges[i + 1]) for i in range(0, 8, 2)]
+        n, gs, ge = max(gaps)
+        if not 70 <= n.days <= 110:
+            continue
+        val = total - sum(q[k][0] for k in inside)
+        if key == "rev" and val < 0:  # 매출이 음수로 나오면 숫자가 서로 안 맞는 것. 비워 둬요.
+            continue
+        out.setdefault(label(gs, ge), (val, 1))
     return out, cur
 
 
@@ -178,6 +208,8 @@ def main():
             miss[sym] = "분기 매출 항목을 못 찾음 (연간만 내거나 다른 이름을 씀)"
             continue
         co[sym] = {"cik": cik, "name": title, "cur": cur, "q": rows}
+        if rows[-1][0] < "%dQ1" % (datetime.date.today().year - 1):
+            miss[sym] = "최근 분기가 없음 (마지막 %s). 분기 보고를 그만뒀을 수 있어요" % rows[-1][0]
         print("%-6s %3d분기  %s ~ %s" % (sym, len(rows), rows[0][0], rows[-1][0]))
 
     print("\n받음 %d곳 · 못 받음 %d곳 (그중 접속 실패 %d곳)" % (len(co), len(miss), fail))
