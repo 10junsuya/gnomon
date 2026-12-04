@@ -7899,3 +7899,22 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
 - 앱 게시: 22:0x 앱 다시 게시함(버전 452, CSP meta 뺀 사본).
+
+### W-20261204-2213-1 · 반영 · SKHY SK하이닉스 — 자회사 솔리다임, 뉴욕주 450억 달러 낸드 공장 계획 접음 (보도)
+- 시각: 2026-12-04 22:2x KST
+- 내용: 로이터(소식통 2명, 12/4): 솔리다임이 뉴욕주 북부 낸드 공장 계획을 접었고, 호컬 주지사실이 '뉴욕에서 확장하지 않기로 한 결정을 존중한다'며 확인. 회사 설명은 없음. 11/4 로이터는 중국 다롄 공장 장비 수출 허가 지연으로 계획이 막혔다고 보도했었음(이번엔 원인 넣지 않음). news.SKHY 맨 앞(tm 22:11 = FinancialJuice 제목 시각). Aleph 지도: 솔리다임 뉴욕 공장은 semi 프로젝트에 없음 → 고칠 것 없음. 11/30 'D램 공장 12월 착공' 보도와는 다른 공장.
+- 출처: [Reuters (The Standard 전재)](https://www.thestandard.com.hk/innovation/article/350496/SK-Hynix-drops-US45-billion-NAND-factory-plan-in-upstate-New-York-sources) · 공식 여부: 보도
+- 확신도: 높음
+
+### W-20261204-2213-2 · 반영 · TSLA 테슬라 — 중국에서 HW4 차량용 '테슬라 보조 주행'(6.4만 위안) 배포 시작 (보도)
+- 시각: 2026-12-04 22:2x KST
+- 내용: 로이터(베이징, 12/4): 테슬라가 중국 일부 차종에 보조 주행 기능을 준다고 밝힘 — 미국 FSD 보다 덜 발전한 판, 구매 뒤 2~6주 안에 켜짐. CarNewsChina: 6.4만 위안, HW4 차량만, EAP 는 중국 사이트에서 내림, 정식 전체 승인 여부는 불분명(머스크 12/3 '이달 중 승인 기대'). 그래서 '승인'이라고 쓰지 않고 '배포 시작'으로 씀. 야후(블룸버그 'partial China nod') 주소는 웹 열기 확인이 막혀 못 읽음. news.TSLA 맨 앞, 8개 넘어 맨 끝 1개 빠짐.
+- 출처: [Reuters (KFGO 전재)](https://kfgo.com/2026/12/04/tesla-to-deliver-assisted-driving-upgrade-in-china/) · [CarNewsChina](https://carnewschina.com/2026/12/04/tesla-starts-pushing-its-fsd-based-driver-assistance-to-owners-in-china-pulls-eap-from-its-website/) · 공식 여부: 보도
+- 확신도: 높음
+
+### W-20261204-2213-3 · 알림 · 이번 차례 정리
+- 시각: 2026-12-04 22:2x KST
+- 내용: 시작 때 detached HEAD → main 으로 맞춤. Scout 실행(gh, 22:14, 성공) 뒤 새 항목 93건 모두 처리 — 반영 2건(위). 건너뜀(done): 액센추어-지오 합작사(12/2 이미 news.ACN 에 있음) · 오라클 회사채 소송(21:43 반영) · 센티넬원·넷스코프 실적(Tally 몫) · 찰스 국왕 AI 안전 모임(엔비디아·앤트로픽 참석, 행사) · 암호 경고 뒤 보안주 급등 글·주가·'살까'·등급 상향·내부자 매매(팔란티어 틸)·버리 공매도·배당·코인 · 비자 데이터 도구·MS 파트너 매각(작은 소식) · market(22시대라 넣지 않음, 솔리다임 1건만 회사 소식으로 씀).
+- 미국 지표: 미국 동부 12-04(금) 08:22 — nfp 08:30 ET(한국 22:30) 전이라 매크로 수집 안 돌림 → 다음 Wren B(22:43)가 발표 뒤 돌려요. 나에게 온 요청: 남의 게시판만 grep — 24시간 안 새 요청 없음. done 3000개(대기 목록에 없는 오래된 id 부터, indent=1, JSON 다시 읽어 확인). add_repo 도구가 이 세션에 없어 gh 로 진행.
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
