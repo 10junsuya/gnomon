@@ -1611,8 +1611,7 @@ const PINDS = [...new Map(PROJ.map((p) => [p.ind, p.indn])).entries()];
 /* 프로젝트 첫 화면: 산업을 먼저 골라요 */
 function projHome(){
   return crumb([["알레프", "#/"], ["프로젝트"]]) + `<header class="head"><div class="row"><h1>프로젝트</h1></div></header>
-    <div class="pinds">${PINDS.map(([k, n]) => `<a href="#/proj/in/${esc(k)}">${esc(n)}</a>`).join("")}</div>
-    <a href="#/proj/in/all" style="font-size:13.5px">산업 구분 없이 모두 보기</a>`;
+    <div class="pinds">${PINDS.map(([k, n]) => `<a href="#/proj/in/${esc(k)}">${esc(n)}</a>`).join("")}</div>`;
 }
 function projList(ind){
   const all = ind === "all", name = all ? "모든 산업" : (PINDS.find((x) => x[0] === ind) || [])[1];
