@@ -368,7 +368,7 @@ table.g td a{text-decoration:none; font-weight:600; color:var(--ink)} table.g td
 </div>
 </template>
 <template id="p-rel"><div style="display: flex; flex-direction: column; gap: 6px">
-    <a href="#/pro" style="font-size: 12px; text-decoration: none">← AI 메모리 지형도로</a>
+    <span style="font-size: 12px"><a href="#/pro" style="text-decoration: none">← 산업 지형도로</a> · <a href="#/pro/rel/NVDA" style="text-decoration: none">다른 관계 찾기</a></span>
     <div style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap">
       <h1 style="margin: 0; font-size: 22px; font-weight: 700">SK하이닉스 <span aria-hidden="true" style="color: #6B6F76">→</span> 엔비디아</h1>
       <span style="font-size: 15px; color: #3B3E44">HBM 공급</span>
@@ -1418,24 +1418,88 @@ function pFind(){
 
 function relList(t){
   const C = D.chain[t] || {}, rv = REV[t] || [];
-  const row = (r) => { const u = isCo(r[1]) ? r[1] : (NAME2T[r[0]] || ""); return `<tr><td class="l">${u ? `<a href="#/pro/rel/${esc(u)}">${esc(r[0])}</a>` : esc(r[0])}</td><td class="l">${esc(r[2]||"")}</td><td><span class="tier">${u ? "노몬 정리" : "이름만"}</span></td></tr>`; };
+  let side = "up";
+  const row = (r) => { const u = isCo(r[1]) ? r[1] : (NAME2T[r[0]] || ""); return `<tr><td class="l">${u ? `<a href="#/pro/rel/${side === "up" ? esc(u) + "/" + esc(t) : esc(t) + "/" + esc(u)}">${esc(r[0])}</a>` : esc(r[0])}</td><td class="l">${esc(r[2]||"")}</td><td><span class="tier">${u ? "노몬 정리" : "이름만"}</span></td></tr>`; };
   const tb = (arr) => arr.length ? `<table class="g"><tbody>${arr.map(row).join("")}</tbody></table>` : `<span class="empty">정리된 곳이 없다</span>`;
   const special = (t === "NVDA" || t === "SKHY") ? `<div class="card" style="border-color:var(--ink)"><h2>숫자까지 확인한 관계</h2><a href="#/pro/rel/SKHY/NVDA" style="text-decoration:none; font-weight:600">SK하이닉스 → 엔비디아 · HBM 공급 →</a><span class="note">양쪽 공시를 맞대어 금액과 비중을 확인한 예시 한 건이다.</span></div>` : "";
-  return hd("관계 추적", "한 회사를 가운데 두고, 사 오는 곳 · 파는 곳 · 이 회사를 거래 상대로 적은 회사를 본다",
+  return hd("관계 찾기", "한 회사를 가운데 두고 상대를 고른다 · 상대를 누르면 두 회사 사이의 관계 화면이 열린다",
     `<input id="rq" type="search" list="all-co" placeholder="회사 바꾸기" aria-label="회사 바꾸기"><a class="pbtn" href="#/co/${esc(t)}">회사 페이지</a>`)
     + `<div class="card"><h2>${esc(nameOf(t))} <span class="c" style="font-weight:400">${esc(t)} · ${esc((C.role)||D.co[t].tag||"")}</span></h2><span>${esc(D.co[t].chain && D.co[t].chain.length > 1 ? D.co[t].chain : D.co[t].one)}</span></div>
     ${special}
     <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px">
-      <div class="card"><h2>사 오는 곳 <span class="c" style="font-weight:400">${(C.up||[]).length}</span></h2>${tb(C.up||[])}</div>
-      <div class="card"><h2>파는 곳 <span class="c" style="font-weight:400">${(C.down||[]).length}</span></h2>${tb(C.down||[])}</div>
+      <div class="card"><h2>사 오는 곳 <span class="c" style="font-weight:400">${(C.up||[]).length}</span></h2>${(side = "up", tb(C.up||[]))}</div>
+      <div class="card"><h2>파는 곳 <span class="c" style="font-weight:400">${(C.down||[]).length}</span></h2>${(side = "down", tb(C.down||[]))}</div>
     </div>
     <div class="card"><h2>이 회사를 거래 상대로 적은 회사 <span class="c" style="font-weight:400">${rv.length} · 역방향</span></h2>
-      ${rv.length ? `<table class="g"><thead><tr><th class="l">회사</th><th class="l">그 회사 쪽에서 본 관계</th><th class="l">무엇을</th></tr></thead><tbody>${rv.map((x) => `<tr><td class="l"><a href="#/pro/rel/${esc(x.from)}">${esc(nameOf(x.from))}</a> <span class="c">${esc(x.from)}</span></td><td class="l">${x.side==="up" ? `${esc(nameOf(t))}에서 사 온다` : `${esc(nameOf(t))}에 판다`}</td><td class="l">${esc(x.what)}</td></tr>`).join("")}</tbody></table>` : `<span class="empty">다른 회사 페이지에서 이 회사를 거래 상대로 적은 곳이 아직 없다</span>`}
+      ${rv.length ? `<table class="g"><thead><tr><th class="l">회사</th><th class="l">그 회사 쪽에서 본 관계</th><th class="l">무엇을</th></tr></thead><tbody>${rv.map((x) => `<tr><td class="l"><a href="#/pro/rel/${x.side==="up" ? esc(t) + "/" + esc(x.from) : esc(x.from) + "/" + esc(t)}">${esc(nameOf(x.from))}</a> <span class="c">${esc(x.from)}</span></td><td class="l">${x.side==="up" ? `${esc(nameOf(t))}에서 사 온다` : `${esc(nameOf(t))}에 판다`}</td><td class="l">${esc(x.what)}</td></tr>`).join("")}</tbody></table>` : `<span class="empty">다른 회사 페이지에서 이 회사를 거래 상대로 적은 곳이 아직 없다</span>`}
       <span class="note">회사 자신의 목록에는 없지만, 다른 회사 쪽 목록에 이 회사가 적혀 있는 경우다. 한쪽에만 적힌 관계를 찾을 때 쓴다.</span></div>
     <span class="note">'노몬 정리' = 노몬에 회사 페이지가 있는 상대. '이름만' = 이름이나 종류만 적혀 있고 아직 연결되지 않은 상대. 거래 금액은 위 예시 한 건 말고는 아직 없다.</span>`;
 }
+/* 두 회사 사이의 관계 화면: 시안(SK하이닉스 → 엔비디아)과 같은 틀. 파는 쪽 → 사는 쪽 */
+function relPair(a, b){
+  const ca = D.chain[a] || {}, cb = D.chain[b] || {};
+  const hit = (arr, u) => (arr||[]).find((r) => r[1] === u || NAME2T[r[0]] === u);
+  const sa = hit(ca.down, b), sb = hit(cb.up, a);       // 파는 쪽이 적었나, 사는 쪽이 적었나
+  const what = (sa && sa[2]) || (sb && sb[2]) || "";
+  const fa = facts(a), fb = facts(b), cu = (t) => "억 " + (curOf(t) || "");
+  const both = sa && sb, any = sa || sb;
+  const mono = "font-size:18px; font-weight:600";
+  const kpi = (l, v, n) => `<div style="padding:12px 14px; border-right:1px solid #ECEDEF; display:flex; flex-direction:column; gap:4px"><span style="font-size:11px; color:#5A5E65">${l}</span><span style="${mono}">${v}</span><span style="font-size:11px; color:#6B6F76">${n}</span></div>`;
+  const line = (l, v) => `<div style="display:flex; justify-content:space-between; gap:12px; padding:7px 0; border-bottom:1px solid #ECEDEF"><span style="color:#3B3E44">${l}</span><span style="text-align:right">${v}</span></div>`;
+  const others = (arr, skip) => (arr||[]).filter((r) => (r[1] || NAME2T[r[0]]) !== skip).map((r) => esc(r[0])).join(", ") || "—";
+  const side = (t, f, C, role, other) => `<section style="background:#fff; border:1px solid #E4E5E7; border-radius:6px; padding:14px">
+      <div style="display:flex; justify-content:space-between; align-items:baseline; border-bottom:2px solid #15171A; padding-bottom:8px"><h2 style="margin:0; font-size:14px; font-weight:700">${role} · <a href="#/co/${esc(t)}" style="color:#15171A; text-decoration:none">${esc(nameOf(t))}</a></h2><span style="font-size:11px; color:#5A5E65">${esc(C.role || D.co[t].tag || "")}</span></div>
+      ${line(`전체 매출 (최근 4개 분기) <span class="tier">계산값</span>`, f.s4 == null ? "—" : eok(f.s4) + " " + cu(t))}
+      ${line(`최근 분기 매출${f.last ? " (" + qLabel(f.last) + ")" : ""} <span class="tier">공시값</span>`, f.rev == null ? "—" : eok(f.rev) + " " + cu(t))}
+      ${line(`영업이익률 <span class="tier">계산값</span>`, pct(f.margin))}
+      ${line(`매출, 1년 전 같은 분기 대비 <span class="tier">계산값</span>`, f.yoy == null ? "—" : (f.yoy >= 0 ? "+" : "") + pct(f.yoy))}
+      ${line(role === "파는 쪽" ? "이 상대가 차지하는 매출 비중" : "이 상대가 차지하는 조달 비중", "— 공시에 없음")}
+      ${line(role === "파는 쪽" ? "다른 파는 곳 <span class='tier'>노몬 정리</span>" : "다른 사 오는 곳 <span class='tier'>노몬 정리</span>", other)}
+      <a href="#/pro/rel/${esc(t)}" style="font-size:12px; text-decoration:none; padding-top:8px; display:inline-block">${esc(nameOf(t))}의 모든 관계 보기 →</a></section>`;
+  const qa = QQ(a) || [], qb = QQ(b) || [], ma = Object.fromEntries(qa.map((r) => [r[0], r])), mb = Object.fromEntries(qb.map((r) => [r[0], r]));
+  const keys = [...new Set(qa.map((r) => r[0]).concat(qb.map((r) => r[0])))].sort().slice(-8).reverse();
+  const th = `text-align:right; font-weight:500; font-size:11px; color:#5A5E65; padding:0 12px 8px 0; border-bottom:1px solid #E4E5E7`;
+  const td = `padding:7px 12px 7px 0; border-bottom:1px solid #ECEDEF; text-align:right`;
+  return `<div style="display:flex; flex-direction:column; gap:6px">
+      <a href="#/pro/rel/${esc(a)}" style="font-size:12px; text-decoration:none">← ${esc(nameOf(a))}의 모든 관계로</a>
+      <div style="display:flex; align-items:baseline; gap:12px; flex-wrap:wrap">
+        <h1 style="margin:0; font-size:22px; font-weight:700">${esc(nameOf(a))} <span aria-hidden="true" style="color:#6B6F76">→</span> ${esc(nameOf(b))}</h1>
+        <span style="font-size:15px; color:#3B3E44">${esc(what || "무엇을 거래하는지 적혀 있지 않음")}</span>
+        <span style="font-size:11px; border:1px solid #15171A; border-radius:3px; padding:1px 7px">관계: ${any ? "노몬 정리" : "기록 없음"} · 금액: 공시에 없음</span>
+        <a class="pbtn" href="#/pro/rel/${esc(b)}/${esc(a)}" style="margin-left:auto">방향 바꾸기</a>
+      </div></div>
+    <div style="background:#fff; border:1px solid #15171A; border-radius:6px; padding:10px 14px; line-height:1.7"><b style="font-weight:600">${any ? "이 관계는 아직 가장 낮은 등급의 정보다." : "노몬에는 이 방향의 관계가 적혀 있지 않다."}</b>
+      ${any ? `① 관계가 있다는 사실: 노몬 정리 (${both ? "두 회사 쪽 목록에 서로 적혀 있음" : sa ? esc(nameOf(a)) + " 쪽 목록에만 적혀 있음" : esc(nameOf(b)) + " 쪽 목록에만 적혀 있음"}) · 공시 원문 대조는 아직 하지 않음. ② 거래 금액과 비중: 공시에서 아직 찾지 못함. 아래 숫자는 두 회사 각자의 전체 실적이지, 둘 사이의 거래 금액이 아니다.` : `방향을 바꾸거나, 왼쪽 위 링크에서 다른 상대를 고른다.`}
+      <a href="#/pro/rel/SKHY/NVDA">금액까지 확인한 예시 보기 (SK하이닉스 → 엔비디아)</a></div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); background:#fff; border:1px solid #E4E5E7; border-radius:6px">
+      ${kpi("둘 사이 거래 금액", "—", "공시에 없음")}
+      ${kpi("파는 쪽이 상대 이름을 적었나", sa ? "예" : "아니오", "노몬 정리 · " + esc(nameOf(a)) + " 페이지")}
+      ${kpi("사는 쪽이 상대 이름을 적었나", sb ? "예" : "아니오", "노몬 정리 · " + esc(nameOf(b)) + " 페이지")}
+      ${kpi("파는 쪽 매출 (최근 4분기)", fa.s4 == null ? "—" : eok(fa.s4), fa.s4 == null ? "공시에 없음" : "계산값 · " + cu(a) + " · 회사 전체")}
+      ${kpi("사는 쪽 매출 (최근 4분기)", fb.s4 == null ? "—" : eok(fb.s4), fb.s4 == null ? "공시에 없음" : "계산값 · " + cu(b) + " · 회사 전체")}
+      ${kpi("공시 원문 대조", "…", "확인 전")}
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:14px">${side(a, fa, ca, "파는 쪽", others(ca.down, b))}${side(b, fb, cb, "사는 쪽", others(cb.up, a))}</div>
+    <section style="background:#fff; border:1px solid #E4E5E7; border-radius:6px; padding:14px; display:flex; flex-direction:column; gap:10px; overflow-x:auto">
+      <h2 style="margin:0; font-size:14px; font-weight:700">분기별 추이 <span style="font-weight:400; font-size:12px; color:#5A5E65">두 회사 각자의 전체 매출 · 공시값</span></h2>
+      ${keys.length ? `<table style="width:100%; border-collapse:collapse; min-width:560px"><thead><tr><th style="${th}; text-align:left">분기</th><th style="${th}">${esc(nameOf(a))} 매출 (${cu(a)})</th><th style="${th}">${esc(nameOf(b))} 매출 (${cu(b)})</th><th style="${th}">둘 사이 거래 금액</th></tr></thead><tbody>
+        ${keys.map((k) => `<tr><td style="${td}; text-align:left">${qLabel(k)}</td><td style="${td}">${ma[k] ? eok(ma[k][1]) : "—"}</td><td style="${td}">${mb[k] ? eok(mb[k][1]) : "—"}</td><td style="${td}; color:#6B6F76">—</td></tr>`).join("")}</tbody></table>` : `<span class="empty">두 회사 모두 분기 실적 숫자가 없다.</span>`}
+    </section>
+    <section style="background:#fff; border:1px solid #E4E5E7; border-radius:6px; padding:14px; display:flex; flex-direction:column; gap:8px">
+      <h2 style="margin:0; font-size:14px; font-weight:700">근거</h2>
+      ${line(`${esc(nameOf(a))} 쪽 '파는 곳' 목록`, sa ? `${esc(sa[0])} · ${esc(sa[2] || "무엇을: 적혀 있지 않음")} <span class="tier">노몬 정리</span>` : "적혀 있지 않음")}
+      ${line(`${esc(nameOf(b))} 쪽 '사 오는 곳' 목록`, sb ? `${esc(sb[0])} · ${esc(sb[2] || "무엇을: 적혀 있지 않음")} <span class="tier">노몬 정리</span>` : "적혀 있지 않음")}
+      ${line("공시 원문 (사업보고서 · 10-K)", "… 확인 전")}
+    </section>
+    <section style="background:#fff; border:1px dashed #5A5E65; border-radius:6px; padding:14px; display:flex; flex-direction:column; gap:6px">
+      <h2 style="margin:0; font-size:14px; font-weight:700">— 공시에 없는 항목</h2>
+      <span style="color:#3B3E44">둘 사이 거래 금액 · 매출과 조달에서 차지하는 비중 · 계약 기간과 단가 · 품목별 물량. 노몬이 채우지 않은 칸이다. 추정값을 넣지 않는다.</span>
+    </section>`;
+}
 function pRel(r){
+  if(!r.a) return part("p-rel").replace(/\[날짜\]/g, "…").replace(/\[N\]/g, "…");   // 처음 화면 = 시안의 예시
   if(r.a === "SKHY" && r.b === "NVDA") return part("p-rel").replace(/\[날짜\]/g, "…").replace(/\[N\]/g, "…");
+  if(isCo(r.a) && isCo(r.b) && r.a !== r.b) return relPair(r.a, r.b);
   return relList(isCo(r.a) ? r.a : "NVDA");
 }
 
@@ -1516,12 +1580,12 @@ function pMap(){
 
 function renderPro(r){
   const k = PT[r.k] ? r.k : "map", m = $("pmain");
-  const detail = k === "rel" && r.a === "SKHY" && r.b === "NVDA";
-  m.style.padding = detail || k === "ledger" ? "16px 20px 24px" : "";
+  const pair = k === "rel" && (!r.a || (isCo(r.a) && isCo(r.b)));
+  const pa = !r.a ? "SKHY" : r.a, pb2 = !r.a ? "NVDA" : r.b;
   m.innerHTML = k === "find" ? pFind() : k === "rel" ? pRel(r) : k === "grid" ? pGrid() : k === "out" ? pOut() : k === "news" ? pNews() : k === "src" ? pSrc() : k === "ledger" ? part("p-ledger").replace(/\[날짜\]/g, "…").replace(/\[N\]/g, "…") : pMap();
   if(k === "map") wireMap(m, true);
   document.querySelectorAll(".pn a[data-p]").forEach((a) => a.classList.toggle("on", a.dataset.p === k));
-  $("ptabs").innerHTML = `<a href="#/pro" class="${k==="map"?"on":""}">AI 산업 지형도</a>` + (k !== "map" ? `<a class="on" href="${esc(location.hash)}">${esc(detail ? "SK하이닉스 → 엔비디아" : k === "rel" ? "관계 추적 · " + nameOf(isCo(r.a) ? r.a : "NVDA") : PT[k])}</a>` : "");
+  $("ptabs").innerHTML = `<a href="#/pro" class="${k==="map"?"on":""}">AI 산업 지형도</a>` + (k !== "map" ? `<a class="on" href="${esc(location.hash)}">${esc(pair ? nameOf(pa) + " → " + nameOf(pb2) : k === "rel" ? "관계 찾기 · " + nameOf(isCo(r.a) ? r.a : "NVDA") : PT[k])}</a>` : "");
   document.title = PT[k] + " · 노몬 Pro (미리 보기)";
 }
 
