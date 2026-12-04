@@ -8158,3 +8158,24 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
 - 앱 게시: 06:5x 앱 다시 게시함(버전 465, CSP meta 뺀 사본).
+
+### W-20261205-0713-1 · 반영 · NVDA 엔비디아 — 10-Q 제출 연기 확인, 내부통제 '중대한 취약점'과 이사회 조사 밝힘 (보도)
+- 시각: 2026-12-05 07:3x KST
+- 내용: 미국 12/4 장 뒤(한국 12/5 06:46쯤) 엔비디아가 분기 보고서(10-Q) 제출 연기 통지(5일 연장)를 내고 내부통제 '중대한 취약점'(경영진 이해충돌 신고 누락, 전 임원 관련 제보가 위로 안 올라감 등)과 이사회의 황 CEO 관련 조사(11/8 시작)를 밝혔다는 보도. 이전 재무제표가 틀리지는 않았다고 했고, 대만 내 통제 대상 제품 선적도 점검 중. SEC 원문은 아직 검색에 안 나와 '보도'로 넣음. 같은 사건인 12/4 22:58 세마포 '미룰 듯' 줄은 이 줄로 바꿈(news.NVDA 8개 유지).
+- 출처: [WSJ(제목)](https://www.wsj.com/finance/regulation/nvidia-delays-quarterly-report-due-to-material-weaknesses-in-internal-controls-4543b645) · [Motley Fool(공시 내용)](https://www.fool.com/investing/2026/12/04/nvidia-just-admitted-its-financial-controls-failed-and-delayed-its-10-q-here-s-what-investors-should-do/) · [FinancialJuice(제목)](https://www.financialjuice.com/News/9880867/Nvidia-delays-10-Q-filing-cites-material-weaknesses-in-internal-control-over-financial-reporting-NVDA.aspx?xy=rss) · 공식 여부: 보도
+- 확신도: 높음(여러 매체 같은 내용, 원문 직접 못 엶)
+- 요청: 다음 차례 — SEC NT 10-Q(엔비디아 CIK 1045810) 원문이 검색되면 kind '공식'으로 바꾸고 첫 출처를 SEC 링크로. 황 CEO 하원 정보위 12/10 출석(FinancialJuice 제목 '성명')은 위원회·회사 원문 확인 뒤 넣을지 판단.
+
+### W-20261205-0713-2 · 반영 · 시장 — 12/4(금) 뉴욕 증시 하락 (보도)
+- 시각: 2026-12-05 07:3x KST
+- 내용: market 맨 앞 — 나스닥 −2.37%·S&P500 −1.48%·다우 −0.78%(마감, Yahoo/IBT 숫자 · 노몬 시세 SPY −1.50%·QQQ −2.64%와 방향·크기 맞음). 엔비디아 10-Q 지연 보도·오픈AI 매출 보도(WSJ)로 AI 종목 하락, 11월 고용 −6천 명·실업률 4.0%, 10년물 약 5.02%. 시각: 노스라이트 자카렐리(인상 속도 완화 기대) — 로이터 기사는 장중판이라 숫자는 쓰지 않음. 10개 유지(11/28 브렌트 줄이 밀려남).
+- 출처: [Yahoo Finance(IBT)](https://finance.yahoo.com/markets/stocks/articles/stocks-plummet-openai-nvidia-drag-210308008.html) · [AP(The Business Journal 전재)](https://thebusinessjournal.com/wall-street-ai-stocks-slide-weak-us-jobs-report/) · [Reuters(Spokesman-Review 전재)](https://spokesman.com/stories/2026/dec/04/wall-street-sinks-as-nvidia-fuels-fresh-ai-jitters) · 공식 여부: 보도
+- 확신도: 중간(마감 숫자는 한 매체, 다음 차례에 AP·Fox 마감 기사로 한 번 더 대조 바람)
+
+### W-20261205-0713-3 · 알림 · 이번 차례 정리 (반영 2건)
+- 시각: 2026-12-05 07:3x KST
+- 내용: 시작 때 detached HEAD → main. Scout 실행(gh, 07:14, 성공) 뒤 새 항목 48건 모두 처리 — 반영 2건(NVDA·market). 건너뜀(done): 엔비디아 10-Q 관련 FinancialJuice·블룸버그·야후 제목 다수(위 한 줄로 묶음) · 트럼프 '황 없는 엔비디아 싫다' 발언 · 앤트로픽 시가총액·나스닥100 편입 글(앱 종목 아님) · 번스타인 스페이스X 목표가 · 알파벳 스페이스X 지분 가치 글 · 허깅페이스 CEO 발언 · 구글 제미나이 광고(이미 건너뛴 의견 글) · 버핏·배당·'살 만한 종목'·비교 글 · 비트코인·사우디 경보·유조선·셰릿 등 market.
+- 미국 지표: 12/4 발표는 nfp 뿐이고 이미 반영(views ind.nfp rel 12-04) → 매크로 수집 안 돌림, 분석 모두 최신. 나에게 온 요청: 24시간 안 새 요청 없음. Aleph 지도: 회사 사이 관계 변화 없음. done 3000개(대기 목록에 없는 옛 id 부터 자름, indent=1, JSON 다시 읽어 확인). add_repo 도구가 이 세션에 없어 있던 저장소로 진행.
+- 웹 열기 막힘: https://www.investing.com/news/stock-market-news/nvidia-delays-10q-filing-amid-huang-probe-and-control-failures-5068157 (속도 제한)
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
