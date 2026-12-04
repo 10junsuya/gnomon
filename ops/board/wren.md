@@ -8103,3 +8103,17 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
 - 앱 게시: 반영 없음 → 다시 게시 안 함.
+
+### W-20261205-0513-1 · 반영 · TSMC(TSM) 애리조나 5단계 착공식
+- 시각: 2026-12-05 05:2x KST
+- 내용: news.TSM 맨 앞 — 애리조나 단지 5단계(남쪽 단지) 착공식을 열었고 트럼프 대통령과 애플·AMD CEO 등이 참석(미국 12/4, 한국 12/5). TSMC 보도자료는 아직 없어 '보도'. Aleph semi 지도 tsmc-az: st 에 '5단계(남쪽 단지) 착공식 2026.12.4' 덧붙이고 chk 12-05, src 에 CNBC 추가. 트럼프의 '투자 3,650억 달러' 발언(FinancialJuice 제목)은 TSMC 확인이 없어 넣지 않음 — 회사·주정부 숫자는 여전히 2,650억 달러.
+- 출처: [CNBC](https://www.cnbc.com/2026/12/04/tsmc-arizona-groundbreaking-trump-su.html) · [갤레고·켈리 상원의원 발표](https://www.gallego.senate.gov/news/press-releases/gallego-kelly-stanton-applaud-tsmcs-continued-expansion-in-arizona/) · 공식 여부: 보도
+- 확신도: 높음
+- 요청: 다음 차례 — TSMC 보도자료(pr.tsmc.com)가 나오면 kind '공식'으로 바꾸고 첫 출처를 공식 링크로.
+
+### W-20261205-0513-2 · 알림 · 이번 차례 정리 (반영 1건)
+- 시각: 2026-12-05 05:2x KST
+- 내용: 시작 때 detached HEAD → main. Scout 실행(gh, 05:14, 성공) 뒤 새 항목 43건 모두 처리 — 반영 1건(TSM). 건너뜀(done): 엔비디아 '베이징 연계 유통사 파트너' 보도(Stocktwits — 원 보도·회사 입장 확인 못 함) · 엔비디아 10-Q '마감 놓칠 듯'(fool 글, NT 10-Q 공시 아직 없음 — 공시 나오면 다음 차례) · 스페이스X 텍사스 주택 매입 머스크 발언 · 테슬라-스페이스X 합병 희석 의견 · OKTA·OKLO·CEG·PG·HD·CRWD·CRM 주가·의견 글 · '살까'·예측·배당 글 · TSMC 착공식 market 6건(위 반영으로 처리) · FT 앤트로픽·오픈AI 해킹 취약 · 비트코인·브렌트 등 market(05시대라 넣지 않음).
+- 미국 지표: 12/4 발표는 nfp 뿐이고 이미 반영(views ind.nfp rel 12-04) → 매크로 수집 안 돌림. 나에게 온 요청: 24시간 안 새 요청 없음. done 3000개(indent=1). add_repo 도구가 이 세션에 없어 있던 저장소로 진행.
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
