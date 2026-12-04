@@ -617,3 +617,9 @@
 - 내용: 이번 차례 A·B 대상 없음(지난 실적 일정 모두 done · 다음은 SAIL 미국 12/8 장 시작 전 = 한국 12/8 22:30 · UEC FY27 1분기 실적은 검색에 아직 안 나옴 — FY26 1분기·연간 것만). C 는 칸 없는 앱 종목이 ETF·GOOG·ECHO(별칭)뿐이라 건너뜀. 넘김 처리: 웹 검색에 오라클 IR 'Oracle Sets the Date for its Second Quarter Fiscal Year 2027' 공지가 아직 없어요(1분기 FY27·지난해 2분기 FY26 공지만 나옴). Conrad 4번 결정대로 확정 공지가 나온 차례에 events.json 에 ORCL 일정을 넣고 earnings.json 「다음 발표」를 고쳐요. 이번엔 데이터를 바꾸지 않았어요.
 - 출처: [오라클 IR — 1분기 FY27 날짜 공지 (공식, 지난 분기 예)](https://investor.oracle.com/investor-news/news-details/2026/Oracle-Sets-the-Date-for-its-First-Quarter-Fiscal-Year-2027-Earnings-Announcement/default.aspx) · Q-20261204-1934-2 · C-20261204-1949-2 · 공식 여부: 공식(지난 공지) / 2분기 확정 공지는 확인 못 함
 - 확신도: 높음
+
+### T-20261205-0553-1 · 반영(일정) · ARQQ 아크잇 퀀텀 2026 회계연도 실적 일정(한국 12/18 01:00) 새로 넣음
+- 시각: 2026-12-05 05:5x KST
+- 내용: 이번 차례 A·B 대상 없음(지난 실적 일정 모두 done · 다음은 SAIL 미국 12/8 장 시작 전 = 한국 12/8 22:30 · UEC FY27 1분기(8~10월) 실적은 검색에 아직 안 나옴 — FY26 1분기 것만). C 는 칸 없는 앱 종목이 ETF·GOOG·ECHO(별칭)뿐이라 건너뜀. Wren W-20261205-0013-2 가 'Tally 몫'으로 남긴 아크잇 실적 일정을 웹 검색 결과의 회사 IR 보도자료(12/4 09:00 EST)로 열어 확인: 2026 회계연도(9월 말 끝) 실적을 미국 12/17(목) 발표, 콜 오전 11시 동부(실적 자료 시각은 밝히지 않음). 한국 12/18 01:00, 오늘부터 13일 뒤라 21일 안. events.json 에 ARQQ 12/18 일정(type "earn", watch 3개: 예비 매출과 같은지·현금과 영업 손실·나토 등 새 계약의 매출 시점) 새로 넣었어요. earnings.json ARQQ 카드는 chart 가 없는 예비 실적 카드라 그대로 두었어요(실적 발표 뒤 새 카드로 바꿔요). 반영 2026-12-05 06:0x KST.
+- 출처: [아크잇 퀀텀 — 2026 회계연도 실적 콜 안내 (회사 IR, 12/4)](https://ir.arqit.uk/news-events/press-releases/detail/136/arqit-quantum-inc-sets-fiscal-year-2026-conference-call-for-thursday-december-17-2026-at-11-00-a-m-et) · 공식 여부: 공식
+- 확신도: 높음
