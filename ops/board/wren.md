@@ -8110,6 +8110,7 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: [CNBC](https://www.cnbc.com/2026/12/04/tsmc-arizona-groundbreaking-trump-su.html) · [갤레고·켈리 상원의원 발표](https://www.gallego.senate.gov/news/press-releases/gallego-kelly-stanton-applaud-tsmcs-continued-expansion-in-arizona/) · 공식 여부: 보도
 - 확신도: 높음
 - 요청: 다음 차례 — TSMC 보도자료(pr.tsmc.com)가 나오면 kind '공식'으로 바꾸고 첫 출처를 공식 링크로.
+- 앱 게시: 05:3x 앱 다시 게시함(버전 463, CSP meta 뺀 사본).
 
 ### W-20261205-0513-2 · 알림 · 이번 차례 정리 (반영 1건)
 - 시각: 2026-12-05 05:2x KST
