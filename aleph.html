@@ -1688,7 +1688,7 @@ function pSites(p){ const S = p.sites; if(!S.length) return "";
       ${c.b ? `<div class="bl">${Array.from({length:+c.b[1]}, (_, j) => `<i class="${j < +c.b[0] ? "on" : ""}"></i>`).join("")}<span>${esc(c.bu || "건물")} ${+c.b[1]}개 중 ${+c.b[0]}개 가동</span></div>` : ""}
       ${c.note ? `<p>${amt(c.note)}${c.ev ? ` <span class="c">(${esc(c.ev)})</span>` : ""}</p>` : ""}</div>`;
   const gmax = Math.max(...S.map((x) => x.g || 0));
-  const bars = hasG ? `<div class="sbars"><span>계획 규모 비교 · 금색은 가동 중인 몫 · 누르면 위에 자세히 나와요</span>${S.map((x, i) => { const fr = x.b ? x.b[0] / x.b[1] : x.k === "on" ? 1 : 0;
+  const bars = hasG ? `<div class="sbars"><span>계획 규모 비교 · 금색은 가동 중인 몫</span>${S.map((x, i) => { const fr = x.b ? x.b[0] / x.b[1] : x.k === "on" ? 1 : 0;
       return `<button type="button" data-psite="${i}" class="${i === sel ? "cur" : ""}"><span class="n">${esc(x.short || x.n)}</span><span class="t">${x.g ? `<i style="width:${(x.g / gmax * 100).toFixed(1)}%"><em style="width:${(fr * 100).toFixed(0)}%"></em></i>` : "<small>규모 공개 안 됨</small>"}</span><span class="v">${x.g ? esc(x.g) + "GW" : ""}</span></button>`; }).join("")}</div>` : "";
   const table = `<div style="overflow-x:auto"><table class="pl" style="table-layout:fixed; min-width:880px"><colgroup><col style="width:17%"><col style="width:14%"><col style="width:15%"><col style="width:14%"><col style="width:12%"><col style="width:28%"></colgroup><thead><tr><th>이름</th><th>${esc(LB[0])}</th><th>${esc(LB[1])}</th><th>${esc(LB[2])}</th><th>상태</th><th>확인한 내용</th></tr></thead><tbody>${S.map((x) =>
       `<tr><td style="font-weight:600">${esc(x.n)}</td><td>${esc(x.loc || "")}</td><td>${esc(x.by || "")}</td><td>${amt(x.size || "")}</td>
@@ -1755,8 +1755,7 @@ function pNet(p){
   const hub = `<circle cx="${cx}" cy="${cy}" r="32" fill="#fff" stroke="var(--pt)" stroke-width="2"/><text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--gold)">프로젝트</text>`;
   const rows = E.slice(0, 8).map((e) => `<tr><td style="white-space:nowrap; font-weight:600">${esc(e[0])}</td><td style="white-space:nowrap; font-weight:600">${esc(e[1])}</td><td>${amt(e[2])}</td><td class="s" style="white-space:nowrap">${esc(e[3])}</td></tr>`).join("");
   return pSec("참여 회사 생태계", `${N.length}곳 · 회사끼리 이어진 관계 ${E.length}개`, `<div class="sgrid"><div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(p.n)} 참여 회사 관계도" style="display:block; width:100%; max-width:560px; height:auto; margin:0 auto">${spokes}${links}${hub}${nodes}</svg></div>
-    <div><p style="margin:0 0 10px; color:var(--tx2)">가운데가 이 프로젝트, 둘레가 참여 회사예요. 금색 선은 회사끼리 직접 맺은 관계예요. 테두리가 진한 회사는 누르면 회사 페이지가 열려요.</p>
-    ${rows ? `<table class="pl"><thead><tr><th>주는 쪽</th><th>받는 쪽</th><th>내용</th><th>근거</th></tr></thead><tbody>${rows}</tbody></table>${E.length > 8 ? `<span class="note" style="margin-top:6px">나머지 ${E.length - 8}개는 산업 지도에서 볼 수 있어요.</span>` : ""}` : `<span class="note">이 회사들끼리 따로 맺은 관계는 아직 지도에 없어요.</span>`}</div></div>`);
+    <div>${rows ? `<table class="pl"><thead><tr><th>주는 쪽</th><th>받는 쪽</th><th>내용</th><th>근거</th></tr></thead><tbody>${rows}</tbody></table>${E.length > 8 ? `<span class="note" style="margin-top:6px">나머지 ${E.length - 8}개는 산업 지도에서 볼 수 있어요.</span>` : ""}` : `<span class="note">이 회사들끼리 따로 맺은 관계는 아직 지도에 없어요.</span>`}</div></div>`);
 }
 function projPage(id){
   const p = PROJ.find((x) => x.id === id);
@@ -1779,8 +1778,7 @@ function projPage(id){
       </div></div>
     ${pSites(p)}${pFabs(p)}${pBars(p)}${pLay(p)}${pRounds(p)}${pFlights(p)}${pFig(p.fig, p.figT, p.figU)}${pNet(p)}
     ${pSec("누가 무엇을 맡았나", "", `<div style="overflow-x:auto"><table class="pl"><thead><tr><th>맡은 일</th><th>내용</th><th>참여 회사</th><th>근거</th></tr></thead><tbody>${p.L.map((l) =>
-      `<tr><td style="white-space:nowrap; font-weight:600">${esc(l[0])}</td><td>${amt(l[1])}</td><td class="cps">${l[3].map(coLink).join("") || '<span class="c">—</span>'}</td><td style="white-space:nowrap" class="s">${esc(l[2])}</td></tr>`).join("")}</tbody></table></div>
-      <span class="note" style="margin-top:8px">파란 이름은 노몬에 회사 페이지가 있는 곳이에요.</span>`)}
+      `<tr><td style="white-space:nowrap; font-weight:600">${esc(l[0])}</td><td>${amt(l[1])}</td><td class="cps">${l[3].map(coLink).join("") || '<span class="c">—</span>'}</td><td style="white-space:nowrap" class="s">${esc(l[2])}</td></tr>`).join("")}</tbody></table></div>`)}
     ${pSec("출처", esc(p.chk) + " 확인", `<div class="note" style="font-size:13px">${src || "—"}</div>`)}
     <span class="note">공개된 발표와 보도를 정리한 것이고, 계획과 일정은 바뀔 수 있어요. 특정 회사나 상품을 사고팔라는 뜻이 아니에요.</span>`;
 }
