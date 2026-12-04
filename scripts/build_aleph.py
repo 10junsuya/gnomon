@@ -44,6 +44,22 @@ def js_object(src, start):
     raise ValueError("괄호 짝이 안 맞아요")
 
 
+def map_struct(frag):
+    """지형도 조각에서 묶음 > 세부 > 회사 구조를 읽어요 (기준을 바꿔 다시 그릴 때 써요)."""
+    out = []
+    for seg in frag.split('<b style="font-size: 17px')[1:]:
+        name = re.match(r'[^>]*>([^<]+)</b>', seg).group(1).strip()
+        seg = seg.split('<div style="position: absolute')[0]
+        stage = {"name": name, "subs": []}
+        for m in re.finditer(r'border-bottom: 1px solid #15171A">([^<]+)</span>|<span style="([^"]*white-space: nowrap)">([^<]+)', seg):
+            if m.group(1):
+                stage["subs"].append({"name": m.group(1).strip(), "cos": []})
+            elif stage["subs"] and not m.group(3).strip().startswith("["):
+                stage["subs"][-1]["cos"].append([m.group(3).strip(), 1 if "#A04A00" in m.group(2) else 0])
+        out.append(stage)
+    return out
+
+
 def embed(obj):
     """<script type=application/json> 안에 넣어도 안전하게."""
     return json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
@@ -82,6 +98,8 @@ def main():
         frag = frag.replace("font-family: 'IBM Plex Sans KR', system-ui, sans-serif", "font-family: inherit")
         frag = re.sub(r"letter-spacing: 0\.0[4-8]em;?\s*", "", frag)
         parts.append((key, frag))
+    struct = map_struct(read("aleph", "parts", "promap.html"))
+    parts.append(("__MAPDATA__", embed(struct)))
     for key, val in [("__DATA__", embed(slim)), ("__QUARTERLY__", embed(quarterly)), ("__NAMES__", embed(names)), ("__ART__", art)] + parts:
         if html.count(key) != 1:
             print("틀 파일에 %s 자리가 하나가 아니에요." % key)
