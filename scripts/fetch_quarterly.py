@@ -11,7 +11,7 @@
   계산값표시가 1이면 그 분기(대개 4분기)는 회사가 따로 적지 않아서 "연간 − 앞 세 분기"로 구한 값이에요.
   값이 null이면 공시 데이터에 없는 거예요. 지어내지 않아요.
 
-SEC는 접속하는 프로그램이 연락처를 밝히길 요구해요. 그래서 노몬 메일 주소를 적어요.
+SEC는 접속하는 프로그램이 연락처를 밝히길 요구해요. 연락처는 GitHub 비밀값 SEC_CONTACT 에 넣어 둬요.
 """
 import datetime
 import json
@@ -25,7 +25,9 @@ import urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "data", "companies.json")
 OUT = os.path.join(ROOT, "data", "quarterly.json")
-UA = {"User-Agent": "Gnomon team.gnomon.app@gmail.com", "Accept-Encoding": "identity"}
+# 연락처는 저장소에 적지 않고 GitHub 비밀값 SEC_CONTACT 에서 읽어요. 없으면 저장소 주소를 대신 적어요.
+CONTACT = os.environ.get("SEC_CONTACT", "").strip() or "+https://github.com/10junsuya/gnomon"
+UA = {"User-Agent": "Gnomon " + CONTACT, "Accept-Encoding": "identity"}
 PAUSE = 0.2  # SEC 한도는 1초에 10번. 넉넉히 1초에 5번만 요청해요.
 
 # 회사마다 같은 숫자를 다른 이름으로 적어요. 앞에 있는 이름부터 찾아요.
