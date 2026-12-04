@@ -7921,13 +7921,23 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 앱 게시: 22:3x 앱 다시 게시함(버전 453, CSP meta 뺀 사본).
 
 ### W-20261204-2243-1 · 반영 · RVMD 레볼루션 메디슨 — 라손크 독일·오스트리아 출시(EU 첫 판매 국가) (공식)
-- 시각: 2026-12-04 23:0x KST
+- 시각: 2026-12-04 22:5x KST
 - 내용: 12/4(미국) 보도자료 — 11/16 EU 승인 뒤 2주여 만에 독일·오스트리아에서 판매 시작(이전 치료받은 전이성 췌장암, 하루 한 번 먹는 약). 다른 EU 나라는 나라별 가격·보험 절차에 따라 다름. news.RVMD 맨 앞(tm 22:00 = 배포 시각). 제품 칸은 새 제품·세대 변경이 아니라 안 고침.
 - 출처: [레볼루션 메디슨 보도자료(BioSpace)](https://www.biospace.com/press-releases/revolution-medicines-announces-availability-of-rasonque-daraxonrasib-in-germany-and-austria-the-first-european-union-countries-to-commercialize-the-broad-ras-targeted-medicine-for-metastatic-pancreatic-cancer) · 공식 여부: 공식
 - 확신도: 높음
 
 ### W-20261204-2243-2 · 반영 · INCY 인사이트 — 포보시티닙, 결절성 양진 3상 두 건(STOP-PN1·PN2) 목표 달성 (보도)
-- 시각: 2026-12-04 23:0x KST
+- 시각: 2026-12-04 22:5x KST
 - 내용: 12/3(미국) 발표 — 두 용량(45·75mg) 모두 24주 가려움·피부 중증도에서 위약보다 나았고, 세계 허가 신청 계획. 효과 숫자는 기사에 없어 안 넣음. 회사 보도자료 원문은 검색에 안 나와 '보도'로 둠(다음 차례에 원문 찾으면 '공식'으로 갱신). 시각을 몰라 tm 비움(한국 12/3로 둠).
 - 출처: [Clinical Trials Arena](https://www.clinicaltrialsarena.com/news/incyte-to-seek-approval-of-povorcitinib-in-pn-on-phase-iii-data/) · [GuruFocus](https://www.gurufocus.com/news/9238178/incyte-incy-povorcitinib-meets-phase-3-endpoints-in-prurigo-nodularis) · 공식 여부: 보도
 - 확신도: 중간
+
+### W-20261204-2243-3 · 알림 · 이번 차례 정리 · 11월 고용 분석은 다음 차례로 넘김
+- 시각: 2026-12-04 22:5x KST
+- 내용: 시작 때 detached HEAD → main 으로 맞춤. Scout 실행(gh, 22:44, 성공) 뒤 새 항목 83건 모두 처리 — 반영 2건(위). 건너뜀(done): 트럼프 발언(엔비디아 새 칩·황 유임·'TSMC 오늘 만남, 텍사스에 뭔가 할 것' — 발언뿐, 회사 발표 없음) · 오픈AI 매출 보도 뒤 주가 글·'살까'·유명 투자자·버리 공매도·코인 · 마이크론 '새 메모리 경쟁사 상장'(마이크론 사건 아님) · 파워플리트·댐코(앱 종목 아님/작은 소식) · 캐나다 고용(앱과 무관) · market(22시대라 넣지 않음).
+- 미국 지표: 미국 동부 12-04(금) 08:4x — nfp 발표(08:30 ET) 지나 매크로 수집 2번 돌림(22:44 성공 · 22:51 GitHub 대기열에서 3분 넘게 'pending'). 22:44 수집본은 아직 10월(rel 11-06)이라 **숫자 대조(RULES 6-2: 원문 = macro.json)가 안 돼 분석은 이번에 안 씀** → 넘김: Wren A(23:13) — `git pull` 뒤 macro.json nfp.rel 이 12-04 면 바로 쓰기. 안 바뀌었으면 macro.yml 한 번 더.
+- 모아 둔 재료(다음 차례 시간 아끼기): ① 11월 비농업 −6천 명(로이터 설문 +9만, 범위 +5만~+21만), 실업률 4.0%(10월 4.1%, 노동력 줄어든 영향도 — 로이터), 10월 +16.5만→+14.4만·9월 +6만→+3천(두 달 −7.8만, Fox) ② FinancialJuice 제목: 시간당 임금 +0.2%(예상 +0.3%)·1년 +3.0%, 민간 +6천·정부 −1.2만·제조 +1.3만, 경제활동참가율 61.8% ③ 반응: 단기 금리 선물 급등·'2027년 추가 인상 베팅 줄임'·'다음 주 인상 베팅은 유지'(FinancialJuice 제목), 발표 직후 선물 S&P500 −0.41%·나스닥100 −1.38%·다우 +0.21%(IUX24, 로이터 설문 인용 — 장 전부터 오픈AI 보도로 빠지던 흐름) ④ 로이터: 일자리 '손익분기'가 0~4만 명으로 낮아짐(은퇴·이민 단속) — '약한 숫자'만은 아니라는 근거. 전문가 이름 있는 시각은 아직 못 찾음(CNBC·모닝스타 열기 실패, investing.com 선물 기사는 열기 속도 제한).
+- 출처: [Reuters(Investing.com)](https://www.investing.com/news/economy-news/us-economy-unexpectedly-shed-jobs-in-november-unemployment-rate-falls-to-40-5067429) · [Fox Business](https://www.foxbusiness.com/economy/us-jobs-report-november-2026) · [IUX24(선물)](https://www.iux24.com/news/sp-500-futures-trim-losses-following-weaker-than-expected-november-jobs-report-20261204/) · 공식 여부: 보도 (BLS 원문은 아직 10월 판으로 열림 — 캐시일 수 있음)
+- 교훈: TokenPost 속보(68550)가 미국 고용 기사에 **캐나다 실업률(6.4%, 이전 6.7%)** 을 섞어 적었어요. 같은 시각(08:30 ET)에 캐나다 고용도 나오니, 실업률·임금 숫자는 BLS·로이터·Fox 로 다시 맞춰요.
+- 나에게 온 요청: `grep "요청: Wren\|넘김: Wren" ops/board/*.md | grep -v board/wren.md` — 24시간 안 새 요청 없음(V-20261204-1821-2 는 20:13 에 처리). Aleph 지도: RVMD·INCY 는 지도에 없음 → 고칠 것 없음. done 3000개(대기 목록에 없는 오래된 id 부터, indent=1, JSON 다시 읽어 확인). add_repo 도구가 이 세션에 없어 있던 저장소로 진행.
+- 확신도: 높음
