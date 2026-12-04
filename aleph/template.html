@@ -35,6 +35,7 @@ a{color:inherit}
 .nav span.off{color:#70747B; cursor:default}
 .nav small{font-family:var(--mono); font-size:10px; color:#7D8188}
 .list{flex:1; overflow:auto; padding:0 8px 12px; min-height:0}
+.side:not(.searching) .list>*{display:none}
 .list a{display:flex; gap:8px; align-items:baseline; padding:5px 10px; border-radius:6px; text-decoration:none; color:var(--sidetx); white-space:nowrap; overflow:hidden}
 .list a:hover{background:var(--side2)}
 .list a.on{background:var(--side2); color:#fff}
@@ -146,6 +147,8 @@ table.q td:last-child,table.q th:last-child{padding-right:0}
   .side{position:static; height:auto}
   .list{display:none}
   .side.searching .list{display:block; max-height:50vh}
+  .grp,.nav span.off{display:none}
+  .side.searching .grp#list-h{display:block}
   .foot{display:none}
   main{padding:20px 18px 60px}
   .sec{grid-template-columns:1fr; gap:8px}
@@ -164,7 +167,7 @@ table.q td:last-child,table.q th:last-child{padding-right:0}
       <span class="off">산업 지도 <small>준비 중</small></span>
       <span class="off">Pro workspace <small>준비 중</small></span>
     </nav>
-    <div class="grp">회사 목록</div>
+    <div class="grp" id="list-h" hidden>찾은 회사</div>
     <div class="list" id="list"></div>
     <div class="foot">정보를 보여 주는 화면이에요. 사라거나 팔라는 뜻이 아니에요.<br><span id="asof"></span></div>
   </aside>
@@ -357,10 +360,16 @@ document.getElementById("main").addEventListener("keydown", (e) => {
 });
 document.getElementById("q").addEventListener("input", (e) => {
   document.getElementById("side").classList.toggle("searching", !!e.target.value);
+  document.getElementById("list-h").hidden = !e.target.value;
   drawList(e.target.value);
 });
+document.getElementById("q").addEventListener("keydown", (e) => {
+  if(e.key !== "Enter") return;
+  const a = document.querySelector("#list a");
+  if(a){ location.hash = a.getAttribute("href"); e.target.value = ""; document.getElementById("side").classList.remove("searching"); document.getElementById("list-h").hidden = true; }
+});
 document.getElementById("list").addEventListener("click", (e) => {
-  if(e.target.closest("a")){ const q = document.getElementById("q"); q.value = ""; document.getElementById("side").classList.remove("searching"); }
+  if(e.target.closest("a")){ const q = document.getElementById("q"); q.value = ""; document.getElementById("side").classList.remove("searching"); document.getElementById("list-h").hidden = true; }
 });
 window.addEventListener("hashchange", render);
 document.getElementById("n-co").textContent = TICKS.length;
