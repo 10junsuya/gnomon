@@ -1,7 +1,7 @@
 name: 분기 실적 받아오기 (SEC)
 
 # 회사별 분기 매출·영업이익·순이익을 미국 증권거래위원회(SEC) 공시 데이터에서 받아 data/quarterly.json 에 저장해요.
-# 앱 화면(index.html)은 건드리지 않아요. 키가 필요 없어요.
+# 앱 화면(index.html)은 건드리지 않아요. 키는 필요 없고, SEC가 요구하는 연락처만 비밀값 SEC_CONTACT 에서 읽어요.
 on:
   workflow_dispatch:
   schedule:
@@ -24,6 +24,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: python scripts/fetch_quarterly.py
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
       - name: 저장
         run: |
           git config user.name "github-actions[bot]"

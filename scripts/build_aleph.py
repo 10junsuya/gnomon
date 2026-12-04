@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+"""새 화면 미리 보기(aleph.html)를 만들어요.
+
+aleph/template.html 에 데이터를 넣어 파일 하나로 만들어요. 지금 앱(index.html)은 건드리지 않아요.
+- 회사 정보: data/companies.json
+- 분기 실적: data/quarterly.json
+- 제품 그림(ART)과 회사 한글 이름: index.html 에서 그대로 읽어 와요 (복사만 하고 고치지 않아요)
+- 산업 지도·관계 상세·계약 장부 화면 조각: aleph/parts/*.html
+
+쓰는 법: python3 scripts/build_aleph.py
+"""
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def read(*p):
+    with open(os.path.join(ROOT, *p), encoding="utf-8") as f:
+        return f.read()
+
+
+def js_object(src, start):
+    """src[start] 의 '{' 부터 짝이 맞는 '}' 까지 잘라요. 문자열 안의 괄호는 세지 않아요."""
+    depth, i, quote = 0, start, None
+    while i < len(src):
+        c = src[i]
+        if quote:
+            if c == "\\":
+                i += 1
+            elif c == quote:
+                quote = None
+        elif c in "\"'`":
+            quote = c
+        elif c == "{":
+            depth += 1
+        elif c == "}":
+            depth -= 1
+            if depth == 0:
+                return src[start:i + 1]
+        i += 1
+    raise ValueError("괄호 짝이 안 맞아요")
+
+
+def map_struct(frag):
+    """지형도 조각에서 묶음 > 세부 > 회사 구조를 읽어요 (기준을 바꿔 다시 그릴 때 써요)."""
+    out = []
+    for seg in frag.split('<b style="font-size: 17px')[1:]:
+        name = re.match(r'[^>]*>([^<]+)</b>', seg).group(1).strip()
+        seg = seg.split('<div style="position: absolute')[0]
+        stage = {"name": name, "subs": []}
+        for m in re.finditer(r'border-bottom: 1px solid #15171A">([^<]+)</span>|<span style="([^"]*white-space: nowrap)">([^<]+)', seg):
+            if m.group(1):
+                stage["subs"].append({"name": m.group(1).strip(), "cos": []})
+            elif stage["subs"] and not m.group(3).strip().startswith("["):
+                stage["subs"][-1]["cos"].append([m.group(3).strip(), 1 if "#A04A00" in m.group(2) else 0])
+        out.append(stage)
+    return out
+
+
+def embed(obj):
+    """<script type=application/json> 안에 넣어도 안전하게."""
+    return json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+
+def main():
+    app = read("index.html")
+    m = re.search(r"const ART\s*=\s*\{", app)
+    if not m:
+        print("index.html 에서 제품 그림(ART)을 못 찾았어요.")
+        return 1
+    art = js_object(app, m.end() - 1)
+    if "</script" in art.lower():
+        print("제품 그림 안에 </script 가 있어서 멈춰요.")
+        return 1
+
+    data = json.loads(read("data", "companies.json"))
+    tickers = set(data["co"])
+    # 한글 이름: index.html 의  NVDA:["엔비디아", 가격, 등락]  꼴에서 이름만
+    names = {}
+    for t, n in re.findall(r'(?<![A-Za-z0-9_"])([A-Z][A-Z0-9]{0,5}):\["([^"\\]{1,40})",', app):
+        if t in tickers:
+            names.setdefault(t, n)
+    slim = {k: data[k] for k in ("co", "products", "px", "chain", "news")}
+    quarterly = json.loads(read("data", "quarterly.json"))
+
+    html = read("aleph", "template.html")
+    parts = []
+    for key, name in (("__P_MAP__", "map"), ("__P_PROMAP__", "promap"), ("__P_REL__", "rel"), ("__P_LEDGER__", "ledger")):
+        frag = read("aleph", "parts", name + ".html")
+        if "<script" in frag.lower() or "</template" in frag.lower():
+            print("화면 조각 %s 에 넣으면 안 되는 태그가 있어요." % name)
+            return 1
+        # 글꼴은 앱과 같은 것 하나만 써요 (고정폭 글꼴·넓은 자간은 빼요)
+        frag = frag.replace("font-family: 'IBM Plex Mono', monospace", "font-family: inherit")
+        frag = frag.replace("font-family: 'IBM Plex Sans KR', system-ui, sans-serif", "font-family: inherit")
+        frag = re.sub(r"letter-spacing: 0\.0[4-8]em;?\s*", "", frag)
+        parts.append((key, frag))
+    struct = map_struct(read("aleph", "parts", "promap.html"))
+    parts.append(("__MAPDATA__", embed(struct)))
+    for key, val in [("__DATA__", embed(slim)), ("__QUARTERLY__", embed(quarterly)), ("__NAMES__", embed(names)), ("__ART__", art)] + parts:
+        if html.count(key) != 1:
+            print("틀 파일에 %s 자리가 하나가 아니에요." % key)
+            return 1
+        html = html.replace(key, val)
+    out = os.path.join(ROOT, "aleph.html")
+    with open(out, "w", encoding="utf-8") as f:
+        f.write(html)
+    print("aleph.html %.0f KB · 회사 %d곳 · 한글 이름 %d곳 · 실적 %d곳" % (
+        len(html.encode("utf-8")) / 1024, len(tickers), len(names), len(quarterly.get("co", {}))))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
