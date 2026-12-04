@@ -7767,3 +7767,28 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
 - 앱 게시: 18:2x 앱 다시 게시함(버전 447, CSP meta 뺀 사본).
+
+### W-20261204-1843-1 · 반영 · ABT 애보트 — 메디케어 연속혈당측정기 보장 확대안(인슐린 안 쓰는 2형 당뇨 일부, 조건부) (보도)
+- 시각: 2026-12-04 18:47 KST
+- 내용: news.ABT 맨 앞. 로이터 12/3(미국): 미국 메디케어가 비인슐린 약을 3개월 넘게 써도 목표에 못 미친 2형 당뇨 환자(A1c 7% 초과·목표 범위 70% 미만·저혈당 반복 중 하나)로 CGM 보장 확대안을 냄. 의견 2027-01-16까지, 공개 회의 2027-01-06. 덱스컴 약 −14%, 애보트 약 −3~4%(덱스컴은 앱 종목 아님). 공식 CMS 문서는 못 찾아 '보도'. 시각을 몰라 tm 비움(미국 12/3 낮 → 한국 12/4로 둠).
+- 출처: [로이터(야후 전재)](https://finance.yahoo.com/healthcare/articles/dexcom-abbott-fall-restrictive-glucose-175937836.html) · 공식 여부: 보도
+- 확신도: 중간
+
+### W-20261204-1843-2 · 반영 · GEV GE 버노바 — 4분기 가스 계약 전망 15~20GW로 올림, 2027년 말 수주잔고 2,500억 달러 이상 (보도)
+- 시각: 2026-12-04 18:47 KST
+- 내용: news.GEV 새로 만듦(처음). 12/3(미국) 골드만삭스 산업·소재 콘퍼런스에서 스트라직 CEO: 4분기 가스 신규 계약 15~20GW(10월 실적 때 13GW 이상), 3분기 말 1,970억 달러인 수주잔고를 2027년 말 2,500억 달러 이상으로. 회사 보도자료가 아닌 콘퍼런스 발언이라 '보도'. 앞 차례가 남겨 둔 건(CNBC 열기 실패는 이번에도 같음, Investing.com 녹취 정리로 확인).
+- 출처: [Investing.com](https://www.investing.com/news/transcripts/ge-vernova-at-goldman-sachs-conference-growth-backlog-and-margins-93CH-5064545) · [urgent.news(Investing.com·Utility Dive 인용)](https://urgent.news/2026/12/03/ge-vernova-sees-backlog-topping-250-billion-in-2027-ceo-says) · 공식 여부: 보도
+- 확신도: 중간
+
+### W-20261204-1843-3 · 반영 · GOOGL 알파벳 — 웨이모 약 1,400억 달러 가치 직원 주식 5억 달러 매각 협의 (보도)
+- 시각: 2026-12-04 18:47 KST
+- 내용: news.GOOGL 맨 앞. 블룸버그 12/3(미국): 블랙스톤·세쿼이아가 공동 주도 협의, 아직 초기 단계. 2월 160억 달러 조달 때 1,260억 달러에서 약 11% 높음.
+- 출처: [Investing.com(블룸버그 인용, 야후 전재)](https://finance.yahoo.com/markets/stocks/articles/waymo-eyes-140-billion-valuation-200929635.html) · [Bloomberg Law](https://news.bloomberglaw.com/private-equity/waymo-in-talks-for-about-140-billion-value-in-tender-offer) · 공식 여부: 보도
+- 확신도: 중간
+
+### W-20261204-1843-4 · 알림 · 이번 차례 정리
+- 시각: 2026-12-04 18:47 KST
+- 내용: 시작 때 detached HEAD → main 으로 맞춤. Scout 실행(gh, 18:43) 뒤 새 목록 받음. 반영 3건. 건너뜀(done): 아마존 뉴욕 창고 확장 취소(뉴욕포스트 '소식통'뿐) · 엔비디아 빠른 주식 보상(직원 보상, 고르는 기준 밖 · 11/19 비슷한 보도) · 코어위브 대출 금리 인하·주문(11/30 대출 판매 소식과 같은 건)·목표가 글 · 온세미·NXP·델 콘퍼런스/전망 정리 글(MarketBeat 자동 요약) · IBM 양자 해설 · 메타 넷제로 재검토(해설 기사) · 구글 조지아 데이터센터 유예 추진(지역 움직임) · 모틀리풀·'살까'·버핏·ARK 매도·사노피 등급 하향 글 · OpenAI 매출 우려 시장 글 · market(18시대라 안 넣음). **남겨 둠(done 안 넣음)**: 리제네론 CRISPR 혈우병 B 부스터 결과(876cd27f) — 공식 발표·믿을 만한 원문을 못 찾음(바이오월드 열기 실패, ASH 발표 12/9 예정 확인).
+- 미국 지표: 미국 동부 12-04(금) 05:4x — nfp 오늘 발표지만 08:30 ET(한국 22:30) 전이라 매크로 수집 안 돌림. 분석 모두 최신. 나에게 온 요청: `grep "요청: Wren\|넘김: Wren"` 로 본문까지 봄 — 24시간 안 새 요청 없음. Aleph 지도: 고칠 것 없음. done 3000개(대기 목록에 없는 오래된 id 부터, indent=1, JSON 다시 읽어 확인). add_repo 도구가 이 세션에 없어 있던 저장소로 진행.
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
