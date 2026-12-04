@@ -1,11 +1,11 @@
 {
-"updated_kst": "2026-12-05 08:40",
-"rot": 60,
+"updated_kst": "2026-12-05 08:43",
+"rot": 120,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
 "GlobeNewswire": "실패 HTTPError",
-"PR Newswire": "0건",
+"PR Newswire": "1건",
 "Business Wire": "0건",
 "CNBC": "63건",
 "Bloomberg": "40건",
@@ -16,6 +16,17 @@
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "fa7c974b6fd0",
+"t": "SMR",
+"title": "Pomerantz Law Firm Announces the Filing of a Class Action Against NuScale Power Corporation and Certain Officers - SMR",
+"url": "https://www.prnewswire.com/news-releases/pomerantz-law-firm-announces-the-filing-of-a-class-action-against-nuscale-power-corporation-and-certain-officers--smr-302956545.html",
+"pub": "2026-12-04T23:39:00+00:00",
+"src": "PR Newswire",
+"kind": "news",
+"orig": true,
+"seen": "2026-12-04T23:43:59+00:00"
+},
 {
 "id": "6f2d8d5eb7e7",
 "t": "NVDA",
@@ -65,6 +76,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-04T23:40:33+00:00"
+},
+{
+"id": "b046aeb432f7",
+"t": "CRM",
+"title": "Stock Market Today, Dec. 4: UiPath Falls After Fourth-Quarter Revenue Guidance Misses Expectations",
+"url": "https://www.fool.com/coverage/stock-market-today/2026/12/04/stock-market-today-dec-4-uipath-falls-after-fourth-quarter-revenue-guidance-misses-expectations/",
+"pub": "2026-12-04T23:10:03+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T23:43:59+00:00"
 },
 {
 "id": "dd51b0cd624f",
@@ -707,6 +728,16 @@
 "seen": "2026-12-04T22:13:55+00:00"
 },
 {
+"id": "4c17ca945b71",
+"t": "ABT",
+"title": "Why the Market Dipped But Abbott (ABT) Gained Today",
+"url": "https://finance.yahoo.com/markets/stocks/articles/why-market-dipped-abbott-abt-215001469.html",
+"pub": "2026-12-04T21:50:01+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T23:43:59+00:00"
+},
+{
 "id": "9c515ed3c403",
 "t": "MRNA",
 "title": "Cathie Wood's ARKG Swing Trade Shows The Dangers Of Waiting",
@@ -785,6 +816,26 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-04T23:13:59+00:00"
+},
+{
+"id": "19907a29aecc",
+"t": "CLS",
+"title": "Why Celestica (CLS) Dipped More Than Broader Market Today",
+"url": "https://finance.yahoo.com/markets/stocks/articles/why-celestica-cls-dipped-more-214503355.html",
+"pub": "2026-12-04T21:45:03+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T23:43:59+00:00"
+},
+{
+"id": "da90c599c9be",
+"t": "GS",
+"title": "Goldman Sachs (GS) Declines More Than Market: Some Information for Investors",
+"url": "https://finance.yahoo.com/markets/stocks/articles/goldman-sachs-gs-declines-more-214503879.html",
+"pub": "2026-12-04T21:45:03+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T23:43:59+00:00"
 },
 {
 "id": "44f5a13edcd2",
@@ -4573,6 +4624,16 @@
 "seen": "2026-12-04T17:43:58+00:00"
 },
 {
+"id": "cc079dac4d2d",
+"t": "CRWV",
+"title": "CoreWeave Shows Markets Open for Chip Debt Deals, If Not Itself",
+"url": "https://finance.yahoo.com/markets/stocks/articles/coreweave-shows-markets-open-chip-163401708.html",
+"pub": "2026-12-04T16:34:01+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-04T23:43:59+00:00"
+},
+{
 "id": "f544ab005de5",
 "t": "ORCL",
 "title": "Salesforce Beat Earnings but Is Down 10% and Nearly 28% This Year. Where Does the Stock Go From Here?",
@@ -7965,64 +8026,14 @@
 "seen": "2026-12-04T14:25:47+00:00"
 },
 {
-"id": "860e462c3d57",
-"t": "AMZN",
-"title": "Uber Stock Is Down 20% in 2026 Despite 20% Bookings Growth. Is the Robotaxi Fear Overdone?",
-"url": "https://www.tikr.com/blog/uber-stock-is-down-20-in-2026-despite-20-bookings-growth-is-the-robotaxi-fear-overdone",
-"pub": "2026-12-04T14:16:46+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-04T16:40:06+00:00"
-},
-{
-"id": "e6406971ab8e",
-"t": "BRKB",
-"title": "5 ways to invest like Warren Buffett",
-"url": "https://moneyweek.com/9032/learning-from-warren-buffett",
-"pub": "2026-12-04T14:16:05+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-04T16:44:30+00:00"
-},
-{
-"id": "7c0cdf325435",
-"t": "GOOGL",
-"title": "Stock Market Today: OpenAI’s Big Whiff Rattles Tech Stocks",
-"url": "https://247wallst.com/investing/2026/12/04/stock-market-today-openais-big-whiff-rattles-tech-stocks/",
-"pub": "2026-12-04T14:15:46+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-04T14:25:47+00:00"
-},
-{
-"id": "fb47467fea94",
-"t": "GOOGL",
-"title": "2 AI Infrastructure Stocks That Could Help Make You a Fortune",
-"url": "https://www.fool.com/investing/2026/12/04/2-ai-infrastructure-stocks-that-could-help-make-you-a-fortune/",
-"pub": "2026-12-04T14:15:02+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-04T14:25:47+00:00"
-},
-{
-"id": "d7a2bdb6318f",
-"t": "AVGO",
-"title": "Trump Heads to TSMC’s Arizona Plant Today. Taiwan Semiconductor Slides 3% as a Report on OpenAI’s Revenue Rattles Chip Stocks",
-"url": "https://247wallst.com/investing/2026/12/04/trump-heads-to-tsmcs-arizona-plant-today-taiwan-semiconductor-slides-3-as-a-report-on-openais-revenue-rattles-chip-stocks/",
-"pub": "2026-12-04T14:13:58+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-04T14:25:47+00:00"
-},
-{
-"id": "70d67167501c",
-"t": "VZ",
-"title": "Wells Fargo Cuts T-Mobile Stock to Underweight, Calling Starlink a “Negative Catalyst”",
-"url": "https://247wallst.com/investing/2026/12/04/wells-fargo-cuts-t-mobile-stock-to-underweight-calling-starlink-a-negative-catalyst/",
-"pub": "2026-12-04T14:13:30+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-04T14:25:47+00:00"
+"id": "a07d8b359b0b",
+"t": "",
+"title": "Trump on F-16: Uncertain if Hit or Technical Issue with Aircraft",
+"url": "https://www.financialjuice.com/News/9880979/Trump-on-F-16-Uncertain-if-Hit-or-Technical-Issue-with-Aircraft.aspx?xy=rss",
+"pub": "2026-12-04T23:41:23+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-04T23:43:59+00:00"
 },
 {
 "id": "01042676403c",
@@ -8615,6 +8626,16 @@
 "seen": "2026-12-04T21:45:33+00:00"
 },
 {
+"id": "1a6696cfba77",
+"t": "",
+"title": "Timken Co (TKR.P) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9WOUd4eElLN1Myb1UtbVNHTTBKZ29fMmM4SkIyemc4U3AtLVlTUXMxU2Z3UUo2OEhNemhTSU5pVWVPSXlkWnlaTGF5SFhVWWZJcUxNX2t1ZDRVMVZnXzNkeWRseFdvNzUxcE55Rg?oc=5",
+"pub": "2026-12-04T21:19:46+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T23:43:59+00:00"
+},
+{
 "id": "eeee77a0f58a",
 "t": "",
 "title": "CHF CFTC Positions Week of December 1st - FJElite",
@@ -8775,6 +8796,16 @@
 "seen": "2026-12-04T21:14:12+00:00"
 },
 {
+"id": "5fbba23f7ebd",
+"t": "",
+"title": "SANUWAVE Health Inc (SNWV.OQ) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9qYjB2bkxHbFhuZEhRRHVLeF9teDd6bmQ1clF3T1lpUlRSc2Z0bTc2b0R4WmZMWWZjUW5HOWVBd1RCOUN1OWVXMVRudTdVN3BCYTU4SE9lRHRMSHdXbDV0TWc0UmpVbERESGtRbQ?oc=5",
+"pub": "2026-12-04T21:09:16+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T23:43:59+00:00"
+},
+{
 "id": "8d2e0402571e",
 "t": "",
 "title": "Copper CFTC Positions Week of December 1st - FJElite",
@@ -8925,6 +8956,16 @@
 "seen": "2026-12-04T23:40:33+00:00"
 },
 {
+"id": "c01a92864bb9",
+"t": "",
+"title": "O9168O.T - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNUmpMd3NRNHFlNzFNUGFMMEp5X2NYTlBRZTc1dzhsR2Uza2R4bkQ0dkZrMm4yQTRTMHlGTG80SnNtWU9OQURmS3BpVEtraHFzMFU3dmJwLVM3NW5JRTJ5WDA2X1Q3eTd5MEtRTDlMTkJ3bUpaU0JsUndjeU5vTVpTZEpfT2JqWldoOFE?oc=5",
+"pub": "2026-12-04T20:47:59+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T23:43:59+00:00"
+},
+{
 "id": "1b49dae54ced",
 "t": "",
 "title": "National Economic Council's Hassett ends remarks on Fox News",
@@ -8983,6 +9024,16 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-12-04T20:44:01+00:00"
+},
+{
+"id": "5a8839ef4642",
+"t": "",
+"title": "Bank Ozk (OZK.O) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFAwMl9JSmlsVVVMMXNydTNEQnp5ajFwam92UVBMd1pLUHFMR0U2UEw3bGJWRWJFQ09IaXNjc3NCN3BmekZ2cU54VS1lUGlsNEdnR3VoMXBPbzRvZ1dLTzRHRkpKWmRXbkttbjVWNg?oc=5",
+"pub": "2026-12-04T20:39:04+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T23:43:59+00:00"
 },
 {
 "id": "77c8962055db",
@@ -9185,6 +9236,16 @@
 "seen": "2026-12-04T20:14:02+00:00"
 },
 {
+"id": "82704d0ebbcf",
+"t": "",
+"title": "Amaero Inc. (3DA.AX) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5McFlBUjN3MGUwLVNfNWNwYnJsWUxHdXZ0N3NCeUZ6ZVVjaHhRSXVxQmh2QWtjdWRybXRyU0dXQ1hVd3AyQlJKQWdxZDhoLWhpeTZSdVlFUGJIYkpuYkgyb01SV0RKN0I4cEtLV21R?oc=5",
+"pub": "2026-12-04T20:10:47+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T23:43:59+00:00"
+},
+{
 "id": "10fdeacc91ad",
 "t": "",
 "title": "EGCO_f.BK - Reuters",
@@ -9273,6 +9334,16 @@
 "src": "Fox Business",
 "kind": "market",
 "seen": "2026-12-04T19:55:44+00:00"
+},
+{
+"id": "64157cfaef3e",
+"t": "",
+"title": "KN.MW - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE41dnFPd1MzTi1rMzNRckZpdzhjZGZFLVRJUWZHTXh5UUphN0MzRllNaWppc3VyYnRuSnZmVjlMYmEweWlaR2FfT29iUTh0TUhBeXY5MzRPSkw2TDd5bWNNQ2wxSzVweUZ2YWpqSEx6ZXJMMzlycmNF?oc=5",
+"pub": "2026-12-04T19:48:21+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T23:43:59+00:00"
 },
 {
 "id": "9d542e112e4f",
@@ -9505,6 +9576,16 @@
 "seen": "2026-12-04T23:13:59+00:00"
 },
 {
+"id": "415a3cd1e562",
+"t": "",
+"title": "MYSy.DE%5ED08 - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5fYmVnSDdtVkRIMEVaNXdualVlUFRqSjUySHg5WDFRaVFFVjFaZEw2MWxidjNQMGxwT0pqU0JscF95N2ZPaGdNeldxRk9IcF9EdUM3b1VNZGJhTHdyMDJoMnpRUUp6SGg1MlpDazBxcjRMdw?oc=5",
+"pub": "2026-12-04T19:36:18+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T23:43:59+00:00"
+},
+{
 "id": "81000e5563eb",
 "t": "",
 "title": "NYMEX Nat Gas Jan. futures settle at $3.5840/MMBTU",
@@ -9665,6 +9746,16 @@
 "seen": "2026-12-04T22:44:18+00:00"
 },
 {
+"id": "eb7b8798eb92",
+"t": "",
+"title": "9165.JNF - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5vNHVaUm1sRkh6Qkd6MUpuUU1tYWlUT2UyOTdvdG5JVTFoVXdfZnZITEtSejJVSUtIelBSeDFPZUQxUWFjTU9CRnh3OHBWRktxd1h5ZkVJMDc4aGstWjJLUzkyN2pHU3RlS282OUdlMGFWVkRKMGdjQzkzVzBDUQ?oc=5",
+"pub": "2026-12-04T19:13:35+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T23:43:59+00:00"
+},
+{
 "id": "2058c6b6f981",
 "t": "",
 "title": "RLJ Lodging Trust (RLJ.N) | Stock Price & Latest News - Reuters",
@@ -9725,6 +9816,16 @@
 "seen": "2026-12-04T22:44:18+00:00"
 },
 {
+"id": "538f3f4469ac",
+"t": "",
+"title": "Amper SA (APE.MC) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE8welhPRWRHUHNtQklMT2w0c1g4MDV2RDJQSlFJQjR1SXlxMlFOdGpaN092Ni1lT3ZXVGd6eUFVRnNLeC01TkVXNUF5VUJ4bHFZdW5WT2R5QjB3YnlxeDEtd2dxRUZWU3VsQ1VJ?oc=5",
+"pub": "2026-12-04T19:08:24+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T23:43:59+00:00"
+},
+{
 "id": "ec28337d0dd9",
 "t": "",
 "title": "Brokerage Promising Access to Hot IPO Shares Was a $4 Billion Fraud, SEC Says",
@@ -9783,6 +9884,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-12-04T21:45:33+00:00"
+},
+{
+"id": "4d2f1f7db524",
+"t": "",
+"title": "ACME.KL - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNakdXSDJQWjItTXd6dmZVenl2QVY2bm95SVY2Z2JLWG9nRkxQSWMzcnlzZkFpWll0WUJJVnhBSTJOQmJhZjRzTUtpeENzRGFxUTJwWEpWTWNCM0VZNTlhNVJQYl8yZkp0cEhtUUxFbVVmcEgzSFVTY3FMS25wUkxPd21FeHFpQQ?oc=5",
+"pub": "2026-12-04T18:57:09+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T23:43:59+00:00"
 },
 {
 "id": "ee9c8f016c5c",
@@ -10173,6 +10284,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-12-04T23:40:33+00:00"
+},
+{
+"id": "5e064528452d",
+"t": "",
+"title": "Garofalo Health Care S.p.A. (GHCG.D) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBaZ1JnM0RTUFU0Z0pKU05mNkpHQnNZaTYxNmZyOUlBQWEzSTRTSGlsbG1TN3ZVS1hERHluQU8wSGM3cE1vSGh0LVVFUHlZV3l3R3M2MVhaUE1DNXhyMFY4WngzalJPcTNPcDJweHlB?oc=5",
+"pub": "2026-12-04T18:39:51+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T23:43:59+00:00"
 },
 {
 "id": "3adf25c90370",
@@ -10665,6 +10786,26 @@
 "seen": "2026-12-04T18:14:09+00:00"
 },
 {
+"id": "47a9baa1ffa4",
+"t": "",
+"title": "Smurfit WestRock PLC (SW.N) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5zYTcyaHpDVmtmZ2dyazBOdnF1OTNfSElENV9EdWNuTUxscDNWR19kZXNOcUpLVExwbS1XQm1rNEgtcWg3UE5hNGQxVlNTZ2dwX2E5YnZtaC1SWnNuZXdZeEwxaW1UTVd2NWpr?oc=5",
+"pub": "2026-12-04T17:44:20+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T23:43:59+00:00"
+},
+{
+"id": "e4455411430f",
+"t": "",
+"title": "ACELt0.NSf - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPOGhLMjBrQzJrSWhxY0U2emJTSDhvVUR0VVdRRVVRNTljcUdRSWlKNmZtMG9NeXRJUUExSF81b2t6UUdQcFA1UE9jOThmX0J2ZzBCRjJvdVRhVG9ucU5qSzdXcnl2OUV2YWdvUU1pa2ZQMktzdzBNTmYwaGUxU0NqckJObzlmU083?oc=5",
+"pub": "2026-12-04T17:43:30+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T23:43:59+00:00"
+},
+{
 "id": "d3d6c3f9a91a",
 "t": "",
 "title": "BEJZF.PK%5EH09 - | Stock Price & Latest News - Reuters",
@@ -10725,6 +10866,26 @@
 "seen": "2026-12-04T20:52:54+00:00"
 },
 {
+"id": "c4b482590ad0",
+"t": "",
+"title": "950130s.kq - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBxRkdjMTRLUFNJSnZJT2V0c3FMTEN3U1BGcU4wamtvQ19sU3RUTWhiTlAzeGpXWlh1b3U3eUxwQ3VmWUNjU3d6a0dlR2I5OHgzemZjTEhzeGE0dFpucUp5ZmdiME1nNkZyeE4wWjhTMFhMNFYyM0IzMEJrOTNDQQ?oc=5",
+"pub": "2026-12-04T17:39:40+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T23:43:59+00:00"
+},
+{
+"id": "0fb2f3ef5ab8",
+"t": "",
+"title": "Port of Tauranga Ltd (PTAUF.PK) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9BTXJjQm1nSHplSXJ4VnFTNUJJdWFHdk4ySkdEM3lvTjhIWUNHT3FRTm1PV0JoeTVXZVJVTXlxel9PbEgwWWV5UTNxVmVOWnZ2d0s4ek91ZkJXY3dfeW5lXzZFMEF5ZmcwdVI2czIzZkQ?oc=5",
+"pub": "2026-12-04T17:39:07+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T23:43:59+00:00"
+},
+{
 "id": "26518410ddfa",
 "t": "",
 "title": "Albemarle Corp (ALB.Z) | Stock Price & Latest News - Reuters",
@@ -10765,6 +10926,16 @@
 "seen": "2026-12-04T21:45:33+00:00"
 },
 {
+"id": "9e2219d1e9c9",
+"t": "",
+"title": "CMTL.D - Reuters",
+"url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQTHEyRGhqeWZQcVpYNXFGUG9mLW1HZTl2dHZHX2x1Ml82Um51Z2U5amc0RmZnOUpzNW9PVVY5QUlTZm1raDR6Tk15TU9FS3J1dG5NeDlwS182VENBcHN3SjFfT3hrT213dV9FdVZBdlFHUmhnZWFCRmplcGRqR1Z3NFBpYTF3Zw?oc=5",
+"pub": "2026-12-04T17:37:29+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T23:43:59+00:00"
+},
+{
 "id": "3c69aae0406c",
 "t": "",
 "title": "ATOM.DY - Reuters",
@@ -10773,6 +10944,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-12-04T23:40:33+00:00"
+},
+{
+"id": "37bca7bbb01f",
+"t": "",
+"title": "RMIX.O - Reuters",
+"url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOUTNhMHRWZTNhSWVBWVFTTzhJTVVGQld1ZjNNcE0yZ196R2I0Y3Zidi1CVl9HNWNWNFNMQi1pcU94VGY4Zm5OeVFsWGlEN3dneFhlOG1SREM3WUp0RDhTdjFhcjUxUnp4YkxyRlB5VWZJUzRSVmFDTGU3MGxRbmNpYU9sS29XS0k?oc=5",
+"pub": "2026-12-04T17:35:28+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-04T23:43:59+00:00"
 },
 {
 "id": "f7645565470a",
@@ -10843,186 +11024,6 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-12-04T20:52:54+00:00"
-},
-{
-"id": "cefdbdb8c8d5",
-"t": "",
-"title": "First American Financial Corp (FAF) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1QRklaQm1jaVVHR011aUVxeGZFb0lxalZ1UFlDVC1DYWN6UzJQZjVfM0NHb09la0tUNWtrSFN4Nm9hRS1TN1c0Rk41djZIdGlzNVloNkVRaldkWDdYSGlDNGtYVjdXOFU?oc=5",
-"pub": "2026-12-04T17:13:50+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T23:40:33+00:00"
-},
-{
-"id": "b7b1ca62ba4c",
-"t": "",
-"title": "AKRBF.PK - Reuters",
-"url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFAySUVEWm5oY3ltYjVaY2lZOTFhOERfOE5zRlR2MkZRWm01R2FsbVlYR2ROVzNTc21fY3F1LVlOU24xMEJrN2s0U0YyQ2Znb1hySWN1cWxZbUtnRFllRUJSbWV0UTkzNk1tcmk5c0QwWkE?oc=5",
-"pub": "2026-12-04T17:12:55+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T23:40:33+00:00"
-},
-{
-"id": "44d836823d83",
-"t": "",
-"title": "Richardson Electronics Ltd (RELL.OQ) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5Wa3dyVVZxSDlxR3dlYXpWaGJyblVqZUQyamlGOVVaQ2xnZWRXUG9sYnZxTUFsWnVzcEx4Sm5uY192YUV3Qzl6WHNGb0Q3NzdWWHVuYVJuRGZXRkhLb2w2WjVPZEIxQmpfanlTT05MSQ?oc=5",
-"pub": "2026-12-04T17:12:28+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T20:52:54+00:00"
-},
-{
-"id": "a38a327ed77e",
-"t": "",
-"title": "SLVRau.NS%5EI20 - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5FVFZuZnROaU4teTllUzBXdzlXNHVENk9QM0Y1bzFyYXlwZ2RZdl9lWERXMzItX3E5X2pqVkloUEFRUE5BWHdZNktGUzlaRklBNWVrVzNZbWJaOF9DVTlCUXlWb1JWd2wzRExrSVpQaURvZEd5?oc=5",
-"pub": "2026-12-04T17:12:27+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T22:44:18+00:00"
-},
-{
-"id": "dcc4e5340059",
-"t": "",
-"title": "7C Solarparken AG (HRPKk.MU) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE95b2hiNlZRS3p1VEp1NVVOaXc3TE1kYnJtNW5aZjFaUHdUenRWR3NZUm5wTkdfMFBQMDBqQlNmdU5saWpOaHhFZDFwcXc2d2VUU0I0YlRONEVXT1NuaGdDbmVsZFRpQi1wdFZHRjln?oc=5",
-"pub": "2026-12-04T17:11:52+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T23:40:33+00:00"
-},
-{
-"id": "215bc8417480",
-"t": "",
-"title": "ALDta.AX - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPOGd1MW9UVW1tU3U1cWFvMU1FS1drei1nMHB2YXRtSmNLb3RPSEY5UUY3WWlVdHlqY0N2QnhsaExnbW1QRFRVeUJiQlh6a3pxRkQ4X1lNclFVREhMcU94T1dvUy1WSTdmSFQxLUx3ZlBJci1lZk1YT3dtdkpVSlctU0wtaThwUQ?oc=5",
-"pub": "2026-12-04T17:11:22+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T23:13:59+00:00"
-},
-{
-"id": "6ec9ba4b266b",
-"t": "",
-"title": "Gemini: We're confident that elliptic curve cryptography is not broken - Website.",
-"url": "https://www.financialjuice.com/News/9880526/Gemini-Were-confident-that-elliptic-curve-cryptography-is-not-broken---Website.aspx?xy=rss",
-"pub": "2026-12-04T17:11:17+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-04T17:13:58+00:00"
-},
-{
-"id": "138d3ce64bb1",
-"t": "",
-"title": "3224.JSFx - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBKMTZhZ21fTl9pS1Z6cWtVUE5KVlRLWjZMWEtFTTdJbXFsY3BPcXg4WU1nMmYzWUk4OC1ZWUptaUhLNDJlb2VPM0lEald1eWh6bjJseC1pSmI0VEwtQWJaX1B2dnhDNjhGaUd3Yzd6STJHUQ?oc=5",
-"pub": "2026-12-04T17:10:30+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T22:44:18+00:00"
-},
-{
-"id": "215c35a56c39",
-"t": "",
-"title": "Columbus A/S (COLUM.CO) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5UU0FTZGx0RWE4a2pyVWFWZXE0YjJlT3hzSjFqU0dxMjdrc25aMmJHV0pXUU1Ddjc1cDVINmFKZUdEcjJ3Tm9tMThjVkpjTkthMmg3cXdQZnFrRDYxLWtybFNpODN0MldMTDRjQ210QVo?oc=5",
-"pub": "2026-12-04T17:10:01+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T22:44:18+00:00"
-},
-{
-"id": "596002d05dc1",
-"t": "",
-"title": "Viridian Therapeutics, Inc. (VRDN.OQ) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBmUENkVWtzcWV2YXJtaE1rRlRqekx2d3NYVE1KTmMydGZOWjBTNnh2VnExUmE0eGRzeHVsMnFRaDlHZzlLU0prLU5vXzNRazVGcDgydkNteGRZOTZ6aTRfU19TSVkyT215MEhuZU8yUQ?oc=5",
-"pub": "2026-12-04T17:09:09+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T22:44:18+00:00"
-},
-{
-"id": "7779f14125fe",
-"t": "",
-"title": "IDEX Metals Corp (IDXMF.PK) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9VOGhCQ3h1TU1CTWR5aDE5T2xwbXFrSEFqN2w5cml6YW1ubHU5ZU9SV2ZBZU15OGh0M05UcGZ1RTMzN2IwWTU1MDRIeE9FVEE3ZVBuNmZTYmRTR2NGLVdrOGNlSFNHbVNVTktmcEpB?oc=5",
-"pub": "2026-12-04T17:07:54+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T23:13:59+00:00"
-},
-{
-"id": "b5ca24aeb865",
-"t": "",
-"title": "Russia: Received no European proposals on Ukraine - TASS",
-"url": "https://www.financialjuice.com/News/9880525/Russia-Received-no-European-proposals-on-Ukraine---TASS.aspx?xy=rss",
-"pub": "2026-12-04T17:04:45+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-04T17:13:58+00:00"
-},
-{
-"id": "5daf573ab556",
-"t": "",
-"title": "Bitcoin Continues Slide on Mounting Encryption-Security Concerns",
-"url": "https://www.wsj.com/finance/currencies/bitcoin-falls-on-mounting-encryption-security-concerns-cdb50de3",
-"pub": "2026-12-04T17:03:00+00:00",
-"src": "WSJ",
-"kind": "market",
-"seen": "2026-12-04T17:13:58+00:00"
-},
-{
-"id": "50721df7f792",
-"t": "",
-"title": "Russia sees no European readiness on security talks - TASS",
-"url": "https://www.financialjuice.com/News/9880518/Russia-sees-no-European-readiness-on-security-talks---TASS.aspx?xy=rss",
-"pub": "2026-12-04T17:02:03+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-04T17:13:58+00:00"
-},
-{
-"id": "9c97c4d7bf84",
-"t": "",
-"title": "NYSE and Nasdaq Are About to Open Overnight. It’s Only the Beginning.",
-"url": "https://www.wsj.com/finance/investing/nyse-and-nasdaq-are-about-to-open-overnight-its-only-the-beginning-f739d8e1",
-"pub": "2026-12-04T17:02:00+00:00",
-"src": "WSJ",
-"kind": "market",
-"seen": "2026-12-04T17:13:58+00:00"
-},
-{
-"id": "f52b96d7893d",
-"t": "",
-"title": "How One Walmart Executive Changed Card Fees Everywhere",
-"url": "https://www.wsj.com/business/walmart-mike-cook-credit-card-fees-visa-mastercard-fedffb2c",
-"pub": "2026-12-04T17:01:00+00:00",
-"src": "WSJ",
-"kind": "market",
-"seen": "2026-12-04T17:13:58+00:00"
-},
-{
-"id": "f08705194f1c",
-"t": "",
-"title": "Germany's Military Chief describes Russian missile incursions into Poland as an 'attack'.",
-"url": "https://www.financialjuice.com/News/9880515/Germanys-Military-Chief-describes-Russian-missile-incursions-into-Poland-as-an-attack.aspx?xy=rss",
-"pub": "2026-12-04T16:58:31+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-04T17:13:58+00:00"
-},
-{
-"id": "9acb0e25cf9e",
-"t": "",
-"title": "China attempted to shoot down missile launched from Earth with weapon fired from orbiting satellite in first known test of its kind - Sources",
-"url": "https://www.financialjuice.com/News/9880514/China-attempted-to-shoot-down-missile-launched-from-Earth-with-weapon-fired-from-orbiting-satellite-in-first-known-test-of-its-kind---Sources-.aspx?xy=rss",
-"pub": "2026-12-04T16:51:51+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-04T17:13:58+00:00"
 }
 ]
 }
