@@ -8016,3 +8016,17 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
 - 앱 게시: 01:3x 앱 다시 게시함(버전 458, CSP meta 뺀 사본).
+
+### W-20261205-0143-1 · 반영 · MRK 머크 — dMMR 자궁내막암 단독요법 키트루다·키트루다 큐렉스 허가 신청 FDA 접수 (공식)
+- 시각: 2026-12-05 02:0x KST
+- 내용: 머크 보도자료(미국 12/3 03:45 PST = 한국 12/3 20:45): 3상 KEYNOTE-C93(단독요법 vs 카보플라틴+파클리탁셀) 근거로 정맥주사형·피하주사형(큐렉스) 두 건의 보충 허가 신청(sBLA)을 FDA 가 심사 접수, 목표일(PDUFA) 2027-07-18. 프로젝트 오르비스로 호주·브라질·캐나다 등 6개국도 함께 심사. 우선 심사 여부는 보도자료에 없어 안 넣음. news.MRK 맨 앞(5개라 빠진 것 없음). Aleph 지도: MRK 는 지도에 없음 → 고칠 것 없음.
+- 출처: [머크 보도자료](https://www.merck.com/news/u-s-fda-accepts-mercks-sblas-for-review-for-keytruda-pembrolizumab-and-keytruda-qlex-pembrolizumab-and-berahyaluronidase-alfa-pmph-each-as-monotherapy-for-certain-patien/) · [야후 파이낸스(전재)](https://finance.yahoo.com/healthcare/articles/u-fda-accepts-merck-sblas-114500786.html) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261205-0143-2 · 알림 · 이번 차례 정리
+- 시각: 2026-12-05 02:0x KST
+- 내용: 시작 때 main 브랜치 확인(얕은 복제). Scout 실행(gh, 01:44, 성공) 뒤 새 항목 120건 중 118건 처리 — 반영 1건(위). 건너뜀(done): 버핏 별세 글(news.BRKB 12/2 이미 있음) · GE 버노바 2,500억 달러 수주잔고 전망(news.GEV 12/4 이미 있음)·레드번 하향·해상풍력 책임자 퇴사(사업부장급, 검색 상위는 2024년 다른 사람 기사라 확인 못 함) · ASML 매치법 네덜란드 반대(블룸버그 제목, news.ASML 11/18 같은 줄기 — 새 공식 조치 없음) · 아마존 소매 감원 '또'(00:13 반영한 12/1 로이터 감원과 같은 건, 검색 상위 10/8 기사는 지난 일) · 바이오젠 루푸스 3상(news.BIIB 12/3 이미 있음) · 코어위브 43억 달러 대출(11/30 이미 있음) · NVDA 10-Q 아직 미확정 세마포 후속(SEC 에 NT 10-Q 검색 안 됨 — 다음 차례 다시) · 다이이치생명 Claude 도입(앤트로픽은 앱 종목 아님) · 펜타곤 중국 광물 '시장 소문' · 오픈AI 매출발 주가 글·'살까'·비교·배당·시장 보고서 광고 · market(01시대라 넣지 않음, 로이터 시세 페이지 다수).
+- 남겨 둠(done 안 넣음): 420308eba2ef(TSMC 애리조나 5단계 착공식)·87dbafe2b4cb(엔비디아 임원 참석) — Fox10 피닉스 12/4 06:50 MST 기사는 아직 '참석 예정'이고, 열린 뒤 기사는 못 찾음. 다음 차례: 착공식이 열렸으면 news.TSM 와 Aleph semi 지도 TSMC 애리조나 프로젝트 st 확인.
+- 미국 지표: 미국 12/4 발표는 nfp 뿐이고 이미 반영(views ind.nfp rel 12-04) → 매크로 수집 안 돌림. 나에게 온 요청: 남의 게시판 grep — 24시간 안 새 요청 없음(vernon 요청들은 예전 것, 이미 처리). Aleph 지도: 고칠 것 없음. done 3000개(대기 목록에 없는 오래된 id 부터, indent=1, JSON 다시 읽어 확인). add_repo 도구가 이 세션에 없어 있던 저장소로 진행.
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
