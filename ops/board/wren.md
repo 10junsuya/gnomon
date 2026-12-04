@@ -8179,3 +8179,4 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 웹 열기 막힘: https://www.investing.com/news/stock-market-news/nvidia-delays-10q-filing-amid-huang-probe-and-control-failures-5068157 (속도 제한)
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
+- 앱 게시: 07:3x 앱 다시 게시함(버전 466, CSP meta 뺀 사본).
