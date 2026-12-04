@@ -158,6 +158,18 @@ table.vs thead th{border-top:1px solid var(--ink); border-bottom:1px solid var(-
 table.vs thead th a{text-decoration:none; color:var(--ink)}
 table.vs tbody th{width:170px; font-weight:400; color:var(--muted); font-size:13px}
 table.vs td.n{font-family:var(--mono)}
+.hsearch{display:flex; flex-direction:column; align-items:center; gap:18px; padding:18px 0 6px}
+.hsearch h1{font-size:34px}
+.gbox{display:flex; align-items:center; gap:12px; width:min(620px,100%); height:50px; padding:0 20px; border:1px solid #DFE1E5; border-radius:25px; background:#fff}
+.gbox:hover,.gbox:focus-within{box-shadow:0 1px 6px rgba(32,33,36,.28); border-color:transparent}
+.gbox svg{flex:none; width:20px; height:20px; stroke:#9AA0A6; fill:none; stroke-width:2; stroke-linecap:round}
+.gbox input{flex:1; min-width:0; border:0; outline:none; font-size:16px; background:transparent; height:100%}
+.names{margin-bottom:26px}
+.names h2{margin:0 0 8px; font-size:15px; font-weight:700; padding-bottom:6px; border-bottom:1px solid var(--line)}
+.names div{columns:4 170px; column-gap:28px}
+.names a{display:block; padding:4px 0; color:var(--ink) !important; text-decoration:none; break-inside:avoid}
+.names a:hover{text-decoration:underline}
+.names a span{font-size:12px; color:var(--soft); margin-left:6px}
 .cats{display:flex; flex-wrap:wrap; gap:4px 18px; border-top:1px solid var(--ink); border-bottom:1px solid var(--line); padding:12px 0}
 .cats a{color:var(--muted); text-decoration:none; padding:2px 0; white-space:nowrap}
 .cats a:hover{color:var(--ink)} .cats a.on{color:var(--ink); font-weight:700; box-shadow:0 2px 0 var(--ink)}
@@ -1177,28 +1189,29 @@ function route(){
 
 const crumb = (parts) => `<div class="crumb">${parts.map((p, i) => i === parts.length - 1 ? `<b>${esc(p[0])}</b>` : p[1] ? `<a href="${esc(p[1])}">${esc(p[0])}</a>` : esc(p[0])).join(" / ")}</div>`;
 
-/* 회사 목록: 카드가 아니라 줄로. 분야 안에서는 최근 분기 매출이 큰 순서 */
-let HOMECAT = "";
-function coTable(list){
-  const F = list.map(facts).sort((x, y) => (y.rev || 0) - (x.rev || 0));
-  return `<table class="dir"><tbody>${F.map((x) => `<tr data-href="#/co/${esc(x.t)}"><td class="n"><a href="#/co/${esc(x.t)}">${esc(x.name)}</a><span>${esc(x.t)}</span></td><td class="d">${esc(D.co[x.t].one || x.tag)}</td>
-    <td class="r">${x.rev == null ? "—" : eok(x.rev)}</td><td class="r ${x.yoy < 0 ? "neg" : x.yoy > 0 ? "up" : ""}">${x.yoy == null ? "—" : (x.yoy >= 0 ? "+" : "") + pct(x.yoy)}</td></tr>`).join("")}</tbody></table>`;
-}
-const dirHead = `<div class="dirh"><span>회사</span><span>하는 일</span><span>최근 분기 매출 (억)</span><span>1년 전 대비</span></div>`;
-function home(){
-  const by = byCat();
+/* 회사 목록: 제목 아래 큰 검색 칸, 그 아래 분야별 이름만 */
+let HOMEQ = "";
+function homeList(){
+  const f = HOMEQ.trim().toLowerCase(), by = {};
+  for(const t of TICKS){ if(f && !(t.toLowerCase().includes(f) || nameOf(t).toLowerCase().includes(f) || D.co[t].cat.toLowerCase().includes(f) || (D.co[t].tag||"").toLowerCase().includes(f))) continue; (by[D.co[t].cat] = by[D.co[t].cat] || []).push(t); }
   const cats = Object.keys(by).sort((a,b) => by[b].length - by[a].length || a.localeCompare(b,"ko"));
-  const show = HOMECAT && by[HOMECAT] ? [HOMECAT] : cats;
-  return crumb([["알레프"],["회사"]]) + `<header class="head"><div class="row"><h1>회사</h1><span class="meta">${TICKS.length}곳</span>
-      <select id="homecat" class="btn" aria-label="분야 고르기" style="margin-left:auto"><option value="">모든 분야</option>${cats.map((c) => `<option value="${esc(c)}"${c===HOMECAT?" selected":""}>${esc(c)} (${by[c].length})</option>`).join("")}</select></div></header>
-    ${show.map((c) => `<section class="dsec"><h2>${esc(c)}<span>${by[c].length}곳</span></h2>${dirHead}${coTable(by[c])}</section>`).join("")}
-    <span class="note">매출은 미국 증권거래위원회(SEC) 공시 숫자예요. 단위는 억이고 통화는 회사가 공시한 그대로예요(대부분 달러).</span>`;
+  if(!cats.length) return `<p class="empty" style="text-align:center">'${esc(HOMEQ)}'에 맞는 회사가 없어요.</p>`;
+  return cats.map((c) => `<section class="names"><h2>${esc(c)}</h2><div>${by[c].sort((x,y) => nameOf(x).localeCompare(nameOf(y),"ko")).map((t) => `<a href="#/co/${esc(t)}">${esc(nameOf(t))}<span>${esc(t)}</span></a>`).join("")}</div></section>`).join("");
 }
+function home(){
+  return crumb([["알레프"],["회사"]]) + `<header class="hsearch"><h1>회사</h1>
+    <label class="gbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="hq" type="search" placeholder="회사 이름이나 분야로 찾기" value="${esc(HOMEQ)}" aria-label="회사 찾기" autocomplete="off"></label></header>
+    <div id="hlist">${homeList()}</div>`;
+}
+function coTable(list){
+  return `<section class="names"><div>${list.map((t) => `<a href="#/co/${esc(t)}">${esc(nameOf(t))}<span>${esc(t)}</span></a>`).join("")}</div></section>`;
+}
+const dirHead = "";
 
 function watchPage(){
   return crumb([["알레프"],["관심 회사"]]) + `<header class="head"><div class="row"><h1>관심 회사</h1><span class="meta">${WATCH.length}곳</span></div>
     <p>${WATCH.length ? "회사 페이지에서 추가한 회사예요. 이 브라우저에만 저장돼요." : "아직 없어요. 회사 페이지 오른쪽 위의 '관심 회사에 추가'를 누르면 여기에 모여요."}</p></header>
-    ${WATCH.length ? `<section class="dsec">${dirHead}${coTable(WATCH)}</section>` : ""}`;
+    ${WATCH.length ? coTable(WATCH) : ""}`;
 }
 
 const SOON = {
@@ -1803,7 +1816,8 @@ $("q").addEventListener("keydown", (e) => {
   if(a){ location.hash = a.getAttribute("href"); closeSearch(); }
 });
 $("list").addEventListener("click", (e) => { if(e.target.closest("a")) closeSearch(); });
-$("main").addEventListener("change", (e) => { if(e.target.id === "homecat"){ HOMECAT = e.target.value; $("main").innerHTML = home(); } });
+$("main").addEventListener("input", (e) => { if(e.target.id === "hq"){ HOMEQ = e.target.value; $("hlist").innerHTML = homeList(); } });
+$("main").addEventListener("keydown", (e) => { if(e.target.id === "hq" && e.key === "Enter"){ const a = document.querySelector("#hlist a"); if(a) location.hash = a.getAttribute("href"); } });
 window.addEventListener("hashchange", render);
 
 (function init(){
