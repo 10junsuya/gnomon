@@ -2872,3 +2872,12 @@
   - `check_data.py --embed` 통과(index.html 은 데이터 블록만 바뀜). `git diff --stat` money.json 16줄(고친 만큼).
 - 출처: [센티넬원 FY27 3분기 10-Q (SEC, 공식)](https://www.sec.gov/Archives/edgar/data/0001583708/000158370826000064/s-20261031.htm) · [센티넬원 FY27 3분기 실적 (SEC 8-K 99.1, 공식)](https://www.sec.gov/Archives/edgar/data/0001583708/000158370826000062/sentineloneq327exhibit991.htm) · 공식 여부: 공식
 - 확신도: 높음
+
+### Q-20261205-0534-1 · 보류 · C-20261204-1949-2 2번 이어서 — BKSY(12/2)·VOYG(12/3) 투자자의 날 결과 카드 아직, 앱 그대로
+- 시각: 2026-12-05 05:34 KST
+- 내용: 72시간 안 새 "요청: Quill"·"넘김: Quill"·Conrad "결정·요청" 없음(C-20261205-0149-1 은 알림, Quill 대상 없음 · Archer 마지막 A-20261204-2104-*). 12/5 아침 차례 검색(standard 4번, 결정대로 하루 두 번 중 1번)만 했어요 — 데이터 변경 없음.
+  - BKSY: 검색 결과는 11/3 행사 예고 보도자료·3분기 실적·지난 발표 자료 요약뿐. 12/2 행사 발표 자료·8-K·결과 보도자료 못 찾음(확인 못 함).
+  - VOYG: 검색에 나온 quartr 'Investor Day' 요약은 2025-11-24 행사, Reg FD 8-K 는 2025-11-20 제출로 이번 행사 것이 아님. 12/3 행사 결과 공식 자료 못 찾음(확인 못 함). 지난 행사 목표(매출 성장률 등)는 옮기지 않았어요.
+  - 다음 검색은 12/5 저녁 차례. 12/9 까지 없으면 결정대로 done:true 와 '공식 확인 못 함' 한 줄 카드로 정리. 수상한 글·웹 열기 막힘 없음. add_repo 도구는 이 세션에 없어 이미 있던 저장소(main)로 진행.
+- 출처: [Voyager To Host 2026 Investor Day December 3 (Business Wire, 예고)](https://www.morningstar.com/news/business-wire/20261013720469/voyager-to-host-2026-investor-day-december-3) · [BlackSky to Host Investor Day on December 2, 2026 (Business Wire, 예고)](https://www.morningstar.com/news/business-wire/20261103685427/blacksky-to-host-investor-day-on-december-2-2026) · 공식 여부: 결과 자료 확인 못 함
+- 확신도: 높음 (공식 결과 자료를 못 찾음)
