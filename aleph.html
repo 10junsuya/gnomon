@@ -256,7 +256,7 @@ details.all{margin-top:18px} details.all>summary{cursor:pointer; font-size:13px;
 .sec>.flt.nopic,.flt.nopic{grid-template-columns:1fr; max-width:46em}
 .flt p{margin:8px 0 0; font-size:15px; line-height:1.7}
 .flh{display:flex; gap:12px; align-items:baseline; flex-wrap:wrap} .flh b{font-size:21px} .flh span{font-size:13px; color:var(--muted)}
-.orb{margin:0; background:#F4F5F6; padding:18px 22px 12px; overflow:hidden; --surface:#F4F5F6}
+.orb{margin:0; background:#F4F5F6; padding:18px 22px; overflow:hidden; --surface:#F4F5F6}
 .orb figcaption{font-size:12px; color:var(--muted); padding-top:4px}
 @media (max-width:820px){ .sec>.flt,.flt{grid-template-columns:1fr} }
 details.fl summary{cursor:pointer; color:var(--link); font-size:13px; margin-top:4px}
@@ -1646,9 +1646,9 @@ function pSrcset(im){ if(!im.w || !/\/1280px-/.test(im.u)) return "";
 function pHero(p){
   const alt = AM_ART[p.art] || AM_ART.policy || "";
   if(p.img && safeUrl(p.img.u)){ const im = p.img;
-    return `<figure class="phero"><div class="fr"><img src="${esc(im.u)}" ${pSrcset(im)} ${im.pos ? `style="object-position:${esc(im.pos)}"` : ""} alt="${esc(im.alt || p.n)}" decoding="async" referrerpolicy="no-referrer" onerror="const f=this.closest('figure');f.classList.add('noimg');f.querySelector('figcaption').textContent='사진을 불러오지 못해 이해를 돕는 그림으로 보여 줘요 (실제 모습이 아니에요)'"><div class="alt">${alt}</div></div>
+    return `<figure class="phero"><div class="fr"><img src="${esc(im.u)}" ${pSrcset(im)} ${im.pos ? `style="object-position:${esc(im.pos)}"` : ""} alt="${esc(im.alt || p.n)}" decoding="async" referrerpolicy="no-referrer" onerror="const f=this.closest('figure');f.classList.add('noimg');f.querySelector('figcaption').remove()"><div class="alt">${alt}</div></div>
       <figcaption>${esc(im.cap || "")}${im.same === false ? " 비슷한 시설이에요 (이 프로젝트 현장이 아니에요)." : ""}<br>사진 ${esc(im.by || "")}, ${esc(im.lic || "")}${safeUrl(im.src) ? `, <a href="${esc(im.src)}" target="_blank" rel="noopener noreferrer">원본</a>` : ""}</figcaption></figure>`; }
-  return alt ? `<figure class="phero draw"><div class="fr"><div class="alt">${alt}</div></div><figcaption>이해를 돕는 그림이에요 (실제 모습이 아니에요)</figcaption></figure>` : "";
+  return alt ? `<figure class="phero draw"><div class="fr"><div class="alt">${alt}</div></div></figure>` : "";
 }
 function pBars(p){ const B = p.bars; if(!B) return "";
   const mx = Math.max(...B.rows.map((r) => r[1])), w = (v) => B.log ? Math.log10(v) / Math.log10(mx) * 100 : v / mx * 100;
@@ -1682,7 +1682,7 @@ function pSites(p){ const S = p.sites; if(!S.length) return "";
   const ord = S.map((x, i) => i).filter((i) => S[i].xy).sort((a, b) => (S[a].k === "on") - (S[b].k === "on") || (a === sel) - (b === sel));
   const map = hasMap ? `<div class="umap"><svg viewBox="0 0 600 322" role="img" aria-label="미국 지도 위 부지 위치"><path d="${esc(AM_US_DOTS)}" class="dots"/>${ord.map((i) => { const x = S[i];
       return `<g data-psite="${i}" class="${i === sel ? "cur" : ""}" role="button" tabindex="0" aria-label="${esc(x.n)} 보기"><circle cx="${+x.xy[0]}" cy="${+x.xy[1]}" r="${rad(x).toFixed(1)}" class="${cls(x)}"/><text x="${+x.xy[0] + (+x.lab[0])}" y="${+x.xy[1] + (+x.lab[1])}" text-anchor="${esc(x.lab[2])}">${esc(x.short || x.n)}</text></g>`; }).join("")}</svg>
-      <div class="lg"><span><i class="on"></i>${esc(K[0])}</span><span><i class="bd"></i>${esc(K[1])}</span><span><i class="pl"></i>${esc(K[2])}</span><span>${hasG ? "원 크기 = 계획 규모 · " : ""}위치는 대략이에요</span></div></div>` : "";
+      <div class="lg"><span><i class="on"></i>${esc(K[0])}</span><span><i class="bd"></i>${esc(K[1])}</span><span><i class="pl"></i>${esc(K[2])}</span>${hasG ? "<span>원 크기 = 계획 규모</span>" : ""}</div></div>` : "";
   const card = `<div class="scard"><div class="h"><b>${esc(c.n)}</b><span>${esc(c.st || "")}</span></div>
       <dl>${[[LB[0], esc(c.loc || "")], [LB[1], esc(c.by || "")], [LB[2], amt(c.size || "")]].filter((r) => r[1]).map((r) => `<dt>${esc(r[0])}</dt><dd>${r[1]}</dd>`).join("")}</dl>
       ${c.b ? `<div class="bl">${Array.from({length:+c.b[1]}, (_, j) => `<i class="${j < +c.b[0] ? "on" : ""}"></i>`).join("")}<span>${esc(c.bu || "건물")} ${+c.b[1]}개 중 ${+c.b[0]}개 가동</span></div>` : ""}
@@ -1722,7 +1722,7 @@ function pFlights(p){ const F = p.fl; if(!F.length) return "";
   const RN = {ok:"성공", half:"일부 성공", no:"실패", plan:"예정"}, n = (r) => F.filter((f) => f[2] === r).length, done = n("ok") + n("half") + n("no"), U = p.flU || "발사";
   const fp = F.findIndex((f) => f[2] === "plan"), sel = Math.min(PFL == null ? (fp < 0 ? F.length - 1 : Math.max(0, fp - 1)) : PFL, F.length - 1);
   const f = F[sel], m = f[4] || {}, kv = (m.kv || [["로켓·우주선", m.veh], ["사람", m.crew], ["기간", m.dur]]).filter((r) => r[1]);
-  const pic = m.path && AM_PATH[m.path] ? `<figure class="orb"><svg class="art" viewBox="0 0 ${/<text class="m" x="29\d"/.test(AM_PATH[m.path]) ? 350 : 300} 150" role="img" aria-label="${esc(f[0])} 비행 경로 그림">${AM_PATH[m.path]}</svg><figcaption>비행 경로 · 거리 비율은 맞지 않아요</figcaption></figure>` : "";
+  const pic = m.path && AM_PATH[m.path] ? `<figure class="orb"><svg class="art" viewBox="0 0 ${/<text class="m" x="29\d"/.test(AM_PATH[m.path]) ? 350 : 300} 150" role="img" aria-label="${esc(f[0])} 비행 경로 그림">${AM_PATH[m.path]}</svg></figure>` : "";
   const tabs = `<div class="fltabs" role="tablist" aria-label="${esc(U)} 고르기">${F.map((x, i) => `<button type="button" role="tab" aria-selected="${i === sel}" data-pfl="${i}" class="${esc(x[2])}${i === sel ? " cur" : ""}"><i></i><b>${esc(x[0])}</b><span>${esc(x[1])} · ${RN[x[2]] || esc(x[2])}</span></button>`).join("")}</div>`;
   const body = `<div class="flt${pic ? "" : " nopic"}">${pic}<div>
       <div class="flh"><b>${esc(f[0])}</b><span>${esc(f[1])}</span><span class="res ${esc(f[2])}">${RN[f[2]] || esc(f[2])}</span></div>
@@ -1779,8 +1779,7 @@ function projPage(id){
     ${pSites(p)}${pFabs(p)}${pBars(p)}${pLay(p)}${pRounds(p)}${pFlights(p)}${pFig(p.fig, p.figT, p.figU)}${pNet(p)}
     ${pSec("누가 무엇을 맡았나", "", `<div style="overflow-x:auto"><table class="pl"><thead><tr><th>맡은 일</th><th>내용</th><th>참여 회사</th><th>근거</th></tr></thead><tbody>${p.L.map((l) =>
       `<tr><td style="white-space:nowrap; font-weight:600">${esc(l[0])}</td><td>${amt(l[1])}</td><td class="cps">${l[3].map(coLink).join("") || '<span class="c">—</span>'}</td><td style="white-space:nowrap" class="s">${esc(l[2])}</td></tr>`).join("")}</tbody></table></div>`)}
-    ${pSec("출처", esc(p.chk) + " 확인", `<div class="note" style="font-size:13px">${src || "—"}</div>`)}
-    <span class="note">공개된 발표와 보도를 정리한 것이고, 계획과 일정은 바뀔 수 있어요. 특정 회사나 상품을 사고팔라는 뜻이 아니에요.</span>`;
+    ${pSec("출처", esc(p.chk) + " 확인", `<div class="note" style="font-size:13px">${src || "—"}</div>`)}`;
 }
 const projOf = (t) => PROJ.filter((p) => pCos(p).some((c) => pTick(c) === t));
 
