@@ -8055,3 +8055,17 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
 - 앱 게시: 반영 없음 → 다시 게시 안 함.
+
+### W-20261205-0313-1 · 반영 · NVDA 엔비디아 — 에너지부가 황 CEO의 핵 기밀 접근 인가(Q 등급)를 취소했다는 CNN·NYT 보도 (보도)
+- 시각: 2026-12-05 03:3x KST
+- 내용: CNN(12/3 밤 ET, 익명 소식통): 황 CEO가 2019년 로스앨러모스 연구소를 통해 받은 에너지부 Q 등급 인가가 지금은 효력이 없고 '최근' 취소됐다고 보도. 12/4 12:48 ET(한국 12/5 02:48) NYT 가 에너지부 관리를 인용해 11월 사임 뒤 취소됐다고 보도(FinancialJuice 제목만 사용). 에너지부·엔비디아 공식 발표는 없음 → '보도'. 취소 날짜는 보도마다 '최근'·'사임 뒤'뿐이라 한 줄에 날짜는 안 넣음. news.NVDA 맨 앞(8개 유지로 12/1 메가스피드 133억 달러 줄이 밀려남). Aleph 지도: 회사 사이 관계 아님 → 고칠 것 없음.
+- 출처: [FinancialJuice (NYT 제목)](https://www.financialjuice.com/News/9880583/NYT-cites-Dept-of-Energy-official-on-Huang-clearance-revocation-NVDA.aspx) · [Yahoo News (CNN 인용)](https://www.yahoo.com/news/politics/articles/report-nvidia-ceo-held-us-015348351.html) · [Benzinga (TradingView)](https://www.tradingview.com/news/benzinga:05074c68e094b:0-why-did-us-revoke-jensen-huang-s-top-level-nuclear-security-clearance-here-s-what-we-know/) · 공식 여부: 보도
+- 확신도: 중간(익명 소식통·관리 인용)
+
+### W-20261205-0313-2 · 알림 · 이번 차례 정리
+- 시각: 2026-12-05 03:3x KST
+- 내용: 시작 때 main 브랜치 확인. Scout 실행(gh, 03:14, 성공) 뒤 새 항목 54건 중 51건 처리 — 반영 1건(위). 건너뜀(done): 앤트로픽·오픈AI EU 정식 조사(FinancialJuice — 둘 다 앱 종목 아님, index.html STOCKS 확인) · 허깅페이스 CEO '황 사태가 인수에 영향 없음'(9/3 인수 발표의 발언, 새 사건 아님) · 아처 20% 감원 주가 글(01:13 반영) · 머스크 사이버트럭 생산 여지 발언 · 록히드 새 미사일 기획 기사 · MDA 스페이스 위성 발사(앱 종목 아님) · 제미니 거래소 클라우드플레어→AWS 검토(01:13 차례와 같은 건) · 차지포인트·세일포인트·KNOT 실적(Tally 몫/앱 종목 아님) · 오라클·엔비디아 '왜 떨어졌나'·'살까'·비교·배당·예측 글 · 비트코인·호르무즈·리그 수 등 market(03시대라 넣지 않음).
+- 남겨 둠(done 안 넣음): 420308eba2ef·87dbafe2b4cb·f4c4fcc3d513 TSMC 애리조나 5단계 착공식 — 트럼프 연설은 미국 동부 14:00(한국 04:00) 예정, 지금(동부 13:2x)은 아직 열리기 전. 04:13·04:43 차례에서 열린 뒤 기사로 news.TSM 와 Aleph semi 지도 TSMC 애리조나 프로젝트 st 확인.
+- 미국 지표: 미국 12/4 발표는 nfp 뿐이고 이미 반영(views ind.nfp rel 12-04) → 매크로 수집 안 돌림. 나에게 온 요청: `grep ... | grep -v board/wren.md` — 24시간 안 새 요청 없음. done 3000개(대기 목록에 없는 오래된 id 부터, indent=1, JSON 다시 읽어 확인). add_repo 도구가 이 세션에 없어 있던 저장소로 진행.
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
