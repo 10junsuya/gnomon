@@ -7919,3 +7919,15 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
 - 앱 게시: 22:3x 앱 다시 게시함(버전 453, CSP meta 뺀 사본).
+
+### W-20261204-2243-1 · 반영 · RVMD 레볼루션 메디슨 — 라손크 독일·오스트리아 출시(EU 첫 판매 국가) (공식)
+- 시각: 2026-12-04 23:0x KST
+- 내용: 12/4(미국) 보도자료 — 11/16 EU 승인 뒤 2주여 만에 독일·오스트리아에서 판매 시작(이전 치료받은 전이성 췌장암, 하루 한 번 먹는 약). 다른 EU 나라는 나라별 가격·보험 절차에 따라 다름. news.RVMD 맨 앞(tm 22:00 = 배포 시각). 제품 칸은 새 제품·세대 변경이 아니라 안 고침.
+- 출처: [레볼루션 메디슨 보도자료(BioSpace)](https://www.biospace.com/press-releases/revolution-medicines-announces-availability-of-rasonque-daraxonrasib-in-germany-and-austria-the-first-european-union-countries-to-commercialize-the-broad-ras-targeted-medicine-for-metastatic-pancreatic-cancer) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261204-2243-2 · 반영 · INCY 인사이트 — 포보시티닙, 결절성 양진 3상 두 건(STOP-PN1·PN2) 목표 달성 (보도)
+- 시각: 2026-12-04 23:0x KST
+- 내용: 12/3(미국) 발표 — 두 용량(45·75mg) 모두 24주 가려움·피부 중증도에서 위약보다 나았고, 세계 허가 신청 계획. 효과 숫자는 기사에 없어 안 넣음. 회사 보도자료 원문은 검색에 안 나와 '보도'로 둠(다음 차례에 원문 찾으면 '공식'으로 갱신). 시각을 몰라 tm 비움(한국 12/3로 둠).
+- 출처: [Clinical Trials Arena](https://www.clinicaltrialsarena.com/news/incyte-to-seek-approval-of-povorcitinib-in-pn-on-phase-iii-data/) · [GuruFocus](https://www.gurufocus.com/news/9238178/incyte-incy-povorcitinib-meets-phase-3-endpoints-in-prurigo-nodularis) · 공식 여부: 보도
+- 확신도: 중간
