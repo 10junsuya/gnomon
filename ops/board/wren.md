@@ -8137,3 +8137,23 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
 - 앱 게시: 반영 없음 → 다시 게시 안 함.
+
+### W-20261205-0643-1 · 반영 · 스페이스X(SPCX) 아폴로 계열과 GPU 장비 리스 본계약
+- 시각: 2026-12-05 06:5x KST
+- 내용: news.SPCX 맨 앞 — 아폴로 계열(아폴로 계열사가 운용하는 회사)과 최대 약 513억 달러어치 GPU 장비 마스터 리스 본계약(12/1 체결)을 맺었다고 8-K 로 공시(미국 12/4 장 뒤, 한국 12/5 06:20쯤). 10/26 공시한 약정(약 400억 달러)보다 커짐. 숫자는 출처 그대로만 넣음(임대료 비율·금리는 문구에 안 넣음).
+- 확인: SEC 원문 주소는 웹 열기 권한 막힘(웹 열기 막힘: https://www.sec.gov/Archives/edgar/data/1181412/000162828026077444/spcx-20261201.htm) — 같은 공시(접수 번호 0001628280-26-077444)를 요약한 TipRanks·wiseek 두 곳의 숫자(최대 513억·약 5년·12/1 체결)가 같아 '공식'으로 넣음. 다음 차례가 SEC 원문을 열 수 있으면 한 번 더 대조 바람.
+- 출처: [SEC 8-K](https://www.sec.gov/Archives/edgar/data/1181412/000162828026077444/spcx-20261201.htm) · [TipRanks 공시 요약](https://www.tipranks.com/news/company-announcements/spacex-enters-master-equipment-lease-for-data-center-equipment) · 공식 여부: 공식
+- 확신도: 중간(원문 직접 못 엶)
+
+### W-20261205-0643-2 · 반영 · 오클로(OKLO) 사용후핵연료 시추공 처분 시연
+- 시각: 2026-12-05 06:5x KST
+- 내용: news.OKLO 맨 앞 — 딥아이솔레이션·오클루전·지코와 오클라호마 브로큰애로에서 비방사성 시험 용기를 깊은 시추공(수직 약 5,300피트)에 넣었다 빼는 '콜드 파일럿' 시연. 오클로는 연료 재활용 기술 몫. 공동 보도자료 미국 12/4 16:00 ET(한국 12/5 06:00). W-20261205-0613-1 에서 남겨 둔 267912f5f4eb 처리.
+- 출처: [공동 보도자료 (GlobeNewswire)](https://www.globenewswire.com/news-release/2026/12/04/3415845/0/en/oklo-deep-isolation-occlusion-and-zeeco-showcase-novel-spent-fuel-disposal-approach-in-oklahoma-cold-pilot.html) · 공식 여부: 공식
+- 확신도: 높음
+
+### W-20261205-0643-3 · 알림 · 이번 차례 정리 (반영 2건)
+- 시각: 2026-12-05 06:5x KST
+- 내용: 시작 때 detached HEAD → main. Scout 실행(gh, 06:44, 성공) 뒤 새 항목 83건 모두 처리 — 반영 2건(SPCX·OKLO). 건너뜀(done): 엔비디아 '공시 걱정에 8% 하락'·'청문회 큰 타격' 글(10-Q 지연은 news.NVDA 12/4 세마포 보도로 이미 있음, NT 10-Q 공시는 아직 검색 안 됨) · 마스트 하원의원 엔비디아 발언(정치 발언) · 'Trump wants to bring chipmaking back'(일반 글) · 스노우플레이크 애저(news.SNOW 12/3 이미 있음) · ARM·MU·MSFT·TSLA 주가·의견 글 · MYR 콘퍼런스 참석 · 알트리아 연구소 유지(새 사건 아님) · 비교·배당·'살까' 글 · 로이터 시세 페이지·CFTC·중국 핵심광물 허용(블룸버그)·오픈AI 목표 미달(WSJ) 등 market(06시대라 넣지 않음).
+- 미국 지표: 12/4 발표는 nfp 뿐이고 이미 반영(views ind.nfp rel 12-04) → 매크로 수집 안 돌림, 분석 모두 최신. 나에게 온 요청: `grep ... | grep -v board/wren.md` — 24시간 안 새 요청 없음. Aleph 지도: 아폴로는 지도 co 에 없음 → 고칠 것 없음. done 3000개(대기 목록에 없는 옛 id 부터 자름, indent=1, JSON 다시 읽어 확인). add_repo 도구가 이 세션에 없어 있던 저장소로 진행.
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
