@@ -11,7 +11,7 @@
   --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',sans-serif; --mono:var(--sans)}
 *{box-sizing:border-box}
 html,body{margin:0; min-height:100%}
-body{font-family:var(--sans); font-size:14px; line-height:1.6; font-variant-numeric:tabular-nums; letter-spacing:-.005em; color:var(--ink); background:#fff; -webkit-font-smoothing:antialiased}
+body{font-family:var(--sans); font-size:14px; line-height:1.6; font-variant-numeric:tabular-nums; letter-spacing:-.005em; color:var(--ink); background:#fff; -webkit-font-smoothing:antialiased; word-break:keep-all; overflow-wrap:anywhere}
 button,input{font:inherit; color:inherit}
 main a{color:var(--link)} main a:hover{text-decoration:underline}
 .mono{font-family:var(--mono)}
@@ -180,12 +180,20 @@ table.pl .s{color:var(--tx2)}
 .cps a,.cps span{display:inline-block; margin:0 10px 2px 0}
 .ar{display:block; width:100%; height:auto; color:#6B7280} .ar .s{fill:#F1F2F4} .ar .g{stroke:var(--pt)} .ar .gf{fill:#F4EEDD} .ar .d{stroke-dasharray:3 4} .ar text{font-family:inherit}
 .art .d{stroke-dasharray:3 4} .art text,.art .m{font-size:10px; fill:var(--muted); stroke:none; font-family:inherit}
-.phero{margin:0; border:1px solid var(--line); background:#FAFAFA}
-.phero img{display:block; width:100%; max-height:360px; object-fit:cover}
-.phero svg{max-height:300px}
-.phero figcaption{font-size:12px; color:var(--muted); padding:7px 10px; border-top:1px solid var(--line); background:#fff}
-.phero.noimg img{display:none} .phero .alt{display:none} .phero.noimg .alt{display:block}
-.two{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:28px; align-items:start} .two.one{grid-template-columns:1fr}
+.phero{margin:0}
+.phero .fr{position:relative; aspect-ratio:16/9; background:#EEF0F2; overflow:hidden}
+.phero img{display:block; width:100%; height:100%; object-fit:cover}
+.phero .alt{display:none; position:absolute; inset:0; padding:4% 8%; align-items:center; justify-content:center}
+.phero .alt svg{width:100%; height:100%; max-height:none}
+.phero.noimg img{display:none} .phero.noimg .alt, .phero.draw .alt{display:flex}
+.phero figcaption{font-size:12.5px; color:var(--muted); padding:8px 0 0; line-height:1.55}
+.two{display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:36px; align-items:start} .two.one{grid-template-columns:1fr}
+.two .pside{display:flex; flex-direction:column; gap:26px}
+.two h2{margin:0 0 0; font-size:16px; font-weight:700; padding-bottom:8px; border-bottom:2px solid var(--ink)}
+.two .pinfo{border-top:0; grid-template-columns:96px minmax(0,1fr)} .two .steps{border-top:0} .two .steps>div{grid-template-columns:76px minmax(0,1fr); gap:10px}
+.pabout{margin-top:22px; max-width:46em} .pabout p{font-size:16px; line-height:1.8; margin:0 0 14px}
+.pstat{font-size:15px; font-weight:600; margin:0 0 4px}
+.page.proj{max-width:1240px}
 .umap{border:1px solid var(--line); background:#FAFAFA; padding:8px}
 .umap svg{display:block; width:100%; height:auto}
 .umap .dots{stroke:#C9CDD3; stroke-width:3.2; stroke-linecap:round; fill:none}
@@ -1569,12 +1577,15 @@ function projList(){
 }
 /* 프로젝트 자료를 새 화면에 맞게 다시 배치해요 (자료는 원래 것 그대로) */
 const pSec = (title, sub, body) => `<section class="sec"><h2 class="sech">${esc(title)}${sub ? `<span>${sub}</span>` : ""}</h2>${body}</section>`;
+function pSrcset(im){ if(!im.w || !/\/1280px-/.test(im.u)) return "";
+  const ws = [960, 1280, 1920].filter((w) => w < im.w);
+  return `srcset="${ws.map((w) => esc(im.u.replace("/1280px-", `/${w}px-`)) + ` ${w}w`).join(", ")}" sizes="(min-width:900px) 50vw, 100vw"`; }
 function pHero(p){
   const alt = AM_ART[p.art] || AM_ART.policy || "";
   if(p.img && safeUrl(p.img.u)){ const im = p.img;
-    return `<figure class="phero"><img src="${esc(im.u)}" alt="${esc(p.n)} 사진" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg')"><div class="alt">${alt}</div>
-      <figcaption>${esc(im.cap || "")}${im.same === false ? " 비슷한 시설이에요 (이 프로젝트 현장이 아니에요)." : ""} 사진 ${esc(im.by || "")} · ${esc(im.lic || "")}${safeUrl(im.src) ? ` · <a href="${esc(im.src)}" target="_blank" rel="noopener noreferrer">원본</a>` : ""}</figcaption></figure>`; }
-  return alt ? `<figure class="phero">${alt}<figcaption>이해를 돕는 그림이에요 (실제 모습이 아니에요)</figcaption></figure>` : "";
+    return `<figure class="phero"><div class="fr"><img src="${esc(im.u)}" ${pSrcset(im)} ${im.pos ? `style="object-position:${esc(im.pos)}"` : ""} alt="${esc(im.alt || p.n)}" decoding="async" referrerpolicy="no-referrer" onerror="const f=this.closest('figure');f.classList.add('noimg');f.querySelector('figcaption').textContent='사진을 불러오지 못해 이해를 돕는 그림으로 보여 줘요 (실제 모습이 아니에요)'"><div class="alt">${alt}</div></div>
+      <figcaption>${esc(im.cap || "")}${im.same === false ? " 비슷한 시설이에요 (이 프로젝트 현장이 아니에요)." : ""}<br>사진 ${esc(im.by || "")}, ${esc(im.lic || "")}${safeUrl(im.src) ? `, <a href="${esc(im.src)}" target="_blank" rel="noopener noreferrer">원본</a>` : ""}</figcaption></figure>`; }
+  return alt ? `<figure class="phero draw"><div class="fr"><div class="alt">${alt}</div></div><figcaption>이해를 돕는 그림이에요 (실제 모습이 아니에요)</figcaption></figure>` : "";
 }
 function pBars(p){ const B = p.bars; if(!B) return "";
   const mx = Math.max(...B.rows.map((r) => r[1])), w = (v) => B.log ? Math.log10(v) / Math.log10(mx) * 100 : v / mx * 100;
@@ -1643,16 +1654,20 @@ function projPage(id){
   const info = [["지금 상태", p.w ? `<span class="warn">${amt(p.st)}</span>` : amt(p.st)], ["나라", esc(p.country || p.r)], ["어디서", esc(p.loc)], ["누가 이끄나", esc(p.lead)], ["함께하는 곳", esc(p.with)], ["규모", amt(p.size)], ["돈", amt(p.money)], ["시작", esc(p.d)], ["마지막 확인", esc(p.chk)]].filter((x) => x[1]);
   const src = p.src.filter((x) => safeUrl(x[1])).map((x) => `<a href="${esc(x[1])}" target="_blank" rel="noopener noreferrer">${esc(x[0])}</a>`).join(" · ");
   const hero = pHero(p);
+  const stepsHtml = `<div class="steps">${p.steps.map((x) =>
+      `<div class="${x[2]==="now"?"now":x[2]==="done"?"":"plan"}"><time>${esc(x[0])}</time><span>${esc(x[1])}${x[2]==="now"?" (지금)":x[2]==="done"?"":" (예정)"}${x[3]?` <span class="c" style="font-weight:400">${esc(x[3])}</span>`:""}</span></div>`).join("")}</div>`;
   return crumb([["알레프", "#/"], ["프로젝트", "#/proj"], [p.n]]) + `
     <header class="head"><div class="row"><h1>${esc(p.n)}</h1><span class="meta">${esc(p.indn)}</span><span class="meta">${esc(p.r)}</span><span class="meta">${esc(p.kind)} 사업</span></div></header>
-    <div class="two${hero ? "" : " one"}">${hero}<div>${p.about ? p.about.split("\n").map((x) => `<p style="font-size:15px; margin:0 0 10px">${esc(x)}</p>`).join("") : ""}
-      <dl class="pinfo" style="margin-top:14px">${info.map((x) => `<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join("")}</dl></div></div>
+    <div class="two">
+      <div>${hero}<div class="pabout"${hero ? "" : ' style="margin-top:0"'}>${p.about ? p.about.split("\n").map((x) => `<p>${amt(x)}</p>`).join("") : ""}</div></div>
+      <div class="pside">
+        <div><h2>한눈에</h2><dl class="pinfo">${info.map((x) => `<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join("")}</dl></div>
+        ${p.steps.length ? `<div><h2>지금까지와 앞으로</h2>${stepsHtml}</div>` : ""}
+      </div></div>
     ${pSec("누가 무엇을 맡았나", "", `<div style="overflow-x:auto"><table class="pl"><thead><tr><th>맡은 일</th><th>내용</th><th>참여 회사</th><th>근거</th></tr></thead><tbody>${p.L.map((l) =>
       `<tr><td style="white-space:nowrap; font-weight:600">${esc(l[0])}</td><td>${amt(l[1])}</td><td class="cps">${l[3].map(coLink).join("") || '<span class="c">—</span>'}</td><td style="white-space:nowrap" class="s">${esc(l[2])}</td></tr>`).join("")}</tbody></table></div>
       <span class="note" style="margin-top:8px">파란 이름은 노몬에 회사 페이지가 있는 곳이에요.</span>`)}
     ${pSites(p)}${pFabs(p)}${pBars(p)}${pLay(p)}${pRounds(p)}${pFlights(p)}${pFig(p.fig, p.figT, p.figU)}
-    ${p.steps.length ? pSec("지금까지와 앞으로", "", `<div class="steps">${p.steps.map((x) =>
-      `<div class="${x[2]==="now"?"now":x[2]==="done"?"":"plan"}"><time>${esc(x[0])}</time><span>${esc(x[1])}${x[2]==="now"?" (지금)":x[2]==="done"?"":" (예정)"}${x[3]?` <span class="c" style="font-weight:400">${esc(x[3])}</span>`:""}</span></div>`).join("")}</div>`) : ""}
     ${pSec("출처", "", `<div class="note" style="font-size:13px">${src || "—"}</div>`)}`;
 }
 const projOf = (t) => PROJ.filter((p) => pCos(p).some((c) => pTick(c) === t));
@@ -2034,6 +2049,7 @@ function render(){
   document.body.classList.toggle("pro", r.v === "pro");
   if(r.v === "pro"){ renderPro(r); window.scrollTo(0, 0); return; }
   main.classList.toggle("wide", r.v === "map");
+  main.classList.toggle("proj", r.v === "proj" && !!r.id);
   main.classList.toggle("home", r.v === "home");
   main.innerHTML = r.v === "co" ? company(r.t) : r.v === "vs" ? versus(r.t, r.u) : r.v === "watch" ? watchPage() : r.v === "soon" ? soon(r.k) : r.v === "map" ? mapPage() : r.v === "proj" ? (r.id && PROJ.find((p) => p.id === r.id) ? projPage(r.id) : projList()) : home();
   if(r.v === "map") wireMap(main, false);
