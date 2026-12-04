@@ -1,0 +1,43 @@
+name: 분기 실적 받아오기 (한국 · OpenDART)
+
+# 한국 회사의 분기 매출·영업이익·순이익을 금융감독원 전자공시(OpenDART)에서 받아 data/quarterly_kr.json 에 저장해요.
+# 앱 화면(index.html)은 건드리지 않아요. 키는 GitHub 비밀값 DART_API_KEY 에서만 읽어요.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 21 * * 6"  # 매주 일요일 한국 06:17
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-writer
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/fetch_quarterly_kr.py
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+      - name: 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp data/quarterly_kr.json /tmp/new.json
+          for i in 1 2 3 4; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            cp /tmp/new.json data/quarterly_kr.json
+            git add data/quarterly_kr.json
+            git diff --cached --quiet && exit 0
+            git commit -q -m "한국 분기 실적 업데이트"
+            git push -q && exit 0
+            sleep $((i*7))
+          done
+          exit 1
