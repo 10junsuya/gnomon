@@ -158,18 +158,21 @@ table.vs thead th{border-top:1px solid var(--ink); border-bottom:1px solid var(-
 table.vs thead th a{text-decoration:none; color:var(--ink)}
 table.vs tbody th{width:170px; font-weight:400; color:var(--muted); font-size:13px}
 table.vs td.n{font-family:var(--mono)}
-.hsearch{display:flex; flex-direction:column; align-items:center; gap:18px; padding:18px 0 6px}
-.hsearch h1{font-size:34px}
-.gbox{display:flex; align-items:center; gap:12px; width:min(620px,100%); height:50px; padding:0 20px; border:1px solid #DFE1E5; border-radius:25px; background:#fff}
-.gbox:hover,.gbox:focus-within{box-shadow:0 1px 6px rgba(32,33,36,.28); border-color:transparent}
-.gbox svg{flex:none; width:20px; height:20px; stroke:#9AA0A6; fill:none; stroke-width:2; stroke-linecap:round}
+.hsearch{display:flex; flex-direction:column; align-items:center; gap:22px; padding:22px 0 10px}
+.hsearch h1{font-size:32px}
+.gbox{display:flex; align-items:center; gap:10px; width:min(460px,100%); height:40px; padding:0 2px; border-bottom:2px solid var(--ink)}
+.gbox svg{flex:none; width:18px; height:18px; stroke:var(--ink); fill:none; stroke-width:2; stroke-linecap:round}
 .gbox input{flex:1; min-width:0; border:0; outline:none; font-size:16px; background:transparent; height:100%}
-.names{margin-bottom:26px}
-.names h2{margin:0 0 8px; font-size:15px; font-weight:700; padding-bottom:6px; border-bottom:1px solid var(--line)}
-.names div{columns:4 170px; column-gap:28px}
-.names a{display:block; padding:4px 0; color:var(--ink) !important; text-decoration:none; break-inside:avoid}
+.gbox input::-webkit-search-cancel-button{cursor:pointer}
+#hlist{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 56px; align-items:start}
+@media (max-width:820px){ #hlist{grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 24px} #hlist .hcol:last-child{grid-column:1/-1} }
+.names{break-inside:avoid; margin:0 0 34px; display:inline-block; width:100%}
+.names h2{display:inline-block; margin:0 0 10px; font-size:16px; font-weight:700; padding-bottom:3px; border-bottom:2px solid var(--ink)}
+.names div{display:flex; flex-direction:column}
+.names a{display:block; padding:4px 0; color:var(--ink) !important; text-decoration:none}
 .names a:hover{text-decoration:underline}
 .names a span{font-size:12px; color:var(--soft); margin-left:6px}
+.wlist{columns:4 190px; column-gap:48px}
 .cats{display:flex; flex-wrap:wrap; gap:4px 18px; border-top:1px solid var(--ink); border-bottom:1px solid var(--line); padding:12px 0}
 .cats a{color:var(--muted); text-decoration:none; padding:2px 0; white-space:nowrap}
 .cats a:hover{color:var(--ink)} .cats a.on{color:var(--ink); font-weight:700; box-shadow:0 2px 0 var(--ink)}
@@ -445,10 +448,13 @@ function homeList(){
   for(const t of TICKS){ if(f && !(t.toLowerCase().includes(f) || nameOf(t).toLowerCase().includes(f) || D.co[t].cat.toLowerCase().includes(f) || (D.co[t].tag||"").toLowerCase().includes(f))) continue; (by[D.co[t].cat] = by[D.co[t].cat] || []).push(t); }
   const cats = Object.keys(by).sort((a,b) => by[b].length - by[a].length || a.localeCompare(b,"ko"));
   if(!cats.length) return `<p class="empty" style="text-align:center">'${esc(HOMEQ)}'에 맞는 회사가 없어요.</p>`;
-  return cats.map((c) => `<section class="names"><h2>${esc(c)}</h2><div>${by[c].sort((x,y) => nameOf(x).localeCompare(nameOf(y),"ko")).map((t) => `<a href="#/co/${esc(t)}">${esc(nameOf(t))}<span>${esc(t)}</span></a>`).join("")}</div></section>`).join("");
+  // 큰 분야부터 왼쪽→오른쪽으로 한 칸씩 놓아요 (첫 줄에 가장 큰 분야 셋이 나란히)
+  const N = 3, cols = Array.from({length:N}, () => []);
+  cats.forEach((c, i) => cols[i % N].push(`<section class="names"><h2>${esc(c)}</h2><div>${by[c].sort((x,y) => nameOf(x).localeCompare(nameOf(y),"ko")).map((t) => `<a href="#/co/${esc(t)}">${esc(nameOf(t))}<span>${esc(t)}</span></a>`).join("")}</div></section>`));
+  return cols.map((c) => `<div class="hcol">${c.join("")}</div>`).join("");
 }
 function home(){
-  return crumb([["알레프"],["회사"]]) + `<header class="hsearch"><h1>회사</h1>
+  return `<header class="hsearch"><h1>회사</h1>
     <label class="gbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="hq" type="search" placeholder="회사 이름이나 분야로 찾기" value="${esc(HOMEQ)}" aria-label="회사 찾기" autocomplete="off"></label></header>
     <div id="hlist">${homeList()}</div>`;
 }
@@ -460,7 +466,7 @@ const dirHead = "";
 function watchPage(){
   return crumb([["알레프"],["관심 회사"]]) + `<header class="head"><div class="row"><h1>관심 회사</h1><span class="meta">${WATCH.length}곳</span></div>
     <p>${WATCH.length ? "회사 페이지에서 추가한 회사예요. 이 브라우저에만 저장돼요." : "아직 없어요. 회사 페이지 오른쪽 위의 '관심 회사에 추가'를 누르면 여기에 모여요."}</p></header>
-    ${WATCH.length ? coTable(WATCH) : ""}`;
+    ${WATCH.length ? `<div class="wlist">${coTable(WATCH)}</div>` : ""}`;
 }
 
 const SOON = {
