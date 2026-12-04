@@ -3505,7 +3505,7 @@
     "done": true,
     "card": {
       "real": true,
-      "asof": "2026-12-01",
+      "asof": "2026-12-04",
       "sum": "노스롭그루먼의 대형 화물선 시그너스 XL('S.S. 짐 러벨')이 12월 1일 16:54(한국 시간) 우주정거장 로봇팔에 붙잡혀 19:37 유니티 모듈에 설치됐어요. 실험 장비와 보급품 약 11,000파운드(약 5톤)를 실었고, 2027년 5월까지 머물 예정이에요.",
       "tiles": [
         [
@@ -3536,11 +3536,11 @@
         ],
         [
           "설치",
-          "휴스턴 관제 센터가 로봇팔로 유니티 모듈 지구 쪽 포트에 끼워 붙였어요(미 동부 5:37, 한국 19:37 · NASA 발표). 승무원이 새는 곳을 점검한 뒤 해치를 열고 짐을 내릴 예정이에요."
+          "휴스턴 관제 센터가 로봇팔로 유니티 모듈 지구 쪽 포트에 끼워 붙였어요(미 동부 5:37, 한국 19:37 · NASA 발표). 몇 시간 뒤 왓킨스와 딜레이니가 해치를 열고 짐을 내리기 시작했어요(NASA 12/2 발표)."
         ],
         [
           "다음 볼 것",
-          "해치 개방과 화물 내리기, 그리고 2027년 5월 폐기물을 싣고 떠나 대기권에서 타 없어지는 일정이에요."
+          "실려 온 실험 장비가 정거장 안에서 차례로 켜지는지, 그리고 2027년 5월 폐기물을 싣고 떠나 대기권에서 타 없어지는 일정이에요."
         ]
       ],
       "detail": [
@@ -3555,6 +3555,10 @@
         [
           "NASA — 시그너스 XL 유니티 모듈 설치 (공식, 12/1)",
           "https://www.nasa.gov/blogs/spacestation/2026/12/01/cygnus-xl-installed-on-station-for-cargo-operations/"
+        ],
+        [
+          "NASA — 해치 열고 화물 내리기 시작 (공식, 12/2)",
+          "https://www.nasa.gov/blogs/spacestation/2026/12/02/tons-of-new-science-and-supplies-unpacked-and-activated-aboard-station/"
         ],
         [
           "NASA — CRS-25 발사·도착 중계 안내 (공식)",
@@ -3599,6 +3603,13 @@
             "src": "NASA",
             "url": "https://www.nasa.gov/blogs/spacestation/2026/12/01/cygnus-xl-installed-on-station-for-cargo-operations/",
             "d": "2026-12-01",
+            "tag": "공식"
+          },
+          {
+            "t": "설치 몇 시간 뒤 왓킨스·딜레이니가 해치를 열고 화물 약 5톤을 내리기 시작했다고 밝힘",
+            "src": "NASA",
+            "url": "https://www.nasa.gov/blogs/spacestation/2026/12/02/tons-of-new-science-and-supplies-unpacked-and-activated-aboard-station/",
+            "d": "2026-12-02",
             "tag": "공식"
           },
           {
