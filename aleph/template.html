@@ -496,6 +496,7 @@ table.q.stated td, table.q.stated th{text-align:left; white-space:normal} table.
 <script type="application/json" id="d-names">__NAMES__</script>
 <script>
 const ART = __ART__;
+Object.assign(ART, __ART_X__);   // 새 화면에만 쓰는 그림
 const D = JSON.parse(document.getElementById("d-co").textContent);
 const Q = JSON.parse(document.getElementById("d-q").textContent);
 const NAMES = JSON.parse(document.getElementById("d-names").textContent);

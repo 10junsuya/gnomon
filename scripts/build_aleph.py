@@ -167,7 +167,21 @@ def main():
     parts.append(("__AM_US_DOTS__", json.dumps(mm.group(1) if mm else "")))
     struct = map_struct(read("aleph", "parts", "promap.html"))
     parts.append(("__MAPDATA__", embed(struct)))
-    for key, val in [("__DATA__", embed(slim)), ("__QUARTERLY__", embed(quarterly)), ("__NAMES__", embed(names)), ("__ART__", art)] + parts:
+    # 새 화면에만 쓰는 제품 그림. 선 그림만 받아요 (스크립트·링크·바깥 주소가 들어 있으면 멈춰요)
+    ax = json.loads(read("aleph", "parts", "art_extra.json"))
+    for k, v in ax["art"].items():
+        if not re.fullmatch(r"[a-z0-9]+", k) or re.search(r"<(?!/?(path|circle|ellipse|rect|line)\b)|\bon\w+=|href|url\(|javascript:|`|\$\{", v):
+            print("제품 그림 %s 에 넣으면 안 되는 내용이 있어요." % k)
+            return 1
+    for t, p in slim["products"].items():
+        for c in p.get("cats", []):
+            for item in c.get("items", []):
+                only = ax.get("only", {}).get(item.get("art"))
+                if only and t not in only:
+                    print("%s 의 '%s' 그림은 %s 전용이에요." % (t, item.get("art"), only))
+                    return 1
+    art_extra = json.dumps(ax["art"], ensure_ascii=False).replace("</", "<\\/")
+    for key, val in [("__DATA__", embed(slim)), ("__QUARTERLY__", embed(quarterly)), ("__NAMES__", embed(names)), ("__ART__", art), ("__ART_X__", art_extra)] + parts:
         if html.count(key) != 1:
             print("틀 파일에 %s 자리가 하나가 아니에요." % key)
             return 1
