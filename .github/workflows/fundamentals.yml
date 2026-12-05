@@ -24,7 +24,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: python scripts/test_collectors.py
-      - run: python scripts/fetch_fundamentals.py
+      - run: python -u scripts/fetch_fundamentals.py
         env:
           SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
       - name: 저장

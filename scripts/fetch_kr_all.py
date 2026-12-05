@@ -41,10 +41,22 @@ SKIP_NAMES = ("기업인수목적", "스팩")
 
 
 class Quota(Exception):
-    """하루 요청 한도를 넘었어요. 오늘은 더 받지 않아요."""
+    """하루 요청 한도를 넘었거나 정해 둔 시간이 다 됐어요. 이번에는 더 받지 않고, 받은 데까지 저장해요."""
+
+
+# 이 시간(분)이 지나면 그만 받고 받은 데까지 저장해요. 0 이면 시간 제한이 없어요.
+# 자동 작업의 제한 시간에 걸려 통째로 끊기면 받은 것도 저장되지 않아서, 그 전에 스스로 멈추려고 둬요.
+DEADLINE_MIN = float(os.environ.get("KR_DEADLINE_MIN", "0"))
+T0 = time.time()
+
+
+def out_of_time(now=None):
+    return DEADLINE_MIN > 0 and ((now or time.time()) - T0) / 60 >= DEADLINE_MIN
 
 
 def api(path, **params):
+    if out_of_time():
+        raise Quota()
     time.sleep(PAUSE)
     doc = json.loads(call(path, **params))
     st = doc.get("status")

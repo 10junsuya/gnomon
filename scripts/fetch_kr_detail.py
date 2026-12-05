@@ -3,7 +3,7 @@
 
 - 대상: data/kr_companies.json 의 list + data/kr/ 에서 매출이 큰 순서로 KR_DETAIL_TOP 곳 (기본 150)
 - 출처: OpenDART "단일회사 전체 재무제표". 한 회사·한 보고서마다 한 번씩 불러야 해서 전체 상장사에는 쓰지 않아요.
-- 결과: data/kr/detail.json
+- 결과: data/kr/detail.json, data/kr/accounts.json (회사들이 실제로 쓴 계정 이름과 표준 계정 ID 의 짝)
 - 키: GitHub 비밀값 DART_API_KEY. 키는 화면이나 기록에 찍지 않아요.
 - 앱 화면은 아직 이 파일을 쓰지 않아요.
 
@@ -29,6 +29,7 @@ import fetch_kr_all as A  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(A.DIR, "detail.json")
+ACC = os.path.join(A.DIR, "accounts.json")
 FIRST_YEAR = int(os.environ.get("KR_DETAIL_FIRST_YEAR", "2021"))
 TOP = int(os.environ.get("KR_DETAIL_TOP", "150"))
 MAX_CALLS = int(os.environ.get("KR_DETAIL_MAX_CALLS", "9000"))
@@ -73,6 +74,32 @@ def parse_report(rows):
                 break
         out[key] = (num(hit.get("thstrm_amount")), num(hit.get("thstrm_add_amount"))) if hit else (None, None)
     return out
+
+
+def note_accounts(rows, code, seen):
+    """보고서에 적힌 (재무제표 종류, 계정 이름, 표준 계정 ID) 를 모아요. seen = {(종류, 이름, ID): 그렇게 적은 회사들}
+    회사마다 같은 항목을 다른 이름으로 적어서, 이 짝이 계정 이름을 알아보는 데 쓰는 재료예요. 숫자는 담지 않아요."""
+    for r in rows:
+        sj, nm, aid = r.get("sj_div"), " ".join((r.get("account_nm") or "").split()), (r.get("account_id") or "").strip()
+        if sj in ("BS", "IS", "CIS", "CF") and nm and len(nm) <= 60:
+            seen.setdefault((sj, nm, aid), set()).add(code)
+
+
+def save_accounts(seen):
+    """이번에 본 짝을 예전 파일과 합쳐서 저장해요. 회사 수는 둘 중 큰 쪽을 써요 (이미 받은 회사는 최근 두 해만 다시 보니까)."""
+    count = {k: len(v) for k, v in seen.items()}
+    try:
+        for sj, nm, aid, n in json.load(open(ACC, encoding="utf-8")).get("pairs", []):
+            count[(sj, nm, aid)] = max(count.get((sj, nm, aid), 0), n)
+    except Exception:
+        pass
+    pairs = sorted(([sj, nm, aid, n] for (sj, nm, aid), n in count.items()), key=lambda p: (p[0], -p[3], p[1], p[2]))
+    out = {"about": "한국 회사들이 재무제표에 실제로 적은 계정 이름과 표준 계정 ID 의 짝. pairs = [재무제표 종류, 계정 이름, 표준 계정 ID, 그렇게 적은 회사 수]. "
+                    "종류: BS 재무상태표, IS 손익계산서, CIS 포괄손익계산서, CF 현금흐름표. ID 가 '-표준계정코드 미사용-' 이면 회사가 표준 코드를 안 붙인 항목이에요.",
+           "src": "금융감독원 전자공시 OpenDART 단일회사 전체 재무제표", "pairs": pairs}
+    with open(ACC, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+    return len(pairs)
 
 
 def quarters_of_year(year, got):
@@ -160,6 +187,7 @@ def main():
     this_year = datetime.date.today().year
     co = dict(old.get("co", {}))
     calls, stopped, fresh, miss = 0, False, 0, {}
+    seen = {}
     print("받을 회사 %d곳 (처음 받는 회사는 %d년부터)" % (len(todo), FIRST_YEAR))
     for code, corp, name in todo:
         if stopped or calls >= MAX_CALLS:
@@ -181,6 +209,7 @@ def main():
                             break
                     if doc:
                         got[n] = parse_report(doc.get("list") or [])
+                        note_accounts(doc.get("list") or [], code, seen)
                 have.update(quarters_of_year(year, got))
         except A.Quota:
             stopped = True
@@ -208,6 +237,8 @@ def main():
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
         f.write("\n")
+    if seen:
+        print("계정 이름 짝 %d개 저장 (data/kr/accounts.json)" % save_accounts(seen))
     print("\n저장: 회사 %d곳 (이번에 받은 곳 %d곳) · 요청 %d번%s" % (len(co), fresh, calls, " · 남은 회사는 다음에 이어서 받아요" if stopped else ""))
     for i, key in enumerate(COLS):
         n = sum(1 for v in co.values() if any(r[1 + i] is not None for r in v["q"][-4:]))
