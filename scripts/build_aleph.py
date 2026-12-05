@@ -3,7 +3,8 @@
 
 aleph/template.html 에 데이터를 넣어 파일 하나로 만들어요. 지금 앱(index.html)은 건드리지 않아요.
 - 회사 정보: data/companies.json
-- 분기 실적: data/quarterly.json
+- 분기 실적: data/quarterly.json, 한국 회사는 data/quarterly_kr.json
+- 새 화면에만 들어가는 회사: data/companies_aleph.json
 - 제품 그림(ART)과 회사 한글 이름: index.html 에서 그대로 읽어 와요 (복사만 하고 고치지 않아요)
 - 산업 지도·관계 상세·계약 장부 화면 조각: aleph/parts/*.html
 - 국가·민간 프로젝트: data/aimap.json
@@ -86,6 +87,21 @@ def main():
             names.setdefault(t, n)
     slim = {k: data[k] for k in ("co", "products", "px", "chain", "news")}
     quarterly = json.loads(read("data", "quarterly.json"))
+    # 새 화면에만 들어가는 회사(한국 상장사·비상장 회사)와, 한국 회사의 분기 숫자(전자공시)
+    extra = json.loads(read("data", "companies_aleph.json"))
+    for t, v in extra["co"].items():
+        if t in slim["co"]:
+            print("companies_aleph.json 의 %s 는 이미 companies.json 에 있어요." % t)
+            return 1
+        slim["co"][t] = v
+        if v.get("ko"):
+            names[t] = v["ko"]
+    slim["chain"].update(extra.get("chain", {}))
+    kr = json.loads(read("data", "quarterly_kr.json"))
+    for t, e in kr.get("co", {}).items():
+        if t in extra["co"] and t not in quarterly["co"]:
+            quarterly["co"][t] = dict(e, src="DART")
+    tickers = set(slim["co"])
 
     html = read("aleph", "template.html")
     parts = []

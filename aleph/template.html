@@ -423,6 +423,8 @@ table.g td a{text-decoration:none; font-weight:600; color:var(--link)} table.g t
   .prod .big{flex:1 1 100%; justify-content:center}
   footer{padding:12px 18px}
 }
+.head .meta.mk{border:1px solid var(--ink); border-radius:3px; padding:1px 7px; font-size:12px; color:var(--ink)}
+table.q.stated td, table.q.stated th{text-align:left; white-space:normal} table.q.stated td:first-child{white-space:nowrap; font-weight:600}
 </style>
 </head>
 <body>
@@ -504,6 +506,8 @@ const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({"&":"
 const safeUrl = (u) => (typeof u === "string" && /^https:\/\//.test(u) ? u : "");
 const artSvg = (k) => `<svg class="art" viewBox="0 0 120 80" aria-hidden="true">${ART[k] || ART.chip || ""}</svg>`;
 const nameOf = (t) => (D.co[t] && D.co[t].ko) || NAMES[t] || (Q.co[t] && Q.co[t].name) || t;
+const isPriv = (t) => !!(D.co[t] && D.co[t].form === "비상장");   // 공시 재무제표가 없는 회사
+const isKr = (t) => !!(Q.co[t] && Q.co[t].src === "DART") || !!(D.co[t] && D.co[t].mkt === "한국 상장");
 const isCo = (t) => !!(t && D.co[t] && D.co[t].cat !== SKIP_CAT);
 const TICKS = Object.keys(D.co).filter(isCo);
 const byCat = () => { const by = {}; for(const t of TICKS) (by[D.co[t].cat] = by[D.co[t].cat] || []).push(t); return by; };
@@ -640,24 +644,32 @@ function productsHtml(t){
 let RANGE = 12;
 function earnHtml(t){
   const E = Q.co[t];
+  if(isPriv(t)){
+    const st = D.co[t].stated || [];
+    return `<div style="display:flex; flex-direction:column; gap:10px"><span class="empty">— 공시에 없음. 비상장 회사라 분기 재무제표를 공시하지 않아요.</span>
+      ${st.length ? `<div class="tw"><table class="q stated"><thead><tr><th>회사가 밝혔거나 보도된 숫자</th><th>내용</th><th>누가 밝혔나</th><th>언제</th></tr></thead><tbody>${st.map((r) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join("")}</tbody></table></div>
+      <span class="note">공시값이 아니에요. 감사받은 재무제표의 숫자와 기준이 다를 수 있어서, 다른 회사와의 비교 표에는 넣지 않아요.</span>` : ""}</div>`;
+  }
   if(!E || !E.q.length){
-    const why = (Q.miss||{})[t];
+    const why = (Q.miss||{})[t] || (isKr(t) ? "전자공시에서 곧 받아 와요" : "");
     return `<span class="empty">— 분기 실적 숫자가 아직 없어요.${why?` (${esc(why)})`:""}</span>`;
   }
   const all = E.q, rows = (RANGE ? all.slice(-RANGE) : all).slice().reverse();
   const max = Math.max(1, ...rows.map((r) => r[1] || 0));
+  const jo = E.cur === "KRW" && Math.max(...all.map((r) => r[1] || 0)) >= 1e13;      // 분기 매출 10조 원이 넘는 회사는 조 단위로
+  const ek = jo ? (v) => v == null ? "—" : (v < 0 ? "−" : "") + (Math.abs(v) / 1e12).toLocaleString("ko-KR", {minimumFractionDigits:1, maximumFractionDigits:1}) : eok;
   const hasCalc = rows.some((r) => r[4]);
   const noOp = rows.every((r) => r[2] == null), noRev = rows.every((r) => r[1] == null);
   const neg = (v) => v != null && v < 0 ? ' class="neg"' : "";
   const body = rows.map((r) => {
     const m = r[1] && r[2] != null ? (r[2] / r[1] * 100) : null;
     return `<tr><td>${qLabel(r[0])}${r[4]?' <span class="c">*</span>':""}</td><td>${r[1]>0?`<div class="b" style="width:${Math.max(.5, r[1]/max*100).toFixed(1)}%"></div>`:""}</td>
-      <td${neg(r[1])}>${eok(r[1])}</td><td${neg(r[2])}>${eok(r[2])}</td><td${neg(m)}>${pct(m)}</td><td${neg(r[3])}>${eok(r[3])}</td></tr>`;
+      <td${neg(r[1])}>${ek(r[1])}</td><td${neg(r[2])}>${ek(r[2])}</td><td${neg(m)}>${pct(m)}</td><td${neg(r[3])}>${ek(r[3])}</td></tr>`;
   }).join("");
   const seg = [[4,"1년"],[12,"3년"],[0,`전체 (${all[0][0].slice(0,4)}~)`]].map((s) => `<button type="button" data-r="${s[0]}" class="${RANGE===s[0]?"on":""}">${s[1]}</button>`).join("");
   return `<div style="display:flex; flex-direction:column; gap:10px"><div class="bar"><b>분기별 매출과 영업이익</b><div class="seg" role="group" aria-label="기간">${seg}</div></div>
-    <div class="tw"><table class="q"><thead><tr><th>분기</th><th>매출</th><th>매출 (억 ${esc(curOf(t))})</th><th>영업이익</th><th>영업이익률</th><th>순이익</th></tr></thead><tbody>${body}</tbody></table></div>
-    <span class="note">미국 증권거래위원회(SEC) 공시 숫자예요. 분기는 달력 기준으로 맞췄어요.
+    <div class="tw"><table class="q"><thead><tr><th>분기</th><th>매출</th><th>매출 (${jo ? "조" : "억"} ${esc(curOf(t))})</th><th>영업이익</th><th>영업이익률</th><th>순이익</th></tr></thead><tbody>${body}</tbody></table></div>
+    <span class="note">${E.src === "DART" ? `금융감독원 전자공시(DART) 공시 숫자예요. ${esc(E.fs || "연결")} 재무제표 기준이에요.` : "미국 증권거래위원회(SEC) 공시 숫자예요. 분기는 달력 기준으로 맞췄어요."}
     ${hasCalc?"<br>* 연간 숫자에서 나머지 세 분기를 빼서 구한 값이에요.":""}
     ${noOp?"<br>— 영업이익: 이 회사는 공시에 영업이익을 따로 적지 않아요.":""}${noRev?"<br>— 매출: 이 회사는 매출을 다른 이름으로 적어서 아직 못 가져왔어요.":""}</span></div>`;
 }
@@ -720,7 +732,7 @@ function company(t){
   const C = D.chain[t], nRel = C ? (C.up||[]).length + (C.down||[]).length : 0;
   const sg = suggest(t), w = WATCH.includes(t);
   return crumb([["알레프", "#/"], [co.cat, "#/"], [nameOf(t)]]) + `
-    <header class="head"><div class="row"><h1>${esc(nameOf(t))}</h1><span class="meta">${esc(t)}</span><span class="meta">${esc(co.tag||"")}</span>
+    <header class="head"><div class="row"><h1>${esc(nameOf(t))}</h1>${isPriv(t) ? '<span class="meta mk">비상장</span>' : `<span class="meta">${esc(t)}</span>${co.mkt ? `<span class="meta mk">${esc(co.mkt)}</span>` : ""}`}<span class="meta">${esc(co.tag||"")}</span>
       <button type="button" class="btn${w?" on":""}" id="watch" style="margin-left:auto">${w?"관심 회사에 있음":"관심 회사에 추가"}</button></div>
       <p>${esc(co.one||"")}</p></header>
     <nav class="tabs" aria-label="회사 페이지 탭">
