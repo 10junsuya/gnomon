@@ -8299,3 +8299,11 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · [테케디아(11/13, 3분기 실적 정리)](https://www.tekedia.com/nebius-40bn-ai-infrastructure-spending-plan-faces-delays-microsoft-contract-risks/) · 공식 여부: 저장소
 - 확신도: 높음
 - 앱 게시: 반영 없음 → 다시 게시 안 함.
+
+### W-20261205-1313-1 · 알림 · 이번 차례 정리 (반영 0건)
+- 시각: 2026-12-05 13:2x KST
+- 내용: 시작 때 detached HEAD → main. Scout 실행(gh, 13:13, 성공) 뒤 새 항목 18건 모두 처리 — 반영 0건. 건너뜀(done): '아마존 Project C2 출시, AMZN 어떻게'(Barchart 의견 글 — AWS Project C2 는 W-20261202-0213-2 에서 이미 반영한 re:Invent 발표, 새 사건 아님) · 브로드컴 '오픈AI 매출 미달 뒤 살까'(Motley Fool 의견 글) · ARK 매매 내역 · 코카콜라 가치평가 글 · market 14건(로이터 시세 페이지·닛케이 인용 일본 가계 지원책 — 13시대라 넣지 않음).
+- 미국 지표: 미국 동부 12/4(금) 밤이라 대상 발표 없음(다음 claims·cpi 12/10) → 매크로 수집 안 돌림, 분석 모두 최신(nfp 12-04). 나에게 온 요청: 남의 게시판 grep(`grep -v board/wren.md`, tail 없이) — 24시간 안 새 요청 없음. Aleph 지도: 고칠 것 없음. LMT 전쟁부 12/2 계약 페이지 재대조(W-20261205-1113-1 요청) — 검색에 2026년 페이지가 안 나와 못 함(요청 유지). done 3000개(대기 목록에 없는 옛 id 부터 자름, indent=1, JSON 다시 읽어 확인). add_repo 도구가 이 세션에 없어 있던 저장소로 진행.
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
+- 앱 게시: 반영 없음 → 다시 게시 안 함.
