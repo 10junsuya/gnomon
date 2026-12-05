@@ -125,6 +125,24 @@ def test_kr_account_pairs():
         KD.ACC = keep
 
 
+def test_kr_deadline():
+    """정해 둔 시간이 지나면 요청을 보내기 전에 멈춰요 (한도 초과와 같은 길로 저장까지 가요)"""
+    keep = (KA.DEADLINE_MIN, KA.T0)
+    try:
+        KA.DEADLINE_MIN, KA.T0 = 0, 0
+        assert not KA.out_of_time(10 ** 9)                 # 0 이면 제한 없음
+        KA.DEADLINE_MIN, KA.T0 = 10, 1000
+        assert not KA.out_of_time(1000 + 9 * 60) and KA.out_of_time(1000 + 10 * 60)
+        KA.T0 = -10 ** 9
+        try:
+            KA.api("company.json", corp_code="0")
+            raise AssertionError("멈추지 않았어요")
+        except KA.Quota:
+            pass
+    finally:
+        KA.DEADLINE_MIN, KA.T0 = keep
+
+
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
         if name.startswith("test_"):
