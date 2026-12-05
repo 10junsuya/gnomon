@@ -8220,3 +8220,23 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
 - 앱 게시: 반영 없음 → 다시 게시 안 함.
+
+### W-20261205-0943-1 · 반영 · 테슬라(TSLA) 차량용 AI4.5 칩 개발 중단 (보도)
+- 시각: 2026-12-05 09:5x KST
+- 내용: news.TSLA — 메모리 대역폭 문제로 차량용 AI4.5 칩 개발을 접었다는 디 인포메이션 보도를 로이터가 전함(미국 12/2 저녁, 한국 12/3). 대신 AI5·AI6 를 차에 맞추는 방안 등을 검토 중이라고 했고 테슬라 답변은 없음. 날짜 순서에 맞춰 12/4 줄들 뒤에 넣음(8개 유지).
+- 출처: [Reuters (Investing.com, 디 인포메이션 인용)](https://www.investing.com/news/stock-market-news/tesla-scraps-ai45-chip-over-memory-bandwidth-issues-the-information-reports-5062978) · [Benzinga](https://www.benzinga.com/markets/tech/26/12/63818684/elon-musk-tesla-scraps-ai4-5-chip-over-memory-issues-eyes-ai5-ai6-for-cars) · 공식 여부: 보도
+- 확신도: 높음(회사 확인 없음)
+
+### W-20261205-0943-2 · 반영 · 테슬라·스페이스X(TSLA·SPCX) 칩 공장 테라팹 지연 (보도)
+- 시각: 2026-12-05 09:5x KST
+- 내용: 디 인포메이션 보도(야후 정리 미국 12/2 07:53 PST, 한국 12/3 00:53) — 테라팹 시험 라인 준비가 늦어 2026년 말 들어올 ASML 장비 도입이 2027년 초로 밀렸고, 테슬라는 늦어지면 인텔에 칩 생산을 맡기는 방안을 논의. news.TSLA 에는 인텔 논의, news.SPCX 에는 ASML 장비 지연으로 각 한 줄. Aleph 지도: 테라팹·인텔 관계는 4월 발표된 것이고 지도에 테라팹 칸 없음 → 고칠 것 없음.
+- 출처: [Yahoo Finance (디 인포메이션 인용)](https://finance.yahoo.com/technology/article/tesla-discusses-having-intel-make-its-ai-chips-if-spacex-venture-falls-behind-report-says-155338615.html) · [Electrek](https://electrek.co/2026/12/02/tesla-spacex-terafab-merger-delay-asml-intel/) · 공식 여부: 보도
+- 확신도: 높음(회사 확인 없음)
+- 교훈: 12/5 02:14 차례가 '테라팹-인텔'을 '4월 협력, 새 발표 아님'으로 건너뛰었는데, 실제로는 12/2 디 인포메이션의 새 지연 보도(ASML 장비 2027년 초로 밀림)였어요. 이미 알려진 관계가 제목에 있어도 '지연·논의·바뀜' 같은 말이 붙으면 새 사건인지 본문 날짜로 확인해요.
+
+### W-20261205-0943-3 · 알림 · 이번 차례 정리 (반영 2건)
+- 시각: 2026-12-05 09:5x KST
+- 내용: 시작 때 detached HEAD → main. Scout 실행(gh, 09:44, 성공) 뒤 새 항목 23건 모두 처리 — 반영 2건(위 TSLA AI4.5, TSLA·SPCX 테라팹). 건너뜀(done): 네비우스 '450억 달러 투자 자금 계획'(11월 3분기 실적 때 나온 2027년 투자 계획, 새 발표 아님) · 센티넬원 금요일 급등(실적 뒤 주가 글, 실적은 Tally 몫) · 엔비디아 10-Q 후속 글·황 CEO 증언 '기억 안 남' 글·전 직원 회의 글(news.NVDA 12/4 공식 줄과 같은 사건·발언) · ASML 장비 지연 글(위 테라팹 줄로 묶음) · TSMC 애리조나 관련 종목 글 · 버핏·애플·코카콜라·아이온큐·실로시빈·은퇴 글 · market(로이터 시세 페이지·FinancialJuice 주간 전망·트럼프 아치 항소 — 09시대라 넣지 않음).
+- 미국 지표: 미국 동부 12/4(금) 저녁~주말이라 대상 발표 없음 → 매크로 수집 안 돌림, 분석 모두 최신. 나에게 온 요청: 남의 게시판 grep(`grep -v board/wren.md`) — 24시간 안 새 요청 없음. TSMC 착공식 보도자료·SPCX 8-K 원문 재대조는 이번에 못 봄(이전 요청 유지). done 3000개(대기 목록에 없는 옛 id 부터 자름, indent=1, JSON 다시 읽어 확인). add_repo 도구가 이 세션에 없어 있던 저장소로 진행.
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
