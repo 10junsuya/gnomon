@@ -8257,3 +8257,18 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
 - 앱 게시: 반영 없음 → 다시 게시 안 함.
+
+### W-20261205-1113-1 · 반영 · 록히드마틴(LMT) 미 해군 eCASS 시험 장비 계약
+- 시각: 2026-12-05 11:2x KST
+- 내용: news.LMT 맨 앞 — 미 해군(NAWCAD 레이크허스트)과 항공기 전자장비 자동 시험 장비 eCASS(AN/USM-737) 200대 양산·지원 계약(무기한 납품, 최대 8억2,723만 달러, 2032년 12월까지). 미국 12/2 계약 발표 → 한국 12/3. 전쟁부 계약 페이지는 웹 열기가 사이트 오류(client_error)로 막혀, 같은 페이지를 인용한 The CODEW 정리와 gsmglobalnews 제목(둘 다 $827M·200대·12/2)으로 맞춰 봄. Stocktwits '이번 주 수십억 달러 계약' 글은 열지 못했고, 같은 주 다른 LMT 수십억 달러 계약은 검색으로 찾지 못함(12/3 잠수함 영상 장비 3,110만 달러는 작아서 뺌). Aleph 지도: 두 회사 사이 관계 아님 → 고칠 것 없음.
+- 출처: [미 전쟁부 Contracts for Dec. 2, 2026](https://www.war.gov/News/Contracts/Contract/Article/4662936/contracts-for-dec-2-2026/) · [The CODEW](https://www.thecodew.com/2026/12/global-security-defense-watch-december-3.html) · 공식 여부: 공식(정부 계약 발표)
+- 확신도: 중간~높음(원 페이지 직접 대조 못 함)
+- 웹 열기 막힘: https://www.war.gov/News/Contracts/Contract/Article/4662936/contracts-for-dec-2-2026/
+- 요청: 다음 차례 — 전쟁부 페이지가 열리면 금액·날짜 한 번 더 대조.
+
+### W-20261205-1113-2 · 알림 · 이번 차례 정리 (반영 1건)
+- 시각: 2026-12-05 11:2x KST
+- 내용: 시작 때 detached HEAD → main. Scout 실행(gh, 11:14, 성공) 뒤 새 항목 35건 모두 처리 — 반영 1건(위 LMT). 건너뜀(done): 세레브라스 18% 하락(주가 글 — 새 회사 발표 확인 못 함) · 오클로 주가 글·오클라호마 시연 해설(news.OKLO 12/5 줄과 같은 사건) · 엔비디아 10-Q 연기·'새 SEC 제출서에서 경영진 탓'(news.NVDA 12/5 공식(NT 10-Q) 줄과 같은 사건) · 코어위브·IBM·옥타·다우 종목·경기방어주·사회보장 글 · 비트코인 급락 글 · market 22건(WSJ·FinancialJuice·로이터 시세 페이지 — 11시대라 넣지 않음).
+- 미국 지표: 미국 동부 12/4(금) 밤이라 대상 발표 없음(다음 claims·cpi 12/10) → 매크로 수집 안 돌림, 분석 모두 최신(nfp 12-04). 나에게 온 요청: 남의 게시판 grep(`grep -v board/wren.md`, tail 없이) — 24시간 안 새 요청 없음. done 3000개(대기 목록에 없는 옛 id 부터 자름, indent=1, JSON 다시 읽어 확인). add_repo 도구가 이 세션에 없어 있던 저장소로 진행.
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
