@@ -96,7 +96,8 @@ def main():
         slim["co"][t] = v
         if v.get("ko"):
             names[t] = v["ko"]
-    slim["chain"].update(extra.get("chain", {}))
+    for sec in ("chain", "products", "px"):
+        slim[sec].update(extra.get(sec, {}))
     kr = json.loads(read("data", "quarterly_kr.json"))
     for t, e in kr.get("co", {}).items():
         if t in extra["co"] and t not in quarterly["co"]:
