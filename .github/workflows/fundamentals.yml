@@ -1,0 +1,44 @@
+name: 분기 재무 항목 받아오기 (SEC)
+
+# 회사별 분기 원가·판관비·연구개발비·현금흐름·재무상태표를 미국 증권거래위원회(SEC) 공시 데이터에서 받아 data/fundamentals.json 에 저장해요.
+# 앱 화면(index.html)은 건드리지 않아요. 키는 필요 없고, SEC가 요구하는 연락처만 비밀값 SEC_CONTACT 에서 읽어요.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "11 21 * * 6"  # 매주 일요일 한국 06:11
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fundamentals
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/test_collectors.py
+      - run: python -u scripts/fetch_fundamentals.py
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+      - name: 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp data/fundamentals.json /tmp/new.json
+          for i in 1 2 3 4; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            cp /tmp/new.json data/fundamentals.json
+            git add data/fundamentals.json
+            git diff --cached --quiet && exit 0
+            git commit -q -m "분기 재무 항목 업데이트"
+            git push -q && exit 0
+            sleep $((i*7))
+          done
+          exit 1
