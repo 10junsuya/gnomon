@@ -137,8 +137,8 @@ def test_kr_deadline():
         try:
             KA.api("company.json", corp_code="0")
             raise AssertionError("멈추지 않았어요")
-        except KA.Quota:
-            pass
+        except KA.Quota as e:
+            assert str(e) == "time"
     finally:
         KA.DEADLINE_MIN, KA.T0 = keep
 

@@ -268,10 +268,11 @@ def main():
         kinds[w[0]] += 1
     print("대상 %d곳 · 할 일: 새 분기 %d곳, 처음 받기 %d곳, 거슬러 받기 %d곳 (한 번에 요청 %d번까지)" % (len(todo), kinds[1], kinds[2], kinds[3], MAX_CALLS))
     calls, stopped, done, miss = 0, False, {1: 0, 2: 0, 3: 0}, {}
+    why = ""   # 멈춘 까닭: limit 하루 한도 · time 시간 · calls 정해 둔 요청 수
     seen = {}
     for kind, code, corp, name, years in work:
         if calls + 4 * len(years) > MAX_CALLS:
-            stopped = True
+            stopped, why = True, "calls"
             break
         have = {r[0]: r[1:] for r in co.get(code, {}).get("q", [])}
         fs = {"연결": "CFS", "개별": "OFS"}.get(co.get(code, {}).get("fs"))
@@ -290,9 +291,9 @@ def main():
                         got[n] = parse_report(doc.get("list") or [])
                         note_accounts(doc.get("list") or [], code, seen)
                 have.update(quarters_of_year(year, got))
-        except A.Quota:
-            stopped = True
-            print("한도나 시간이 다 됐어요. 받은 데까지만 저장하고, 다음에 이어서 받아요.")
+        except A.Quota as e:
+            stopped, why = True, (str(e) or "limit")
+            print("%s 받은 데까지만 저장하고, 다음에 이어서 받아요." % ("하루 요청 한도에 걸렸어요." if why == "limit" else "정해 둔 시간이 다 됐어요."))
             break
         except RuntimeError as e:
             miss[code] = "%s: %s" % (name, e)
@@ -335,8 +336,14 @@ def main():
         print("계정 이름 짝 %d개 저장 (data/kr/accounts.json)" % save_accounts(seen))
     print("\n저장: 회사 %d곳 · 이번에 새 분기 %d곳, 처음 받기 %d곳, 거슬러 받기 %d곳 · 요청 %d번%s%s" % (
         len(co), done[1], done[2], done[3], calls, " · 남은 건 다음에 이어서 받아요" if stopped else "", "" if changed else " · 바뀐 숫자 없음"))
-    for c, why in miss.items():
-        print("  - %s %s" % (c, why))
+    for c, m in miss.items():
+        print("  - %s %s" % (c, m))
+    # 자동 작업이 다음 번을 바로 이어서 돌릴지 정하는 표시: more 이어서 · limit 내일 · done 다 받음
+    left = len(work) - sum(done.values())
+    status = "done" if not stopped and left <= 0 else ("limit" if why == "limit" else "more")
+    with open(os.environ.get("KR_DETAIL_STATUS", os.devnull), "w") as f:
+        f.write(status)
+    print("다음: %s (남은 할 일 %d곳)" % ({"done": "다 받았어요", "limit": "내일 이어서", "more": "바로 이어서"}[status], max(left, 0)))
     return 0
 
 
