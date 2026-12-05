@@ -1,7 +1,7 @@
 name: 한국 상장사 전체 받아오기 (OpenDART)
 
 # 한국 상장사 전체의 분기 주요 숫자(data/kr/index.json, data/kr/q-*.json)와
-# 큰 회사들의 자세한 재무 항목(data/kr/detail.json)을 금융감독원 전자공시(OpenDART)에서 받아요.
+# 자세한 재무 항목(data/kr/detail-*.json, 상장사 전체를 매일 조금씩)을 금융감독원 전자공시(OpenDART)에서 받아요.
 # 앱 화면(index.html)은 건드리지 않아요. 키는 GitHub 비밀값 DART_API_KEY 에서만 읽어요.
 # 처음 한 번은 2015년부터 다 받아서 오래 걸리고(두세 시간), 그다음부터는 최근 2년만 받아요.
 # 단계마다 정해 둔 시간이 지나면 스스로 멈추고, 받은 데까지 바로 저장해요. 남은 건 다음에 이어서 받아요.
@@ -54,11 +54,13 @@ jobs:
             sleep $((i*7))
           done
           exit 1
-      - name: 큰 회사 자세한 항목
+      - name: 자세한 항목 (상장사 전체를 조금씩)
         if: ${{ github.event.inputs.only != 'list' }}
         run: python -u scripts/fetch_kr_detail.py
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          KR_DETAIL_ALL: "1"
+          KR_DETAIL_MAX_CALLS: "3000"
           KR_DEADLINE_MIN: "140"
       - name: 저장 (자세한 항목)
         if: ${{ always() }}

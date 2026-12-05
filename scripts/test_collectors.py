@@ -150,6 +150,27 @@ def test_kr_capex_sign():
     assert KD.parse_report(rows)["capex"] == (1000, 3000)
 
 
+def test_kr_detail_plan():
+    """매일 조금씩: 새 분기 → 처음 받기 → 거슬러 받기 순서, 다시 보는 간격"""
+    import datetime as dt
+    d = dt.date
+    assert KD.due_quarter(d(2026, 12, 5)) == "2026Q3"
+    assert KD.due_quarter(d(2026, 11, 14)) == "2026Q2"
+    assert KD.due_quarter(d(2027, 4, 1)) == "2026Q4"
+    assert KD.due_quarter(d(2027, 2, 1)) == "2026Q3"
+    today = d(2026, 12, 5)
+    todo = [("000001", "c1", "가"), ("000002", "c2", "나"), ("000003", "c3", "다"), ("000004", "c4", "라"), ("000005", "c5", "마")]
+    co = {"000001": {"q": [["2025Q1"], ["2026Q2"]]},     # 3분기가 나올 때가 지났는데 아직 → 새 분기
+          "000003": {"q": [["2023Q1"], ["2026Q3"]]},     # 최신 → 거슬러 받기 2022
+          "000004": {"q": [["2021Q1"], ["2026Q3"]]}}     # 다 받음 → 할 일 없음
+    state = {"000005": {"chk": "2026-12-01", "none": True}}   # 공시가 없던 회사, 한 달 안 지남 → 건너뜀
+    p = KD.plan(todo, co, state, today)
+    assert [(k, c, y) for k, c, _, _, y in p] == [(1, "000001", [2026]), (2, "000002", [2025, 2026]), (3, "000003", [2022])]
+    state["000001"] = {"chk": "2026-12-03"}                   # 이틀 전에 봤으면 새 분기는 기다리고, 거슬러 받기만 해요
+    assert [(k, c, y) for k, c, _, _, y in KD.plan(todo, co, state, today)] == [(2, "000002", [2025, 2026]), (3, "000001", [2024]), (3, "000003", [2022])]
+    assert KD.shard_of("005930").endswith("detail-00.json") and KD.shard_of("373220").endswith("detail-37.json")
+
+
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
         if name.startswith("test_"):
