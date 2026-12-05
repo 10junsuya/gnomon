@@ -1,6 +1,6 @@
 {
-"updated_kst": "2026-12-05 13:37",
-"rot": 124,
+"updated_kst": "2026-12-05 13:44",
+"rot": 5,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
@@ -16,6 +16,26 @@
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "20de7bdbdb79",
+"t": "NVDA",
+"title": "3 AI Chip Stocks Investors May Watch After Nvidia Control Weakness Disclosure",
+"url": "https://finance.yahoo.com/technology/ai/articles/3-ai-chip-stocks-investors-041321943.html",
+"pub": "2026-12-05T04:13:21+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-05T04:44:06+00:00"
+},
+{
+"id": "d250856ae026",
+"t": "ADM",
+"title": "Archer Daniels Midland Sees Strong Margins and Biofuel Demand Heading Into 2027",
+"url": "https://www.marketbeat.com/instant-alerts/event-archer-daniels-midland-sees-strong-margins-and-biofuel-demand-heading-into-2027-2026-12-04/",
+"pub": "2026-12-05T04:12:09+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-05T04:44:06+00:00"
+},
 {
 "id": "7caac9b95e7d",
 "t": "AVGO",
@@ -326,7 +346,8 @@
 "pub": "2026-12-05T01:34:49+00:00",
 "src": "Yahoo Finance",
 "kind": "news",
-"seen": "2026-12-05T01:44:14+00:00"
+"seen": "2026-12-05T01:44:14+00:00",
+"orig_url": "https://www.telegraph.co.uk/business/2026/12/05/nvidia-delays-quarterly-report-over-jensen-huang-affair/"
 },
 {
 "id": "70c8dffd14c1",
@@ -8008,26 +8029,6 @@
 "seen": "2026-12-04T15:44:09+00:00"
 },
 {
-"id": "f9b84c19fc32",
-"t": "TSLA",
-"title": "Musk Sees Optimus as “Probably 80% of Tesla’s Revenue.” Its Fremont Line Is Built for 1 Million a Year",
-"url": "https://www.tikr.com/blog/musk-sees-optimus-as-probably-80-of-teslas-revenue-its-fremont-line-is-built-for-1-million-a-year",
-"pub": "2026-12-04T14:58:08+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-04T15:38:59+00:00"
-},
-{
-"id": "493bf14028d5",
-"t": "NVDA",
-"title": "GE Vernova Stock Drops as Analyst Cuts Price Target by More Than Half",
-"url": "https://finance.yahoo.com/m/9900a7f3-3e7b-3e51-82f3-004bf6283a99/ge-vernova-stock-drops-as.html",
-"pub": "2026-12-04T14:56:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-04T15:14:12+00:00"
-},
-{
 "id": "273f7d2ccef3",
 "t": "",
 "title": "Trump: Waltz replacement at United Nations to be revealed at the right time",
@@ -8528,6 +8529,16 @@
 "seen": "2026-12-05T02:20:53+00:00"
 },
 {
+"id": "b380b52f8d89",
+"t": "",
+"title": "Milton Capital PLC (MII.L) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1hU1pZRXdIMkQwWHpyWWVYbjA1VWhsdU1aNVZqRW9kejZNZFhLYm9tbDY2eloxOHhLYTdsOUxVQk1vSThfbU1xU0owOXlxZmh2bWdZaUVwaGQtU3A1Y2tERUUyaEJvek5YVUE?oc=5",
+"pub": "2026-12-04T23:59:48+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-05T04:44:06+00:00"
+},
+{
 "id": "8c95671b6248",
 "t": "",
 "title": "MINI BASED SPX (.XSP) | Stock Price & Latest News - Reuters",
@@ -8688,6 +8699,16 @@
 "seen": "2026-12-05T03:14:04+00:00"
 },
 {
+"id": "8a5fc9406067",
+"t": "",
+"title": "Old Market Capital Corp (OMCC.PK) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE01SlNLRlI4TThtN2w2R3lUaE5yU3hrNHZLZHFIaGk4eTVLN2tUVjZWdHQ1VWlfWDZHX2RhTm1FNzVtLWFEazA5cnp0SnBDNnh6NzZrN1pWZHJ5Ql9YYVJHR1lnYjMxMkVwcUktVg?oc=5",
+"pub": "2026-12-04T23:38:51+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-05T04:44:06+00:00"
+},
+{
 "id": "097a31704264",
 "t": "",
 "title": "4891.JSD - | Stock Price & Latest News - Reuters",
@@ -8696,6 +8717,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-12-05T04:37:06+00:00"
+},
+{
+"id": "f18a174803e7",
+"t": "",
+"title": "HubSpot, Inc. (HUBS.P) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9UU2dDOUgzQWtaaTQyRXFOOVB5SUNwenYtbUdOVzBmZV9iRnh2QUZ2WVFqZWQ0ckYweWhjSndXZE9FZmw5UGlrakV6aWdzbDhEdnNETTk1MEtNSlFWUExGTV9QV3V3QkxkVk9j?oc=5",
+"pub": "2026-12-04T23:36:08+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-05T04:44:06+00:00"
 },
 {
 "id": "94140416f7cf",
@@ -8936,6 +8967,16 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-12-04T23:13:59+00:00"
+},
+{
+"id": "966708f4f20c",
+"t": "",
+"title": "iShares MSCI Saudi Arabia ETF (KSA) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFAzc1hRcVg5ZFluM0tGYUhYTUlSQmpsNTJINUJrTFB1akVpaE1CNWhMYkhob1BDeVcyalhzUlRVbDRhdllyUUpuRXBRcjhkNTVmMUZUZHc2MDdlOFd1cTdsb2N2VU1WSjA?oc=5",
+"pub": "2026-12-04T22:44:30+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-05T04:44:06+00:00"
 },
 {
 "id": "965a692404a3",
@@ -9858,6 +9899,16 @@
 "seen": "2026-12-04T21:45:33+00:00"
 },
 {
+"id": "f47947c8f203",
+"t": "",
+"title": "TW0006409006.TXEA%5EJ24 - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNbS1TeEthZVo0bXUtTXdPclBXd0c0X1BIR04wdTZOaDBxS2ktOFJBc1RJRF9LZ0otQWVRSHY1bFItdDVPM2IxY0hUeWRhNXExZHgxQlhnNU1kUDMxY0ZrSnViZnRxQl9fNFBWN3dQZzJQalkxeVg3bUlIczRrVFdjUWk5WVl1em05aHVYbnpJb2tfeVNPUjhpb0lKUU4zZw?oc=5",
+"pub": "2026-12-04T21:21:38+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-05T04:44:06+00:00"
+},
+{
 "id": "65124bef79e6",
 "t": "",
 "title": "Nvidia Slides 8% on Filing Concerns as Anthropic Surges Ahead of Nasdaq 100 Debut | Closing Bell",
@@ -10156,6 +10207,16 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-12-04T21:14:12+00:00"
+},
+{
+"id": "896abbe0376e",
+"t": "",
+"title": "Cyabra Inc (CYAB.OQ) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE50Mm1GUFhyWlFHOGxMa2tEQ2FZdER1ZF9YNl8wWE45THFsRVg5cDJNc3FlYVFyczAzeTk2bm5kWEdWendLcFBPY3NmWlhXYTB3ZWNNblJ1ME0xZG5KUzcyQm5fV3NjUnpL?oc=5",
+"pub": "2026-12-04T21:12:50+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-05T04:44:06+00:00"
 },
 {
 "id": "a03fb553396b",
@@ -10963,66 +11024,6 @@
 "title": "2153.J3 - | Stock Price & Latest News - Reuters",
 "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5sMUpsVDRNVm9IT0IyR00wX19SM0w2YjZSWGRMbGZ2Yl9fR3cxRzFGaTd3YVZQQnhJRDFwSlpERmVDdE9IMjVHNUFBOXBqQWtTVXFUNnROSkhnV2lWZ0tjSnE4TFdEOFhOaEZwY3RNSjJTZ2k3NXlkM0hR?oc=5",
 "pub": "2026-12-04T20:16:16+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-05T00:45:39+00:00"
-},
-{
-"id": "d79c98ab3ae6",
-"t": "",
-"title": "Mountain Energy Inc (MTEI.PK) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1URGtvLWtXWnhjX1dtdkRlcEVaNzlWbVVaSUpGc05WNkhvN3YwQS05bHVTV1lhSmR6Wkx0MUJDblQ1aFN5eVRKYjIzczRYeFQ4ODB6Z3QxRGctNnA0Vl9xcnd5RlUwcU5QSVVQc1h4cw?oc=5",
-"pub": "2026-12-04T20:15:33+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-05T01:44:14+00:00"
-},
-{
-"id": "f5715496287a",
-"t": "",
-"title": "Colabor Group Inc (COLFF.PK) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE10NlRua2JYNkR2dnBRT2ZEOGxLbFIwRE9LeDFsZGtnSi1rQTZWTE1OaXNEZFRYYVZCM3F5ZXNod1p3R0dVeHhBdWUxMXpEckowdUl1c2RpYk1HWkxKamRfNEMzUl9FZ3JnU0ZJaTJn?oc=5",
-"pub": "2026-12-04T20:15:28+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T23:13:59+00:00"
-},
-{
-"id": "fda9763c4b04",
-"t": "",
-"title": "Chi Kan Holdings Ltd (CHKHF.PK) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9FLWt0ZDlxQWhSOENRVjBZYnlib2dZRlZoemJ2YXVwWkVsYVU0TEtsdnI5YkNkYjc4dGI2bm52WVlrQXB6YVdtNERQMDZ0M0FNTG1sNTNNQ19UZzZFMS0ydmF3WXk5bzdVVXRHMUhrc3g?oc=5",
-"pub": "2026-12-04T20:14:43+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-05T00:45:39+00:00"
-},
-{
-"id": "62798d5c2a7b",
-"t": "",
-"title": "ALZN.B - Reuters",
-"url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9IdzNiQndzaXhqWnUwdnBQeUNPYXVnbVBNQlNqNjdCdmE5bkwxUnZyY3JHR183WjFHSW5nUzJVVHhPN0FpelNGRVVxblVLZHIzcVlXb2NIa0NoZTBpelpoM3dlbFB1M3ZZVVZwbGhRdw?oc=5",
-"pub": "2026-12-04T20:13:47+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-05T01:44:14+00:00"
-},
-{
-"id": "422142542565",
-"t": "",
-"title": "Corsair Gaming Inc (6C2.MU) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBDdFdGRzd6RlBzakpvQnJqREVvaV9Gb3M5VmhxTHlVVWJpMmd5UU1LS1lyQ2IzVGxjXzdKanZkeHkxbmlaeGN4VGhjT0NQVVNhaHkwal9nNm00YmJBQjktU215WjdKWjhCV05j?oc=5",
-"pub": "2026-12-04T20:13:31+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-05T02:44:05+00:00"
-},
-{
-"id": "3ab1914b2169",
-"t": "",
-"title": "Lake Superior Acquisition Corp (LKSPR.O) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5QS05SRkhRZ0pnY3RnanNwTkJOS2lXQ0plckdiS3RKTG1xajB3dWk1cEd2RmRNRDdTYTJOM0t6M2tYTWJGNUgtVlNMeUNRY3MydkQxelN0YjF3MkNUZ3N5NDRpYmRyb29Zd0l4bzh3?oc=5",
-"pub": "2026-12-04T20:13:04+00:00",
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-12-05T00:45:39+00:00"
