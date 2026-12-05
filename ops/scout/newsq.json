@@ -1,10 +1,10 @@
 {
-"updated_kst": "2026-12-05 16:58",
-"rot": 6,
+"updated_kst": "2026-12-05 17:52",
+"rot": 66,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
-"GlobeNewswire": "0건",
+"GlobeNewswire": "실패 HTTPError",
 "PR Newswire": "2건",
 "Business Wire": "0건",
 "CNBC": "63건",
@@ -16,6 +16,16 @@
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "d5201a3ba58c",
+"t": "NVDA",
+"title": "Lucid’s Gross Margin Improved. But Here’s What That Number Didn’t Tell You.",
+"url": "https://www.fool.com/investing/2026/12/05/lucid-s-gross-margin-improved-but-here-s-what-that-number-didn-t-tell-you/",
+"pub": "2026-12-05T08:25:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-05T08:52:09+00:00"
+},
 {
 "id": "d11413e40cdf",
 "t": "NVDA",
@@ -77,6 +87,16 @@
 "seen": "2026-12-05T07:58:04+00:00"
 },
 {
+"id": "fbd4ed75d83b",
+"t": "SAIL",
+"title": "SailPoint (SAIL) AWS AI Push Leaves Valuation Looking Full",
+"url": "https://finance.yahoo.com/markets/stocks/articles/sailpoint-sail-aws-ai-push-071219629.html",
+"pub": "2026-12-05T07:12:19+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-05T08:52:09+00:00"
+},
+{
 "id": "1aa1c9c7f809",
 "t": "GEV",
 "title": "GE Vernova Raises Gas Contract Outlook, Sees $250 Billion Backlog by 2027",
@@ -115,6 +135,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-05T07:58:04+00:00"
+},
+{
+"id": "0038b8e338a2",
+"t": "BAH",
+"title": "Booz Allen Hamilton (BAH) Stock Looks 30% Undervalued On Cash Flow",
+"url": "https://finance.yahoo.com/markets/stocks/articles/booz-allen-hamilton-bah-stock-061926141.html",
+"pub": "2026-12-05T06:19:26+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-05T08:52:09+00:00"
 },
 {
 "id": "65b70bef28ee",
@@ -7999,34 +8029,204 @@
 "seen": "2026-12-04T16:13:48+00:00"
 },
 {
-"id": "c87f1799be83",
-"t": "ORCL",
-"title": "Update: Market Chatter: OpenAI Grapples With Internal Q4 Revenue Target",
-"url": "https://finance.yahoo.com/technology/ai/articles/market-chatter-openai-grapples-internal-150653170.html",
-"pub": "2026-12-04T15:06:53+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-04T15:14:12+00:00"
+"id": "f221c9600336",
+"t": "",
+"title": "Qatar energy minister Kaabi: North Field West project to be delayed as equipment imports blocked by Hormuz disruption",
+"url": "https://www.financialjuice.com/News/9881343/Qatar-energy-minister-Kaabi-North-Field-West-project-to-be-delayed-as-equipment-imports-blocked-by-Hormuz-disruption.aspx?xy=rss",
+"pub": "2026-12-05T08:52:30+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-05T08:52:09+00:00"
 },
 {
-"id": "66c983cc7f99",
-"t": "MU",
-"title": "Why Did Micron Stock Jump On Thursday?",
-"url": "https://www.trefis.com/stock/mu/articles/631468/why-did-micron-stock-jump-on-thursday/2026-12-04",
-"pub": "2026-12-04T15:06:35+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-04T15:38:59+00:00"
+"id": "a1663cdb9731",
+"t": "",
+"title": "Qatar energy minister Kaabi: three new gas trains to start in 2027 as part of North Field expansion",
+"url": "https://www.financialjuice.com/News/9881342/Qatar-energy-minister-Kaabi-three-new-gas-trains-to-start-in-2027-as-part-of-North-Field-expansion.aspx?xy=rss",
+"pub": "2026-12-05T08:50:54+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-05T08:52:09+00:00"
 },
 {
-"id": "fe6f9dadd294",
-"t": "BIIB",
-"title": "Why Is Alnylam Pharmaceuticals Stock Going Up?",
-"url": "https://www.trefis.com/stock/alny/articles/631463/why-is-alnylam-pharmaceuticals-stock-going-up/2026-12-04",
-"pub": "2026-12-04T15:06:34+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-04T15:38:59+00:00"
+"id": "dff40685dd90",
+"t": "",
+"title": "Qatar energy minister Kaabi: Qatar's Pearl gas-to-liquids plant to restart in weeks after repairs from Iranian attacks",
+"url": "https://www.financialjuice.com/News/9881341/Qatar-energy-minister-Kaabi-Qatars-Pearl-gas-to-liquids-plant-to-restart-in-weeks-after-repairs-from-Iranian-attacks.aspx?xy=rss",
+"pub": "2026-12-05T08:50:29+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-05T08:52:09+00:00"
+},
+{
+"id": "066d8bd649af",
+"t": "",
+"title": "UK MI6 spy chief Metreweli: we are not on unavoidable path to war",
+"url": "https://www.financialjuice.com/News/9881333/UK-MI6-spy-chief-Metreweli-we-are-not-on-unavoidable-path-to-war.aspx?xy=rss",
+"pub": "2026-12-05T08:45:02+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-05T08:52:09+00:00"
+},
+{
+"id": "65df05f1be6d",
+"t": "",
+"title": "UK MI6 spy chief Metreweli: Iran's aggressive actions could reignite war",
+"url": "https://www.financialjuice.com/News/9881332/UK-MI6-spy-chief-Metreweli-Irans-aggressive-actions-could-reignite-war.aspx?xy=rss",
+"pub": "2026-12-05T08:45:02+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-05T08:52:09+00:00"
+},
+{
+"id": "35cb8aeef352",
+"t": "",
+"title": "UK MI6 spy chief Metreweli: agency tracking emerging ‘potentially catastrophic’ risks from al",
+"url": "https://www.financialjuice.com/News/9881331/UK-MI6-spy-chief-Metreweli-agency-tracking-emerging-potentially-catastrophic-risks-from-al.aspx?xy=rss",
+"pub": "2026-12-05T08:45:02+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-05T08:52:09+00:00"
+},
+{
+"id": "5bbf3741b6b9",
+"t": "",
+"title": "UK MI6 spy chief Metreweli: Expect heightened cognitive warfare from Russia",
+"url": "https://www.financialjuice.com/News/9881330/UK-MI6-spy-chief-Metreweli-Expect-heightened-cognitive-warfare-from-Russia.aspx?xy=rss",
+"pub": "2026-12-05T08:45:02+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-05T08:52:09+00:00"
+},
+{
+"id": "a07601ca0f03",
+"t": "",
+"title": "UK MI6 spy chief Metreweli: Britain has no intent to deliver strategic defeat to Russia",
+"url": "https://www.financialjuice.com/News/9881329/UK-MI6-spy-chief-Metreweli-Britain-has-no-intent-to-deliver-strategic-defeat-to-Russia.aspx?xy=rss",
+"pub": "2026-12-05T08:45:02+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-05T08:52:09+00:00"
+},
+{
+"id": "735f830aa06b",
+"t": "",
+"title": "UK MI6 spy chief Metreweli: must collaborate with China to handle AI risks",
+"url": "https://www.financialjuice.com/News/9881328/UK-MI6-spy-chief-Metreweli-must-collaborate-with-China-to-handle-AI-risks.aspx?xy=rss",
+"pub": "2026-12-05T08:45:02+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-05T08:52:09+00:00"
+},
+{
+"id": "59a2f9011d70",
+"t": "",
+"title": "Saudi-led coalition: to retaliate against Houthi strikes on civilians and infrastructure",
+"url": "https://www.financialjuice.com/News/9881327/Saudi-led-coalition-to-retaliate-against-Houthi-strikes-on-civilians-and-infrastructure.aspx?xy=rss",
+"pub": "2026-12-05T08:40:09+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-05T08:52:09+00:00"
+},
+{
+"id": "bb95a3da93f7",
+"t": "",
+"title": "Saudi-led coalition: strike inflicted minor material damage, no casualties",
+"url": "https://www.financialjuice.com/News/9881326/Saudi-led-coalition-strike-inflicted-minor-material-damage-no-casualties.aspx?xy=rss",
+"pub": "2026-12-05T08:39:36+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-05T08:52:09+00:00"
+},
+{
+"id": "0821df7adc72",
+"t": "",
+"title": "Saudi-led coalition: yemen's Houthis launch attack on Farasan port marine pier",
+"url": "https://www.financialjuice.com/News/9881325/Saudi-led-coalition-yemens-Houthis-launch-attack-on-Farasan-port-marine-pier.aspx?xy=rss",
+"pub": "2026-12-05T08:39:15+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-05T08:52:09+00:00"
+},
+{
+"id": "d6288b7ed41b",
+"t": "",
+"title": "China's central bank deputy governor: China will ensure tight integration of investment in physical and human capital",
+"url": "https://www.financialjuice.com/News/9881324/Chinas-central-bank-deputy-governor-China-will-ensure-tight-integration-of-investment-in-physical-and-human-capital.aspx?xy=rss",
+"pub": "2026-12-05T08:37:20+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-05T08:52:09+00:00"
+},
+{
+"id": "9ed4a21f4b34",
+"t": "",
+"title": "China's central bank deputy governor: China will further boost effective domestic demand during 15 five-year plan",
+"url": "https://www.financialjuice.com/News/9881323/Chinas-central-bank-deputy-governor-China-will-further-boost-effective-domestic-demand-during-15-five-year-plan.aspx?xy=rss",
+"pub": "2026-12-05T08:36:56+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-05T08:52:09+00:00"
+},
+{
+"id": "68f9f0171200",
+"t": "",
+"title": "UKMTO: all crew safe and accounted for, no environmental impact reported",
+"url": "https://www.financialjuice.com/News/9881315/UKMTO-all-crew-safe-and-accounted-for-no-environmental-impact-reported.aspx?xy=rss",
+"pub": "2026-12-05T08:29:38+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-05T08:52:09+00:00"
+},
+{
+"id": "6ece939131f6",
+"t": "",
+"title": "UKMTO: tanker hit by unidentified projectile causing fire, now extinguished",
+"url": "https://www.financialjuice.com/News/9881314/UKMTO-tanker-hit-by-unidentified-projectile-causing-fire-now-extinguished.aspx?xy=rss",
+"pub": "2026-12-05T08:29:24+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-05T08:52:09+00:00"
+},
+{
+"id": "8a98249cdb17",
+"t": "",
+"title": "Ukmto reports incident 18 nm east of UAE's Fujairah",
+"url": "https://www.financialjuice.com/News/9881313/Ukmto-reports-incident-18-nm-east-of-UAEs-Fujairah.aspx?xy=rss",
+"pub": "2026-12-05T08:28:50+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-05T08:52:09+00:00"
+},
+{
+"id": "226176ed8085",
+"t": "",
+"title": "Binance launches post-quantum support program with initial pledge of at least $10 million",
+"url": "https://www.financialjuice.com/News/9881307/Binance-launches-post-quantum-support-program-with-initial-pledge-of-at-least-10-million.aspx?xy=rss",
+"pub": "2026-12-05T08:15:22+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-05T08:52:09+00:00"
+},
+{
+"id": "3f11901ca41e",
+"t": "",
+"title": "Binance: will make precautionary tweaks to cold wallets, batch consolidate assets into new addresses with unseen public keys on chain",
+"url": "https://www.financialjuice.com/News/9881306/Binance-will-make-precautionary-tweaks-to-cold-wallets-batch-consolidate-assets-into-new-addresses-with-unseen-public-keys-on-chain.aspx?xy=rss",
+"pub": "2026-12-05T08:13:28+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-05T08:52:09+00:00"
+},
+{
+"id": "9d1811b8f52e",
+"t": "",
+"title": "Binance: no public proof quantum computers can crack signature algorithms used by Bitcoin, Ethereum or other major networks",
+"url": "https://www.financialjuice.com/News/9881305/Binance-no-public-proof-quantum-computers-can-crack-signature-algorithms-used-by-Bitcoin-Ethereum-or-other-major-networks.aspx?xy=rss",
+"pub": "2026-12-05T08:11:09+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-05T08:52:09+00:00"
 },
 {
 "id": "8561ee335c2d",
@@ -8147,6 +8347,16 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-12-05T03:43:58+00:00"
+},
+{
+"id": "12b3c1b486d6",
+"t": "",
+"title": "Weng Fine Art AG (WFTG.F) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE45RFJHdnk1MTRtMzlybFNDRXBWUFA2bEZ6LXh4VGtlUk81UkNjTGJ0RDJjN2RoakZkdTBmWDh4UnB6a3ptNHZJWW9wWXctVjJsejFFMXo0QmxtdW9iYzVkdVpQdENSTjlKQUpB?oc=5",
+"pub": "2026-12-05T03:28:17+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-05T08:52:09+00:00"
 },
 {
 "id": "9a1656ef9f8e",
@@ -8277,6 +8487,16 @@
 "src": "WSJ",
 "kind": "market",
 "seen": "2026-12-05T02:13:59+00:00"
+},
+{
+"id": "ee06301164c3",
+"t": "",
+"title": "Cogeco Communications Inc (CGEAF.PK) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9xTTF0Zlp3bkozY1JJM0RqMVVYdzFsY0xWV2trdExnWk5zcTh4ZVdQRU5JTU9jLUFfYW1Zd1l1ZUZBQ0UtMEt3M0hvbmpZaUN4TGdIMExSX3ZFeFVZSlhMTi1lWFFrM09ldDAwVFNqZVQ?oc=5",
+"pub": "2026-12-05T01:41:43+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-05T08:52:09+00:00"
 },
 {
 "id": "cfd96f367d78",
@@ -9399,6 +9619,16 @@
 "seen": "2026-12-05T04:13:59+00:00"
 },
 {
+"id": "a043923c219d",
+"t": "",
+"title": "IHEVAb.IS%5EL08 - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNbmI5SzFTekI4dE9iV2N1azhKSzIwTFEtalk3YzZmRXNuaFNUNmZUdnpyaUp0aWgzYW82MjQycUlUcWctanR1d0d4QzBnNUYwT0h4R01xM1ZnMVJyVDlHX2VNZVZ0YTF6dy1iVjZRd05ySW52c3RZQk5jY2YtVDVzeF9vZVBGTDJ4dXJLUmlFbzg?oc=5",
+"pub": "2026-12-04T22:36:41+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-05T08:52:09+00:00"
+},
+{
 "id": "78e8c6dbc949",
 "t": "",
 "title": "Saudi-led coalition: ballistic missile launched by Yemen's Houthis toward Riyadh region intercepted and destroyed",
@@ -10019,6 +10249,16 @@
 "seen": "2026-12-04T22:13:55+00:00"
 },
 {
+"id": "3915c2dd7f11",
+"t": "",
+"title": "IDX BASIC MATERIALS INDEX (.JKBASIC) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE95b1g1N215VGVxWnZ1RFllbW9wMmx0Nm13MjlyTU13RVZYRGs0NzhGMkFLSWdkLThQSlJpOG9WQXR2a1dfcV9XUG1Sbm1RMTQ4aHRjMERaZmI1NkFScThuVkVLWEtEdw?oc=5",
+"pub": "2026-12-04T21:41:51+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-05T08:52:09+00:00"
+},
+{
 "id": "4c379613fe07",
 "t": "",
 "title": "1951.ODX - Reuters",
@@ -10449,6 +10689,16 @@
 "seen": "2026-12-05T03:32:12+00:00"
 },
 {
+"id": "f09e0fde03f9",
+"t": "",
+"title": "Tokyo Theatres Co Inc (9633.T) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5BdU1IT1o3V2I5aFdieFVnZHhUaEVtcmV6MFVSNmlCYTU3Mkx6cnB5eTExX2FtcmNFVnNHQjY0c0hSdWt2bWlGNzhubVdRN2NDWWpqcjZhZllvaHdiRGdmODVmYTZkVGNRTG1N?oc=5",
+"pub": "2026-12-04T21:17:29+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-05T08:52:09+00:00"
+},
+{
 "id": "71846d9c303d",
 "t": "",
 "title": "Urban Edge Properties (UE.Z) | Stock Price & Latest News - Reuters",
@@ -10659,6 +10909,16 @@
 "seen": "2026-12-04T21:14:12+00:00"
 },
 {
+"id": "c37f890be4fd",
+"t": "",
+"title": "Aurora Cannabis Inc. (ACB.O) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5HT0wzQ19ZR0pwMTJPMGhISlF1NExXVXVoVS1MXzBVWlV1Qm4wby1Ca0RWRFhzelJZWmFMamdUSl9vbjdSNy16UV9pTzFYem8zOHg2NVM5WGVhMlNBdzNjR0VtZ0VXUzRSVVBVTg?oc=5",
+"pub": "2026-12-04T21:09:21+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-05T08:52:09+00:00"
+},
+{
 "id": "5fbba23f7ebd",
 "t": "",
 "title": "SANUWAVE Health Inc (SNWV.OQ) | Stock Price & Latest News - Reuters",
@@ -10767,266 +11027,6 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-12-04T21:14:12+00:00"
-},
-{
-"id": "fbc0196a9e18",
-"t": "",
-"title": "Huang closed-door interview transcript released - Fox News $NVDA",
-"url": "https://www.financialjuice.com/News/9880818/Huang-closed-door-interview-transcript-released---Fox-News-NVDA.aspx",
-"pub": "2026-12-04T21:05:49+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-04T21:14:12+00:00"
-},
-{
-"id": "c8e1c8524309",
-"t": "",
-"title": "Delinquency Rates Edging Lower: Michelle Meyer",
-"url": "https://www.bloomberg.com/news/videos/2026-12-04/delinquency-rates-edging-lower-michelle-meyer-video",
-"pub": "2026-12-04T21:00:01+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-04T21:14:12+00:00"
-},
-{
-"id": "6b3e8a7a8133",
-"t": "",
-"title": "Exxon Mobil executives inspected key heavy oil project in Venezuela in which China's CNPC has a stake - sources $XOM",
-"url": "https://www.financialjuice.com/News/9880807/Exxon-Mobil-executives-inspected-key-heavy-oil-project-in-Venezuela-in-which-Chinas-CNPC-has-a-stake---sources-XOM.aspx",
-"pub": "2026-12-04T20:57:44+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-04T21:14:12+00:00"
-},
-{
-"id": "eb555cc4c70a",
-"t": "",
-"title": "MXTDF.PK%5EI10 - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPZXF6UTQzeFlCRGhHZEtKZzZRTW9uUldPM1VITjhNOEdUMV9yb2U3ZWdSRDNaeHFib3lfVWpEQ2VBaUZlem55ZXFWMHNYdDRscUN1X2VQRTZrLVdITi1fVlY3Y1NhQTEtc1hFX1BXUFRjLUxLWklhUVZBbXE5clRwU2VlTQ?oc=5",
-"pub": "2026-12-04T20:56:04+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-05T01:44:14+00:00"
-},
-{
-"id": "9403ab7f919c",
-"t": "",
-"title": "3WI.F%5EH21 - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxORXo2aFM5T1Y3bXRtcDlORVdHX3dwNVliRXlWQkU3enNrWnQ4cU1JelBZSGVzamxDS3JXdlJnbDNNRE5GT2oxcmFmSEFUMWdDMjNoVG5ZMFpNYUpaLUVMYUhxbnd3aTlmRTNHQ2RLSEkzeU5ZaEo2WDgyZi1YWVVSbFlMaDN2aE0?oc=5",
-"pub": "2026-12-04T20:55:59+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-05T01:14:01+00:00"
-},
-{
-"id": "42de65c679e0",
-"t": "",
-"title": "1446.JAX - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPU2htRFU1QmZPNkRQN0JXYXlaSk03dEJlMzFNSlBlQnMzMTBUVmFxeUdOWlNBM0MyQTdmdG9jOFVfNzNBTks1TDdYeFBLaEFNU242bjQ1QXExYmpXanlaS0s4UXF0b0tjSW9SM1ZLTURnRG9HSnhuSFBQMllkOWQ2TExvUzJRYVpDWFVQU0x3OG8?oc=5",
-"pub": "2026-12-04T20:55:49+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-05T02:13:59+00:00"
-},
-{
-"id": "a33160ec9bc1",
-"t": "",
-"title": "6317.JNU - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE8tTEN5bFE3RmhDYVE5NTlmdjg1ZkJFWUNlSUFzWkhNTkdzWXpHT2p5M1hMYklPdjhiR2tkN1ZBbk5BRDdmNVhXZTBQSTV1aDdBRjFid0dPc2N6U3V4Mmtzb0F6LURVWkdyLVFsa2ZEaWpxZE9XVE9KYXpsa2g?oc=5",
-"pub": "2026-12-04T20:55:42+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T23:40:33+00:00"
-},
-{
-"id": "7998f803ae86",
-"t": "",
-"title": "099.HK%5EK93 - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOTDRFd1ExbGVPLV84UmV2REpjb0ZJYXVnVGxVVEg4a05odjFYZHRvdTVtbFhDYUs5UDdtVUZ0V1o1TjZaRFkzRldpdk4xbXg1TldhSHI2WkxEWGR5MnNnYXd0YnNZd2trZFE4NGxBaDZQajdReXFFOVBqSmRfS1JWSTRVWmhjRnAzSV9oaXJSWXRjb1dwelZB?oc=5",
-"pub": "2026-12-04T20:55:28+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-05T01:44:14+00:00"
-},
-{
-"id": "b59f3803a2da",
-"t": "",
-"title": "6859.JNU - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNZ0NiaFZCbmxLbGIxSDY1dElYSnlzREVQeWdlekZUdHlrVU9LNks2UlRSZDY2NVRiTjBRTWNtSldTaUtIQk9XRlFlWHc1MHdlX0t1Zm5wTkp4d29BWXZ2cmV2Xzl0SVhyUl85YWhZU09GN1M4THlmd2lHWlB4ekpHU3BFN0pkaWM?oc=5",
-"pub": "2026-12-04T20:55:08+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T23:13:59+00:00"
-},
-{
-"id": "9ecc29b7d024",
-"t": "",
-"title": "TW0001582005=TWEA%5EA19 - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNNVNjZkJjaHdFR2I5aFNSYng4SXAzRFAyOS1LTFF6dlFJaGxxTzB4SVlJODI1Y1JUaXRPbllaMk42bkI0WWp1N2pTSmtJcndNck1QMzQ2V0RZbTlOUUc1dG1YNjhsSUJyblkwRXBVWTlHRlRjNGJiajAwOXlRSHFIMjJfaVYxa3JxbWVwNml1TTc3b2hRMEJ3bw?oc=5",
-"pub": "2026-12-04T20:54:15+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T23:13:59+00:00"
-},
-{
-"id": "880c6f74984a",
-"t": "",
-"title": "LP65125500 - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9ZQ2poanhtem45U2MzXzhtREhsWm1HWjliRHRtNTlpQm1MRW5fY0JZR1pVNy1VU3VpQTlyRFJGNDZYaFlhYmFIRDJQZG10UGdTYnM5ZDRRSkZaOEhrUktSQ3FlYzNrM0E5WE5jZFMtVmFPN1I2NFVwOVpOWU40Zw?oc=5",
-"pub": "2026-12-04T20:54:04+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-05T02:44:05+00:00"
-},
-{
-"id": "d5d99a750734",
-"t": "",
-"title": "1951.HS - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9oUldRLUlDeWVWTEVuRGxWWXFxNGZJRlVmYzB0Z0REeFlMM21vWm56LVRQc1JnaHFpR3JvRnNQQ0xHYllSeU1BRXVkWGlNN3hPSU1xT0hnVC1uOVBQTFpBU0JhcE5XNXFRUU1OYnU1ME5ydS14RnlXYlFn?oc=5",
-"pub": "2026-12-04T20:54:03+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-05T01:14:01+00:00"
-},
-{
-"id": "7ac38ea1fdda",
-"t": "",
-"title": "Paramount Gold Nevada Corp (P9G.D) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFA5bXBrR1lIU0tUdXhqSFkxcEIweksxLUxzNHlRaVVCSFJMMGZNLTVfY0w1c3lXYzRoN0RkT2g1MVdjWUpOa1NfWXV0dzlKU0FqTUl3ZldHdnFXUmRYWm5sWXFUaXhGb2p1alE?oc=5",
-"pub": "2026-12-04T20:53:42+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-05T02:13:59+00:00"
-},
-{
-"id": "4085ecf51dd5",
-"t": "",
-"title": "Northern Shield Resources Inc (NRN.V) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9DVlI3czFpVFUwa0JnMXZEN1hNVlpCbkRwWVBWY3dFbW9ZMlN4N1VybWRRWm9oaXluSFJhYnVTVEJ4Um1ISVVMQ3dacGlxbkRlbkgxdDZlRk9rUjI3Vzd1U0UwMVdfRGFVUGc?oc=5",
-"pub": "2026-12-04T20:53:09+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T23:13:59+00:00"
-},
-{
-"id": "a2ffcfed608e",
-"t": "",
-"title": "TRF Ltd (TTRO.M3) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9yaW40YzhSYmVlTHJCLUZtYmc5dEVSWEYwNW1yMWVfRGtFLWE1VVF4NEg0SzhxTFhKMlpkdkpEQTRYOWZ5czM1STlyUDhQbzF4SllENm45RWlrMzhlaFpOempnaXN5dlhuUGhlS3lTdw?oc=5",
-"pub": "2026-12-04T20:51:09+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-05T01:14:01+00:00"
-},
-{
-"id": "723a27ab31b1",
-"t": "",
-"title": "Oil Futures Extend Losses on Supply Outlook",
-"url": "https://www.wsj.com/finance/commodities-futures/oil-muted-as-positive-supply-signs-vie-with-war-risks-b239bb97",
-"pub": "2026-12-04T20:51:00+00:00",
-"src": "WSJ",
-"kind": "market",
-"seen": "2026-12-04T23:40:33+00:00"
-},
-{
-"id": "be9faac8dd38",
-"t": "",
-"title": "UCA AG (UCA1.F) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9fbUF0cGFzU2VyZEZrWkkyNXlmaHZZS1NjZ3o2MXVJcC10VnU4TVRubklEcW5mb0E2cjd2Smlua1lJNUtSSWNrV2FNUGZGb0szNkdtTkt6UnhnbjBIcjFyY2lab1RBSHlVVFF5MFZR?oc=5",
-"pub": "2026-12-04T20:50:43+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-05T06:38:43+00:00"
-},
-{
-"id": "7093243dc74d",
-"t": "",
-"title": "MOC Imbalance",
-"url": "https://www.financialjuice.com/News/9880806/MOC-Imbalance.aspx?xy=rss",
-"pub": "2026-12-04T20:50:31+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-04T20:52:54+00:00"
-},
-{
-"id": "62ad5fd18270",
-"t": "",
-"title": "Compass Minerals International, Inc. (CMP) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9rN1NOYW1PclptbDk2MW8zY0FXMGRuWTBIWS12ZWZ4SzR0QVgzUktNUzBka2V0TmdZT01DX3RUYWVUV1VSci1ia2Vtd1FXUDBZaTdJM1YtNWlmb2F4a1p4SGpoUXlXR28?oc=5",
-"pub": "2026-12-04T20:49:58+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T23:40:33+00:00"
-},
-{
-"id": "3a4327b0196f",
-"t": "",
-"title": "American Realty Investors Inc (ARL.P) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBVMEM1QnFpSWtVVnIzM0RER1BHTUNVN2poWkFuWE1jcDhVaUJ6QjBnUWFJaUlrcWpUTlNjWUhpd19QZVBicFNEU2NBb2U0S3RzeWJqdjd0cWpQQ0hPUEkwXzBaOFA1b29zMzlOeQ?oc=5",
-"pub": "2026-12-04T20:49:51+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-05T04:37:06+00:00"
-},
-{
-"id": "c01a92864bb9",
-"t": "",
-"title": "O9168O.T - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNUmpMd3NRNHFlNzFNUGFMMEp5X2NYTlBRZTc1dzhsR2Uza2R4bkQ0dkZrMm4yQTRTMHlGTG80SnNtWU9OQURmS3BpVEtraHFzMFU3dmJwLVM3NW5JRTJ5WDA2X1Q3eTd5MEtRTDlMTkJ3bUpaU0JsUndjeU5vTVpTZEpfT2JqWldoOFE?oc=5",
-"pub": "2026-12-04T20:47:59+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T23:43:59+00:00"
-},
-{
-"id": "fda4fe7ce6ba",
-"t": "",
-"title": "United Development Company QPSC (UDCD.QA) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5lWlFzMmVrdTZwSmNtMUozT29yYUhvME5sODZXV2k2N1NMUlE2TDZYYzBaTEZrUUZhVXdPZm9ESW91NWNzUnlTNjRVS0xVSm1yWDJPUXkybU4xTHJ4alJiM2xoelpzcVlDdnhFdw?oc=5",
-"pub": "2026-12-04T20:46:12+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-05T01:44:14+00:00"
-},
-{
-"id": "1b49dae54ced",
-"t": "",
-"title": "National Economic Council's Hassett ends remarks on Fox News",
-"url": "https://www.financialjuice.com/News/9880792/National-Economic-Councils-Hassett-ends-remarks-on-Fox-News.aspx?xy=rss",
-"pub": "2026-12-04T20:44:52+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-04T20:52:54+00:00"
-},
-{
-"id": "ff5822a882da",
-"t": "",
-"title": "WhiteFiber Inc (WYFI.OQ) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBHZUwxMWFJb1VTZzJKdk4zMURZcU5RNnUyTnR3Mk5ZTVZSNXhrLXJrNHZNVlVGYkhPTjRNY01mWTJsZHQyZnFKN2pKTUE4NENXNDdJM3FPU2YwY3MxemctWXViMVlJcFYxWFd0Ng?oc=5",
-"pub": "2026-12-04T20:44:49+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-05T01:14:01+00:00"
-},
-{
-"id": "37ced1904b81",
-"t": "",
-"title": "Cryo-Cell International Inc (CCEL.A) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9uOVZnRHZKdU1SYjZGU2h6Qi1aakZOQzVXSEFvaUVGWVRySllhZVRxS1ZXaElJX3h6bjV3MXcxRGdRMUJmbDFoZmF6azNTUXRIY1R2RnhwWjJ4NVJUbTVRT2xNS1ZUQlZQbWFn?oc=5",
-"pub": "2026-12-04T20:43:43+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-05T00:45:39+00:00"
-},
-{
-"id": "81bc1cd7733a",
-"t": "",
-"title": "EGH Acquisition Corp (EGHAR.O) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9kVzVhUUpZVnV6UWQ3bU5qdlRQM1lYc2k4a2VVVjB4aU9rSVpYbURGNjZ6SU93Qk5Oeno5bFZ2Sk9lamtWR3otWS1LbmtBUlA4VjRMcVZNWVRUZ1czNTJqRjhwVU1RWjBWRXU4Q2JB?oc=5",
-"pub": "2026-12-04T20:43:36+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-05T01:44:14+00:00"
 }
 ]
 }
