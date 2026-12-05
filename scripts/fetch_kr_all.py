@@ -56,12 +56,12 @@ def out_of_time(now=None):
 
 def api(path, **params):
     if out_of_time():
-        raise Quota()
+        raise Quota("time")
     time.sleep(PAUSE)
     doc = json.loads(call(path, **params))
     st = doc.get("status")
     if st == "020":
-        raise Quota()
+        raise Quota("limit")
     if st == "013":
         return None
     if st != "000":
