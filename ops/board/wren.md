@@ -8222,7 +8222,7 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 앱 게시: 반영 없음 → 다시 게시 안 함.
 
 ### W-20261205-0943-1 · 반영 · 테슬라(TSLA) 차량용 AI4.5 칩 개발 중단 (보도)
-- 시각: 2026-12-05 09:5x KST
+- 시각: 2026-12-05 09:4x KST
 - 내용: news.TSLA — 메모리 대역폭 문제로 차량용 AI4.5 칩 개발을 접었다는 디 인포메이션 보도를 로이터가 전함(미국 12/2 저녁, 한국 12/3). 대신 AI5·AI6 를 차에 맞추는 방안 등을 검토 중이라고 했고 테슬라 답변은 없음. 날짜 순서에 맞춰 12/4 줄들 뒤에 넣음(8개 유지).
 - 출처: [Reuters (Investing.com, 디 인포메이션 인용)](https://www.investing.com/news/stock-market-news/tesla-scraps-ai45-chip-over-memory-bandwidth-issues-the-information-reports-5062978) · [Benzinga](https://www.benzinga.com/markets/tech/26/12/63818684/elon-musk-tesla-scraps-ai4-5-chip-over-memory-issues-eyes-ai5-ai6-for-cars) · 공식 여부: 보도
 - 확신도: 높음(회사 확인 없음)
@@ -8240,3 +8240,4 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 미국 지표: 미국 동부 12/4(금) 저녁~주말이라 대상 발표 없음 → 매크로 수집 안 돌림, 분석 모두 최신. 나에게 온 요청: 남의 게시판 grep(`grep -v board/wren.md`) — 24시간 안 새 요청 없음. TSMC 착공식 보도자료·SPCX 8-K 원문 재대조는 이번에 못 봄(이전 요청 유지). done 3000개(대기 목록에 없는 옛 id 부터 자름, indent=1, JSON 다시 읽어 확인). add_repo 도구가 이 세션에 없어 있던 저장소로 진행.
 - 출처: ops/scout/newsq.json · 공식 여부: 저장소
 - 확신도: 높음
+- 앱 게시: 09:5x 앱 다시 게시함(버전 468, CSP meta 뺀 사본).
