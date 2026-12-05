@@ -1,16 +1,16 @@
 {
-"updated_kst": "2026-12-05 12:32",
-"rot": 123,
+"updated_kst": "2026-12-05 12:43",
+"rot": 4,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
-"GlobeNewswire": "실패 HTTPError",
+"GlobeNewswire": "0건",
 "PR Newswire": "2건",
 "Business Wire": "0건",
 "CNBC": "63건",
 "Bloomberg": "40건",
 "WSJ": "61건",
-"Reuters": "100건",
+"Reuters": "실패 HTTPError",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
@@ -25,6 +25,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-05T03:32:12+00:00"
+},
+{
+"id": "6d97874ef179",
+"t": "BABA",
+"title": "Alibaba (BABA) Stock Sees Fair Value Cut As Analysts Weigh AI Cloud And Export Rules",
+"url": "https://finance.yahoo.com/markets/stocks/articles/alibaba-baba-stock-sees-fair-031541179.html",
+"pub": "2026-12-05T03:15:41+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-05T03:43:58+00:00"
 },
 {
 "id": "8b6dee99686c",
@@ -57,6 +67,16 @@
 "seen": "2026-12-05T03:32:12+00:00"
 },
 {
+"id": "f635bfc12cff",
+"t": "BRKB",
+"title": "UBS doubles down on Berkshire Hathaway after Buffett's death",
+"url": "https://www.thestreet.com/investing/ubs-doubles-down-on-berkshire-hathaway-after-buffetts-death",
+"pub": "2026-12-05T03:03:00+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-05T03:43:58+00:00"
+},
+{
 "id": "e3cabbdc6aba",
 "t": "BABA",
 "title": "Alibaba Group Holding Limited Notice of January 19, 2027 Application Deadline for Class Action Lawsuit - Contact Lewis Kahn, Esq. at Kahn Swick & Foti, LLC, Before Application Deadline",
@@ -87,6 +107,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-05T03:14:04+00:00"
+},
+{
+"id": "55ff2d09b64a",
+"t": "SMR",
+"title": "What Would It Take for NuScale Power Stock to Double in 2027?",
+"url": "https://www.fool.com/investing/2026/12/04/what-would-it-take-for-nuscale-power-stock-to-double-in-2027/",
+"pub": "2026-12-05T02:39:10+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-05T03:43:58+00:00"
 },
 {
 "id": "74de11df91a2",
@@ -7998,34 +8028,34 @@
 "seen": "2026-12-04T19:14:03+00:00"
 },
 {
-"id": "13a57d17cc49",
-"t": "SPY",
-"title": "Trump Says Fed Chair Kevin Warsh Called Him Days Before an Expected Rate Hike",
-"url": "https://247wallst.com/investing/2026/12/04/trump-says-fed-chair-kevin-warsh-called-him-days-before-an-expected-rate-hike/",
-"pub": "2026-12-04T14:52:32+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-04T15:44:09+00:00"
+"id": "13b374fda3ae",
+"t": "",
+"title": "US Centcom: exact cause of the incident under investigation, pilot in stable condition",
+"url": "https://www.financialjuice.com/News/9881219/US-Centcom-exact-cause-of-the-incident-under-investigation-pilot-in-stable-condition.aspx?xy=rss",
+"pub": "2026-12-05T03:36:15+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-05T03:43:58+00:00"
 },
 {
-"id": "2e306025dd37",
-"t": "IONQ",
-"title": "What Would It Take For IonQ Stock To Recover?",
-"url": "https://www.trefis.com/stock/ionq/articles/631381/what-would-it-take-for-ionq-stock-to-recover/2026-12-04",
-"pub": "2026-12-04T14:51:41+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-04T15:14:12+00:00"
+"id": "11758690bdc3",
+"t": "",
+"title": "US Centcom: successfully rescued a US Air Force F-16 pilot Dec. 4 after ejection near Oman coast",
+"url": "https://www.financialjuice.com/News/9881218/US-Centcom-successfully-rescued-a-US-Air-Force-F-16-pilot-Dec-4-after-ejection-near-Oman-coast.aspx?xy=rss",
+"pub": "2026-12-05T03:35:55+00:00",
+"src": "FinancialJuice",
+"kind": "market",
+"seen": "2026-12-05T03:43:58+00:00"
 },
 {
-"id": "fd80950eecbe",
-"t": "GOOGL",
-"title": "Large Language Model (LLM) Content Filtering Global Market Report 2026 | Capitalize on 25.6% CAGR Through 2030 with Microsoft, Alphabet, OpenAI, Anthropic, and Mistral AI",
-"url": "https://finance.yahoo.com/technology/ai/articles/large-language-model-llm-content-145100979.html",
-"pub": "2026-12-04T14:51:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-04T15:14:12+00:00"
+"id": "c76af5e3928e",
+"t": "",
+"title": "BofA’s Kiremidjian Sees Miami Finance Growth Filling New Towers",
+"url": "https://www.bloomberg.com/news/articles/2026-12-05/bofa-s-kiremidjian-sees-miami-finance-growth-filling-new-towers",
+"pub": "2026-12-05T03:15:20+00:00",
+"src": "Bloomberg",
+"kind": "market",
+"seen": "2026-12-05T03:43:58+00:00"
 },
 {
 "id": "002ebc474e10",
@@ -10993,36 +11023,6 @@
 "title": "Kaspi.kz AO (KSPI.O) | Stock Price & Latest News - Reuters",
 "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBYMGh5RWUyU3ZUM1NWdU1NZzhEdU5kTUxlb2duSGgzY3pmbUcwMi03aTM4SzFTMXh6bzlFa2dtdUd2dWN3TXI2VWVnckN0aUV4QW4xTVREMWdWd2Vxam91MHhwbHJGeHdhWW5WcGdR?oc=5",
 "pub": "2026-12-04T19:45:25+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-05T02:13:59+00:00"
-},
-{
-"id": "59efd1ed2638",
-"t": "",
-"title": "GIII.ZY - Reuters",
-"url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPTzFvanhqZXhyUTZDc1RLRHZ6Y3J6cUdYNVdRQ2JLYUQwSEpaSXZTMlM4YUR3cmZlWHVWclBGU3gzRFk0TkczN29ocEcwbHlKQTNTVlpDVUR0ZGxzS3FEX1Z2elBBOVFJUVlmdXlETWlwUHRtMWYxM2VCNjAza19oLXhqbEhOQQ?oc=5",
-"pub": "2026-12-04T19:45:10+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-05T01:14:01+00:00"
-},
-{
-"id": "9733a8f6f2e4",
-"t": "",
-"title": "U.S. Treasury, European Bond Yields Extend Falls After Payrolls Miss",
-"url": "https://www.wsj.com/finance/investing/u-s-treasury-yields-decline-as-stock-markets-remain-jittery-employment-data-awaited-67afecc1",
-"pub": "2026-12-04T19:45:00+00:00",
-"src": "WSJ",
-"kind": "market",
-"seen": "2026-12-04T22:41:32+00:00"
-},
-{
-"id": "1064c8f68691",
-"t": "",
-"title": "Agroz Inc (AGRZ.OQ) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBoaHlTUlJGVGl1OG5MeGZaMmpKU2pVNndTNmY3WDQxaFNnQ0F5ai12Nm1jV2s5NlIxbmg0a0V1RXQtT1B0aUlxVmt6X1d6MHQzZzVCT2tIS2paYUpQOUl0RDdjSTc5Mlg2NGcxRg?oc=5",
-"pub": "2026-12-04T19:44:39+00:00",
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-12-05T02:13:59+00:00"
