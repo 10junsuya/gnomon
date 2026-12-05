@@ -143,6 +143,13 @@ def test_kr_deadline():
         KA.DEADLINE_MIN, KA.T0 = keep
 
 
+def test_kr_capex_sign():
+    """설비투자를 마이너스로 적은 회사도 크기로 받아요"""
+    rows = [{"sj_div": "CF", "account_id": "ifrs-full_PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities",
+             "account_nm": "유형자산의 취득", "thstrm_amount": "-1,000", "thstrm_add_amount": "-3,000"}]
+    assert KD.parse_report(rows)["capex"] == (1000, 3000)
+
+
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
         if name.startswith("test_"):
