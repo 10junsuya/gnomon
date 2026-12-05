@@ -147,8 +147,32 @@ def main():
     by_corp = {corp: (code, name) for corp, code, name in todo}
     this_year = datetime.date.today().year
     full = not old_index.get("full")   # 아직 한 번도 끝까지 받지 못했으면 전체 기간
-    years = list(range(FIRST_YEAR if full else this_year - 1, this_year + 1))
+    done_years = set(old_index.get("done_years", []))   # 지난번에 빠짐없이 받은 해 (올해·작년은 늘 다시 받아요)
+    if "done_years" not in old_index:   # 이 기록이 생기기 전에 받은 해: 네 분기 모두 1,000곳 넘게 있으면 받은 것으로 봐요
+        cnt = {}
+        for q in data.values():
+            for label in q:
+                cnt[label] = cnt.get(label, 0) + 1
+        done_years = {y for y in range(FIRST_YEAR, this_year - 1) if all(cnt.get("%dQ%d" % (y, k), 0) >= 1000 for k in (1, 2, 3, 4))}
+    years = [y for y in range(FIRST_YEAR if full else this_year - 1, this_year + 1)
+             if y >= this_year - 1 or y not in done_years]
     print("종목코드가 있는 회사 %d곳 · %d~%d년 %s" % (len(todo), years[0], years[-1], "(처음: 전체 기간)" if full else "(최근 2년만 새로)"))
+
+    # 회사 소개(시장·업종·결산월)를 숫자보다 먼저 받아요. 아직 없는 회사만이고, 시간이 모자라도 업종은 채워지게요
+    need = [code for _, code, _ in todo if code not in meta or not meta[code].get("k")]
+    if need:
+        print("회사 소개를 새로 받을 곳 %d곳" % len(need))
+    try:
+        for code in need[:MAX_META]:
+            doc = api("company.json", corp_code=table[code][0])
+            if not doc:
+                continue
+            meta[code] = {"n": (doc.get("stock_name") or table[code][1]).strip(), "m": MARKET.get(doc.get("corp_cls"), "기타"),
+                          "k": (doc.get("induty_code") or "").strip(), "fy": (doc.get("acc_mt") or "").strip()}
+    except Quota:
+        print("회사 소개를 받다가 멈췄어요(한도 또는 시간). 받은 데까지 저장해요.")
+        full = False
+        years = []
 
     corps = [c for c, _, _ in todo]
     stopped, calls, fs_of, errors = False, 0, {}, 0
@@ -185,6 +209,8 @@ def main():
                     n_co += 1
                     data.setdefault(by_corp[corp][0], {}).update(q)
             print("  %d년: 숫자 있는 회사 %d곳 (지금까지 요청 %d번)" % (year, n_co, calls))
+            if not errors:
+                done_years.add(year)
     except Quota:
         stopped = True
         print("하루 요청 한도에 걸렸어요. 받은 데까지만 저장하고, 다음에 이어서 받아요.")
@@ -201,21 +227,6 @@ def main():
         print("남은 회사가 %d곳뿐이라 이상해요. 저장하지 않아요." % len(keep))
         return 1
 
-    # 회사 소개(시장·업종·결산월): 아직 없는 회사만 새로 받아요
-    need = [c for c in sorted(keep) if c not in meta or not meta[c].get("k")]
-    if need and not stopped:
-        print("회사 소개를 새로 받을 곳 %d곳" % len(need))
-    try:
-        for code in ([] if stopped else need[:MAX_META]):
-            doc = api("company.json", corp_code=table[code][0])
-            calls += 1
-            if not doc:
-                continue
-            meta[code] = {"n": (doc.get("stock_name") or table[code][1]).strip(), "m": MARKET.get(doc.get("corp_cls"), "기타"),
-                          "k": (doc.get("induty_code") or "").strip(), "fy": (doc.get("acc_mt") or "").strip()}
-    except Quota:
-        stopped = True
-        print("회사 소개를 받다가 하루 요청 한도에 걸렸어요. 나머지는 다음에 받아요.")
     for code in keep:
         m = meta.setdefault(code, {"n": table[code][1], "m": "", "k": "", "fy": ""})
         corp = table[code][0]
@@ -248,6 +259,7 @@ def main():
         "asof": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ") if changed or not old_index.get("asof") else old_index["asof"],
         "src": "금융감독원 전자공시 OpenDART 다중회사 주요계정 · 기업개황",
         "full": bool(old_index.get("full") or (full and not stopped)),
+        "done_years": sorted(done_years),
         "from": FIRST_YEAR,
         "co": meta,
     }

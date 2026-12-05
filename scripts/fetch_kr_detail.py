@@ -60,6 +60,9 @@ NAMES = {x[0]: x[1] for x in ITEMS}
 SJ = {"is": ("IS", "CIS"), "cf": ("CF",), "bs": ("BS",)}
 
 
+ABS_KEYS = ("capex",)
+
+
 def parse_report(rows):
     """한 보고서의 행들 → {항목: (당기 값, 누적 값)}. 표준 계정 ID 로 먼저 찾고, 없으면 계정 이름으로 찾아요."""
     out = {}
@@ -73,6 +76,8 @@ def parse_report(rows):
             if hit:
                 break
         out[key] = (num(hit.get("thstrm_amount")), num(hit.get("thstrm_add_amount"))) if hit else (None, None)
+        if key in ABS_KEYS:   # 나간 돈을 마이너스로 적는 회사가 있어서 크기만 써요
+            out[key] = tuple(abs(v) if v is not None else None for v in out[key])
     return out
 
 
@@ -186,6 +191,12 @@ def main():
     todo = targets(table)
     this_year = datetime.date.today().year
     co = dict(old.get("co", {}))
+    ci = [COLS.index(k) + 1 for k in ABS_KEYS if k in COLS]
+    for v in co.values():   # 예전에 받은 값도 부호를 맞춰요
+        for r in v.get("q", []):
+            for i in ci:
+                if isinstance(r[i], (int, float)):
+                    r[i] = abs(r[i])
     calls, stopped, fresh, miss = 0, False, 0, {}
     seen = {}
     print("받을 회사 %d곳 (처음 받는 회사는 %d년부터)" % (len(todo), FIRST_YEAR))
