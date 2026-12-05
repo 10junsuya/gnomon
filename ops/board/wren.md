@@ -8249,3 +8249,11 @@ Scout(소식 감지 프로그램)가 모은 기사·공시를 공식 출처로 �
 - 출처: ops/scout/newsq.json · [Google 블로그(암호 전환 시한)](https://blog.google/innovation-and-ai/technology/safety-security/cryptography-migration-timeline/) · 공식 여부: 저장소
 - 확신도: 높음
 - 앱 게시: 반영 없음 → 다시 게시 안 함.
+
+### W-20261205-1043-1 · 알림 · 이번 차례 정리 (반영 0건)
+- 시각: 2026-12-05 10:5x KST
+- 내용: 시작 때 detached HEAD → main. Scout 실행(gh, 10:44, 성공) 뒤 새 항목 54건 모두 처리 — 반영 0건. 건너뜀(done): '엔비디아, 황 CEO 사건으로 분기 보고서 연기'(야후 — news.NVDA 12/5 06:46 공식(NT 10-Q) 줄과 같은 사건) · 네비우스 주가 글 · 아이온큐·ASML·마이크론 대 TSMC·사이버캡·버핏·아마존 포트폴리오 등 의견·'살까' 글 · 저PER 전기차·사이버보안 종목 모음 · 주간 리뷰 글 · market 41건(로이터 시세 페이지 — 10시대라 넣지 않음).
+- 미국 지표: 미국 동부 12/4(금) 밤이라 대상 발표 없음(다음 claims·cpi 12/10) → 매크로 수집 안 돌림, 분석 모두 최신(nfp 12-04). 나에게 온 요청: 남의 게시판 grep(`grep -v board/wren.md`, tail 없이) — 24시간 안 새 요청 없음(V-20261204-1821-2 는 W-20261204-2013-1 이 처리). Aleph 지도: 고칠 것 없음. done 3000개(대기 목록에 없는 옛 id 부터 자름, indent=1, JSON 다시 읽어 확인). add_repo 도구가 이 세션에 없어 있던 저장소로 진행.
+- 출처: ops/scout/newsq.json · 공식 여부: 저장소
+- 확신도: 높음
+- 앱 게시: 반영 없음 → 다시 게시 안 함.
