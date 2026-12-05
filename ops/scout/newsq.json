@@ -1,21 +1,41 @@
 {
-"updated_kst": "2026-12-05 12:43",
-"rot": 4,
+"updated_kst": "2026-12-05 13:13",
+"rot": 64,
 "how": "Scout(프로그램)이 10분마다 모은 기사 제목·링크와 공시예요. Wren이 공식 출처로 확인한 뒤 회사 화면에 한국어로 반영해요. 본문은 받지 않아요.",
 "sources": {
 "Yahoo Finance": "120종목 확인 · 실패 0",
-"GlobeNewswire": "0건",
+"GlobeNewswire": "실패 HTTPError",
 "PR Newswire": "2건",
 "Business Wire": "0건",
 "CNBC": "63건",
 "Bloomberg": "40건",
 "WSJ": "61건",
-"Reuters": "실패 HTTPError",
+"Reuters": "100건",
 "FinancialJuice": "100건",
 "SEC EDGAR": "실패 HTTPError",
 "Fox Business": "50건"
 },
 "items": [
+{
+"id": "7caac9b95e7d",
+"t": "AVGO",
+"title": "Is Broadcom Stock a Buy After OpenAI Reportedly Fell Short of Its Sales Target?",
+"url": "https://www.fool.com/investing/2026/12/04/is-broadcom-stock-a-buy-after-openai-reportedly-fell-short-of-its-sales-target/",
+"pub": "2026-12-05T04:01:02+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-05T04:13:59+00:00"
+},
+{
+"id": "72f69673bdb3",
+"t": "AMZN",
+"title": "Cathie Wood-Led ARK Invest Sells PLTR, AMZN, SHOP, NET Stocks — But Loads Up On This Biotech Company Working On CRISPR Tech",
+"url": "https://stocktwits.com/news-articles/markets/equity/cathie-wood-ark-invest-sells-pltr-amzn-shop-net-buys-beam/cN5JpPIR9sY",
+"pub": "2026-12-05T03:59:12+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-05T04:13:59+00:00"
+},
 {
 "id": "869587099474",
 "t": "IREN",
@@ -45,6 +65,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-05T03:32:12+00:00"
+},
+{
+"id": "b42097bb2f88",
+"t": "KO",
+"title": "Coca-Cola (KO) After The Regal Deal Still Looks Slightly Undervalued",
+"url": "https://finance.yahoo.com/markets/stocks/articles/coca-cola-ko-regal-deal-031317796.html",
+"pub": "2026-12-05T03:13:17+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-05T04:13:59+00:00"
 },
 {
 "id": "c9286c96d30d",
@@ -1388,6 +1418,16 @@
 "src": "Yahoo Finance",
 "kind": "news",
 "seen": "2026-12-04T22:13:55+00:00"
+},
+{
+"id": "743da8b73d9a",
+"t": "AMZN",
+"title": "How to Play AMZN Stock as Amazon Rolls Out Project C2",
+"url": "https://www.barchart.com/story/news/9148379/how-to-play-amzn-stock-as-amazon-rolls-out-project-c2",
+"pub": "2026-12-04T21:55:19+00:00",
+"src": "Yahoo Finance",
+"kind": "news",
+"seen": "2026-12-05T04:13:59+00:00"
 },
 {
 "id": "703a7c7a9f41",
@@ -7988,46 +8028,6 @@
 "seen": "2026-12-04T15:14:12+00:00"
 },
 {
-"id": "4d822b353426",
-"t": "AMAT",
-"title": "Applied Materials (AMAT) Declined Despite Robust Results and AI Momentum",
-"url": "https://finance.yahoo.com/markets/stocks/articles/applied-materials-amat-declined-despite-145432532.html",
-"pub": "2026-12-04T14:54:32+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-04T15:14:12+00:00"
-},
-{
-"id": "7e9d119cf126",
-"t": "NVDA",
-"title": "Nvidia stock drops amid renewed AI trade jitters",
-"url": "https://finance.yahoo.com/technology/article/nvidia-stock-drops-amid-renewed-ai-trade-jitters-145428155.html",
-"pub": "2026-12-04T14:54:28+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-04T15:14:12+00:00"
-},
-{
-"id": "8d891b1c7990",
-"t": "BAH",
-"title": "Strength Seen in Booz Allen (BAH): Can Its 11.3% Jump Turn into More Strength?",
-"url": "https://finance.yahoo.com/markets/stocks/articles/strength-seen-booz-allen-bah-145300439.html",
-"pub": "2026-12-04T14:53:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-04T16:13:48+00:00"
-},
-{
-"id": "75dd8c7912c9",
-"t": "MRVL",
-"title": "Anthropic Stock Will Join the Nasdaq 100 Early—and There’s More Good News",
-"url": "https://finance.yahoo.com/m/61368f56-8916-3e60-b060-beb7c4056e0d/anthropic-stock-will-join-the.html",
-"pub": "2026-12-04T14:53:00+00:00",
-"src": "Yahoo Finance",
-"kind": "news",
-"seen": "2026-12-04T19:14:03+00:00"
-},
-{
 "id": "13b374fda3ae",
 "t": "",
 "title": "US Centcom: exact cause of the incident under investigation, pilot in stable condition",
@@ -8056,6 +8056,16 @@
 "src": "Bloomberg",
 "kind": "market",
 "seen": "2026-12-05T03:43:58+00:00"
+},
+{
+"id": "38ae8a2e87fe",
+"t": "",
+"title": "Japan eyes household support programme of up to $18.8 billion a year, Nikkei says - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPNkFaaTRJU2lPeTNjRkx6ZHZ5NXFsS3ZsTi1WT2szU0hrN3VoQWZHTTUwSWJCdGhlZXBCRlpVckZiVWEtdlo3U0JWVmpma1BYS3NiTm91dm9MZXNvNlJnNUYxa2dMNkxKWFRycldPUElBQ0V5TVpRU2thdEh2Z0QzR0tZc1ctdXhVb3N3Z2g2RFpxR1p0dWpXTWpMM2x0ZWNfd3JhSjJtUFlNZjBzNUZwQXVzdXBnZDZXb3hz?oc=5",
+"pub": "2026-12-05T03:07:29+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-05T04:13:59+00:00"
 },
 {
 "id": "002ebc474e10",
@@ -8118,6 +8128,16 @@
 "seen": "2026-12-05T02:13:59+00:00"
 },
 {
+"id": "0749f78d5d0a",
+"t": "",
+"title": "AERU.F%5EG12 - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPN1FwZE8zc2xNd3dDZ1JadzF3ajNmRGRVSTY1VEZmdVk0SF90RFlSdlplSmhyMHZzMGpuMDVNRkFNVlJrVGZkNXhzUjdoY3NNVHUwVkxROHZDOEVXQjNqb0R3cUtYUnJSN3JtZ2RvUzRyaFhTWkVrTnBfczFxZEpncHVlODI1R00wOWc?oc=5",
+"pub": "2026-12-05T01:11:10+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-05T04:13:59+00:00"
+},
+{
 "id": "515917321c74",
 "t": "",
 "title": "Trump: renaming San Bernardino National Forest to John Wayne forest",
@@ -8156,6 +8176,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-12-05T03:14:04+00:00"
+},
+{
+"id": "286a9264fb82",
+"t": "",
+"title": "BTPNF.PQ%5EJ24 - | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPRHJEaXFUQTNoNmVyTGRrTHM1TVhIUEhWbWtLTnFKVlNDTEwyZkNGNnYzY3ZndzRBT3picUZKV2xhUG4zTnZZWlZlTk5LQTJCa2VlLW1sQ3JhYkZjb3VTTzMzZjJqMzNVN0ZNdzJOYm83Z21yLUI3UGt0NHBhQndiTkJaYw?oc=5",
+"pub": "2026-12-05T00:50:54+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-05T04:13:59+00:00"
 },
 {
 "id": "3100c129d5aa",
@@ -8268,6 +8298,26 @@
 "seen": "2026-12-05T02:44:05+00:00"
 },
 {
+"id": "ac0e6cdb32fd",
+"t": "",
+"title": "SandRidge Energy Inc (SD.N) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1RdUlJZFZkMTFXaDE1anM4eG9yTmlSVWlYazZwNm1BM0xjMzBaR3hfS3hIbGpKZ3g4eUdKdVRZNUVic2FnWk5yMlJMOTkySlR3S19HbWh1bjhNVHo2enVTOElrYWlBR1V1?oc=5",
+"pub": "2026-12-05T00:28:22+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-05T04:13:59+00:00"
+},
+{
+"id": "7f32268529a1",
+"t": "",
+"title": "Themes Gold Miners ETF (AUMI.O) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1TOVdJWVVGb3oyOGpqV0JtM1AwbFMzb1dUSGExZWJCTjhaQ2JJdjFJdzdteWZsSmRuOWtId2djR0twOG1OY3RUcWRBOWN6T0V0Mm5FR183T18?oc=5",
+"pub": "2026-12-05T00:28:04+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-05T04:13:59+00:00"
+},
+{
 "id": "ebc5cd2cada4",
 "t": "",
 "title": "Week Ahead: Central Bank Mania, Bitcoin Tanks, Nvidia Punches Equities in The Gut - FJElite",
@@ -8286,6 +8336,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-12-05T02:44:05+00:00"
+},
+{
+"id": "bd8d99e88e5f",
+"t": "",
+"title": "eQ Oyj (EQV1V.HE) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5YdjFZUkwzdVRzamI5ZTZkbGxxSjc5bkQ4NVRhR0w4N0xUZk1HdmpoRDRuNUU0NWQ5VkJHN09BVkJhVW9kUUowUEdYR1dNa1pMazVFd0JsNUI4aWUyT2xBNFNpX1RTeUhsTG5vZEIxNGc?oc=5",
+"pub": "2026-12-05T00:25:34+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-05T04:13:59+00:00"
 },
 {
 "id": "691e3d75aa44",
@@ -8316,6 +8376,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-12-05T02:13:59+00:00"
+},
+{
+"id": "8201cc2f4b58",
+"t": "",
+"title": "Citra Tubindo Tbk PT (CTBN.JK) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE04LUJQWk1VQ2ZTclNTeW9neU9hU1lmSW9jT1NmZXRVQVBBSVFoWWlIS01VNk1XSTRvUnA2OWJkeEh6RWhTR21hMkVIdkNjVnViMTZqMklRSWJLUDBSQldBSjczcVpkSWU1SHhaQg?oc=5",
+"pub": "2026-12-05T00:05:49+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-05T04:13:59+00:00"
 },
 {
 "id": "b21fbc6576d1",
@@ -8396,6 +8466,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-12-05T03:32:12+00:00"
+},
+{
+"id": "d5c38c91aec7",
+"t": "",
+"title": "Filtronic PLC (FLTCF.PK) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1OXzlXQ3FvOFV0Q19EbGtxNE5lLWRCLU5Ma0lock1Jcko4aUcydUNXOVZDUGJ0bmNiNE1TRkU5RnZWSlRCdDFXYUZYTUV2aVJBck9KeUJ0Rlcwejhua1NTdWtmOGlReVdrZzdQdER3?oc=5",
+"pub": "2026-12-04T23:58:01+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-05T04:13:59+00:00"
 },
 {
 "id": "14c2e3651fee",
@@ -8728,6 +8808,16 @@
 "seen": "2026-12-05T02:13:59+00:00"
 },
 {
+"id": "65753685596a",
+"t": "",
+"title": "Nippon Television Holdings Inc (9404.T) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1WWGl0Qk1kQjJmVmFGV3YyWHRFRWZkX2lnOGZYQVFFVjRUbDhDbWFsZmpveXQ0NmJmM0lxQ3pTNUo1OUdNWHRDemk3YUJJSnlnVWZmeVM5UjhzU3gyVnp5OFQzUjdRWFNTWXdZ?oc=5",
+"pub": "2026-12-04T22:39:00+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-05T04:13:59+00:00"
+},
+{
 "id": "916215f6d2bb",
 "t": "",
 "title": "HEICO Corporation (HEIa.P) | Stock Price & Latest News - Reuters",
@@ -8756,6 +8846,16 @@
 "src": "WSJ",
 "kind": "market",
 "seen": "2026-12-04T22:41:32+00:00"
+},
+{
+"id": "6f0a8342c0c6",
+"t": "",
+"title": "MTQ Corporation Ltd (MTQCF.PK) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNVGE4anV5WXhjbFZsUXo1bUJCNUtMa2lVT3BxU3NPZUVHQ0duY1JkYi13RFgtd1VnQUxJSWxvN3dJSElTVmdMT3RIY0lIVEhFUVYxemRPM1k1LWJPMGM4MEZZeXN2SjFxZzE1dFFNWTIyYTRIU2hQZVJ3MU44MmJXSkFaN3pKeUNPM2dR?oc=5",
+"pub": "2026-12-04T22:37:08+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-05T04:13:59+00:00"
 },
 {
 "id": "78e8c6dbc949",
@@ -8808,6 +8908,26 @@
 "seen": "2026-12-04T22:41:32+00:00"
 },
 {
+"id": "8c70b9bf9263",
+"t": "",
+"title": "Next10 Inc (NXTN.PK) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1IbkI5eHQ5TUhRMWZZUENkN0llbGdmWE01azlhMUJtaWhzWm1FbC03S0t5SGQxdENrampkczF2dXltb3dMeTJWbTY4OXNfY014dmlkME96QTBiaFZZVDM2dW0yUzhvQWpGOXJBeQ?oc=5",
+"pub": "2026-12-04T22:21:52+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-05T04:13:59+00:00"
+},
+{
+"id": "19efde749cd2",
+"t": "",
+"title": "Tauns Laboratories Inc (197A.T) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9hcjQ4VGVVcVB2NzJCNTZqUlItUkllOTNySFNPb2hNWDNTWjhfRE5WYWpRek0zcFFjUWJEeUwxUUY2SFBCZDVqd3lrc2dsYlJtWlFPRGhlMFlwNTVBeHBCRGJxYTU0cjBrV3ZN?oc=5",
+"pub": "2026-12-04T22:19:56+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-05T04:13:59+00:00"
+},
+{
 "id": "7c056a744ae8",
 "t": "",
 "title": "Saudi civil defense: danger has passed in Riyadh region",
@@ -8856,6 +8976,16 @@
 "src": "Reuters",
 "kind": "market",
 "seen": "2026-12-05T01:44:14+00:00"
+},
+{
+"id": "d581247d3c5b",
+"t": "",
+"title": "Grand Canyon Education, Inc. (LOPE.OQ) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBkc2c0ZXhlay11dzZ2NGRLSGdsMDRHOHk3aWp0elNwR3M2RGJ6UTRGSU9vWmYtYnBFNkdwdzlnLTlLQS1ob1RlcVpkbDlVVThFM1NQckZwQlBlWlQ1eC1IZExKbDh3Y0lsN0ljZmoxRQ?oc=5",
+"pub": "2026-12-04T22:16:12+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-05T04:13:59+00:00"
 },
 {
 "id": "093e64b4bd78",
@@ -10768,6 +10898,16 @@
 "seen": "2026-12-04T23:40:33+00:00"
 },
 {
+"id": "300a602c257a",
+"t": "",
+"title": "Radiant Logistics Inc (RLGT.P) | Stock Price & Latest News - Reuters",
+"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9ncExoM3pUTWN3SzROcUg2VWM0Ny1VaFUyUTZiWW9KV1lYY0tpS3JhX19rLUN4amJocXNESlp1dmxqdFRDUDRMSTdwaUtieExZemdKRmhWN1FPWkdyMkFfM0FBWWREWDk0UVdUWGtR?oc=5",
+"pub": "2026-12-04T20:10:18+00:00",
+"src": "Reuters",
+"kind": "market",
+"seen": "2026-12-05T04:13:59+00:00"
+},
+{
 "id": "0fa3ac32be42",
 "t": "",
 "title": "There’s A Myth That Things Are Broken: Michelle Meyer",
@@ -10886,146 +11026,6 @@
 "src": "FinancialJuice",
 "kind": "market",
 "seen": "2026-12-04T20:14:02+00:00"
-},
-{
-"id": "4d90a4a4adda",
-"t": "",
-"title": "Only Stocks in My Retirement Account: PensionBee CEO",
-"url": "https://www.bloomberg.com/news/videos/2026-12-04/only-stocks-in-my-retirement-account-pensionbee-ceo-video",
-"pub": "2026-12-04T19:59:31+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-04T20:14:02+00:00"
-},
-{
-"id": "76ce4add3222",
-"t": "",
-"title": "‘Boring Works’ For Retirement Savings: PensionBee CEO",
-"url": "https://www.bloomberg.com/news/videos/2026-12-04/-boring-works-for-retirement-savings-pensionbee-ceo-video",
-"pub": "2026-12-04T19:49:13+00:00",
-"src": "Bloomberg",
-"kind": "market",
-"seen": "2026-12-04T19:55:44+00:00"
-},
-{
-"id": "7fedbfffa589",
-"t": "",
-"title": "Bitcoin falls below $50,000 as NSA quantum computing warning rattles crypto markets",
-"url": "https://www.foxbusiness.com/markets/bitcoin-falls-below-50000-nsa-quantum-computing-warning-rattles-crypto-markets",
-"pub": "2026-12-04T19:48:56+00:00",
-"src": "Fox Business",
-"kind": "market",
-"seen": "2026-12-04T19:55:44+00:00"
-},
-{
-"id": "64157cfaef3e",
-"t": "",
-"title": "KN.MW - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE41dnFPd1MzTi1rMzNRckZpdzhjZGZFLVRJUWZHTXh5UUphN0MzRllNaWppc3VyYnRuSnZmVjlMYmEweWlaR2FfT29iUTh0TUhBeXY5MzRPSkw2TDd5bWNNQ2wxSzVweUZ2YWpqSEx6ZXJMMzlycmNF?oc=5",
-"pub": "2026-12-04T19:48:21+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T23:43:59+00:00"
-},
-{
-"id": "9d542e112e4f",
-"t": "",
-"title": "ALAR.DE%5EC08 - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNeXdfYWF3clZZcks3dnlfT2tJTFF3RXNkNGt0VDcxR1lLNjNrb2R2bUxxNGs2enhLVWNlb20wS1R1LW14SUFGa0VscUdJQ0w0bHdwN09zOVhhS0ZMVkVhUnZ4bzhjTTYzT2FuLUJ4RHZpY0Z4cWFFN1pUXzFDYkhTbS12SDRyLWVzMVUyTUdneU8?oc=5",
-"pub": "2026-12-04T19:47:54+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T23:13:59+00:00"
-},
-{
-"id": "80131fbeb705",
-"t": "",
-"title": "trv.n - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5ScWQ2ZDJiRnJDQWh4U0pvV3hVSTJDamJOTjZGRThFWjFTMkx0MGpsYWItSmhxalctSWpnb2V4bHpZdDVYSG9TNDU5bHNGckJDSUJYejJCMDJLekR5X2VlVzNyWk1CUVFQWjh4dGtwVElkNmNGbHc?oc=5",
-"pub": "2026-12-04T19:47:38+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-05T01:14:01+00:00"
-},
-{
-"id": "413280b8eff7",
-"t": "",
-"title": "Brent crude futures settle at $91.63/bbl, down $1.31, 1.41%",
-"url": "https://www.financialjuice.com/News/9880734/Brent-crude-futures-settle-at-9163bbl-down-131-141.aspx?xy=rss",
-"pub": "2026-12-04T19:47:35+00:00",
-"src": "FinancialJuice",
-"kind": "market",
-"seen": "2026-12-04T19:55:44+00:00"
-},
-{
-"id": "0ffb6e3ed20f",
-"t": "",
-"title": "RIC.TO - Reuters",
-"url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOWWYyLVZ3SmQ1NGRIUVh5YXFKblN4SXl6NGg0bnZfeUFDeTNCWlEwVVRDOEZfSzhSbkNDbGt2aUx2NGwzVzBtNWFIUjBRdHZ6SXFtNUJlUUdhcW9VdUUwSmdJbGV2RUJrUldSSW5lNmdSODFYVlAwXzk0emdoQnlzVjJYNUg?oc=5",
-"pub": "2026-12-04T19:47:18+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T23:40:33+00:00"
-},
-{
-"id": "e3fc3d3352b9",
-"t": "",
-"title": "ACRES Commercial Realty Corp. (ACR.N) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBubnRNaTdwNFFEbFBLR1pGLVZDMUpQb0FBbjVlYi1hdi1CLWZGM3RqQTdiTWF2a3hsQ09XYml2enNpY3FLaWd6d04xaHVVZFVTbzFrYkV0M0d4U1hkb0NqaDNFdk9ULXF2d1kxNg?oc=5",
-"pub": "2026-12-04T19:46:48+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T21:45:33+00:00"
-},
-{
-"id": "e45835d1e8d2",
-"t": "",
-"title": "E-Supportlink Ltd (2493.T) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE40LVJJWXM3eTdIOUZFQ1o2S0dKbFlhTW4wQ1BwZWdlNDJwUV8yMWlvWUR4aVE3dkpNcG1SZ1o3cmp4dzVaQTB2YkhyenNDaXpYQmhueEM5MTlHWWU5d0xoNlhBb1FhaUttaVk2RWt3?oc=5",
-"pub": "2026-12-04T19:46:40+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-05T00:13:53+00:00"
-},
-{
-"id": "dc0b9adabfcd",
-"t": "",
-"title": "Foodverse Holding Ltd (FDVS.OQ) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5NcHFJSHUza194VHhuLTdqWnZRRTZoaVlCblNnM29nc3RTZzNJeGg2dW5mdUZ1S2RzVFhROVlyRHc1OHFmSkFtTGpGNDBMb053NElnVDYyeEdjN1V0MXFv?oc=5",
-"pub": "2026-12-04T19:46:09+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-05T01:44:14+00:00"
-},
-{
-"id": "285183ac868d",
-"t": "",
-"title": "O9042O.T - | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQYXVsaWZGaDhsOUMtZTJXbG1OeFJWYXdQRlU4NjAySFhYM2huQURIMndIWDdwMGRsYjlGLUQtOVZaaEVfYUFtWUNtdmJWcmx0X214VmJpeUR3X2lwdEQ2T1NxYzBteWV2elJSS2hxZlBDVjNjTEQ3al9ZTU9GOEZKNklqc3pSRDU5bVE?oc=5",
-"pub": "2026-12-04T19:45:47+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T23:40:33+00:00"
-},
-{
-"id": "e1ad8afc1c81",
-"t": "",
-"title": "Baan Rock Garden PCL (BROCK.BK) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBfZzBlOFJXYTllWEU0bFBVODhmWTFua0k0OW9pd3QxZ3Y0bmVSNi1tSHloT0JWZ1BZekRoNklvcU9MVElRWW01dDJEWFRqa08zQ1VuMHJWOUx3QzFySHNZNTVEY081aUFzUGl0ZzVDbzI?oc=5",
-"pub": "2026-12-04T19:45:46+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-04T23:13:59+00:00"
-},
-{
-"id": "30d52d171a5c",
-"t": "",
-"title": "Kaspi.kz AO (KSPI.O) | Stock Price & Latest News - Reuters",
-"url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBYMGh5RWUyU3ZUM1NWdU1NZzhEdU5kTUxlb2duSGgzY3pmbUcwMi03aTM4SzFTMXh6bzlFa2dtdUd2dWN3TXI2VWVnckN0aUV4QW4xTVREMWdWd2Vxam91MHhwbHJGeHdhWW5WcGdR?oc=5",
-"pub": "2026-12-04T19:45:25+00:00",
-"src": "Reuters",
-"kind": "market",
-"seen": "2026-12-05T02:13:59+00:00"
 }
 ]
 }
