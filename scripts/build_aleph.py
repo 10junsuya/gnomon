@@ -3,9 +3,11 @@
 
 aleph/template.html 에 데이터를 넣어 파일 하나로 만들어요. 지금 앱(index.html)은 건드리지 않아요.
 - 회사 정보: data/companies.json
-- 분기 실적: data/quarterly.json
+- 분기 실적: data/quarterly.json, 한국 회사는 data/quarterly_kr.json
+- 새 화면에만 들어가는 회사: data/companies_aleph.json
 - 제품 그림(ART)과 회사 한글 이름: index.html 에서 그대로 읽어 와요 (복사만 하고 고치지 않아요)
 - 산업 지도·관계 상세·계약 장부 화면 조각: aleph/parts/*.html
+- 국가·민간 프로젝트: data/aimap.json
 
 쓰는 법: python3 scripts/build_aleph.py
 """
@@ -85,6 +87,22 @@ def main():
             names.setdefault(t, n)
     slim = {k: data[k] for k in ("co", "products", "px", "chain", "news")}
     quarterly = json.loads(read("data", "quarterly.json"))
+    # 새 화면에만 들어가는 회사(한국 상장사·비상장 회사)와, 한국 회사의 분기 숫자(전자공시)
+    extra = json.loads(read("data", "companies_aleph.json"))
+    for t, v in extra["co"].items():
+        if t in slim["co"]:
+            print("companies_aleph.json 의 %s 는 이미 companies.json 에 있어요." % t)
+            return 1
+        slim["co"][t] = v
+        if v.get("ko"):
+            names[t] = v["ko"]
+    for sec in ("chain", "products", "px"):
+        slim[sec].update(extra.get(sec, {}))
+    kr = json.loads(read("data", "quarterly_kr.json"))
+    for t, e in kr.get("co", {}).items():
+        if t in extra["co"] and t not in quarterly["co"]:
+            quarterly["co"][t] = dict(e, src="DART")
+    tickers = set(slim["co"])
 
     html = read("aleph", "template.html")
     parts = []
@@ -98,9 +116,72 @@ def main():
         frag = frag.replace("font-family: 'IBM Plex Sans KR', system-ui, sans-serif", "font-family: inherit")
         frag = re.sub(r"letter-spacing: 0\.0[4-8]em;?\s*", "", frag)
         parts.append((key, frag))
+    # 국가·민간 프로젝트: data/aimap.json 에서 화면에 쓰는 것만 추려요
+    am = json.loads(read("data", "aimap.json"))
+    proj = []
+    for key, label, _desc, state in am.get("industries", []):
+        if state != "open":
+            continue
+        node = am.get(key) or {}
+        plist = am.get("projects", []) if key == "ai" else node.get("projects", [])
+        layers = am.get("layers") if key == "ai" else node.get("layers") or am.get("layers")
+        tk = {n: (v.get("tk") or [""])[0] for n, v in (node.get("co") or {}).items() if isinstance(v, dict)}
+        for pr in plist:
+            x = pr.get("x") or {}
+            cos = {c for v in pr.get("L", {}).values() for c in v.get("co", [])}
+            edges = [[e["a"], e["b"], e.get("t", ""), e.get("ev", "")] for e in (node.get("e") or [])
+                     if e.get("a") in cos and e.get("b") in cos and e["a"] != e["b"]]
+            proj.append({
+                "id": pr["id"], "ind": key, "indn": label, "r": pr.get("r", ""), "n": pr["n"], "d": pr.get("d", ""),
+                "st": pr.get("st", ""), "chk": pr.get("chk", ""), "w": 1 if pr.get("w") else 0, "kind": pr.get("kind") or "국가",
+                "L": [[lab[2] if len(lab) > 2 else lab[1], (pr["L"][lab[0]].get("t") or ""), (pr["L"][lab[0]].get("ev") or ""),
+                       [[c, tk.get(c, "")] for c in pr["L"][lab[0]].get("co", [])]] for lab in layers if lab[0] in pr.get("L", {})],
+                "src": pr.get("src", []) + (x.get("src") or []),
+                "loc": x.get("loc", ""), "lead": x.get("lead", ""), "size": x.get("size", ""), "money": x.get("money", ""),
+                "with": x.get("with", ""), "about": x.get("about", ""), "steps": x.get("steps", []),
+                "sites": x.get("sites") or [], "sitesNote": x.get("sitesNote", ""),
+                "sitesTitle": x.get("sitesTitle", ""), "sitesK": x.get("sitesK"), "sitesUnit": x.get("sitesUnit", ""), "sitesL": x.get("sitesL"),
+                "art": x.get("art", ""), "img": x.get("img"), "bars": x.get("bars"), "fabs": x.get("fabs") or [], "country": x.get("country", ""),
+                "lay": x.get("lay"), "fig": x.get("fig", ""), "figT": x.get("figT", ""), "figU": x.get("figU", ""), "rounds": x.get("rounds"),
+                "E": edges, "fl": x.get("fl") or [], "flT": x.get("flT", ""), "flU": x.get("flU", ""), "flEv": x.get("flEv", ""),
+            })
+    parts.append(("__PROJECTS__", embed(proj)))
+    # 프로젝트 그림·지도·단계 이름: 원래 앱에서 그대로 읽어 와요 (복사만)
+    for key, name in (("__AM_ART__", "AM_ART"), ("__AM_PATH__", "AM_PATH"), ("__AM_STG__", "AM_STG"), ("__FIG__", "FIG")):
+        mm = re.search(r"const %s\s*=\s*\{" % name, app)
+        if not mm:
+            print("index.html 에서 %s 를 못 찾았어요." % name)
+            return 1
+        obj = js_object(app, mm.end() - 1)
+        if "</script" in obj.lower():
+            print("%s 안에 </script 가 있어서 멈춰요." % name)
+            return 1
+        if name == "FIG":   # 나중에 FIG.이름 = {...} 로 덧붙인 그림도 함께
+            extra = []
+            for m2 in re.finditer(r"\bFIG(?:\.([A-Za-z0-9_]+)|\[\"([A-Za-z0-9_]+)\"\])\s*=\s*\{", app):
+                extra.append("%s: %s" % (json.dumps(m2.group(1) or m2.group(2)), js_object(app, m2.end() - 1)))
+            if extra:
+                obj = "Object.assign(%s, {%s})" % (obj, ", ".join(extra))
+        parts.append((key, obj))
+    mm = re.search(r'const AM_US_DOTS\s*=\s*"([^"]*)"', app)
+    parts.append(("__AM_US_DOTS__", json.dumps(mm.group(1) if mm else "")))
     struct = map_struct(read("aleph", "parts", "promap.html"))
     parts.append(("__MAPDATA__", embed(struct)))
-    for key, val in [("__DATA__", embed(slim)), ("__QUARTERLY__", embed(quarterly)), ("__NAMES__", embed(names)), ("__ART__", art)] + parts:
+    # 새 화면에만 쓰는 제품 그림. 선 그림만 받아요 (스크립트·링크·바깥 주소가 들어 있으면 멈춰요)
+    ax = json.loads(read("aleph", "parts", "art_extra.json"))
+    for k, v in ax["art"].items():
+        if not re.fullmatch(r"[a-z0-9]+", k) or re.search(r"<(?!/?(path|circle|ellipse|rect|line)\b)|\bon\w+=|href|url\(|javascript:|`|\$\{", v):
+            print("제품 그림 %s 에 넣으면 안 되는 내용이 있어요." % k)
+            return 1
+    for t, p in slim["products"].items():
+        for c in p.get("cats", []):
+            for item in c.get("items", []):
+                only = ax.get("only", {}).get(item.get("art"))
+                if only and t not in only:
+                    print("%s 의 '%s' 그림은 %s 전용이에요." % (t, item.get("art"), only))
+                    return 1
+    art_extra = json.dumps(ax["art"], ensure_ascii=False).replace("</", "<\\/")
+    for key, val in [("__DATA__", embed(slim)), ("__QUARTERLY__", embed(quarterly)), ("__NAMES__", embed(names)), ("__ART__", art), ("__ART_X__", art_extra)] + parts:
         if html.count(key) != 1:
             print("틀 파일에 %s 자리가 하나가 아니에요." % key)
             return 1

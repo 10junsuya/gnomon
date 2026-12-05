@@ -11,7 +11,7 @@
   --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',sans-serif; --mono:var(--sans)}
 *{box-sizing:border-box}
 html,body{margin:0; min-height:100%}
-body{font-family:var(--sans); font-size:14px; line-height:1.6; font-variant-numeric:tabular-nums; letter-spacing:-.005em; color:var(--ink); background:#fff; -webkit-font-smoothing:antialiased}
+body{font-family:var(--sans); font-size:14px; line-height:1.6; font-variant-numeric:tabular-nums; letter-spacing:-.005em; color:var(--ink); background:#fff; -webkit-font-smoothing:antialiased; word-break:keep-all; overflow-wrap:anywhere}
 button,input{font:inherit; color:inherit}
 main a{color:var(--link)} main a:hover{text-decoration:underline}
 .mono{font-family:var(--mono)}
@@ -19,6 +19,13 @@ main a{color:var(--link)} main a:hover{text-decoration:underline}
 
 /* 왼쪽 메뉴 */
 .side{flex:0 0 248px; max-width:100%; align-self:flex-start; background:var(--side); color:var(--sidetx); padding:20px 16px; display:flex; flex-direction:column; gap:18px; position:sticky; top:0; height:100vh; overflow-y:auto}
+.brow{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.navtg{display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; padding:0; border:0; border-radius:4px; background:none; color:var(--sidemu); cursor:pointer}
+.navtg:hover{background:var(--side2); color:#fff}
+.navtg.open{display:none; position:fixed; top:14px; left:12px; z-index:30; color:var(--tx2); background:#fff; border:1px solid var(--line)}
+.navtg.open:hover{background:#F3F4F6; color:var(--ink)}
+body.nav0 .app>.side{display:none} body.nav0 .navtg.open{display:inline-flex} body.nav0 .app>main{padding-left:60px} body.nav0 .page{margin:0 auto}
+@media (max-width:820px){ .navtg{display:none !important} body.nav0 .app>.side{display:flex} body.nav0 .app>main{padding-left:18px} }
 .brand{display:flex; align-items:baseline; gap:8px; text-decoration:none}
 .brand b{font-weight:700; font-size:17px; letter-spacing:.02em; color:#fff}
 .brand span{font-size:12px; color:var(--sidemu)}
@@ -58,6 +65,7 @@ main a{color:var(--link)} main a:hover{text-decoration:underline}
 main{flex:999 1 560px; min-width:0; display:flex; flex-direction:column}
 .page{max-width:960px; width:100%; padding:24px 40px 48px; display:flex; flex-direction:column; gap:32px}
 .crumb{font-size:13px; color:var(--muted); border-bottom:1px solid var(--line); padding-bottom:12px}
+.crumb{display:flex; align-items:center; gap:6px; flex-wrap:wrap} .crumb .bk{margin-right:10px; padding:4px 10px 4px 8px; border:1px solid var(--btn); border-radius:3px; background:#fff; font:inherit; font-size:13px; color:var(--ink); cursor:pointer} .crumb .bk:hover{background:#F3F4F6}
 .crumb a{color:inherit; text-decoration:none} .crumb a:hover{text-decoration:underline} .crumb b{font-weight:400; color:var(--ink)}
 .head{display:flex; flex-direction:column; gap:10px}
 .head .row{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
@@ -158,18 +166,123 @@ table.vs thead th{border-top:1px solid var(--ink); border-bottom:1px solid var(-
 table.vs thead th a{text-decoration:none; color:var(--ink)}
 table.vs tbody th{width:170px; font-weight:400; color:var(--muted); font-size:13px}
 table.vs td.n{font-family:var(--mono)}
-.hsearch{display:flex; flex-direction:column; align-items:center; gap:18px; padding:18px 0 6px}
-.hsearch h1{font-size:34px}
-.gbox{display:flex; align-items:center; gap:12px; width:min(620px,100%); height:50px; padding:0 20px; border:1px solid #DFE1E5; border-radius:25px; background:#fff}
-.gbox:hover,.gbox:focus-within{box-shadow:0 1px 6px rgba(32,33,36,.28); border-color:transparent}
-.gbox svg{flex:none; width:20px; height:20px; stroke:#9AA0A6; fill:none; stroke-width:2; stroke-linecap:round}
+.pinds{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:56px; width:min(760px,100%); margin:0 auto}
+.pinds a{display:block; padding:17px 4px 16px; border-bottom:1px solid var(--line); color:var(--ink); text-decoration:none; font-size:20px; font-weight:700}
+.pinds a:hover{background:#FAFAFA; text-decoration:underline}
+@media (max-width:820px){ .pinds{grid-template-columns:1fr} }
+.pindtabs{display:flex; flex-wrap:wrap; gap:0 22px; border-bottom:1px solid var(--line)} .pindtabs a{padding:8px 0 9px; font-size:14px; color:var(--tx2); text-decoration:none; border-bottom:2px solid transparent; margin-bottom:-1px}
+.pindtabs a:hover{color:var(--ink)} .pindtabs a.on{color:var(--ink); font-weight:700; border-bottom-color:var(--ink)}
+@media (max-width:820px){ .pinds{grid-template-columns:1fr} }
+.pfil{display:flex; gap:8px 18px; flex-wrap:wrap; align-items:center; padding:10px 12px; background:var(--th); border:1px solid var(--line2)}
+.pfil label{display:flex; gap:6px; align-items:center; font-size:13px; color:var(--tx2)}
+.pfil select{border:1px solid var(--btn); border-radius:3px; padding:5px 8px; background:#fff; font-size:13px}
+.pfil span{margin-left:auto; font-size:13px; color:var(--muted)}
+table.pl{width:100%; border-collapse:collapse}
+table.pl th{font-size:12px; font-weight:600; color:var(--tx2); text-align:left; padding:8px 10px; background:var(--th); border-top:1px solid var(--ink); border-bottom:1px solid var(--line); white-space:nowrap}
+table.pl td{padding:10px; border-bottom:1px solid var(--line2); vertical-align:top; word-break:keep-all; overflow-wrap:anywhere}
+table.pl tr[data-href]{cursor:pointer} table.pl tr[data-href]:hover td{background:#FAFAFA}
+table.pl .n{font-weight:600} table.pl tr:hover .n{text-decoration:underline}
+table.pl .s{color:var(--tx2)}
+.warn{color:#B0471B; font-weight:600}
+.pinfo{display:grid; grid-template-columns:120px minmax(0,1fr); border-top:1px solid var(--ink)}
+.pinfo>*{padding:9px 10px; border-bottom:1px solid var(--line2)}
+.pinfo dt{background:var(--th); font-size:13px; color:var(--tx2); font-weight:600} .pinfo dd{margin:0}
+.steps{display:flex; flex-direction:column; border-top:1px solid var(--line)}
+.steps>div{display:grid; grid-template-columns:110px minmax(0,1fr); gap:12px; padding:8px 10px; border-bottom:1px solid var(--line2)}
+.steps>div.now{background:#FBF7EC; font-weight:600}
+.steps>div.plan{color:var(--muted)}
+.steps time{font-size:13px; color:var(--muted); font-weight:400}
+.cps a,.cps span{display:inline-block; margin:0 10px 2px 0}
+.ar{display:block; width:100%; height:auto; color:#6B7280} .ar .s{fill:#F1F2F4} .ar .g{stroke:var(--pt)} .ar .gf{fill:#F4EEDD} .ar .d{stroke-dasharray:3 4} .ar text{font-family:inherit}
+.art .d{stroke-dasharray:3 4} .art text,.art .m{font-size:10px; fill:var(--muted); stroke:none; font-family:inherit}
+.phero{margin:0}
+.phero .fr{position:relative; aspect-ratio:16/9; background:#EEF0F2; overflow:hidden}
+.phero img{display:block; width:100%; height:100%; object-fit:cover}
+.phero .alt{display:none; position:absolute; inset:0; padding:4% 8%; align-items:center; justify-content:center}
+.phero .alt svg{width:100%; height:100%; max-height:none}
+.phero.noimg img{display:none} .phero.noimg .alt, .phero.draw .alt{display:flex}
+.phero figcaption{font-size:12.5px; color:var(--muted); padding:8px 0 0; line-height:1.55}
+.two{display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:36px; align-items:start} .two.one{grid-template-columns:1fr}
+.two .pside{display:flex; flex-direction:column; gap:26px}
+.two h2{margin:0 0 0; font-size:16px; font-weight:700; padding-bottom:8px; border-bottom:2px solid var(--ink)}
+.two .pinfo{border-top:0; grid-template-columns:96px minmax(0,1fr)} .two .steps{border-top:0} .two .steps>div{grid-template-columns:76px minmax(0,1fr); gap:10px}
+.pabout{margin-top:22px; max-width:46em} .pabout p{font-size:16px; line-height:1.8; margin:0 0 14px}
+.pstat{font-size:15px; font-weight:600; margin:0 0 4px}
+.page.proj{max-width:1240px}
+.pfacts{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin-top:10px; border-top:1px solid var(--ink); border-bottom:1px solid var(--line)}
+.pfacts>div{padding:10px 12px; border-left:1px solid var(--line2)} .pfacts>div:first-child{padding-left:0; border-left:0}
+.pfacts span{display:block; font-size:12px; color:var(--muted)} .pfacts b{display:block; font-size:16px; font-weight:700; margin-top:2px} .pfacts small{display:block; font-size:12px; font-weight:400; color:var(--tx2); margin-top:2px}
+.pprog{display:flex; align-items:center; gap:3px; margin-top:10px} .pprog i{flex:1; max-width:52px; height:5px; background:#E3E5E9} .pprog i.done{background:var(--ink)} .pprog i.now{background:var(--pt)} .pprog span{margin-left:8px; font-size:12px; color:var(--muted)}
+.ptl{list-style:none; margin:14px 0 0; padding:0 0 0 2px}
+.ptl li{position:relative; display:grid; grid-template-columns:78px minmax(0,1fr); gap:10px; padding:0 0 16px 22px}
+.ptl li::before{content:""; position:absolute; left:0; top:5px; width:11px; height:11px; border-radius:50%; border:2px solid #C9CDD3; background:#fff; box-sizing:border-box}
+.ptl li::after{content:""; position:absolute; left:5px; top:18px; bottom:-3px; width:1px; background:#D5D7DA} .ptl li:last-child::after{display:none}
+.ptl li.done::before{background:var(--ink); border-color:var(--ink)} .ptl li.now::before{border-color:var(--pt); box-shadow:0 0 0 3px #EFE6CF}
+.ptl time{font-size:13px; color:var(--muted)} .ptl b{font-weight:600} .ptl li.now b{color:var(--gold)} .ptl li.plan b{font-weight:400; color:var(--tx2)} .ptl small{display:block; font-size:12px; color:var(--muted); margin-top:2px}
+.sec>.sgrid,.sgrid{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:28px; align-items:start}
+.umap g[data-psite]{cursor:pointer} .umap g.cur circle{stroke:var(--pt); stroke-width:3.5; stroke-dasharray:none} .umap g.cur text{fill:var(--gold); font-size:13px}
+.umap g[data-psite]:focus-visible{outline:2px solid var(--link)}
+.scard{border-left:3px solid var(--pt); padding:2px 0 2px 16px}
+.scard .h{display:flex; gap:10px; align-items:baseline; flex-wrap:wrap} .scard .h b{font-size:18px} .scard .h span{font-size:13px; color:var(--tx2); font-weight:600}
+.scard dl{display:grid; grid-template-columns:64px minmax(0,1fr); gap:6px 12px; margin:10px 0 0} .scard dt{color:var(--muted); font-size:13px} .scard dd{margin:0}
+.scard .bl{display:flex; gap:4px; align-items:center; flex-wrap:wrap; margin-top:12px} .scard .bl i{width:26px; height:16px; background:#E3E5E9} .scard .bl i.on{background:var(--pt)} .scard .bl span{margin-left:6px; font-size:13px; color:var(--tx2)}
+.scard p{margin:10px 0 0; font-size:13.5px; color:var(--tx2); line-height:1.65}
+.sbars{margin-top:22px} .sbars>span{display:block; font-size:12.5px; color:var(--muted); margin-bottom:4px}
+.sbars button{display:grid; grid-template-columns:86px minmax(0,1fr) 56px; gap:10px; align-items:center; width:100%; padding:8px 0; border:0; border-top:1px solid var(--line2); background:none; font:inherit; color:inherit; text-align:left; cursor:pointer}
+.sbars button:hover{background:#FAFAFA} .sbars button.cur .n{color:var(--gold); font-weight:700}
+.sbars .t i{display:block; height:8px; background:#D9DCE1} .sbars .t em{display:block; height:100%; background:var(--pt)} .sbars .t small{font-size:12px; color:var(--muted)} .sbars .v{text-align:right; font-size:13px}
+details.all{margin-top:18px} details.all>summary{cursor:pointer; font-size:13px; color:var(--link)}
+.umap{border:1px solid var(--line); background:#FAFAFA; padding:8px}
+.umap svg{display:block; width:100%; height:auto}
+.umap .dots{stroke:#C9CDD3; stroke-width:3.2; stroke-linecap:round; fill:none}
+.umap circle.on{fill:var(--ink)} .umap circle.bd{fill:#F4EEDD; stroke:var(--pt); stroke-width:2} .umap circle.pl{fill:#fff; stroke:#9AA0A6; stroke-width:1.5; stroke-dasharray:3 3}
+.umap text{font-size:13px; fill:var(--ink); font-weight:600; paint-order:stroke; stroke:#FAFAFA; stroke-width:3px}
+.lg{display:flex; gap:14px; flex-wrap:wrap; font-size:12px; color:var(--muted); padding:6px 2px 0}
+.lg i{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:5px; vertical-align:-1px}
+.lg i.on{background:var(--ink)} .lg i.bd{background:#F4EEDD; border:2px solid var(--pt)} .lg i.pl{border:1.5px dashed #9AA0A6}
+.trk{display:inline-flex; gap:3px; vertical-align:middle}
+.trk i{width:22px; height:8px; background:#E3E5E9} .trk i.dn{background:var(--ink)} .trk i.cur{background:var(--pt)} .trk i.pl{background:#fff; border:1px solid #9AA0A6}
+.trk.sm{flex-wrap:wrap} .trk.sm i{width:9px}
+.chg{font-size:12px; margin-left:6px} .chg.up{color:var(--down)} .chg.dn{color:#B0471B}
+.hbar{display:grid; grid-template-columns:minmax(120px,220px) minmax(0,1fr) 90px; gap:12px; align-items:center; padding:8px 10px; border-bottom:1px solid var(--line2)}
+.hbar .b{height:12px} .hbar.out{color:var(--muted)} .hbar.out .b{background:#C9CDD3}
+.hbar small{grid-column:1/-1; color:var(--muted); font-size:12px; margin-top:-4px}
+.tagrow span{display:inline-block; border:1px solid var(--line); padding:1px 8px; margin:0 6px 4px 0; font-size:13px}
+.tagrow span.out{text-decoration:line-through; color:var(--soft)}
+.res{font-weight:600} .res.ok{color:var(--ink)} .res.half{color:#B0471B} .res.no{color:var(--up)} .res.plan{color:var(--soft); font-weight:400}
+.sec>.fltabs,.fltabs{display:flex; flex-direction:row; flex-wrap:wrap; gap:0; border-top:1px solid var(--ink); border-bottom:1px solid var(--line)}
+.fltabs button{display:grid; grid-template-columns:auto auto; column-gap:8px; align-items:center; justify-content:start; text-align:left; min-width:132px; padding:10px 18px 10px 12px; border:0; border-right:1px solid var(--line2); border-bottom:3px solid transparent; background:none; font:inherit; color:var(--tx2); cursor:pointer}
+.fltabs button:hover{background:#FAFAFA} .fltabs button.cur{border-bottom-color:var(--pt); color:var(--ink); background:#FBF7EC}
+.fltabs i{width:10px; height:10px; border-radius:50%; background:var(--ink)} .fltabs .half i{background:#B0471B} .fltabs .no i{background:var(--up)} .fltabs .plan i{background:#fff; border:1.5px dashed #9AA0A6; box-sizing:border-box}
+.fltabs b{font-size:15px; font-weight:600} .fltabs span{grid-column:2; font-size:12px; color:var(--muted)}
+.sec>.flt,.flt{display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:32px; padding:20px 0 4px; align-items:start}
+.sec>.flt.nopic,.flt.nopic{grid-template-columns:1fr; max-width:46em}
+.flt p{margin:8px 0 0; font-size:15px; line-height:1.7}
+.flh{display:flex; gap:12px; align-items:baseline; flex-wrap:wrap} .flh b{font-size:21px} .flh span{font-size:13px; color:var(--muted)}
+.orb{margin:0; background:#F4F5F6; padding:18px 22px; overflow:hidden; --surface:#F4F5F6}
+.orb figcaption{font-size:12px; color:var(--muted); padding-top:4px}
+@media (max-width:820px){ .sec>.flt,.flt{grid-template-columns:1fr} }
+details.fl summary{cursor:pointer; color:var(--link); font-size:13px; margin-top:4px}
+details.fl .in{margin-top:8px; display:grid; grid-template-columns:minmax(0,260px) minmax(0,1fr); gap:16px; align-items:start}
+.sech{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap}
+.sech span{font-size:13px; font-weight:400; color:var(--muted)}
+@media (max-width:820px){ .flt{grid-template-columns:1fr} .two{grid-template-columns:1fr} .sec>.sgrid,.sgrid{grid-template-columns:1fr} .pfacts{grid-template-columns:1fr 1fr} details.fl .in{grid-template-columns:1fr} .hbar{grid-template-columns:1fr 70px} .hbar .t{grid-column:1/-1; order:3} }
+.hsearch{display:flex; flex-direction:column; align-items:center; gap:22px; padding:22px 0 10px}
+.hsearch h1{font-size:32px}
+.gbox{display:flex; align-items:center; gap:10px; width:min(460px,100%); height:40px; padding:0 2px; border-bottom:2px solid var(--ink)}
+.gbox svg{flex:none; width:18px; height:18px; stroke:var(--ink); fill:none; stroke-width:2; stroke-linecap:round}
 .gbox input{flex:1; min-width:0; border:0; outline:none; font-size:16px; background:transparent; height:100%}
-.names{margin-bottom:26px}
-.names h2{margin:0 0 8px; font-size:15px; font-weight:700; padding-bottom:6px; border-bottom:1px solid var(--line)}
-.names div{columns:4 170px; column-gap:28px}
-.names a{display:block; padding:4px 0; color:var(--ink) !important; text-decoration:none; break-inside:avoid}
+.gbox input::-webkit-search-cancel-button{cursor:pointer}
+.hgrid{display:grid; gap:0 clamp(24px,3.6vw,64px); align-items:start; justify-content:center}
+.page.home{max-width:1480px; margin:0 auto}
+@media (max-width:820px){ .hgrid{gap:0 24px} }
+.names{break-inside:avoid; margin:0 0 34px; display:block}
+.names h2{display:inline-block; margin:0 0 10px; font-size:16px; font-weight:700; padding-bottom:3px; border-bottom:2px solid var(--ink)}
+.names div{display:flex; flex-direction:column}
+.names a{display:block; padding:4px 0; color:var(--ink) !important; text-decoration:none}
 .names a:hover{text-decoration:underline}
 .names a span{font-size:12px; color:var(--soft); margin-left:6px}
+.wlist{columns:4 190px; column-gap:48px}
 .cats{display:flex; flex-wrap:wrap; gap:4px 18px; border-top:1px solid var(--ink); border-bottom:1px solid var(--line); padding:12px 0}
 .cats a{color:var(--muted); text-decoration:none; padding:2px 0; white-space:nowrap}
 .cats a:hover{color:var(--ink)} .cats a.on{color:var(--ink); font-weight:700; box-shadow:0 2px 0 var(--ink)}
@@ -234,9 +347,11 @@ body.pro .proapp{display:flex}
 .card h2{margin:0; font-size:14px; font-weight:700}
 .card.flat{padding:0; overflow-x:auto}
 .card.flat.st{overflow:visible}
+.card.flat:not(.st) table.g th{position:static}
 table.g{width:100%; border-collapse:collapse; font-size:13px}
 table.g th{position:sticky; top:54px; z-index:1; background:var(--th); text-align:right; font-weight:500; font-size:12px; color:var(--muted); padding:8px 12px; border-bottom:1px solid var(--line); white-space:nowrap; cursor:pointer; user-select:none}
 table.g th.l,table.g td.l{text-align:left}
+table.g th:not([data-sort]){cursor:default}
 table.g th.s{color:var(--ink); font-weight:700}
 table.g td{padding:7px 12px; border-bottom:1px solid var(--line2); text-align:right; white-space:nowrap}
 table.g td.w{white-space:normal; min-width:260px}
@@ -308,12 +423,15 @@ table.g td a{text-decoration:none; font-weight:600; color:var(--link)} table.g t
   .prod .big{flex:1 1 100%; justify-content:center}
   footer{padding:12px 18px}
 }
+.head .meta.mk{border:1px solid var(--ink); border-radius:3px; padding:1px 7px; font-size:12px; color:var(--ink)}
+table.q.stated td, table.q.stated th{text-align:left; white-space:normal} table.q.stated td:first-child{white-space:nowrap; font-weight:600}
 </style>
 </head>
 <body>
 <div class="app">
+  <button type="button" class="navtg open" id="navshow" title="메뉴 펴기" aria-label="메뉴 펴기"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><path d="M7.5 3.5v13"/></svg></button>
   <nav class="side" id="side" aria-label="노몬 메뉴">
-    <a class="brand" href="#/"><b>GNOMON</b><span>미리 보기</span></a>
+    <div class="brow"><a class="brand" href="#/"><b>GNOMON</b><span>미리 보기</span></a><button type="button" class="navtg" id="navhide" title="메뉴 접기" aria-label="메뉴 접기"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><path d="M7.5 3.5v13"/></svg></button></div>
     <div class="find">
       <label for="q" class="lab">검색</label>
       <input id="q" type="search" placeholder="회사 이름이나 기호" autocomplete="off">
@@ -324,6 +442,7 @@ table.g td a{text-decoration:none; font-weight:600; color:var(--link)} table.g t
       <span class="lab">알레프</span>
       <a href="#/map" data-nav="map">산업 지도</a>
       <a href="#/" data-nav="co">회사</a>
+      <a href="#/proj" data-nav="proj">프로젝트 <span id="n-proj"></span></a>
       <a href="#/watch" data-nav="watch">관심 회사 <span id="n-watch">0</span></a>
     </div>
     <div class="nav macro">
@@ -365,6 +484,7 @@ table.g td a{text-decoration:none; font-weight:600; color:var(--link)} table.g t
   <footer class="pf" id="pfoot"></footer>
 </div>
 <div class="pal" id="pal"><div><input id="palq" type="search" placeholder="회사 이름, 기호, 화면 이름" aria-label="명령 · 검색" autocomplete="off"><ul id="pall"></ul></div></div>
+<script type="application/json" id="d-proj">__PROJECTS__</script>
 <script type="application/json" id="d-map">__MAPDATA__</script>
 <template id="p-map">__P_MAP__</template>
 <template id="p-promap">__P_PROMAP__</template>
@@ -376,6 +496,7 @@ table.g td a{text-decoration:none; font-weight:600; color:var(--link)} table.g t
 <script type="application/json" id="d-names">__NAMES__</script>
 <script>
 const ART = __ART__;
+Object.assign(ART, __ART_X__);   // 새 화면에만 쓰는 그림
 const D = JSON.parse(document.getElementById("d-co").textContent);
 const Q = JSON.parse(document.getElementById("d-q").textContent);
 const NAMES = JSON.parse(document.getElementById("d-names").textContent);
@@ -386,6 +507,8 @@ const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({"&":"
 const safeUrl = (u) => (typeof u === "string" && /^https:\/\//.test(u) ? u : "");
 const artSvg = (k) => `<svg class="art" viewBox="0 0 120 80" aria-hidden="true">${ART[k] || ART.chip || ""}</svg>`;
 const nameOf = (t) => (D.co[t] && D.co[t].ko) || NAMES[t] || (Q.co[t] && Q.co[t].name) || t;
+const isPriv = (t) => !!(D.co[t] && D.co[t].form === "비상장");   // 공시 재무제표가 없는 회사
+const isKr = (t) => !!(Q.co[t] && Q.co[t].src === "DART") || !!(D.co[t] && D.co[t].mkt === "한국 상장");
 const isCo = (t) => !!(t && D.co[t] && D.co[t].cat !== SKIP_CAT);
 const TICKS = Object.keys(D.co).filter(isCo);
 const byCat = () => { const by = {}; for(const t of TICKS) (by[D.co[t].cat] = by[D.co[t].cat] || []).push(t); return by; };
@@ -427,16 +550,20 @@ function route(){
   if(m && isCo(m[1].toUpperCase())) return {v:"co", t:m[1].toUpperCase()};
   m = /^#\/vs\/([A-Za-z0-9.\-]+)\/([A-Za-z0-9.\-]+)/.exec(h);
   if(m && isCo(m[1].toUpperCase()) && isCo(m[2].toUpperCase())) return {v:"vs", t:m[1].toUpperCase(), u:m[2].toUpperCase()};
-  m = /^#\/pro(?:\/([a-z]+))?(?:\/([A-Za-z0-9.\-]+))?(?:\/([A-Za-z0-9.\-]+))?/.exec(h);
+  m = /^#\/pro(?![a-z])(?:\/([a-z]+))?(?:\/([A-Za-z0-9.\-]+))?(?:\/([A-Za-z0-9.\-]+))?/.exec(h);
   if(m) return {v:"pro", k:m[1] || "map", a:(m[2]||"").toUpperCase(), b:(m[3]||"").toUpperCase()};
   if(/^#\/map/.test(h)) return {v:"map"};
   m = /^#\/soon\/([a-z]+)/.exec(h);
   if(m) return {v:"soon", k:m[1]};
   if(/^#\/watch/.test(h)) return {v:"watch"};
+  m = /^#\/proj\/in\/([a-z]+)/.exec(h);
+  if(m) return {v:"proj", id:"", ind:m[1]};
+  m = /^#\/proj(?:\/([A-Za-z0-9_\-]+))?/.exec(h);
+  if(m) return {v:"proj", id:m[1] || ""};
   return {v:"home"};
 }
 
-const crumb = (parts) => `<div class="crumb">${parts.map((p, i) => i === parts.length - 1 ? `<b>${esc(p[0])}</b>` : p[1] ? `<a href="${esc(p[1])}">${esc(p[0])}</a>` : esc(p[0])).join(" / ")}</div>`;
+const crumb = (parts) => `<div class="crumb"><button type="button" class="bk" data-back="${esc((parts[parts.length - 2] || [])[1] || "#/")}">‹ 뒤로</button>${parts.map((p, i) => i === parts.length - 1 ? `<b>${esc(p[0])}</b>` : p[1] ? `<a href="${esc(p[1])}">${esc(p[0])}</a>` : esc(p[0])).join("<span>/</span>")}</div>`;
 
 /* 회사 목록: 제목 아래 큰 검색 칸, 그 아래 분야별 이름만 */
 let HOMEQ = "";
@@ -445,10 +572,15 @@ function homeList(){
   for(const t of TICKS){ if(f && !(t.toLowerCase().includes(f) || nameOf(t).toLowerCase().includes(f) || D.co[t].cat.toLowerCase().includes(f) || (D.co[t].tag||"").toLowerCase().includes(f))) continue; (by[D.co[t].cat] = by[D.co[t].cat] || []).push(t); }
   const cats = Object.keys(by).sort((a,b) => by[b].length - by[a].length || a.localeCompare(b,"ko"));
   if(!cats.length) return `<p class="empty" style="text-align:center">'${esc(HOMEQ)}'에 맞는 회사가 없어요.</p>`;
-  return cats.map((c) => `<section class="names"><h2>${esc(c)}</h2><div>${by[c].sort((x,y) => nameOf(x).localeCompare(nameOf(y),"ko")).map((t) => `<a href="#/co/${esc(t)}">${esc(nameOf(t))}<span>${esc(t)}</span></a>`).join("")}</div></section>`).join("");
+  // 큰 분야부터 왼쪽→오른쪽으로 한 칸씩 놓아요 (첫 줄에 가장 큰 분야 셋이 나란히)
+  const N = homeCols(), cols = Array.from({length:N}, () => []);
+  cats.forEach((c, i) => cols[i % N].push(`<section class="names"><h2>${esc(c)}</h2><div>${by[c].sort((x,y) => nameOf(x).localeCompare(nameOf(y),"ko")).map((t) => `<a href="#/co/${esc(t)}">${esc(nameOf(t))}<span>${esc(t)}</span></a>`).join("")}</div></section>`));
+  return `<div class="hgrid" style="grid-template-columns:repeat(${N},${N <= 2 ? "minmax(0,1fr)" : "max-content"})">${cols.map((c) => `<div class="hcol">${c.join("")}</div>`).join("")}</div>`;
 }
+/* 화면 너비에 맞춰 줄 수를 정해요: 넓으면 4줄, 보통 3줄, 좁으면 2줄 */
+function homeCols(){ const w = $("main").clientWidth || 1000; return w >= 1500 ? 5 : w >= 1060 ? 4 : w >= 760 ? 3 : 2; }
 function home(){
-  return crumb([["알레프"],["회사"]]) + `<header class="hsearch"><h1>회사</h1>
+  return `<header class="hsearch"><h1>회사</h1>
     <label class="gbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="hq" type="search" placeholder="회사 이름이나 분야로 찾기" value="${esc(HOMEQ)}" aria-label="회사 찾기" autocomplete="off"></label></header>
     <div id="hlist">${homeList()}</div>`;
 }
@@ -460,7 +592,7 @@ const dirHead = "";
 function watchPage(){
   return crumb([["알레프"],["관심 회사"]]) + `<header class="head"><div class="row"><h1>관심 회사</h1><span class="meta">${WATCH.length}곳</span></div>
     <p>${WATCH.length ? "회사 페이지에서 추가한 회사예요. 이 브라우저에만 저장돼요." : "아직 없어요. 회사 페이지 오른쪽 위의 '관심 회사에 추가'를 누르면 여기에 모여요."}</p></header>
-    ${WATCH.length ? coTable(WATCH) : ""}`;
+    ${WATCH.length ? `<div class="wlist">${coTable(WATCH)}</div>` : ""}`;
 }
 
 const SOON = {
@@ -513,24 +645,32 @@ function productsHtml(t){
 let RANGE = 12;
 function earnHtml(t){
   const E = Q.co[t];
+  if(isPriv(t)){
+    const st = D.co[t].stated || [];
+    return `<div style="display:flex; flex-direction:column; gap:10px"><span class="empty">— 공시에 없음. 비상장 회사라 분기 재무제표를 공시하지 않아요.</span>
+      ${st.length ? `<div class="tw"><table class="q stated"><thead><tr><th>회사가 밝혔거나 보도된 숫자</th><th>내용</th><th>누가 밝혔나</th><th>언제</th></tr></thead><tbody>${st.map((r) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join("")}</tbody></table></div>
+      <span class="note">공시값이 아니에요. 감사받은 재무제표의 숫자와 기준이 다를 수 있어서, 다른 회사와의 비교 표에는 넣지 않아요.</span>` : ""}</div>`;
+  }
   if(!E || !E.q.length){
-    const why = (Q.miss||{})[t];
+    const why = (Q.miss||{})[t] || (isKr(t) ? "전자공시에서 곧 받아 와요" : "");
     return `<span class="empty">— 분기 실적 숫자가 아직 없어요.${why?` (${esc(why)})`:""}</span>`;
   }
   const all = E.q, rows = (RANGE ? all.slice(-RANGE) : all).slice().reverse();
   const max = Math.max(1, ...rows.map((r) => r[1] || 0));
+  const jo = E.cur === "KRW" && Math.max(...all.map((r) => r[1] || 0)) >= 1e13;      // 분기 매출 10조 원이 넘는 회사는 조 단위로
+  const ek = jo ? (v) => v == null ? "—" : (v < 0 ? "−" : "") + (Math.abs(v) / 1e12).toLocaleString("ko-KR", {minimumFractionDigits:1, maximumFractionDigits:1}) : eok;
   const hasCalc = rows.some((r) => r[4]);
   const noOp = rows.every((r) => r[2] == null), noRev = rows.every((r) => r[1] == null);
   const neg = (v) => v != null && v < 0 ? ' class="neg"' : "";
   const body = rows.map((r) => {
     const m = r[1] && r[2] != null ? (r[2] / r[1] * 100) : null;
     return `<tr><td>${qLabel(r[0])}${r[4]?' <span class="c">*</span>':""}</td><td>${r[1]>0?`<div class="b" style="width:${Math.max(.5, r[1]/max*100).toFixed(1)}%"></div>`:""}</td>
-      <td${neg(r[1])}>${eok(r[1])}</td><td${neg(r[2])}>${eok(r[2])}</td><td${neg(m)}>${pct(m)}</td><td${neg(r[3])}>${eok(r[3])}</td></tr>`;
+      <td${neg(r[1])}>${ek(r[1])}</td><td${neg(r[2])}>${ek(r[2])}</td><td${neg(m)}>${pct(m)}</td><td${neg(r[3])}>${ek(r[3])}</td></tr>`;
   }).join("");
   const seg = [[4,"1년"],[12,"3년"],[0,`전체 (${all[0][0].slice(0,4)}~)`]].map((s) => `<button type="button" data-r="${s[0]}" class="${RANGE===s[0]?"on":""}">${s[1]}</button>`).join("");
   return `<div style="display:flex; flex-direction:column; gap:10px"><div class="bar"><b>분기별 매출과 영업이익</b><div class="seg" role="group" aria-label="기간">${seg}</div></div>
-    <div class="tw"><table class="q"><thead><tr><th>분기</th><th>매출</th><th>매출 (억 ${esc(curOf(t))})</th><th>영업이익</th><th>영업이익률</th><th>순이익</th></tr></thead><tbody>${body}</tbody></table></div>
-    <span class="note">미국 증권거래위원회(SEC) 공시 숫자예요. 분기는 달력 기준으로 맞췄어요.
+    <div class="tw"><table class="q"><thead><tr><th>분기</th><th>매출</th><th>매출 (${jo ? "조" : "억"} ${esc(curOf(t))})</th><th>영업이익</th><th>영업이익률</th><th>순이익</th></tr></thead><tbody>${body}</tbody></table></div>
+    <span class="note">${E.src === "DART" ? `금융감독원 전자공시(DART) 공시 숫자예요. ${esc(E.fs || "연결")} 재무제표 기준이에요.` : "미국 증권거래위원회(SEC) 공시 숫자예요. 분기는 달력 기준으로 맞췄어요."}
     ${hasCalc?"<br>* 연간 숫자에서 나머지 세 분기를 빼서 구한 값이에요.":""}
     ${noOp?"<br>— 영업이익: 이 회사는 공시에 영업이익을 따로 적지 않아요.":""}${noRev?"<br>— 매출: 이 회사는 매출을 다른 이름으로 적어서 아직 못 가져왔어요.":""}</span></div>`;
 }
@@ -593,7 +733,7 @@ function company(t){
   const C = D.chain[t], nRel = C ? (C.up||[]).length + (C.down||[]).length : 0;
   const sg = suggest(t), w = WATCH.includes(t);
   return crumb([["알레프", "#/"], [co.cat, "#/"], [nameOf(t)]]) + `
-    <header class="head"><div class="row"><h1>${esc(nameOf(t))}</h1><span class="meta">${esc(t)}</span><span class="meta">${esc(co.tag||"")}</span>
+    <header class="head"><div class="row"><h1>${esc(nameOf(t))}</h1>${isPriv(t) ? '<span class="meta mk">비상장</span>' : `<span class="meta">${esc(t)}</span>${co.mkt ? `<span class="meta mk">${esc(co.mkt)}</span>` : ""}`}<span class="meta">${esc(co.tag||"")}</span>
       <button type="button" class="btn${w?" on":""}" id="watch" style="margin-left:auto">${w?"관심 회사에 있음":"관심 회사에 추가"}</button></div>
       <p>${esc(co.one||"")}</p></header>
     <nav class="tabs" aria-label="회사 페이지 탭">
@@ -608,6 +748,7 @@ function company(t){
     <section class="sec"><h2>돈은 어디서 버나</h2><div><p style="margin:0; line-height:1.6">${esc(co.money||"—")}</p>
       <span class="note" style="padding-top:4px">사업부별 매출 비중은 아직 없어요.</span></div></section>
     <section class="sec" id="s-rel"><h2>업계에서의 위치</h2>${chainHtml(t)}</section>
+    ${(() => { const ps = projOf(t); return ps.length ? `<section class="sec" id="s-proj"><h2>참여 중인 프로젝트 <span style="font-size:13px; font-weight:400; color:var(--muted)">${ps.length}</span></h2>${projTable(ps, true)}</section>` : ""; })()}
     <section class="sec" id="s-earn"><h2>실적</h2><div id="earn">${earnHtml(t)}</div></section>
     <section class="sec" id="s-news"><h2>최근 일</h2><div>${newsHtml(t)}</div></section>`;
 }
@@ -646,6 +787,199 @@ function versus(a, b){
     <span class="note">실적은 공시값(SEC)이고, '계산값'이라고 적힌 줄은 공시값으로 계산했어요. 두 회사의 최근 분기가 다를 수 있으니 '최근 분기' 줄을 같이 봐 주세요. — 표시는 공시 데이터에 없다는 뜻이에요.</span>`;
 }
 
+/* ---------- 프로젝트 (국가·민간) ---------- */
+const PROJ = JSON.parse(document.getElementById("d-proj").textContent);
+const AM_ART = __AM_ART__;
+const AM_PATH = __AM_PATH__;
+const AM_STG = __AM_STG__;
+const FIG = __FIG__;
+const AM_US_DOTS = __AM_US_DOTS__;
+const PNAME = (() => { const m = {}; for(const t of TICKS) m[nameOf(t)] = t; Object.assign(m, {"구글":"GOOGL","TSMC":"TSM","SK하이닉스":"SKHY","아마존 AWS":"AMZN","아마존":"AMZN","메타":"META","오라클":"ORCL"}); for(const k in m) if(!isCo(m[k])) delete m[k]; return m; })();
+const amt = (t) => esc(t).replace(/\{([^}]*)\}/g, "<b>$1</b>");          // {금액} 은 굵게
+const pTick = (c) => isCo(c[1]) ? c[1] : (PNAME[c[0]] || "");
+const pCos = (p) => { const m = new Map(); for(const l of p.L) for(const c of l[3]) if(!m.has(c[0])) m.set(c[0], c); return [...m.values()]; };
+const coLink = (c) => { const t = pTick(c); return t ? `<a href="#/co/${esc(t)}">${esc(c[0])}</a>` : `<span>${esc(c[0])}</span>`; };
+const stHead = (p) => p.st.split(" · ")[0];
+let PF = {ind:"", r:"", kind:"", w:false};
+function projRows(){ return PROJ.filter((p) => (!PF.ind || p.ind === PF.ind) && (!PF.r || p.r === PF.r) && (!PF.kind || p.kind === PF.kind) && (!PF.w || p.w)); }
+function projTable(list, withInd){
+  return `<div style="overflow-x:auto"><table class="pl"><thead><tr><th>프로젝트</th>${withInd?"<th>산업</th>":""}<th>나라</th><th>지금 상태</th><th>시작</th><th>참여 회사</th></tr></thead><tbody>${list.map((p) => {
+    const cs = pCos(p);
+    return `<tr data-href="#/proj/${esc(p.id)}"><td><span class="n">${esc(p.n)}</span>${p.kind !== "국가" ? ` <span class="c">${esc(p.kind)}</span>` : ""}</td>${withInd?`<td>${esc(p.indn)}</td>`:""}<td>${esc(p.r)}</td>
+      <td class="s">${p.w ? `<span class="warn">${esc(stHead(p))}</span>` : esc(stHead(p))}</td><td>${esc(p.d)}</td><td class="s">${cs.slice(0,4).map((c) => esc(c[0])).join(", ")}${cs.length > 4 ? ` 외 ${cs.length-4}곳` : ""}</td></tr>`; }).join("")
+    || `<tr><td colspan="6"><span class="empty">조건에 맞는 프로젝트가 없어요.</span></td></tr>`}</tbody></table></div>`;
+}
+const PINDS = [...new Map(PROJ.map((p) => [p.ind, p.indn])).entries()];
+/* 프로젝트 첫 화면: 산업을 먼저 골라요 */
+let PROJQ = "", PROJQ_IND = "";
+/* 프로젝트 첫 화면: 산업 이름만. 누르면 그 산업 화면으로 */
+function projHome(){
+  return crumb([["알레프", "#/"], ["프로젝트"]]) + `<header class="hsearch"><h1>프로젝트</h1></header>
+    <div class="pinds">${PINDS.map(([k, n]) => `<a href="#/proj/in/${esc(k)}">${esc(n)}</a>`).join("")}</div>`;
+}
+/* 산업 화면: 회사 화면처럼 가운데 제목, 검색 칸, 그 아래 프로젝트 이름 (나라별로 묶음) */
+function projIndList(ind){
+  const f = PROJQ.trim().toLowerCase(), by = {};
+  for(const p of PROJ){ if(p.ind !== ind) continue;
+    if(f && !(p.n.toLowerCase().includes(f) || p.r.toLowerCase().includes(f) || (p.country || "").toLowerCase().includes(f) || pCos(p).some((c) => c[0].toLowerCase().includes(f)))) continue; (by[p.r] = by[p.r] || []).push(p); }
+  const rs = Object.keys(by).sort((a, b) => by[b].length - by[a].length || a.localeCompare(b, "ko"));
+  if(!rs.length) return `<p class="empty" style="text-align:center">'${esc(PROJQ)}'에 맞는 프로젝트가 없어요.</p>`;
+  const N = Math.min(homeCols(), 4, rs.length), cols = Array.from({length:N}, () => []);
+  rs.forEach((r, i) => cols[i % N].push(`<section class="names"><h2>${esc(r)}</h2><div>${by[r].map((p) => `<a href="#/proj/${esc(p.id)}">${esc(p.n)}</a>`).join("")}</div></section>`));
+  return `<div class="hgrid" style="grid-template-columns:repeat(${N},${N <= 2 && homeCols() <= 2 ? "minmax(0,1fr)" : "max-content"})">${cols.map((c) => `<div class="hcol">${c.join("")}</div>`).join("")}</div>`;
+}
+function projList(ind){
+  const name = (PINDS.find((x) => x[0] === ind) || [])[1];
+  if(!name) return projHome();
+  if(PROJQ_IND !== ind){ PROJQ_IND = ind; PROJQ = ""; }
+  return crumb([["알레프", "#/"], ["프로젝트", "#/proj"], [name]]) + `<header class="hsearch"><h1>${esc(name)}</h1></header>
+    <div id="plist">${projIndList(ind)}</div>`;
+}
+/* 프로젝트 자료를 새 화면에 맞게 다시 배치해요 (자료는 원래 것 그대로) */
+const pSec = (title, sub, body) => `<section class="sec"><h2 class="sech">${esc(title)}${sub ? `<span>${sub}</span>` : ""}</h2>${body}</section>`;
+function pSrcset(im){ if(!im.w || !/\/1280px-/.test(im.u)) return "";
+  const ws = [960, 1280, 1920].filter((w) => w < im.w);
+  return `srcset="${ws.map((w) => esc(im.u.replace("/1280px-", `/${w}px-`)) + ` ${w}w`).join(", ")}" sizes="(min-width:900px) 50vw, 100vw"`; }
+function pHero(p){
+  const alt = AM_ART[p.art] || AM_ART.policy || "";
+  if(p.img && safeUrl(p.img.u)){ const im = p.img;
+    return `<figure class="phero"><div class="fr"><img src="${esc(im.u)}" ${pSrcset(im)} ${im.pos ? `style="object-position:${esc(im.pos)}"` : ""} alt="${esc(im.alt || p.n)}" decoding="async" referrerpolicy="no-referrer" onerror="const f=this.closest('figure');f.classList.add('noimg');f.querySelector('figcaption').remove()"><div class="alt">${alt}</div></div>
+      <figcaption>${esc(im.cap || "")}${im.same === false ? " 비슷한 시설이에요 (이 프로젝트 현장이 아니에요)." : ""}<br>사진 ${esc(im.by || "")}, ${esc(im.lic || "")}${safeUrl(im.src) ? `, <a href="${esc(im.src)}" target="_blank" rel="noopener noreferrer">원본</a>` : ""}</figcaption></figure>`; }
+  return alt ? `<figure class="phero draw"><div class="fr"><div class="alt">${alt}</div></div></figure>` : "";
+}
+function pBars(p){ const B = p.bars; if(!B) return "";
+  const mx = Math.max(...B.rows.map((r) => r[1])), w = (v) => B.log ? Math.log10(v) / Math.log10(mx) * 100 : v / mx * 100;
+  return pSec(B.t, B.total ? `모두 ${esc(B.total)}${esc(B.unit)}` : esc(B.unit), `${B.lead ? `<p style="margin:0 0 8px; color:var(--tx2)">${amt(B.lead)}</p>` : ""}
+    <div style="border-top:1px solid var(--line)">${B.rows.map((r) => `<div class="hbar${r[3]==="out"?" out":""}"><b style="font-weight:600">${esc(r[0])}</b><div class="t"><div class="b" style="width:${Math.max(2, w(r[1])).toFixed(1)}%"></div></div><span style="text-align:right">${Number(r[1]).toLocaleString("ko-KR")}${esc(B.unit)}</span>${r[2] ? `<small>${esc(r[2])}</small>` : ""}</div>`).join("")}</div>
+    <span class="note" style="margin-top:6px">${B.log ? "막대 길이는 차이가 커서 로그 눈금이에요. " : ""}${esc(B.ev || "")}</span>`);
+}
+function pFig(key, title, unit){ const k = key === "nuri" ? "nuriR" : key; if(!k || !FIG[k]) return "";
+  return pSec(title || "그림", esc(unit || "실제 비율 (어림)"), `<div style="background:#FAFAFA; border:1px solid var(--line); padding:14px"><svg class="art" viewBox="${esc(FIG[k].vb)}" role="img" aria-label="${esc(title || "그림")}" style="max-width:420px; margin:0 auto; stroke-width:1.2">${FIG[k].svg}</svg></div>`);
+}
+function pLay(p){ const Y = p.lay; if(!Y) return "";
+  const PH = Y.phL || ["발사 직후","중간","마지막"], rows = (Y.rows || []);
+  const body = rows.map((r) => r.g ? `<tr><td colspan="3" style="background:var(--th); font-weight:600; font-size:13px">${esc(r.g)}</td></tr>` :
+    `<tr><td style="font-weight:600; white-space:nowrap">${esc(r.n)}${r.new ? ` <span class="c" style="font-weight:400">새로 만드는 층</span>` : ""}</td><td>${amt(r.t || "")}${r.ph ? `<div class="note">${esc(Y.phK || "맡는 단계")}: ${r.ph.map((v, i) => v ? PH[i] : "").filter(Boolean).join(", ") || "—"}</div>` : ""}${(r.co || []).length ? `<div class="cps" style="margin-top:3px">${r.co.map((c) => coLink([c, ""])).join("")}</div>` : ""}</td><td class="s" style="white-space:nowrap">${esc(r.ev || "")}</td></tr>`).join("");
+  const mon = (Y.money || []).length ? `<dl class="pinfo" style="margin-top:12px">${Y.money.map((m) => `<dt>${esc(m[0])}</dt><dd>${amt(m[1])} <span class="c">${esc(m[2] || "")}</span></dd>`).join("")}</dl>${Y.moneyNote ? `<span class="note" style="margin-top:6px">${esc(Y.moneyNote)}</span>` : ""}` : "";
+  const fig = Y.fig && FIG[Y.fig] ? `<div style="background:#FAFAFA; border:1px solid var(--line); padding:14px; margin-bottom:10px"><svg class="art" viewBox="${esc(FIG[Y.fig].vb)}" style="max-width:360px; margin:0 auto; stroke-width:1.2">${FIG[Y.fig].svg}</svg></div>` : "";
+  return pSec(Y.t, Y.u === "" ? "" : `${rows.filter((r) => !r.g).length}${esc(Y.u || "개 층")}`, `${Y.lead ? `<p style="margin:0 0 8px; color:var(--tx2)">${esc(Y.lead)}</p>` : ""}${fig}
+    <div style="overflow-x:auto"><table class="pl"><thead><tr><th>이름</th><th>내용</th><th>근거</th></tr></thead><tbody>${body}</tbody></table></div>${mon}`);
+}
+function pRounds(p){ const R = p.rounds; if(!R) return "";
+  return pSec(R.t, R.u === "" ? "" : `${R.rows.length}${esc(R.u || "단계")}`, `${R.lead ? `<p style="margin:0 0 8px; color:var(--tx2)">${esc(R.lead)}</p>` : ""}
+    <div style="overflow-x:auto"><table class="pl"><tbody>${R.rows.map((r) => `<tr><td style="font-weight:600; white-space:nowrap">${esc(r.n)}${r.todo ? ` <span class="c" style="font-weight:400">${esc(r.todo)}</span>` : ""}</td><td class="tagrow">${(r.in || []).map((c) => `<span>${esc(c)}</span>`).join("")}${(r.out || []).map((c) => `<span class="out">${esc(c)}</span>`).join("")}${r.note ? `<div class="note">${esc(r.note)}</div>` : ""}</td></tr>`).join("")}</tbody></table></div>
+    <span class="note" style="margin-top:6px">${esc(R.ev || "")}${R.rows.some((r) => (r.out || []).length) ? " 줄 그은 곳은 탈락이에요." : ""}</span>`);
+}
+let PSITE = 0, PSITE_ID = "";
+function pSites(p){ const S = p.sites; if(!S.length) return "";
+  if(PSITE_ID !== p.id){ PSITE_ID = p.id; PSITE = 0; }
+  const sel = Math.min(PSITE, S.length - 1), c = S[sel];
+  const K = p.sitesK || ["가동","공사·준비","계획·확인 중"], LB = p.sitesL || ["어디","누가","규모"], cnt = (k) => S.filter((x) => x.k === k).length;
+  const hasMap = S.some((x) => x.xy), hasG = S.some((x) => x.g), rad = (x) => x.g ? 7 + Math.sqrt(x.g) * 7 : 9, cls = (x) => x.k === "on" ? "on" : x.k === "build" ? "bd" : "pl";
+  const ord = S.map((x, i) => i).filter((i) => S[i].xy).sort((a, b) => (S[a].k === "on") - (S[b].k === "on") || (a === sel) - (b === sel));
+  const map = hasMap ? `<div class="umap"><svg viewBox="0 0 600 322" role="img" aria-label="미국 지도 위 부지 위치"><path d="${esc(AM_US_DOTS)}" class="dots"/>${ord.map((i) => { const x = S[i];
+      return `<g data-psite="${i}" class="${i === sel ? "cur" : ""}" role="button" tabindex="0" aria-label="${esc(x.n)} 보기"><circle cx="${+x.xy[0]}" cy="${+x.xy[1]}" r="${rad(x).toFixed(1)}" class="${cls(x)}"/><text x="${+x.xy[0] + (+x.lab[0])}" y="${+x.xy[1] + (+x.lab[1])}" text-anchor="${esc(x.lab[2])}">${esc(x.short || x.n)}</text></g>`; }).join("")}</svg>
+      <div class="lg"><span><i class="on"></i>${esc(K[0])}</span><span><i class="bd"></i>${esc(K[1])}</span><span><i class="pl"></i>${esc(K[2])}</span>${hasG ? "<span>원 크기 = 계획 규모</span>" : ""}</div></div>` : "";
+  const card = `<div class="scard"><div class="h"><b>${esc(c.n)}</b><span>${esc(c.st || "")}</span></div>
+      <dl>${[[LB[0], esc(c.loc || "")], [LB[1], esc(c.by || "")], [LB[2], amt(c.size || "")]].filter((r) => r[1]).map((r) => `<dt>${esc(r[0])}</dt><dd>${r[1]}</dd>`).join("")}</dl>
+      ${c.b ? `<div class="bl">${Array.from({length:+c.b[1]}, (_, j) => `<i class="${j < +c.b[0] ? "on" : ""}"></i>`).join("")}<span>${esc(c.bu || "건물")} ${+c.b[1]}개 중 ${+c.b[0]}개 가동</span></div>` : ""}
+      ${c.note ? `<p>${amt(c.note)}${c.ev ? ` <span class="c">(${esc(c.ev)})</span>` : ""}</p>` : ""}</div>`;
+  const gmax = Math.max(...S.map((x) => x.g || 0));
+  const bars = hasG ? `<div class="sbars"><span>계획 규모 비교 · 금색은 가동 중인 몫</span>${S.map((x, i) => { const fr = x.b ? x.b[0] / x.b[1] : x.k === "on" ? 1 : 0;
+      return `<button type="button" data-psite="${i}" class="${i === sel ? "cur" : ""}"><span class="n">${esc(x.short || x.n)}</span><span class="t">${x.g ? `<i style="width:${(x.g / gmax * 100).toFixed(1)}%"><em style="width:${(fr * 100).toFixed(0)}%"></em></i>` : "<small>규모 공개 안 됨</small>"}</span><span class="v">${x.g ? esc(x.g) + "GW" : ""}</span></button>`; }).join("")}</div>` : "";
+  const table = `<div style="overflow-x:auto"><table class="pl" style="table-layout:fixed; min-width:880px"><colgroup><col style="width:17%"><col style="width:14%"><col style="width:15%"><col style="width:14%"><col style="width:12%"><col style="width:28%"></colgroup><thead><tr><th>이름</th><th>${esc(LB[0])}</th><th>${esc(LB[1])}</th><th>${esc(LB[2])}</th><th>상태</th><th>확인한 내용</th></tr></thead><tbody>${S.map((x) =>
+      `<tr><td style="font-weight:600">${esc(x.n)}</td><td>${esc(x.loc || "")}</td><td>${esc(x.by || "")}</td><td>${amt(x.size || "")}</td>
+        <td>${esc(x.st || "")}${x.b ? `<div class="note">${esc(x.bu || "건물")} ${+x.b[1]}개 중 ${+x.b[0]}개 가동</div>` : ""}</td>
+        <td class="s">${amt(x.note || "")}${x.ev ? ` <span class="c">(${esc(x.ev)})</span>` : ""}</td></tr>`).join("")}</tbody></table></div>`;
+  const body = hasMap ? `<div class="sgrid"><div>${map}</div><div>${card}${bars}</div></div><details class="all"><summary>${S.length}${esc(p.sitesUnit || "곳")} 모두 표로 보기</summary><div style="margin-top:10px">${table}</div></details>` : table;
+  return `<div id="psites">` + pSec(p.sitesTitle || "부지별 현황", `${S.length}${esc(p.sitesUnit || "곳")} · ${K.map((l, i) => `${esc(l)} ${cnt(["on","build","plan"][i])}`).join(", ")}`,
+    `${body}${p.sitesNote ? `<span class="note" style="margin-top:10px">${esc(p.sitesNote)}</span>` : ""}`) + `</div>`;
+}
+function pickSite(i){ const w = document.getElementById("psites"), p = PROJ.find((x) => x.id === PSITE_ID); if(!w || !p) return;
+  const open = !!(w.querySelector("details.all") || {}).open; PSITE = i; w.outerHTML = pSites(p);
+  const d = document.querySelector("#psites details.all"); if(d && open) d.open = true; }
+document.addEventListener("click", (e) => { const g = e.target.closest && e.target.closest("[data-psite]"); if(g) pickSite(+g.dataset.psite); });
+document.addEventListener("keydown", (e) => { if(e.key !== "Enter" && e.key !== " ") return; const g = e.target.closest && e.target.closest("g[data-psite]"); if(g){ e.preventDefault(); pickSite(+g.dataset.psite); } });
+function pFabs(p){ const F = p.fabs; if(!F.length) return "";
+  const G = AM_STG[p.ind] || AM_STG.semi;
+  const meta = (f) => { const nl = f.nl || G.last, nx = f.nx ? f.nx : f.s === 5 ? `${f.d[5]}부터 ${G.last}` : (f.d[5] ? `${nl} 목표 ${f.d[5]}` : `${G.last} 목표 발표 안 됨`);
+    let cg = ""; if(f.chg){ const j = f.chg[0], from = f.chg[1], ty = f.chg[2], l5 = j === 5 ? nl : G.s[j], lab = ty === "up" ? "앞당김" : "늦어짐";
+      cg = /^\d/.test(from) ? `<span class="chg ${ty === "up" ? "up" : "dn"}">${esc(l5)} <s>${esc(from)}</s> → ${esc(f.d[j])} ${lab}</span>` : `<span class="chg ${ty === "up" ? "up" : "dn"}">${esc(from)} ${lab}</span>`; }
+    return `<b style="font-weight:600">${esc(f.nw || G.now[f.s])}</b> · ${esc(nx)}${cg}${(f.buy || []).length ? `<div class="note">전기 사는 곳: ${f.buy.map(esc).join(", ")}</div>` : ""}`; };
+  return pSec(G.t, `${F.length}${esc(G.u)}`, `<p style="margin:0 0 8px; color:var(--tx2)">${esc(G.lead.replace("금색 점이", "금색 칸이"))}</p>
+    <div style="overflow-x:auto"><table class="pl"><thead><tr><th>${esc(G.ua)}</th><th>${G.s.map(esc).join(" · ")}</th><th>지금과 목표</th><th>확인한 내용</th></tr></thead><tbody>${F.map((f) =>
+      `<tr><td style="white-space:nowrap"><b style="font-weight:600">${esc(f.n)}</b>${f.node ? `<div class="note">${esc(f.node)}</div>` : ""}</td>
+        <td style="white-space:nowrap"><span class="trk">${[0,1,2,3,4,5].map((j) => `<i class="${j < f.s ? "dn" : j === f.s ? "cur" : f.d[j] ? "pl" : ""}" title="${esc(G.f[j])}${f.d[j] ? " " + esc(f.d[j]) : ""}"></i>`).join("")}</span><div class="note">${esc(G.f[f.s])}${f.d[f.s] ? " " + esc(f.d[f.s]) : ""}</div></td>
+        <td>${meta(f)}</td><td class="s">${amt(f.note || "")}${f.ev ? ` <span class="c">(${esc(f.ev)})</span>` : ""}</td></tr>`).join("")}</tbody></table></div>
+    <span class="note" style="margin-top:6px">검은 칸은 끝난 단계, 금색 칸은 지금 단계, 테두리만 있는 칸은 날짜가 발표된 단계예요.</span>`);
+}
+let PFL = null, PFL_ID = "";
+function pFlights(p){ const F = p.fl; if(!F.length) return "";
+  if(PFL_ID !== p.id){ PFL_ID = p.id; PFL = null; }
+  const RN = {ok:"성공", half:"일부 성공", no:"실패", plan:"예정"}, n = (r) => F.filter((f) => f[2] === r).length, done = n("ok") + n("half") + n("no"), U = p.flU || "발사";
+  const fp = F.findIndex((f) => f[2] === "plan"), sel = Math.min(PFL == null ? (fp < 0 ? F.length - 1 : Math.max(0, fp - 1)) : PFL, F.length - 1);
+  const f = F[sel], m = f[4] || {}, kv = (m.kv || [["로켓·우주선", m.veh], ["사람", m.crew], ["기간", m.dur]]).filter((r) => r[1]);
+  const pic = m.path && AM_PATH[m.path] ? `<figure class="orb"><svg class="art" viewBox="0 0 ${/<text class="m" x="29\d"/.test(AM_PATH[m.path]) ? 350 : 300} 150" role="img" aria-label="${esc(f[0])} 비행 경로 그림">${AM_PATH[m.path]}</svg></figure>` : "";
+  const tabs = `<div class="fltabs" role="tablist" aria-label="${esc(U)} 고르기">${F.map((x, i) => `<button type="button" role="tab" aria-selected="${i === sel}" data-pfl="${i}" class="${esc(x[2])}${i === sel ? " cur" : ""}"><i></i><b>${esc(x[0])}</b><span>${esc(x[1])} · ${RN[x[2]] || esc(x[2])}</span></button>`).join("")}</div>`;
+  const body = `<div class="flt${pic ? "" : " nopic"}">${pic}<div>
+      <div class="flh"><b>${esc(f[0])}</b><span>${esc(f[1])}</span><span class="res ${esc(f[2])}">${RN[f[2]] || esc(f[2])}</span></div>
+      <p>${f[3] ? amt(f[3]) : "자세한 내용은 아직 발표되지 않았어요."}</p>
+      ${kv.length ? `<dl class="pinfo" style="grid-template-columns:100px minmax(0,1fr); margin-top:12px">${kv.map((r) => `<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>` : ""}
+      ${m.more ? `<p style="margin-top:12px; color:var(--tx2)">${amt(m.more)}</p>` : ""}</div></div>`;
+  return `<div id="pfl">` + pSec(p.flT || "발사 성적표", `${F.length}번`, `<p style="margin:0 0 10px">${U} ${done}번 중 성공 ${n("ok")}번${n("half") ? `, 일부 성공 ${n("half")}번` : ""}${n("no") ? `, 실패 ${n("no")}번` : ""}${n("plan") ? ` · 예정 ${n("plan")}번` : ""}${done ? ` · 성공률 ${Math.round(n("ok") / done * 100)}% (끝난 ${U}만)` : ""}</p>
+    ${tabs}${body}
+    <span class="note" style="margin-top:8px">${esc(p.flEv || "")} 일부 성공은 목표의 일부만 이룬 경우예요.</span>`) + `</div>`;
+}
+document.addEventListener("click", (e) => { const g = e.target.closest && e.target.closest("[data-pfl]"); if(!g) return;
+  const w = document.getElementById("pfl"), p = PROJ.find((x) => x.id === PFL_ID); if(!w || !p) return; PFL = +g.dataset.pfl; w.outerHTML = pFlights(p);
+  const t = document.querySelector(`#pfl [data-pfl="${PFL}"]`); if(t) t.focus({preventScroll:true}); });
+function pNet(p){
+  const N = [], seen = new Map();
+  for(const l of p.L) for(const c of l[3]){ if(seen.has(c[0])){ seen.get(c[0]).ls.push(l[0]); continue; } const n = {c:c[0], t:pTick(c), ls:[l[0]]}; seen.set(c[0], n); N.push(n); }
+  if(N.length < 2) return "";
+  const E = p.E || [], W = 420, H = Math.max(300, 190 + N.length * 14), cx = W / 2, cy = H / 2, rx = 138, ry = H / 2 - 36;
+  N.forEach((n, i) => { const t = -Math.PI / 2 + i * 2 * Math.PI / N.length; n.x = cx + rx * Math.cos(t); n.y = cy + ry * Math.sin(t); n.side = Math.abs(Math.cos(t)) < 0.2 ? "m" : Math.cos(t) > 0 ? "r" : "l"; });
+  const lab = (n) => n.ls.slice(0, 2).join("·"), nm = (n) => n.c.length > 9 ? n.c.slice(0, 9) + "…" : n.c;
+  const tw = (n) => Math.min(132, Math.max(18 + [...nm(n)].length * 12, 18 + [...lab(n)].length * 9.6));
+  const box = (n) => { const w = tw(n), x0 = n.side === "m" ? n.x - w / 2 : n.side === "r" ? n.x - 6 : n.x - w + 6; return [Math.max(2, Math.min(W - w - 2, x0)), n.y - 17, w, 34]; };
+  const f1 = (v) => v.toFixed(1);
+  const spokes = N.map((n) => `<path d="M${cx} ${cy}L${f1(n.x)} ${f1(n.y)}" stroke="#D5D7DA" stroke-width="1"/>`).join("");
+  const links = E.map((e) => { const A = seen.get(e[0]), B = seen.get(e[1]), mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2, qx = mx + (cx - mx) * .35, qy = my + (cy - my) * .35;
+    return `<path d="M${f1(A.x)} ${f1(A.y)}Q${f1(qx)} ${f1(qy)} ${f1(B.x)} ${f1(B.y)}" stroke="var(--pt)" stroke-width="1.6" fill="none"/>`; }).join("");
+  const nodes = N.map((n) => { const [x, y, w, h] = box(n), tx = x + w / 2, on = isCo(n.t);
+    const g = `<rect x="${f1(x)}" y="${f1(y)}" width="${w}" height="${h}" fill="#fff" stroke="${on ? "#15171A" : "#B8BCC2"}" ${on ? "" : 'stroke-dasharray="3 3"'}/><text x="${f1(tx)}" y="${f1(y + 13)}" text-anchor="middle" font-size="9.5" fill="#70757D">${esc(lab(n))}</text><text x="${f1(tx)}" y="${f1(y + 27)}" text-anchor="middle" font-size="12.5" font-weight="600" fill="#15171A">${esc(nm(n))}</text>`;
+    return on ? `<a href="#/co/${esc(n.t)}" aria-label="${esc(n.c)} 회사 페이지">${g}</a>` : `<g>${g}</g>`; }).join("");
+  const hub = `<circle cx="${cx}" cy="${cy}" r="32" fill="#fff" stroke="var(--pt)" stroke-width="2"/><text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--gold)">프로젝트</text>`;
+  const rows = E.slice(0, 8).map((e) => `<tr><td style="white-space:nowrap; font-weight:600">${esc(e[0])}</td><td style="white-space:nowrap; font-weight:600">${esc(e[1])}</td><td>${amt(e[2])}</td><td class="s" style="white-space:nowrap">${esc(e[3])}</td></tr>`).join("");
+  return pSec("참여 회사 생태계", `${N.length}곳 · 회사끼리 이어진 관계 ${E.length}개`, `<div class="sgrid"><div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(p.n)} 참여 회사 관계도" style="display:block; width:100%; max-width:560px; height:auto; margin:0 auto">${spokes}${links}${hub}${nodes}</svg></div>
+    <div>${rows ? `<table class="pl"><thead><tr><th>주는 쪽</th><th>받는 쪽</th><th>내용</th><th>근거</th></tr></thead><tbody>${rows}</tbody></table>${E.length > 8 ? `<span class="note" style="margin-top:6px">나머지 ${E.length - 8}개는 산업 지도에서 볼 수 있어요.</span>` : ""}` : `<span class="note">이 회사들끼리 따로 맺은 관계는 아직 지도에 없어요.</span>`}</div></div>`);
+}
+function projPage(id){
+  const p = PROJ.find((x) => x.id === id);
+  const info = [["나라", esc(p.country || p.r)], ["어디", esc(p.loc)], ["주도", esc(p.lead)], ["함께", esc(p.with)], ["규모", amt(p.size)], ["돈", amt(p.money)], ["마지막 확인", esc(p.chk)]].filter((x) => x[1]);
+  const nDone = p.steps.filter((x) => x[2] === "done").length, nx = p.steps.find((x) => x[2] === "now") || p.steps.find((x) => !x[2]), nco = new Set(pCos(p)).size;
+  const facts = [["상태", esc(String(p.st).split(" · ")[0])], ["시작", esc(p.d)], nx ? [nx[2] === "now" ? "지금 단계" : "다음 단계", /^(지금|앞으로)$/.test(nx[0]) ? `<small style="font-size:14px; color:var(--ink); font-weight:600">${esc(nx[1])}</small>` : `${esc(nx[0])}<small>${esc(nx[1])}</small>`] : null, nco ? ["참여 회사", nco + "곳"] : null].filter((x) => x && x[1]);
+  const src = p.src.filter((x) => safeUrl(x[1])).map((x) => `<a href="${esc(x[1])}" target="_blank" rel="noopener noreferrer">${esc(x[0])}</a>`).join(" · ");
+  const hero = pHero(p);
+  const stepsHtml = `<ol class="ptl">${p.steps.map((x) => `<li class="${x[2] === "now" ? "now" : x[2] === "done" ? "done" : "plan"}"><time>${esc(x[0])}</time><span><b>${amt(x[1])}</b>${x[3] ? `<small>${esc(x[3])}</small>` : ""}</span></li>`).join("")}</ol>`;
+  return crumb([["알레프", "#/"], ["프로젝트", "#/proj"], [p.indn, "#/proj/in/" + p.ind], [p.n]]) + `
+    <header class="head"><div class="row"><h1>${esc(p.n)}</h1><span class="meta">${esc(p.indn)}</span><span class="meta">${esc(p.r)}</span><span class="meta">${esc(p.kind)} 사업</span></div></header>
+    <div class="two">
+      <div>${hero}<p class="pstat${p.w ? " warn" : ""}" style="margin-top:${hero ? 16 : 0}px">${amt(p.st)}</p>
+        <div class="pfacts">${facts.map((x) => `<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join("")}</div>
+        ${p.steps.length ? `<div class="pprog">${p.steps.map((x) => `<i class="${esc(x[2] || "")}"></i>`).join("")}<span>${p.steps.length}단계 중 ${nDone}단계 끝남</span></div>` : ""}
+        <div class="pabout">${p.about ? p.about.split("\n").map((x) => `<p>${amt(x)}</p>`).join("") : ""}</div></div>
+      <div class="pside">
+        <div><h2>한눈에</h2><dl class="pinfo">${info.map((x) => `<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join("")}</dl></div>
+        ${p.steps.length ? `<div><h2>계획 단계 <span style="font-size:12.5px; font-weight:400; color:var(--muted)">검은 점 끝남 · 테두리 점 지금</span></h2>${stepsHtml}</div>` : ""}
+      </div></div>
+    ${pSites(p)}${pFabs(p)}${pBars(p)}${pLay(p)}${pRounds(p)}${pFlights(p)}${pFig(p.fig, p.figT, p.figU)}${pNet(p)}
+    ${pSec("누가 무엇을 맡았나", "", `<div style="overflow-x:auto"><table class="pl"><thead><tr><th>맡은 일</th><th>내용</th><th>참여 회사</th><th>근거</th></tr></thead><tbody>${p.L.map((l) =>
+      `<tr><td style="white-space:nowrap; font-weight:600">${esc(l[0])}</td><td>${amt(l[1])}</td><td class="cps">${l[3].map(coLink).join("") || '<span class="c">—</span>'}</td><td style="white-space:nowrap" class="s">${esc(l[2])}</td></tr>`).join("")}</tbody></table></div>`)}
+    ${pSec("출처", esc(p.chk) + " 확인", `<div class="note" style="font-size:13px">${src || "—"}</div>`)}`;
+}
+const projOf = (t) => PROJ.filter((p) => pCos(p).some((c) => pTick(c) === t));
+
 /* ---------- 산업 지도 ---------- */
 const ALIAS = {"어플라이드":"AMAT","구글":"GOOGL","델":"DELL","아리스타":"ANET","버티브":"VRT","TSMC":"TSM","ASE":"ASX","KLA":"KLAC","마벨":"MRVL","앰코":"AMKR","SK하이닉스":"SKHY","메타":"META","아마존":"AMZN","오라클":"ORCL","코어위브":"CRWV","시스코":"CSCO","램리서치":"LRCX"};
 const NAME2T = (() => { const m = {}; for(const t of TICKS) m[nameOf(t)] = t; for(const k in ALIAS) if(isCo(ALIAS[k])) m[k] = ALIAS[k]; return m; })();
@@ -667,6 +1001,8 @@ function mapPage(){
   return crumb([["알레프", "#/"], ["산업 지도"]]) + `<header class="head"><div class="row"><h1>산업 지도</h1><span class="meta">AI 산업 · 한 장</span></div>
     <p>칩이 만들어져 AI 서비스가 되기까지를 한 장에 그렸어요. 밑줄이 있는 회사는 누르면 회사 페이지가 열려요.</p></header>
     <div class="mapwrap">${part("p-map")}</div>
+    <section class="sec"><h2>AI 산업의 프로젝트 <span style="font-size:13px; font-weight:400; color:var(--muted)">${PROJ.filter((p) => p.ind === "ai").length}</span></h2>${projTable(PROJ.filter((p) => p.ind === "ai"), false)}
+      <a href="#/proj" style="font-size:13px; margin-top:8px; display:inline-block">다른 산업 프로젝트 보기</a></section>
     <span class="note">지금은 AI 산업 한 장만 있어요. 밑줄이 없는 회사는 아직 노몬에 정보가 없는 회사예요. 더 자세한 지형도와 다른 기준은 <a href="#/pro">Pro workspace</a>에 있어요.</span>`;
 }
 
@@ -873,7 +1209,7 @@ function outRows(id){
 function pNews(){
   const list = (NEWSW ? ALLNEWS.filter((n) => WATCH.includes(n.t)) : ALLNEWS).slice(0, 120);
   return hd("바뀐 것", `정리된 소식 ${ALLNEWS.length}건 · 최근 순`, `<button type="button" class="pbtn${NEWSW?"":" k"}" data-nw="0">전체</button><button type="button" class="pbtn${NEWSW?" k":""}" data-nw="1">관심 회사만 ${WATCH.length}</button>`)
-    + `<div class="card flat"><table class="g"><thead><tr><th class="l">날짜</th><th class="l">회사</th><th class="l">종류</th><th class="l">무슨 일</th><th class="l">출처</th></tr></thead><tbody>${list.map((n) => {
+    + `<div class="card flat st"><table class="g"><thead><tr><th class="l">날짜</th><th class="l">회사</th><th class="l">종류</th><th class="l">무슨 일</th><th class="l">출처</th></tr></thead><tbody>${list.map((n) => {
       const s = (n.src||[]).filter((x) => safeUrl(x[1]))[0];
       return `<tr><td class="l">${esc(n.d)}</td><td class="l"><a href="#/co/${esc(n.t)}">${esc(nameOf(n.t))}</a></td><td class="l"><span class="tier">${esc(n.kind||"")}</span></td><td class="l w">${esc(n.text)}</td><td class="l">${s?`<a href="${esc(s[1])}" target="_blank" rel="noopener noreferrer" style="font-weight:400">${esc(s[0])}</a>`:"—"}</td></tr>`; }).join("") || `<tr><td class="l" colspan="5"><span class="empty">${NEWSW?"관심 회사의 소식이 없다. 일반 화면의 회사 페이지에서 관심 회사를 추가한다.":"소식이 없다"}</span></td></tr>`}</tbody></table></div>
     <span class="note">'공식' = 회사 발표나 공시, '보도' = 언론 보도. 거래 관계나 계약이 바뀐 것을 자동으로 잡아내는 기능은 아직 없고, 지금은 정리된 소식을 모아 보여 준다.</span>`;
@@ -883,7 +1219,7 @@ function pSrc(){
   const by = {}; for(const s of ALLSRC){ const h = host(s.u); (by[h] = by[h] || []).push(s); }
   const hosts = Object.keys(by).sort((a,b) => by[b].length - by[a].length);
   return hd("출처 목록", `문서 ${ALLSRC.length}개 · 사이트 ${hosts.length}곳 · 많이 쓰인 순`)
-    + `<div class="card flat"><table class="g"><thead><tr><th class="l">사이트</th><th>문서 수</th><th class="l">쓰인 회사</th><th class="l">예시</th></tr></thead><tbody>${hosts.slice(0, 150).map((h) => {
+    + `<div class="card flat st"><table class="g"><thead><tr><th class="l">사이트</th><th>문서 수</th><th class="l">쓰인 회사</th><th class="l">예시</th></tr></thead><tbody>${hosts.slice(0, 150).map((h) => {
       const cos = [...new Set(by[h].flatMap((s) => [...s.co]))];
       return `<tr><td class="l">${esc(h)}</td><td>${by[h].length}</td><td class="l w">${cos.slice(0,6).map((t) => `<a href="#/co/${esc(t)}" style="font-weight:400">${esc(nameOf(t))}</a>`).join(", ")}${cos.length>6?` 외 ${cos.length-6}곳`:""}</td><td class="l"><a href="${esc(by[h][0].u)}" target="_blank" rel="noopener noreferrer" style="font-weight:400">${esc(by[h][0].name)}</a></td></tr>`; }).join("")}</tbody></table></div>
     <span class="note">소식과 제품 정보에 달린 출처를 모았다. 분기 실적의 출처는 모두 미국 증권거래위원회(SEC) 공시 데이터다.</span>`;
@@ -1000,7 +1336,7 @@ $("main").addEventListener("click", (e) => { const co = e.target.closest("[data-
 document.addEventListener("keydown", (e) => { if(e.key === "Enter" && e.target.dataset && e.target.dataset.co) location.hash = "#/co/" + e.target.dataset.co; });
 
 /* 명령 · 검색 (Ctrl K) */
-const CMDS = [["산업 지형도","#/pro"],["회사 찾기","#/pro/find"],["관계 추적","#/pro/rel"],["비교 표","#/pro/grid"],["내보내기","#/pro/out"],["계약 장부","#/pro/ledger"],["바뀐 것","#/pro/news"],["출처 목록","#/pro/src"],["일반 화면 · 회사","#/"],["일반 화면 · 산업 지도","#/map"],["관심 회사","#/watch"]];
+const CMDS = [["산업 지형도","#/pro"],["회사 찾기","#/pro/find"],["관계 추적","#/pro/rel"],["비교 표","#/pro/grid"],["내보내기","#/pro/out"],["계약 장부","#/pro/ledger"],["바뀐 것","#/pro/news"],["출처 목록","#/pro/src"],["일반 화면 · 회사","#/"],["일반 화면 · 산업 지도","#/map"],["프로젝트","#/proj"],["관심 회사","#/watch"]];
 function palDraw(){
   const f = $("palq").value.trim().toLowerCase();
   const a = CMDS.filter((c) => !f || c[0].toLowerCase().includes(f)).map((c) => [c[0], c[1], "화면"]);
@@ -1021,9 +1357,11 @@ function render(){
   document.body.classList.toggle("pro", r.v === "pro");
   if(r.v === "pro"){ renderPro(r); window.scrollTo(0, 0); return; }
   main.classList.toggle("wide", r.v === "map");
-  main.innerHTML = r.v === "co" ? company(r.t) : r.v === "vs" ? versus(r.t, r.u) : r.v === "watch" ? watchPage() : r.v === "soon" ? soon(r.k) : r.v === "map" ? mapPage() : home();
+  main.classList.toggle("proj", r.v === "proj" && !!r.id);
+  main.classList.toggle("home", r.v === "home" || (r.v === "proj" && !r.id));
+  main.innerHTML = r.v === "co" ? company(r.t) : r.v === "vs" ? versus(r.t, r.u) : r.v === "watch" ? watchPage() : r.v === "soon" ? soon(r.k) : r.v === "map" ? mapPage() : r.v === "proj" ? (r.id && PROJ.find((p) => p.id === r.id) ? projPage(r.id) : r.ind ? projList(r.ind) : projHome()) : home();
   if(r.v === "map") wireMap(main, false);
-  const on = r.v === "soon" ? r.k : r.v === "watch" ? "watch" : r.v === "map" ? "map" : "co";
+  const on = r.v === "soon" ? r.k : r.v === "watch" ? "watch" : r.v === "map" ? "map" : r.v === "proj" ? "proj" : "co";
   document.querySelectorAll("[data-nav]").forEach((a) => a.classList.toggle("on", a.dataset.nav === on));
   document.title = (r.v === "co" ? nameOf(r.t) + " · " : "") + "노몬 (미리 보기)";
   window.scrollTo(0, 0);
@@ -1065,13 +1403,24 @@ $("q").addEventListener("keydown", (e) => {
   if(a){ location.hash = a.getAttribute("href"); closeSearch(); }
 });
 $("list").addEventListener("click", (e) => { if(e.target.closest("a")) closeSearch(); });
-$("main").addEventListener("input", (e) => { if(e.target.id === "hq"){ HOMEQ = e.target.value; $("hlist").innerHTML = homeList(); } });
+$("main").addEventListener("change", (e) => {
+  const id = e.target.id; if(!/^pf-/.test(id)) return;
+  if(id === "pf-w") PF.w = e.target.checked; else PF[id.slice(3)] = e.target.value;
+  if(id === "pf-ind") PF.ind0 = PF.ind;
+  $("pf-t").innerHTML = projTable(projRows(), !!$("pf-ind")); $("pf-n").textContent = projRows().length + "개";
+});
+$("main").addEventListener("input", (e) => { if(e.target.id === "hq"){ HOMEQ = e.target.value; $("hlist").innerHTML = homeList(); }
+  if(e.target.id === "pq"){ PROJQ = e.target.value; $("plist").innerHTML = projIndList(PROJQ_IND); } });
+$("main").addEventListener("keydown", (e) => { if(e.target.id === "pq" && e.key === "Enter"){ const a = document.querySelector("#plist .names div a"); if(a) location.hash = a.getAttribute("href"); } });
 $("main").addEventListener("keydown", (e) => { if(e.target.id === "hq" && e.key === "Enter"){ const a = document.querySelector("#hlist a"); if(a) location.hash = a.getAttribute("href"); } });
 window.addEventListener("hashchange", render);
+let HCOLS = 0;
+window.addEventListener("resize", () => { const n = homeCols(); if(n === HCOLS) return; HCOLS = n; if($("hlist")) $("hlist").innerHTML = homeList(); if($("plist")) $("plist").innerHTML = projIndList(PROJQ_IND); });
 
 (function init(){
   const withQ = TICKS.filter((t) => Q.co[t] && Q.co[t].q.length).length;
   $("n-watch").textContent = WATCH.length;
+  $("n-proj").textContent = PROJ.length;
   $("n-news").textContent = ALLNEWS.filter((n) => n.d === (ALLNEWS[0]||{}).d).length;
   $("n-src").textContent = ALLSRC.length;
   $("pfoot").innerHTML = `<span>실적 숫자 받은 날 ${esc((Q.asof||"").slice(0,10))}</span><span>빈 칸 표기: — 공시에 없음 · … 확인 전</span><span>공시값 · 계산값 · 노몬 정리를 구분해 적는다</span><span>명령 · 검색 Ctrl K</span>`;
@@ -1081,6 +1430,24 @@ window.addEventListener("hashchange", render);
   const news = Object.values(D.news).flat().map((n) => n.d).sort().pop() || "";
   $("foot").innerHTML = `실적은 ${esc((Q.asof||"").slice(0,10))}에 받은 숫자이고, 소식은 ${esc(news)}까지 정리했어요.<br>정보를 보여 주는 화면이에요. 사라거나 팔라는 뜻이 아니에요.`;
   render();
+})();
+
+/* 옆 메뉴 접기·펴기 (Ctrl + \\ 로도 돼요) */
+(() => { const set = (v) => { document.body.classList.toggle("nav0", v); try { localStorage.setItem("gn-nav0", v ? "1" : ""); } catch(e) {} };
+  try { if(localStorage.getItem("gn-nav0")) document.body.classList.add("nav0"); } catch(e) {}
+  document.getElementById("navhide").addEventListener("click", () => set(true));
+  document.getElementById("navshow").addEventListener("click", () => set(false));
+  document.addEventListener("keydown", (e) => { if((e.ctrlKey || e.metaKey) && e.key === "\\"){ e.preventDefault(); set(!document.body.classList.contains("nav0")); } });
+})();
+
+/* 뒤로: 이 화면 안에서 지나온 순서를 기억했다가 한 칸씩 돌아가요. 기록이 없으면 한 단계 위 화면으로 가요. */
+(() => { const trail = [location.hash || "#/"]; let going = false;
+  window.addEventListener("hashchange", () => { const h = location.hash || "#/"; if(going){ going = false; return; } if(trail[trail.length - 1] !== h) trail.push(h); });
+  const back = (up) => { if(trail.length > 1){ trail.pop(); going = true; location.hash = trail[trail.length - 1]; } else if(up && up !== (location.hash || "#/")) { trail[0] = up; going = true; location.hash = up; } };
+  document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("[data-back]"); if(b) back(b.dataset.back); });
+  document.addEventListener("keydown", (e) => { if(e.key !== "Backspace" || e.ctrlKey || e.metaKey || e.altKey) return; const t = e.target, tag = t && t.tagName;
+    if(tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable)) return;
+    const b = document.querySelector("[data-back]"); e.preventDefault(); back(b ? b.dataset.back : "#/"); });
 })();
 </script>
 </body>

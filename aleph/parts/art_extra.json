@@ -1,0 +1,31 @@
+{
+ "about": "새 화면(aleph.html)에만 쓰는 제품 그림. 지금 앱(index.html)의 그림 목록(ART)에 더해져요. 그리는 법은 앱과 같아요: 가로 120 세로 80, 선 그림, class a=강조색 t=가는 선 af=강조색 채움. only 는 그 그림을 쓸 수 있는 회사예요.",
+ "only": {
+  "fury": [
+   "ANDURIL"
+  ],
+  "barracuda": [
+   "ANDURIL"
+  ],
+  "roadrunner": [
+   "ANDURIL"
+  ],
+  "ghostshark": [
+   "ANDURIL"
+  ],
+  "k9": [
+   "012450"
+  ],
+  "chunmoo": [
+   "012450"
+  ]
+ },
+ "art": {
+  "fury": "<path d=\"M113 40L101 37.4L86 36.2L71 35.6L50 14L43.5 14L48 35.2L31 35.6L19 24.5L13 24.5L16 36.6L9 37.6V42.4L16 43.4L13 55.5L19 55.5L31 44.4L48 44.8L43.5 66L50 66L71 44.4L86 43.8L101 42.6Z\"/><path class=\"a\" d=\"M104 38.1L113 40L104 41.9\"/><path class=\"t\" d=\"M34 40H10\"/><path class=\"t\" d=\"M92 37v6M60 31.5L47 20M60 48.5L47 60\"/><path class=\"t\" d=\"M9 38.6H6v2.8h3\"/>",
+  "barracuda": "<path d=\"M14 35H98C105 35 110 37 111 40C110 43 105 45 98 45H14Z\"/><path class=\"a\" d=\"M98 35C105 35 110 37 111 40C110 43 105 45 98 45\"/><path d=\"M67 35L64 9H58L59 35\"/><path d=\"M67 45L64 71H58L59 45\"/><circle class=\"a\" cx=\"63\" cy=\"40\" r=\"2.6\"/><path d=\"M24 35L21 26H15L17 35\"/><path d=\"M24 45L21 54H15L17 45\"/><path class=\"t\" d=\"M14 37.5l-4-1v7l4-1\"/><path class=\"t\" d=\"M40 35v10M84 35v10\"/>",
+  "roadrunner": "<path class=\"t\" d=\"M22 76H98\"/><path d=\"M54 64V25C54 15 57 9 60 6C63 9 66 15 66 25V64Z\"/><path class=\"a\" d=\"M55.5 18C57 12 58.5 8.5 60 6C61.5 8.5 63 12 64.5 18\"/><path d=\"M54 38H45.5V64H54\"/><path d=\"M66 38H74.5V64H66\"/><path d=\"M45.5 50L33 74H41L45.5 64\"/><path d=\"M74.5 50L87 74H79L74.5 64\"/><path d=\"M54 22L45 27V30.5L54 28\"/><path d=\"M66 22L75 27V30.5L66 28\"/><path class=\"a\" d=\"M47.5 66v6M52 66v6M68 66v6M72.5 66v6\"/><path class=\"t\" d=\"M54 38h12M57 64v8h6v-8\"/>",
+  "ghostshark": "<path d=\"M22 33H94C104 33 112 37 113 43C112 49 104 53 94 53H22L10 46.5V39.5Z\"/><path d=\"M24 33L21 25H29L33 33\"/><path d=\"M24 53L21 61H29L33 53\"/><path class=\"a\" d=\"M5 35V51\"/><path class=\"t\" d=\"M10 43H5\"/><path class=\"t\" d=\"M44 33V53M66 33V53M88 33.4V52.6\"/><path class=\"t\" d=\"M48 39H62M48 47H62M70 39H84M70 47H84\"/><circle class=\"a\" cx=\"101\" cy=\"43\" r=\"3\"/>",
+  "k9": "<path d=\"M14 64H88C94 64 96 59 93 55L89 51H13L9 55C6 59 8 64 14 64Z\"/><circle class=\"t\" cx=\"19\" cy=\"57.5\" r=\"3.4\"/><circle class=\"t\" cx=\"31\" cy=\"57.5\" r=\"3.4\"/><circle class=\"t\" cx=\"43\" cy=\"57.5\" r=\"3.4\"/><circle class=\"t\" cx=\"55\" cy=\"57.5\" r=\"3.4\"/><circle class=\"t\" cx=\"67\" cy=\"57.5\" r=\"3.4\"/><circle class=\"t\" cx=\"79\" cy=\"57.5\" r=\"3.4\"/><path d=\"M11 51L15 42H90L98 51\"/><path d=\"M17 42V25H60L67 31V42\"/><path d=\"M65 29.2L107 19.6L108 23L66.6 33.4\"/><path class=\"a\" d=\"M107 19L113 17.6L114.2 21.6L108.2 23Z\"/><path class=\"t\" d=\"M28 25V20.5H38V25M17 33H40M48 25V42\"/><path class=\"t\" d=\"M38 22.5H47\"/>",
+  "chunmoo": "<path class=\"t\" d=\"M6 69H114\"/><circle cx=\"22\" cy=\"62\" r=\"6\"/><circle cx=\"38\" cy=\"62\" r=\"6\"/><circle cx=\"76\" cy=\"62\" r=\"6\"/><circle cx=\"92\" cy=\"62\" r=\"6\"/><path d=\"M10 54H106V48H10Z\"/><path d=\"M82 48V31H97L105 40V48\"/><path class=\"t\" d=\"M88 35H96L101 41H88Z\"/><path d=\"M12 35L60 17L65 30.5L17 48.5Z\"/><path class=\"t\" d=\"M14.5 41.7L62.5 23.7\"/><path class=\"a\" d=\"M60 17L65 30.5\"/><path class=\"t\" d=\"M42 48L47 37.4M30 48L28 44.5\"/><path class=\"t\" d=\"M24 30.5L28.5 42.5M36 26L40.5 38M48 21.5L52.5 33.5\"/>"
+ }
+}
