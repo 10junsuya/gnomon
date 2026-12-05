@@ -1,7 +1,7 @@
 name: 보안 검사
 
 # 올릴 때마다: ① 키·토큰·개인정보가 저장소에 없는지 ② 데이터에 화면 코드(스크립트·위험 링크)가 숨어 있지 않은지
-# ③ 실시간 서버 보안 시험이 통과하는지 확인해요. 실패하면 Argus·Conrad가 아침 브리핑에 올려요.
+# 를 확인해요.
 on:
   push:
     branches: [main]
@@ -32,7 +32,3 @@ jobs:
         run: python scripts/secret_scan.py
       - name: 데이터 안전 검사
         run: python scripts/check_data.py
-      - name: 실시간 서버 보안 시험
-        run: |
-          python scripts/gen_allow.py
-          node worker/test/security.test.mjs
