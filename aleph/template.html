@@ -361,6 +361,9 @@ em.me,em.nw{font-style:normal; font-size:11px; border:1px solid var(--btn); bord
 table.g td small{color:var(--soft); font-size:11px; margin-left:4px} .card.dn{opacity:.6}
 .scr{display:flex; flex-direction:column} .scr>div{display:grid; grid-template-columns:86px minmax(0,1fr); gap:10px; padding:9px 0; border-bottom:1px solid var(--line2)} .scr span{color:var(--muted); font-size:12px} .scr p{margin:0; line-height:1.7; font-size:14px} .scr i{font-style:normal; color:var(--soft); border:1px dashed var(--btn); padding:0 6px}
 .qs{display:flex; flex-direction:column; gap:12px} .qs>div{display:flex; flex-direction:column; gap:4px; padding-bottom:12px; border-bottom:1px solid var(--line2)} .qs b{font-weight:600; line-height:1.55; font-size:13.5px} .qs small{color:var(--muted); font-size:12px} .qs textarea{width:100%}
+.ptab{display:flex; gap:22px; border-bottom:1px solid var(--line); margin-top:-4px} .ptab a{padding:8px 0 9px; color:var(--muted); text-decoration:none; font-size:14px; border-bottom:2px solid transparent; margin-bottom:-1px} .ptab a.on{color:var(--ink); font-weight:700; border-bottom-color:var(--ink)} .ptab em{font-style:normal; font-size:11px; color:var(--soft)}
+.tiles{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); background:#fff; border:1px solid var(--line); border-radius:3px} .tiles>div{padding:12px 16px; border-right:1px solid var(--line2)} .tiles span{display:block; font-size:12px; color:var(--muted)} .tiles b{font-size:17px; font-weight:700}
+.setup{gap:14px} .sug{display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:6px 16px} .sug label{padding:6px 0; border-bottom:1px solid var(--line2)} .sug label span{margin-left:auto; color:var(--muted); font-size:12px}
 .sheet{background:#fff; border:1px solid var(--line); padding:28px 32px; max-width:980px; display:flex; flex-direction:column; gap:12px}
 .sheet h1{margin:6px 0 0; font-size:22px} .sheet h2{margin:10px 0 0; font-size:14px; border-bottom:1px solid var(--ink); padding-bottom:5px} .sheet .meta,.sheet .srcs{color:var(--muted); font-size:12px} .sheet .blank{height:90px; border:1px dashed var(--btn)} .sheet textarea{width:100%; font-size:15px; font-weight:600}
 .sheet table.g th{position:static}
@@ -519,15 +522,15 @@ table.q.stated td, table.q.stated th{text-align:left; white-space:normal} table.
     <a class="logo" href="#/pro"><b>GNOMON</b><span>PRO</span></a>
     <div class="tabs2" id="ptabs"></div>
     <div class="wsbar" id="wsbar"></div>
-    <div class="cmd"><button type="button" id="gbtn" class="gb">볼 만한 것</button><button type="button" id="cmd">명령 · 검색 <kbd>Ctrl K</kbd></button></div>
+    <div class="cmd"><button type="button" id="gbtn" class="gb">챙길 것</button><button type="button" id="cmd">명령 · 검색 <kbd>Ctrl K</kbd></button></div>
   </header>
   <div class="pb">
     <nav class="pn" id="pnav" aria-label="워크스페이스 메뉴"></nav>
     <main class="pm" id="pmain"></main>
   </div>
   <footer class="pf" id="pfoot"></footer>
+  <aside class="gp" id="gpanel" aria-label="길잡이"><div class="gh"><b>챙길 것</b><button type="button" class="xb" id="gclose" aria-label="닫기">✕</button></div><div id="gbody"></div></aside>
 </div>
-<aside class="gp" id="gpanel" aria-label="길잡이"><div class="gh"><b>볼 만한 것</b><button type="button" class="xb" id="gx" aria-label="닫기">✕</button></div><div id="gbody"></div></aside>
 <div class="pal" id="pal"><div><input id="palq" type="search" placeholder="회사 이름, 기호, 화면 이름" aria-label="명령 · 검색" autocomplete="off"><ul id="pall"></ul></div></div>
 <script type="application/json" id="d-proj">__PROJECTS__</script>
 <script type="application/json" id="d-map">__MAPDATA__</script>
@@ -1087,7 +1090,7 @@ try { GRID = (JSON.parse(localStorage.getItem("gnomon.grid") || "[]") || []).fil
 let saveGrid = () => { try { localStorage.setItem("gnomon.grid", JSON.stringify(GRID)); } catch(e) {} };
 let NEWSW = false, BASIS = "공정 흐름";
 
-const PT = {today:"오늘", cal:"달력", board:"모아 둔 자료", call:"실적 발표 준비", vu:"밸류업 현황진단", sheet:"현황진단 내보내기", me:"내 회사", qt:"질문 나무", folder:"작업 폴더", map:"AI 산업 지형도", find:"회사 찾기", rel:"관계 추적", grid:"비교 표", out:"내보내기", ledger:"계약 장부 · SK하이닉스", news:"바뀐 것", src:"출처 목록"};
+const PT = {today:"오늘", cal:"달력", board:"자료함", co:"회사", call:"실적 발표 준비", vu:"밸류업 진단", sheet:"진단 내보내기", me:"내 회사", qt:"질문 나무", folder:"작업 폴더", map:"AI 산업 지형도", find:"회사 찾기", rel:"관계 추적", grid:"비교 표", out:"내보내기", ledger:"계약 장부 · SK하이닉스", news:"바뀐 것", src:"출처 목록"};
 const hd = (title, sub, tools) => `<div class="hd"><h1>${esc(title)}</h1><span>${sub||""}</span>${tools?`<div class="tools">${tools}</div>`:""}</div>`;
 const num = (v) => v == null ? "—" : eok(v);
 
@@ -1102,7 +1105,7 @@ function findTable(){
   const cols = [["","",1],["name","회사",1],["cat","분야",1],["last","최근 분기",0],["rev","매출",0],["op","영업이익",0],["margin","영업이익률",0],["ni","순이익",0],["yoy","매출 1년 전 대비",0],["s4","최근 4분기 매출",0],["up","사 오는 곳",0],["down","파는 곳",0]];
   const rows = findRows();
   return `<table class="g"><thead><tr>${cols.map((c) => c[0] ? `<th data-sort="${c[0]}" class="${c[2]?"l ":""}${FIND.sort===c[0]?"s":""}">${c[1]}${FIND.sort===c[0]?(FIND.dir<0?" ↓":" ↑"):""}</th>` : `<th class="l" style="cursor:default; width:1%">비교</th>`).join("")}</tr></thead><tbody>${rows.map((x) =>
-    `<tr><td class="l"><button type="button" class="addb${GRID.includes(x.t)?" on":""}" data-add="${esc(x.t)}" title="비교 표에 담기">${GRID.includes(x.t)?"담음":"담기"}</button></td><td class="l"><a href="#/co/${esc(x.t)}">${esc(x.name)}</a> <span class="c">${esc(x.t)}</span></td><td class="l">${esc(x.cat)}</td><td>${x.last?qLabel(x.last):"—"}</td><td>${num(x.rev)}</td><td class="${x.op<0?"neg":""}">${num(x.op)}</td><td class="${x.margin<0?"neg":""}">${pct(x.margin)}</td><td class="${x.ni<0?"neg":""}">${num(x.ni)}</td><td class="${x.yoy<0?"neg":x.yoy>0?"up":""}">${x.yoy==null?"—":(x.yoy>=0?"+":"")+pct(x.yoy)}</td><td>${num(x.s4)}</td><td>${x.up||"—"}</td><td>${x.down||"—"}</td></tr>`).join("") || `<tr><td class="l" colspan="12"><span class="empty">조건에 맞는 회사가 없다. 조건을 줄여 본다.</span></td></tr>`}</tbody></table>`;
+    `<tr><td class="l"><button type="button" class="addb${GRID.includes(x.t)?" on":""}" data-add="${esc(x.t)}" title="비교 표에 담기">${GRID.includes(x.t)?"담음":"담기"}</button></td><td class="l"><a href="#/pro/co/${esc(x.t)}">${esc(x.name)}</a> <span class="c">${esc(x.t)}</span></td><td class="l">${esc(x.cat)}</td><td>${x.last?qLabel(x.last):"—"}</td><td>${num(x.rev)}</td><td class="${x.op<0?"neg":""}">${num(x.op)}</td><td class="${x.margin<0?"neg":""}">${pct(x.margin)}</td><td class="${x.ni<0?"neg":""}">${num(x.ni)}</td><td class="${x.yoy<0?"neg":x.yoy>0?"up":""}">${x.yoy==null?"—":(x.yoy>=0?"+":"")+pct(x.yoy)}</td><td>${num(x.s4)}</td><td>${x.up||"—"}</td><td>${x.down||"—"}</td></tr>`).join("") || `<tr><td class="l" colspan="12"><span class="empty">조건에 맞는 회사가 없다. 조건을 줄여 본다.</span></td></tr>`}</tbody></table>`;
 }
 function findBar(){
   const n = findRows().length, on = (k) => FIND[k] ? " on" : "";
@@ -1218,7 +1221,7 @@ function pGrid(){
     ["매출 1년 전 대비 (계산값)", (x) => x.yoy == null ? "—" : (x.yoy >= 0 ? "+" : "") + pct(x.yoy)], ["최근 4분기 매출 (계산값)", (x) => num(x.s4)], ["실적 있는 분기 수", (x) => x.nq || "—"],
     ["사 오는 곳", (x) => esc(((D.chain[x.t]||{}).up||[]).map((r) => r[0]).join(", ") || "—"), 2], ["파는 곳", (x) => esc(((D.chain[x.t]||{}).down||[]).map((r) => r[0]).join(", ") || "—"), 2], ["통화", (x) => esc(CUR[x.cur] || x.cur || "—")]];
   const F = GRID.map(facts);
-  return hd("비교 표", "회사를 가로로, 같은 질문을 세로로 놓는다 · 숫자 단위 억 · 최대 6곳",
+  return hd("비교", "회사를 가로로, 같은 질문을 세로로 놓는다 · 숫자 단위 억 · 최대 6곳",
     `<input id="gq" type="search" list="all-co" placeholder="회사 추가"><button type="button" class="pbtn" id="gw">관심 회사 넣기</button><button type="button" class="pbtn" id="gx">엑셀용 파일로 받기</button>`)
     + (F.length ? `<div class="chips">${F.map((x) => `<span>${esc(x.name)}<button type="button" data-rm="${esc(x.t)}" aria-label="${esc(x.name)} 빼기">✕</button></span>`).join("")}</div>
       <div class="card flat"><table class="g"><thead><tr><th class="l"></th>${F.map((x) => `<th class="l"><a href="#/co/${esc(x.t)}" style="color:var(--ink); text-decoration:none">${esc(x.name)}</a></th>`).join("")}</tr></thead><tbody>
@@ -1343,9 +1346,9 @@ function renderPro(r){
   const k = PT[r.k] ? r.k : "today", m = $("pmain");
   const pair = k === "rel" && (!r.a || (isCo(r.a) && isCo(r.b)));
   const pa = !r.a ? "SKHY" : r.a, pb2 = !r.a ? "NVDA" : r.b;
-  m.innerHTML = k === "today" ? (WS.mode === "cr" ? pTodayCr() : pTodayIr()) : k === "cal" ? pCal() : k === "board" ? pBoard() : k === "call" ? pCall() : k === "vu" ? pVu() : k === "sheet" ? pSheet(r.a) : k === "me" ? pMe() : k === "qt" ? pQt() : k === "folder" ? pFolder() : k === "find" ? pFind() : k === "rel" ? pRel(r) : k === "grid" ? pGrid() : k === "out" ? pOut() : k === "news" ? pNews() : k === "src" ? pSrc() : k === "ledger" ? part("p-ledger").replace(/\[날짜\]/g, "…").replace(/\[N\]/g, "…") : pMap();
+  m.innerHTML = k === "today" ? (WS.mode === "cr" ? pTodayCr() : pTodayIr()) : k === "cal" ? pCal() : k === "board" ? pBoard() : k === "call" ? pCall() : k === "vu" ? pVu() : k === "sheet" ? pSheet(r.a) : k === "me" ? pMe() : k === "qt" ? pQt() : k === "folder" ? pFolder() : k === "co" ? pCo(r.a, r.b) : k === "find" ? pFind() : k === "rel" ? pRel(r) : k === "grid" ? pGrid() : k === "out" ? pOut() : k === "news" ? pNews() : k === "src" ? pSrc() : k === "ledger" ? part("p-ledger").replace(/\[날짜\]/g, "…").replace(/\[N\]/g, "…") : pMap();
   if(k === "map") wireMap(m, true);
-  document.querySelectorAll(".pn a[data-p]").forEach((a) => a.classList.toggle("on", a.dataset.p === k));
+  document.querySelectorAll(".pn a[data-p]").forEach((a) => a.classList.toggle("on", a.dataset.p === (NAVON[k] || k)));
   const t0 = WS.mode === "cr" ? "작업대" : "오늘";
   $("ptabs").innerHTML = `<a href="#/pro" class="${k==="today"?"on":""}">${t0}</a>` + (k !== "today" ? `<a class="on" href="${esc(location.hash)}">${esc(pair ? nameOf(pa) + " → " + nameOf(pb2) : k === "rel" ? "관계 찾기 · " + nameOf(isCo(r.a) ? r.a : "NVDA") : PT[k])}</a>` : "");
   $("gpanel").classList.remove("on"); drawGuide();
@@ -1359,7 +1362,7 @@ $("pmain").addEventListener("click", (e) => {
   const fb = e.target.closest("[data-f]");
   if(fb){ const k = fb.dataset.f; if(k === "clear"){ FIND.q = ""; FIND.cat = ""; FIND.has = FIND.plus = FIND.up = false; $("fq").value = ""; } else FIND[k] = !FIND[k]; $("ft").innerHTML = findTable(); $("fb").innerHTML = findBar(); return; }
   const ad = e.target.closest("[data-add]");
-  if(ad){ const t = ad.dataset.add; if(GRID.includes(t)) GRID = GRID.filter((x) => x !== t); else if(GRID.length < 6) GRID.push(t); saveGrid(); $("ft").innerHTML = findTable(); $("fb").innerHTML = findBar(); return; }
+  if(ad){ const t = ad.dataset.add; if(GRID.includes(t)) GRID = GRID.filter((x) => x !== t); else if(GRID.length < 6) GRID.push(t); saveGrid(); if($("ft")){ $("ft").innerHTML = findTable(); $("fb").innerHTML = findBar(); } else renderPro(route()); return; }
   const hs = e.target.closest("[data-hubst]"); if(hs){ HUBST = hs.dataset.hubst; $("basis").innerHTML = basisHtml(); return; }
   const bz = e.target.closest("[data-bz]"); if(bz){ BASIS = bz.dataset.bz; $("pmain").innerHTML = pMap(); wireMap($("pmain"), true); return; }
   const th = e.target.closest("th[data-sort]"); if(th && r.k === "find"){ const k = th.dataset.sort; FIND.dir = FIND.sort === k ? -FIND.dir : (k === "name" || k === "cat" ? 1 : -1); FIND.sort = k; $("ft").innerHTML = findTable(); return; }
@@ -1533,7 +1536,7 @@ function pinForm(){
 }
 function pBoard(){
   const F = FOL();
-  return hd("모아 둔 자료", esc(F.name) + " · " + F.pins.length + "개", `<span id="pinf" class="row">${pinForm()}</span>`)
+  return hd("자료함", esc(F.name) + " · " + F.pins.length + "개", `<span id="pinf" class="row">${pinForm()}</span>`)
     + `<div class="row"><input id="nt" type="text" maxlength="600" placeholder="메모" style="flex:1"><button type="button" class="pbtn" id="nadd">메모 붙이기</button></div>`
     + (F.pins.length ? `<div class="bd">${F.pins.slice().reverse().map(pinCard).join("")}</div>` : `<div class="card"><span class="empty">아직 담은 자료가 없다.</span></div>`);
 }
@@ -1548,14 +1551,16 @@ function peerTable(F, withSeen){
 
 /* 첫 화면 ① 기획 · 전략 · IR */
 function pTodayIr(){
+  if(!FOL().me && !FOL().peers.length) return pSetup();
   const F = FOL(), ev = evAll(F).filter((e) => { const n = dayDiff(e.d); return n >= 0 && n <= 90 && !e.done; });
   const fresh = F.peers.map(fin).filter((o) => o.last && F.seen[o.t] !== o.last);
   const cut = iso(new Date(today0() - 30 * 86400000)), nw = ALLNEWS.filter((n) => F.peers.includes(n.t) && n.d >= cut).slice(0, 5);
   return hd("오늘", esc(F.name) + " · " + iso(today0()))
     + `<div class="card"><h2>이번 주기</h2>${ev.length ? `<div class="kl ev">${ev.slice(0, 8).map((e) => `<div><time>${esc(e.d)}</time><b>${dLabel(dayDiff(e.d))}</b><span class="t">${esc(e.title)}</span><span>${esc(e.cal)}</span></div>`).join("")}</div>` : `<span class="empty">앞으로 90일 안에 일정이 없다. <a href="#/pro/cal">달력</a>에서 넣는다.</span>`}</div>
     <div class="card"><h2>그사이 바뀐 것</h2>${fresh.length || nw.length ? `<div class="kl ev">${fresh.map((o) => `<div><time>${esc(qLabel(o.last))}</time><b>실적</b><span class="t"><a href="#/co/${esc(o.t)}">${esc(o.name)}</a> 새 분기 실적 · 매출 ${num(facts(o.t).rev)} · 영업이익률 ${pct(facts(o.t).margin)}</span><span>공시값</span></div>`).join("")}${nw.map((n) => `<div><time>${esc(n.d)}</time><b>소식</b><span class="t"><a href="#/co/${esc(n.t)}">${esc(nameOf(n.t))}</a> ${esc(n.text)}</span><span></span></div>`).join("")}</div>${fresh.length ? `<div class="row"><button type="button" class="pbtn" id="seen">확인함</button></div>` : ""}` : `<span class="empty">지난번 확인한 뒤 바뀐 것이 없다.</span>`}</div>
-    <div class="card flat">${peerTable(F, true)}</div>`;
+    <div class="card flat">${peerTable(F, true)}</div>${boardSec(F)}`;
 }
+const boardSec = (F) => `<div class="hd"><h2 style="margin:0; font-size:15px">자료함</h2><span>${F.pins.length}개</span><div class="tools"><a class="pbtn" href="#/pro/board">${F.pins.length ? "전체 보기 · 담기" : "담기"}</a></div></div>${F.pins.length ? `<div class="bd">${F.pins.slice().reverse().slice(0, 4).map(pinCard).join("")}</div>` : ""}`;
 /* 첫 화면 ② 컨설턴트 · 리서치 */
 function pTodayCr(){
   const F = FOL(), open = F.qs.filter((q) => !q.done);
@@ -1564,7 +1569,7 @@ function pTodayCr(){
   const body = F.start === "ind"
     ? `<div class="card flat"><table class="g"><thead><tr><th class="l">AI 산업 묶음</th><th class="l">세부</th><th>회사 수</th><th>노몬에 있는 회사</th></tr></thead><tbody>${MAPD.map((s) => { const u = uniqCos(s); return `<tr><td class="l"><a href="#/pro/map">${esc(s.name)}</a></td><td class="l w">${esc(s.subs.map((x) => x.name).join(", "))}</td><td>${u.length}</td><td>${u.filter((c) => NAME2T[c[0]]).length}</td></tr>`; }).join("")}</tbody></table></div>`
     : `<div class="card flat">${peerTable(F, true)}</div>`;
-  return hd("작업대", esc(F.name), seg) + qbox + body;
+  return hd("작업대", esc(F.name), seg) + qbox + body + boardSec(F);
 }
 
 /* 질문 나무 */
@@ -1574,10 +1579,70 @@ function pQt(){
     + (F.qs.length ? F.qs.map((q) => `<div class="card${q.done ? " dn" : ""}"><div class="row"><h2 style="flex:1">${esc(q.text)}</h2><label><input type="checkbox" data-qdone="${esc(q.id)}"${q.done ? " checked" : ""}> 풀었다</label><button type="button" class="xb" data-qdel="${esc(q.id)}" aria-label="질문 지우기">✕</button></div>
       <input type="text" data-qhyp="${esc(q.id)}" maxlength="300" placeholder="가설" value="${esc(q.hyp)}">
       ${q.pins.length ? `<div class="bd s">${q.pins.map((id) => F.pins.find((p) => p.id === id)).filter(Boolean).map(pinCard).join("")}</div>` : ""}
-      ${F.pins.length ? `<div class="row"><select data-qsel="${esc(q.id)}"><option value="">모아 둔 자료에서 붙이기</option>${F.pins.filter((p) => !q.pins.includes(p.id)).map((p) => `<option value="${esc(p.id)}">${esc(p.type === "note" ? p.text.slice(0, 30) : nameOf(p.t) + (p.per ? " " + perLabel(p.per) : ""))}</option>`).join("")}</select></div>` : ""}</div>`).join("")
+      ${F.pins.length ? `<div class="row"><select data-qsel="${esc(q.id)}"><option value="">자료함에서 붙이기</option>${F.pins.filter((p) => !q.pins.includes(p.id)).map((p) => `<option value="${esc(p.id)}">${esc(p.type === "note" ? p.text.slice(0, 30) : nameOf(p.t) + (p.per ? " " + perLabel(p.per) : ""))}</option>`).join("")}</select></div>` : ""}</div>`).join("")
       : `<div class="card"><span class="empty">아직 적어 둔 질문이 없다.</span></div>`);
 }
 
+/* Pro 회사 화면: 모든 분기 숫자를 항목 하나하나 */
+let PCO = {sec:"is", yr:false};
+const PSEC = {is:["손익", [["매출","q1"],["매출원가","cogs"],["매출총이익","gp"],["판매비와관리비","sga"],["연구개발비","rnd"],["영업이익","q2"],["순이익","q3"]]],
+  bs:["재무상태", [["자산총계","assets"],["유동자산","ca"],["현금및현금성자산","cash"],["매출채권","ar"],["재고자산","inv"],["유형자산","ppe"],["부채총계","liab"],["유동부채","cl"],["장기차입금","ltd"],["자본총계","eq"]]],
+  cf:["현금흐름", [["영업활동 현금흐름","cfo"],["유형자산 취득","capex"]]]};
+function pcoRows(t){
+  const q = QQ(t) || [], f = FD.co[t] || [], keys = [...new Set(q.map((r) => r[0]).concat(f.map((r) => r[0])))].sort(), qm = new Map(q.map((r) => [r[0], r])), fm = new Map(f.map((r) => [r[0], r]));
+  const val = (k, c) => /^q\d$/.test(c) ? (qm.get(k) ? qm.get(k)[+c[1]] : null) : (fm.get(k) && fm.get(k)[fcol(c)] != null ? fm.get(k)[fcol(c)] : null);
+  if(!PCO.yr) return keys.reverse().map((k) => ({k, label:qLabel(k), val:(c) => val(k, c)}));
+  const stock = new Set(PSEC.bs[1].map((x) => x[1])), ys = [...new Set(keys.map((k) => k.slice(0, 4)))].reverse();
+  return ys.map((y) => { const ks = keys.filter((k) => k.slice(0, 4) === y);
+    return {k:y, label:y + "년" + (ks.length < 4 ? ` (${ks.length}개 분기)` : ""), val:(c) => { if(stock.has(c)) return val(ks[ks.length - 1], c); const v = ks.map((k) => val(k, c)); return v.every((x) => x != null) ? v.reduce((a, x) => a + x, 0) : null; }}; });
+}
+function pcoTable(t){
+  const items = PSEC[PCO.sec][1], rows = pcoRows(t).filter((r) => items.some(([, c]) => r.val(c) != null)), use = items.filter(([, c]) => rows.some((r) => r.val(c) != null));
+  const calc = PCO.sec === "is" ? [["매출총이익률", (r) => { const a = r.val("gp"), b = r.val("q1"); return a != null && b ? pct(a / b * 100) : "—"; }], ["영업이익률", (r) => { const a = r.val("q2"), b = r.val("q1"); return a != null && b ? pct(a / b * 100) : "—"; }]] : [];
+  if(!rows.length) return `<div class="card"><span class="empty">공시에서 받은 숫자가 없다.</span></div>`;
+  return `<div class="card flat"><table class="g"><thead><tr><th class="l">${PCO.yr ? "연도" : "분기"}</th>${use.map(([l]) => `<th>${l}</th>`).join("")}${calc.map(([l]) => `<th>${l}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr><td class="l">${esc(r.label)}</td>${use.map(([, c]) => { const v = r.val(c); return `<td class="${v < 0 ? "neg" : ""}">${num(v)}</td>`; }).join("")}${calc.map(([, fn]) => `<td>${fn(r)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+function pcoCsv(t){
+  const all = Object.values(PSEC).flatMap((s) => s[1]), rows = pcoRows(t);
+  return [[PCO.yr ? "연도" : "분기", ...all.map((x) => x[0])], ...rows.map((r) => [r.k, ...all.map(([, c]) => r.val(c))])];
+}
+const PTABS = [["", "개요"], ["FIN", "재무 숫자"], ["REL", "거래 관계"], ["LED", "계약 장부"]];
+function pCo(t, tab){
+  if(!isCo(t)) return pFind();
+  const F = FOL(), c = D.co[t], C = D.chain[t] || {}, rv = REV[t] || [], cur = curOf(t), inG = GRID.includes(t), isMe = F.me && F.me.t === t, x = facts(t), hasLed = t === "SKHY";
+  if(!PTABS.some((p) => p[0] === tab) || (tab === "LED" && !hasLed)) tab = "";
+  const nrel = (C.up || []).length + (C.down || []).length + rv.length;
+  const head = `<div class="hd"><a class="pbtn" href="#/pro/find">‹ 회사</a><h1>${esc(nameOf(t))}</h1><span>${esc(t)} · ${esc(c.cat)}</span>
+      <div class="tools"><button type="button" class="pbtn${inG ? " k" : ""}" data-add="${esc(t)}">${inG ? "비교에 담음" : "비교에 담기"}</button><button type="button" class="pbtn" data-pinco="${esc(t)}">자료함에 담기</button>${isMe ? "" : `<button type="button" class="pbtn" data-setme="${esc(t)}">내 회사로</button>`}</div></div>
+    <div class="ptab">${PTABS.filter((p) => p[0] !== "LED" || hasLed).map(([k, l]) => `<a href="#/pro/co/${esc(t)}${k ? "/" + k : ""}" class="${tab === k ? "on" : ""}">${l}${k === "REL" ? ` <em>${nrel}</em>` : ""}</a>`).join("")}</div>`;
+  if(tab === "FIN") return head + `<div class="hd"><span>${isPriv(t) ? "공시 없음" : (isKr(t) ? "공시값 (DART)" : "공시값 (SEC)") + " · 억 " + esc(cur) + " · 4분기 흐름 항목은 연간에서 뺀 계산값"}</span>
+      <div class="tools"><div class="seg2">${Object.entries(PSEC).map(([k, v]) => `<button type="button" data-psec="${k}" class="${PCO.sec === k ? "on" : ""}">${v[0]}</button>`).join("")}</div><div class="seg2"><button type="button" data-pyr="0" class="${PCO.yr ? "" : "on"}">분기</button><button type="button" data-pyr="1" class="${PCO.yr ? "on" : ""}">연간</button></div><button type="button" class="pbtn" id="pcox">엑셀용 파일로 받기</button></div></div>${pcoTable(t)}`;
+  if(tab === "REL"){
+    const link = (r, side) => { const u = isCo(r[1]) ? r[1] : (NAME2T[r[0]] || ""); return `<tr><td class="l">${u ? `<a href="#/pro/co/${esc(u)}">${esc(r[0])}</a>` : esc(r[0])}</td><td class="l w">${esc(r[2] || "")}</td><td>${u ? `<a href="#/pro/rel/${side === "up" ? esc(u) + "/" + esc(t) : esc(t) + "/" + esc(u)}">둘 사이 보기</a>` : ""}</td></tr>`; };
+    const tb = (arr, side) => arr.length ? `<table class="g"><tbody>${arr.map((r) => link(r, side)).join("")}</tbody></table>` : `<span class="empty">정리된 곳이 없다</span>`;
+    return head + `<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:14px">
+      <div class="card"><h2>사 오는 곳 ${(C.up || []).length}</h2>${tb(C.up || [], "up")}</div>
+      <div class="card"><h2>파는 곳 ${(C.down || []).length}</h2>${tb(C.down || [], "down")}</div></div>
+    <div class="card"><h2>이 회사를 거래 상대로 적은 회사 ${rv.length}</h2>${rv.length ? `<table class="g"><tbody>${rv.map((v) => `<tr><td class="l"><a href="#/pro/co/${esc(v.from)}">${esc(nameOf(v.from))}</a></td><td class="l">${v.side === "up" ? `${esc(nameOf(t))}에서 사 온다` : `${esc(nameOf(t))}에 판다`}</td><td class="l w">${esc(v.what)}</td></tr>`).join("")}</tbody></table>` : `<span class="empty">아직 없다</span>`}</div>`;
+  }
+  if(tab === "LED") return head + part("p-ledger").replace(/\[날짜\]/g, "…").replace(/\[N\]/g, "…");
+  const q = (QQ(t) || []).slice(-5).reverse(), o = fin(t);
+  return head + `<div class="card"><span style="font-size:14px">${esc(c.one || "")}</span>${(c.does || []).length ? `<div class="kl">${c.does.map((d) => `<div><span class="t">${esc(d)}</span></div>`).join("")}</div>` : ""}</div>
+    <div class="tiles">${[["최근 분기", x.last ? qLabel(x.last) : "—"], ["매출", num(x.rev)], ["영업이익률", pct(x.margin)], ["매출 1년 전 대비", x.yoy == null ? "—" : (x.yoy >= 0 ? "+" : "") + pct(x.yoy)], ["ROE (최근 4분기)", p1(o.roe)], ["부채비율", p1(o.debt)]].map(([l, v]) => `<div><span>${l}</span><b>${v}</b></div>`).join("")}</div>
+    ${q.length ? `<div class="card flat"><table class="g"><thead><tr><th class="l">분기</th><th>매출</th><th>영업이익</th><th>영업이익률</th><th>순이익</th></tr></thead><tbody>${q.map((r) => `<tr><td class="l">${qLabel(r[0])}</td><td>${num(r[1])}</td><td class="${r[2] < 0 ? "neg" : ""}">${num(r[2])}</td><td>${r[1] && r[2] != null ? pct(r[2] / r[1] * 100) : "—"}</td><td class="${r[3] < 0 ? "neg" : ""}">${num(r[3])}</td></tr>`).join("")}</tbody></table></div>
+    <div class="row"><a class="pbtn" href="#/pro/co/${esc(t)}/FIN">모든 분기와 재무 항목 보기</a><a class="pbtn" href="#/pro/co/${esc(t)}/REL">거래 관계 ${nrel}곳 보기</a>${hasLed ? `<a class="pbtn" href="#/pro/co/${esc(t)}/LED">계약 장부 보기</a>` : ""}<a class="pbtn" href="#/co/${esc(t)}">일반 화면에서 제품 · 소식 보기</a></div>` : ""}`;
+}
+/* 처음 시작: 내 회사와 경쟁사만 고른다 */
+let SETUP = {t:"", on:null};
+function setupSug(t){ const kr = isKr(t); return TICKS.filter((x) => x !== t && D.co[x].cat === D.co[t].cat && !isPriv(x)).map(facts).sort((a, b) => (isKr(b.t) === kr) - (isKr(a.t) === kr) || (b.s4 || 0) - (a.s4 || 0)).slice(0, 8); }
+function pSetup(){
+  const F = FOL(), t = SETUP.t, sug = t ? setupSug(t) : [];
+  if(t && !SETUP.on) SETUP.on = sug.slice(0, 4).map((x) => x.t);
+  return hd("시작", esc(F.name))
+    + `<div class="card setup"><h2>내 회사</h2><div class="row"><input id="sut" type="search" list="all-co" placeholder="회사 이름" value="${esc(t ? nameOf(t) : "")}" style="flex:0 1 320px"><a href="#/pro/me">노몬에 없는 회사 직접 넣기</a></div>
+      ${t ? `<h2>경쟁사 <span style="font-weight:400; color:var(--muted)">${esc(D.co[t].cat)} · 최대 6곳</span></h2><div class="sug">${sug.map((x) => `<label><input type="checkbox" data-sup="${esc(x.t)}"${SETUP.on.includes(x.t) ? " checked" : ""}> ${esc(x.name)}<span>${x.s4 ? "최근 4분기 매출 " + num(x.s4) + "억 " + esc(CUR[x.cur] || x.cur) : ""}</span></label>`).join("") || `<span class="empty">같은 분야 회사가 없다. 비교에서 직접 담는다.</span>`}</div>
+      <div class="row"><button type="button" class="pbtn k" id="sugo">시작</button></div>` : ""}</div>`;
+}
 /* 내 회사 */
 const MEF = [["rev4","최근 4분기 매출"],["op4","최근 4분기 영업이익"],["ni4","최근 4분기 순이익"],["rev4p","1년 전 4분기 매출"],["eq","자본총계"],["assets","자산총계"],["liab","부채총계"]];
 function pMe(){
@@ -1603,7 +1668,7 @@ function vuTable(C){
 }
 function pVu(){
   const F = FOL(), C = cols(F), me = C.find((o) => o.me);
-  return hd("밸류업 현황진단", esc(F.name), `<a class="pbtn" href="#/pro/sheet/EXEC">경영진 보고용</a><a class="pbtn" href="#/pro/sheet/IR">투자자 설명용</a>`)
+  return hd("밸류업 진단", esc(F.name), `<a class="pbtn" href="#/pro/sheet/EXEC">경영진 보고용</a><a class="pbtn" href="#/pro/sheet/IR">투자자 설명용</a>`)
     + (C.length ? `<div class="card flat">${vuTable(C)}</div>` : `<div class="card"><span class="empty">비교 묶음이 비어 있다. <a href="#/pro/grid">비교 표</a>에서 회사를 담고, <a href="#/pro/me">내 회사</a>를 정한다.</span></div>`)
     + `<div class="split"><div class="card"><h2>내가 넣는 값 ${me ? "· " + esc(me.name) : ""}</h2><div class="fg">${VX.map(([k, l, u]) => `<label>${l} (${u})<input type="number" step="any" data-vx="${k}" value="${F.x[k] == null ? "" : esc(F.x[k])}"></label>`).join("")}</div></div>
       <div class="card"><h2>목표 대 지금</h2><table class="g"><thead><tr><th class="l">지표</th><th>목표 (%)</th><th>지금</th><th>차이</th></tr></thead><tbody>${VGOAL.map(([k, l, key]) => { const now = key ? (me ? me[key] : null) : F.x.pay, gl = F.goal[k];
@@ -1626,7 +1691,7 @@ function pSheet(kind){
 /* 폴더 관리 */
 function pFolder(){
   return hd("작업 폴더", WS.folders.length + "개 · 이 브라우저 안에만 저장한다", `<input id="fnew" type="text" maxlength="40" placeholder="새 폴더 이름"><select id="fmode"><option value="ir">${MODES.ir}</option><option value="cr">${MODES.cr}</option></select><button type="button" class="pbtn k" id="fadd">만들기</button>`)
-    + `<div class="card flat"><table class="g"><thead><tr><th class="l">폴더</th><th class="l">모드</th><th>비교 묶음</th><th>모아 둔 자료</th><th>달력</th><th>일정</th><th>질문</th><th></th></tr></thead><tbody>${WS.folders.map((f) => `<tr><td class="l"><input type="text" data-fname="${esc(f.id)}" maxlength="40" value="${esc(f.name)}" style="width:220px">${f.id === WS.cur ? ` <em class="me">열려 있음</em>` : ""}</td><td class="l">${MODES[f.mode]}</td><td>${f.peers.length}</td><td>${f.pins.length}</td><td>${f.cals.length}</td><td>${f.cals.reduce((a, c) => a + c.ev.length, 0)}</td><td>${f.qs.length}</td>
+    + `<div class="card flat"><table class="g"><thead><tr><th class="l">폴더</th><th class="l">모드</th><th>비교 묶음</th><th>자료함</th><th>달력</th><th>일정</th><th>질문</th><th class="l">내 회사</th><th></th></tr></thead><tbody>${WS.folders.map((f) => `<tr><td class="l"><input type="text" data-fname="${esc(f.id)}" maxlength="40" value="${esc(f.name)}" style="width:220px">${f.id === WS.cur ? ` <em class="me">열려 있음</em>` : ""}</td><td class="l"><select data-fmode="${esc(f.id)}">${Object.entries(MODES).map(([k, l]) => `<option value="${k}"${f.mode === k ? " selected" : ""}>${l}</option>`).join("")}</select></td><td>${f.peers.length}</td><td>${f.pins.length}</td><td>${f.cals.length}</td><td>${f.cals.reduce((a, c) => a + c.ev.length, 0)}</td><td>${f.qs.length}</td><td class="l">${f.me ? esc(f.me.t ? nameOf(f.me.t) : f.me.name) : "—"}${f.id === WS.cur ? ` <a href="#/pro/me">바꾸기</a>` : ""}</td>
       <td><button type="button" class="pbtn" data-fopen="${esc(f.id)}">열기</button> <button type="button" class="pbtn" data-fdel="${esc(f.id)}">지우기</button></td></tr>`).join("")}</tbody></table></div>
     <div class="row"><button type="button" class="pbtn" id="fexp">폴더 전체를 파일로 받기</button><label class="pbtn">파일에서 가져오기<input id="fimp" type="file" accept="application/json,.json" hidden></label></div>`;
 }
@@ -1649,29 +1714,27 @@ function guideItems(){
     const where = dc != null && ds != null && isFinite(dc) && isFinite(ds) ? (Math.abs(dc) >= Math.abs(ds) ? ` 원가율 차이가 더 크다 (${(dc >= 0 ? "+" : "") + p1(dc, "%p")})` : ` 판관비율 차이가 더 크다 (${(ds >= 0 ? "+" : "") + p1(ds, "%p")})`) : "";
     add("next", "opm" + Math.round(me.opm - md), 55, `${me.name}의 영업이익률이 비교 묶음 중앙값과 ${p1(Math.abs(me.opm - md), "%p")} 벌어져 있다.${where}`, `내 회사 ${p1(me.opm)} · 중앙값 ${p1(md)} · 계산값`, "#/pro/vu"); } }
   for(const o of (me && me.t ? [me] : []).concat(P)) if(o.arYoy != null && o.revYoy != null && o.arYoy - o.revYoy >= 20) add("chk", o.t + o.last, 35, `${o.name}: 매출채권이 매출보다 빨리 늘었다`, `매출채권 ${(o.arYoy >= 0 ? "+" : "") + p1(o.arYoy)} · 매출 ${(o.revYoy >= 0 ? "+" : "") + p1(o.revYoy)} (1년 전 같은 분기 대비, 계산값)`, "#/co/" + o.t);
-  for(const p of F.pins) if((p.type === "q" || p.type === "y") && p.v){ const v = pinVals(p.t, p.per); if(v && (v.rev !== p.v.rev || v.op !== p.v.op || v.ni !== p.v.ni)) add("back", p.id, 65, `모아 둔 ${nameOf(p.t)} ${perLabel(p.per)} 숫자가 담은 뒤 바뀌었다`, `${p.at}에 담은 값과 지금 공시값이 다르다`, "#/pro/board"); }
+  for(const p of F.pins) if((p.type === "q" || p.type === "y") && p.v){ const v = pinVals(p.t, p.per); if(v && (v.rev !== p.v.rev || v.op !== p.v.op || v.ni !== p.v.ni)) add("back", p.id, 65, `자료함의 ${nameOf(p.t)} ${perLabel(p.per)} 숫자가 담은 뒤 바뀌었다`, `${p.at}에 담은 값과 지금 공시값이 다르다`, "#/pro/board"); }
   return out.filter((x) => !WS.goff[x.kind] && !WS.gskip[x.key]).sort((a, b) => b.pri - a.pri);
 }
 function drawGuide(){
   const all = guideItems(), top = all.slice(0, 3);
-  $("gbtn").innerHTML = `볼 만한 것 <b>${all.length}</b>`; $("gbtn").classList.toggle("has", all.length > 0);
+  $("gbtn").innerHTML = `챙길 것 <b>${all.length}</b>`; $("gbtn").classList.toggle("has", all.length > 0);
   $("gbody").innerHTML = (top.length ? top.map((x) => `<div class="gi"><span>${GK[x.kind]}</span><p>${esc(x.text)}</p><small>${esc(x.why)}</small><div class="row"><a class="pbtn" href="${esc(x.href)}" data-gclose="1">보기</a><button type="button" class="pbtn" data-gskip="${esc(x.key)}">넘기기</button></div></div>`).join("") + (all.length > 3 ? `<small class="more">${all.length - 3}개 더 있다. 넘기면 다음 것이 보인다.</small>` : "") : `<span class="empty">지금은 내밀 것이 없다.</span>`)
     + `<div class="gset"><b>내미는 종류</b>${Object.entries(GK).map(([k, l]) => `<label><input type="checkbox" data-goff="${k}"${WS.goff[k] ? "" : " checked"}> ${l}</label>`).join("")}</div>`;
 }
 
 /* 위쪽 막대와 옆 메뉴 */
 function drawBar(){
-  $("wsbar").innerHTML = `<div class="seg2 dk" role="group" aria-label="Pro 모드">${Object.entries(MODES).map(([k, l]) => `<button type="button" data-mode="${k}" class="${WS.mode === k ? "on" : ""}">${l}</button>`).join("")}</div>
-    <select id="wsel" aria-label="작업 폴더">${WS.folders.map((f) => `<option value="${esc(f.id)}"${f.id === WS.cur ? " selected" : ""}>${esc(f.name)}</option>`).join("")}<option value="+">폴더 관리…</option></select>`;
+  $("wsbar").innerHTML = `<select id="wsel" aria-label="작업 폴더">${WS.folders.map((f) => `<option value="${esc(f.id)}"${f.id === WS.cur ? " selected" : ""}>${esc(f.name)}</option>`).join("")}<option value="+">폴더 · 내 회사 설정…</option></select>`;
 }
 const NAVS = {
-  ir:[["", "일"], ["today","오늘"], ["cal","달력"], ["board","모아 둔 자료"], ["grid","비교 표"], ["call","실적 발표 준비"], ["vu","밸류업 현황진단"], ["me","내 회사"], ["out","내보내기"], ["", "살펴보기"], ["map","산업 지형도"], ["find","회사 찾기"], ["rel","관계 추적"], ["ledger","계약 장부"], ["news","바뀐 것"], ["src","출처 목록"]],
-  cr:[["", "일"], ["today","작업대"], ["qt","질문 나무"], ["board","모아 둔 자료"], ["cal","달력"], ["", "분석"], ["map","산업 지형도"], ["find","회사 찾기"], ["rel","관계 추적"], ["grid","비교 표"], ["out","내보내기"], ["", "지켜보기"], ["ledger","계약 장부"], ["news","바뀐 것"], ["src","출처 목록"]],
+  ir:[["today","오늘"], ["grid","비교"], ["call","실적 발표 준비"], ["vu","밸류업 진단"], ["cal","달력"], ["", "자료 찾기"], ["find","회사"], ["map","산업"], ["out","내려받기"]],
+  cr:[["today","작업대"], ["qt","질문"], ["grid","비교"], ["cal","달력"], ["", "자료 찾기"], ["find","회사"], ["map","산업"], ["out","내려받기"]],
 };
+const NAVON = {co:"find", rel:"find", ledger:"find", board:"today", sheet:"vu", me:"today", news:"out", src:"out"};
 function drawNav(){
-  const cnt = {news:ALLNEWS.filter((n) => n.d === (ALLNEWS[0] || {}).d).length, src:ALLSRC.length};
-  $("pnav").innerHTML = NAVS[WS.mode].map(([k, l]) => !k ? `<span class="lab">${l}</span>` : `<a href="#/pro${k === "today" ? "" : "/" + k}" data-p="${k}">${l}${cnt[k] != null ? ` <em${k === "news" ? ' class="b"' : ""}>${cnt[k]}</em>` : ""}</a>`).join("")
-    + `<a href="#/pro/folder" data-p="folder" style="margin-top:14px">작업 폴더</a><a class="back" href="#/">← 일반 화면</a>`;
+  $("pnav").innerHTML = NAVS[WS.mode].map(([k, l]) => !k ? `<span class="lab">${l}</span>` : `<a href="#/pro${k === "today" ? "" : "/" + k}" data-p="${k}">${l}</a>`).join("") + `<a class="back" href="#/">← 일반 화면</a>`;
 }
 function wsRefresh(){ drawBar(); drawNav(); renderPro(route()); }
 function setFolder(id){ if(!WS.folders.some((f) => f.id === id)) return; WS.cur = id; WS.mode = FOL().mode; GRID = FOL().peers.slice(); wsSave(); }
@@ -1680,8 +1743,14 @@ document.querySelector(".proapp").addEventListener("click", (e) => {
   const F = FOL(), T = (s) => e.target.closest(s), re = () => { wsSave(); renderPro(route()); };
   let b;
   if((b = T("[data-mode]"))){ WS.mode = b.dataset.mode; F.mode = WS.mode; wsSave(); if(location.hash !== "#/pro") location.hash = "#/pro"; else wsRefresh(); drawBar(); drawNav(); return; }
+  if(T("#sugo")){ if(SETUP.t){ F.me = {t:SETUP.t}; GRID = (SETUP.on || []).filter(isCo).slice(0, 6); F.peers = GRID.slice(); for(const t of F.peers){ const q = QQ(t); if(q) F.seen[t] = q[q.length - 1][0]; } SETUP = {t:"", on:null}; re(); } return; }
+  if((b = T("[data-psec]"))){ PCO.sec = b.dataset.psec; renderPro(route()); return; }
+  if((b = T("[data-pyr]"))){ PCO.yr = b.dataset.pyr === "1"; renderPro(route()); return; }
+  if(T("#pcox")){ const t = route().a; if(isCo(t)) download("노몬 " + nameOf(t) + " 재무 숫자.csv", pcoCsv(t)); return; }
+  if((b = T("[data-pinco]"))){ const t = b.dataset.pinco; if(!F.pins.some((p) => p.type === "co" && p.t === t) && F.pins.length < 200) F.pins.push({id:uid("P"), type:"co", t, per:"", text:"", at:iso(today0()), v:null}); wsSave(); b.textContent = "자료함에 담음"; return; }
+  if((b = T("[data-setme]"))){ F.me = {t:b.dataset.setme}; re(); return; }
   if(T("#gbtn")){ drawGuide(); $("gpanel").classList.toggle("on"); return; }
-  if(T("#gx")){ $("gpanel").classList.remove("on"); return; }
+  if(T("#gclose")){ $("gpanel").classList.remove("on"); return; }
   if((b = T("[data-gskip]"))){ WS.gskip[b.dataset.gskip] = 1; wsSave(); drawGuide(); return; }
   if(T("[data-gclose]")){ $("gpanel").classList.remove("on"); return; }
   if(T("#prt")){ window.print(); return; }
@@ -1726,6 +1795,9 @@ document.querySelector(".proapp").addEventListener("change", (e) => {
   if(d.vg){ if(el.value === "" || !isFinite(+el.value)) delete F.goal[d.vg]; else F.goal[d.vg] = +el.value; re(); return; }
   if(d.toc){ if(el.checked) F.toc[d.toc] = 1; else delete F.toc[d.toc]; wsSave(); return; }
   if(el.id === "concl"){ F.concl = el.value.slice(0, 300); wsSave(); return; }
+  if(d.fmode){ const f = WS.folders.find((x) => x.id === d.fmode); if(f){ f.mode = el.value === "cr" ? "cr" : "ir"; if(f.id === WS.cur) WS.mode = f.mode; wsSave(); wsRefresh(); } return; }
+  if(el.id === "sut"){ SETUP = {t:pickCo(el.value) || "", on:null}; renderPro(route()); return; }
+  if(d.sup){ SETUP.on = SETUP.on || []; if(el.checked){ if(SETUP.on.length < 6) SETUP.on.push(d.sup); else el.checked = false; } else SETUP.on = SETUP.on.filter((x) => x !== d.sup); return; }
   if(d.fname){ const f = WS.folders.find((x) => x.id === d.fname); if(f){ f.name = el.value.trim().slice(0, 40) || f.name; wsSave(); drawBar(); } return; }
   if(el.id === "fimp" && el.files && el.files[0]){ const r = new FileReader(); r.onload = () => { try { const j = JSON.parse(r.result); if(j && j.gnomon === "folders" && Array.isArray(j.folders)){ for(const f of j.folders.slice(0, 40)){ const c = cleanFolder(f); if(WS.folders.some((x) => x.id === c.id)) c.id = uid("F"); if(WS.folders.length < 40) WS.folders.push(c); } wsSave(); wsRefresh(); } else alert("노몬 작업 폴더 파일이 아니다."); } catch(err) { alert("파일을 읽지 못했다."); } }; r.readAsText(el.files[0]); el.value = ""; return; }
 });
@@ -1794,7 +1866,7 @@ document.querySelector(".proapp").addEventListener("change", (e) => { const k = 
 drawBar(); drawNav();
 
 /* 명령 · 검색 (Ctrl K) */
-const CMDS = [["오늘 · 작업대","#/pro"],["달력","#/pro/cal"],["모아 둔 자료","#/pro/board"],["실적 발표 준비","#/pro/call"],["밸류업 현황진단","#/pro/vu"],["내 회사","#/pro/me"],["질문 나무","#/pro/qt"],["작업 폴더","#/pro/folder"],["산업 지형도","#/pro/map"],["회사 찾기","#/pro/find"],["관계 추적","#/pro/rel"],["비교 표","#/pro/grid"],["내보내기","#/pro/out"],["계약 장부","#/pro/ledger"],["바뀐 것","#/pro/news"],["출처 목록","#/pro/src"],["일반 화면 · 회사","#/"],["일반 화면 · 산업 지도","#/map"],["프로젝트","#/proj"],["관심 회사","#/watch"]];
+const CMDS = [["오늘 · 작업대","#/pro"],["달력","#/pro/cal"],["자료함","#/pro/board"],["실적 발표 준비","#/pro/call"],["밸류업 진단","#/pro/vu"],["내 회사","#/pro/me"],["질문 나무","#/pro/qt"],["작업 폴더","#/pro/folder"],["산업 지형도","#/pro/map"],["회사 찾기","#/pro/find"],["관계 추적","#/pro/rel"],["비교 표","#/pro/grid"],["내보내기","#/pro/out"],["계약 장부","#/pro/ledger"],["바뀐 것","#/pro/news"],["출처 목록","#/pro/src"],["일반 화면 · 회사","#/"],["일반 화면 · 산업 지도","#/map"],["프로젝트","#/proj"],["관심 회사","#/watch"]];
 function palDraw(){
   const f = $("palq").value.trim().toLowerCase();
   const a = CMDS.filter((c) => !f || c[0].toLowerCase().includes(f)).map((c) => [c[0], c[1], "화면"]);

@@ -122,15 +122,18 @@ def main():
             quarterly["co"][t] = {"name": kidx[t].get("n", ""), "cur": "KRW", "fs": kidx[t].get("f", ""), "src": "DART",
                                   "q": [[r[0], r[1], r[2], r[3], 1 if (r[-1] or 0) & 1 else 0] for r in rows]}
     tickers = set(slim["co"])
-    # Pro 비교에 쓰는 재무 항목: 화면에 있는 회사의 최근 9분기만 추려 넣어요
-    FCOLS = ["cogs", "sga", "cfo", "assets", "ar", "inv", "liab", "eq"]
+    # Pro 회사 화면과 비교에 쓰는 재무 항목: 화면에 있는 회사의 모든 분기
+    FCOLS = ["cogs", "gp", "sga", "rnd", "cfo", "capex", "assets", "ca", "cash", "ar", "inv", "ppe", "liab", "cl", "ltd", "eq"]
     fund = {"cols": FCOLS, "co": {}}
+
+    def pick(cols, rows):
+        ix = [cols.index(c) + 1 if c in cols else None for c in FCOLS]
+        return [[r[0]] + [r[i] if i else None for i in ix] for r in rows]
     try:
         us = json.loads(read("data", "fundamentals.json"))
-        ix = [us["cols"].index(c) + 1 for c in FCOLS]
         for t, e in us["co"].items():
             if t in tickers and e.get("q"):
-                fund["co"][t] = [[r[0]] + [r[i] for i in ix] for r in e["q"][-9:]]
+                fund["co"][t] = pick(us["cols"], e["q"])
     except (OSError, ValueError):
         pass
     for t in extra["co"]:
@@ -142,8 +145,7 @@ def main():
             continue
         e = dd.get("co", {}).get(t)
         if e and e.get("q"):
-            ix = [dd["cols"].index(c) + 1 for c in FCOLS]
-            fund["co"][t] = [[r[0]] + [r[i] for i in ix] for r in e["q"][-9:]]
+            fund["co"][t] = pick(dd["cols"], e["q"])
 
     html = read("aleph", "template.html")
     parts = []
