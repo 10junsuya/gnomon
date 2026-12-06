@@ -5,7 +5,7 @@ name: 사업보고서 글 변화 찾기 (한국 · OpenDART)
 on:
   workflow_dispatch:
   schedule:
-    - cron: "37 22 * * 0"  # 매주 월요일 한국 07:37 (사업보고서는 한 해에 한 번이라 자주 돌릴 필요가 없어요)
+    - cron: "37 22 * * *"  # 매일 한국 07:37. 한 번에 11곳쯤만 받을 수 있어서 날마다 이어서 해요. 다 받은 뒤에는 바뀐 회사만 받아서 금방 끝나요
 
 permissions:
   contents: write
@@ -38,7 +38,7 @@ jobs:
             git add data/kr_textdiff.json
             git diff --cached --quiet && exit 0
             git commit -q -m "사업보고서 글 변화 업데이트"
-            git push -q && exit 0
+            git push -q origin HEAD:main && exit 0
             sleep $((i*7))
           done
           exit 1

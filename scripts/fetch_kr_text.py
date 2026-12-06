@@ -92,20 +92,30 @@ def diff(old, new):
     cut = [s for k, s in mo.items() if k not in mn]
     chg, left_cut = [], list(cut)
     plain_add = []
+    grams = lambda k: {k[i:i + 3] for i in range(len(k) - 2)}  # noqa: E731
+    cut_g = [grams(mask(o)) for o in left_cut]
+    used = set()
     for s in add:
-        best, bi = 0.0, -1
-        for i, o in enumerate(left_cut):
-            if abs(len(o) - len(s)) > max(len(o), len(s)) * 0.5:
+        ms = mask(s)
+        gs = grams(ms)
+        cand = []
+        for i, g in enumerate(cut_g):                              # 세 글자 묶음이 절반 넘게 겹치는 옛 문장만 자세히 견줘요
+            if i in used or not g or not gs:
                 continue
-            r = difflib.SequenceMatcher(None, mask(o), mask(s), autojunk=False).quick_ratio()
-            if r > best and r >= 0.6:
-                r = difflib.SequenceMatcher(None, mask(o), mask(s), autojunk=False).ratio()
-                if r > best:
-                    best, bi = r, i
+            ov = len(g & gs) / min(len(g), len(gs))
+            if ov >= 0.5:
+                cand.append((ov, i))
+        best, bi = 0.0, -1
+        for _, i in sorted(cand, reverse=True)[:5]:
+            r = difflib.SequenceMatcher(None, mask(left_cut[i]), ms, autojunk=False).ratio()
+            if r > best:
+                best, bi = r, i
         if bi >= 0 and best >= 0.6:
-            chg.append([left_cut.pop(bi), s])
+            used.add(bi)
+            chg.append([left_cut[bi], s])
         else:
             plain_add.append(s)
+    left_cut = [o for i, o in enumerate(left_cut) if i not in used]
     score = lambda s: sum(w in s for w in WORDS) * 10 + min(len(s), 160) / 40  # noqa: E731
     plain_add.sort(key=score, reverse=True)
     left_cut.sort(key=score, reverse=True)
@@ -141,12 +151,16 @@ def main():
     co = dict(old.get("co") or {})
     table = corp_codes()
     got = same = miss = 0
+    t0 = datetime.datetime.now()
     for it in json.load(open(SRC, encoding="utf-8"))["list"]:
         code = it["code"]
         hit = table.get(code)
         if not hit:
             miss += 1
             continue
+        if (datetime.datetime.now() - t0).total_seconds() > 14 * 60:   # 시간 안에 끝난 데까지만 저장하고, 다음 실행이 이어서 해요
+            print("시간이 다 돼서 여기까지만 저장해요.")
+            break
         try:
             pair = two_reports(hit[0])
             if not pair:
