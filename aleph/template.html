@@ -1427,7 +1427,8 @@ function cleanFolder(f){   // 가져온 파일이나 저장된 값에서 아는 
   o.concl = str(f.concl, 300);
   o.qs = (Array.isArray(f.qs) ? f.qs : []).slice(0, 40).map((q) => ({id:/^Q[0-9A-Z]+$/.test(q.id || "") ? q.id : uid("Q"), text:str(q.text, 200), hyp:str(q.hyp, 300), pins:(Array.isArray(q.pins) ? q.pins : []).filter((x) => /^P[0-9A-Z]+$/.test(x)).slice(0, 30), done:q.done ? 1 : 0})).filter((q) => q.text);
   if(f.seen && typeof f.seen === "object") for(const t in f.seen) if(isCo(t) && /^\d{4}Q[1-4]$/.test(f.seen[t])) o.seen[t] = f.seen[t];
-  o.goalY = Number.isInteger(f.goalY) && f.goalY >= 2026 && f.goalY <= 2040 ? f.goalY : 0; o.qreal = str(f.qreal, 2000); o.qt = {}; o.qo = {}; o.qh = {};
+  o.goalY = Number.isInteger(f.goalY) && f.goalY >= 2026 && f.goalY <= 2040 ? f.goalY : 0; o.qreal = str(f.qreal, 2000); o.qt = {}; o.qo = {}; o.qh = {}; o.qr = {};
+  for(const k in (f.qr || {})) if(/^[a-z0-9]{2,8}$/.test(k) && [1,2,3].includes(f.qr[k])) o.qr[k] = f.qr[k];
   for(const k in (f.qt || {})) if(/^[a-z0-9]{2,8}$/.test(k) && [1,2,3].includes(f.qt[k])) o.qt[k] = f.qt[k];
   for(const k in (f.qo || {})) if(/^[a-z0-9]{2,8}$/.test(k)) o.qo[k] = str(f.qo[k], 30);
   for(const k in (f.qh || {})) if(/^[a-z0-9]{2,8}$/.test(k) && f.qh[k]) o.qh[k] = 1;
@@ -1656,30 +1657,96 @@ function pCo(t, tab){
       ${rows.some((r) => r[4]) ? `<span class="note">* 연간 숫자에서 나머지 세 분기를 빼서 구한 값이다.</span>` : ""}`;
   }
   const o = fin(t), P = D.products[t];
-  return head + `<div class="card pov"><p class="lead">${esc(c.one || "")}</p>${doesHtml(c)}</div>
+  return head + `<div class="card pov"><p class="lead">${esc(c.one || "")}</p>${doesHtml(c)}</div>${simRow(t)}
     <div class="tiles">${[["최근 분기", x.last ? qLabel(x.last) : "—"], ["매출", num(x.rev)], ["영업이익률", pct(x.margin)], ["매출 1년 전 대비", x.yoy == null ? "—" : (x.yoy >= 0 ? "+" : "") + pct(x.yoy)], ["ROE (최근 4분기)", p1(o.roe)], ["부채비율", p1(o.debt)]].map(([l, v]) => `<div><span>${l}</span><b>${v}</b></div>`).join("")}</div>
     ${P ? `<div class="card pov"><h2>주요 제품</h2><div id="prod">${productsHtml(t)}</div></div>` : ""}
     <div class="card pov"><h2>돈은 어디서 버나</h2><p style="margin:0; line-height:1.7">${esc(c.money || "—")}</p></div>`;
 }
 /* 처음 시작: 내 회사와 경쟁사만 고른다 */
 let SETUP = {t:"", on:null};
-function setupSug(t){ const kr = isKr(t); return TICKS.filter((x) => x !== t && D.co[x].cat === D.co[t].cat && !isPriv(x)).map(facts).sort((a, b) => (isKr(b.t) === kr) - (isKr(a.t) === kr) || (b.s4 || 0) - (a.s4 || 0)).slice(0, 8); }
+function setupSug(t){ const kr = isKr(t), sim = new Map((FD.sim || {})[t] || []), same = (x) => D.co[x].cat === D.co[t].cat, sc = (x) => (sim.get(x) || 0) + (same(x) ? .08 : 0);
+  return TICKS.filter((x) => x !== t && !isPriv(x) && (same(x) || sim.has(x))).map((x) => Object.assign(facts(x), {sim:sim.get(x) || 0})).sort((a, b) => same(b.t) - same(a.t) || (isKr(b.t) === kr) - (isKr(a.t) === kr) || sc(b.t) - sc(a.t) || (b.s4 || 0) - (a.s4 || 0)).slice(0, 10); }
 function pSetup(){
   const F = FOL(), t = SETUP.t, sug = t ? setupSug(t) : [];
   if(t && !SETUP.on) SETUP.on = sug.slice(0, 4).map((x) => x.t);
   return hd("시작", esc(F.name))
     + `<div class="card setup"><h2>내 회사</h2><div class="row"><input id="sut" type="search" list="all-co" placeholder="회사 이름" value="${esc(t ? nameOf(t) : "")}" style="flex:0 1 320px"><a href="#/pro/me">노몬에 없는 회사 직접 넣기</a></div>
-      ${t ? `<h2>경쟁사 <span style="font-weight:400; color:var(--muted)">${esc(D.co[t].cat)} · 최대 6곳</span></h2><div class="sug">${sug.map((x) => `<label><input type="checkbox" data-sup="${esc(x.t)}"${SETUP.on.includes(x.t) ? " checked" : ""}> ${esc(x.name)}<span>${x.s4 ? "최근 4분기 매출 " + num(x.s4) + "억 " + esc(CUR[x.cur] || x.cur) : ""}</span></label>`).join("") || `<span class="empty">같은 분야 회사가 없다. 비교에서 직접 담는다.</span>`}</div>
+      ${t ? `<h2>경쟁사 <span style="font-weight:400; color:var(--muted)">같은 분야와 사업 설명이 비슷한 회사 · 최대 6곳</span></h2><div class="sug">${sug.map((x) => `<label><input type="checkbox" data-sup="${esc(x.t)}"${SETUP.on.includes(x.t) ? " checked" : ""}> ${esc(x.name)}<span>${esc(D.co[x.t].cat)}${x.s4 ? " · 매출 " + num(x.s4) + "억 " + esc(CUR[x.cur] || x.cur) : ""}</span></label>`).join("") || `<span class="empty">같은 분야 회사가 없다. 비교에서 직접 담는다.</span>`}</div>
       <div class="row"><button type="button" class="pbtn k" id="sugo">시작</button></div>` : ""}</div>`;
 }
+/* 내 회사 엑셀 읽기: 파일은 이 브라우저 안에서만 읽는다 */
+let MEX = null;
+const MXS = [["rev","매출","rev4"],["op","영업이익","op4"],["ni","순이익","ni4"],["eq","자본총계","eq"],["assets","자산총계","assets"],["liab","부채총계","liab"]], MXU = [[1, "원"], [1e3, "천 원"], [1e6, "백만 원"], [1e8, "억 원"]];
+const mxNorm = (s) => String(s).replace(/\([^)]*\)|\[[^\]]*\]/g, "").replace(/^[\sIVXⅠ-Ⅹ0-9.\-·]+/, "").replace(/[\s·ㆍ,.]/g, "");
+const mxNum = (v) => { if(typeof v === "number") return isFinite(v) ? v : null; let s = String(v == null ? "" : v).trim(); if(!s) return null; const neg = /^\(.*\)$/.test(s) || /^[△▲−-]/.test(s); s = s.replace(/[(),\s△▲−-]/g, ""); return /^\d+(\.\d+)?$/.test(s) ? (neg ? -1 : 1) * +s : null; };
+async function mxUnzip(buf){
+  const dv = new DataView(buf), u8 = new Uint8Array(buf), td = new TextDecoder(); let e = buf.byteLength - 22; while(e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--; if(e < 0) throw new Error("엑셀 파일이 아니다");
+  const n = dv.getUint16(e + 10, true), files = {}; let p = dv.getUint32(e + 16, true);
+  for(let i = 0; i < n && dv.getUint32(p, true) === 0x02014b50; i++){ const nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true); files[td.decode(u8.subarray(p + 46, p + 46 + nl))] = {m:dv.getUint16(p + 10, true), cs:dv.getUint32(p + 20, true), off:dv.getUint32(p + 42, true)}; p += 46 + nl + xl + cl; }
+  const read = async (name) => { const f = files[name]; if(!f) return ""; const st = f.off + 30 + dv.getUint16(f.off + 26, true) + dv.getUint16(f.off + 28, true), raw = u8.subarray(st, st + f.cs);
+    if(f.m === 0) return td.decode(raw); if(f.m !== 8 || typeof DecompressionStream === "undefined") throw new Error("이 브라우저에서는 이 엑셀 파일을 풀 수 없다");
+    return td.decode(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer()); };
+  return {names:Object.keys(files), read};
+}
+async function mxXlsx(buf){
+  const z = await mxUnzip(buf), xml = (s) => new DOMParser().parseFromString(s, "application/xml"), tx = (el) => [...el.getElementsByTagName("t")].map((t) => t.textContent).join("");
+  const ss = [...xml(await z.read("xl/sharedStrings.xml") || "<x/>").getElementsByTagName("si")].map(tx), wb = [...xml(await z.read("xl/workbook.xml") || "<x/>").getElementsByTagName("sheet")].map((s) => s.getAttribute("name"));
+  const paths = z.names.filter((n) => /^xl\/worksheets\/sheet\d+\.xml$/.test(n)).sort((a, b) => +a.match(/\d+/)[0] - +b.match(/\d+/)[0]), out = [];
+  for(let i = 0; i < paths.length && i < 30; i++){ const rows = [];
+    for(const r of [...xml(await z.read(paths[i])).getElementsByTagName("row")].slice(0, 5000)){ const row = []; let ci = 0;
+      for(const c of r.getElementsByTagName("c")){ const ref = c.getAttribute("r"); if(ref){ ci = 0; for(const ch of ref.replace(/\d+/g, "")) ci = ci * 26 + ch.charCodeAt(0) - 64; ci--; }
+        const t = c.getAttribute("t"), v = c.getElementsByTagName("v")[0], raw = v ? v.textContent : ""; if(ci < 60) row[ci] = t === "s" ? ss[+raw] || "" : t === "inlineStr" ? tx(c) : t === "str" || t === "e" ? raw : raw === "" ? "" : +raw; ci++; }
+      rows.push(Array.from(row, (x) => x == null ? "" : x)); }
+    if(rows.some((r) => r.some((x) => x !== ""))) out.push({name:wb[i] || "시트 " + (i + 1), rows}); }
+  return out;
+}
+const mxCsv = (text) => { const sep = text.includes("\t") ? "\t" : ","; return [{name:"파일", rows:text.split(/\r?\n/).slice(0, 5000).map((l) => { const out = []; let cur = "", q = false; for(const ch of l){ if(ch === '"') q = !q; else if(ch === sep && !q){ out.push(cur); cur = ""; } else cur += ch; } out.push(cur); return out.map((s) => s.trim()); })}]; };
+function mxShape(sh){   // 줄 이름이 있는 열, 숫자 열, 열 이름, 사전으로 알아본 줄
+  const R = sh.rows, W = Math.max(0, ...R.map((r) => r.length)), cnt = (j, f) => R.reduce((a, r) => a + (f(r[j]) ? 1 : 0), 0), isText = (v) => typeof v === "string" && v.trim() && mxNum(v) == null;
+  let lab = 0, best = -1; for(let j = 0; j < Math.min(W, 6); j++){ const n = cnt(j, isText); if(n > best){ best = n; lab = j; } }
+  const nums = []; for(let j = 0; j < W; j++) if(j !== lab && cnt(j, (v) => mxNum(v) != null) >= 3) nums.push(j);
+  const first = R.findIndex((r) => nums.some((j) => mxNum(r[j]) != null) && isText(r[lab])), head = (j) => { for(let i = Math.max(0, first - 1); i >= 0 && i >= first - 6; i--){ const v = R[i] && R[i][j]; if(v !== "" && v != null) return String(v).slice(0, 24); } return String.fromCharCode(65 + (j % 26)); };
+  const lines = []; R.forEach((r, i) => { if(isText(r[lab]) && nums.some((j) => mxNum(r[j]) != null)) lines.push({i, name:String(r[lab]).trim().slice(0, 60), slot:(FD.slots || {})[mxNorm(r[lab])] || ""}); });
+  const pick = {}; for(const [s] of MXS){ const l = lines.find((x) => x.slot === s); pick[s] = l ? l.i : -1; }
+  const unit = /백만\s*원|백만원/.test(JSON.stringify(R.slice(0, 12))) ? 1e6 : /천\s*원|천원/.test(JSON.stringify(R.slice(0, 12))) ? 1e3 : /억\s*원|억원/.test(JSON.stringify(R.slice(0, 12))) ? 1e8 : 1;
+  return {lab, nums, heads:nums.map(head), lines, pick, cur:nums[0], prev:nums.length > 1 ? nums[1] : -1, unit};
+}
+function mxCard(){
+  const X = MEX; if(!X) return ""; if(X.err) return `<span class="empty">${esc(X.err)}</span>`;
+  const sh = X.sheets[X.si], S = X.shape, val = (i, j) => i < 0 || j < 0 ? null : mxNum(sh.rows[i][j]), eokv = (v) => v == null ? "" : num(v * S.unit);
+  if(!S.nums.length) return `<span class="empty">이 시트에서 숫자 열을 찾지 못했다.</span>`;
+  const colSel = (k, v, none) => `<select data-mx="${k}">${none ? `<option value="-1">없음</option>` : ""}${S.nums.map((j, n) => `<option value="${j}"${v === j ? " selected" : ""}>${esc(S.heads[n])}</option>`).join("")}</select>`;
+  return `<div class="row">${X.sheets.length > 1 ? `<label>시트 <select data-mx="si">${X.sheets.map((s, i) => `<option value="${i}"${i === X.si ? " selected" : ""}>${esc(s.name)}</option>`).join("")}</select></label>` : ""}<label>이번 기간 ${colSel("cur", S.cur)}</label><label>1년 전 ${colSel("prev", S.prev, 1)}</label><label>단위 <select data-mx="unit">${MXU.map(([m, l]) => `<option value="${m}"${S.unit === m ? " selected" : ""}>${l}</option>`).join("")}</select></label></div>
+    <table class="g"><thead><tr><th class="l">칸</th><th class="l">엑셀의 줄</th><th>이번 기간 (억 원)</th><th>1년 전 (억 원)</th></tr></thead><tbody>${MXS.map(([s, l]) => `<tr><td class="l">${l}</td><td class="l"><select data-mxs="${s}"><option value="-1">찾지 못함 · 직접 고르기</option>${S.lines.map((x) => `<option value="${x.i}"${S.pick[s] === x.i ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select></td><td>${eokv(val(S.pick[s], S.cur))}</td><td>${s === "rev" ? eokv(val(S.pick[s], S.prev)) : ""}</td></tr>`).join("")}</tbody></table>
+    <div class="row"><button type="button" class="pbtn k" id="mxfill">아래 칸에 채우기</button><span class="note">${esc(X.file)} · 줄 ${S.lines.length}개 가운데 ${S.lines.filter((x) => x.slot).length}개를 이름으로 알아봄</span></div>`;
+}
+async function mxLoad(file){
+  try { if(file.size > 20e6) throw new Error("파일이 20MB보다 크다"); const ext = file.name.toLowerCase().split(".").pop();
+    if(ext === "xls") throw new Error("옛 형식(.xls)은 읽지 못한다. 엑셀에서 .xlsx로 저장해서 넣는다");
+    const sheets = ext === "xlsx" || ext === "xlsm" ? await mxXlsx(await file.arrayBuffer()) : mxCsv(await file.text()); if(!sheets.length) throw new Error("빈 파일이다");
+    let si = 0, bestN = -1; sheets.forEach((s, i) => { const n = mxShape(s).lines.filter((x) => x.slot).length; if(n > bestN){ bestN = n; si = i; } });
+    mxSnap(); MEX = {file:file.name.slice(0, 60), sheets, si, shape:mxShape(sheets[si]), fill:(MEX && MEX.fill) || {}, name:MEX ? MEX.name : null};
+  } catch(e){ mxSnap(); MEX = {fill:(MEX && MEX.fill) || {}, name:MEX ? MEX.name : null, err:"읽지 못했다: " + (e && e.message ? e.message : "알 수 없는 형식")}; }
+  renderPro(route());
+}
+const mxSnap = () => { if(!MEX) return; MEX.fill = MEX.fill || {}; document.querySelectorAll("[data-mev]").forEach((i) => { if(i.value !== "") MEX.fill[i.dataset.mev] = +i.value; else delete MEX.fill[i.dataset.mev]; }); const n = $("men"); if(n) MEX.name = n.value; };
+let TXT_T = "";
+function txtCard(F){   // 사업보고서 '사업의 내용'에서 달라진 문장 (계산값: 문장 비교)
+  const X = FD.txt || {}, ts = [F.me && F.me.t, ...F.peers].filter((t, i, a) => t && X[t] && a.indexOf(t) === i); if(!ts.length) return "";
+  const t = ts.includes(TXT_T) ? TXT_T : ts[0], d = X[t], dt = (s) => s ? s.slice(0, 4) + "-" + s.slice(4, 6) + "-" + s.slice(6) : "", row = (k, s, o) => `<tr><td class="l" style="white-space:nowrap; color:var(--muted)">${k}</td><td class="l w">${esc(s)}${o ? `<small style="display:block; margin:2px 0 0">전: ${esc(o)}</small>` : ""}</td></tr>`;
+  return `<div class="card flat"><div class="row" style="padding:12px 16px 4px"><h2 style="flex:1">사업보고서에서 달라진 문장 <span style="font-weight:400; color:var(--muted)">사업의 내용 · ${dt(d.y[0])} 대 ${dt(d.y[1])} · 새로 생김 ${d.nadd} · 고쳐 씀 ${d.nchg} · 사라짐 ${d.ncut}</span></h2>${ts.length > 1 ? `<select data-txt="1">${ts.map((x) => `<option value="${esc(x)}"${x === t ? " selected" : ""}>${esc(nameOf(x))}</option>`).join("")}</select>` : ""}<a class="pbtn" target="_blank" rel="noopener" href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${esc(d.r[1])}">원문</a></div>
+    <table class="g"><tbody>${d.add.map((s) => row("새로 생김", s)).join("")}${d.chg.map(([o, s]) => row("고쳐 씀", s, o)).join("")}${d.cut.map((s) => row("사라짐", s)).join("")}</tbody></table></div>`;
+}
+const simRow = (t) => { const s = (FD.sim || {})[t]; return s && s.length ? `<div class="card"><div class="row"><h2>사업 설명이 비슷한 회사</h2>${s.filter(([b, v]) => isCo(b) && (D.co[b].cat === D.co[t].cat || v >= .2)).map(([b, v]) => `<a href="#/pro/co/${esc(b)}">${esc(nameOf(b))}</a> <small style="color:var(--muted)">${v.toFixed(2)}</small>`).join("")}<span class="note" style="margin-left:auto">설명 글의 낱말 겹침 · 계산값</span></div></div>` : ""; };
 /* 내 회사 */
 const MEF = [["rev4","최근 4분기 매출"],["op4","최근 4분기 영업이익"],["ni4","최근 4분기 순이익"],["rev4p","1년 전 4분기 매출"],["eq","자본총계"],["assets","자산총계"],["liab","부채총계"]];
 function pMe(){
-  const F = FOL(), m = F.me, v = (m && m.v) || {};
+  const F = FOL(), m = F.me, v = (m && m.v) || {}, fl = (MEX && MEX.fill) || {};
   return hd("내 회사", esc(F.name) + " · 이 브라우저 안에만 저장한다")
     + `<div class="card"><h2>노몬에 있는 회사에서 고르기</h2><div class="row"><input id="met" type="search" list="all-co" placeholder="회사" value="${esc(m && m.t ? nameOf(m.t) : "")}"><button type="button" class="pbtn" id="meset">내 회사로 정하기</button>${m ? `<button type="button" class="pbtn" id="meclr">지우기</button>` : ""}</div></div>
-    <div class="card"><h2>직접 넣기 (단위 억 원)</h2><div class="row"><input id="men" type="text" maxlength="40" placeholder="회사 이름" value="${esc(m && !m.t ? m.name : "")}"></div>
-      <div class="fg">${MEF.map(([k, l]) => `<label>${l}<input type="number" step="any" data-mev="${k}" value="${v[k] == null ? "" : esc(v[k])}"></label>`).join("")}</div>
+    <div class="card"><div class="row"><h2 style="flex:1">엑셀에서 읽기</h2><input type="file" id="mefile" accept=".xlsx,.xlsm,.csv,.tsv,.txt"></div>${mxCard()}</div>
+    <div class="card"><h2>직접 넣기 (단위 억 원)</h2><div class="row"><input id="men" type="text" maxlength="40" placeholder="회사 이름" value="${esc(MEX && MEX.name != null ? MEX.name : m && !m.t ? m.name : "")}"></div>
+      <div class="fg">${MEF.map(([k, l]) => `<label>${l}<input type="number" step="any" data-mev="${k}" value="${fl[k] != null ? esc(fl[k]) : v[k] == null ? "" : esc(v[k])}"></label>`).join("")}</div>
       <div class="row"><button type="button" class="pbtn k" id="mesave">저장</button></div></div>`;
 }
 
@@ -1887,7 +1954,9 @@ document.querySelector(".proapp").addEventListener("click", (e) => {
   if((b = T("[data-pdel]"))){ const id = b.dataset.pdel; if(route().k === "qt"){ const card = b.closest(".card"), q = F.qs.find((x) => card && card.querySelector(`[data-qdone="${x.id}"]`)); if(q) q.pins = q.pins.filter((x) => x !== id); } else { F.pins = F.pins.filter((p) => p.id !== id); for(const q of F.qs) q.pins = q.pins.filter((x) => x !== id); } re(); return; }
   if(T("#meset")){ const t = pickCo($("met").value); if(t){ F.me = {t}; re(); } return; }
   if(T("#meclr")){ F.me = null; re(); return; }
-  if(T("#mesave")){ const v = {}; document.querySelectorAll("[data-mev]").forEach((i) => { v[i.dataset.mev] = i.value === "" || !isFinite(+i.value) ? null : +i.value; }); F.me = {name:$("men").value.trim().slice(0, 40) || "내 회사", v}; re(); return; }
+  if(T("#mxfill") && MEX && !MEX.err){ mxSnap(); const S = MEX.shape, R = MEX.sheets[MEX.si].rows, put = (k, i, j) => { const v = i < 0 || j < 0 ? null : mxNum(R[i][j]); if(v != null) MEX.fill[k] = Math.round(v * S.unit / 1e7) / 10; };
+    for(const [s, , k] of MXS) put(k, S.pick[s], S.cur); put("rev4p", S.pick.rev, S.prev); renderPro(route()); return; }
+  if(T("#mesave")){ const v = {}; document.querySelectorAll("[data-mev]").forEach((i) => { v[i.dataset.mev] = i.value === "" || !isFinite(+i.value) ? null : +i.value; }); F.me = {name:$("men").value.trim().slice(0, 40) || "내 회사", v}; MEX = null; re(); return; }
   if(T("#fadd")){ const f = newFolder($("fnew").value.trim(), $("fmode").value); WS.folders.push(f); setFolder(f.id); wsRefresh(); return; }
   if((b = T("[data-fopen]"))){ setFolder(b.dataset.fopen); drawBar(); drawNav(); location.hash = "#/pro"; return; }
   if((b = T("[data-fdel]"))){ const f = WS.folders.find((x) => x.id === b.dataset.fdel); if(f && WS.folders.length > 1 && confirm(`'${f.name}' 폴더를 지운다. 담아 둔 자료와 달력도 같이 지워진다.`)){ WS.folders = WS.folders.filter((x) => x !== f); if(WS.cur === f.id) setFolder(WS.folders[0].id); wsSave(); wsRefresh(); } return; }
@@ -1903,6 +1972,11 @@ document.querySelector(".proapp").addEventListener("change", (e) => {
   if(d.qdone){ const q = F.qs.find((x) => x.id === d.qdone); if(q){ q.done = el.checked ? 1 : 0; re(); } return; }
   if(d.qhyp){ const q = F.qs.find((x) => x.id === d.qhyp); if(q){ q.hyp = el.value.slice(0, 300); wsSave(); } return; }
   if(d.qsel){ const q = F.qs.find((x) => x.id === d.qsel); if(q && el.value && !q.pins.includes(el.value)){ q.pins.push(el.value); re(); } return; }
+  if(d.txt){ TXT_T = el.value; renderPro(route()); return; }
+  if(el.id === "mefile"){ if(el.files && el.files[0]) mxLoad(el.files[0]); return; }
+  if(d.mx && MEX && !MEX.err){ mxSnap(); const v = +el.value; if(d.mx === "si"){ MEX.si = v; MEX.shape = mxShape(MEX.sheets[v]); } else MEX.shape[d.mx] = v; renderPro(route()); return; }
+  if(d.mxs && MEX && !MEX.err){ mxSnap(); MEX.shape.pick[d.mxs] = +el.value; renderPro(route()); return; }
+  if(d.qrate){ F.qr = F.qr || {}; if(+el.value) F.qr[d.qrate] = +el.value; else delete F.qr[d.qrate]; wsSave(); return; }
   if(d.goaly){ const v = +el.value; F.goalY = v >= 2026 && v <= 2040 ? v : 0; re(); return; }
   if(d.qtier){ F.qt = F.qt || {}; F.qt[d.qtier] = +el.value; re(); return; }
   if(d.qown){ F.qo = F.qo || {}; F.qo[d.qown] = el.value.slice(0, 30); wsSave(); return; }
@@ -1951,7 +2025,10 @@ function callQuestions(F, c){
   if(P.length >= 2){ const mo = median(P.map((o) => o.opm)), mg = median(P.map((o) => o.g));
     if(mo != null && me.opm != null && me.opm - mo <= -3) add("popm", (mo - me.opm) * 2, `경쟁사보다 영업이익률이 낮습니다. 구조적인 차이입니까, 좁힐 계획이 있습니까?`, `최근 4분기 ${nm} ${p1(me.opm)} · 비교 묶음 중앙값 ${p1(mo)} · 계산값`);
     if(mg != null && me.g != null && me.g - mg <= -10) add("pg", (mg - me.g) * 0.8, `경쟁사보다 매출 성장이 느립니다. 수주나 증설에서 차이가 있습니까?`, `최근 4분기 ${nm} ${sg(me.g)} · 비교 묶음 중앙값 ${sg(mg)} · 계산값`); }
+  const E = FD.callq && FD.callq[c.t]; let eng = false;
+  if(E && E.k === c.k){ const pk = out.filter((x) => x.key === "popm" || x.key === "pg"); out.length = 0; out.push(...pk, ...E.q.map(([key, tier, w, q, why, pack]) => ({key, tier, w, q, why, pack}))); eng = true; }
   out.sort((a, b) => b.w - a.w);
+  if(eng) return out.concat([{key:"std1", w:0, q:"다음 분기와 올해 전체 전망은 어떻습니까?", why:"늘 나오는 질문 · 숫자 근거 없음"}], out.some((x) => x.key === "div") ? [] : [{key:"std2", w:0, q:"배당과 자사주 등 주주환원 계획은 어떻습니까?", why:"늘 나오는 질문 · 숫자 근거 없음"}]);
   return out.concat([{key:"std1", w:0, q:"다음 분기와 올해 전체 전망은 어떻습니까?", why:"늘 나오는 질문 · 숫자 근거 없음"}, {key:"std2", w:0, q:"배당과 자사주 등 주주환원 계획은 어떻습니까?", why:"늘 나오는 질문 · 숫자 근거 없음"}]);
 }
 function callScript(F, c){
@@ -1970,15 +2047,16 @@ function pCall(){
   const F = FOL(), t = F.me && F.me.t, c = t ? callFacts(t) : null;
   if(!c) return hd("실적 발표 준비", esc(F.name)) + `<div class="card"><span class="empty">${t ? "분기 실적이 다섯 분기 넘게 있어야 한다." : `<a href="#/pro/me">내 회사</a>를 노몬에 있는 회사로 정하면 대본 뼈대와 예상 질문이 나온다.`}</span></div>`;
   const S = callScript(F, c), QS = callQuestions(F, c), qt = F.qt || {}, qo = F.qo || {}, qh = F.qh || {}, qa = F.qa || {}, who = {인사:"대표", "사업별 설명":"대표", 전망:"대표", 마무리:"대표"};
-  const tier = (k) => qt[k] || QTIER[k] || 2, hit = QS.filter((x) => qh[x.key]).length, nreal = (F.qreal || "").split("\n").filter((s) => s.trim()).length;
+  const qr = F.qr || {}, tier = (x) => qt[x.key] || x.tier || QTIER[x.key] || 2, hit = QS.filter((x) => qh[x.key]).length, nreal = (F.qreal || "").split("\n").filter((s) => s.trim()).length;
   const plan = F.cals.find((x) => x.name === "실적 발표 준비"), d0 = plan && (plan.ev.find((e) => e.title === "실적 발표") || {}).d;
   return hd("실적 발표 준비", esc(nameOf(t)) + " · " + qLabel(c.k) + " · " + (isKr(t) ? "공시값 (DART)" : "공시값 (SEC)") + "과 계산값", `<button type="button" class="pbtn" id="cscopy">대본 복사</button><button type="button" class="pbtn" id="cqdl">질문 목록 받기</button>`)
     + `<div class="card"><div class="row"><h2>준비 일정</h2><span class="note" style="flex:1">${d0 ? "발표일 " + esc(d0) + " · " + dLabel(dayDiff(d0)) : ""}</span><label>발표일 <input type="date" id="cpd" value="${esc(d0 || iso(today0()))}"></label><button type="button" class="pbtn" id="cplan">달력에 넣기</button></div>
       ${plan ? `<div class="plan">${plan.ev.slice().sort((a, b) => a.d < b.d ? -1 : 1).map((e) => `<div class="${dayDiff(e.d) < 0 ? "past" : ""}"><time>${esc(e.d.slice(5))}</time><span>${esc(e.title)}</span></div>`).join("")}</div>` : ""}</div>
     <div class="split"><div class="card"><h2>대본 뼈대</h2><div class="scr" id="scr">${S.map((l) => { const m = /^\[([^\]]+)\]\s*(.*)$/.exec(l); return `<div><span>${esc(m[1])}<small>${who[m[1]] || "재무 책임자"}</small></span><p>${esc(m[2]).replace(/\[([^\]]+)\]/g, "<i>$1</i>")}</p></div>`; }).join("")}</div></div>
-      <div class="card"><h2>예상 질문 ${QS.length}개</h2><div class="ql">${QS.map((x, i) => { const tr = tier(x.key), len = (qa[x.key] || "").length;
-        return `<details${QOPEN === x.key ? " open" : ""}><summary data-qo="${esc(x.key)}"><i>${tr}등급</i><b>${esc(x.q)}</b><em>${len ? len + "자" : ""}${qh[x.key] ? " · 나옴" : ""}</em></summary><div class="qd"><small>${esc(x.why)}</small><div class="row"><select data-qtier="${esc(x.key)}" aria-label="등급">${[[1, "1등급 · 주가에 영향"], [2, "2등급 · 운영 숫자"], [3, "3등급 · 행정"]].map(([n, l]) => `<option value="${n}"${tr === n ? " selected" : ""}>${l}</option>`).join("")}</select><input type="text" data-qown="${esc(x.key)}" maxlength="30" value="${esc(qo[x.key] || QOWN[tr])}" aria-label="답할 사람" style="flex:1"><label><input type="checkbox" data-qhit="${esc(x.key)}"${qh[x.key] ? " checked" : ""}> 실제로 나왔다</label></div>
+      <div class="card"><h2>예상 질문 ${QS.length}개</h2><div class="ql">${QS.map((x, i) => { const tr = tier(x), len = (qa[x.key] || "").length;
+        return `<details${QOPEN === x.key ? " open" : ""}><summary data-qo="${esc(x.key)}"><i>${tr}등급</i><b>${esc(x.q)}</b><em>${len ? len + "자" : ""}${qh[x.key] ? " · 나옴" : ""}</em></summary><div class="qd"><small>${esc(x.why)}</small><div class="row"><select data-qtier="${esc(x.key)}" aria-label="등급">${[[1, "1등급 · 주가에 영향"], [2, "2등급 · 운영 숫자"], [3, "3등급 · 행정"]].map(([n, l]) => `<option value="${n}"${tr === n ? " selected" : ""}>${l}</option>`).join("")}</select><input type="text" data-qown="${esc(x.key)}" maxlength="30" value="${esc(qo[x.key] || QOWN[tr])}" aria-label="답할 사람" style="flex:1"><label><input type="checkbox" data-qhit="${esc(x.key)}"${qh[x.key] ? " checked" : ""}> 실제로 나왔다</label><select data-qrate="${esc(x.key)}" aria-label="질문 평가">${["질문 평가", "좋은 질문", "뻔한 질문", "틀린 질문"].map((l, n) => `<option value="${n}"${(qr[x.key] || 0) === n ? " selected" : ""}>${l}</option>`).join("")}</select></div>
           <textarea data-qa="${esc(x.key)}" rows="3" maxlength="600" placeholder="답변">${esc(qa[x.key] || "")}</textarea></div></details>`; }).join("")}</div></div></div>
+    ${txtCard(F)}
     <div class="card"><div class="row"><h2 style="flex:1">발표 뒤 되짚기</h2><span class="note">예상한 ${QS.length}개 가운데 ${hit}개가 나왔다${nreal ? " · 예상 못 한 질문 " + nreal + "개" : ""}</span></div><textarea id="qreal" rows="4" maxlength="2000" placeholder="예상하지 못했는데 실제로 나온 질문을 한 줄에 하나씩">${esc(F.qreal || "")}</textarea></div>`;
 }
 document.querySelector(".proapp").addEventListener("click", (e) => {

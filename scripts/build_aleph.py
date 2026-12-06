@@ -67,6 +67,64 @@ def embed(obj):
     return json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
+def similar(co, top=6, floor=0.14):
+    """사업 설명 글이 비슷한 회사. 글자 두 개 묶음과 낱말의 TF-IDF 코사인 유사도 (계산값).
+    회사 이름이나 거래 상대 이름에 끌려가지 않게 설명 글(한 줄 소개, 하는 일, 돈 버는 곳, 이름표)만 써요."""
+    import math
+    names = {(c.get("ko") or "").lower() for c in co.values()} | {t.lower() for t in co}
+    groups = {"현대", "삼성", "한화", "두산", "롯데", "포스"}
+    docs = {}
+    for t, c in co.items():
+        if c.get("cat") in ("다른 ETF", None):
+            continue
+        text = " ".join([c.get("tag", ""), c.get("one", ""), " ".join(c.get("does") or []), c.get("money", "")])
+        toks = []
+        for w in re.findall(r"[가-힣A-Za-z0-9]+", text):
+            w = w.lower()
+            if w.endswith("그룹") or w in names or w[:2] in groups:      # 같은 그룹이라는 이유로 묶이지 않게
+                continue
+            if re.fullmatch(r"[a-z0-9]+", w):
+                if len(w) >= 2:
+                    toks.append(w)
+            else:
+                toks += [w[i:i + 2] for i in range(len(w) - 1)]
+        if len(toks) >= 20:
+            docs[t] = toks
+    n = len(docs)
+    dfc = {}
+    for toks in docs.values():
+        for k in set(toks):
+            dfc[k] = dfc.get(k, 0) + 1
+    vec = {}
+    for t, toks in docs.items():
+        tf = {}
+        for k in toks:
+            tf[k] = tf.get(k, 0) + 1
+        v = {k: (1 + math.log(c)) * math.log(n / dfc[k]) for k, c in tf.items() if 1 < dfc[k] < n * 0.5}
+        norm = math.sqrt(sum(x * x for x in v.values())) or 1.0
+        vec[t] = {k: x / norm for k, x in v.items()}
+    out = {}
+    keys = sorted(vec)
+    for a in keys:
+        va = vec[a]
+        sc = []
+        for b in keys:
+            if a == b:
+                continue
+            vb = vec[b]
+            if len(vb) < len(va):
+                s_ = sum(x * va.get(k, 0.0) for k, x in vb.items())
+            else:
+                s_ = sum(x * vb.get(k, 0.0) for k, x in va.items())
+            same = co[a].get("cat") == co[b].get("cat")
+            if s_ >= (floor * 0.5 if same else floor * 1.2):       # 같은 분야면 문턱을 낮추고, 다른 분야면 높여요
+                sc.append((s_ + (0.08 if same else 0.0), s_, b))
+        sc.sort(reverse=True)
+        if sc:
+            out[a] = [[b, round(s_, 2)] for _, s_, b in sc[:top]]
+    return out
+
+
 def main():
     app = read("index.html")
     m = re.search(r"const ART\s*=\s*\{", app)
@@ -153,6 +211,24 @@ def main():
         fund["div"] = {t: e["y"] for t, e in dv.items() if t in tickers and e.get("y")}
     except (OSError, ValueError):
         fund["div"] = {}
+
+    # 예상 질문 (비공개 엔진이 만든 결과만), 계정 이름 사전, 사업 설명이 비슷한 회사
+    try:
+        cq = json.loads(read("data", "callq.json")).get("co", {})
+        fund["callq"] = {t: e for t, e in cq.items() if t in tickers}
+    except (OSError, ValueError):
+        fund["callq"] = {}
+    try:
+        sl = json.loads(read("data", "kr", "slotnames.json")).get("slot", {})
+        fund["slots"] = {n: k for k, names in sl.items() for n in names}
+    except (OSError, ValueError):
+        fund["slots"] = {}
+    fund["sim"] = similar(slim["co"])
+    try:
+        tx = json.loads(read("data", "kr_textdiff.json")).get("co", {})
+        fund["txt"] = {t: e for t, e in tx.items() if t in tickers}
+    except (OSError, ValueError):
+        fund["txt"] = {}
 
     html = read("aleph", "template.html")
     parts = []
