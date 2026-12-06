@@ -362,6 +362,8 @@ table.g td small{color:var(--soft); font-size:11px; margin-left:4px} .card.dn{op
 .scr{display:flex; flex-direction:column} .scr>div{display:grid; grid-template-columns:86px minmax(0,1fr); gap:10px; padding:9px 0; border-bottom:1px solid var(--line2)} .scr span{color:var(--muted); font-size:12px} .scr p{margin:0; line-height:1.7; font-size:14px} .scr i{font-style:normal; color:var(--soft); border:1px dashed var(--btn); padding:0 6px}
 .qs{display:flex; flex-direction:column; gap:12px} .qs>div{display:flex; flex-direction:column; gap:4px; padding-bottom:12px; border-bottom:1px solid var(--line2)} .qs b{font-weight:600; line-height:1.55; font-size:13.5px} .qs small{color:var(--muted); font-size:12px} .qs textarea{width:100%}
 .ptab{display:flex; gap:22px; border-bottom:1px solid var(--line); margin-top:-4px} .ptab a{padding:8px 0 9px; color:var(--muted); text-decoration:none; font-size:14px; border-bottom:2px solid transparent; margin-bottom:-1px} .ptab a.on{color:var(--ink); font-weight:700; border-bottom-color:var(--ink)} .ptab em{font-style:normal; font-size:11px; color:var(--soft)}
+.pov{font-size:14px} .pov .lead{margin:0; font-size:15px; line-height:1.7} .pov h2{font-size:16px !important; padding-bottom:8px; border-bottom:2px solid var(--ink)}
+.qb{height:10px; background:var(--ink); border-radius:1px} table.g.qtr td{padding:6px 12px}
 .tiles{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); background:#fff; border:1px solid var(--line); border-radius:3px} .tiles>div{padding:12px 16px; border-right:1px solid var(--line2)} .tiles span{display:block; font-size:12px; color:var(--muted)} .tiles b{font-size:17px; font-weight:700}
 .setup{gap:14px} .sug{display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:6px 16px} .sug label{padding:6px 0; border-bottom:1px solid var(--line2)} .sug label span{margin-left:auto; color:var(--muted); font-size:12px}
 .sheet{background:#fff; border:1px solid var(--line); padding:28px 32px; max-width:980px; display:flex; flex-direction:column; gap:12px}
@@ -1606,7 +1608,8 @@ function pcoCsv(t){
   const all = Object.values(PSEC).flatMap((s) => s[1]), rows = pcoRows(t);
   return [[PCO.yr ? "연도" : "분기", ...all.map((x) => x[0])], ...rows.map((r) => [r.k, ...all.map(([, c]) => r.val(c))])];
 }
-const PTABS = [["", "개요"], ["FIN", "재무 숫자"], ["REL", "거래 관계"], ["LED", "계약 장부"]];
+const PTABS = [["", "개요 · 제품"], ["QTR", "분기별 실적"], ["FIN", "재무제표"], ["REL", "거래 관계"], ["LED", "계약 장부"]];
+let PQR = 40;   // 분기별 실적에서 보여 줄 분기 수 (0 = 전체)
 function pCo(t, tab){
   if(!isCo(t)) return pFind();
   const F = FOL(), c = D.co[t], C = D.chain[t] || {}, rv = REV[t] || [], cur = curOf(t), inG = GRID.includes(t), isMe = F.me && F.me.t === t, x = facts(t), hasLed = t === "SKHY";
@@ -1626,11 +1629,21 @@ function pCo(t, tab){
     <div class="card"><h2>이 회사를 거래 상대로 적은 회사 ${rv.length}</h2>${rv.length ? `<table class="g"><tbody>${rv.map((v) => `<tr><td class="l"><a href="#/pro/co/${esc(v.from)}">${esc(nameOf(v.from))}</a></td><td class="l">${v.side === "up" ? `${esc(nameOf(t))}에서 사 온다` : `${esc(nameOf(t))}에 판다`}</td><td class="l w">${esc(v.what)}</td></tr>`).join("")}</tbody></table>` : `<span class="empty">아직 없다</span>`}</div>`;
   }
   if(tab === "LED") return head + part("p-ledger").replace(/\[날짜\]/g, "…").replace(/\[N\]/g, "…");
-  const q = (QQ(t) || []).slice(-5).reverse(), o = fin(t);
-  return head + `<div class="card"><span style="font-size:14px">${esc(c.one || "")}</span>${(c.does || []).length ? `<div class="kl">${c.does.map((d) => `<div><span class="t">${esc(d)}</span></div>`).join("")}</div>` : ""}</div>
+  if(tab === "QTR"){
+    const all = QQ(t) || []; if(!all.length) return head + `<div class="card"><span class="empty">${isPriv(t) ? "비상장 회사라 분기 재무제표를 공시하지 않는다." : "분기 실적 숫자가 아직 없다."}</span></div>`;
+    const rows = (PQR ? all.slice(-PQR) : all).slice().reverse(), max = Math.max(1, ...rows.map((r) => r[1] || 0)), by = new Map(all.map((r) => [r[0], r]));
+    const yy = (r, i) => { const p = by.get((+r[0].slice(0, 4) - 1) + r[0].slice(4)); return p && p[i] > 0 && r[i] != null ? (r[i] / p[i] - 1) * 100 : null; }, sp = (v) => v == null ? "—" : (v >= 0 ? "+" : "") + pct(v), ng = (v) => v != null && v < 0 ? "neg" : "";
+    const seg = [[12, "3년"], [20, "5년"], [40, "10년"], [0, `전체 (${all[0][0].slice(0, 4)}~)`]].filter((s) => !s[0] || all.length > s[0] || s[0] === 12).map((s, i, arr) => `<button type="button" data-pqr="${s[0]}" class="${(arr.some((z) => z[0] === PQR) ? PQR : 0) === s[0] ? "on" : ""}">${s[1]}</button>`).join("");
+    return head + `<div class="hd"><span>${(isKr(t) ? "공시값 (DART)" : "공시값 (SEC)") + " · 억 " + esc(cur) + " · " + all.length + "개 분기 · 비율과 증감은 계산값"}</span><div class="tools"><div class="seg2">${seg}</div><button type="button" class="pbtn" id="pqx">엑셀용 파일로 받기</button></div></div>
+      <div class="card flat"><table class="g qtr"><thead><tr><th class="l">분기</th><th class="l" style="width:22%">매출</th><th>매출</th><th>1년 전 대비</th><th>영업이익</th><th>1년 전 대비</th><th>영업이익률</th><th>순이익</th><th>순이익률</th></tr></thead><tbody>${rows.map((r) => { const m = r[1] && r[2] != null ? r[2] / r[1] * 100 : null, n = r[1] && r[3] != null ? r[3] / r[1] * 100 : null;
+        return `<tr><td class="l">${qLabel(r[0])}${r[4] ? " *" : ""}</td><td class="l">${r[1] > 0 ? `<div class="qb" style="width:${Math.max(.5, r[1] / max * 100).toFixed(1)}%"></div>` : ""}</td><td>${num(r[1])}</td><td class="${ng(yy(r, 1))}">${sp(yy(r, 1))}</td><td class="${ng(r[2])}">${num(r[2])}</td><td class="${ng(yy(r, 2))}">${sp(yy(r, 2))}</td><td class="${ng(m)}">${pct(m)}</td><td class="${ng(r[3])}">${num(r[3])}</td><td class="${ng(n)}">${pct(n)}</td></tr>`; }).join("")}</tbody></table></div>
+      ${rows.some((r) => r[4]) ? `<span class="note">* 연간 숫자에서 나머지 세 분기를 빼서 구한 값이다.</span>` : ""}`;
+  }
+  const o = fin(t), P = D.products[t];
+  return head + `<div class="card pov"><p class="lead">${esc(c.one || "")}</p>${doesHtml(c)}</div>
     <div class="tiles">${[["최근 분기", x.last ? qLabel(x.last) : "—"], ["매출", num(x.rev)], ["영업이익률", pct(x.margin)], ["매출 1년 전 대비", x.yoy == null ? "—" : (x.yoy >= 0 ? "+" : "") + pct(x.yoy)], ["ROE (최근 4분기)", p1(o.roe)], ["부채비율", p1(o.debt)]].map(([l, v]) => `<div><span>${l}</span><b>${v}</b></div>`).join("")}</div>
-    ${q.length ? `<div class="card flat"><table class="g"><thead><tr><th class="l">분기</th><th>매출</th><th>영업이익</th><th>영업이익률</th><th>순이익</th></tr></thead><tbody>${q.map((r) => `<tr><td class="l">${qLabel(r[0])}</td><td>${num(r[1])}</td><td class="${r[2] < 0 ? "neg" : ""}">${num(r[2])}</td><td>${r[1] && r[2] != null ? pct(r[2] / r[1] * 100) : "—"}</td><td class="${r[3] < 0 ? "neg" : ""}">${num(r[3])}</td></tr>`).join("")}</tbody></table></div>
-    <div class="row"><a class="pbtn" href="#/pro/co/${esc(t)}/FIN">모든 분기와 재무 항목 보기</a><a class="pbtn" href="#/pro/co/${esc(t)}/REL">거래 관계 ${nrel}곳 보기</a>${hasLed ? `<a class="pbtn" href="#/pro/co/${esc(t)}/LED">계약 장부 보기</a>` : ""}<a class="pbtn" href="#/co/${esc(t)}">일반 화면에서 제품 · 소식 보기</a></div>` : ""}`;
+    ${P ? `<div class="card pov"><h2>주요 제품</h2><div id="prod">${productsHtml(t)}</div></div>` : ""}
+    <div class="card pov"><h2>돈은 어디서 버나</h2><p style="margin:0; line-height:1.7">${esc(c.money || "—")}</p></div>`;
 }
 /* 처음 시작: 내 회사와 경쟁사만 고른다 */
 let SETUP = {t:"", on:null};
@@ -1746,6 +1759,10 @@ document.querySelector(".proapp").addEventListener("click", (e) => {
   if(T("#sugo")){ if(SETUP.t){ F.me = {t:SETUP.t}; GRID = (SETUP.on || []).filter(isCo).slice(0, 6); F.peers = GRID.slice(); for(const t of F.peers){ const q = QQ(t); if(q) F.seen[t] = q[q.length - 1][0]; } SETUP = {t:"", on:null}; re(); } return; }
   if((b = T("[data-psec]"))){ PCO.sec = b.dataset.psec; renderPro(route()); return; }
   if((b = T("[data-pyr]"))){ PCO.yr = b.dataset.pyr === "1"; renderPro(route()); return; }
+  if((b = T("[data-pqr]"))){ PQR = +b.dataset.pqr; renderPro(route()); return; }
+  if(T("#pqx")){ const t = route().a, q = QQ(t); if(q) download("노몬 " + nameOf(t) + " 분기별 실적.csv", [["분기","매출","영업이익","순이익","계산값표시"], ...q.map((r) => [r[0], r[1], r[2], r[3], r[4] ? "4분기 계산값" : ""])]); return; }
+  if(route().k === "co" && (b = T(".pills button"))){ CAT = +b.dataset.cat; $("prod").innerHTML = productsHtml(route().a); return; }
+  if(route().k === "co" && (b = T(".prod>button"))){ const p = b.parentElement, open = !p.classList.contains("open"); document.querySelectorAll(".prod.open").forEach((x) => { x.classList.remove("open"); x.firstElementChild.setAttribute("aria-expanded", false); }); p.classList.toggle("open", open); b.setAttribute("aria-expanded", open); return; }
   if(T("#pcox")){ const t = route().a; if(isCo(t)) download("노몬 " + nameOf(t) + " 재무 숫자.csv", pcoCsv(t)); return; }
   if((b = T("[data-pinco]"))){ const t = b.dataset.pinco; if(!F.pins.some((p) => p.type === "co" && p.t === t) && F.pins.length < 200) F.pins.push({id:uid("P"), type:"co", t, per:"", text:"", at:iso(today0()), v:null}); wsSave(); b.textContent = "자료함에 담음"; return; }
   if((b = T("[data-setme]"))){ F.me = {t:b.dataset.setme}; re(); return; }
