@@ -102,7 +102,50 @@ def main():
     for t, e in kr.get("co", {}).items():
         if t in extra["co"] and t not in quarterly["co"]:
             quarterly["co"][t] = dict(e, src="DART")
+    # 분기 실적 목록에 아직 없는 한국 회사는 전체 상장사 숫자(data/kr)에서 채워요
+    try:
+        kidx = json.loads(read("data", "kr", "index.json")).get("co", {})
+    except OSError:
+        kidx = {}
+    kq_cache = {}
+    for t in extra["co"]:
+        if t in quarterly["co"] or t not in kidx:
+            continue
+        key = (str(kidx[t].get("k") or "")[:2] or "00")
+        if key not in kq_cache:
+            try:
+                kq_cache[key] = json.loads(read("data", "kr", "q-%s.json" % key)).get("co", {})
+            except OSError:
+                kq_cache[key] = {}
+        rows = kq_cache[key].get(t)
+        if rows:
+            quarterly["co"][t] = {"name": kidx[t].get("n", ""), "cur": "KRW", "fs": kidx[t].get("f", ""), "src": "DART",
+                                  "q": [[r[0], r[1], r[2], r[3], 1 if (r[-1] or 0) & 1 else 0] for r in rows]}
     tickers = set(slim["co"])
+    # Pro 회사 화면과 비교에 쓰는 재무 항목: 화면에 있는 회사의 모든 분기
+    FCOLS = ["cogs", "gp", "sga", "rnd", "cfo", "capex", "assets", "ca", "cash", "ar", "inv", "ppe", "liab", "cl", "ltd", "eq"]
+    fund = {"cols": FCOLS, "co": {}}
+
+    def pick(cols, rows):
+        ix = [cols.index(c) + 1 if c in cols else None for c in FCOLS]
+        return [[r[0]] + [r[i] if i else None for i in ix] for r in rows]
+    try:
+        us = json.loads(read("data", "fundamentals.json"))
+        for t, e in us["co"].items():
+            if t in tickers and e.get("q"):
+                fund["co"][t] = pick(us["cols"], e["q"])
+    except (OSError, ValueError):
+        pass
+    for t in extra["co"]:
+        if not re.fullmatch(r"[0-9A-Z]{6}", t):
+            continue
+        try:
+            dd = json.loads(read("data", "kr", "detail-%s.json" % t[:2]))
+        except OSError:
+            continue
+        e = dd.get("co", {}).get(t)
+        if e and e.get("q"):
+            fund["co"][t] = pick(dd["cols"], e["q"])
 
     html = read("aleph", "template.html")
     parts = []
@@ -181,7 +224,7 @@ def main():
                     print("%s 의 '%s' 그림은 %s 전용이에요." % (t, item.get("art"), only))
                     return 1
     art_extra = json.dumps(ax["art"], ensure_ascii=False).replace("</", "<\\/")
-    for key, val in [("__DATA__", embed(slim)), ("__QUARTERLY__", embed(quarterly)), ("__NAMES__", embed(names)), ("__ART__", art), ("__ART_X__", art_extra)] + parts:
+    for key, val in [("__DATA__", embed(slim)), ("__FUND__", embed(fund)), ("__QUARTERLY__", embed(quarterly)), ("__NAMES__", embed(names)), ("__ART__", art), ("__ART_X__", art_extra)] + parts:
         if html.count(key) != 1:
             print("틀 파일에 %s 자리가 하나가 아니에요." % key)
             return 1
