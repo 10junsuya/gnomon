@@ -89,6 +89,7 @@ h1{margin:0; font-size:30px; font-weight:700; letter-spacing:-.01em; line-height
 .sec>h2{margin:0 0 12px; font-size:19px; font-weight:700; color:var(--ink); padding-bottom:8px; border-bottom:2px solid var(--ink)}
 .sec>div{display:flex; flex-direction:column; min-width:0}
 .note{font-size:12px; color:var(--soft); line-height:1.6}
+.srcs{display:inline} .srcs summary{display:inline; cursor:pointer; margin-left:6px; text-decoration:underline; text-underline-offset:2px} .srcs summary::-webkit-details-marker{display:none} .srcs[open] summary{display:inline-block; margin-bottom:4px} .srcs ul{margin:4px 0 0; padding-left:18px} .srcs li{margin:2px 0}
 .empty{color:var(--soft)}
 .does>div{display:grid; grid-template-columns:190px minmax(0,1fr); gap:14px; padding:9px 0; border-bottom:1px solid var(--line2)}
 .does>div.one{grid-template-columns:1fr}
@@ -1388,9 +1389,10 @@ function productsHtml(t){
         ${Array.isArray(it.specs)&&it.specs.length?`<div class="kv">${it.specs.map((s) => `<div><span>${esc(s[0])}</span><span>${esc(s[1])}</span></div>`).join("")}</div>`:""}
         ${it.body?`<p>${esc(it.body)}</p>`:""}${it.gen?genHtml(it.gen):""}${subs}</div></div></div>`;
   }).join("");
-  const src = (P.src||[]).filter((s) => safeUrl(s[1])).map((s) => `<a href="${esc(s[1])}" target="_blank" rel="noopener noreferrer">${esc(s[0])}</a>`).join(" · ");
+  const srcs = (P.src||[]).filter((s) => safeUrl(s[1]));
+  const src = srcs.map((s) => `<li><a href="${esc(s[1])}" target="_blank" rel="noopener noreferrer">${esc(s[0])}</a></li>`).join("");
   return `<div style="display:flex; flex-direction:column; gap:16px">${genHtml(P.gen)}${pills}<div class="plist">${items}</div>
-    <span class="note">그림은 이해를 돕는 그림이에요 (실제 모습이 아니에요).${P.asof?` ${esc(P.asof)} 기준.`:""}${src?` 출처: ${src}`:""}</span></div>`;
+    <div class="note">그림은 이해를 돕는 그림이에요 (실제 모습이 아니에요).${P.asof?` ${esc(P.asof)} 기준.`:""}${src?`<details class="srcs"><summary>출처 ${srcs.length}곳 보기</summary><ul>${src}</ul></details>`:""}</div></div>`;
 }
 
 let RANGE = 12;
