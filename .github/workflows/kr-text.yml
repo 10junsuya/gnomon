@@ -1,0 +1,44 @@
+name: 사업보고서 글 변화 찾기 (한국 · OpenDART)
+
+# 한국 회사 사업보고서의 '사업의 내용' 글이 한 해 전과 달라진 문장을 찾아 data/kr_textdiff.json 에 저장해요.
+# 앱 화면(index.html)은 건드리지 않아요. 키는 GitHub 비밀값 DART_API_KEY 에서만 읽어요. AI 를 쓰지 않아요.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "37 22 * * 0"  # 매주 월요일 한국 07:37 (사업보고서는 한 해에 한 번이라 자주 돌릴 필요가 없어요)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-writer
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/fetch_kr_text.py
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+      - name: 저장
+        run: |
+          [ -f data/kr_textdiff.json ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp data/kr_textdiff.json /tmp/new.json
+          for i in 1 2 3 4; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            cp /tmp/new.json data/kr_textdiff.json
+            git add data/kr_textdiff.json
+            git diff --cached --quiet && exit 0
+            git commit -q -m "사업보고서 글 변화 업데이트"
+            git push -q && exit 0
+            sleep $((i*7))
+          done
+          exit 1

@@ -366,6 +366,17 @@ table.g td small{color:var(--soft); font-size:11px; margin-left:4px} .card.dn{op
 .qb{height:10px; background:var(--ink); border-radius:1px} table.g.qtr td{padding:6px 12px}
 .tiles{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); background:#fff; border:1px solid var(--line); border-radius:3px} .tiles>div{padding:12px 16px; border-right:1px solid var(--line2)} .tiles span{display:block; font-size:12px; color:var(--muted)} .tiles b{font-size:17px; font-weight:700}
 .setup{gap:14px} .sug{display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:6px 16px} .sug label{padding:6px 0; border-bottom:1px solid var(--line2)} .sug label span{margin-left:auto; color:var(--muted); font-size:12px}
+.lc,.br{width:100%; height:auto; display:block} .lc text,.br text{font-size:11.5px; fill:var(--muted)} .lc .gr{stroke:var(--line2)} .lc .z{stroke:var(--btn)} .lc path{fill:none; stroke-width:1.6} .lc path.me{stroke:var(--ink); stroke-width:2.4} .lc path.md{stroke:#9AA0AA; stroke-dasharray:5 4} .lc .met{fill:var(--ink); font-weight:600} .lc .mdt{fill:#7A808A}
+.br rect.e{fill:var(--ink)} .br rect.u{fill:var(--up)} .br rect.d{fill:var(--down)} .br text{fill:var(--tx2); font-size:12.5px} .br text.v{fill:var(--ink); font-weight:600}
+.kl.eye>div{align-items:flex-start} .kl.eye .t small{display:block; padding:2px 0 0} .st{flex:0 0 58px; font-size:12px; font-weight:600; text-align:center; border-radius:3px; padding:1px 0; border:1px solid var(--btn)} .st.s-ok{background:var(--ink); color:#fff; border-color:var(--ink)} .st.s-nt{color:var(--muted)}
+.plan{display:flex; gap:0; flex-wrap:wrap; border-top:1px solid var(--line)} .plan>div{flex:1 1 130px; padding:8px 10px; border-right:1px solid var(--line2); display:flex; flex-direction:column} .plan time{font-weight:600} .plan span{font-size:12px; color:var(--tx2)} .plan .past{opacity:.45}
+.proapp input.ci{width:64px; height:auto; min-height:0; box-shadow:none; border:0; border-bottom:1px solid transparent; background:transparent; padding:1px 0; font:inherit; text-align:right; color:#1D4FB8; font-variant-numeric:tabular-nums; -moz-appearance:textfield; border-radius:0} input.ci::-webkit-inner-spin-button{display:none} input.ci::placeholder{color:#B4BAC4; font-size:12px} .proapp input.ci:hover{border-bottom-color:var(--btn)} .proapp input.ci:focus{outline:0; border-bottom-color:#1D4FB8; background:#F3F6FD}
+table.vu td:has(>input.ci){background:#FFFCEB} table.vu th input.ci{background:#FFFCEB; padding:1px 4px}
+table.vu td.me,table.vu th:nth-child(2){font-weight:600; color:var(--ink)} table.vu tr.sub td{color:var(--muted); font-size:12px} table.vu th input.ci{color:var(--ink)}
+table.eye td.ck{color:var(--ink); font-weight:700} table.eye td.w{color:var(--muted); min-width:0}
+.duo{display:grid; grid-template-columns:repeat(auto-fit,minmax(420px,1fr)); gap:14px} .duo:empty{display:none}
+.ql details{border-bottom:1px solid var(--line2)} .ql summary{display:flex; gap:10px; align-items:baseline; padding:9px 0; cursor:pointer; list-style:none} .ql summary::-webkit-details-marker{display:none} .ql summary i{flex:0 0 38px; font-style:normal; font-size:12px; color:var(--muted)} .ql summary b{flex:1; font-weight:500; font-size:13.5px; line-height:1.5} .ql details[open] summary b{font-weight:600} .ql summary em{font-style:normal; font-size:12px; color:var(--muted); white-space:nowrap} .ql .qd{display:flex; flex-direction:column; gap:8px; padding:0 0 12px 48px} .ql .qd small{color:var(--muted); font-size:12px} .ql textarea{width:100%}
+.scr span small{display:block; color:var(--soft); font-size:11px}
 .sheet{background:#fff; border:1px solid var(--line); padding:28px 32px; max-width:980px; display:flex; flex-direction:column; gap:12px}
 .sheet h1{margin:6px 0 0; font-size:22px} .sheet h2{margin:10px 0 0; font-size:14px; border-bottom:1px solid var(--ink); padding-bottom:5px} .sheet .meta,.sheet .srcs{color:var(--muted); font-size:12px} .sheet .blank{height:90px; border:1px dashed var(--btn)} .sheet textarea{width:100%; font-size:15px; font-weight:600}
 .sheet table.g th{position:static}
@@ -1401,7 +1412,7 @@ const MODES = {ir:"기획 · 전략 · IR", cr:"컨설턴트 · 리서치"};
 const str = (v, n) => typeof v === "string" ? v.slice(0, n || 200) : "";
 
 let WS = {mode:"ir", cur:"", folders:[], goff:{}, gskip:{}};
-function newFolder(name, mode){ return {id:uid("F"), name:str(name, 40) || "새 폴더", mode:mode === "cr" ? "cr" : "ir", peers:[], pins:[], cals:[{id:uid("C"), name:"기본 달력", on:1, ev:[]}], me:null, x:{}, goal:{}, toc:{}, concl:"", qs:[], seen:{}, start:"ind"}; }
+function newFolder(name, mode){ return {id:uid("F"), name:str(name, 40) || "새 폴더", mode:mode === "cr" ? "cr" : "ir", peers:[], pins:[], cals:[{id:uid("C"), name:"기본 달력", on:1, ev:[]}], me:null, x:{}, goal:{}, toc:{}, concl:"", qs:[], seen:{}, start:"ind", goalY:0, qreal:"", qt:{}, qo:{}, qh:{}, qa:{}}; }
 function cleanFolder(f){   // 가져온 파일이나 저장된 값에서 아는 칸만 읽는다
   const o = newFolder(str(f && f.name, 40), f && f.mode); if(!f || typeof f !== "object") return o;
   if(/^F[0-9A-Z]+$/.test(f.id || "")) o.id = f.id;
@@ -1416,6 +1427,11 @@ function cleanFolder(f){   // 가져온 파일이나 저장된 값에서 아는 
   o.concl = str(f.concl, 300);
   o.qs = (Array.isArray(f.qs) ? f.qs : []).slice(0, 40).map((q) => ({id:/^Q[0-9A-Z]+$/.test(q.id || "") ? q.id : uid("Q"), text:str(q.text, 200), hyp:str(q.hyp, 300), pins:(Array.isArray(q.pins) ? q.pins : []).filter((x) => /^P[0-9A-Z]+$/.test(x)).slice(0, 30), done:q.done ? 1 : 0})).filter((q) => q.text);
   if(f.seen && typeof f.seen === "object") for(const t in f.seen) if(isCo(t) && /^\d{4}Q[1-4]$/.test(f.seen[t])) o.seen[t] = f.seen[t];
+  o.goalY = Number.isInteger(f.goalY) && f.goalY >= 2026 && f.goalY <= 2040 ? f.goalY : 0; o.qreal = str(f.qreal, 2000); o.qt = {}; o.qo = {}; o.qh = {}; o.qr = {};
+  for(const k in (f.qr || {})) if(/^[a-z0-9]{2,8}$/.test(k) && [1,2,3].includes(f.qr[k])) o.qr[k] = f.qr[k];
+  for(const k in (f.qt || {})) if(/^[a-z0-9]{2,8}$/.test(k) && [1,2,3].includes(f.qt[k])) o.qt[k] = f.qt[k];
+  for(const k in (f.qo || {})) if(/^[a-z0-9]{2,8}$/.test(k)) o.qo[k] = str(f.qo[k], 30);
+  for(const k in (f.qh || {})) if(/^[a-z0-9]{2,8}$/.test(k) && f.qh[k]) o.qh[k] = 1;
   o.qa = {}; if(f.qa && typeof f.qa === "object") for(const k in f.qa) if(/^[a-z0-9]{2,8}$/.test(k)) o.qa[k] = str(f.qa[k], 600);
   o.start = f.start === "co" ? "co" : "ind";
   return o;
@@ -1457,6 +1473,7 @@ function derive(o){
   o.roe = p(div(o.ni4, o.eqA)); o.npm = p(div(o.ni4, o.rev4)); o.at = div(o.rev4, o.asA); o.lev = div(o.asA, o.eqA);
   o.opm = p(div(o.op4, o.rev4)); o.g = o.rev4 != null && o.rev4p > 0 ? (o.rev4 / o.rev4p - 1) * 100 : null; o.debt = p(div(o.liab, o.eq));
   o.cogsR = p(div(o.cogs4, o.rev4)); o.sgaR = p(div(o.sga4, o.rev4));
+  const dv = o.t && FD.div && FD.div[o.t] ? FD.div[o.t].filter((r) => r[2] != null).pop() : null; if(dv){ o.pay = dv[2]; o.payY = dv[0]; }
   return o;
 }
 function finMe(F){
@@ -1640,54 +1657,195 @@ function pCo(t, tab){
       ${rows.some((r) => r[4]) ? `<span class="note">* 연간 숫자에서 나머지 세 분기를 빼서 구한 값이다.</span>` : ""}`;
   }
   const o = fin(t), P = D.products[t];
-  return head + `<div class="card pov"><p class="lead">${esc(c.one || "")}</p>${doesHtml(c)}</div>
+  return head + `<div class="card pov"><p class="lead">${esc(c.one || "")}</p>${doesHtml(c)}</div>${simRow(t)}
     <div class="tiles">${[["최근 분기", x.last ? qLabel(x.last) : "—"], ["매출", num(x.rev)], ["영업이익률", pct(x.margin)], ["매출 1년 전 대비", x.yoy == null ? "—" : (x.yoy >= 0 ? "+" : "") + pct(x.yoy)], ["ROE (최근 4분기)", p1(o.roe)], ["부채비율", p1(o.debt)]].map(([l, v]) => `<div><span>${l}</span><b>${v}</b></div>`).join("")}</div>
     ${P ? `<div class="card pov"><h2>주요 제품</h2><div id="prod">${productsHtml(t)}</div></div>` : ""}
     <div class="card pov"><h2>돈은 어디서 버나</h2><p style="margin:0; line-height:1.7">${esc(c.money || "—")}</p></div>`;
 }
 /* 처음 시작: 내 회사와 경쟁사만 고른다 */
 let SETUP = {t:"", on:null};
-function setupSug(t){ const kr = isKr(t); return TICKS.filter((x) => x !== t && D.co[x].cat === D.co[t].cat && !isPriv(x)).map(facts).sort((a, b) => (isKr(b.t) === kr) - (isKr(a.t) === kr) || (b.s4 || 0) - (a.s4 || 0)).slice(0, 8); }
+function setupSug(t){ const kr = isKr(t), sim = new Map((FD.sim || {})[t] || []), same = (x) => D.co[x].cat === D.co[t].cat, sc = (x) => (sim.get(x) || 0) + (same(x) ? .08 : 0);
+  return TICKS.filter((x) => x !== t && !isPriv(x) && (same(x) || sim.has(x))).map((x) => Object.assign(facts(x), {sim:sim.get(x) || 0})).sort((a, b) => same(b.t) - same(a.t) || (isKr(b.t) === kr) - (isKr(a.t) === kr) || sc(b.t) - sc(a.t) || (b.s4 || 0) - (a.s4 || 0)).slice(0, 10); }
 function pSetup(){
   const F = FOL(), t = SETUP.t, sug = t ? setupSug(t) : [];
   if(t && !SETUP.on) SETUP.on = sug.slice(0, 4).map((x) => x.t);
   return hd("시작", esc(F.name))
     + `<div class="card setup"><h2>내 회사</h2><div class="row"><input id="sut" type="search" list="all-co" placeholder="회사 이름" value="${esc(t ? nameOf(t) : "")}" style="flex:0 1 320px"><a href="#/pro/me">노몬에 없는 회사 직접 넣기</a></div>
-      ${t ? `<h2>경쟁사 <span style="font-weight:400; color:var(--muted)">${esc(D.co[t].cat)} · 최대 6곳</span></h2><div class="sug">${sug.map((x) => `<label><input type="checkbox" data-sup="${esc(x.t)}"${SETUP.on.includes(x.t) ? " checked" : ""}> ${esc(x.name)}<span>${x.s4 ? "최근 4분기 매출 " + num(x.s4) + "억 " + esc(CUR[x.cur] || x.cur) : ""}</span></label>`).join("") || `<span class="empty">같은 분야 회사가 없다. 비교에서 직접 담는다.</span>`}</div>
+      ${t ? `<h2>경쟁사 <span style="font-weight:400; color:var(--muted)">같은 분야와 사업 설명이 비슷한 회사 · 최대 6곳</span></h2><div class="sug">${sug.map((x) => `<label><input type="checkbox" data-sup="${esc(x.t)}"${SETUP.on.includes(x.t) ? " checked" : ""}> ${esc(x.name)}<span>${esc(D.co[x.t].cat)}${x.s4 ? " · 매출 " + num(x.s4) + "억 " + esc(CUR[x.cur] || x.cur) : ""}</span></label>`).join("") || `<span class="empty">같은 분야 회사가 없다. 비교에서 직접 담는다.</span>`}</div>
       <div class="row"><button type="button" class="pbtn k" id="sugo">시작</button></div>` : ""}</div>`;
 }
+/* 내 회사 엑셀 읽기: 파일은 이 브라우저 안에서만 읽는다 */
+let MEX = null;
+const MXS = [["rev","매출","rev4"],["op","영업이익","op4"],["ni","순이익","ni4"],["eq","자본총계","eq"],["assets","자산총계","assets"],["liab","부채총계","liab"]], MXU = [[1, "원"], [1e3, "천 원"], [1e6, "백만 원"], [1e8, "억 원"]];
+const mxNorm = (s) => String(s).replace(/\([^)]*\)|\[[^\]]*\]/g, "").replace(/^[\sIVXⅠ-Ⅹ0-9.\-·]+/, "").replace(/[\s·ㆍ,.]/g, "");
+const mxNum = (v) => { if(typeof v === "number") return isFinite(v) ? v : null; let s = String(v == null ? "" : v).trim(); if(!s) return null; const neg = /^\(.*\)$/.test(s) || /^[△▲−-]/.test(s); s = s.replace(/[(),\s△▲−-]/g, ""); return /^\d+(\.\d+)?$/.test(s) ? (neg ? -1 : 1) * +s : null; };
+async function mxUnzip(buf){
+  const dv = new DataView(buf), u8 = new Uint8Array(buf), td = new TextDecoder(); let e = buf.byteLength - 22; while(e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--; if(e < 0) throw new Error("엑셀 파일이 아니다");
+  const n = dv.getUint16(e + 10, true), files = {}; let p = dv.getUint32(e + 16, true);
+  for(let i = 0; i < n && dv.getUint32(p, true) === 0x02014b50; i++){ const nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true); files[td.decode(u8.subarray(p + 46, p + 46 + nl))] = {m:dv.getUint16(p + 10, true), cs:dv.getUint32(p + 20, true), off:dv.getUint32(p + 42, true)}; p += 46 + nl + xl + cl; }
+  const read = async (name) => { const f = files[name]; if(!f) return ""; const st = f.off + 30 + dv.getUint16(f.off + 26, true) + dv.getUint16(f.off + 28, true), raw = u8.subarray(st, st + f.cs);
+    if(f.m === 0) return td.decode(raw); if(f.m !== 8 || typeof DecompressionStream === "undefined") throw new Error("이 브라우저에서는 이 엑셀 파일을 풀 수 없다");
+    return td.decode(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer()); };
+  return {names:Object.keys(files), read};
+}
+async function mxXlsx(buf){
+  const z = await mxUnzip(buf), xml = (s) => new DOMParser().parseFromString(s, "application/xml"), tx = (el) => [...el.getElementsByTagName("t")].map((t) => t.textContent).join("");
+  const ss = [...xml(await z.read("xl/sharedStrings.xml") || "<x/>").getElementsByTagName("si")].map(tx), wb = [...xml(await z.read("xl/workbook.xml") || "<x/>").getElementsByTagName("sheet")].map((s) => s.getAttribute("name"));
+  const paths = z.names.filter((n) => /^xl\/worksheets\/sheet\d+\.xml$/.test(n)).sort((a, b) => +a.match(/\d+/)[0] - +b.match(/\d+/)[0]), out = [];
+  for(let i = 0; i < paths.length && i < 30; i++){ const rows = [];
+    for(const r of [...xml(await z.read(paths[i])).getElementsByTagName("row")].slice(0, 5000)){ const row = []; let ci = 0;
+      for(const c of r.getElementsByTagName("c")){ const ref = c.getAttribute("r"); if(ref){ ci = 0; for(const ch of ref.replace(/\d+/g, "")) ci = ci * 26 + ch.charCodeAt(0) - 64; ci--; }
+        const t = c.getAttribute("t"), v = c.getElementsByTagName("v")[0], raw = v ? v.textContent : ""; if(ci < 60) row[ci] = t === "s" ? ss[+raw] || "" : t === "inlineStr" ? tx(c) : t === "str" || t === "e" ? raw : raw === "" ? "" : +raw; ci++; }
+      rows.push(Array.from(row, (x) => x == null ? "" : x)); }
+    if(rows.some((r) => r.some((x) => x !== ""))) out.push({name:wb[i] || "시트 " + (i + 1), rows}); }
+  return out;
+}
+const mxCsv = (text) => { const sep = text.includes("\t") ? "\t" : ","; return [{name:"파일", rows:text.split(/\r?\n/).slice(0, 5000).map((l) => { const out = []; let cur = "", q = false; for(const ch of l){ if(ch === '"') q = !q; else if(ch === sep && !q){ out.push(cur); cur = ""; } else cur += ch; } out.push(cur); return out.map((s) => s.trim()); })}]; };
+function mxShape(sh){   // 줄 이름이 있는 열, 숫자 열, 열 이름, 사전으로 알아본 줄
+  const R = sh.rows, W = Math.max(0, ...R.map((r) => r.length)), cnt = (j, f) => R.reduce((a, r) => a + (f(r[j]) ? 1 : 0), 0), isText = (v) => typeof v === "string" && v.trim() && mxNum(v) == null;
+  let lab = 0, best = -1; for(let j = 0; j < Math.min(W, 6); j++){ const n = cnt(j, isText); if(n > best){ best = n; lab = j; } }
+  const nums = []; for(let j = 0; j < W; j++) if(j !== lab && cnt(j, (v) => mxNum(v) != null) >= 3) nums.push(j);
+  const first = R.findIndex((r) => nums.some((j) => mxNum(r[j]) != null) && isText(r[lab])), head = (j) => { for(let i = Math.max(0, first - 1); i >= 0 && i >= first - 6; i--){ const v = R[i] && R[i][j]; if(v !== "" && v != null) return String(v).slice(0, 24); } return String.fromCharCode(65 + (j % 26)); };
+  const lines = []; R.forEach((r, i) => { if(isText(r[lab]) && nums.some((j) => mxNum(r[j]) != null)) lines.push({i, name:String(r[lab]).trim().slice(0, 60), slot:(FD.slots || {})[mxNorm(r[lab])] || ""}); });
+  const pick = {}; for(const [s] of MXS){ const l = lines.find((x) => x.slot === s); pick[s] = l ? l.i : -1; }
+  const unit = /백만\s*원|백만원/.test(JSON.stringify(R.slice(0, 12))) ? 1e6 : /천\s*원|천원/.test(JSON.stringify(R.slice(0, 12))) ? 1e3 : /억\s*원|억원/.test(JSON.stringify(R.slice(0, 12))) ? 1e8 : 1;
+  return {lab, nums, heads:nums.map(head), lines, pick, cur:nums[0], prev:nums.length > 1 ? nums[1] : -1, unit};
+}
+function mxCard(){
+  const X = MEX; if(!X) return ""; if(X.err) return `<span class="empty">${esc(X.err)}</span>`;
+  const sh = X.sheets[X.si], S = X.shape, val = (i, j) => i < 0 || j < 0 ? null : mxNum(sh.rows[i][j]), eokv = (v) => v == null ? "" : num(v * S.unit);
+  if(!S.nums.length) return `<span class="empty">이 시트에서 숫자 열을 찾지 못했다.</span>`;
+  const colSel = (k, v, none) => `<select data-mx="${k}">${none ? `<option value="-1">없음</option>` : ""}${S.nums.map((j, n) => `<option value="${j}"${v === j ? " selected" : ""}>${esc(S.heads[n])}</option>`).join("")}</select>`;
+  return `<div class="row">${X.sheets.length > 1 ? `<label>시트 <select data-mx="si">${X.sheets.map((s, i) => `<option value="${i}"${i === X.si ? " selected" : ""}>${esc(s.name)}</option>`).join("")}</select></label>` : ""}<label>이번 기간 ${colSel("cur", S.cur)}</label><label>1년 전 ${colSel("prev", S.prev, 1)}</label><label>단위 <select data-mx="unit">${MXU.map(([m, l]) => `<option value="${m}"${S.unit === m ? " selected" : ""}>${l}</option>`).join("")}</select></label></div>
+    <table class="g"><thead><tr><th class="l">칸</th><th class="l">엑셀의 줄</th><th>이번 기간 (억 원)</th><th>1년 전 (억 원)</th></tr></thead><tbody>${MXS.map(([s, l]) => `<tr><td class="l">${l}</td><td class="l"><select data-mxs="${s}"><option value="-1">찾지 못함 · 직접 고르기</option>${S.lines.map((x) => `<option value="${x.i}"${S.pick[s] === x.i ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select></td><td>${eokv(val(S.pick[s], S.cur))}</td><td>${s === "rev" ? eokv(val(S.pick[s], S.prev)) : ""}</td></tr>`).join("")}</tbody></table>
+    <div class="row"><button type="button" class="pbtn k" id="mxfill">아래 칸에 채우기</button><span class="note">${esc(X.file)} · 줄 ${S.lines.length}개 가운데 ${S.lines.filter((x) => x.slot).length}개를 이름으로 알아봄</span></div>`;
+}
+async function mxLoad(file){
+  try { if(file.size > 20e6) throw new Error("파일이 20MB보다 크다"); const ext = file.name.toLowerCase().split(".").pop();
+    if(ext === "xls") throw new Error("옛 형식(.xls)은 읽지 못한다. 엑셀에서 .xlsx로 저장해서 넣는다");
+    const sheets = ext === "xlsx" || ext === "xlsm" ? await mxXlsx(await file.arrayBuffer()) : mxCsv(await file.text()); if(!sheets.length) throw new Error("빈 파일이다");
+    let si = 0, bestN = -1; sheets.forEach((s, i) => { const n = mxShape(s).lines.filter((x) => x.slot).length; if(n > bestN){ bestN = n; si = i; } });
+    mxSnap(); MEX = {file:file.name.slice(0, 60), sheets, si, shape:mxShape(sheets[si]), fill:(MEX && MEX.fill) || {}, name:MEX ? MEX.name : null};
+  } catch(e){ mxSnap(); MEX = {fill:(MEX && MEX.fill) || {}, name:MEX ? MEX.name : null, err:"읽지 못했다: " + (e && e.message ? e.message : "알 수 없는 형식")}; }
+  renderPro(route());
+}
+const mxSnap = () => { if(!MEX) return; MEX.fill = MEX.fill || {}; document.querySelectorAll("[data-mev]").forEach((i) => { if(i.value !== "") MEX.fill[i.dataset.mev] = +i.value; else delete MEX.fill[i.dataset.mev]; }); const n = $("men"); if(n) MEX.name = n.value; };
+let TXT_T = "";
+function txtCard(F){   // 사업보고서 '사업의 내용'에서 달라진 문장 (계산값: 문장 비교)
+  const X = FD.txt || {}, ts = [F.me && F.me.t, ...F.peers].filter((t, i, a) => t && X[t] && a.indexOf(t) === i); if(!ts.length) return "";
+  const t = ts.includes(TXT_T) ? TXT_T : ts[0], d = X[t], dt = (s) => s ? s.slice(0, 4) + "-" + s.slice(4, 6) + "-" + s.slice(6) : "", row = (k, s, o) => `<tr><td class="l" style="white-space:nowrap; color:var(--muted)">${k}</td><td class="l w">${esc(s)}${o ? `<small style="display:block; margin:2px 0 0">전: ${esc(o)}</small>` : ""}</td></tr>`;
+  return `<div class="card flat"><div class="row" style="padding:12px 16px 4px"><h2 style="flex:1">사업보고서에서 달라진 문장 <span style="font-weight:400; color:var(--muted)">사업의 내용 · ${dt(d.y[0])} 대 ${dt(d.y[1])} · 새로 생김 ${d.nadd} · 고쳐 씀 ${d.nchg} · 사라짐 ${d.ncut}</span></h2>${ts.length > 1 ? `<select data-txt="1">${ts.map((x) => `<option value="${esc(x)}"${x === t ? " selected" : ""}>${esc(nameOf(x))}</option>`).join("")}</select>` : ""}<a class="pbtn" target="_blank" rel="noopener" href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${esc(d.r[1])}">원문</a></div>
+    <table class="g"><tbody>${d.add.map((s) => row("새로 생김", s)).join("")}${d.chg.map(([o, s]) => row("고쳐 씀", s, o)).join("")}${d.cut.map((s) => row("사라짐", s)).join("")}</tbody></table></div>`;
+}
+const simRow = (t) => { const s = (FD.sim || {})[t]; return s && s.length ? `<div class="card"><div class="row"><h2>사업 설명이 비슷한 회사</h2>${s.filter(([b, v]) => isCo(b) && (D.co[b].cat === D.co[t].cat || v >= .2)).map(([b, v]) => `<a href="#/pro/co/${esc(b)}">${esc(nameOf(b))}</a> <small style="color:var(--muted)">${v.toFixed(2)}</small>`).join("")}<span class="note" style="margin-left:auto">설명 글의 낱말 겹침 · 계산값</span></div></div>` : ""; };
 /* 내 회사 */
 const MEF = [["rev4","최근 4분기 매출"],["op4","최근 4분기 영업이익"],["ni4","최근 4분기 순이익"],["rev4p","1년 전 4분기 매출"],["eq","자본총계"],["assets","자산총계"],["liab","부채총계"]];
 function pMe(){
-  const F = FOL(), m = F.me, v = (m && m.v) || {};
+  const F = FOL(), m = F.me, v = (m && m.v) || {}, fl = (MEX && MEX.fill) || {};
   return hd("내 회사", esc(F.name) + " · 이 브라우저 안에만 저장한다")
     + `<div class="card"><h2>노몬에 있는 회사에서 고르기</h2><div class="row"><input id="met" type="search" list="all-co" placeholder="회사" value="${esc(m && m.t ? nameOf(m.t) : "")}"><button type="button" class="pbtn" id="meset">내 회사로 정하기</button>${m ? `<button type="button" class="pbtn" id="meclr">지우기</button>` : ""}</div></div>
-    <div class="card"><h2>직접 넣기 (단위 억 원)</h2><div class="row"><input id="men" type="text" maxlength="40" placeholder="회사 이름" value="${esc(m && !m.t ? m.name : "")}"></div>
-      <div class="fg">${MEF.map(([k, l]) => `<label>${l}<input type="number" step="any" data-mev="${k}" value="${v[k] == null ? "" : esc(v[k])}"></label>`).join("")}</div>
+    <div class="card"><div class="row"><h2 style="flex:1">엑셀에서 읽기</h2><input type="file" id="mefile" accept=".xlsx,.xlsm,.csv,.tsv,.txt"></div>${mxCard()}</div>
+    <div class="card"><h2>직접 넣기 (단위 억 원)</h2><div class="row"><input id="men" type="text" maxlength="40" placeholder="회사 이름" value="${esc(MEX && MEX.name != null ? MEX.name : m && !m.t ? m.name : "")}"></div>
+      <div class="fg">${MEF.map(([k, l]) => `<label>${l}<input type="number" step="any" data-mev="${k}" value="${fl[k] != null ? esc(fl[k]) : v[k] == null ? "" : esc(v[k])}"></label>`).join("")}</div>
       <div class="row"><button type="button" class="pbtn k" id="mesave">저장</button></div></div>`;
 }
 
 /* 밸류업 현황진단 */
 const VROWS = [["ROE", (o) => p1(o.roe), "최근 4분기 순이익 ÷ 평균 자본"], ["순이익률", (o) => p1(o.npm), "ROE 쪼개기"], ["자산 회전", (o) => x2(o.at), "ROE 쪼개기"], ["레버리지", (o) => x2(o.lev), "ROE 쪼개기 · 평균 자산 ÷ 평균 자본"],
-  ["영업이익률", (o) => p1(o.opm), ""], ["매출 성장", (o) => o.g == null ? "—" : (o.g >= 0 ? "+" : "") + p1(o.g), "최근 4분기 대 그 전 4분기"], ["부채비율", (o) => p1(o.debt), "부채 ÷ 자본"], ["원가율", (o) => p1(o.cogsR), ""], ["판관비율", (o) => p1(o.sgaR), ""]];
+  ["영업이익률", (o) => p1(o.opm), ""], ["매출 성장", (o) => o.g == null ? "—" : (o.g >= 0 ? "+" : "") + p1(o.g), "최근 4분기 대 그 전 4분기"], ["부채비율", (o) => p1(o.debt), "부채 ÷ 자본"], ["원가율", (o) => p1(o.cogsR), ""], ["판관비율", (o) => p1(o.sgaR), ""], ["배당성향", (o) => o.pay == null ? "—" : p1(o.pay) + (o.payY ? ` <small>${o.payY}</small>` : ""), "사업보고서 공시값"]];
 const VX = [["pbr","PBR","배"],["per","PER","배"],["coe","자본비용 (COE)","%"],["pay","배당성향","%"]];
 const VGOAL = [["roe","ROE","roe"],["opm","영업이익률","opm"],["g","매출 성장","g"],["pay","배당성향",null]];
 const VTOC = ["기업개요","현황진단","목표설정","계획수립","이행평가","소통"];
-function vuTable(C){
-  return `<table class="g"><thead><tr><th class="l">지표 (계산값)</th>${C.map((o) => `<th>${esc(o.name)}${o.me ? " ·내 회사" : ""}</th>`).join("")}<th>비교 묶음 중앙값</th></tr></thead><tbody>
-    <tr><td class="l" style="color:var(--muted)">기준 분기</td>${C.map((o) => `<td>${o.last ? qLabel(o.last) : esc(o.src)}</td>`).join("")}<td></td></tr>
-    ${VROWS.map((r, i) => { const key = ["roe","npm","at","lev","opm","g","debt","cogsR","sgaR"][i], md = median(C.filter((o) => !o.me).map((o) => o[key]));
-      return `<tr><td class="l">${r[0]}${r[2] ? ` <small>${r[2]}</small>` : ""}</td>${C.map((o) => `<td>${r[1](o)}</td>`).join("")}<td>${md == null ? "—" : r[1]({[key]:md})}</td></tr>`; }).join("")}</tbody></table>`;
+function vuTable(C, F){
+  const ed = !!F, me = C.find((o) => o.me), P = C.filter((o) => !o.me), KEYS = ["roe","npm","at","lev","opm","g","debt","cogsR","sgaR","pay"], GK = {roe:"roe", opm:"opm", g:"g", pay:"pay"};
+  const cell = (attr, v, ph) => `<input class="ci" type="number" step="any" ${attr} value="${v == null ? "" : esc(v)}" placeholder="${ph || "입력"}">`;
+  const head = `<tr><th class="l">지표</th>${me ? `<th>${esc(me.name)}</th>` : ""}${ed && me ? `<th>목표 ${cell('data-goaly="1" min="2026" max="2040" style="width:56px"', F.goalY || null, "연도")}</th><th>차이</th>` : ""}${P.map((o) => `<th>${esc(o.name)}</th>`).join("")}<th>중앙값</th></tr>`;
+  const rows = VROWS.map((r, i) => { const key = KEYS[i], md = median(P.map((o) => o[key])), gk = GK[key], now = me ? (key === "pay" && me.pay == null && F ? F.x.pay : me[key]) : null, gl = ed && gk ? F.goal[gk] : null;
+    const mine = !me ? "" : `<td class="me">${key === "pay" && me.pay == null && ed ? cell('data-vx="pay"', F.x.pay) : r[1](me)}</td>`;
+    const goal = !(ed && me) ? "" : `<td>${gk ? cell(`data-vg="${gk}"`, gl) : ""}</td><td>${gl == null || now == null ? "" : (now - gl >= 0 ? "+" : "−") + Math.abs(now - gl).toFixed(1) + "%p"}</td>`;
+    return `<tr><td class="l">${r[0]}${r[2] ? ` <small>${r[2]}</small>` : ""}</td>${mine}${goal}${P.map((o) => `<td>${r[1](o)}</td>`).join("")}<td>${md == null ? "—" : r[1]({[key]:md})}</td></tr>`; }).join("");
+  const mine = !(ed && me) ? "" : VX.filter(([k]) => k !== "pay").map(([k, l, u]) => `<tr><td class="l">${l} <small>${u}</small></td><td class="me">${cell(`data-vx="${k}"`, F.x[k])}</td><td></td><td></td>${P.map(() => "<td></td>").join("")}<td></td></tr>`).join("");
+  return `<table class="g vu"><thead>${head}</thead><tbody>
+    <tr class="sub"><td class="l">기준 분기</td>${me ? `<td class="me">${me.last ? qLabel(me.last) : esc(me.src)}</td>` : ""}${ed && me ? "<td></td><td></td>" : ""}${P.map((o) => `<td>${o.last ? qLabel(o.last) : esc(o.src)}</td>`).join("")}<td></td></tr>
+    ${rows}${mine}</tbody></table>`;
 }
 function pVu(){
-  const F = FOL(), C = cols(F), me = C.find((o) => o.me);
+  const F = FOL(), C = cols(F);
   return hd("밸류업 진단", esc(F.name), `<a class="pbtn" href="#/pro/sheet/EXEC">경영진 보고용</a><a class="pbtn" href="#/pro/sheet/IR">투자자 설명용</a>`)
-    + (C.length ? `<div class="card flat">${vuTable(C)}</div>` : `<div class="card"><span class="empty">비교 묶음이 비어 있다. <a href="#/pro/grid">비교 표</a>에서 회사를 담고, <a href="#/pro/me">내 회사</a>를 정한다.</span></div>`)
-    + `<div class="split"><div class="card"><h2>내가 넣는 값 ${me ? "· " + esc(me.name) : ""}</h2><div class="fg">${VX.map(([k, l, u]) => `<label>${l} (${u})<input type="number" step="any" data-vx="${k}" value="${F.x[k] == null ? "" : esc(F.x[k])}"></label>`).join("")}</div></div>
-      <div class="card"><h2>목표 대 지금</h2><table class="g"><thead><tr><th class="l">지표</th><th>목표 (%)</th><th>지금</th><th>차이</th></tr></thead><tbody>${VGOAL.map(([k, l, key]) => { const now = key ? (me ? me[key] : null) : F.x.pay, gl = F.goal[k];
-        return `<tr><td class="l">${l}</td><td><input type="number" step="any" data-vg="${k}" value="${gl == null ? "" : esc(gl)}" style="width:80px"></td><td>${p1(now)}</td><td>${gl == null || now == null ? "—" : (now - gl >= 0 ? "+" : "") + p1(now - gl, "%p")}</td></tr>`; }).join("")}</tbody></table></div></div>
-    <div class="card"><h2>계획서 여섯 목차</h2><div class="row">${VTOC.map((t, i) => `<label><input type="checkbox" data-toc="${i}"${F.toc[i] ? " checked" : ""}> ${t}</label>`).join("")}</div></div>`;
+    + (C.length ? `<div class="card flat">${vuTable(C, F)}</div>` : `<div class="card"><span class="empty">비교 묶음이 비어 있다. <a href="#/pro/grid">비교 표</a>에서 회사를 담고, <a href="#/pro/me">내 회사</a>를 정한다.</span></div>`)
+    + eyeCard(F) + `<div class="duo">${bridges(F)}</div>` + tsCard(F)
+    + `<div class="card"><div class="row"><h2>계획서 여섯 목차</h2>${VTOC.map((t, i) => `<label><input type="checkbox" data-toc="${i}"${F.toc[i] ? " checked" : ""}> ${t}</label>`).join("")}</div></div>`;
 }
+/* 진단 보강: 시계열, 차이 다리, 투자자 눈높이 점검 */
+function finSeries(t){   // 분기마다 최근 4분기 기준 비율
+  const q = QQ(t) || [], f = new Map((FD.co[t] || []).map((r) => [r[0], r])), out = [];
+  for(let i = 3; i < q.length; i++){ const a = q.slice(i - 3, i + 1), k = q[i][0], fr = f.get(k), fp = f.get((+k.slice(0, 4) - 1) + k.slice(4));
+    const g = (r, c) => r && r[fcol(c)] != null ? r[fcol(c)] : null, av = (c) => { const x = g(fr, c), y = g(fp, c); return x == null ? null : y == null ? x : (x + y) / 2; };
+    const rev = sum4(a, 1), op = sum4(a, 2), ni = sum4(a, 3), p = (v) => v == null ? null : v * 100;
+    out.push({k, roe:p(div(ni, av("eq"))), opm:p(div(op, rev)), npm:p(div(ni, rev)), at:div(rev, av("assets"))}); }
+  return out;
+}
+const TSM = {roe:["ROE", "%"], opm:["영업이익률", "%"], npm:["순이익률", "%"], at:["자산 회전", "배"]};
+let TSK = "roe", QOPEN = null;
+function lineChart(lines, keys, unit){   // lines = [{name, cls, m:Map(k→v)}]
+  const W = 860, H = 240, L = 46, R = 130, T = 12, B = 26, vals = lines.flatMap((l) => keys.map((k) => l.m.get(k))).filter((v) => v != null && isFinite(v));
+  if(vals.length < 2) return `<span class="empty">그릴 숫자가 모자란다.</span>`;
+  let lo = Math.min(0, ...vals), hi = Math.max(...vals); if(hi === lo) hi = lo + 1; const pad = (hi - lo) * .08; hi += pad; if(lo < 0) lo -= pad;
+  const x = (i) => L + (W - L - R) * (keys.length === 1 ? .5 : i / (keys.length - 1)), y = (v) => T + (H - T - B) * (1 - (v - lo) / (hi - lo)), fmt = (v) => unit === "%" ? v.toFixed(0) + "%" : v.toFixed(2);
+  const ticks = [0, 1, 2, 3, 4].map((i) => lo + (hi - lo) * i / 4);
+  const yrs = keys.map((k, i) => [k, i]).filter(([k]) => k.endsWith("Q1"));
+  return `<svg class="lc" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(lines.map((l) => l.name).join(", "))} 추이">${ticks.map((v) => `<line x1="${L}" x2="${W - R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" class="${Math.abs(v) < 1e-9 ? "z" : "gr"}"/><text x="${L - 6}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end">${fmt(v)}</text>`).join("")}
+    ${yrs.map(([k, i]) => `<text x="${x(i).toFixed(1)}" y="${H - 8}" text-anchor="middle">${k.slice(0, 4)}</text>`).join("")}
+    ${lines.map((l) => { let d = "", pen = false, last = null; keys.forEach((k, i) => { const v = l.m.get(k); if(v == null || !isFinite(v)){ pen = false; return; } d += (pen ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1); pen = true; last = [i, v]; });
+      return d ? `<path d="${d}" class="${l.cls}"/>` + (last ? `<text x="${(x(last[0]) + 6).toFixed(1)}" y="${(y(last[1]) + 4).toFixed(1)}" class="${l.cls}t">${esc(l.name)} ${unit === "%" ? p1(last[1]) : x2(last[1])}</text>` : "") : ""; }).join("")}</svg>`;
+}
+function tsCard(F){
+  const me = F.me && F.me.t, peers = F.peers.filter((t) => t !== me), S = new Map([me, ...peers].filter(Boolean).map((t) => [t, new Map(finSeries(t).map((r) => [r.k, r[TSK]]))]));
+  if(!S.size) return "";
+  const keys = [...new Set([...S.values()].flatMap((m) => [...m.keys()]))].sort().slice(-40);
+  const med = new Map(keys.map((k) => [k, median(peers.map((t) => S.get(t).get(k)))]));
+  while(keys.length && med.get(keys[0]) == null && !(me && S.get(me).get(keys[0]) != null)) keys.shift();
+  const lines = (peers.length ? [{name:"비교 묶음 중앙값", cls:"md", m:med}] : []).concat(me ? [{name:nameOf(me), cls:"me", m:S.get(me)}] : []);
+  return `<div class="card"><div class="row"><h2 style="flex:1">흐름 <span style="font-weight:400; color:var(--muted)">분기마다 최근 4분기 기준 · 계산값</span></h2><div class="seg2">${Object.entries(TSM).map(([k, v]) => `<button type="button" data-tsk="${k}" class="${TSK === k ? "on" : ""}">${v[0]}</button>`).join("")}</div></div>${lineChart(lines, keys, TSM[TSK][1])}</div>`;
+}
+function bridge(title, from, to, parts, note){   // parts = [[이름, 값(%p)]]
+  if(from[1] == null || to[1] == null) return "";
+  const rest = to[1] - from[1] - parts.reduce((a, p) => a + (p[1] || 0), 0), all = parts.filter((p) => p[1] != null).concat(Math.abs(rest) >= .05 ? [["나머지", rest]] : []);
+  let cum = from[1]; const steps = [[from[0], 0, from[1], "e"]]; for(const [n, v] of all){ steps.push([n, cum, cum + v, v >= 0 ? "u" : "d"]); cum += v; } steps.push([to[0], 0, to[1], "e"]);
+  const lo = Math.min(0, ...steps.flatMap((s) => [s[1], s[2]])), hi = Math.max(...steps.flatMap((s) => [s[1], s[2]])), W = 560, RH = 30, L = 132, R = 70, X = (v) => L + (W - L - R) * (v - lo) / ((hi - lo) || 1);
+  return `<div class="card"><h2>${esc(title)} <span style="font-weight:400; color:var(--muted)">${esc(note)}</span></h2><svg class="br" viewBox="0 0 ${W} ${steps.length * RH + 6}" role="img" aria-label="${esc(title)}">${steps.map((s, i) => { const a = X(Math.min(s[1], s[2])), b = X(Math.max(s[1], s[2])), yy = i * RH + 6;
+    return `<text x="${L - 10}" y="${yy + 15}" text-anchor="end">${esc(s[0])}</text><rect x="${a.toFixed(1)}" y="${yy}" width="${Math.max(1.5, b - a).toFixed(1)}" height="20" class="${s[3]}"/><text x="${(b + 6).toFixed(1)}" y="${yy + 15}" class="v">${s[3] === "e" ? p1(s[2]) : (s[2] - s[1] >= 0 ? "+" : "−") + Math.abs(s[2] - s[1]).toFixed(1) + "%p"}</text>`; }).join("")}</svg></div>`;
+}
+function bridges(F){
+  const C = cols(F), me = C.find((o) => o.me), P = C.filter((o) => !o.me); let out = "";
+  if(me && P.length >= 2 && me.opm != null){ const m = (k) => median(P.map((o) => o[k])), d = (k) => me[k] != null && m(k) != null ? -(me[k] - m(k)) : null;
+    out += bridge("영업이익률 차이 · 비교 묶음 중앙값 대비", ["비교 묶음 중앙값", m("opm")], [me.name, me.opm], [["원가율 차이", d("cogsR")], ["판관비율 차이", d("sgaR")]], "최근 4분기 · 계산값"); }
+  if(me && me.t){ const c = callFacts(me.t); if(c && c.opmY != null) out += bridge("영업이익률 변화 · 1년 전 같은 분기 대비", [qLabel(c.yk), c.opmY], [qLabel(c.k), c.opm], [["원가율 변화", c.cogsR != null && c.cogsRY != null ? -(c.cogsR - c.cogsRY) : null], ["판관비율 변화", c.sgaR != null && c.sgaRY != null ? -(c.sgaR - c.sgaRY) : null]], "분기 · 계산값"); }
+  return out;
+}
+function eyeChecks(F){
+  const C = cols(F), me = C.find((o) => o.me), P = C.filter((o) => !o.me), x = F.x, g = F.goal, out = [], add = (st, t, why) => out.push([st, t, why]);
+  if(!me) return out;
+  if(x.coe == null) add("빔", "자본비용이 비어 있다", "ROE가 충분한지는 자본비용과 견줘야 알 수 있다. 위 '내가 넣는 값'에 넣는다");
+  else add(me.roe != null && me.roe >= x.coe ? "넘음" : "못 미침", `ROE ${p1(me.roe)} 대 자본비용 ${p1(x.coe)}`, "최근 4분기 ROE(계산값)와 내가 넣은 자본비용. 자본비용은 계산 방법 하나만 쓰지 말고 투자자가 보는 수준과 견준다");
+  if(g.roe == null) add("빔", "ROE 목표가 비어 있다", "공시 기업 가운데 자본효율 목표를 낸 곳은 대부분 ROE를 썼다");
+  else { if(x.coe != null) add(g.roe > x.coe ? "넘음" : "못 미침", `ROE 목표 ${p1(g.roe)} 대 자본비용 ${p1(x.coe)}`, "목표는 자본비용을 넘어야 한다");
+    if(me.roe != null && g.roe <= me.roe) add("확인", `ROE 목표 ${p1(g.roe)}가 지금 ${p1(me.roe)}보다 높지 않다`, "지금 수준을 지키는 목표인지, 숫자를 다시 볼지 정한다"); }
+  if(g.roe == null && g.pay == null && (g.opm != null || g.g != null)) add("확인", "목표가 손익 지표뿐이다", "매출 · 영업이익 목표만 있고 자본효율이나 주주환원 목표가 없다");
+  if(Object.keys(g).length && !F.goalY) add("빔", "목표 연도가 비어 있다", "공시 기업의 목표 기간은 2028년까지가 절반을 조금 넘는다");
+  if(me.t){ const s = finSeries(me.t).slice(-20).map((r) => r.roe).filter((v) => v != null); if(s.length >= 8){ const av = s.reduce((a, v) => a + v, 0) / s.length; add("참고", `지금 ROE ${p1(me.roe)} · 지난 ${Math.round(s.length / 4)}년 평균 ${p1(av)}`, "한 해 숫자가 아니라 흐름에서 지금 위치를 적는다 (계산값)"); } }
+  if(P.length >= 2 && me.roe != null){ const m = (k) => median(P.map((o) => o[k])), mr = m("roe"); if(mr != null){ const dif = [["순이익률", me.npm, m("npm"), "%"], ["자산 회전", me.at, m("at"), "배"], ["레버리지", me.lev, m("lev"), "배"]].filter((r) => r[1] != null && r[2]).map((r) => [...r, Math.abs(r[1] / r[2] - 1)]).sort((a, b) => b[4] - a[4])[0];
+    add("참고", `ROE ${p1(me.roe)} · 비교 묶음 중앙값 ${p1(mr)}`, dif ? `가장 크게 벌어진 곳은 ${dif[0]} (${dif[3] === "%" ? p1(dif[1]) : x2(dif[1])} 대 ${dif[3] === "%" ? p1(dif[2]) : x2(dif[2])}) · 계산값` : "계산값"); } }
+  return out;
+}
+function eyeCard(F){
+  const E = eyeChecks(F); if(!E.length) return "";
+  return `<div class="card flat"><table class="g eye"><thead><tr><th class="l">투자자 눈높이 점검</th><th class="l">근거</th><th>결과</th></tr></thead><tbody>${E.map(([st, t, why]) => `<tr><td class="l">${esc(t)}</td><td class="l w">${esc(why.split(". ")[0])}</td><td class="${st === "넘음" || st === "참고" ? "" : "ck"}">${st === "빔" ? "비어 있음" : st === "참고" ? "" : st}</td></tr>`).join("")}
+    <tr><td class="l">공시 기업 평균 목표 ROE 12.0% · 목표 PBR 1.1배</td><td class="l w">기업가치 제고 계획 완결 공시 187곳 · 한국거래소 2026 백서</td><td></td></tr></tbody></table></div>`;
+}
+/* 실적 발표 준비 보강: 등급, 답할 사람, 준비 일정, 되짚기 */
+const QTIER = {cfo:1, debt:1, std1:1, std2:1, ni:1}, QOWN = {1:"대표 · 재무 책임자", 2:"사업부 책임자", 3:"IR 담당자"};
+const CALLPLAN = [[-10, "대본 초안 검토"], [-7, "첫 연습"], [-4, "질의응답 연습 (어려운 질문 포함)"], [-2, "대본 확정"], [0, "실적 발표"], [2, "실제로 나온 질문 적기"]];
 /* 내보내기 틀: 경영진 보고용 / 투자자 설명용 */
 function pSheet(kind){
   const F = FOL(), ir = kind === "IR"; let C = cols(F); const cut = [];
@@ -1697,6 +1855,7 @@ function pSheet(kind){
     <h1>${ir ? "현황진단 (투자자 설명용)" : "현황진단 (경영진 보고용)"}</h1><div class="meta">${esc(F.name)} · ${iso(today0())} · 금액 단위 없음(비율) · 최근 4분기 기준</div>
     ${ir ? "" : `<textarea id="concl" class="np2" maxlength="300" rows="2" placeholder="결론 한 줄">${esc(F.concl)}</textarea>`}
     ${C.length ? vuTable(C) : `<span class="empty">비교 묶음이 비어 있다.</span>`}
+    ${ir ? "" : bridges(F)}
     ${ir ? "" : `<h2>내가 넣은 값과 목표</h2><table class="g"><tbody>${VX.map(([k, l, u]) => `<tr><td class="l">${l}</td><td>${F.x[k] == null ? "—" : esc(F.x[k]) + u}</td><td class="l">내가 넣은 값</td></tr>`).join("")}${VGOAL.map(([k, l, key]) => { const now = key ? (me ? me[key] : null) : F.x.pay; return `<tr><td class="l">${l} 목표</td><td>${F.goal[k] == null ? "—" : p1(F.goal[k])}</td><td class="l">지금 ${p1(now)}</td></tr>`; }).join("")}</tbody></table><h2>대응</h2><div class="blank"></div>`}
     <h2>출처</h2><div class="srcs">${C.map((o) => `<div>${esc(o.name)}: ${o.hand ? "내가 넣은 값" : (isKr(o.t) ? "금융감독원 전자공시 (DART)" : "SEC EDGAR") + " 공시값, " + (o.last ? qLabel(o.last) + "까지" : "")}</div>`).join("")}<div>비율은 모두 공시값으로 계산한 값이다. 실적 숫자 받은 날 ${esc((Q.asof || "").slice(0, 10))}.</div></div></div>`;
 }
@@ -1757,6 +1916,9 @@ document.querySelector(".proapp").addEventListener("click", (e) => {
   let b;
   if((b = T("[data-mode]"))){ WS.mode = b.dataset.mode; F.mode = WS.mode; wsSave(); if(location.hash !== "#/pro") location.hash = "#/pro"; else wsRefresh(); drawBar(); drawNav(); return; }
   if(T("#sugo")){ if(SETUP.t){ F.me = {t:SETUP.t}; GRID = (SETUP.on || []).filter(isCo).slice(0, 6); F.peers = GRID.slice(); for(const t of F.peers){ const q = QQ(t); if(q) F.seen[t] = q[q.length - 1][0]; } SETUP = {t:"", on:null}; re(); } return; }
+  if((b = T("summary[data-qo]"))){ QOPEN = QOPEN === b.dataset.qo ? null : b.dataset.qo; return; }
+  if((b = T("[data-tsk]"))){ TSK = b.dataset.tsk; renderPro(route()); return; }
+  if(T("#cplan")){ const d0 = $("cpd").value, m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d0); if(m && F.cals.length < 12){ let c = F.cals.find((x) => x.name === "실적 발표 준비"); if(!c){ c = {id:uid("C"), name:"실적 발표 준비", on:1, col:F.cals.length, src:"발표일 기준 준비 순서", ev:[]}; F.cals.push(c); } c.on = 1; for(const [n, title] of CALLPLAN){ const dt = iso(new Date(+m[1], +m[2] - 1, +m[3] + n)); if(!c.ev.some((e) => e.d === dt && e.title === title)) c.ev.push({id:uid("E"), d:dt, title, done:0}); } re(); } return; }
   if((b = T("[data-psec]"))){ PCO.sec = b.dataset.psec; renderPro(route()); return; }
   if((b = T("[data-pyr]"))){ PCO.yr = b.dataset.pyr === "1"; renderPro(route()); return; }
   if((b = T("[data-pqr]"))){ PQR = +b.dataset.pqr; renderPro(route()); return; }
@@ -1792,7 +1954,9 @@ document.querySelector(".proapp").addEventListener("click", (e) => {
   if((b = T("[data-pdel]"))){ const id = b.dataset.pdel; if(route().k === "qt"){ const card = b.closest(".card"), q = F.qs.find((x) => card && card.querySelector(`[data-qdone="${x.id}"]`)); if(q) q.pins = q.pins.filter((x) => x !== id); } else { F.pins = F.pins.filter((p) => p.id !== id); for(const q of F.qs) q.pins = q.pins.filter((x) => x !== id); } re(); return; }
   if(T("#meset")){ const t = pickCo($("met").value); if(t){ F.me = {t}; re(); } return; }
   if(T("#meclr")){ F.me = null; re(); return; }
-  if(T("#mesave")){ const v = {}; document.querySelectorAll("[data-mev]").forEach((i) => { v[i.dataset.mev] = i.value === "" || !isFinite(+i.value) ? null : +i.value; }); F.me = {name:$("men").value.trim().slice(0, 40) || "내 회사", v}; re(); return; }
+  if(T("#mxfill") && MEX && !MEX.err){ mxSnap(); const S = MEX.shape, R = MEX.sheets[MEX.si].rows, put = (k, i, j) => { const v = i < 0 || j < 0 ? null : mxNum(R[i][j]); if(v != null) MEX.fill[k] = Math.round(v * S.unit / 1e7) / 10; };
+    for(const [s, , k] of MXS) put(k, S.pick[s], S.cur); put("rev4p", S.pick.rev, S.prev); renderPro(route()); return; }
+  if(T("#mesave")){ const v = {}; document.querySelectorAll("[data-mev]").forEach((i) => { v[i.dataset.mev] = i.value === "" || !isFinite(+i.value) ? null : +i.value; }); F.me = {name:$("men").value.trim().slice(0, 40) || "내 회사", v}; MEX = null; re(); return; }
   if(T("#fadd")){ const f = newFolder($("fnew").value.trim(), $("fmode").value); WS.folders.push(f); setFolder(f.id); wsRefresh(); return; }
   if((b = T("[data-fopen]"))){ setFolder(b.dataset.fopen); drawBar(); drawNav(); location.hash = "#/pro"; return; }
   if((b = T("[data-fdel]"))){ const f = WS.folders.find((x) => x.id === b.dataset.fdel); if(f && WS.folders.length > 1 && confirm(`'${f.name}' 폴더를 지운다. 담아 둔 자료와 달력도 같이 지워진다.`)){ WS.folders = WS.folders.filter((x) => x !== f); if(WS.cur === f.id) setFolder(WS.folders[0].id); wsSave(); wsRefresh(); } return; }
@@ -1808,6 +1972,16 @@ document.querySelector(".proapp").addEventListener("change", (e) => {
   if(d.qdone){ const q = F.qs.find((x) => x.id === d.qdone); if(q){ q.done = el.checked ? 1 : 0; re(); } return; }
   if(d.qhyp){ const q = F.qs.find((x) => x.id === d.qhyp); if(q){ q.hyp = el.value.slice(0, 300); wsSave(); } return; }
   if(d.qsel){ const q = F.qs.find((x) => x.id === d.qsel); if(q && el.value && !q.pins.includes(el.value)){ q.pins.push(el.value); re(); } return; }
+  if(d.txt){ TXT_T = el.value; renderPro(route()); return; }
+  if(el.id === "mefile"){ if(el.files && el.files[0]) mxLoad(el.files[0]); return; }
+  if(d.mx && MEX && !MEX.err){ mxSnap(); const v = +el.value; if(d.mx === "si"){ MEX.si = v; MEX.shape = mxShape(MEX.sheets[v]); } else MEX.shape[d.mx] = v; renderPro(route()); return; }
+  if(d.mxs && MEX && !MEX.err){ mxSnap(); MEX.shape.pick[d.mxs] = +el.value; renderPro(route()); return; }
+  if(d.qrate){ F.qr = F.qr || {}; if(+el.value) F.qr[d.qrate] = +el.value; else delete F.qr[d.qrate]; wsSave(); return; }
+  if(d.goaly){ const v = +el.value; F.goalY = v >= 2026 && v <= 2040 ? v : 0; re(); return; }
+  if(d.qtier){ F.qt = F.qt || {}; F.qt[d.qtier] = +el.value; re(); return; }
+  if(d.qown){ F.qo = F.qo || {}; F.qo[d.qown] = el.value.slice(0, 30); wsSave(); return; }
+  if(d.qhit){ F.qh = F.qh || {}; if(el.checked) F.qh[d.qhit] = 1; else delete F.qh[d.qhit]; re(); return; }
+  if(el.id === "qreal"){ F.qreal = el.value.slice(0, 2000); wsSave(); return; }
   if(d.vx){ if(el.value === "" || !isFinite(+el.value)) delete F.x[d.vx]; else F.x[d.vx] = +el.value; re(); return; }
   if(d.vg){ if(el.value === "" || !isFinite(+el.value)) delete F.goal[d.vg]; else F.goal[d.vg] = +el.value; re(); return; }
   if(d.toc){ if(el.checked) F.toc[d.toc] = 1; else delete F.toc[d.toc]; wsSave(); return; }
@@ -1851,7 +2025,10 @@ function callQuestions(F, c){
   if(P.length >= 2){ const mo = median(P.map((o) => o.opm)), mg = median(P.map((o) => o.g));
     if(mo != null && me.opm != null && me.opm - mo <= -3) add("popm", (mo - me.opm) * 2, `경쟁사보다 영업이익률이 낮습니다. 구조적인 차이입니까, 좁힐 계획이 있습니까?`, `최근 4분기 ${nm} ${p1(me.opm)} · 비교 묶음 중앙값 ${p1(mo)} · 계산값`);
     if(mg != null && me.g != null && me.g - mg <= -10) add("pg", (mg - me.g) * 0.8, `경쟁사보다 매출 성장이 느립니다. 수주나 증설에서 차이가 있습니까?`, `최근 4분기 ${nm} ${sg(me.g)} · 비교 묶음 중앙값 ${sg(mg)} · 계산값`); }
+  const E = FD.callq && FD.callq[c.t]; let eng = false;
+  if(E && E.k === c.k){ const pk = out.filter((x) => x.key === "popm" || x.key === "pg"); out.length = 0; out.push(...pk, ...E.q.map(([key, tier, w, q, why, pack]) => ({key, tier, w, q, why, pack}))); eng = true; }
   out.sort((a, b) => b.w - a.w);
+  if(eng) return out.concat([{key:"std1", w:0, q:"다음 분기와 올해 전체 전망은 어떻습니까?", why:"늘 나오는 질문 · 숫자 근거 없음"}], out.some((x) => x.key === "div") ? [] : [{key:"std2", w:0, q:"배당과 자사주 등 주주환원 계획은 어떻습니까?", why:"늘 나오는 질문 · 숫자 근거 없음"}]);
   return out.concat([{key:"std1", w:0, q:"다음 분기와 올해 전체 전망은 어떻습니까?", why:"늘 나오는 질문 · 숫자 근거 없음"}, {key:"std2", w:0, q:"배당과 자사주 등 주주환원 계획은 어떻습니까?", why:"늘 나오는 질문 · 숫자 근거 없음"}]);
 }
 function callScript(F, c){
@@ -1869,10 +2046,18 @@ function callScript(F, c){
 function pCall(){
   const F = FOL(), t = F.me && F.me.t, c = t ? callFacts(t) : null;
   if(!c) return hd("실적 발표 준비", esc(F.name)) + `<div class="card"><span class="empty">${t ? "분기 실적이 다섯 분기 넘게 있어야 한다." : `<a href="#/pro/me">내 회사</a>를 노몬에 있는 회사로 정하면 대본 뼈대와 예상 질문이 나온다.`}</span></div>`;
-  const S = callScript(F, c), QS = callQuestions(F, c); F.qa = F.qa || {};
+  const S = callScript(F, c), QS = callQuestions(F, c), qt = F.qt || {}, qo = F.qo || {}, qh = F.qh || {}, qa = F.qa || {}, who = {인사:"대표", "사업별 설명":"대표", 전망:"대표", 마무리:"대표"};
+  const qr = F.qr || {}, tier = (x) => qt[x.key] || x.tier || QTIER[x.key] || 2, hit = QS.filter((x) => qh[x.key]).length, nreal = (F.qreal || "").split("\n").filter((s) => s.trim()).length;
+  const plan = F.cals.find((x) => x.name === "실적 발표 준비"), d0 = plan && (plan.ev.find((e) => e.title === "실적 발표") || {}).d;
   return hd("실적 발표 준비", esc(nameOf(t)) + " · " + qLabel(c.k) + " · " + (isKr(t) ? "공시값 (DART)" : "공시값 (SEC)") + "과 계산값", `<button type="button" class="pbtn" id="cscopy">대본 복사</button><button type="button" class="pbtn" id="cqdl">질문 목록 받기</button>`)
-    + `<div class="split"><div class="card"><h2>대본 뼈대</h2><div class="scr" id="scr">${S.map((l) => { const m = /^\[([^\]]+)\]\s*(.*)$/.exec(l); return `<div><span>${esc(m[1])}</span><p>${esc(m[2]).replace(/\[([^\]]+)\]/g, "<i>$1</i>")}</p></div>`; }).join("")}</div></div>
-      <div class="card"><h2>예상 질문 ${QS.length}개</h2><div class="qs">${QS.map((x, i) => `<div><b>${i + 1}. ${esc(x.q)}</b><small>${esc(x.why)}</small><textarea data-qa="${esc(x.key)}" rows="2" maxlength="600" placeholder="답변 메모">${esc(F.qa[x.key] || "")}</textarea></div>`).join("")}</div></div></div>`;
+    + `<div class="card"><div class="row"><h2>준비 일정</h2><span class="note" style="flex:1">${d0 ? "발표일 " + esc(d0) + " · " + dLabel(dayDiff(d0)) : ""}</span><label>발표일 <input type="date" id="cpd" value="${esc(d0 || iso(today0()))}"></label><button type="button" class="pbtn" id="cplan">달력에 넣기</button></div>
+      ${plan ? `<div class="plan">${plan.ev.slice().sort((a, b) => a.d < b.d ? -1 : 1).map((e) => `<div class="${dayDiff(e.d) < 0 ? "past" : ""}"><time>${esc(e.d.slice(5))}</time><span>${esc(e.title)}</span></div>`).join("")}</div>` : ""}</div>
+    <div class="split"><div class="card"><h2>대본 뼈대</h2><div class="scr" id="scr">${S.map((l) => { const m = /^\[([^\]]+)\]\s*(.*)$/.exec(l); return `<div><span>${esc(m[1])}<small>${who[m[1]] || "재무 책임자"}</small></span><p>${esc(m[2]).replace(/\[([^\]]+)\]/g, "<i>$1</i>")}</p></div>`; }).join("")}</div></div>
+      <div class="card"><h2>예상 질문 ${QS.length}개</h2><div class="ql">${QS.map((x, i) => { const tr = tier(x), len = (qa[x.key] || "").length;
+        return `<details${QOPEN === x.key ? " open" : ""}><summary data-qo="${esc(x.key)}"><i>${tr}등급</i><b>${esc(x.q)}</b><em>${len ? len + "자" : ""}${qh[x.key] ? " · 나옴" : ""}</em></summary><div class="qd"><small>${esc(x.why)}</small><div class="row"><select data-qtier="${esc(x.key)}" aria-label="등급">${[[1, "1등급 · 주가에 영향"], [2, "2등급 · 운영 숫자"], [3, "3등급 · 행정"]].map(([n, l]) => `<option value="${n}"${tr === n ? " selected" : ""}>${l}</option>`).join("")}</select><input type="text" data-qown="${esc(x.key)}" maxlength="30" value="${esc(qo[x.key] || QOWN[tr])}" aria-label="답할 사람" style="flex:1"><label><input type="checkbox" data-qhit="${esc(x.key)}"${qh[x.key] ? " checked" : ""}> 실제로 나왔다</label><select data-qrate="${esc(x.key)}" aria-label="질문 평가">${["질문 평가", "좋은 질문", "뻔한 질문", "틀린 질문"].map((l, n) => `<option value="${n}"${(qr[x.key] || 0) === n ? " selected" : ""}>${l}</option>`).join("")}</select></div>
+          <textarea data-qa="${esc(x.key)}" rows="3" maxlength="600" placeholder="답변">${esc(qa[x.key] || "")}</textarea></div></details>`; }).join("")}</div></div></div>
+    ${txtCard(F)}
+    <div class="card"><div class="row"><h2 style="flex:1">발표 뒤 되짚기</h2><span class="note">예상한 ${QS.length}개 가운데 ${hit}개가 나왔다${nreal ? " · 예상 못 한 질문 " + nreal + "개" : ""}</span></div><textarea id="qreal" rows="4" maxlength="2000" placeholder="예상하지 못했는데 실제로 나온 질문을 한 줄에 하나씩">${esc(F.qreal || "")}</textarea></div>`;
 }
 document.querySelector(".proapp").addEventListener("click", (e) => {
   const F = FOL(), t = F.me && F.me.t, c = t ? callFacts(t) : null; if(!c) return;
