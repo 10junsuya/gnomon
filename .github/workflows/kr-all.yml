@@ -12,7 +12,7 @@ on:
         description: "예전 입력이라 지금은 쓰지 않아요 (전체 상장사만 받아요)"
         default: "all"
   schedule:
-    - cron: "43 21 * * 6"  # 매주 일요일 한국 06:43
+    - cron: "43 21 * * *"  # 매일 한국 06:43 (밤 사이 자세한 항목이 끝난 뒤)
 
 permissions:
   contents: write

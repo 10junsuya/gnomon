@@ -5,7 +5,7 @@ name: 분기 실적 받아오기 (한국 · OpenDART)
 on:
   workflow_dispatch:
   schedule:
-    - cron: "17 21 * * 6"  # 매주 일요일 한국 06:17
+    - cron: "17 21 * * *"  # 매일 한국 06:17 (새로 넣은 회사도 다음 날 아침 채워져요)
 
 permissions:
   contents: write
