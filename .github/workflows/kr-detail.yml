@@ -42,10 +42,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           [ -d data/kr ] || exit 0
-          rm -rf /tmp/kr && cp -r data/kr /tmp/kr
+          rm -rf /tmp/kr && mkdir -p /tmp/kr && cp -f data/kr/detail-*.json data/kr/accounts.json /tmp/kr/ 2>/dev/null || true
           for i in 1 2 3 4; do
             git fetch -q origin main && git reset -q --hard origin/main
-            rm -rf data/kr && cp -r /tmp/kr data/kr
+            mkdir -p data/kr && rm -f data/kr/detail*.json && cp -f /tmp/kr/* data/kr/
             git add -A data/kr
             git diff --cached --quiet && exit 0
             git commit -q -m "한국 자세한 항목 업데이트"
