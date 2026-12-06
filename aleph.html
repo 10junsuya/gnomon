@@ -336,12 +336,21 @@ footer{margin-top:auto; border-top:1px solid var(--line); padding:14px 40px; fon
 .kl{display:flex; flex-direction:column} .kl>div{display:flex; gap:10px; align-items:center; padding:7px 0; border-bottom:1px solid var(--line2)} .kl>div>span{color:var(--muted); font-size:12px; margin-left:auto; white-space:nowrap} .kl>div>.t{color:var(--ink); font-size:13px; margin-left:0; flex:1; white-space:normal} .kl small{color:var(--soft); font-size:11.5px; padding:2px 0 6px}
 .kl.ev time{flex:0 0 86px; color:var(--muted)} .kl.ev b{flex:0 0 62px; font-weight:600}
 .kl a,.pin a{color:var(--link); text-decoration:none; font-weight:600}
-.calh{display:flex; gap:6px; align-items:center} .calh b{font-size:15px; min-width:110px; text-align:center}
-.calg{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); border-top:1px solid var(--ink); border-left:1px solid var(--line2)}
-.calg>i{font-style:normal; font-size:12px; color:var(--muted); padding:5px 6px; background:var(--th); border-right:1px solid var(--line2); border-bottom:1px solid var(--line)}
-.calg>div{min-height:78px; padding:4px 5px; border-right:1px solid var(--line2); border-bottom:1px solid var(--line2); display:flex; flex-direction:column; gap:2px; min-width:0}
-.calg>div.x{background:#FAFAFA} .calg>div b{font-weight:500; font-size:12px; color:var(--tx2)} .calg>div.td b{background:var(--ink); color:#fff; border-radius:9px; padding:0 6px; align-self:flex-start}
-.calg span{font-size:11.5px; line-height:1.35; background:var(--line2); border-left:2px solid var(--ink); padding:1px 4px; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical} .calg span.dn{opacity:.5}
+.calhd{align-items:center !important} .calhd h1{min-width:150px}
+.calbar{display:flex; gap:6px; flex-wrap:wrap}
+.cc{display:inline-flex; align-items:center; gap:7px; border:1px solid var(--btn); background:#fff; border-radius:14px; padding:4px 12px 4px 9px; font:inherit; font-size:13px; cursor:pointer; color:var(--ink)}
+.cc i,.dot{width:10px; height:10px; border-radius:50%; flex:0 0 10px; display:inline-block} .kl .dot{margin-right:6px}
+.cc.off{color:var(--soft); background:#F7F8F9} .cc.off i{background:transparent !important; box-shadow:inset 0 0 0 1.5px var(--btn)}
+.cc.add{border-style:dashed; color:var(--tx2); padding-left:12px}
+.caled{display:flex; gap:8px; align-items:center; flex-wrap:wrap; background:#fff; border:1px solid var(--ink); border-radius:3px; padding:10px 12px} .caled b{min-width:74px} .caled input[type=text]{flex:1 1 220px} .caled .xb{margin-left:auto}
+.calg{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); border-left:1px solid var(--line2)}
+.calg>i{font-style:normal; font-size:12px; color:var(--muted); padding:6px 8px; background:var(--th); border-right:1px solid var(--line2); border-bottom:1px solid var(--line)}
+.calg>div{min-height:96px; padding:5px 6px; border-right:1px solid var(--line2); border-bottom:1px solid var(--line2); display:flex; flex-direction:column; gap:3px; min-width:0; cursor:pointer}
+.calg>div:hover{background:#FAFAFB} .calg>div.sel{box-shadow:inset 0 0 0 2px var(--ink)}
+.calg>div.x{background:#FAFAFA; cursor:default} .calg>div b{font-weight:500; font-size:12px; color:var(--tx2); align-self:flex-start; padding:0 6px; margin-left:-4px} .calg>div.td b{background:var(--ink); color:#fff; border-radius:10px}
+.calg span{font-size:11.5px; line-height:1.4; background:#F1F2F4; border-left:3px solid var(--ink); border-radius:2px; padding:1px 5px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis} .calg span:hover{background:#E6E8EB} .calg span.dn{opacity:.5; text-decoration:line-through}
+.calg em{font-style:normal; font-size:11px; color:var(--muted)}
+.kl.ev>div[data-ev]{cursor:pointer} .kl.ev>div[data-ev]:hover{background:#FAFAFB} .kl input[type=text]{flex:1}
 .bd{display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:10px} .bd.s{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
 .pin{position:relative; background:#fff; border:1px solid var(--line); border-radius:3px; padding:12px 14px; display:flex; flex-direction:column; gap:4px; min-width:0}
 .pin .xb{position:absolute; top:6px; right:4px} .pin a{font-size:14px; padding-right:18px} .pin small{color:var(--muted); font-size:11.5px} .pin p{margin:0 14px 0 0; white-space:pre-wrap; line-height:1.55}
@@ -2205,7 +2214,7 @@ function cleanFolder(f){   // 가져온 파일이나 저장된 값에서 아는 
   if(/^F[0-9A-Z]+$/.test(f.id || "")) o.id = f.id;
   o.peers = (Array.isArray(f.peers) ? f.peers : []).filter(isCo).slice(0, 6);
   o.pins = (Array.isArray(f.pins) ? f.pins : []).slice(0, 200).map((p) => ({id:/^P[0-9A-Z]+$/.test(p.id || "") ? p.id : uid("P"), type:["co","q","y","note"].includes(p.type) ? p.type : "note", t:isCo(p.t) ? p.t : "", per:/^\d{4}(Q[1-4])?$/.test(p.per || "") ? p.per : "", text:str(p.text, 600), at:/^\d{4}-\d{2}-\d{2}$/.test(p.at || "") ? p.at : "", v:p.v && typeof p.v === "object" ? {rev:+p.v.rev || null, op:p.v.op == null ? null : +p.v.op, ni:p.v.ni == null ? null : +p.v.ni, cur:str(p.v.cur, 4)} : null})).filter((p) => p.type === "note" ? p.text : p.t);
-  o.cals = (Array.isArray(f.cals) ? f.cals : []).slice(0, 12).map((c) => ({id:/^C[0-9A-Z]+$/.test(c.id || "") ? c.id : uid("C"), name:str(c.name, 30) || "달력", on:c.on === 0 ? 0 : 1, src:str(c.src, 120), ev:(Array.isArray(c.ev) ? c.ev : []).slice(0, 400).filter((e) => /^\d{4}-\d{2}-\d{2}$/.test(e.d || "")).map((e) => ({id:/^E[0-9A-Z]+$/.test(e.id || "") ? e.id : uid("E"), d:e.d, title:str(e.title, 80), done:e.done ? 1 : 0}))}));
+  o.cals = (Array.isArray(f.cals) ? f.cals : []).slice(0, 12).map((c) => ({id:/^C[0-9A-Z]+$/.test(c.id || "") ? c.id : uid("C"), name:str(c.name, 30) || "달력", on:c.on === 0 ? 0 : 1, col:Number.isInteger(c.col) && c.col >= 0 && c.col < 64 ? c.col : undefined, src:str(c.src, 120), ev:(Array.isArray(c.ev) ? c.ev : []).slice(0, 400).filter((e) => /^\d{4}-\d{2}-\d{2}$/.test(e.d || "")).map((e) => ({id:/^E[0-9A-Z]+$/.test(e.id || "") ? e.id : uid("E"), d:e.d, title:str(e.title, 80), done:e.done ? 1 : 0}))}));
   if(!o.cals.length) o.cals = [{id:uid("C"), name:"기본 달력", on:1, ev:[]}];
   if(f.me && typeof f.me === "object") o.me = isCo(f.me.t) ? {t:f.me.t} : {name:str(f.me.name, 40) || "내 회사", v:Object.fromEntries(["rev4","op4","ni4","rev4p","eq","assets","liab"].map((k) => [k, f.me.v && f.me.v[k] !== "" && f.me.v[k] != null && isFinite(+f.me.v[k]) ? +f.me.v[k] : null]))};
   for(const k of ["pbr","per","coe","pay"]) if(f.x && f.x[k] !== "" && f.x[k] != null && isFinite(+f.x[k])) o.x[k] = +f.x[k];
@@ -2276,28 +2285,34 @@ const CALT = {
   vu:{name:"밸류업 공시 준비", src:"삼일PwC 권고 일정 (12월 결산 · 3월 정기주총 기준). 주총일에 맞춰 고친다", ev:(y) => [[(y - 1) + "-12-31", "초안: 현황진단 · 목표 · 계획"], [y + "-02-26", "내부 승인: 경영진 · 이사회 보고"], [y + "-03-31", "기업가치 제고 계획 공시 (정기주총 배당 결의 다음 날까지)"]]},
   pbr:{name:"저PBR 공표", src:"한국거래소: 매년 5월 · 11월 첫 거래일 공표", ev:() => [["2027-05-04", "저PBR 기업 공표 (2차)"]]},
 };
-let CALM = "";   // 보고 있는 달 YYYY-MM
+let CALM = "", CALSEL = {d:"", ev:""}, CALADD = false;   // 보고 있는 달, 고른 날·일정, 달력 추가 칸
+const CCOL = ["#2F5FD0","#B4442E","#2E7D5B","#8A5A00","#6B4AA8","#3A7C8C","#9A3D6E","#555B66"];
+const ccol = (F, cid) => { const i = F.cals.findIndex((c) => c.id === cid); return CCOL[(i < 0 ? 7 : (F.cals[i].col != null ? F.cals[i].col : i)) % CCOL.length]; };
+const mdLabel = (d) => +d.slice(5, 7) + "월 " + +d.slice(8) + "일";
 function calGrid(F){
   const now = today0(); if(!/^\d{4}-\d{2}$/.test(CALM)) CALM = iso(now).slice(0, 7);
   const y = +CALM.slice(0, 4), m = +CALM.slice(5) - 1, first = new Date(y, m, 1), n = new Date(y, m + 1, 0).getDate(), ev = evAll(F), td = iso(now);
   let cells = ""; for(let i = 0; i < first.getDay(); i++) cells += "<div class='x'></div>";
   for(let d = 1; d <= n; d++){ const k = CALM + "-" + String(d).padStart(2, "0"), E = ev.filter((e) => e.d === k);
-    cells += `<div class="${k === td ? "td" : ""}"><b>${d}</b>${E.map((e) => `<span class="${e.done ? "dn" : ""}" title="${esc(e.cal)}">${esc(e.title)}</span>`).join("")}</div>`; }
-  return `<div class="calh"><button type="button" class="pbtn" data-cm="-1" aria-label="이전 달">‹</button><b>${y}년 ${m + 1}월</b><button type="button" class="pbtn" data-cm="1" aria-label="다음 달">›</button><button type="button" class="pbtn" data-cm="0">이번 달</button></div>
-    <div class="calg"><i>일</i><i>월</i><i>화</i><i>수</i><i>목</i><i>금</i><i>토</i>${cells}</div>`;
+    cells += `<div class="${k === td ? "td" : ""}${k === CALSEL.d ? " sel" : ""}" data-day="${k}" role="button" tabindex="0" aria-label="${mdLabel(k)} 일정 넣기"><b>${d}</b>${E.slice(0, 3).map((e) => `<span class="${e.done ? "dn" : ""}" data-ev="${esc(e.cid)}:${esc(e.id)}" style="border-left-color:${ccol(F, e.cid)}" title="${esc(e.cal)}">${esc(e.title)}</span>`).join("")}${E.length > 3 ? `<em>+${E.length - 3}</em>` : ""}</div>`; }
+  return `<div class="calg"><i>일</i><i>월</i><i>화</i><i>수</i><i>목</i><i>금</i><i>토</i>${cells}</div>`;
+}
+function calEdit(F){
+  if(CALSEL.ev){ const [cid, eid] = CALSEL.ev.split(":"), c = F.cals.find((x) => x.id === cid), e = c && c.ev.find((x) => x.id === eid); if(!e){ CALSEL.ev = ""; return ""; }
+    return `<div class="caled"><b>${mdLabel(e.d)}</b><input id="et" type="text" maxlength="80" value="${esc(e.title)}" aria-label="일정 이름"><input id="ed" type="date" value="${esc(e.d)}" aria-label="날짜"><label><input type="checkbox" id="edone"${e.done ? " checked" : ""}> 끝남</label><button type="button" class="pbtn k" id="esave">저장</button><button type="button" class="pbtn" id="edel">지우기</button><button type="button" class="xb" id="ecl" aria-label="닫기">✕</button></div>`; }
+  if(CALSEL.d) return `<div class="caled"><b>${mdLabel(CALSEL.d)}</b><input id="et" type="text" maxlength="80" placeholder="일정 이름" aria-label="일정 이름"><select id="ec" aria-label="달력">${F.cals.map((c) => `<option value="${esc(c.id)}"${c.id === CALSEL.c ? " selected" : ""}>${esc(c.name)}</option>`).join("")}</select><button type="button" class="pbtn k" id="eadd">넣기</button><button type="button" class="xb" id="ecl" aria-label="닫기">✕</button></div>`;
+  return "";
 }
 function pCal(){
-  const F = FOL(), ev = evAll(F), up = ev.filter((e) => dayDiff(e.d) >= 0);
-  return hd("달력", esc(F.name) + " · 달력 " + F.cals.length + "개")
-    + `<div class="split"><div class="card">${calGrid(F)}</div>
-      <div class="col">
-        <div class="card"><h2>달력 목록</h2><div class="kl">${F.cals.map((c) => `<div><label><input type="checkbox" data-con="${esc(c.id)}"${c.on ? " checked" : ""}> ${esc(c.name)}</label><span>${c.ev.length}개</span><button type="button" class="xb" data-cdel="${esc(c.id)}" aria-label="${esc(c.name)} 지우기">✕</button></div>${c.src ? `<small>${esc(c.src)}</small>` : ""}`).join("")}</div>
-          <div class="row"><input id="cnew" type="text" maxlength="30" placeholder="새 달력 이름"><button type="button" class="pbtn" id="cadd">만들기</button></div>
-          <div class="row">${Object.entries(CALT).map(([k, v]) => `<button type="button" class="pbtn" data-ctpl="${k}">${esc(v.name)} 넣기</button>`).join("")}</div></div>
-        <div class="card"><h2>일정 넣기</h2><div class="row"><input id="ed" type="date" value="${iso(today0())}"><select id="ec">${F.cals.map((c) => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("")}</select></div>
-          <div class="row"><input id="et" type="text" maxlength="80" placeholder="일정 이름" style="flex:1"><button type="button" class="pbtn k" id="eadd">넣기</button></div></div>
-      </div></div>
-      <div class="card"><h2>다가오는 일정</h2>${up.length ? `<div class="kl ev">${up.slice(0, 30).map((e) => `<div><time>${esc(e.d)}</time><b>${dLabel(dayDiff(e.d))}</b><span class="t">${esc(e.title)}</span><span>${esc(e.cal)}</span><button type="button" class="xb" data-edel="${esc(e.cid)}:${esc(e.id)}" aria-label="일정 지우기">✕</button></div>`).join("")}</div>` : `<span class="empty">다가오는 일정이 없다.</span>`}</div>`;
+  const F = FOL(), ev = evAll(F), up = ev.filter((e) => dayDiff(e.d) >= 0), y = /^\d{4}-\d{2}$/.test(CALM) ? +CALM.slice(0, 4) : today0().getFullYear(), m = /^\d{4}-\d{2}$/.test(CALM) ? +CALM.slice(5) : today0().getMonth() + 1;
+  return `<div class="hd calhd"><h1>${y}년 ${m}월</h1><button type="button" class="pbtn" data-cm="-1" aria-label="이전 달">‹</button><button type="button" class="pbtn" data-cm="0">오늘</button><button type="button" class="pbtn" data-cm="1" aria-label="다음 달">›</button>
+      <div class="tools"><button type="button" class="pbtn k" id="enew">일정 넣기</button></div></div>
+    <div class="calbar">${F.cals.map((c) => `<button type="button" class="cc${c.on ? "" : " off"}" data-con="${esc(c.id)}" aria-pressed="${c.on ? "true" : "false"}" title="${esc(c.src || "")}"><i style="background:${ccol(F, c.id)}"></i>${esc(c.name)}</button>`).join("")}<button type="button" class="cc add" id="cplus" aria-expanded="${CALADD}">＋ 달력</button></div>
+    ${CALADD ? `<div class="card"><div class="row"><input id="cnew" type="text" maxlength="30" placeholder="새 달력 이름"><button type="button" class="pbtn k" id="cadd">만들기</button><span class="note">미리 만든 달력</span>${Object.entries(CALT).filter(([, v]) => !F.cals.some((c) => c.name === v.name)).map(([k, v]) => `<button type="button" class="pbtn" data-ctpl="${k}">${esc(v.name)}</button>`).join("")}</div>
+      <div class="kl">${F.cals.map((c) => `<div><i class="dot" style="background:${ccol(F, c.id)}"></i><input type="text" data-cname="${esc(c.id)}" maxlength="30" value="${esc(c.name)}" aria-label="달력 이름"><span>일정 ${c.ev.length}개</span><button type="button" class="pbtn" data-cdel="${esc(c.id)}">지우기</button></div>${c.src ? `<small>${esc(c.src)}</small>` : ""}`).join("")}</div></div>` : ""}
+    <div id="caled">${calEdit(F)}</div>
+    <div class="card" style="padding:0">${calGrid(F)}</div>
+    <div class="card"><h2>다가오는 일정</h2>${up.length ? `<div class="kl ev">${up.slice(0, 30).map((e) => `<div data-ev="${esc(e.cid)}:${esc(e.id)}" role="button" tabindex="0"><time>${esc(e.d)}</time><b>${dLabel(dayDiff(e.d))}</b><span class="t">${esc(e.title)}</span><span><i class="dot" style="background:${ccol(F, e.cid)}"></i>${esc(e.cal)}</span></div>`).join("")}</div>` : `<span class="empty">다가오는 일정이 없다.</span>`}</div>`;
 }
 
 /* 모아 둔 자료 (폴더 게시판) */
@@ -2486,12 +2501,18 @@ document.querySelector(".proapp").addEventListener("click", (e) => {
   if((b = T("[data-start]"))){ F.start = b.dataset.start; re(); return; }
   if(T("#qadd")){ const v = $("qnew").value.trim(); if(v){ F.qs.unshift({id:uid("Q"), text:v.slice(0, 200), hyp:"", pins:[], done:0}); re(); } return; }
   if((b = T("[data-qdel]"))){ F.qs = F.qs.filter((q) => q.id !== b.dataset.qdel); re(); return; }
-  if((b = T("[data-cm]"))){ const n = +b.dataset.cm; if(!n) CALM = ""; else { const d = new Date(+CALM.slice(0, 4), +CALM.slice(5) - 1 + n, 1); CALM = iso(d).slice(0, 7); } renderPro(route()); return; }
-  if(T("#cadd")){ const v = $("cnew").value.trim(); if(v && F.cals.length < 12){ F.cals.push({id:uid("C"), name:v.slice(0, 30), on:1, ev:[]}); re(); } return; }
-  if((b = T("[data-ctpl]"))){ const t = CALT[b.dataset.ctpl], y = today0().getFullYear() + 1; if(t && F.cals.length < 12 && !F.cals.some((c) => c.name === t.name)){ F.cals.push({id:uid("C"), name:t.name, on:1, src:t.src, ev:t.ev(y).filter((x) => dayDiff(x[0]) >= 0).map((x) => ({id:uid("E"), d:x[0], title:x[1], done:0}))}); re(); } return; }
+  if((b = T("[data-cm]"))){ const n = +b.dataset.cm; if(!n) CALM = ""; else { const d = new Date(+CALM.slice(0, 4), +CALM.slice(5) - 1 + n, 1); CALM = iso(d).slice(0, 7); } CALSEL = {d:"", ev:""}; renderPro(route()); return; }
+  if(T("#cplus")){ CALADD = !CALADD; renderPro(route()); return; }
+  if((b = T(".cc[data-con]"))){ const c = F.cals.find((x) => x.id === b.dataset.con); if(c){ c.on = c.on ? 0 : 1; re(); } return; }
+  if(T("#cadd")){ const v = $("cnew").value.trim(); if(v && F.cals.length < 12){ F.cals.push({id:uid("C"), name:v.slice(0, 30), on:1, col:F.cals.length, ev:[]}); re(); } return; }
+  if((b = T("[data-ctpl]"))){ const t = CALT[b.dataset.ctpl], y = today0().getFullYear() + 1; if(t && F.cals.length < 12 && !F.cals.some((c) => c.name === t.name)){ F.cals.push({id:uid("C"), name:t.name, on:1, col:F.cals.length, src:t.src, ev:t.ev(y).filter((x) => dayDiff(x[0]) >= 0).map((x) => ({id:uid("E"), d:x[0], title:x[1], done:0}))}); re(); } return; }
   if((b = T("[data-cdel]"))){ const c = F.cals.find((x) => x.id === b.dataset.cdel); if(c && (!c.ev.length || confirm(`'${c.name}' 달력과 일정 ${c.ev.length}개를 지운다.`))){ F.cals = F.cals.filter((x) => x !== c); if(!F.cals.length) F.cals.push({id:uid("C"), name:"기본 달력", on:1, ev:[]}); re(); } return; }
-  if(T("#eadd")){ const d = $("ed").value, t = $("et").value.trim(), c = F.cals.find((x) => x.id === $("ec").value); if(/^\d{4}-\d{2}-\d{2}$/.test(d) && t && c){ c.ev.push({id:uid("E"), d, title:t.slice(0, 80), done:0}); CALM = d.slice(0, 7); re(); } return; }
-  if((b = T("[data-edel]"))){ const [cid, eid] = b.dataset.edel.split(":"), c = F.cals.find((x) => x.id === cid); if(c){ c.ev = c.ev.filter((x) => x.id !== eid); re(); } return; }
+  if(T("#ecl")){ CALSEL = {d:"", ev:""}; renderPro(route()); return; }
+  if(T("#enew")){ CALSEL = {d:iso(today0()), ev:"", c:(F.cals.find((c) => c.on) || F.cals[0]).id}; CALM = CALSEL.d.slice(0, 7); renderPro(route()); const i = $("et"); if(i) i.focus(); return; }
+  if(T("#eadd")){ const t = $("et").value.trim(), c = F.cals.find((x) => x.id === $("ec").value); if(CALSEL.d && t && c){ c.ev.push({id:uid("E"), d:CALSEL.d, title:t.slice(0, 80), done:0}); c.on = 1; CALSEL = {d:"", ev:""}; re(); } return; }
+  if(T("#esave") || T("#edel")){ const [cid, eid] = CALSEL.ev.split(":"), c = F.cals.find((x) => x.id === cid), ev = c && c.ev.find((x) => x.id === eid); if(ev){ if(T("#edel")) c.ev = c.ev.filter((x) => x !== ev); else { const t = $("et").value.trim(), d = $("ed").value; if(t) ev.title = t.slice(0, 80); if(/^\d{4}-\d{2}-\d{2}$/.test(d)){ ev.d = d; CALM = d.slice(0, 7); } ev.done = $("edone").checked ? 1 : 0; } } CALSEL = {d:"", ev:""}; re(); return; }
+  if((b = T("[data-ev]")) && route().k === "cal"){ CALSEL = {d:"", ev:b.dataset.ev}; const [cid, eid] = CALSEL.ev.split(":"), c = F.cals.find((x) => x.id === cid), ev = c && c.ev.find((x) => x.id === eid); if(ev) CALM = ev.d.slice(0, 7); renderPro(route()); const i = $("et"); if(i) i.focus(); return; }
+  if((b = T("[data-day]"))){ CALSEL = {d:b.dataset.day, ev:"", c:(F.cals.find((c) => c.on) || F.cals[0]).id}; renderPro(route()); const i = $("et"); if(i) i.focus(); return; }
   if(T("#padd")){ const t = PINF.t, per = PINF.scope === "co" ? "" : ($("pp") ? $("pp").value : ""); if(t && (PINF.scope === "co" || per) && F.pins.length < 200){ F.pins.push({id:uid("P"), type:PINF.scope, t, per, text:"", at:iso(today0()), v:PINF.scope === "co" ? null : pinVals(t, per)}); PINF = {t:"", scope:"co"}; re(); } return; }
   if(T("#nadd")){ const v = $("nt").value.trim(); if(v && F.pins.length < 200){ F.pins.push({id:uid("P"), type:"note", t:"", per:"", text:v.slice(0, 600), at:iso(today0()), v:null}); re(); } return; }
   if((b = T("[data-pdel]"))){ const id = b.dataset.pdel; if(route().k === "qt"){ const card = b.closest(".card"), q = F.qs.find((x) => card && card.querySelector(`[data-qdone="${x.id}"]`)); if(q) q.pins = q.pins.filter((x) => x !== id); } else { F.pins = F.pins.filter((p) => p.id !== id); for(const q of F.qs) q.pins = q.pins.filter((x) => x !== id); } re(); return; }
@@ -2507,7 +2528,7 @@ document.querySelector(".proapp").addEventListener("change", (e) => {
   const F = FOL(), el = e.target, d = el.dataset || {}, re = () => { wsSave(); renderPro(route()); };
   if(el.id === "wsel"){ if(el.value === "+"){ el.value = WS.cur; location.hash = "#/pro/folder"; } else { setFolder(el.value); drawBar(); drawNav(); if(location.hash !== "#/pro") location.hash = "#/pro"; else renderPro(route()); } return; }
   if(d.goff){ if(el.checked) delete WS.goff[d.goff]; else WS.goff[d.goff] = 1; wsSave(); drawGuide(); return; }
-  if(d.con){ const c = F.cals.find((x) => x.id === d.con); if(c){ c.on = el.checked ? 1 : 0; re(); } return; }
+  if(d.cname){ const c = F.cals.find((x) => x.id === d.cname); if(c){ c.name = el.value.trim().slice(0, 30) || c.name; re(); } return; }
   if(el.id === "pt"){ PINF.t = pickCo(el.value) || ""; $("pinf").innerHTML = pinForm(); return; }
   if(el.id === "ps"){ PINF.scope = el.value; $("pinf").innerHTML = pinForm(); return; }
   if(d.qdone){ const q = F.qs.find((x) => x.id === d.qdone); if(q){ q.done = el.checked ? 1 : 0; re(); } return; }
@@ -2520,7 +2541,7 @@ document.querySelector(".proapp").addEventListener("change", (e) => {
   if(d.fname){ const f = WS.folders.find((x) => x.id === d.fname); if(f){ f.name = el.value.trim().slice(0, 40) || f.name; wsSave(); drawBar(); } return; }
   if(el.id === "fimp" && el.files && el.files[0]){ const r = new FileReader(); r.onload = () => { try { const j = JSON.parse(r.result); if(j && j.gnomon === "folders" && Array.isArray(j.folders)){ for(const f of j.folders.slice(0, 40)){ const c = cleanFolder(f); if(WS.folders.some((x) => x.id === c.id)) c.id = uid("F"); if(WS.folders.length < 40) WS.folders.push(c); } wsSave(); wsRefresh(); } else alert("노몬 작업 폴더 파일이 아니다."); } catch(err) { alert("파일을 읽지 못했다."); } }; r.readAsText(el.files[0]); el.value = ""; return; }
 });
-document.addEventListener("keydown", (e) => { if(e.key === "Escape") $("gpanel").classList.remove("on"); if(e.key === "Enter" && e.target.id === "qnew"){ const b = $("qadd"); if(b) b.click(); } if(e.key === "Enter" && e.target.id === "et"){ const b = $("eadd"); if(b) b.click(); } });
+document.addEventListener("keydown", (e) => { if(e.key === "Escape") $("gpanel").classList.remove("on"); if(e.key === "Enter" && e.target.id === "qnew"){ const b = $("qadd"); if(b) b.click(); } if(e.key === "Enter" && e.target.id === "et"){ const b = $("eadd") || $("esave"); if(b) b.click(); } if(e.key === "Enter" && e.target.dataset && (e.target.dataset.day || e.target.dataset.ev) && e.target.tagName !== "INPUT") e.target.click(); if(e.key === "Enter" && e.target.id === "cnew"){ const b = $("cadd"); if(b) b.click(); } });
 /* 실적 발표 준비: 숫자에서 대본 뼈대와 예상 질문을 뽑는다. 문장 틀은 정해져 있고 숫자는 공시값 · 계산값만 쓴다 */
 const won = (v, t) => v == null ? "—" : (() => { const cur = Q.co[t] ? Q.co[t].cur : "KRW", a = Math.abs(v), neg = v < 0 ? "−" : "";
   if(cur !== "KRW") return neg + eok(a) + "억 " + (CUR[cur] || cur);
