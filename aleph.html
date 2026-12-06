@@ -370,6 +370,12 @@ table.g td small{color:var(--soft); font-size:11px; margin-left:4px} .card.dn{op
 .br rect.e{fill:var(--ink)} .br rect.u{fill:var(--up)} .br rect.d{fill:var(--down)} .br text{fill:var(--tx2); font-size:12.5px} .br text.v{fill:var(--ink); font-weight:600}
 .kl.eye>div{align-items:flex-start} .kl.eye .t small{display:block; padding:2px 0 0} .st{flex:0 0 58px; font-size:12px; font-weight:600; text-align:center; border-radius:3px; padding:1px 0; border:1px solid var(--btn)} .st.s-ok{background:var(--ink); color:#fff; border-color:var(--ink)} .st.s-nt{color:var(--muted)}
 .plan{display:flex; gap:0; flex-wrap:wrap; border-top:1px solid var(--line)} .plan>div{flex:1 1 130px; padding:8px 10px; border-right:1px solid var(--line2); display:flex; flex-direction:column} .plan time{font-weight:600} .plan span{font-size:12px; color:var(--tx2)} .plan .past{opacity:.45}
+.proapp input.ci{width:64px; height:auto; min-height:0; box-shadow:none; border:0; border-bottom:1px solid transparent; background:transparent; padding:1px 0; font:inherit; text-align:right; color:#1D4FB8; font-variant-numeric:tabular-nums; -moz-appearance:textfield; border-radius:0} input.ci::-webkit-inner-spin-button{display:none} input.ci::placeholder{color:#B4BAC4; font-size:12px} .proapp input.ci:hover{border-bottom-color:var(--btn)} .proapp input.ci:focus{outline:0; border-bottom-color:#1D4FB8; background:#F3F6FD}
+table.vu td:has(>input.ci){background:#FFFCEB} table.vu th input.ci{background:#FFFCEB; padding:1px 4px}
+table.vu td.me,table.vu th:nth-child(2){font-weight:600; color:var(--ink)} table.vu tr.sub td{color:var(--muted); font-size:12px} table.vu th input.ci{color:var(--ink)}
+table.eye td.ck{color:var(--ink); font-weight:700} table.eye td.w{color:var(--muted); min-width:0}
+.duo{display:grid; grid-template-columns:repeat(auto-fit,minmax(420px,1fr)); gap:14px} .duo:empty{display:none}
+.ql details{border-bottom:1px solid var(--line2)} .ql summary{display:flex; gap:10px; align-items:baseline; padding:9px 0; cursor:pointer; list-style:none} .ql summary::-webkit-details-marker{display:none} .ql summary i{flex:0 0 38px; font-style:normal; font-size:12px; color:var(--muted)} .ql summary b{flex:1; font-weight:500; font-size:13.5px; line-height:1.5} .ql details[open] summary b{font-weight:600} .ql summary em{font-style:normal; font-size:12px; color:var(--muted); white-space:nowrap} .ql .qd{display:flex; flex-direction:column; gap:8px; padding:0 0 12px 48px} .ql .qd small{color:var(--muted); font-size:12px} .ql textarea{width:100%}
 .scr span small{display:block; color:var(--soft); font-size:11px}
 .sheet{background:#fff; border:1px solid var(--line); padding:28px 32px; max-width:980px; display:flex; flex-direction:column; gap:12px}
 .sheet h1{margin:6px 0 0; font-size:22px} .sheet h2{margin:10px 0 0; font-size:14px; border-bottom:1px solid var(--ink); padding-bottom:5px} .sheet .meta,.sheet .srcs{color:var(--muted); font-size:12px} .sheet .blank{height:90px; border:1px dashed var(--btn)} .sheet textarea{width:100%; font-size:15px; font-weight:600}
@@ -2495,22 +2501,25 @@ const VROWS = [["ROE", (o) => p1(o.roe), "최근 4분기 순이익 ÷ 평균 자
 const VX = [["pbr","PBR","배"],["per","PER","배"],["coe","자본비용 (COE)","%"],["pay","배당성향","%"]];
 const VGOAL = [["roe","ROE","roe"],["opm","영업이익률","opm"],["g","매출 성장","g"],["pay","배당성향",null]];
 const VTOC = ["기업개요","현황진단","목표설정","계획수립","이행평가","소통"];
-function vuTable(C){
-  return `<table class="g"><thead><tr><th class="l">지표 (계산값)</th>${C.map((o) => `<th>${esc(o.name)}${o.me ? " ·내 회사" : ""}</th>`).join("")}<th>비교 묶음 중앙값</th></tr></thead><tbody>
-    <tr><td class="l" style="color:var(--muted)">기준 분기</td>${C.map((o) => `<td>${o.last ? qLabel(o.last) : esc(o.src)}</td>`).join("")}<td></td></tr>
-    ${VROWS.map((r, i) => { const key = ["roe","npm","at","lev","opm","g","debt","cogsR","sgaR","pay"][i], md = median(C.filter((o) => !o.me).map((o) => o[key]));
-      return `<tr><td class="l">${r[0]}${r[2] ? ` <small>${r[2]}</small>` : ""}</td>${C.map((o) => `<td>${r[1](o)}</td>`).join("")}<td>${md == null ? "—" : r[1]({[key]:md})}</td></tr>`; }).join("")}</tbody></table>`;
+function vuTable(C, F){
+  const ed = !!F, me = C.find((o) => o.me), P = C.filter((o) => !o.me), KEYS = ["roe","npm","at","lev","opm","g","debt","cogsR","sgaR","pay"], GK = {roe:"roe", opm:"opm", g:"g", pay:"pay"};
+  const cell = (attr, v, ph) => `<input class="ci" type="number" step="any" ${attr} value="${v == null ? "" : esc(v)}" placeholder="${ph || "입력"}">`;
+  const head = `<tr><th class="l">지표</th>${me ? `<th>${esc(me.name)}</th>` : ""}${ed && me ? `<th>목표 ${cell('data-goaly="1" min="2026" max="2040" style="width:56px"', F.goalY || null, "연도")}</th><th>차이</th>` : ""}${P.map((o) => `<th>${esc(o.name)}</th>`).join("")}<th>중앙값</th></tr>`;
+  const rows = VROWS.map((r, i) => { const key = KEYS[i], md = median(P.map((o) => o[key])), gk = GK[key], now = me ? (key === "pay" && me.pay == null && F ? F.x.pay : me[key]) : null, gl = ed && gk ? F.goal[gk] : null;
+    const mine = !me ? "" : `<td class="me">${key === "pay" && me.pay == null && ed ? cell('data-vx="pay"', F.x.pay) : r[1](me)}</td>`;
+    const goal = !(ed && me) ? "" : `<td>${gk ? cell(`data-vg="${gk}"`, gl) : ""}</td><td>${gl == null || now == null ? "" : (now - gl >= 0 ? "+" : "−") + Math.abs(now - gl).toFixed(1) + "%p"}</td>`;
+    return `<tr><td class="l">${r[0]}${r[2] ? ` <small>${r[2]}</small>` : ""}</td>${mine}${goal}${P.map((o) => `<td>${r[1](o)}</td>`).join("")}<td>${md == null ? "—" : r[1]({[key]:md})}</td></tr>`; }).join("");
+  const mine = !(ed && me) ? "" : VX.filter(([k]) => k !== "pay").map(([k, l, u]) => `<tr><td class="l">${l} <small>${u}</small></td><td class="me">${cell(`data-vx="${k}"`, F.x[k])}</td><td></td><td></td>${P.map(() => "<td></td>").join("")}<td></td></tr>`).join("");
+  return `<table class="g vu"><thead>${head}</thead><tbody>
+    <tr class="sub"><td class="l">기준 분기</td>${me ? `<td class="me">${me.last ? qLabel(me.last) : esc(me.src)}</td>` : ""}${ed && me ? "<td></td><td></td>" : ""}${P.map((o) => `<td>${o.last ? qLabel(o.last) : esc(o.src)}</td>`).join("")}<td></td></tr>
+    ${rows}${mine}</tbody></table>`;
 }
 function pVu(){
-  const F = FOL(), C = cols(F), me = C.find((o) => o.me);
+  const F = FOL(), C = cols(F);
   return hd("밸류업 진단", esc(F.name), `<a class="pbtn" href="#/pro/sheet/EXEC">경영진 보고용</a><a class="pbtn" href="#/pro/sheet/IR">투자자 설명용</a>`)
-    + (C.length ? `<div class="card flat">${vuTable(C)}</div>` : `<div class="card"><span class="empty">비교 묶음이 비어 있다. <a href="#/pro/grid">비교 표</a>에서 회사를 담고, <a href="#/pro/me">내 회사</a>를 정한다.</span></div>`)
-    + bridges(F) + tsCard(F)
-    + `<div class="split"><div class="card"><h2>내가 넣는 값 ${me ? "· " + esc(me.name) : ""}</h2><div class="fg">${VX.map(([k, l, u]) => `<label>${l} (${u})<input type="number" step="any" data-vx="${k}" value="${F.x[k] == null ? "" : esc(F.x[k])}"></label>`).join("")}</div></div>
-      <div class="card"><div class="row"><h2 style="flex:1">목표 대 지금</h2><label>목표 연도 <input type="number" data-goaly="1" min="2026" max="2040" value="${F.goalY || ""}" style="width:86px"></label></div><table class="g"><thead><tr><th class="l">지표</th><th>목표 (%)</th><th>지금</th><th>차이</th></tr></thead><tbody>${VGOAL.map(([k, l, key]) => { const now = key ? (me ? me[key] : null) : F.x.pay, gl = F.goal[k];
-        return `<tr><td class="l">${l}</td><td><input type="number" step="any" data-vg="${k}" value="${gl == null ? "" : esc(gl)}" style="width:80px"></td><td>${p1(now)}</td><td>${gl == null || now == null ? "—" : (now - gl >= 0 ? "+" : "") + p1(now - gl, "%p")}</td></tr>`; }).join("")}</tbody></table></div></div>
-    ${eyeCard(F)}
-    <div class="card"><h2>계획서 여섯 목차</h2><div class="row">${VTOC.map((t, i) => `<label><input type="checkbox" data-toc="${i}"${F.toc[i] ? " checked" : ""}> ${t}</label>`).join("")}</div></div>`;
+    + (C.length ? `<div class="card flat">${vuTable(C, F)}</div>` : `<div class="card"><span class="empty">비교 묶음이 비어 있다. <a href="#/pro/grid">비교 표</a>에서 회사를 담고, <a href="#/pro/me">내 회사</a>를 정한다.</span></div>`)
+    + eyeCard(F) + `<div class="duo">${bridges(F)}</div>` + tsCard(F)
+    + `<div class="card"><div class="row"><h2>계획서 여섯 목차</h2>${VTOC.map((t, i) => `<label><input type="checkbox" data-toc="${i}"${F.toc[i] ? " checked" : ""}> ${t}</label>`).join("")}</div></div>`;
 }
 /* 진단 보강: 시계열, 차이 다리, 투자자 눈높이 점검 */
 function finSeries(t){   // 분기마다 최근 4분기 기준 비율
@@ -2522,7 +2531,7 @@ function finSeries(t){   // 분기마다 최근 4분기 기준 비율
   return out;
 }
 const TSM = {roe:["ROE", "%"], opm:["영업이익률", "%"], npm:["순이익률", "%"], at:["자산 회전", "배"]};
-let TSK = "roe";
+let TSK = "roe", QOPEN = null;
 function lineChart(lines, keys, unit){   // lines = [{name, cls, m:Map(k→v)}]
   const W = 860, H = 240, L = 46, R = 130, T = 12, B = 26, vals = lines.flatMap((l) => keys.map((k) => l.m.get(k))).filter((v) => v != null && isFinite(v));
   if(vals.length < 2) return `<span class="empty">그릴 숫자가 모자란다.</span>`;
@@ -2540,6 +2549,7 @@ function tsCard(F){
   if(!S.size) return "";
   const keys = [...new Set([...S.values()].flatMap((m) => [...m.keys()]))].sort().slice(-40);
   const med = new Map(keys.map((k) => [k, median(peers.map((t) => S.get(t).get(k)))]));
+  while(keys.length && med.get(keys[0]) == null && !(me && S.get(me).get(keys[0]) != null)) keys.shift();
   const lines = (peers.length ? [{name:"비교 묶음 중앙값", cls:"md", m:med}] : []).concat(me ? [{name:nameOf(me), cls:"me", m:S.get(me)}] : []);
   return `<div class="card"><div class="row"><h2 style="flex:1">흐름 <span style="font-weight:400; color:var(--muted)">분기마다 최근 4분기 기준 · 계산값</span></h2><div class="seg2">${Object.entries(TSM).map(([k, v]) => `<button type="button" data-tsk="${k}" class="${TSK === k ? "on" : ""}">${v[0]}</button>`).join("")}</div></div>${lineChart(lines, keys, TSM[TSK][1])}</div>`;
 }
@@ -2547,7 +2557,7 @@ function bridge(title, from, to, parts, note){   // parts = [[이름, 값(%p)]]
   if(from[1] == null || to[1] == null) return "";
   const rest = to[1] - from[1] - parts.reduce((a, p) => a + (p[1] || 0), 0), all = parts.filter((p) => p[1] != null).concat(Math.abs(rest) >= .05 ? [["나머지", rest]] : []);
   let cum = from[1]; const steps = [[from[0], 0, from[1], "e"]]; for(const [n, v] of all){ steps.push([n, cum, cum + v, v >= 0 ? "u" : "d"]); cum += v; } steps.push([to[0], 0, to[1], "e"]);
-  const lo = Math.min(0, ...steps.flatMap((s) => [s[1], s[2]])), hi = Math.max(...steps.flatMap((s) => [s[1], s[2]])), W = 860, RH = 30, L = 170, R = 90, X = (v) => L + (W - L - R) * (v - lo) / ((hi - lo) || 1);
+  const lo = Math.min(0, ...steps.flatMap((s) => [s[1], s[2]])), hi = Math.max(...steps.flatMap((s) => [s[1], s[2]])), W = 560, RH = 30, L = 132, R = 70, X = (v) => L + (W - L - R) * (v - lo) / ((hi - lo) || 1);
   return `<div class="card"><h2>${esc(title)} <span style="font-weight:400; color:var(--muted)">${esc(note)}</span></h2><svg class="br" viewBox="0 0 ${W} ${steps.length * RH + 6}" role="img" aria-label="${esc(title)}">${steps.map((s, i) => { const a = X(Math.min(s[1], s[2])), b = X(Math.max(s[1], s[2])), yy = i * RH + 6;
     return `<text x="${L - 10}" y="${yy + 15}" text-anchor="end">${esc(s[0])}</text><rect x="${a.toFixed(1)}" y="${yy}" width="${Math.max(1.5, b - a).toFixed(1)}" height="20" class="${s[3]}"/><text x="${(b + 6).toFixed(1)}" y="${yy + 15}" class="v">${s[3] === "e" ? p1(s[2]) : (s[2] - s[1] >= 0 ? "+" : "−") + Math.abs(s[2] - s[1]).toFixed(1) + "%p"}</text>`; }).join("")}</svg></div>`;
 }
@@ -2575,8 +2585,8 @@ function eyeChecks(F){
 }
 function eyeCard(F){
   const E = eyeChecks(F); if(!E.length) return "";
-  return `<div class="card"><h2>투자자 눈높이 점검</h2><div class="kl eye">${E.map(([st, t, why]) => `<div><b class="st s-${st === "넘음" ? "ok" : st === "참고" ? "nt" : "ck"}">${st}</b><span class="t">${esc(t)}<small>${esc(why)}</small></span></div>`).join("")}</div>
-    <span class="note">참고 숫자: 기업가치 제고 계획을 완결 공시한 187곳의 목표 ROE 평균 12.0%, 목표 PBR 평균 1.1배 (한국거래소 2026 백서).</span></div>`;
+  return `<div class="card flat"><table class="g eye"><thead><tr><th class="l">투자자 눈높이 점검</th><th class="l">근거</th><th>결과</th></tr></thead><tbody>${E.map(([st, t, why]) => `<tr><td class="l">${esc(t)}</td><td class="l w">${esc(why.split(". ")[0])}</td><td class="${st === "넘음" || st === "참고" ? "" : "ck"}">${st === "빔" ? "비어 있음" : st === "참고" ? "" : st}</td></tr>`).join("")}
+    <tr><td class="l">공시 기업 평균 목표 ROE 12.0% · 목표 PBR 1.1배</td><td class="l w">기업가치 제고 계획 완결 공시 187곳 · 한국거래소 2026 백서</td><td></td></tr></tbody></table></div>`;
 }
 /* 실적 발표 준비 보강: 등급, 답할 사람, 준비 일정, 되짚기 */
 const QTIER = {cfo:1, debt:1, std1:1, std2:1, ni:1}, QOWN = {1:"대표 · 재무 책임자", 2:"사업부 책임자", 3:"IR 담당자"};
@@ -2651,6 +2661,7 @@ document.querySelector(".proapp").addEventListener("click", (e) => {
   let b;
   if((b = T("[data-mode]"))){ WS.mode = b.dataset.mode; F.mode = WS.mode; wsSave(); if(location.hash !== "#/pro") location.hash = "#/pro"; else wsRefresh(); drawBar(); drawNav(); return; }
   if(T("#sugo")){ if(SETUP.t){ F.me = {t:SETUP.t}; GRID = (SETUP.on || []).filter(isCo).slice(0, 6); F.peers = GRID.slice(); for(const t of F.peers){ const q = QQ(t); if(q) F.seen[t] = q[q.length - 1][0]; } SETUP = {t:"", on:null}; re(); } return; }
+  if((b = T("summary[data-qo]"))){ QOPEN = QOPEN === b.dataset.qo ? null : b.dataset.qo; return; }
   if((b = T("[data-tsk]"))){ TSK = b.dataset.tsk; renderPro(route()); return; }
   if(T("#cplan")){ const d0 = $("cpd").value, m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d0); if(m && F.cals.length < 12){ let c = F.cals.find((x) => x.name === "실적 발표 준비"); if(!c){ c = {id:uid("C"), name:"실적 발표 준비", on:1, col:F.cals.length, src:"발표일 기준 준비 순서", ev:[]}; F.cals.push(c); } c.on = 1; for(const [n, title] of CALLPLAN){ const dt = iso(new Date(+m[1], +m[2] - 1, +m[3] + n)); if(!c.ev.some((e) => e.d === dt && e.title === title)) c.ev.push({id:uid("E"), d:dt, title, done:0}); } re(); } return; }
   if((b = T("[data-psec]"))){ PCO.sec = b.dataset.psec; renderPro(route()); return; }
@@ -2777,9 +2788,9 @@ function pCall(){
     + `<div class="card"><div class="row"><h2>준비 일정</h2><span class="note" style="flex:1">${d0 ? "발표일 " + esc(d0) + " · " + dLabel(dayDiff(d0)) : ""}</span><label>발표일 <input type="date" id="cpd" value="${esc(d0 || iso(today0()))}"></label><button type="button" class="pbtn" id="cplan">달력에 넣기</button></div>
       ${plan ? `<div class="plan">${plan.ev.slice().sort((a, b) => a.d < b.d ? -1 : 1).map((e) => `<div class="${dayDiff(e.d) < 0 ? "past" : ""}"><time>${esc(e.d.slice(5))}</time><span>${esc(e.title)}</span></div>`).join("")}</div>` : ""}</div>
     <div class="split"><div class="card"><h2>대본 뼈대</h2><div class="scr" id="scr">${S.map((l) => { const m = /^\[([^\]]+)\]\s*(.*)$/.exec(l); return `<div><span>${esc(m[1])}<small>${who[m[1]] || "재무 책임자"}</small></span><p>${esc(m[2]).replace(/\[([^\]]+)\]/g, "<i>$1</i>")}</p></div>`; }).join("")}</div></div>
-      <div class="card"><h2>예상 질문 ${QS.length}개</h2><div class="qs">${QS.map((x, i) => { const tr = tier(x.key), len = (qa[x.key] || "").length;
-        return `<div><b>${i + 1}. ${esc(x.q)}</b><small>${esc(x.why)}</small><div class="row"><select data-qtier="${esc(x.key)}" aria-label="등급">${[[1, "1등급 · 주가에 영향"], [2, "2등급 · 운영 숫자"], [3, "3등급 · 행정"]].map(([n, l]) => `<option value="${n}"${tr === n ? " selected" : ""}>${l}</option>`).join("")}</select><input type="text" data-qown="${esc(x.key)}" maxlength="30" value="${esc(qo[x.key] || QOWN[tr])}" aria-label="답할 사람" style="flex:1"></div>
-          <textarea data-qa="${esc(x.key)}" rows="2" maxlength="600" placeholder="답변 메모 (짧게, 숫자로)">${esc(qa[x.key] || "")}</textarea><div class="row"><small>${len}자</small><label style="margin-left:auto"><input type="checkbox" data-qhit="${esc(x.key)}"${qh[x.key] ? " checked" : ""}> 실제로 나왔다</label></div></div>`; }).join("")}</div></div></div>
+      <div class="card"><h2>예상 질문 ${QS.length}개</h2><div class="ql">${QS.map((x, i) => { const tr = tier(x.key), len = (qa[x.key] || "").length;
+        return `<details${QOPEN === x.key ? " open" : ""}><summary data-qo="${esc(x.key)}"><i>${tr}등급</i><b>${esc(x.q)}</b><em>${len ? len + "자" : ""}${qh[x.key] ? " · 나옴" : ""}</em></summary><div class="qd"><small>${esc(x.why)}</small><div class="row"><select data-qtier="${esc(x.key)}" aria-label="등급">${[[1, "1등급 · 주가에 영향"], [2, "2등급 · 운영 숫자"], [3, "3등급 · 행정"]].map(([n, l]) => `<option value="${n}"${tr === n ? " selected" : ""}>${l}</option>`).join("")}</select><input type="text" data-qown="${esc(x.key)}" maxlength="30" value="${esc(qo[x.key] || QOWN[tr])}" aria-label="답할 사람" style="flex:1"><label><input type="checkbox" data-qhit="${esc(x.key)}"${qh[x.key] ? " checked" : ""}> 실제로 나왔다</label></div>
+          <textarea data-qa="${esc(x.key)}" rows="3" maxlength="600" placeholder="답변">${esc(qa[x.key] || "")}</textarea></div></details>`; }).join("")}</div></div></div>
     <div class="card"><div class="row"><h2 style="flex:1">발표 뒤 되짚기</h2><span class="note">예상한 ${QS.length}개 가운데 ${hit}개가 나왔다${nreal ? " · 예상 못 한 질문 " + nreal + "개" : ""}</span></div><textarea id="qreal" rows="4" maxlength="2000" placeholder="예상하지 못했는데 실제로 나온 질문을 한 줄에 하나씩">${esc(F.qreal || "")}</textarea></div>`;
 }
 document.querySelector(".proapp").addEventListener("click", (e) => {
