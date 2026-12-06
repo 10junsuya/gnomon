@@ -26,15 +26,23 @@ jobs:
       - run: python scripts/fetch_quarterly_kr.py
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
+      - name: 배당 (사업보고서 기준, 못 받아도 넘어가요)
+        continue-on-error: true
+        run: python scripts/fetch_kr_div.py
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
       - name: 저장
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           cp data/quarterly_kr.json /tmp/new.json
+          [ -f data/kr_div.json ] && cp data/kr_div.json /tmp/div.json || true
           for i in 1 2 3 4; do
             git fetch -q origin main && git reset -q --hard origin/main
             cp /tmp/new.json data/quarterly_kr.json
+            [ -f /tmp/div.json ] && cp /tmp/div.json data/kr_div.json || true
             git add data/quarterly_kr.json
+            [ -f data/kr_div.json ] && git add data/kr_div.json || true
             git diff --cached --quiet && exit 0
             git commit -q -m "한국 분기 실적 업데이트"
             git push -q && exit 0

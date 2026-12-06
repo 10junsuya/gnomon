@@ -147,6 +147,13 @@ def main():
         if e and e.get("q"):
             fund["co"][t] = pick(dd["cols"], e["q"])
 
+    # 배당 (있으면): 화면에 있는 회사만
+    try:
+        dv = json.loads(read("data", "kr_div.json")).get("co", {})
+        fund["div"] = {t: e["y"] for t, e in dv.items() if t in tickers and e.get("y")}
+    except (OSError, ValueError):
+        fund["div"] = {}
+
     html = read("aleph", "template.html")
     parts = []
     for key, name in (("__P_MAP__", "map"), ("__P_PROMAP__", "promap"), ("__P_REL__", "rel"), ("__P_LEDGER__", "ledger")):
