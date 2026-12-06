@@ -1875,6 +1875,11 @@ function guideItems(){
   for(const e of evAll(F)){ const n = dayDiff(e.d); if(n >= 0 && n <= 14 && !e.done) add("cal", e.id, 100 - n, `${dLabel(n)} · ${e.title}`, e.cal + " · " + e.d, "#/pro/cal"); }
   const P = F.peers.map(fin), me = finMe(F);
   if(F.mode === "ir" && F.me && F.me.t){ const ce = evAll(F).find((e) => /실적/.test(e.title) && dayDiff(e.d) >= 0 && dayDiff(e.d) <= 60 && !e.done), cf = callFacts(F.me.t); if(ce && cf) add("next", "call" + ce.id, 75, `${ce.title}까지 ${dayDiff(ce.d)}일. 예상 질문 ${callQuestions(F, cf).length}개와 대본 뼈대가 준비돼 있다`, `${qLabel(cf.k)} 공시값 기준 · 새 분기 숫자가 들어오면 다시 뽑는다`, "#/pro/call"); }
+  if(F.mode === "ir" && F.me && F.me.t){ const cf = callFacts(F.me.t), ce = evAll(F).find((e) => e.title === "실적 발표" && dayDiff(e.d) >= 0 && dayDiff(e.d) <= 10);
+    if(cf && ce){ const QS = callQuestions(F, cf), top = QS.filter((x) => ((F.qt || {})[x.key] || x.tier || QTIER[x.key] || 2) === 1), blank = top.filter((x) => !((F.qa || {})[x.key] || "").trim());
+      if(blank.length) add("miss", "qa" + ce.id + blank.length, 85, `실적 발표까지 ${dayDiff(ce.d)}일. 1등급 질문 ${top.length}개 가운데 ${blank.length}개에 답변이 없다`, `첫 질문: ${blank[0].q.slice(0, 46)}`, "#/pro/call"); }
+    const pe = evAll(F).find((e) => e.title === "실제로 나온 질문 적기" && dayDiff(e.d) <= 0 && dayDiff(e.d) >= -14 && !e.done); if(pe && !Object.keys(F.qh || {}).length && !(F.qreal || "").trim()) add("back", "qreal" + pe.id, 78, "실적 발표가 끝났다. 실제로 나온 질문을 표시해 둔다", "다음 분기 예상 질문의 순서를 고치는 재료가 된다", "#/pro/call"); }
+  for(const t of [F.me && F.me.t, ...F.peers].filter((t, i, a) => t && a.indexOf(t) === i)){ const d = (FD.txt || {})[t]; if(d && d.nadd + d.nchg + d.ncut > 0) add("chg", "txt" + t + d.r[1], t === (F.me && F.me.t) ? 42 : 58, `${nameOf(t)} 사업보고서의 사업 설명이 달라졌다: 새로 생김 ${d.nadd} · 고쳐 씀 ${d.nchg} · 사라짐 ${d.ncut}`, `사업의 내용 · 문장 비교 (계산값) · ${d.y[1].slice(0, 4)}년 보고서`, "#/pro/call"); }
   for(const o of P) if(o.last && F.seen[o.t] && F.seen[o.t] !== o.last) add("chg", o.t + o.last, 80, `${o.name}의 ${qLabel(o.last)} 실적이 들어왔다`, "공시값 · 비교 표에 반영됨", "#/pro");
   if(!F.peers.length) add("miss", "peers", 70, "비교 묶음이 비어 있다", "폴더 " + F.name, "#/pro/grid");
   if(F.mode === "ir" && !F.me) add("miss", "me", 60, "내 회사가 정해지지 않았다", "현황진단에 내 회사 줄이 없다", "#/pro/me");
