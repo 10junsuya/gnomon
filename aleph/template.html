@@ -567,7 +567,7 @@ const SKIP_CAT = "다른 ETF";  // 회사가 아니라서 목록에서 빼요
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl = (u) => (typeof u === "string" && /^https:\/\//.test(u) ? u : "");
-const artSvg = (k) => `<svg class="art" viewBox="0 0 120 80" aria-hidden="true">${ART[k] || ART.chip || ""}</svg>`;
+const artSvg = (k) => k === "none" ? "" : `<svg class="art" viewBox="0 0 120 80" aria-hidden="true">${ART[k] || ART.chip || ""}</svg>`;
 const nameOf = (t) => (D.co[t] && D.co[t].ko) || NAMES[t] || (Q.co[t] && Q.co[t].name) || t;
 const isPriv = (t) => !!(D.co[t] && D.co[t].form === "비상장");   // 공시 재무제표가 없는 회사
 const isKr = (t) => !!(Q.co[t] && Q.co[t].src === "DART") || !!(D.co[t] && D.co[t].mkt === "한국 상장");
@@ -695,7 +695,7 @@ function productsHtml(t){
     return `<div class="prod${i===0?" open":""}"><button type="button" aria-expanded="${i===0}">${artSvg(it.art)}
       <span class="tx"><span><span class="nm">${esc(it.name)}</span> <span class="en">${esc(it.en||"")}</span></span><span class="o">${esc(it.one||"")}</span></span>
       ${it.tag?`<span class="tg">${esc(it.tag)}</span>`:""}</button>
-      <div class="more"><div class="big">${artSvg(it.art)}</div><div class="dt">
+      <div class="more">${it.art==="none"?"":`<div class="big">${artSvg(it.art)}</div>`}<div class="dt">
         ${Array.isArray(it.specs)&&it.specs.length?`<div class="kv">${it.specs.map((s) => `<div><span>${esc(s[0])}</span><span>${esc(s[1])}</span></div>`).join("")}</div>`:""}
         ${it.body?`<p>${esc(it.body)}</p>`:""}${it.gen?genHtml(it.gen):""}${subs}</div></div></div>`;
   }).join("");
