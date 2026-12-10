@@ -39,14 +39,21 @@ BOX = {
     "kor": [123, 33, 132, 43],
     "scs": [105, 4, 122, 22],
 }
-# 화재를 볼 구역. 유전 불꽃이 많은 걸프와, 건기 화전이 하루 만 건씩 잡히는 수단 남쪽 사바나는 빼요.
-FIRE_BOX = {"ukr": BOX["ukr"], "lev": BOX["lev"], "sdn": [21, 12.5, 39, 23]}
+# 위성 열 감지를 볼 구역 (앞에 있는 구역이 먼저 잡혀요)
+FIRE_BOX = {
+    "ukr": BOX["ukr"],
+    "lev": [33.5, 29, 37.5, 37.5],    # 이스라엘 · 가자 · 서안 · 레바논 · 시리아 서부
+    "sdn": [21, 10.5, 39, 23],         # 수단 (남쪽은 건기 화전이 섞여요)
+    "me": [37.5, 12, 64, 40],          # 이라크 · 이란 · 걸프 · 아라비아반도 · 예멘
+}
+# 같은 자리에서 여러 날 계속 잡히는 열은 유전 불꽃 · 공장일 가능성이 커요. 지우지 않고 '며칠 잡혔는지'를 붙여요.
+PERSIST_DAYS = 4
 
 EVENTS_V = 2
 EVENT_HOURS = 48
 FIRE_DAYS = 7
 MAX_EVENTS = 6000
-MAX_FIRES = 15000
+MAX_FIRES = 30000
 
 
 def now():
@@ -176,18 +183,23 @@ def collect_events():
 
 # ---------------------------------------------------------------- FIRMS
 FIRMS_BASE = "https://firms.modaps.eosdis.nasa.gov/data/active_fire/"
-FIRMS = [("N20", FIRMS_BASE + "noaa-20-viirs-c2/csv/J1_VIIRS_C2_Global_24h.csv"),
-         ("N21", FIRMS_BASE + "noaa-21-viirs-c2/csv/J2_VIIRS_C2_Global_24h.csv")]
+FIRMS = [("N20", FIRMS_BASE + "noaa-20-viirs-c2/csv/J1_VIIRS_C2_Global_{w}.csv"),
+         ("N21", FIRMS_BASE + "noaa-21-viirs-c2/csv/J2_VIIRS_C2_Global_{w}.csv")]
+FIRES_V = 2
 
 
 def collect_fires():
     prev = load("fires.json", {})
+    if prev.get("v") != FIRES_V:
+        prev = {}
     fires = {tuple(f[:4]): f for f in prev.get("fires", [])}
+    # 쌓인 날이 모자라면(처음이거나 구역을 넓힌 직후) 7일치 파일로 한 번에 채워요
+    window = "24h" if len({f[2] for f in fires.values()}) >= 5 else "7d"
     n = total = 0
     errs = []
     for sat, url in FIRMS:
         try:
-            text = raw(url, timeout=120).decode("utf-8", "replace")
+            text = raw(url.format(w=window), timeout=240).decode("utf-8", "replace")
         except Exception as e:
             errs.append(f"{sat}: {type(e).__name__}")
             continue
@@ -205,20 +217,34 @@ def collect_fires():
                 frp = round(float(r.get("frp") or 0), 1)
             except ValueError:
                 frp = 0
-            fires[key] = [key[0], key[1], key[2], key[3], frp, r.get("daynight", ""), b, sat]
+            fires[key] = [key[0], key[1], key[2], key[3], frp, r.get("daynight", ""), b, sat, 1]
             n += 1
     if not total:
         raise RuntimeError("받은 줄이 없어요 " + ", ".join(errs))
     cut = (now() - dt.timedelta(days=FIRE_DAYS)).strftime("%Y-%m-%d")
-    keep = sorted((f for f in fires.values() if f[2] >= cut), key=lambda f: (f[2], f[3]))[-MAX_FIRES:]
+    keep = [f for f in fires.values() if f[2] >= cut]
+    cells = {}
+    for f in keep:                       # 약 1km 칸마다 며칠 잡혔는지 세요
+        cells.setdefault((round(f[0], 2), round(f[1], 2)), set()).add(f[2])
+    for f in keep:
+        f[8:] = [len(cells[(round(f[0], 2), round(f[1], 2))])]
+    if len(keep) > MAX_FIRES:            # 넘치면 계속 타는 곳의 약한 것부터 덜어요
+        keep.sort(key=lambda f: (f[8] >= PERSIST_DAYS, -f[4]))
+        keep = keep[:MAX_FIRES]
+    keep.sort(key=lambda f: (f[2], f[3]))
+    by_box = {}
+    for f in keep:
+        by_box[f[6]] = by_box.get(f[6], 0) + 1
     save("fires.json", {
-        "asof": now().isoformat(timespec="seconds"),
+        "v": FIRES_V, "asof": now().isoformat(timespec="seconds"),
         "source": "NASA FIRMS, VIIRS 375m (NOAA-20 · NOAA-21)",
-        "note": "위성이 잡은 열이에요. 전투와 무관한 화재(농지 · 산불 · 공장)도 섞여 있어요.",
-        "window_days": FIRE_DAYS, "cols": ["lat", "lon", "date", "time_utc", "frp", "daynight", "box", "sat"],
+        "note": "위성이 잡은 열이에요. 전투와 무관한 화재(농지 · 산불 · 공장 · 유전 불꽃)도 섞여 있어요. days는 같은 자리에서 잡힌 날 수예요.",
+        "boxes": FIRE_BOX, "persist_days": PERSIST_DAYS,
+        "window_days": FIRE_DAYS, "cols": ["lat", "lon", "date", "time_utc", "frp", "daynight", "box", "sat", "days"],
         "fires": keep,
     })
-    return {"rows_read": total, "in_boxes_today": n, "fires": len(keep), "errors": errs}
+    steady = sum(1 for f in keep if f[8] >= PERSIST_DAYS)
+    return {"file": window, "rows_read": total, "matched": n, "fires": len(keep), "by_box": by_box, "steady": steady, "errors": errs}
 
 
 # ---------------------------------------------------------------- PortWatch
