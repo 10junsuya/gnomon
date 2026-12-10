@@ -41,6 +41,7 @@ BOX = {
 # 화재를 볼 구역. 유전 불꽃이 많은 걸프와, 건기 화전이 하루 만 건씩 잡히는 수단 남쪽 사바나는 빼요.
 FIRE_BOX = {"ukr": BOX["ukr"], "lev": BOX["lev"], "sdn": [21, 12.5, 39, 23]}
 
+EVENTS_V = 2
 EVENT_HOURS = 48
 FIRE_DAYS = 7
 MAX_EVENTS = 6000
@@ -120,10 +121,12 @@ def slots(n):
 
 def collect_events():
     prev = load("events.json", {})
+    if prev.get("v") != EVENTS_V:          # 저장 형식이 바뀌면 지난 것을 버리고 하루치를 다시 받아요
+        prev = {}
     done = set(prev.get("done", []))
     ev = {tuple(e[:4]): e for e in prev.get("events", []) if len(e) >= 12}   # (lat, lon, 날짜, 종류) → 줄
     daily = prev.get("daily", {})                             # 사안 → 날짜 → 건수
-    want = [s for s in slots(12 if done else 24) if s not in done]
+    want = [s for s in slots(12 if done else 96) if s not in done]
     got = miss = 0
     for s in reversed(want):
         try:
@@ -157,7 +160,7 @@ def collect_events():
     dcut = (now() - dt.timedelta(days=8)).strftime("%Y%m%d")
     daily = {k: {d: n for d, n in v.items() if d >= dcut} for k, v in daily.items()}
     save("events.json", {
-        "asof": now().isoformat(timespec="seconds"),
+        "v": EVENTS_V, "asof": now().isoformat(timespec="seconds"),
         "source": "GDELT 2.0 Event Database (gdeltproject.org)",
         "note": "기사에서 기계가 뽑은 사건이에요. 보도 기준이며, 비유로 쓴 '싸움' 같은 잘못 뽑힌 것도 섞여 있어요.",
         "window_hours": EVENT_HOURS, "kinds": ROOT_KO,
