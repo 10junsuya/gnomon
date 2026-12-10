@@ -1,0 +1,52 @@
+name: 국제 정세 자료 받아오기
+
+# 뉴스 사건(GDELT) · 위성 열 감지(NASA) · 길목 통항(IMF) · 군용기(adsb.lol)를 30분마다 모아요.
+# 자주 바뀌는 큰 파일이라 main이 아니라 data-live 가지에 한 번에 덮어써요.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/fetch_ewhas.py", ".github/workflows/ewhas.yml"]
+  schedule:
+    - cron: "7,37 * * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ewhas-live
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: 지난 자료 가져오기
+        run: |
+          mkdir -p prev
+          if git fetch -q --depth=1 origin data-live 2>/dev/null; then
+            git --work-tree=prev checkout -q FETCH_HEAD -- . || true
+            git reset -q
+          fi
+          ls prev/ewhas 2>/dev/null || echo "지난 자료 없음 (첫 실행)"
+      - run: python scripts/fetch_ewhas.py --selftest
+      - run: python scripts/fetch_ewhas.py
+      - name: data-live 가지에 올리기
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd out
+          printf '이 가지는 자동으로 덮어써요. 손으로 고치지 마세요.\n자료 출처와 주의 사항은 각 파일 안의 source · note 칸에 있어요.\n' > README.txt
+          git init -q -b data-live
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "국제 정세 자료 $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data-live
+          ls -la ewhas
