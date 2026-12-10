@@ -38,7 +38,8 @@ BOX = {
     "kor": [123, 33, 132, 43],
     "scs": [105, 4, 122, 22],
 }
-FIRE_BOX = ("ukr", "lev", "sdn")      # 유전 불꽃이 많은 걸프는 빼요
+# 화재를 볼 구역. 유전 불꽃이 많은 걸프와, 건기 화전이 하루 만 건씩 잡히는 수단 남쪽 사바나는 빼요.
+FIRE_BOX = {"ukr": BOX["ukr"], "lev": BOX["lev"], "sdn": [21, 12.5, 39, 23]}
 
 EVENT_HOURS = 48
 FIRE_DAYS = 7
@@ -69,9 +70,10 @@ def save(name, obj):
     (OUT / name).write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
-def which_box(lon, lat, keys=None):
-    for k in (keys or BOX):
-        w, s, e, n = BOX[k]
+def which_box(lon, lat, boxes=None):
+    boxes = boxes or BOX
+    for k in boxes:
+        w, s, e, n = boxes[k]
         if w <= lon <= e and s <= lat <= n:
             return k
     return ""
@@ -119,7 +121,7 @@ def slots(n):
 def collect_events():
     prev = load("events.json", {})
     done = set(prev.get("done", []))
-    ev = {tuple(e[:4]): e for e in prev.get("events", [])}   # (lat, lon, 날짜, 종류) → 줄
+    ev = {tuple(e[:4]): e for e in prev.get("events", []) if len(e) >= 12}   # (lat, lon, 날짜, 종류) → 줄
     daily = prev.get("daily", {})                             # 사안 → 날짜 → 건수
     want = [s for s in slots(12 if done else 24) if s not in done]
     got = miss = 0
@@ -132,21 +134,22 @@ def collect_events():
         got += 1
         done.add(s)
         for r in rows:
+            b = which_box(r["lon"], r["lat"])
+            if not b:                      # 관심 구역 밖의 '싸움'은 정치 기사 등 잡음이 대부분이라 버려요
+                continue
             day = r["t"][:8]
             key = (round(r["lat"], 2), round(r["lon"], 2), day, r["root"])
             e = ev.get(key)
             if e is None:
                 # [lat, lon, 날짜, 종류, 시각, 기사 수, 장소, 주체1, 주체2, 대표 기사, 대표 기사의 기사 수]
-                ev[key] = [key[0], key[1], day, r["root"], r["t"], r["n"], r["place"], r["a1"], r["a2"], r["url"], r["n"]]
+                ev[key] = [key[0], key[1], day, r["root"], r["t"], r["n"], r["place"], r["a1"], r["a2"], r["url"], r["n"], b]
             else:
                 e[5] += r["n"]
                 e[4] = max(e[4], r["t"])
                 if r["n"] > e[10]:
                     e[9], e[10], e[7], e[8] = r["url"], r["n"], r["a1"], r["a2"]
-            b = which_box(r["lon"], r["lat"])
-            if b:
-                daily.setdefault(b, {})
-                daily[b][day] = daily[b].get(day, 0) + 1
+            daily.setdefault(b, {})
+            daily[b][day] = daily[b].get(day, 0) + 1
     cut = (now() - dt.timedelta(hours=EVENT_HOURS)).strftime("%Y%m%d%H%M")
     keep = [e for e in ev.values() if e[4] >= cut]
     keep.sort(key=lambda e: -e[5])
@@ -156,9 +159,10 @@ def collect_events():
     save("events.json", {
         "asof": now().isoformat(timespec="seconds"),
         "source": "GDELT 2.0 Event Database (gdeltproject.org)",
-        "note": "기사에서 기계가 뽑은 사건이에요. 보도 기준이며 틀릴 수 있어요.",
+        "note": "기사에서 기계가 뽑은 사건이에요. 보도 기준이며, 비유로 쓴 '싸움' 같은 잘못 뽑힌 것도 섞여 있어요.",
         "window_hours": EVENT_HOURS, "kinds": ROOT_KO,
-        "cols": ["lat", "lon", "day", "kind", "last", "articles", "place", "actor1", "actor2", "url", "_top"],
+        "cols": ["lat", "lon", "day", "kind", "last", "articles", "place", "actor1", "actor2", "url", "_top", "box"],
+        "boxes": BOX,
         "events": keep, "daily": daily, "done": sorted(done)[-400:],
     })
     if not got and want:
@@ -167,72 +171,94 @@ def collect_events():
 
 
 # ---------------------------------------------------------------- FIRMS
-FIRMS = "https://firms.modaps.eosdis.nasa.gov/data/active_fire/suomi-npp-viirs-c2/csv/SUOMI_VIIRS_C2_Global_24h.csv"
+FIRMS_BASE = "https://firms.modaps.eosdis.nasa.gov/data/active_fire/"
+FIRMS = [("N20", FIRMS_BASE + "noaa-20-viirs-c2/csv/J1_VIIRS_C2_Global_24h.csv"),
+         ("N21", FIRMS_BASE + "noaa-21-viirs-c2/csv/J2_VIIRS_C2_Global_24h.csv")]
 
 
 def collect_fires():
     prev = load("fires.json", {})
     fires = {tuple(f[:4]): f for f in prev.get("fires", [])}
-    text = raw(FIRMS, timeout=120).decode("utf-8", "replace")
-    n = 0
-    for r in csv.DictReader(io.StringIO(text)):
+    n = total = 0
+    errs = []
+    for sat, url in FIRMS:
         try:
-            lat, lon = float(r["latitude"]), float(r["longitude"])
-        except (KeyError, ValueError):
+            text = raw(url, timeout=120).decode("utf-8", "replace")
+        except Exception as e:
+            errs.append(f"{sat}: {type(e).__name__}")
             continue
-        b = which_box(lon, lat, FIRE_BOX)
-        if not b or r.get("confidence", "") in ("low", "l"):
-            continue
-        key = (round(lat, 3), round(lon, 3), r.get("acq_date", ""), r.get("acq_time", ""))
-        try:
-            frp = round(float(r.get("frp") or 0), 1)
-        except ValueError:
-            frp = 0
-        fires[key] = [key[0], key[1], key[2], key[3], frp, r.get("daynight", ""), b]
-        n += 1
+        for r in csv.DictReader(io.StringIO(text)):
+            total += 1
+            try:
+                lat, lon = float(r["latitude"]), float(r["longitude"])
+            except (KeyError, ValueError):
+                continue
+            b = which_box(lon, lat, FIRE_BOX)
+            if not b or r.get("confidence", "") in ("low", "l"):
+                continue
+            key = (round(lat, 3), round(lon, 3), r.get("acq_date", ""), r.get("acq_time", ""))
+            try:
+                frp = round(float(r.get("frp") or 0), 1)
+            except ValueError:
+                frp = 0
+            fires[key] = [key[0], key[1], key[2], key[3], frp, r.get("daynight", ""), b, sat]
+            n += 1
+    if not total:
+        raise RuntimeError("받은 줄이 없어요 " + ", ".join(errs))
     cut = (now() - dt.timedelta(days=FIRE_DAYS)).strftime("%Y-%m-%d")
     keep = sorted((f for f in fires.values() if f[2] >= cut), key=lambda f: (f[2], f[3]))[-MAX_FIRES:]
     save("fires.json", {
         "asof": now().isoformat(timespec="seconds"),
-        "source": "NASA FIRMS, VIIRS (Suomi NPP) 375m",
+        "source": "NASA FIRMS, VIIRS 375m (NOAA-20 · NOAA-21)",
         "note": "위성이 잡은 열이에요. 전투와 무관한 화재(농지 · 산불 · 공장)도 섞여 있어요.",
-        "window_days": FIRE_DAYS, "cols": ["lat", "lon", "date", "time_utc", "frp", "daynight", "box"],
+        "window_days": FIRE_DAYS, "cols": ["lat", "lon", "date", "time_utc", "frp", "daynight", "box", "sat"],
         "fires": keep,
     })
-    return {"in_boxes_today": n, "fires": len(keep)}
+    return {"rows_read": total, "in_boxes_today": n, "fires": len(keep), "errors": errs}
 
 
 # ---------------------------------------------------------------- PortWatch
 PW = "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Chokepoints_Data/FeatureServer/0"
 
 
+PW_COLS = ["n_total", "n_tanker", "n_container", "n_dry_bulk", "capacity", "capacity_tanker"]
+PW_DAYS = 400
+
+
 def collect_chokepoints():
-    meta = json.loads(raw(PW + "?f=json"))
-    fields = meta.get("fields", [])
-    date_f = next((f["name"] for f in fields if f.get("type") == "esriFieldTypeDate"), None)
-    if not date_f:
-        raise RuntimeError("날짜 칸을 못 찾았어요")
-    q = urllib.parse.urlencode({"where": "1=1", "outFields": "*", "orderByFields": f"{date_f} DESC",
-                                "resultRecordCount": 2000, "returnGeometry": "false", "f": "json"})
-    j = json.loads(raw(PW + "/query?" + q, timeout=90))
-    if "error" in j:
-        raise RuntimeError(str(j["error"])[:200])
-    rows = []
-    for f in j.get("features", []):
-        a = f.get("attributes", {})
-        d = a.get(date_f)
-        if isinstance(d, (int, float)):
-            a[date_f] = dt.datetime.fromtimestamp(d / 1000, UTC).strftime("%Y-%m-%d")
-        rows.append({k: v for k, v in a.items() if v is not None and not k.lower().startswith(("objectid", "shape"))})
-    if not rows:
+    since = (now() - dt.timedelta(days=PW_DAYS)).strftime("%Y-%m-%d")
+    ports, offset, latest = {}, 0, ""
+    for _ in range(12):
+        q = urllib.parse.urlencode({"where": f"date >= DATE '{since}'", "outFields": "date,portid,portname," + ",".join(PW_COLS),
+                                    "orderByFields": "date DESC", "resultOffset": offset, "resultRecordCount": 2000,
+                                    "returnGeometry": "false", "f": "json"})
+        j = json.loads(raw(PW + "/query?" + q, timeout=90))
+        if "error" in j:
+            raise RuntimeError(str(j["error"])[:200])
+        feats = j.get("features", [])
+        for f in feats:
+            a = f.get("attributes", {})
+            d = a.get("date")
+            if isinstance(d, (int, float)):
+                d = dt.datetime.fromtimestamp(d / 1000, UTC).strftime("%Y-%m-%d")
+            if not d or not a.get("portname"):
+                continue
+            latest = max(latest, d)
+            ports.setdefault(a["portname"], []).append([d] + [a.get(c) for c in PW_COLS])
+        offset += len(feats)
+        if not feats or not j.get("exceededTransferLimit"):
+            break
+    if not ports:
         raise RuntimeError("받은 줄이 없어요")
+    for v in ports.values():
+        v.sort()
     save("chokepoints.json", {
         "asof": now().isoformat(timespec="seconds"),
         "source": "IMF PortWatch, Daily Chokepoints Data (IMF · University of Oxford)",
         "note": "선박 위치 신호로 추정한 하루 통항 수예요. 보통 5~7일 늦게 나와요.",
-        "date_field": date_f, "fields": {f["name"]: f.get("alias", "") for f in fields}, "rows": rows,
+        "cols": ["date"] + PW_COLS, "latest": latest, "ports": ports,
     })
-    return {"rows": len(rows), "latest": rows[0].get(date_f)}
+    return {"ports": len(ports), "rows": offset, "latest": latest}
 
 
 # ---------------------------------------------------------------- 군용기
