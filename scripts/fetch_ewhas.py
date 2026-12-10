@@ -5,6 +5,7 @@
   - 위성 열 감지: NASA FIRMS (VIIRS 24시간 파일, 관심 지역만)
   - 길목 통항: IMF PortWatch (하루 단위)
   - 군용기: adsb.lol (지금 떠 있는 것의 한 장면)
+  - 인공위성 궤도: CelesTrak (6시간에 한 번)
 
 원칙
   - 지어내지 않아요. 받은 값만 넣고, 실패한 출처는 지난 자료를 그대로 두고 status.json에 오류를 적어요.
@@ -41,6 +42,7 @@ BOX = {
 # 화재를 볼 구역. 유전 불꽃이 많은 걸프와, 건기 화전이 하루 만 건씩 잡히는 수단 남쪽 사바나는 빼요.
 FIRE_BOX = {"ukr": BOX["ukr"], "lev": BOX["lev"], "sdn": [21, 12.5, 39, 23]}
 
+EVENTS_V = 2
 EVENT_HOURS = 48
 FIRE_DAYS = 7
 MAX_EVENTS = 6000
@@ -120,10 +122,12 @@ def slots(n):
 
 def collect_events():
     prev = load("events.json", {})
+    if prev.get("v") != EVENTS_V:          # 저장 형식이 바뀌면 지난 것을 버리고 하루치를 다시 받아요
+        prev = {}
     done = set(prev.get("done", []))
     ev = {tuple(e[:4]): e for e in prev.get("events", []) if len(e) >= 12}   # (lat, lon, 날짜, 종류) → 줄
     daily = prev.get("daily", {})                             # 사안 → 날짜 → 건수
-    want = [s for s in slots(12 if done else 24) if s not in done]
+    want = [s for s in slots(12 if done else 96) if s not in done]
     got = miss = 0
     for s in reversed(want):
         try:
@@ -157,7 +161,7 @@ def collect_events():
     dcut = (now() - dt.timedelta(days=8)).strftime("%Y%m%d")
     daily = {k: {d: n for d, n in v.items() if d >= dcut} for k, v in daily.items()}
     save("events.json", {
-        "asof": now().isoformat(timespec="seconds"),
+        "v": EVENTS_V, "asof": now().isoformat(timespec="seconds"),
         "source": "GDELT 2.0 Event Database (gdeltproject.org)",
         "note": "기사에서 기계가 뽑은 사건이에요. 보도 기준이며, 비유로 쓴 '싸움' 같은 잘못 뽑힌 것도 섞여 있어요.",
         "window_hours": EVENT_HOURS, "kinds": ROOT_KO,
@@ -282,9 +286,45 @@ def collect_mil():
     return {"aircraft": len(ac)}
 
 
+# ---------------------------------------------------------------- 인공위성 궤도
+TLE_GROUPS = ["stations", "starlink", "gnss", "military", "resource"]
+TLE_HOURS = 6      # 궤도 값은 하루 몇 번만 바뀌어요. CelesTrak에 부담을 주지 않게 6시간에 한 번만 받아요.
+
+
+def collect_tle():
+    prev = load("tle.json", {})
+    try:
+        age = (now() - dt.datetime.fromisoformat(prev["asof"])).total_seconds() / 3600
+    except Exception:
+        age = 1e9
+    if age < TLE_HOURS and prev.get("groups"):
+        save("tle.json", prev)
+        return {"kept": True, "age_hours": round(age, 1), "sats": {g: t.count("\n") // 3 for g, t in prev["groups"].items()}}
+    groups, errs = dict(prev.get("groups", {})), []
+    for g in TLE_GROUPS:
+        try:
+            t = raw(f"https://celestrak.org/NORAD/elements/gp.php?GROUP={g}&FORMAT=tle", timeout=90).decode("utf-8", "replace")
+            lines = [x.rstrip() for x in t.splitlines() if x.strip()]
+            if len(lines) < 3 or not lines[1].startswith("1 ") or not lines[2].startswith("2 "):
+                raise ValueError("궤도 값 형식이 아니에요")
+            groups[g] = "\n".join(lines) + "\n"
+        except Exception as e:
+            errs.append(f"{g}: {type(e).__name__}")
+    if not groups:
+        raise RuntimeError("하나도 못 받았어요 " + ", ".join(errs))
+    save("tle.json", {
+        "asof": now().isoformat(timespec="seconds"),
+        "source": "CelesTrak (celestrak.org), 미국 우주군 공개 궤도 값",
+        "note": "궤도 값으로 지금 위치를 계산해요. 몇 km의 오차가 있고, 기밀 위성은 없어요.",
+        "groups": groups,
+    })
+    return {"sats": {g: t.count("\n") // 3 for g, t in groups.items()}, "errors": errs}
+
+
 # ---------------------------------------------------------------- 실행
 SOURCES = [("events", collect_events, "events.json"), ("fires", collect_fires, "fires.json"),
-           ("chokepoints", collect_chokepoints, "chokepoints.json"), ("mil", collect_mil, "mil.json")]
+           ("chokepoints", collect_chokepoints, "chokepoints.json"), ("mil", collect_mil, "mil.json"),
+           ("tle", collect_tle, "tle.json")]
 
 
 def selftest():
