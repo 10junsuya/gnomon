@@ -553,6 +553,23 @@ a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(
 .su-peers label{display:flex; width:100%; align-items:baseline; gap:10px; padding:11px 16px; cursor:pointer; font-size:14px} .su-peers label+label{border-top:1px solid var(--line2)} .su-peers label:hover{background:#FAFAFB}
 .su-peers input{align-self:center; width:16px; height:16px; accent-color:var(--ink); margin:0} .su-peers span{margin-left:auto; font-size:12px; color:var(--muted); text-align:right} .su-peers .empty{padding:14px 16px; color:var(--muted)}
 .su-go{display:flex; align-items:center; gap:14px; margin-top:4px} .su-go .pbtn{padding:10px 18px; font-size:14px; border-radius:6px} .su-go span{font-size:12px; color:var(--muted)}
+/* 2026-12-12 앱 전체 다듬기 (unslop 점검). 굵은 막대 · 알약 모양 · 브라우저 기본 모양을 걷어 내고 모서리를 한 가지로 */
+.sec>h2,.two h2,.pov h2{border-bottom:1px solid var(--ink)}
+.tabs a.on,.ptab a.on{font-weight:600}
+.pm .ptab a{color:var(--muted)} .pm .ptab a.on{color:var(--ink)} .pm .ptab a:hover{text-decoration:none; color:var(--ink)}
+.cc{border-radius:4px} .calg>div.td b{border-radius:4px} .pn a em.b{border-radius:4px}
+#hubco{border-radius:4px !important}
+.ph .cmd button,.ph .cmd kbd,.pm .tools input,.pm .tools select,.list,.scope{border-radius:4px}
+.su-box,.su-list,.su-me,.su-peers{border-radius:4px} .su-quick button,.su-go .pbtn{border-radius:4px}
+.pinds{margin:0 !important} .pinds a{font-size:17px; font-weight:600; padding:14px 4px}
+/* 브라우저 기본 모양: 파일 고르기 · 날짜 · 선택칸 */
+.pm input[type=file]{font-size:13px; color:var(--muted)}
+.pm input[type=file]::file-selector-button{font:inherit; font-size:13px; border:1px solid var(--btn); background:#fff; border-radius:3px; padding:6px 11px; margin-right:10px; cursor:pointer; color:var(--ink)}
+.pm input[type=file]::file-selector-button:hover{border-color:var(--ink)}
+.pm select,.pm .tools select{appearance:none; -webkit-appearance:none; padding-right:26px; cursor:pointer;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5l3 3 3-3' fill='none' stroke='%23666' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 8px center/12px}
+.pm input:focus,.pm select:focus,.pm textarea:focus{outline:none; border-color:var(--ink)}
+.pm input[type=checkbox]{accent-color:var(--ink)}
 </style>
 </head>
 <body>
@@ -724,7 +741,7 @@ const SOON = {
 function soon(k){
   const S = SOON[k] || ["준비 중", ""];
   return crumb([["노몬"],[S[0]]]) + `<header class="head"><div class="row"><h1>${esc(S[0])}</h1><span class="meta">준비 중</span></div><p>${esc(S[1])}</p>
-    ${S[2] ? `<p style="font-size:14px"><a href="index.html">지금 앱에서 열기</a></p>` : ""}</header>`;
+    ${S[2] ? `<p><a class="btn" href="index.html" style="color:var(--ink); text-decoration:none">지금 앱에서 열기</a></p>` : ""}</header>`;
 }
 
 function genHtml(g){
