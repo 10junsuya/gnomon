@@ -156,6 +156,12 @@ def main():
             names[t] = v["ko"]
     for sec in ("chain", "products", "px"):
         slim[sec].update(extra.get(sec, {}))
+    # 예전 앱 목록(companies.json)에 있는 회사의 소개 글을 새 화면에서만 바꿔요. companies.json 과 index.html 은 그대로예요
+    for t, v in extra.get("co_over", {}).items():
+        if t not in slim["co"]:
+            print("co_over 의 %s 는 회사 목록에 없어요." % t)
+            return 1
+        slim["co"][t] = dict(slim["co"][t], **v)
     kr = json.loads(read("data", "quarterly_kr.json"))
     for t, e in kr.get("co", {}).items():
         if t in extra["co"] and t not in quarterly["co"]:
