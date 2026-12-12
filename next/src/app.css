@@ -426,3 +426,14 @@ th:has(> .sr) { position: relative; }
 .band .tbl .sub { color: var(--color-graphite-muted); }
 .key .km { width: 2px; height: 12px; background: var(--color-amber); }
 .tocs { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-lg); margin-top: var(--space-sm); }
+
+/* Pro: 회사 찾기, 내려받기 */
+.ffind .grow { flex: 1 1 320px; } .ffind .grow .field { width: 100%; }
+.count2 { margin: 0 0 var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); } .count2 b { color: var(--color-ink); }
+.findt .sortb svg { fill: var(--color-muted); } .findt th[aria-sort=descending] .sortb svg, .findt th[aria-sort=ascending] .sortb svg { fill: var(--color-accent); }
+.unit2 { font-weight: 400; font-size: var(--text-xs); color: var(--color-muted); }
+.more { display: flex; align-items: center; gap: var(--space-md); margin: var(--space-md) 0 0; }
+.btn:disabled { color: var(--color-muted); cursor: not-allowed; }
+.outs { list-style: none; margin: 0; padding: 0; max-width: 760px; }
+.outs li { display: flex; justify-content: space-between; align-items: center; gap: var(--space-lg); padding: var(--space-md) 0; border-top: var(--rule-hair) solid var(--color-rule); }
+.outs b { font-weight: 600; } .outs p { margin: var(--space-3xs) 0 0; font-size: var(--text-sm); }

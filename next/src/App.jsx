@@ -6,6 +6,8 @@ const Indicators = lazy(() => import('./Macro').then(m => ({default: m.Indicator
 const Calendar = lazy(() => import('./Macro').then(m => ({default: m.Calendar})));
 const ProGrid = lazy(() => import('./ProMore').then(m => ({default: m.ProGrid})));
 const ProVu = lazy(() => import('./ProMore').then(m => ({default: m.ProVu})));
+const ProFind = lazy(() => import('./ProFind').then(m => ({default: m.ProFind})));
+const ProOut = lazy(() => import('./ProFind').then(m => ({default: m.ProOut})));
 const PP = new URLSearchParams(location.search).get('p');
 const Parts = lazy(() => import('./Parts'));
 const ProSave = lazy(() => import('./ProSave'));
@@ -169,7 +171,7 @@ export default function App() {
   return (
     <div className="app">
       <Top on={S === 'map' ? '산업 지도' : S === 'co' || S === 'vs' ? '회사' : S === 'proj' ? '프로젝트' : S === 'watch' ? '관심 회사' : S === 'cal' ? '발표 캘린더' : S === 'ind' ? '지표' : ''} />
-      {S === 'home' ? <Home /> : S === 'map' ? <MapPage /> : S === 'ind' ? <Suspense fallback={null}><Indicators /></Suspense> : S === 'cal' ? <Suspense fallback={null}><Calendar /></Suspense> : S === 'watch' ? <Suspense fallback={null}><Watch /></Suspense> : S === 'proj' ? <Suspense fallback={null}><Projects /></Suspense> : S === 'vs' ? <Suspense fallback={null}><Versus /></Suspense> : S === 'parts' ? <Suspense fallback={null}><Parts /></Suspense> : S === 'co' ? <Company /> : PP === 'grid' ? <Suspense fallback={null}><ProGrid /></Suspense> : PP === 'vu' ? <Suspense fallback={null}><ProVu /></Suspense> : <Pro />}
+      {S === 'home' ? <Home /> : S === 'map' ? <MapPage /> : S === 'ind' ? <Suspense fallback={null}><Indicators /></Suspense> : S === 'cal' ? <Suspense fallback={null}><Calendar /></Suspense> : S === 'watch' ? <Suspense fallback={null}><Watch /></Suspense> : S === 'proj' ? <Suspense fallback={null}><Projects /></Suspense> : S === 'vs' ? <Suspense fallback={null}><Versus /></Suspense> : S === 'parts' ? <Suspense fallback={null}><Parts /></Suspense> : S === 'co' ? <Company /> : PP === 'grid' ? <Suspense fallback={null}><ProGrid /></Suspense> : PP === 'vu' ? <Suspense fallback={null}><ProVu /></Suspense> : PP === 'find' ? <Suspense fallback={null}><ProFind /></Suspense> : PP === 'out' ? <Suspense fallback={null}><ProOut /></Suspense> : <Pro />}
     </div>
   );
 }
