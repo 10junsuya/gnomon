@@ -1,4 +1,5 @@
 import {useState, lazy, Suspense} from 'react';
+const Parts = lazy(() => import('./Parts'));
 const ProSave = lazy(() => import('./ProSave'));
 import home from './home.json';
 import {co} from './co';
@@ -158,7 +159,7 @@ export default function App() {
   return (
     <div className="app">
       <Top on={S === 'map' ? '산업 지도' : S === 'co' ? '회사' : ''} />
-      {S === 'home' ? <Home /> : S === 'map' ? <MapPage /> : S === 'co' ? <Company /> : <Pro />}
+      {S === 'home' ? <Home /> : S === 'map' ? <MapPage /> : S === 'parts' ? <Suspense fallback={null}><Parts /></Suspense> : S === 'co' ? <Company /> : <Pro />}
     </div>
   );
 }
