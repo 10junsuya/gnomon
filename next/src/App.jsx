@@ -11,6 +11,12 @@ const ProOut = lazy(() => import('./ProFind').then(m => ({default: m.ProOut})));
 const ProCallPage = lazy(() => import('./ProCall').then(m => ({default: m.ProCallPage})));
 const ProCalPage = lazy(() => import('./ProCall').then(m => ({default: m.ProCalPage})));
 const ProMap = lazy(() => import('./ProMap'));
+const ProBoard = lazy(() => import('./ProSmall').then(m => ({default: m.ProBoard})));
+const ProMe = lazy(() => import('./ProSmall').then(m => ({default: m.ProMe})));
+const ProFolder = lazy(() => import('./ProSmall').then(m => ({default: m.ProFolder})));
+const ProRel = lazy(() => import('./ProSmall').then(m => ({default: m.ProRel})));
+const ProNews = lazy(() => import('./ProSmall').then(m => ({default: m.ProNews})));
+const ProSrc = lazy(() => import('./ProSmall').then(m => ({default: m.ProSrc})));
 const PP = new URLSearchParams(location.search).get('p');
 const Parts = lazy(() => import('./Parts'));
 const ProSave = lazy(() => import('./ProSave'));
@@ -138,7 +144,7 @@ function Pro() {
       <div className="tabs sub" role="tablist" aria-label="Pro 메뉴">{[['today', '오늘'], ['grid', '비교'], ['call', '실적 발표 준비'], ['vu', '밸류업 진단'], ['cal', '달력'], ['find', '회사'], ['map', '산업'], ['out', '내려받기']].map(([k, n]) => <a key={k} role="tab" aria-selected={k === 'today'} href={'?s=pro' + (k === 'today' ? '' : '&p=' + k)}>{n}</a>)}</div>
       <header className="chd">
         <div><h1>오늘</h1><p className="lead">{pro.folder}, {pro.date}. 내 회사 {pro.me}</p></div>
-        <div className="acts"><button type="button" className="btn">폴더 설정</button><button type="button" className="btn pri" onClick={() => setSave(true)}>자료 담기</button></div>
+        <div className="acts"><a className="btn" href="?s=pro&p=folder">폴더 설정</a><button type="button" className="btn pri" onClick={() => setSave(true)}>자료 담기</button></div>
       </header>
       <div className="wide">
         <section className="band" aria-labelledby="cmp">
@@ -160,9 +166,9 @@ function Pro() {
           </section>
           <aside>
             <h2>이번 주기</h2>
-            <div className="empty"><p>{pro.cycle}</p><button type="button" className="btn sm">달력 열기</button></div>
+            <div className="empty"><p>{pro.cycle}</p><a className="btn sm" href="?s=pro&p=cal">달력 열기</a></div>
             <h2 style={{marginTop: 'var(--space-lg)'}}>자료함</h2>
-            <div className="empty"><p>담은 자료가 없다. 자료 찾기에서 담는다.</p><button type="button" className="btn sm">자료 찾기</button></div>
+            <div className="empty"><p>담은 자료가 없다. 자료 찾기에서 담는다.</p><a className="btn sm" href="?s=pro&p=board">자료함 열기</a></div>
           </aside>
         </div>
       </div>
@@ -174,7 +180,7 @@ export default function App() {
   return (
     <div className="app">
       <Top on={S === 'map' ? '산업 지도' : S === 'co' || S === 'vs' ? '회사' : S === 'proj' ? '프로젝트' : S === 'watch' ? '관심 회사' : S === 'cal' ? '발표 캘린더' : S === 'ind' ? '지표' : ''} />
-      {S === 'home' ? <Home /> : S === 'map' ? <MapPage /> : S === 'ind' ? <Suspense fallback={null}><Indicators /></Suspense> : S === 'cal' ? <Suspense fallback={null}><Calendar /></Suspense> : S === 'watch' ? <Suspense fallback={null}><Watch /></Suspense> : S === 'proj' ? <Suspense fallback={null}><Projects /></Suspense> : S === 'vs' ? <Suspense fallback={null}><Versus /></Suspense> : S === 'parts' ? <Suspense fallback={null}><Parts /></Suspense> : S === 'co' ? <Company /> : PP === 'grid' ? <Suspense fallback={null}><ProGrid /></Suspense> : PP === 'vu' ? <Suspense fallback={null}><ProVu /></Suspense> : PP === 'map' ? <Suspense fallback={null}><ProMap /></Suspense> : PP === 'call' ? <Suspense fallback={null}><ProCallPage /></Suspense> : PP === 'cal' ? <Suspense fallback={null}><ProCalPage /></Suspense> : PP === 'find' ? <Suspense fallback={null}><ProFind /></Suspense> : PP === 'out' ? <Suspense fallback={null}><ProOut /></Suspense> : <Pro />}
+      {S === 'home' ? <Home /> : S === 'map' ? <MapPage /> : S === 'ind' ? <Suspense fallback={null}><Indicators /></Suspense> : S === 'cal' ? <Suspense fallback={null}><Calendar /></Suspense> : S === 'watch' ? <Suspense fallback={null}><Watch /></Suspense> : S === 'proj' ? <Suspense fallback={null}><Projects /></Suspense> : S === 'vs' ? <Suspense fallback={null}><Versus /></Suspense> : S === 'parts' ? <Suspense fallback={null}><Parts /></Suspense> : S === 'co' ? <Company /> : PP === 'grid' ? <Suspense fallback={null}><ProGrid /></Suspense> : PP === 'vu' ? <Suspense fallback={null}><ProVu /></Suspense> : PP === 'board' ? <Suspense fallback={null}><ProBoard /></Suspense> : PP === 'me' ? <Suspense fallback={null}><ProMe /></Suspense> : PP === 'folder' ? <Suspense fallback={null}><ProFolder /></Suspense> : PP === 'rel' ? <Suspense fallback={null}><ProRel /></Suspense> : PP === 'news' ? <Suspense fallback={null}><ProNews /></Suspense> : PP === 'src' ? <Suspense fallback={null}><ProSrc /></Suspense> : PP === 'map' ? <Suspense fallback={null}><ProMap /></Suspense> : PP === 'call' ? <Suspense fallback={null}><ProCallPage /></Suspense> : PP === 'cal' ? <Suspense fallback={null}><ProCalPage /></Suspense> : PP === 'find' ? <Suspense fallback={null}><ProFind /></Suspense> : PP === 'out' ? <Suspense fallback={null}><ProOut /></Suspense> : <Pro />}
     </div>
   );
 }

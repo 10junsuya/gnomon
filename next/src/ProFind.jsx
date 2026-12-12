@@ -70,6 +70,7 @@ export function ProOut() {
       <ul className="outs">{items.map(([n, d, fn]) => (
         <li key={n}><div><b>{n}</b><p className="mut">{d}</p></div>
           {fn ? <button type="button" className="btn pri" onClick={fn}>받기</button> : <button type="button" className="btn" disabled>시안에서는 준비 중</button>}</li>))}</ul>
+      <p className="more"><a className="btn" href="?s=pro&p=news">바뀐 것 보기</a><a className="btn" href="?s=pro&p=src">출처 목록 보기</a><a className="btn" href="?s=pro&p=rel">관계 찾기</a></p>
       <ul className="notes"><li>아래 세 가지는 지금 앱에는 있는 기능이에요. 이 시안에는 그 자료를 아직 옮기지 않아서 버튼을 꺼 뒀어요.</li><li>PPT로 내보내기와 지형도 그림 저장은 지금 앱에도 아직 없어요.</li></ul>
     </ProShell>);
 }

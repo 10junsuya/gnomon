@@ -56,7 +56,7 @@ function CoHub() {
       </div></div>
     <div className="hub3">
       <div><p className="hlab">{c.lab[0]} {c.up.length}</p>{c.up.length ? <ul className="hlist">{c.up.map(r => <Li key={r[0]} r={r} />)}</ul> : <p className="mut">정리된 곳이 없어요.</p>}</div>
-      <div className="hme"><h3>{c.n}</h3><p className="hrole">{c.role}</p><p>{c.one}</p><p className="hrole">지형도에서 맡은 단계: {c.inMap.length ? c.inMap.join(', ') : '이 지형도에는 없는 회사'}</p></div>
+      <div className="hme"><h3>{c.n}</h3><p className="hrole">{c.role}</p><p>{c.one}</p><p className="hrole">지형도에서 맡은 단계: {c.inMap.length ? c.inMap.join(', ') : '이 지형도에는 없는 회사'}</p><a className="linkd" href={'?s=pro&p=rel&t=' + t}>모든 관계 보기</a></div>
       <div><p className="hlab">{c.lab[1]} {c.down.length}</p>{c.down.length ? <ul className="hlist">{c.down.map(r => <Li key={r[0]} r={r} />)}</ul> : <p className="mut">정리된 곳이 없어요.</p>}</div>
     </div>
     <p className="how">노몬에 정리된 대표 상대만 나와요. 거래 상대가 정리된 회사 {Object.keys(all).length}곳을 찾을 수 있어요.</p>
