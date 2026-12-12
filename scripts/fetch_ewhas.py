@@ -317,6 +317,27 @@ TLE_GROUPS = ["stations", "starlink", "gnss", "military", "resource"]
 TLE_HOURS = 6      # 궤도 값은 하루 몇 번만 바뀌어요. CelesTrak에 부담을 주지 않게 6시간에 한 번만 받아요.
 
 
+def sat_owners(groups, prev):
+    """위성마다 소유국 부호(CelesTrak 위성 목록의 OWNER 칸). {NORAD 번호: 부호}. 못 받으면 지난번 것을 써요."""
+    want = set()
+    for t in groups.values():
+        for line in t.splitlines():
+            if line.startswith("1 "):
+                want.add(line[2:7].strip().lstrip("0"))
+    try:
+        rows = csv.DictReader(io.StringIO(raw("https://celestrak.org/pub/satcat.csv", timeout=120).decode("utf-8", "replace")))
+        out = {}
+        for r in rows:
+            n = (r.get("NORAD_CAT_ID") or "").strip().lstrip("0")
+            if n in want and (r.get("OWNER") or "").strip():
+                out[n] = r["OWNER"].strip()
+        if not out:
+            raise ValueError("소유국 칸을 못 찾았어요")
+        return out
+    except Exception:
+        return prev
+
+
 def collect_tle():
     prev = load("tle.json", {})
     try:
@@ -338,13 +359,15 @@ def collect_tle():
             errs.append(f"{g}: {type(e).__name__}")
     if not groups:
         raise RuntimeError("하나도 못 받았어요 " + ", ".join(errs))
+    owners = sat_owners(groups, prev.get("owners", {}))
     save("tle.json", {
         "asof": now().isoformat(timespec="seconds"),
         "source": "CelesTrak (celestrak.org), 미국 우주군 공개 궤도 값",
         "note": "궤도 값으로 지금 위치를 계산해요. 몇 km의 오차가 있고, 기밀 위성은 없어요.",
         "groups": groups,
+        "owners": owners,
     })
-    return {"sats": {g: t.count("\n") // 3 for g, t in groups.items()}, "errors": errs}
+    return {"sats": {g: t.count("\n") // 3 for g, t in groups.items()}, "owners": len(owners), "errors": errs}
 
 
 # ---------------------------------------------------------------- 실행
