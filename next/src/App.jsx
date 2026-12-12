@@ -1,4 +1,5 @@
-import {useState} from 'react';
+import {useState, lazy, Suspense} from 'react';
+const ProSave = lazy(() => import('./ProSave'));
 import home from './home.json';
 import {co} from './co';
 import {pro} from './pro';
@@ -108,6 +109,7 @@ function Company() {
 const numOf = v => { const n = parseFloat(String(v).replace(/[,%+]/g, '')); return isNaN(n) ? null : n; };
 function Pro() {
   const [sort, setSort] = useState({i: 2, dir: -1});
+  const [save, setSave] = useState(new URLSearchParams(location.search).get('d') === '1');
   const rows = [...pro.rows].sort((a, b) => {
     const x = numOf(a[sort.i]), y = numOf(b[sort.i]);
     if (x === null || y === null) return x === y ? 0 : x === null ? 1 : -1;
@@ -116,10 +118,11 @@ function Pro() {
   const flip = i => setSort(s => ({i, dir: s.i === i ? -s.dir : -1}));
   return (
     <main className="page pro">
+      {save && <Suspense fallback={null}><ProSave open onClose={() => setSave(false)} companies={pro.rows.map(r => r[0])} today={pro.date} /></Suspense>}
       <div className="tabs sub" role="tablist" aria-label="Pro 메뉴">{pro.nav.map(n => <button type="button" key={n} role="tab" aria-selected={n === '오늘'}>{n}</button>)}</div>
       <header className="chd">
         <div><h1>오늘</h1><p className="lead">{pro.folder}, {pro.date}. 내 회사 {pro.me}</p></div>
-        <div className="acts"><button type="button" className="btn">폴더 설정</button><button type="button" className="btn pri">자료 담기</button></div>
+        <div className="acts"><button type="button" className="btn">폴더 설정</button><button type="button" className="btn pri" onClick={() => setSave(true)}>자료 담기</button></div>
       </header>
       <div className="wide">
         <section className="band" aria-labelledby="cmp">
