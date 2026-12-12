@@ -1,6 +1,7 @@
 import {useState, lazy, Suspense} from 'react';
 const Versus = lazy(() => import('./Versus'));
 const Projects = lazy(() => import('./Projects'));
+const Watch = lazy(() => import('./Watch'));
 const Parts = lazy(() => import('./Parts'));
 const ProSave = lazy(() => import('./ProSave'));
 import home from './home.json';
@@ -9,6 +10,7 @@ import {pro} from './pro';
 import {aiMap} from './map';
 import Hairline from './Hairline';
 import MapPage from './MapPage';
+import {useWatch} from './watch';
 
 const S = new URLSearchParams(location.search).get('s') || 'home';
 
@@ -17,7 +19,7 @@ function Top({on}) {
   return (
     <header className="top">
       <a className="wordmark" href="?" aria-label="노몬 처음 화면">GNOMON</a>
-      <nav aria-label="주 메뉴">{nav.map(n => <a key={n} href={n === '산업 지도' ? '?s=map' : n === '프로젝트' ? '?s=proj' : n === '회사' ? '?s=home' : '#'} aria-current={n === on ? 'page' : undefined}>{n}</a>)}</nav>
+      <nav aria-label="주 메뉴">{nav.map(n => <a key={n} href={n === '산업 지도' ? '?s=map' : n === '프로젝트' ? '?s=proj' : n === '회사' ? '?s=home' : n === '관심 회사' ? '?s=watch' : '#'} aria-current={n === on ? 'page' : undefined}>{n}</a>)}</nav>
       <input className="field" type="search" name="q" aria-label="회사 검색" placeholder="회사 이름이나 기호" autoComplete="off" />
       <a className="btn sm" href="?s=pro">Pro workspace</a>
     </header>
@@ -65,6 +67,7 @@ function Home() {
 
 function Company() {
   const [tab, setTab] = useState('개요');
+  const [watch, toggleWatch] = useWatch();
   const stops = [['파운드리와 메모리', '칩을 만들고 메모리를 대요'], ['AI 칩', '엔비디아, AMD, 브로드컴'], ['데이터센터와 클라우드', 'AI 칩을 모아 빌려줘요'], ['AI 서비스', '']];
   return (
     <main className="page co">
@@ -74,7 +77,7 @@ function Company() {
           <h1>{co.name}</h1>
           <p className="chips"><span className="chip">{co.sym}</span><span className="chip">{co.tag}</span></p>
           <p className="lead">{co.one}</p>
-          <div className="acts"><button type="button" className="btn pri">관심 회사에 추가</button><button type="button" className="btn">작업 폴더에 담기</button></div>
+          <div className="acts"><button type="button" className="btn pri" aria-pressed={watch.includes(co.sym)} onClick={() => toggleWatch(co.sym)}>{watch.includes(co.sym) ? '관심 회사에서 빼기' : '관심 회사에 추가'}</button><button type="button" className="btn">작업 폴더에 담기</button></div>
         </div>
         <figure className="fig-hero"><Hairline name="rack" label="서버를 층층이 쌓은 AI 서버 랙 그림" /><figcaption>AI 서버 랙. 서버에 마우스를 올리면 빠져나와요</figcaption></figure>
       </header>
@@ -160,8 +163,8 @@ function Pro() {
 export default function App() {
   return (
     <div className="app">
-      <Top on={S === 'map' ? '산업 지도' : S === 'co' || S === 'vs' ? '회사' : S === 'proj' ? '프로젝트' : ''} />
-      {S === 'home' ? <Home /> : S === 'map' ? <MapPage /> : S === 'proj' ? <Suspense fallback={null}><Projects /></Suspense> : S === 'vs' ? <Suspense fallback={null}><Versus /></Suspense> : S === 'parts' ? <Suspense fallback={null}><Parts /></Suspense> : S === 'co' ? <Company /> : <Pro />}
+      <Top on={S === 'map' ? '산업 지도' : S === 'co' || S === 'vs' ? '회사' : S === 'proj' ? '프로젝트' : S === 'watch' ? '관심 회사' : ''} />
+      {S === 'home' ? <Home /> : S === 'map' ? <MapPage /> : S === 'watch' ? <Suspense fallback={null}><Watch /></Suspense> : S === 'proj' ? <Suspense fallback={null}><Projects /></Suspense> : S === 'vs' ? <Suspense fallback={null}><Versus /></Suspense> : S === 'parts' ? <Suspense fallback={null}><Parts /></Suspense> : S === 'co' ? <Company /> : <Pro />}
     </div>
   );
 }
