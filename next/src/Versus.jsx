@@ -9,7 +9,7 @@ const num = v => { const n = parseFloat(String(v).replace(/[,%+]/g, '')); return
 const MONEY = [['매출', '매출'], ['영업이익', '영업이익'], ['순이익', '순이익'], ['최근 4개 분기', '최근 4개 분기 매출 합']];
 const RATIO = [['영업이익률', '영업이익률'], ['매출, 1년 전', '매출 성장 (1년 전 같은 분기 대비)']];
 const wa = n => { const c = n.charCodeAt(n.length - 1); return c >= 0xac00 && c <= 0xd7a3 ? ((c - 0xac00) % 28 ? '과' : '와') : (/[lmnrLMNR136780]$/.test(n) ? '과' : '와'); };
-const split = s => s === '—' ? [] : s.split(/[,·]/).map(x => x.trim()).filter(Boolean);
+const split = s => num(s) === null && s.length < 2 ? [] : s.split(/[,·]/).map(x => x.trim()).filter(Boolean);
 
 function Pick({label, value, onPick, other}) {
   const [q, setQ] = useState(''); const [i, setI] = useState(0); const id = useId();
@@ -37,7 +37,7 @@ export default function Versus() {
   const [b, setB] = useState(ok(Q.get('b')) || 'AMD');
   const A = all.co[a], B = all.co[b], v = (c, k) => c.r[ix(k)];
   const sameCur = A.cur === B.cur;
-  const noData = [A, B].filter(c => v(c, '매출') === '—').map(c => c.n).join(', ');
+  const noData = [A, B].filter(c => num(v(c, '매출')) === null).map(c => c.n).join(', ');
   const Row = ({k, label, bars}) => {
     const x = num(v(A, k)), y = num(v(B, k)), max = Math.max(Math.abs(x || 0), Math.abs(y || 0)) || 1;
     return (
@@ -86,7 +86,7 @@ export default function Versus() {
           <h2 id="sh">두 회사가 겹치는 곳</h2>
           <dl className="dl">{['사 오는 곳', '파는 곳'].map(k => <div key={k}><dt>{k}</dt><dd>{both(k).length ? both(k).join(', ') : '겹치는 곳이 없어요'}</dd></div>)}</dl>
         </section>
-        <ul className="notes"><li>실적은 공시값이고, '계산값'이라고 적힌 줄은 공시값으로 계산했어요. — 표시는 공시 데이터에 없다는 뜻이에요.</li></ul>
+        <ul className="notes"><li>실적은 공시값이고, '계산값'이라고 적힌 줄은 공시값으로 계산했어요. 값 자리에 줄표만 있으면 공시 데이터에 없다는 뜻이에요.</li></ul>
       </div>
     </main>);
 }
