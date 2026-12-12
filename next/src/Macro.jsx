@@ -81,7 +81,7 @@ export function Indicators() {
 const TYPE = {earn: '실적', event: '행사', launch: '발사', ind: '지표'};
 const INDEV = K.filter(k => IND[k].next).map(k => { const n = kst(IND[k].next), x = IND[k]; return {d: n.d, type: 'ind', title: `${x.name} 발표`, short: x.name, when: `${n.t} · ${x.org}`, what: x.one, k}; });
 const EVENTS = [...M.events, ...INDEV];
-const short = e => e.short || e.title.replace(/ 실적 발표$/, '').replace(/ 발표 행사$/, '');
+const short = e => { const t = e.short || e.title.replace(/ 실적 발표$/, '').replace(/ 발표 행사$/, ''); return t.length > 9 ? t.slice(0, 8) + '…' : t; };
 function Ev({e}) {
   return (
     <li>
