@@ -4,6 +4,7 @@ import {co} from './co';
 import {pro} from './pro';
 import {aiMap} from './map';
 import Hairline from './Hairline';
+import MapPage from './MapPage';
 
 const S = new URLSearchParams(location.search).get('s') || 'home';
 
@@ -12,7 +13,7 @@ function Top({on}) {
   return (
     <header className="top">
       <a className="wordmark" href="?" aria-label="노몬 처음 화면">GNOMON</a>
-      <nav aria-label="주 메뉴">{nav.map(n => <a key={n} href="#" aria-current={n === on ? 'page' : undefined}>{n}</a>)}</nav>
+      <nav aria-label="주 메뉴">{nav.map(n => <a key={n} href={n === '산업 지도' ? '?s=map' : '#'} aria-current={n === on ? 'page' : undefined}>{n}</a>)}</nav>
       <input className="field" type="search" name="q" aria-label="회사 검색" placeholder="회사 이름이나 기호" autoComplete="off" />
       <a className="btn sm" href="?s=pro">Pro workspace</a>
     </header>
@@ -27,14 +28,14 @@ function Home() {
     <main className="page home">
       <header className="hhd">
         <div>
-          <h1>산업 지도</h1>
+          <h1>회사와 산업을 한눈에</h1>
           <p className="lead">회사 {home.total}곳을 산업 {home.n}개로 묶었어요. 누구에게서 사고 누구에게 파는지까지 이어 보여 줘요.</p>
         </div>
         <label className="find">회사 찾기<input className="field big" type="search" name="find" placeholder="엔비디아, 005930, 반도체 장비" autoComplete="off" /></label>
       </header>
       <div className="wide">
         <section className="band" aria-labelledby="ai">
-          <h2 id="ai">AI 산업: 칩이 서비스가 되기까지</h2>
+          <div className="bhd in"><h2 id="ai">AI 산업: 칩이 서비스가 되기까지</h2><a href="?s=map&i=ai">산업 지도에서 자세히 보기</a></div>
           <div className="line">{aiMap.line.map((st, i) => {
             const sup = aiMap.support.find(s => s.under === i);
             return (
@@ -143,8 +144,8 @@ function Pro() {
 export default function App() {
   return (
     <div className="app">
-      <Top on={S === 'home' ? '산업 지도' : S === 'co' ? '회사' : ''} />
-      {S === 'home' ? <Home /> : S === 'co' ? <Company /> : <Pro />}
+      <Top on={S === 'map' ? '산업 지도' : S === 'co' ? '회사' : ''} />
+      {S === 'home' ? <Home /> : S === 'map' ? <MapPage /> : S === 'co' ? <Company /> : <Pro />}
     </div>
   );
 }
