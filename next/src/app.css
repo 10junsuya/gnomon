@@ -339,3 +339,5 @@ th:has(> .sr) { position: relative; }
   .feed.pair li { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); } .feed.pair time { text-align: left; }
   .filters .field { width: 100%; } .count { margin-left: 0; }
 }
+.key { flex-wrap: wrap; row-gap: var(--space-2xs); } .mainc { min-width: 0; } .gens.steps li { min-width: 0; }
+.mainc { grid-template-columns: minmax(0, 1fr); }
