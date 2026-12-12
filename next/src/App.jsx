@@ -105,7 +105,15 @@ function Company() {
   );
 }
 
+const numOf = v => { const n = parseFloat(String(v).replace(/[,%+]/g, '')); return isNaN(n) ? null : n; };
 function Pro() {
+  const [sort, setSort] = useState({i: 2, dir: -1});
+  const rows = [...pro.rows].sort((a, b) => {
+    const x = numOf(a[sort.i]), y = numOf(b[sort.i]);
+    if (x === null || y === null) return x === y ? 0 : x === null ? 1 : -1;
+    return (x - y) * sort.dir;
+  });
+  const flip = i => setSort(s => ({i, dir: s.i === i ? -s.dir : -1}));
   return (
     <main className="page pro">
       <div className="tabs sub" role="tablist" aria-label="Pro 메뉴">{pro.nav.map(n => <button type="button" key={n} role="tab" aria-selected={n === '오늘'}>{n}</button>)}</div>
@@ -117,8 +125,10 @@ function Pro() {
         <section className="band" aria-labelledby="cmp">
           <h2 id="cmp">경쟁사 비교</h2>
           <div className="tblwrap"><table className="tbl">
-            <thead><tr>{pro.cols.map((c, i) => <th key={c} className={i > 0 && i < 6 ? 'num' : ''}>{c}</th>)}</tr></thead>
-            <tbody>{pro.rows.map(r => (
+            <thead><tr>{pro.cols.map((c, i) => i > 1 && i < 6
+              ? <th key={c} className="num" aria-sort={sort.i === i ? (sort.dir < 0 ? 'descending' : 'ascending') : 'none'}><button type="button" className="sortb" onClick={() => flip(i)}>{c}<svg aria-hidden="true" width="8" height="12" viewBox="0 0 8 12"><path d="M4 0 8 5H0Z" opacity={sort.i === i && sort.dir > 0 ? 1 : 0.3} /><path d="M4 12 0 7h8Z" opacity={sort.i === i && sort.dir < 0 ? 1 : 0.3} /></svg></button></th>
+              : <th key={c} className={i === 1 ? 'num' : ''}>{c}</th>)}</tr></thead>
+            <tbody>{rows.map(r => (
               <tr key={r[0]} className={r[7] ? 'me' : ''}><th scope="row">{r[0]}{r[7] && <span className="chip">내 회사</span>}</th>
                 {r.slice(1, 6).map((v, i) => <td key={i} className={'num' + (i > 0 ? ' fig' : '')}>{v}</td>)}<td className="mut">{r[6]}</td></tr>))}</tbody>
           </table></div>
