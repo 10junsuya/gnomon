@@ -1,6 +1,8 @@
 // 프로젝트: 목록(산업·나라·종류로 거르기)과 한 프로젝트의 상세. 자료는 지금 노몬 앱의 프로젝트 82건 그대로
 import {useState} from 'react';
 import P from './proj.json';
+import Hairline from './Hairline';
+const FIG = {sgus: ['campus', '건물 여덟 동이 두 줄로 선 데이터센터 단지 그림', '데이터센터 단지. 건물에 마우스를 올리면 솟아올라요']};
 
 const Q = new URLSearchParams(location.search);
 const INDS = [...new Map(P.map(p => [p.ind, p.indn])).entries()];
@@ -55,6 +57,7 @@ function Detail({p}) {
           <p className="chips"><span className="chip">{p.indn}</span><span className="chip">{p.r}</span><span className="chip">{p.kind === '국가' ? '국가 사업' : p.kind + ' 사업'}</span></p>
           <p className="lead">{p.w ? <span className="warn">{p.st}</span> : p.st}</p>
         </div>
+        {FIG[p.id] && <figure className="fig-hero"><Hairline name={FIG[p.id][0]} label={FIG[p.id][1]} /><figcaption>{FIG[p.id][2]}</figcaption></figure>}
       </header>
       <div className="cols">
         <div className="mainc">
