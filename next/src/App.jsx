@@ -1,4 +1,5 @@
 import {useState, lazy, Suspense} from 'react';
+const Versus = lazy(() => import('./Versus'));
 const Parts = lazy(() => import('./Parts'));
 const ProSave = lazy(() => import('./ProSave'));
 import home from './home.json';
@@ -7,7 +8,6 @@ import {pro} from './pro';
 import {aiMap} from './map';
 import Hairline from './Hairline';
 import MapPage from './MapPage';
-import Versus from './Versus';
 
 const S = new URLSearchParams(location.search).get('s') || 'home';
 
@@ -160,7 +160,7 @@ export default function App() {
   return (
     <div className="app">
       <Top on={S === 'map' ? '산업 지도' : S === 'co' || S === 'vs' ? '회사' : ''} />
-      {S === 'home' ? <Home /> : S === 'map' ? <MapPage /> : S === 'vs' ? <Versus /> : S === 'parts' ? <Suspense fallback={null}><Parts /></Suspense> : S === 'co' ? <Company /> : <Pro />}
+      {S === 'home' ? <Home /> : S === 'map' ? <MapPage /> : S === 'vs' ? <Suspense fallback={null}><Versus /></Suspense> : S === 'parts' ? <Suspense fallback={null}><Parts /></Suspense> : S === 'co' ? <Company /> : <Pro />}
     </div>
   );
 }

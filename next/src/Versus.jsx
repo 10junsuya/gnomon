@@ -1,59 +1,92 @@
-// 비교 화면: 지금 노몬 앱의 엔비디아 · AMD 비교에 있는 내용 그대로
-import vs from './vs.json';
+// 비교 화면: 두 회사를 검색해서 고르면 지금 노몬 앱과 같은 항목을 나란히 놓는다
+import {useState, useId} from 'react';
+import all from './vsall.json';
 
-const names = vs.head.slice(1).map(h => h.replace(/\s+[A-Z.]+$/, ''));
-const codes = vs.head.slice(1).map(h => h.split(/\s+/).pop());
-const row = k => vs.rows.find(r => r[0].startsWith(k));
+const Q = new URLSearchParams(location.search);
+const L = all.labels, ix = k => L.findIndex(l => l.startsWith(k));
+const LIST = Object.entries(all.co).map(([t, c]) => ({t, n: c.n}));
 const num = v => { const n = parseFloat(String(v).replace(/[,%+]/g, '')); return isNaN(n) ? null : n; };
-const NUMS = [['매출', '매출'], ['영업이익', '영업이익'], ['순이익', '순이익'], ['최근 4개 분기', '최근 4개 분기 매출 합'], ['영업이익률', '영업이익률'], ['매출, 1년 전', '매출 성장 (1년 전 같은 분기 대비)']];
-const calc = k => row(k)[0].includes('계산값');
-const split = s => s.split(/[,·]/).map(x => x.trim()).filter(Boolean);
-const both = k => { const [a, b] = row(k).slice(1).map(split); return a.filter(x => b.includes(x)); };
+const MONEY = [['매출', '매출'], ['영업이익', '영업이익'], ['순이익', '순이익'], ['최근 4개 분기', '최근 4개 분기 매출 합']];
+const RATIO = [['영업이익률', '영업이익률'], ['매출, 1년 전', '매출 성장 (1년 전 같은 분기 대비)']];
+const wa = n => { const c = n.charCodeAt(n.length - 1); return c >= 0xac00 && c <= 0xd7a3 ? ((c - 0xac00) % 28 ? '과' : '와') : (/[lmnrLMNR136780]$/.test(n) ? '과' : '와'); };
+const split = s => s === '—' ? [] : s.split(/[,·]/).map(x => x.trim()).filter(Boolean);
 
-function Pair({k, label}) {
-  const r = row(k), a = num(r[1]), b = num(r[2]), max = Math.max(a || 0, b || 0) || 1;
+function Pick({label, value, onPick, other}) {
+  const [q, setQ] = useState(''); const [i, setI] = useState(0); const id = useId();
+  const hits = q ? LIST.filter(c => c.t !== other && (c.n.includes(q) || c.t.toLowerCase().includes(q.toLowerCase()))).slice(0, 7) : [];
+  const take = c => { onPick(c.t); setQ(''); };
   return (
-    <tr>
-      <th scope="row">{label}{calc(k) && <span className="chip">계산값</span>}</th>
-      <td className="num fig">{r[1]}</td>
-      <td className="bars" aria-hidden="true"><i style={{inlineSize: `${(a || 0) / max * 100}%`}} /><i className="b" style={{inlineSize: `${(b || 0) / max * 100}%`}} /></td>
-      <td className="num fig">{r[2]}</td>
-    </tr>);
+    <div className="combo">
+      <label className="find">{label}
+        <input className="field big" role="combobox" aria-expanded={hits.length > 0} aria-controls={id} aria-activedescendant={hits.length ? id + i : undefined}
+          value={q} placeholder={all.co[value].n} autoComplete="off"
+          onChange={e => { setQ(e.target.value); setI(0); }}
+          onKeyDown={e => {
+            if (e.key === 'ArrowDown') { e.preventDefault(); setI(x => Math.min(x + 1, hits.length - 1)); }
+            if (e.key === 'ArrowUp') { e.preventDefault(); setI(x => Math.max(x - 1, 0)); }
+            if (e.key === 'Enter' && hits[i]) take(hits[i]);
+            if (e.key === 'Escape') setQ('');
+          }} /></label>
+      {hits.length > 0 && <ul className="opts" role="listbox" id={id}>{hits.map((c, k) => <li key={c.t} id={id + k} role="option" aria-selected={k === i} onMouseEnter={() => setI(k)} onMouseDown={e => { e.preventDefault(); take(c); }}><b>{c.n}</b><span>{c.t}</span></li>)}</ul>}
+    </div>);
 }
 
 export default function Versus() {
-  const shared = [['사 오는 곳', both('사 오는 곳')], ['파는 곳', both('파는 곳')]];
+  const ok = t => (t && all.co[t.toUpperCase()] ? t.toUpperCase() : null);
+  const [a, setA] = useState(ok(Q.get('a')) || 'NVDA');
+  const [b, setB] = useState(ok(Q.get('b')) || 'AMD');
+  const A = all.co[a], B = all.co[b], v = (c, k) => c.r[ix(k)];
+  const sameCur = A.cur === B.cur;
+  const noData = [A, B].filter(c => v(c, '매출') === '—').map(c => c.n).join(', ');
+  const Row = ({k, label, bars}) => {
+    const x = num(v(A, k)), y = num(v(B, k)), max = Math.max(Math.abs(x || 0), Math.abs(y || 0)) || 1;
+    return (
+      <tr>
+        <th scope="row">{label}{L[ix(k)].includes('계산값') && <span className="chip">계산값</span>}</th>
+        <td className="num fig">{v(A, k)}</td>
+        <td className="bars" aria-hidden="true">{bars && x !== null && y !== null && <><i style={{inlineSize: `${Math.max(x, 0) / max * 100}%`}} /><i className="b" style={{inlineSize: `${Math.max(y, 0) / max * 100}%`}} /></>}</td>
+        <td className="num fig">{v(B, k)}</td>
+      </tr>);
+  };
+  const both = k => { const p = split(v(A, k)), q = split(v(B, k)); return p.filter(x => q.includes(x)); };
   return (
     <main className="page vs">
-      <header className="chd">
+      <header className="chd vhd">
         <div>
-          <a className="crumb" href="?s=co">{names[0]}</a>
-          <h1>{names[0]}<span className="vsx">와</span>{names[1]}</h1>
-          <p className="lead">{vs.lead}</p>
+          <h1>회사 비교</h1>
+          <p className="lead">같은 칸에 같은 기준의 숫자를 나란히 놓았어요. 어느 쪽이 낫다는 판단은 넣지 않았어요.</p>
         </div>
-        <div className="acts"><button type="button" className="btn">좌우 바꾸기</button><button type="button" className="btn pri">다른 회사 고르기</button></div>
+        <div className="picks">
+          <Pick label="첫 번째 회사" value={a} onPick={setA} other={b} />
+          <button type="button" className="btn" onClick={() => { setA(b); setB(a); }}>좌우 바꾸기</button>
+          <Pick label="두 번째 회사" value={b} onPick={setB} other={a} />
+        </div>
       </header>
       <div className="wide">
         <section className="band" aria-labelledby="vn">
-          <h2 id="vn">숫자로 나란히</h2>
+          <h2 id="vn">{A.n}<span className="vsx">{wa(A.n)}</span>{B.n}</h2>
           <div className="tblwrap"><table className="tbl vst">
-            <thead><tr><th>항목</th><th className="num">{names[0]}<small>{row('최근 분기')[1]}</small></th><th><span className="sr">크기 비교</span></th><th className="num">{names[1]}<small>{row('최근 분기')[2]}</small></th></tr></thead>
-            <tbody>{NUMS.map(([k, l]) => <Pair key={k} k={k} label={l} />)}</tbody>
+            <thead><tr><th>항목</th><th className="num">{A.n}<small>{v(A, '최근 분기')}</small></th><th><span className="sr">크기 비교</span></th><th className="num">{B.n}<small>{v(B, '최근 분기')}</small></th></tr></thead>
+            <tbody>
+              {MONEY.map(([k, l]) => <Row key={k} k={k} label={l} bars={sameCur} />)}
+              {RATIO.map(([k, l]) => <Row key={k} k={k} label={l} bars />)}
+            </tbody>
           </table></div>
-          <p className="key"><span><b className="ka" />{names[0]}</span><span><b className="kb" />{names[1]}</span><span>막대는 두 회사 중 큰 쪽을 기준으로 한 길이예요. 두 회사의 최근 분기가 달라요</span></p>
+          <p className="key"><span><b className="ka" />{A.n}</span><span><b className="kb" />{B.n}</span>
+            <span>{noData ? `${noData}의 실적 자료가 아직 없어서 막대를 그리지 않았어요.` : sameCur ? '막대는 두 회사 중 큰 쪽을 기준으로 한 길이예요.' : `돈의 단위가 달라서(${A.cur}, ${B.cur}) 금액에는 막대를 그리지 않았어요.`}{!noData && v(A, '최근 분기') !== v(B, '최근 분기') && ' 두 회사의 최근 분기가 달라요.'}</span></p>
         </section>
         <div className="vcols">
-          {[0, 1].map(i => (
-            <section key={i} aria-labelledby={'v' + i}>
-              <h2 id={'v' + i}><a href="?s=co">{names[i]}</a> <span className="chip">{codes[i]}</span></h2>
-              <dl className="dl">{['분야', '하는 일', '돈은 어디서 버나', '사 오는 곳', '파는 곳', '정리된 제품'].map(k => <div key={k}><dt>{k}</dt><dd>{row(k)[i + 1]}</dd></div>)}</dl>
+          {[[a, A], [b, B]].map(([t, c]) => (
+            <section key={t} aria-labelledby={'v' + t}>
+              <h2 id={'v' + t}><a href="?s=co">{c.n}</a> <span className="chip">{t}</span></h2>
+              <dl className="dl">{['분야', '하는 일', '돈은 어디서 버나', '사 오는 곳', '파는 곳', '정리된 제품'].map(k => <div key={k}><dt>{k}</dt><dd>{v(c, k)}</dd></div>)}</dl>
             </section>))}
         </div>
         <section className="shared" aria-labelledby="sh">
           <h2 id="sh">두 회사가 겹치는 곳</h2>
-          <dl className="dl">{shared.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v.length ? v.join(', ') : '겹치는 곳이 없어요'}</dd></div>)}</dl>
+          <dl className="dl">{['사 오는 곳', '파는 곳'].map(k => <div key={k}><dt>{k}</dt><dd>{both(k).length ? both(k).join(', ') : '겹치는 곳이 없어요'}</dd></div>)}</dl>
         </section>
-        <ul className="notes"><li>{vs.note}</li></ul>
+        <ul className="notes"><li>실적은 공시값이고, '계산값'이라고 적힌 줄은 공시값으로 계산했어요. — 표시는 공시 데이터에 없다는 뜻이에요.</li></ul>
       </div>
     </main>);
 }

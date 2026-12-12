@@ -308,3 +308,10 @@ h2 { font-size: var(--text-section); margin-bottom: var(--space-sm); max-width: 
 .shared { margin-top: var(--space-xl); }
 @media (max-width: 60rem) { .vcols { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); } }
 th:has(> .sr) { position: relative; }
+
+.vhd { align-items: end; }
+.picks { display: flex; align-items: end; gap: var(--space-sm); flex-wrap: wrap; }
+.picks .combo { width: 240px; max-width: 100%; }
+.picks .field.big { width: 100%; }
+.picks .field::placeholder { color: var(--color-ink); }
+.band h2 .vsx { color: var(--color-graphite-muted); }
