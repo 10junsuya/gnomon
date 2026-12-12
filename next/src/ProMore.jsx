@@ -76,7 +76,7 @@ export function ProVu() {
       acts={<div className="seg" role="group" aria-label="보고 대상"><button type="button" aria-pressed={mode === 'mgmt'} onClick={() => setMode('mgmt')}>경영진 보고용</button><button type="button" aria-pressed={mode === 'inv'} onClick={() => setMode('inv')}>투자자 설명용</button></div>}>
       <section className="band" aria-labelledby="dp">
         <h2 id="dp">ROE와 그 쪼개기</h2>
-        <p className="how">ROE는 순이익률, 자산 회전, 레버리지 세 가지를 곱한 값이에요. 어느 것이 ROE를 끌어올렸는지 볼 수 있어요.</p>
+        <p className="how">자기자본이익률은 순이익률, 자산 회전, 레버리지 세 가지를 곱한 값이에요. 어느 것이 이 값을 끌어올렸는지 볼 수 있어요.</p>
         <Tbl rs={dupont} id="t1" title="지표" />
         <p className="key"><span><b className="ka" />회사 값</span><span><b className="km" />세로 금은 비교 묶음의 중앙값</span></p>
       </section>
