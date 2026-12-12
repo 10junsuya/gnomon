@@ -461,3 +461,4 @@ th:has(> .sr) { position: relative; }
 .mkey .k-mine { background: var(--color-accent); }
 @media (max-width: 60rem) { .callsplit { grid-template-columns: minmax(0, 1fr); } .push { margin-left: 0; } }
 .cev li { grid-template-columns: max-content minmax(0, 1fr); } .cev .chip { white-space: nowrap; min-width: 44px; }
+.seg button { white-space: nowrap; } .mnav { flex-wrap: wrap; } .callsplit .bhd { flex-wrap: wrap; gap: var(--space-sm); }
