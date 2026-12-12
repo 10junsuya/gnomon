@@ -2,6 +2,7 @@ import {useState} from 'react';
 import home from './home.json';
 import {co} from './co';
 import {pro} from './pro';
+import Hairline from './Hairline';
 
 const q = new URLSearchParams(location.search);
 const T = q.get('t') || 'wayfind';
@@ -62,8 +63,9 @@ function Company() {
           <h1>{co.name}</h1>
           <p className="chips"><span className="chip">{co.sym}</span><span className="chip">{co.tag}</span></p>
           <p className="lead">{co.one}</p>
+          <div className="acts"><a className="btn pri" href="#">관심 회사에 추가</a><a className="btn" href="#">작업 폴더에 담기</a></div>
         </div>
-        <div className="acts"><a className="btn" href="#">작업 폴더에 담기</a><a className="btn pri" href="#">관심 회사에 추가</a></div>
+        <figure className="fig-hero"><Hairline name="rack" label="서버를 층층이 쌓은 AI 서버 랙 그림" /><figcaption>AI 서버 랙. 서버에 마우스를 올리면 빠져나와요</figcaption></figure>
       </header>
       <div className="tabs" role="tablist">{co.tabs.map(([t, n]) => (
         <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)}>{t}{n && <span>{n}</span>}</button>))}</div>

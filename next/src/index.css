@@ -222,3 +222,12 @@ p{margin:0}
 .t-cobalt .tbl tr.me{background:var(--accent-wash)}
 
 @media (prefers-reduced-motion:reduce){.btn{transition:none}}
+
+/* 대표 그림 (Hairline) */
+.co .chd{align-items:center;padding-bottom:6px}
+.co .chd .acts{margin-top:20px}
+.fig-hero{margin:0;width:400px;flex:none}
+.fig-hero .hl{width:400px;height:320px}
+.fig-hero .hl svg{display:block;width:100%;height:100%}
+.fig-hero figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:-6px}
+.co .chd{padding-top:8px}
