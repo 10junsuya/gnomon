@@ -409,3 +409,20 @@ th:has(> .sr) { position: relative; }
 .mwrap aside h2 { margin-top: 0; }
 @media (max-width: 72rem) { .mwrap { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 40rem) { .mday { min-height: 64px; } .mev { font-size: 0; height: 6px; padding: 0; } .mmore { display: none; } }
+
+/* Pro: 비교, 밸류업 진단 */
+.tabs a { flex: none; font-size: var(--text-sm); font-weight: 500; color: var(--color-ink-2); padding: var(--space-sm) var(--space-md); }
+.tabs a[aria-selected=true] { color: var(--color-ink); box-shadow: inset 0 -2px 0 var(--color-accent); }
+.gridt th small, .vut th small { display: block; font-weight: 400; }
+.gridt td, .vut td { position: relative; }
+.unit { font-weight: 400; font-size: var(--text-xs); color: var(--color-graphite-muted); }
+.cellbar { display: block; height: 3px; margin: var(--space-2xs) 0 0 auto; border-radius: 2px; background: var(--color-graphite-ink); opacity: 0.55; }
+.gtext { margin-top: var(--space-xl); }
+.medbar { position: relative; display: block; height: 3px; margin-top: var(--space-2xs); background: var(--color-rule); border-radius: 2px; }
+.band .medbar { background: var(--color-graphite-rule); }
+.medbar i { position: absolute; inset-block: 0; inset-inline-start: 0; border-radius: 2px; background: var(--color-accent); } .band .medbar i { background: var(--color-graphite-ink); }
+.medbar b { position: absolute; top: -3px; width: 2px; height: 9px; background: var(--color-ink); } .band .medbar b { background: var(--color-amber); }
+.vut .med { color: var(--color-muted); } .band .vut .med { color: var(--color-graphite-muted); }
+.band .tbl .sub { color: var(--color-graphite-muted); }
+.key .km { width: 2px; height: 12px; background: var(--color-amber); }
+.tocs { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-lg); margin-top: var(--space-sm); }

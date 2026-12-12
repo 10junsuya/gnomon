@@ -4,6 +4,9 @@ const Projects = lazy(() => import('./Projects'));
 const Watch = lazy(() => import('./Watch'));
 const Indicators = lazy(() => import('./Macro').then(m => ({default: m.Indicators})));
 const Calendar = lazy(() => import('./Macro').then(m => ({default: m.Calendar})));
+const ProGrid = lazy(() => import('./ProMore').then(m => ({default: m.ProGrid})));
+const ProVu = lazy(() => import('./ProMore').then(m => ({default: m.ProVu})));
+const PP = new URLSearchParams(location.search).get('p');
 const Parts = lazy(() => import('./Parts'));
 const ProSave = lazy(() => import('./ProSave'));
 import home from './home.json';
@@ -127,7 +130,7 @@ function Pro() {
   return (
     <main className="page pro">
       {save && <Suspense fallback={null}><ProSave onClose={() => setSave(false)} companies={pro.rows.map(r => r[0])} today={pro.date} /></Suspense>}
-      <div className="tabs sub" role="tablist" aria-label="Pro 메뉴">{pro.nav.map(n => <button type="button" key={n} role="tab" aria-selected={n === '오늘'}>{n}</button>)}</div>
+      <div className="tabs sub" role="tablist" aria-label="Pro 메뉴">{[['today', '오늘'], ['grid', '비교'], ['call', '실적 발표 준비'], ['vu', '밸류업 진단'], ['cal', '달력'], ['find', '회사'], ['map', '산업'], ['out', '내려받기']].map(([k, n]) => <a key={k} role="tab" aria-selected={k === 'today'} href={'?s=pro' + (k === 'today' ? '' : '&p=' + k)}>{n}</a>)}</div>
       <header className="chd">
         <div><h1>오늘</h1><p className="lead">{pro.folder}, {pro.date}. 내 회사 {pro.me}</p></div>
         <div className="acts"><button type="button" className="btn">폴더 설정</button><button type="button" className="btn pri" onClick={() => setSave(true)}>자료 담기</button></div>
@@ -166,7 +169,7 @@ export default function App() {
   return (
     <div className="app">
       <Top on={S === 'map' ? '산업 지도' : S === 'co' || S === 'vs' ? '회사' : S === 'proj' ? '프로젝트' : S === 'watch' ? '관심 회사' : S === 'cal' ? '발표 캘린더' : S === 'ind' ? '지표' : ''} />
-      {S === 'home' ? <Home /> : S === 'map' ? <MapPage /> : S === 'ind' ? <Suspense fallback={null}><Indicators /></Suspense> : S === 'cal' ? <Suspense fallback={null}><Calendar /></Suspense> : S === 'watch' ? <Suspense fallback={null}><Watch /></Suspense> : S === 'proj' ? <Suspense fallback={null}><Projects /></Suspense> : S === 'vs' ? <Suspense fallback={null}><Versus /></Suspense> : S === 'parts' ? <Suspense fallback={null}><Parts /></Suspense> : S === 'co' ? <Company /> : <Pro />}
+      {S === 'home' ? <Home /> : S === 'map' ? <MapPage /> : S === 'ind' ? <Suspense fallback={null}><Indicators /></Suspense> : S === 'cal' ? <Suspense fallback={null}><Calendar /></Suspense> : S === 'watch' ? <Suspense fallback={null}><Watch /></Suspense> : S === 'proj' ? <Suspense fallback={null}><Projects /></Suspense> : S === 'vs' ? <Suspense fallback={null}><Versus /></Suspense> : S === 'parts' ? <Suspense fallback={null}><Parts /></Suspense> : S === 'co' ? <Company /> : PP === 'grid' ? <Suspense fallback={null}><ProGrid /></Suspense> : PP === 'vu' ? <Suspense fallback={null}><ProVu /></Suspense> : <Pro />}
     </div>
   );
 }
