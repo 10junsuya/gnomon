@@ -42,6 +42,6 @@ export default function PartsAstryx({part, data}) {
     tooltip: <Tooltip content="최근 4분기 영업이익을 매출로 나눈 값"><Button label="영업이익률" variant="secondary" /></Tooltip>,
     menu: <DropdownMenu button={{label: '내려받기', variant: 'secondary'}} items={[{label: '표를 CSV로', value: 'csv'}, {label: '표를 엑셀로', value: 'xlsx'}, {label: '출처 목록', value: 'src'}]} />,
     date: <ADate today={data.today} />,
-    alert: <Banner status="warning" title="실적 숫자를 2026-12-05에 받았어요" description="그 뒤에 나온 공시는 아직 반영되지 않았어요." />,
+    alert: <Banner status="info" title="실적 숫자를 2026-12-05에 받았어요" description="그 뒤에 나온 공시는 아직 반영되지 않았어요." />,
   }[part]}</Wrap>;
 }

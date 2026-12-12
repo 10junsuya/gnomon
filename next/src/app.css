@@ -278,3 +278,19 @@ h2 { font-size: var(--text-section); margin-bottom: var(--space-sm); max-width: 
 .menu li button:hover, .menu li button:focus-visible { background: var(--color-accent-wash); }
 .alert { display: grid; gap: var(--space-3xs); margin: 0; padding: var(--space-sm) var(--space-md); font-size: var(--text-sm); background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--cut) 3px; }
 .alert b { font-weight: 600; } .alert span { color: var(--color-ink-2); }
+
+/* 2026-12-12 확정: 버튼·검색 상자는 Astryx 모양(평평하고 둥근 모서리)을 우리 CSS로 맞춘다. 첫 화면에 늘 보이는 부품이라 Astryx 코드는 받지 않는다 */
+.btn { height: var(--control-s); padding: 0 var(--space-sm); font-weight: 500; border: 0; border-radius: 12px; background: var(--color-paper-3); box-shadow: none; transition: background-color var(--dur-micro) var(--ease-out); }
+.btn:hover { background: var(--color-rule); transform: none; box-shadow: none; }
+.btn:active { background: var(--color-rule-2); transform: none; box-shadow: none; }
+.btn.pri { background: var(--color-accent); color: var(--color-accent-ink); box-shadow: none; }
+.btn.pri:hover, .btn.pri:active { background: var(--color-accent-deep); box-shadow: none; }
+.btn.sm { height: 28px; }
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.field, .field.big { border-radius: 12px; background: var(--color-paper); }
+.find { font-weight: 500; color: var(--color-ink); }
+.opts, .menu ul { border-radius: 12px; }
+.opts li, .menu li button { border-radius: 8px; }
+
+.pgrid.mixg { grid-template-columns: 240px minmax(0, 720px); }
+.pgrid h2 small { display: block; margin-top: var(--space-2xs); font-size: var(--text-xs); font-weight: 400; color: var(--color-muted); }

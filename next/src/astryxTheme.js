@@ -22,6 +22,12 @@ export const nomonTheme = defineTheme({
     '--color-text-secondary': ['#414a5c', '#414a5c'],
     '--color-border': ['#dfe3ea', '#dfe3ea'],
     '--color-border-control': ['#677084', '#677084'],
+    '--color-info': ['#2261d8', '#2261d8'],
+    '--color-info-muted': ['#e6eefc', '#e6eefc'],
+    '--color-on-info-muted': ['#171c2b', '#171c2b'],
+    '--color-border-info': ['#b9cdf5', '#b9cdf5'],
+    '--color-icon-info': ['#2261d8', '#2261d8'],
+    '--color-text-info': ['#1c4fb8', '#1c4fb8'],
     '--color-overlay': ['rgba(23, 28, 43, 0.55)', 'rgba(23, 28, 43, 0.55)'],
   },
 });

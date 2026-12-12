@@ -56,6 +56,16 @@ const PARTS = [
 
 export default function Parts() {
   const only = new URLSearchParams(location.search).get('p');
+  const mix = new URLSearchParams(location.search).get('v') === 'mix';
+  const AST = ['tooltip', 'menu', 'date', 'alert'];
+  const NOTE = {button: 'Astryx 모양을 우리 CSS로 맞춤', tabs: 'Hallmark 방식', table: 'Hallmark 방식 + 21st의 고르기·계산', search: '상자는 Astryx 모양, 자동완성 목록은 Hallmark 방식', tooltip: 'Astryx', menu: 'Astryx', date: 'Astryx', alert: 'Astryx, 색은 파란 계열'};
+  if (mix) return (
+    <main className="page parts">
+      <header className="mhd"><h1>확정한 부품</h1><p className="lead">고르신 대로 섞은 결과예요.</p></header>
+      <div className="pgrid mixg">{PARTS.map(([k, name, h, t]) => [
+        <h2 key={k + 'n'}>{name}<small>{NOTE[k]}</small></h2>,
+        <div className="pc" key={k}>{AST.includes(k) ? <Suspense fallback={null}><A part={k} data={data} /></Suspense> : (t || h)}</div>])}</div>
+    </main>);
   return (
     <main className="page parts">
       <header className="mhd"><h1>부품 비교판</h1><p className="lead">같은 부품을 세 가지 방식으로 만들어 나란히 놓았어요.</p></header>
