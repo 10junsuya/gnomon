@@ -135,7 +135,7 @@ function Pro() {
 
 export default function App() {
   return (
-    <div className={`app t-${T}`}>
+    <div className={T === 'mix' ? 'app t-cobalt t-mix' : `app t-${T}`}>
       <Top on={S === 'home' ? '산업 지도' : S === 'co' ? '회사' : 'Pro'} />
       {S === 'home' ? <Home /> : S === 'co' ? <Company /> : <Pro />}
     </div>

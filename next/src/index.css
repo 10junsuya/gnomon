@@ -231,3 +231,24 @@ p{margin:0}
 .fig-hero .hl svg{display:block;width:100%;height:100%}
 .fig-hero figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:-6px}
 .co .chd{padding-top:8px}
+
+/* ───── 섞기: 방향 3 바탕에 방향 1의 먹판과 굵은 노선만 빌려 옴 ───── */
+.t-mix{--amber:oklch(81% 0.16 82);--g-rule:oklch(36% 0.03 262)}
+.t-cobalt.t-mix .band{background:var(--graphite);color:var(--graphite-ink);border-color:var(--graphite)}
+.t-cobalt.t-mix .band .gens{border-color:var(--g-rule)}.t-cobalt.t-mix .band .gens li{border-left-color:var(--g-rule)}
+.t-cobalt.t-mix .band .gens span{color:var(--amber);font-weight:600}
+.t-cobalt.t-mix .band .gens .now{background:oklch(27% 0.03 262);box-shadow:inset 0 3px 0 var(--amber)}.t-cobalt.t-mix .band .gens .now b{color:var(--graphite-ink)}
+.t-cobalt.t-mix .band .gens .plan{background:none}.t-cobalt.t-mix .band .gens .plan b{color:var(--graphite-muted)}
+.t-cobalt.t-mix .band .tbl th,.t-cobalt.t-mix .band .tbl td{border-bottom-color:var(--g-rule)}
+.t-cobalt.t-mix .band .tbl thead th{color:var(--graphite-muted);border-bottom-color:var(--graphite-muted)}
+.t-cobalt.t-mix .band .tbl .fig{color:var(--amber);font-weight:600}.t-cobalt.t-mix .band .tbl .mut{color:var(--graphite-muted)}
+.t-cobalt.t-mix .band .tbl tr.me{background:oklch(27% 0.03 262)}.t-cobalt.t-mix .band .tbl tr.me th{color:var(--graphite-ink)}
+.t-cobalt.t-mix .band .chip{background:none;border-color:var(--amber);color:var(--amber)}
+.t-cobalt.t-mix .plates li{background:var(--graphite);color:var(--graphite-ink);border-color:var(--graphite)}
+.t-cobalt.t-mix .plates span{color:var(--graphite-muted)}
+.t-cobalt.t-mix .plates .kr{background:var(--amber);border-color:var(--amber)}.t-cobalt.t-mix .plates .kr b{color:var(--ink)}.t-cobalt.t-mix .plates .kr span{color:var(--ink-2)}
+.t-cobalt.t-mix .plates.open li{background:var(--key-face);color:var(--ink);border-color:var(--rule)}.t-cobalt.t-mix .plates.open span{color:var(--muted)}
+.t-cobalt.t-mix .route::before{height:4px;top:8px;background:var(--ink)}
+.t-cobalt.t-mix .route i{border:4px solid var(--ink);width:20px;height:20px}
+.t-cobalt.t-mix .route .here i{width:26px;height:26px;top:-3px;border-color:var(--ink);background:var(--accent);box-shadow:none}
+.t-cobalt.t-mix .board .tbl .fig{font-size:21px}
