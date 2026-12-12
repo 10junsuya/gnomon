@@ -2,6 +2,8 @@ import {useState, lazy, Suspense} from 'react';
 const Versus = lazy(() => import('./Versus'));
 const Projects = lazy(() => import('./Projects'));
 const Watch = lazy(() => import('./Watch'));
+const Indicators = lazy(() => import('./Macro').then(m => ({default: m.Indicators})));
+const Calendar = lazy(() => import('./Macro').then(m => ({default: m.Calendar})));
 const Parts = lazy(() => import('./Parts'));
 const ProSave = lazy(() => import('./ProSave'));
 import home from './home.json';
@@ -19,7 +21,7 @@ function Top({on}) {
   return (
     <header className="top">
       <a className="wordmark" href="?" aria-label="노몬 처음 화면">GNOMON</a>
-      <nav aria-label="주 메뉴">{nav.map(n => <a key={n} href={n === '산업 지도' ? '?s=map' : n === '프로젝트' ? '?s=proj' : n === '회사' ? '?s=home' : n === '관심 회사' ? '?s=watch' : '#'} aria-current={n === on ? 'page' : undefined}>{n}</a>)}</nav>
+      <nav aria-label="주 메뉴">{nav.map(n => <a key={n} href={n === '산업 지도' ? '?s=map' : n === '프로젝트' ? '?s=proj' : n === '회사' ? '?s=home' : n === '관심 회사' ? '?s=watch' : n === '발표 캘린더' ? '?s=cal' : n === '지표' ? '?s=ind' : '#'} aria-current={n === on ? 'page' : undefined}>{n}</a>)}</nav>
       <input className="field" type="search" name="q" aria-label="회사 검색" placeholder="회사 이름이나 기호" autoComplete="off" />
       <a className="btn sm" href="?s=pro">Pro workspace</a>
     </header>
@@ -163,8 +165,8 @@ function Pro() {
 export default function App() {
   return (
     <div className="app">
-      <Top on={S === 'map' ? '산업 지도' : S === 'co' || S === 'vs' ? '회사' : S === 'proj' ? '프로젝트' : S === 'watch' ? '관심 회사' : ''} />
-      {S === 'home' ? <Home /> : S === 'map' ? <MapPage /> : S === 'watch' ? <Suspense fallback={null}><Watch /></Suspense> : S === 'proj' ? <Suspense fallback={null}><Projects /></Suspense> : S === 'vs' ? <Suspense fallback={null}><Versus /></Suspense> : S === 'parts' ? <Suspense fallback={null}><Parts /></Suspense> : S === 'co' ? <Company /> : <Pro />}
+      <Top on={S === 'map' ? '산업 지도' : S === 'co' || S === 'vs' ? '회사' : S === 'proj' ? '프로젝트' : S === 'watch' ? '관심 회사' : S === 'cal' ? '발표 캘린더' : S === 'ind' ? '지표' : ''} />
+      {S === 'home' ? <Home /> : S === 'map' ? <MapPage /> : S === 'ind' ? <Suspense fallback={null}><Indicators /></Suspense> : S === 'cal' ? <Suspense fallback={null}><Calendar /></Suspense> : S === 'watch' ? <Suspense fallback={null}><Watch /></Suspense> : S === 'proj' ? <Suspense fallback={null}><Projects /></Suspense> : S === 'vs' ? <Suspense fallback={null}><Versus /></Suspense> : S === 'parts' ? <Suspense fallback={null}><Parts /></Suspense> : S === 'co' ? <Company /> : <Pro />}
     </div>
   );
 }
