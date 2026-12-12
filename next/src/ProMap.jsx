@@ -1,5 +1,5 @@
 // Pro의 산업 지형도: 같은 AI 산업을 여섯 가지 기준으로 본다. 자료는 지금 노몬 Pro의 지형도 그대로
-import {useState} from 'react';
+import {useState, useId, useEffect} from 'react';
 import D from './promap.json';
 import {ProShell} from './ProMore';
 
@@ -39,16 +39,27 @@ function Hub() {
   </>;
 }
 function CoHub() {
-  const keys = Object.keys(D.cos), [t, setT] = useState('NVDA'), c = D.cos[t];
+  const quick = Object.keys(D.cos);
+  const [all, setAll] = useState(D.cos), [t, setT] = useState('NVDA'), [q, setQ] = useState(''), [i, setI] = useState(0), id = useId();
+  useEffect(() => { let on = true; import('./chain.json').then(m => { if (on) setAll(m.default); }); return () => { on = false; }; }, []);
+  const c = all[t] || D.cos.NVDA;
+  const hits = q ? Object.entries(all).filter(([k, v]) => v.n.includes(q) || k.toLowerCase().includes(q.toLowerCase())).slice(0, 7) : [];
+  const take = k => { setT(k); setQ(''); };
   const Li = ({r}) => <li><b>{r[0]}</b><span>{r[1]}</span></li>;
   return <>
-    <div className="pickrow" role="group" aria-label="가운데 둘 회사">{keys.map(k => <button key={k} type="button" className="pill" aria-pressed={k === t} onClick={() => setT(k)}>{D.cos[k].n}</button>)}</div>
+    <div className="pickrow" role="group" aria-label="가운데 둘 회사">{quick.map(k => <button key={k} type="button" className="pill" aria-pressed={k === t} onClick={() => setT(k)}>{D.cos[k].n}</button>)}
+      <div className="combo dark">
+        <input className="field" role="combobox" aria-label="다른 회사 찾기" aria-expanded={hits.length > 0} aria-controls={id} aria-activedescendant={hits.length ? id + i : undefined} value={q} placeholder="다른 회사 찾기" autoComplete="off"
+          onChange={e => { setQ(e.target.value); setI(0); }}
+          onKeyDown={e => { if (e.key === 'ArrowDown') { e.preventDefault(); setI(x => Math.min(x + 1, hits.length - 1)); } if (e.key === 'ArrowUp') { e.preventDefault(); setI(x => Math.max(x - 1, 0)); } if (e.key === 'Enter' && hits[i]) take(hits[i][0]); if (e.key === 'Escape') setQ(''); }} />
+        {hits.length > 0 && <ul className="opts" role="listbox" id={id}>{hits.map(([k, v], n) => <li key={k} id={id + n} role="option" aria-selected={n === i} onMouseEnter={() => setI(n)} onMouseDown={e => { e.preventDefault(); take(k); }}><b>{v.n}</b><span>{k}</span></li>)}</ul>}
+      </div></div>
     <div className="hub3">
       <div><p className="hlab">{c.lab[0]} {c.up.length}</p>{c.up.length ? <ul className="hlist">{c.up.map(r => <Li key={r[0]} r={r} />)}</ul> : <p className="mut">정리된 곳이 없어요.</p>}</div>
       <div className="hme"><h3>{c.n}</h3><p className="hrole">{c.role}</p><p>{c.one}</p><p className="hrole">지형도에서 맡은 단계: {c.inMap.length ? c.inMap.join(', ') : '이 지형도에는 없는 회사'}</p></div>
       <div><p className="hlab">{c.lab[1]} {c.down.length}</p>{c.down.length ? <ul className="hlist">{c.down.map(r => <Li key={r[0]} r={r} />)}</ul> : <p className="mut">정리된 곳이 없어요.</p>}</div>
     </div>
-    <p className="how">노몬에 정리된 대표 상대만 나와요.</p>
+    <p className="how">노몬에 정리된 대표 상대만 나와요. 거래 상대가 정리된 회사 {Object.keys(all).length}곳을 찾을 수 있어요.</p>
   </>;
 }
 function Nation() {

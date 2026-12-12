@@ -2,6 +2,7 @@
 import {useState} from 'react';
 import T from './protables.json';
 import {pro} from './pro';
+import TS from './vuts.json';
 
 const num = v => { const n = parseFloat(String(v).replace(/[,%+배]/g, '')); return isNaN(n) ? null : n; };
 const lab = s => { const [a, ...b] = s.replace(' (계산값)', '').split(' '); return s.includes('ROE 쪼개기') || s.includes('÷') || s.includes('최근 4분기') || s.includes('사업보고서') ? [a + (b[0] && !/^(ROE|최근|부채|사업보고서)/.test(b[0]) ? ' ' + b[0] : ''), s.slice((a + (b[0] && !/^(ROE|최근|부채|사업보고서)/.test(b[0]) ? ' ' + b[0] : '')).length).trim()] : [s.replace(' (계산값)', ''), '']; };
@@ -56,6 +57,40 @@ export function ProGrid() {
     </ProShell>);
 }
 
+
+function Trend() {
+  const [k, setK] = useState('roe');
+  const m = TS.m[k], unit = TS.tsm[k][1], W = 900, H = 280, L = 48, R = 170, T = 14, B = 28;
+  // 눈금은 중앙값이 움직인 폭의 1.5배 안쪽 값까지 담는다. 그보다 멀리 튀는 값은 그림 밖으로 잘린다.
+  const mv = m.med.filter(v => v != null), span = Math.max(...mv) - Math.min(...mv), cap = [Math.min(...mv) - span * 1.5, Math.max(...mv) + span * 1.5];
+  const vals = [...mv, ...m.co.flat().filter(v => v != null && v >= cap[0] && v <= cap[1])];
+  let lo = Math.min(0, ...vals), hi = Math.max(...vals); const pad = (hi - lo) * 0.08; hi += pad; if (lo < 0) lo -= pad;
+  const cut = TS.peers.filter((n, i) => m.co[i].some(v => v != null && (v > hi || v < lo)));
+  const x = i => L + (W - L - R) * i / (m.keys.length - 1), y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
+  const fmt = v => unit === '%' ? v.toFixed(0) + '%' : v.toFixed(2) + '배', f1 = v => unit === '%' ? v.toFixed(1) + '%' : v.toFixed(2) + '배';
+  const path = a => { let d = '', pen = false; a.forEach((v, i) => { if (v == null) { pen = false; return; } d += (pen ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1); pen = true; }); return d; };
+  const last = a => { for (let i = a.length - 1; i >= 0; i--) if (a[i] != null) return [i, a[i]]; return null; };
+  const ticks = [0, 1, 2, 3, 4].map(i => lo + (hi - lo) * i / 4);
+  const years = m.keys.map((q, i) => [q, i]).filter(([q]) => q.endsWith('Q1'));
+  // 끝 이름표가 겹치지 않게 세로로 벌린다
+  const ends = [{n: '중앙값', a: m.med, c: 'md'}, ...TS.peers.map((n, i) => ({n, a: m.co[i], c: 'c' + i}))].map(o => ({...o, e: last(o.a)})).filter(o => o.e).sort((p, q) => y(p.e[1]) - y(q.e[1]));
+  let py = -99; for (const o of ends) { o.ly = Math.max(Math.min(Math.max(y(o.e[1]), T), H - B) + 4, py + 15); py = o.ly; }
+  return (
+    <section className="gtext trend" aria-labelledby="tr">
+      <div className="bhd"><h2 id="tr">흐름</h2>
+        <div className="seg" role="group" aria-label="지표 고르기">{Object.entries(TS.tsm).map(([q, v]) => <button key={q} type="button" aria-pressed={q === k} onClick={() => setK(q)}>{v[0]}</button>)}</div></div>
+      <p className="mut">분기마다 최근 4분기 기준으로 계산한 값이에요. {m.keys[0].replace('Q', '년 ')}분기부터 {m.keys[m.keys.length - 1].replace('Q', '년 ')}분기까지예요.</p>
+      <svg className="tchart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${TS.tsm[k][0]} 추이: ${TS.peers.join(', ')}와 비교 묶음 중앙값`}>
+        {ticks.map((v, i) => <g key={i}><line x1={L} x2={W - R} y1={y(v)} y2={y(v)} className={Math.abs(v) < 1e-9 ? 'z' : 'gr'} /><text x={L - 8} y={y(v) + 4} textAnchor="end">{fmt(v)}</text></g>)}
+        {years.map(([q, i]) => <text key={q} x={x(i)} y={H - 8} textAnchor="middle">{q.slice(0, 4)}</text>)}
+        <clipPath id="tclip"><rect x={L} y={T} width={W - L - R} height={H - T - B} /></clipPath>
+        <g clipPath="url(#tclip)">{m.co.map((a, i) => <path key={i} d={path(a)} className={'c' + i} />)}<path d={path(m.med)} className="md" /></g>
+        {ends.map(o => <text key={o.n} x={x(o.e[0]) + 8} y={o.ly} className={'lab ' + o.c}>{o.n} {f1(o.e[1])}</text>)}
+      </svg>
+      <p className="note">굵은 점선이 비교 묶음 중앙값이에요. 값이 없는 분기는 선이 끊겨요.{cut.length > 0 && ` ${cut.join(', ')}의 일부 분기는 값이 눈금 범위를 크게 벗어나서 그림 밖으로 잘렸어요. 끝의 숫자는 실제 값이에요.`}</p>
+    </section>);
+}
+
 export function ProVu() {
   const t = T.vu.tables[0], head = t[0], rows = t.slice(2), base = t[1];
   const [mode, setMode] = useState('mgmt');
@@ -81,6 +116,7 @@ export function ProVu() {
         <p className="key"><span><b className="ka" />회사 값</span><span><b className="km" />세로 금은 비교 묶음의 중앙값</span></p>
       </section>
       <section className="gtext"><h2>수익성과 재무 구조</h2><Tbl rs={rest} id="t2" title="지표" /></section>
+      <Trend />
       <section className="gtext">
         <h2>계획서 여섯 목차</h2>
         <p className="mut">밸류업 계획서에 들어가는 목차예요. 쓴 것을 표시해 두세요. {toc.length}개 표시했어요.</p>
