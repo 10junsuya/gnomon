@@ -315,3 +315,27 @@ th:has(> .sr) { position: relative; }
 .picks .field.big { width: 100%; }
 .picks .field::placeholder { color: var(--color-ink); }
 .band h2 .vsx { color: var(--color-graphite-muted); }
+
+/* 프로젝트 */
+.filters { display: flex; align-items: end; gap: var(--space-md); flex-wrap: wrap; padding: var(--space-lg) 0 var(--space-md); }
+.filters .field { width: 160px; flex: none; }
+.check { display: inline-flex; align-items: center; gap: var(--space-xs); height: var(--control-s); font-size: var(--text-sm); }
+.check input { width: 16px; height: 16px; accent-color: var(--color-accent); }
+.count { margin-left: auto; font-size: var(--text-sm); color: var(--color-muted); }
+.warn { color: var(--color-kr); font-weight: 600; }
+.tbl .sub { display: block; font-weight: 400; font-size: var(--text-xs); color: var(--color-muted); }
+.chip.on { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.sbar { width: 22%; min-width: 120px; } .sbar i { display: block; height: 6px; border-radius: 3px; background: var(--color-rule-2); } .sbar i.on { background: var(--color-accent); }
+.steps small { font-size: var(--text-xs); color: var(--color-graphite-muted); }
+.para { max-width: 68ch; margin: 0 0 var(--space-sm); line-height: 1.7; }
+.mainc > section + section { margin-top: var(--space-xl); }
+.lk { box-shadow: inset 0 -1px 0 var(--color-accent); }
+.feed.pair li { grid-template-columns: 200px 1fr 92px; } .feed.pair time { text-align: right; }
+.dl.side > div { grid-template-columns: 84px 1fr; font-size: var(--text-sm); }
+.srcs { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-xs); font-size: var(--text-sm); }
+.rail h2 + .dl, .rail h2 + .srcs { margin-top: var(--space-xs); } .rail .dl + h2 { margin-top: var(--space-lg); }
+@media (max-width: 60rem) {
+  .gens.steps { grid-template-columns: minmax(0, 1fr) !important; }
+  .feed.pair li { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); } .feed.pair time { text-align: left; }
+  .filters .field { width: 100%; } .count { margin-left: 0; }
+}
