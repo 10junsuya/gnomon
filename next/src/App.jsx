@@ -118,7 +118,7 @@ function Pro() {
   const flip = i => setSort(s => ({i, dir: s.i === i ? -s.dir : -1}));
   return (
     <main className="page pro">
-      {save && <Suspense fallback={null}><ProSave open onClose={() => setSave(false)} companies={pro.rows.map(r => r[0])} today={pro.date} /></Suspense>}
+      {save && <Suspense fallback={null}><ProSave onClose={() => setSave(false)} companies={pro.rows.map(r => r[0])} today={pro.date} /></Suspense>}
       <div className="tabs sub" role="tablist" aria-label="Pro 메뉴">{pro.nav.map(n => <button type="button" key={n} role="tab" aria-selected={n === '오늘'}>{n}</button>)}</div>
       <header className="chd">
         <div><h1>오늘</h1><p className="lead">{pro.folder}, {pro.date}. 내 회사 {pro.me}</p></div>

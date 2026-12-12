@@ -245,3 +245,12 @@ h2 { font-size: var(--text-section); margin-bottom: var(--space-sm); max-width: 
 .sortb { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; display: inline-flex; gap: var(--space-2xs); align-items: center; }
 .sortb svg { fill: var(--color-graphite-muted); } th[aria-sort=descending] .sortb svg, th[aria-sort=ascending] .sortb svg { fill: var(--color-amber); }
 .sortb:focus-visible { outline: 2px solid var(--color-accent-2); outline-offset: 2px; }
+
+/* 대화창: 직접 만든 틀 */
+.dlg { width: min(440px, calc(100vw - var(--space-lg))); padding: var(--space-lg); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--cut-l) 4px; background: var(--color-paper); color: var(--color-ink); box-shadow: 0 24px 48px -16px oklch(21% 0.028 262 / 0.45); overflow: visible; }
+.dlg::backdrop { background: oklch(21% 0.028 262 / 0.55); }
+.dlg form { display: grid; gap: var(--space-md); }
+.dlg h2 { margin: 0; }
+.dlg label { display: grid; gap: var(--space-2xs); font-size: var(--text-sm); font-weight: 500; }
+.dlg .field { width: 100%; flex: none; height: var(--control); }
+.dlg .acts { display: flex; justify-content: flex-end; gap: var(--space-sm); margin-top: var(--space-xs); }
