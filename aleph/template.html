@@ -1782,6 +1782,7 @@ function mxTok(V){   // SentencePiece Unigram 그대로 (파이썬 토크나이�
     const out = []; for(let k = n; k > 0; k = back[k][0]) out.push(back[k][1]); out.reverse(); return out.filter((t, i) => !(t === unk && out[i - 1] === unk)); };
   return (text) => { const ids = [0]; for(const w of String(text).normalize("NFKC").replace(/[\u0000-\u0008\u000B\u000E-\u001F\u007F]/g, "").replace(/\s+/g, " ").trim().split(" ")) if(w) ids.push(...word("\u2581" + w)); if(ids.length > 47) ids.length = 47; ids.push(2); return ids; };
 }
+const mxRtNorm = (name) => String(name).trim().replace(/^\s*(\(?[IVXLlivxⅠ-Ⅻⅰ-ⅻ]+\)?|\(?[0-9]+\)?|\(?[가-하]\)?)\s*[.)]\s*/, "").replace(/\(\s*주(석)?\s*[0-9,\s]+\)/g, "").replace(/\s+/g, "");   // 학습 때와 같은 이름 다듬기
 function mxAILoad(){
   if(!MXAI) MXAI = (async () => {
     const ort = await import(MXAI_ORT + "ort.wasm.min.mjs"); ort.env.wasm.wasmPaths = MXAI_ORT; ort.env.wasm.numThreads = 1;
@@ -1789,7 +1790,7 @@ function mxAILoad(){
     const sess = await ort.InferenceSession.create(MXAI_BASE + "model_int8.onnx"), enc = mxTok(V), KO = {IS:"손익계산서", BS:"재무상태표", CF:"현금흐름표"}, slots = new Set(C.slots), allow = {};
     for(const k in C.sheet_classes) allow[k] = new Set(C.sheet_classes[k]);
     return async (sheet, name) => {   // 이름 하나씩 (int8 은 묶음에 따라 값이 조금 달라져서)
-      const t = enc("query: " + KO[sheet] + ": " + name), L = t.length, ids = BigInt64Array.from(t, BigInt), am = new BigInt64Array(L).fill(1n);
+      const t = enc("query: " + KO[sheet] + ": " + mxRtNorm(name)), L = t.length, ids = BigInt64Array.from(t, BigInt), am = new BigInt64Array(L).fill(1n);
       const z = (await sess.run({input_ids:new ort.Tensor("int64", ids, [1, L]), attention_mask:new ort.Tensor("int64", am, [1, L])})).logits.data;
       const zz = C.classes.map((c, k) => allow[sheet].has(c) ? z[k] : -1e4), m = Math.max(...zz), e = zz.map((v) => Math.exp(v - m)), sum = e.reduce((a, v) => a + v, 0);
       let k = 0; e.forEach((v, j) => { if(v > e[k]) k = j; }); return {slot:slots.has(C.classes[k]) ? C.classes[k] : "", p:e[k] / sum};
