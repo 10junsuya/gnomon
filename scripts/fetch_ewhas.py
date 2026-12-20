@@ -6,6 +6,7 @@
   - 길목 통항: IMF PortWatch (하루 단위)
   - 군용기: adsb.lol (지금 떠 있는 것의 한 장면)
   - 인공위성 궤도: CelesTrak (6시간에 한 번)
+  - 정부 발표: 대만 국방부(중국군 일일 활동 수치), 일본 통합막료감부(보도 발표 목록), 한국 국방부(보도자료 목록) — 3시간에 한 번
 
 원칙
   - 지어내지 않아요. 받은 값만 넣고, 실패한 출처는 지난 자료를 그대로 두고 status.json에 오류를 적어요.
@@ -14,6 +15,8 @@
 """
 import csv
 import datetime as dt
+import html
+import re
 import io
 import json
 import sys
@@ -370,10 +373,151 @@ def collect_tle():
     return {"sats": {g: t.count("\n") // 3 for g, t in groups.items()}, "owners": len(owners), "errors": errs}
 
 
+
+# ---------------------------------------------------------------- 정부 발표
+# 숫자 · 날짜 · 제목 · 원문 링크만 모아요. 본문 글은 옮기지 않아요(앱에서는 우리 말 요약 + 원문 링크).
+#   대만 국방부: 정부 자료 개방 허가(OGDL-Taiwan-1.0) — 출처 표시
+#   일본 통합막료감부: 공공데이터 이용규약(PDL1.0) — 출처 표시, 가공했으면 가공했다고 표시
+#   한국 국방부: 공공누리 제1유형이 붙은 자료 — 출처 표시 (제목 · 날짜 · 링크만 씀)
+GOV_HOURS = 3        # 정부 누리집에 부담을 주지 않게 3시간에 한 번만 받아요
+GOV_DAYS = 120       # 이만큼 지난 기록은 버려요
+TWN_RSS = "https://air.mnd.gov.tw/EN/WebInfo/RSS.aspx"
+JPN_PRESS = "https://www.mod.go.jp/js/press/index.html"
+KOR_RSS = "https://www.mnd.go.kr/bbs/mnd/13000005/rssList.do?row=50"
+KOR_KEYS = ("북한", "북 ", "미사일", "발사", "도발", "군사분계선", "MDL", "NLL", "침범", "합참", "합동참모", "무인기", "오물", "풍선", "포격", "사격")
+JPN_TAGS = [("中国", "china"), ("ロシア", "russia"), ("北朝鮮", "nk"), ("艦艇", "ship"), ("軍機", "aircraft"), ("無人機", "drone"),
+            ("ミサイル", "missile"), ("緊急発進", "scramble"), ("弾道", "missile"), ("空母", "carrier"), ("海警", "coastguard")]
+
+
+def _text(x):
+    """HTML 조각 → 맨 글자 (태그 · 엔티티 제거, 빈칸 정리)"""
+    x = html.unescape(html.unescape(x or ""))
+    x = re.sub(r"<[^>]+>", " ", x)
+    return re.sub(r"\s+", " ", x).strip()
+
+
+def _rss_items(xml_text):
+    """정부 누리집 RSS 는 형식이 들쭉날쭉해서 XML 해석기 대신 item 단위로 뽑아요."""
+    out = []
+    for blk in re.findall(r"<item>(.*?)</item>", xml_text, flags=re.S):
+        def tag(t):
+            m = re.search(rf"<{t}>(.*?)</{t}>", blk, flags=re.S)
+            v = m.group(1) if m else ""
+            m2 = re.match(r"\s*<!\[CDATA\[(.*)\]\]>\s*$", v, flags=re.S)
+            return m2.group(1) if m2 else v
+        out.append({k: tag(k) for k in ("title", "link", "description", "pubDate")})
+    return out
+
+
+TWN_PAT = {
+    "aircraft": r"(\d+)\s+sorties?\s+of\s+PLA\s+aircraft",
+    "ships": r"(\d+)\s+PLAN\s+(?:ships?|vessels?)",
+    "official": r"(\d+)\s+official\s+ships?",
+    "balloons": r"(\d+)\s+(?:PRC\s+)?balloons?",
+}
+
+
+def parse_twn(items):
+    rows = []
+    for it in items:
+        t = _text(it["title"])
+        if not t.lower().startswith("pla activities"):
+            continue
+        body = _text(it["description"])
+        m = re.match(r"(\d{4})-(\d{2})-(\d{2})", it["pubDate"].strip())
+        if not m:
+            continue
+        r = {"date": "-".join(m.groups())}
+        for k, pat in TWN_PAT.items():
+            mm = re.search(pat, body, flags=re.I)
+            r[k] = int(mm.group(1)) if mm else None
+        if r["aircraft"] is None and re.search(r"no\s+PLA\s+aircraft", body, flags=re.I):
+            r["aircraft"] = 0
+        mm = re.search(r"(\d+)\s+out\s+of\s+(?:the\s+)?(\d+)\s+sorties\s+entered", body, flags=re.I)
+        ma = re.search(r"\bAll\s+(\d+)\s+sorties\s+entered", body, flags=re.I)
+        r["adiz"] = int(mm.group(1)) if mm else (int(ma.group(1)) if ma else (0 if r["aircraft"] == 0 else None))
+        mz = re.search(r"entered\s+Taiwan\S*\s+(.+?)\s+ADIZ", body, flags=re.I)
+        r["zones"] = [re.sub(r"^and\s+", "", z.strip()) for z in re.split(r",\s*|\s+and\s+", mz.group(1)) if z.strip()] if mz else []
+        rows.append(r)
+    return rows
+
+
+def parse_jpn(page):
+    rows, seen = [], set()
+    for href, text in re.findall(r'<a[^>]+href="([^"]*?/js/pdf/\d{4}/p\d{8}_\d+\.pdf)"[^>]*>(.*?)</a>', page, flags=re.S):
+        m = re.search(r"/p(\d{4})(\d{2})(\d{2})_(\d+)\.pdf", href)
+        url = urllib.parse.urljoin(JPN_PRESS, href)
+        if url in seen:
+            continue
+        seen.add(url)
+        title = _text(text)
+        title = re.sub(r"^\s*\d{4}年\s*\d{1,2}月\s*\d{1,2}日\s*(公表)?\s*", "", title).strip()
+        rows.append({"date": f"{m.group(1)}-{m.group(2)}-{m.group(3)}", "title": title, "url": url,
+                     "tags": sorted({v for k, v in JPN_TAGS if k in title})})
+    return rows
+
+
+def parse_kor(items):
+    rows = []
+    for it in items:
+        t = _text(it["title"]).rstrip("}").strip()
+        m = re.match(r"(\d{4})-(\d{2})-(\d{2})", it["pubDate"].strip())
+        if not t or not m:
+            continue
+        rows.append({"date": "-".join(m.groups()), "title": t, "url": urllib.parse.urljoin("https://www.mnd.go.kr/", it["link"].strip()),
+                     "watch": any(k in t for k in KOR_KEYS)})
+    return rows
+
+
+def _merge(old, new, key):
+    keep = (now() - dt.timedelta(days=GOV_DAYS)).strftime("%Y-%m-%d")
+    by = {key(r): r for r in old}
+    by.update({key(r): r for r in new})          # 새로 받은 값이 이겨요 (대만 수치가 고쳐지면 반영)
+    return sorted((r for r in by.values() if r["date"] >= keep), key=lambda r: (r["date"], key(r)), reverse=True)
+
+
+def collect_gov():
+    prev = load("gov.json", {})
+    try:
+        age = (now() - dt.datetime.fromisoformat(prev["asof"])).total_seconds() / 3600
+    except Exception:
+        age = 1e9
+    if age < GOV_HOURS and prev.get("feeds"):
+        save("gov.json", prev)
+        return {"kept": True, "age_hours": round(age, 1)}
+    feeds, errs, got = dict(prev.get("feeds", {})), [], {}
+    jobs = [
+        ("twn", lambda: parse_twn(_rss_items(raw(TWN_RSS).decode("utf-8", "replace"))), lambda r: r["date"]),
+        ("jpn", lambda: parse_jpn(raw(JPN_PRESS).decode("utf-8", "replace")), lambda r: r["url"]),
+        ("kor", lambda: parse_kor(_rss_items(raw(KOR_RSS).decode("utf-8", "replace"))), lambda r: r["url"]),
+    ]
+    for name, fn, key in jobs:
+        try:
+            rows = fn()
+            if not rows:
+                raise ValueError("받은 줄이 없어요 (형식이 바뀌었을 수 있어요)")
+            feeds[name] = _merge(feeds.get(name, []), rows, key)
+            got[name] = len(rows)
+        except Exception as e:
+            errs.append(f"{name}: {type(e).__name__}: {e}"[:160])
+    if not got:
+        raise RuntimeError("하나도 못 받았어요 " + " | ".join(errs))
+    save("gov.json", {
+        "asof": now().isoformat(timespec="seconds"),
+        "source": {"twn": "중화민국 국방부(대만) 공군사령부 RSS, PLA activities — OGDL-Taiwan-1.0",
+                   "jpn": "일본 방위성 통합막료감부 보도 발표 — 公共データ利用規約(PDL1.0)",
+                   "kor": "대한민국 국방부 보도자료 RSS — 공공누리 제1유형 자료"},
+        "note": "숫자 · 제목 · 날짜 · 원문 링크만이에요. 대만 수치는 그날 오전 6시까지 24시간 기준이에요.",
+        "cols": {"twn": ["date", "aircraft", "adiz", "zones", "ships", "official", "balloons"],
+                 "jpn": ["date", "title", "url", "tags"], "kor": ["date", "title", "url", "watch"]},
+        "feeds": feeds,
+    })
+    return {"got": got, "kept_rows": {k: len(v) for k, v in feeds.items()}, "errors": errs}
+
 # ---------------------------------------------------------------- 실행
 SOURCES = [("events", collect_events, "events.json"), ("fires", collect_fires, "fires.json"),
            ("chokepoints", collect_chokepoints, "chokepoints.json"), ("mil", collect_mil, "mil.json"),
-           ("tle", collect_tle, "tle.json")]
+           ("tle", collect_tle, "tle.json"), ("gov", collect_gov, "gov.json")]
 
 
 def selftest():
@@ -391,6 +535,25 @@ def selftest():
     assert len(rows) == 1 and rows[0]["place"] == "Testville" and rows[0]["n"] == 3, rows
     assert which_box(35.1, 48.5) == "ukr" and which_box(0, 0) == ""
     assert len(slots(3)) == 3 and slots(3)[0] > slots(3)[2]
+    # 정부 발표 해석 (가짜 줄, 실제 형식을 본떠서)
+    twn = _rss_items('<rss><channel><item><title><![CDATA[PLA activities in the waters and airspace around Taiwan Dec. 19 2026]]></title><link></link>'
+                     '<description><![CDATA[&lt;p&gt;&lt;strong&gt;2.PLA activities:&lt;/strong&gt;&lt;br /&gt; 2 sorties of PLA aircraft, 5 PLAN ships and 1 official ship '
+                     'operating around Taiwan were detected as of 6 a.m. (UTC+8) today. 1 out of 2 sorties entered Taiwan&amp;rsquo;s southwestern ADIZ.&lt;/p&gt;]]></description>'
+                     '<pubDate>2026-12-19 00:00</pubDate></item><item><title><![CDATA[PLA activities in the waters and airspace around Taiwan Dec. 20 2026]]></title>'
+                     '<description><![CDATA[5 PLAN ships and 1 official ship operating around Taiwan were detected. Illustration of flight path is not provided due to no PLA aircraft operating]]></description>'
+                     '<pubDate>2026-12-20 00:00</pubDate></item><item><title><![CDATA[ROCAF Chief Presides]]></title><description>x</description><pubDate>2026-12-19 00:00</pubDate></item></channel></rss>')
+    t = parse_twn(twn)
+    assert len(t) == 2 and t[0]["aircraft"] == 2 and t[0]["ships"] == 5 and t[0]["official"] == 1 and t[0]["adiz"] == 1, t
+    assert parse_twn(_rss_items('<item><title>PLA activities x</title><description>All 3 sorties entered Taiwan’s northern, southwestern, and eastern ADIZ. 3 sorties of PLA aircraft</description><pubDate>2026-12-18 00:00</pubDate></item>'))[0]["zones"] == ["northern", "southwestern", "eastern"]
+    assert t[0]["zones"] == ["southwestern"] and t[1]["aircraft"] == 0 and t[1]["adiz"] == 0 and t[1]["ships"] == 5, t
+    j = parse_jpn('<li><a href="/js/pdf/2026/p20261217_01.pdf"><time>2026年12月17日</time><span>公表</span><h5>中国軍機の動向について（Y-9）</h5></a></li>'
+                  '<li><a href="/js/pdf/2026/p20261216_01.pdf" target="_blank">2026年12月16日 公表<br>ロシア海軍艦艇の動向について</a></li>')
+    assert len(j) == 2 and j[0]["date"] == "2026-12-17" and j[0]["title"].startswith("中国軍機") and j[0]["url"].startswith("https://www.mod.go.jp/js/pdf/"), j
+    assert j[0]["tags"] == ["aircraft", "china"] and j[1]["tags"] == ["russia", "ship"], j
+    k = parse_kor(_rss_items('<rss><channel><item><title><![CDATA[국방부, 북한 탄도미사일 발사 관련 입장}]]></title><link>/bbs/mnd/13000005/DPIM_1/artclView.do</link>'
+                             '<pubDate>2026-12-19 10:00:00.0</pubDate></item><item><title>국방부장관, 美 태평양사령부 방문</title><link>/bbs/mnd/13000005/DPIM_2/artclView.do</link>'
+                             '<pubDate>2026-12-18 09:00:00.0</pubDate></item></channel></rss>'))
+    assert len(k) == 2 and k[0]["watch"] and not k[1]["watch"] and k[0]["title"].endswith("입장") and k[0]["url"].startswith("https://www.mnd.go.kr/bbs/"), k
     print("selftest ok")
 
 
