@@ -89,6 +89,7 @@ h1{margin:0; font-size:30px; font-weight:700; letter-spacing:-.01em; line-height
 .sec>h2{margin:0 0 12px; font-size:19px; font-weight:700; color:var(--ink); padding-bottom:8px; border-bottom:2px solid var(--ink)}
 .sec>div{display:flex; flex-direction:column; min-width:0}
 .note{font-size:12px; color:var(--soft); line-height:1.6}
+.aig{font-style:normal; font-size:11px; color:var(--soft); border-bottom:1px dotted currentColor; margin-left:6px; cursor:help}
 .srcs{display:inline} .srcs summary{display:inline; cursor:pointer; margin-left:6px; text-decoration:underline; text-underline-offset:2px} .srcs summary::-webkit-details-marker{display:none} .srcs[open] summary{display:inline-block; margin-bottom:4px} .srcs ul{margin:4px 0 0; padding-left:18px} .srcs li{margin:2px 0}
 .empty{color:var(--soft)}
 .does>div{display:grid; grid-template-columns:190px minmax(0,1fr); gap:14px; padding:9px 0; border-bottom:1px solid var(--line2)}
@@ -1768,6 +1769,53 @@ function pSetup(){
 let MEX = null;
 const MXS = [["rev","매출","rev4"],["op","영업이익","op4"],["ni","순이익","ni4"],["eq","자본총계","eq"],["assets","자산총계","assets"],["liab","부채총계","liab"]], MXU = [[1, "원"], [1e3, "천 원"], [1e6, "백만 원"], [1e8, "억 원"]];
 const mxNorm = (s) => String(s).replace(/\([^)]*\)|\[[^\]]*\]/g, "").replace(/^[\sIVXⅠ-Ⅹ0-9.\-·]+/, "").replace(/[\s·ㆍ,.]/g, "");
+/* 계정 이름 AI (작은 모델, 브라우저 안에서만): 사전이 모르는 줄만 추측. 확신 80% 이상일 때만 칸을 고르고 'AI 추측'으로 표시 */
+const MXAI_TH = 0.8, MXAI_BASE = "acct/", MXAI_ORT = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/", MXG = new Map(); let MXAI = null;
+const MXSHT = {rev:"IS", cogs:"IS", gp:"IS", sga:"IS", op:"IS", ni:"IS", cfo:"CF", capex:"CF"}, mxSheetOf = (slot) => MXSHT[slot] || "BS";
+function mxTok(V){   // SentencePiece Unigram 그대로 (파이썬 토크나이저와 3만여 이름에서 같음을 확인)
+  const map = new Map(), unk = V.unk; let minS = 0, maxLen = 1;
+  V.v.forEach(([p, s], i) => { if(!/^<(s|\/s|pad|unk|mask)>$/.test(p) && !map.has(p)) map.set(p, [i, s]); if(s < minS) minS = s; if(p.length > maxLen) maxLen = p.length; });
+  const word = (w) => { const ch = Array.from(w), n = ch.length, best = new Array(n + 1).fill(-Infinity), back = new Array(n + 1); best[0] = 0;
+    for(let i = 0; i < n; i++){ if(best[i] === -Infinity) continue; let any = false, s = "";
+      for(let j = i; j < n && j - i < maxLen; j++){ s += ch[j]; const h = map.get(s); if(h){ any = any || j === i; const v = best[i] + h[1]; if(v > best[j + 1]){ best[j + 1] = v; back[j + 1] = [i, h[0]]; } } }
+      if(!any){ const v = best[i] + minS - 10; if(v > best[i + 1]){ best[i + 1] = v; back[i + 1] = [i, unk]; } } }
+    const out = []; for(let k = n; k > 0; k = back[k][0]) out.push(back[k][1]); out.reverse(); return out.filter((t, i) => !(t === unk && out[i - 1] === unk)); };
+  return (text) => { const ids = [0]; for(const w of String(text).normalize("NFKC").replace(/[\u0000-\u0008\u000B\u000E-\u001F\u007F]/g, "").replace(/\s+/g, " ").trim().split(" ")) if(w) ids.push(...word("\u2581" + w)); if(ids.length > 47) ids.length = 47; ids.push(2); return ids; };
+}
+function mxAILoad(){
+  if(!MXAI) MXAI = (async () => {
+    const ort = await import(MXAI_ORT + "ort.wasm.min.mjs"); ort.env.wasm.wasmPaths = MXAI_ORT; ort.env.wasm.numThreads = 1;
+    const [V, C] = await Promise.all(["vocab.json", "classes.json"].map((f) => fetch(MXAI_BASE + f).then((r) => { if(!r.ok) throw new Error(f); return r.json(); })));
+    const sess = await ort.InferenceSession.create(MXAI_BASE + "model_int8.onnx"), enc = mxTok(V), KO = {IS:"손익계산서", BS:"재무상태표", CF:"현금흐름표"}, slots = new Set(C.slots), allow = {};
+    for(const k in C.sheet_classes) allow[k] = new Set(C.sheet_classes[k]);
+    return async (sheet, name) => {   // 이름 하나씩 (int8 은 묶음에 따라 값이 조금 달라져서)
+      const t = enc("query: " + KO[sheet] + ": " + name), L = t.length, ids = BigInt64Array.from(t, BigInt), am = new BigInt64Array(L).fill(1n);
+      const z = (await sess.run({input_ids:new ort.Tensor("int64", ids, [1, L]), attention_mask:new ort.Tensor("int64", am, [1, L])})).logits.data;
+      const zz = C.classes.map((c, k) => allow[sheet].has(c) ? z[k] : -1e4), m = Math.max(...zz), e = zz.map((v) => Math.exp(v - m)), sum = e.reduce((a, v) => a + v, 0);
+      let k = 0; e.forEach((v, j) => { if(v > e[k]) k = j; }); return {slot:slots.has(C.classes[k]) ? C.classes[k] : "", p:e[k] / sum};
+    };
+  })();
+  return MXAI;
+}
+function mxKind(sh){   // 시트가 어느 표인지: 시트 이름 → 사전이 알아본 줄의 표 → 모르면 손익·재무상태 둘 다
+  const n = String(sh.name);
+  if(/손익|포괄|income|P\s*&\s*L|IS$/i.test(n)) return ["IS"]; if(/재무상태|대차|balance|BS$/i.test(n)) return ["BS"]; if(/현금/.test(n)) return ["CF"];
+  const c = {IS:0, BS:0, CF:0}; mxShape(sh, true).lines.forEach((x) => { if(x.slot) c[mxSheetOf(x.slot)]++; });
+  const top = Object.keys(c).sort((a, b) => c[b] - c[a]); return c[top[0]] > 0 && c[top[1]] === 0 ? [top[0]] : ["IS", "BS"];
+}
+async function mxAI(){
+  const X = MEX; if(!X || X.err || !X.sheets) return;
+  const todo = []; X.sheets.forEach((sh) => { const ks = mxKind(sh); mxShape(sh, true).lines.forEach((x) => { if(!x.slot && !MXG.has(x.name)) todo.push([ks, x.name]); }); });
+  if(!todo.length){ X.ai = "done"; return; }
+  X.ai = "load"; renderPro(route());
+  try { const run = await mxAILoad();
+    for(const [ks, name] of todo){ let g = {slot:"", p:0}; for(const k of ks){ const r = await run(k, name); if(r.slot && r.p > (g.slot ? g.p : -1)) g = r; else if(!g.slot && r.p > g.p) g = r; } MXG.set(name, g); }
+    X.ai = "done";
+  } catch(e){ X.ai = "fail"; }
+  if(MEX !== X) return;
+  if(!X.siUser){ let bi = X.si, bn = -1; X.sheets.forEach((s, i) => { const n = MXS.filter(([k]) => mxShape(s).pick[k] >= 0).length; if(n > bn){ bn = n; bi = i; } }); X.si = bi; }
+  X.shape = mxShape(X.sheets[X.si]); renderPro(route());
+}
 const mxNum = (v) => { if(typeof v === "number") return isFinite(v) ? v : null; let s = String(v == null ? "" : v).trim(); if(!s) return null; const neg = /^\(.*\)$/.test(s) || /^[△▲−-]/.test(s); s = s.replace(/[(),\s△▲−-]/g, ""); return /^\d+(\.\d+)?$/.test(s) ? (neg ? -1 : 1) * +s : null; };
 async function mxUnzip(buf){
   const dv = new DataView(buf), u8 = new Uint8Array(buf), td = new TextDecoder(); let e = buf.byteLength - 22; while(e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--; if(e < 0) throw new Error("엑셀 파일이 아니다");
@@ -1791,12 +1839,12 @@ async function mxXlsx(buf){
   return out;
 }
 const mxCsv = (text) => { const sep = text.includes("\t") ? "\t" : ","; return [{name:"파일", rows:text.split(/\r?\n/).slice(0, 5000).map((l) => { const out = []; let cur = "", q = false; for(const ch of l){ if(ch === '"') q = !q; else if(ch === sep && !q){ out.push(cur); cur = ""; } else cur += ch; } out.push(cur); return out.map((s) => s.trim()); })}]; };
-function mxShape(sh){   // 줄 이름이 있는 열, 숫자 열, 열 이름, 사전으로 알아본 줄
+function mxShape(sh, dictOnly){   // 줄 이름이 있는 열, 숫자 열, 열 이름, 사전으로 알아본 줄
   const R = sh.rows, W = Math.max(0, ...R.map((r) => r.length)), cnt = (j, f) => R.reduce((a, r) => a + (f(r[j]) ? 1 : 0), 0), isText = (v) => typeof v === "string" && v.trim() && mxNum(v) == null;
   let lab = 0, best = -1; for(let j = 0; j < Math.min(W, 6); j++){ const n = cnt(j, isText); if(n > best){ best = n; lab = j; } }
   const nums = []; for(let j = 0; j < W; j++) if(j !== lab && cnt(j, (v) => mxNum(v) != null) >= 3) nums.push(j);
   const first = R.findIndex((r) => nums.some((j) => mxNum(r[j]) != null) && isText(r[lab])), head = (j) => { for(let i = Math.max(0, first - 1); i >= 0 && i >= first - 6; i--){ const v = R[i] && R[i][j]; if(v !== "" && v != null) return String(v).slice(0, 24); } return String.fromCharCode(65 + (j % 26)); };
-  const lines = []; R.forEach((r, i) => { if(isText(r[lab]) && nums.some((j) => mxNum(r[j]) != null)) lines.push({i, name:String(r[lab]).trim().slice(0, 60), slot:(FD.slots || {})[mxNorm(r[lab])] || ""}); });
+  const lines = []; R.forEach((r, i) => { if(isText(r[lab]) && nums.some((j) => mxNum(r[j]) != null)) { const name = String(r[lab]).trim().slice(0, 60), d = (FD.slots || {})[mxNorm(r[lab])] || "", g = !d && !dictOnly ? MXG.get(name) : null, ok = g && g.slot && g.p >= MXAI_TH; lines.push({i, name, slot:d || (ok ? g.slot : ""), ai:ok ? g.p : 0}); } });
   const pick = {}; for(const [s] of MXS){ const l = lines.find((x) => x.slot === s); pick[s] = l ? l.i : -1; }
   const unit = /백만\s*원|백만원/.test(JSON.stringify(R.slice(0, 12))) ? 1e6 : /천\s*원|천원/.test(JSON.stringify(R.slice(0, 12))) ? 1e3 : /억\s*원|억원/.test(JSON.stringify(R.slice(0, 12))) ? 1e8 : 1;
   return {lab, nums, heads:nums.map(head), lines, pick, cur:nums[0], prev:nums.length > 1 ? nums[1] : -1, unit};
@@ -1807,8 +1855,8 @@ function mxCard(){
   if(!S.nums.length) return `<span class="empty">이 시트에서 숫자 열을 찾지 못했다.</span>`;
   const colSel = (k, v, none) => `<select data-mx="${k}">${none ? `<option value="-1">없음</option>` : ""}${S.nums.map((j, n) => `<option value="${j}"${v === j ? " selected" : ""}>${esc(S.heads[n])}</option>`).join("")}</select>`;
   return `<div class="row">${X.sheets.length > 1 ? `<label>시트 <select data-mx="si">${X.sheets.map((s, i) => `<option value="${i}"${i === X.si ? " selected" : ""}>${esc(s.name)}</option>`).join("")}</select></label>` : ""}<label>이번 기간 ${colSel("cur", S.cur)}</label><label>1년 전 ${colSel("prev", S.prev, 1)}</label><label>단위 <select data-mx="unit">${MXU.map(([m, l]) => `<option value="${m}"${S.unit === m ? " selected" : ""}>${l}</option>`).join("")}</select></label></div>
-    <table class="g"><thead><tr><th class="l">칸</th><th class="l">엑셀의 줄</th><th>이번 기간 (억 원)</th><th>1년 전 (억 원)</th></tr></thead><tbody>${MXS.map(([s, l]) => `<tr><td class="l">${l}</td><td class="l"><select data-mxs="${s}"><option value="-1">찾지 못함 · 직접 고르기</option>${S.lines.map((x) => `<option value="${x.i}"${S.pick[s] === x.i ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select></td><td>${eokv(val(S.pick[s], S.cur))}</td><td>${s === "rev" ? eokv(val(S.pick[s], S.prev)) : ""}</td></tr>`).join("")}</tbody></table>
-    <div class="row"><button type="button" class="pbtn k" id="mxfill">아래 칸에 채우기</button><span class="note">${esc(X.file)} · 줄 ${S.lines.length}개 가운데 ${S.lines.filter((x) => x.slot).length}개를 이름으로 알아봄</span></div>`;
+    <table class="g"><thead><tr><th class="l">칸</th><th class="l">엑셀의 줄</th><th>이번 기간 (억 원)</th><th>1년 전 (억 원)</th></tr></thead><tbody>${MXS.map(([s, l]) => `<tr><td class="l">${l}</td><td class="l"><select data-mxs="${s}"><option value="-1">찾지 못함 · 직접 고르기</option>${S.lines.map((x) => `<option value="${x.i}"${S.pick[s] === x.i ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select>${(() => { const l = S.lines.find((x) => x.i === S.pick[s]); return l && l.ai && l.slot === s ? ` <em class="aig" title="AI가 이름을 보고 고른 줄이에요. 맞는지 확인해 주세요">AI 추측</em>` : ""; })()}</td><td>${eokv(val(S.pick[s], S.cur))}</td><td>${s === "rev" ? eokv(val(S.pick[s], S.prev)) : ""}</td></tr>`).join("")}</tbody></table>
+    <div class="row"><button type="button" class="pbtn k" id="mxfill">아래 칸에 채우기</button><span class="note">${esc(X.file)} · 줄 ${S.lines.length}개 가운데 ${S.lines.filter((x) => x.slot && !x.ai).length}개를 사전으로${S.lines.some((x) => x.ai) ? `, ${S.lines.filter((x) => x.ai).length}개를 AI로` : ""} 알아봄${X.ai === "load" ? " · AI가 나머지 줄을 읽는 중" : X.ai === "fail" ? " · AI를 불러오지 못했어요" : ""}</span></div>`;
 }
 async function mxLoad(file){
   try { if(file.size > 20e6) throw new Error("파일이 20MB보다 크다"); const ext = file.name.toLowerCase().split(".").pop();
@@ -1817,7 +1865,7 @@ async function mxLoad(file){
     let si = 0, bestN = -1; sheets.forEach((s, i) => { const n = mxShape(s).lines.filter((x) => x.slot).length; if(n > bestN){ bestN = n; si = i; } });
     mxSnap(); MEX = {file:file.name.slice(0, 60), sheets, si, shape:mxShape(sheets[si]), fill:(MEX && MEX.fill) || {}, name:MEX ? MEX.name : null};
   } catch(e){ mxSnap(); MEX = {fill:(MEX && MEX.fill) || {}, name:MEX ? MEX.name : null, err:"읽지 못했다: " + (e && e.message ? e.message : "알 수 없는 형식")}; }
-  renderPro(route());
+  renderPro(route()); mxAI();
 }
 const mxSnap = () => { if(!MEX) return; MEX.fill = MEX.fill || {}; document.querySelectorAll("[data-mev]").forEach((i) => { if(i.value !== "") MEX.fill[i.dataset.mev] = +i.value; else delete MEX.fill[i.dataset.mev]; }); const n = $("men"); if(n) MEX.name = n.value; };
 let TXT_T = "";
@@ -2074,7 +2122,7 @@ document.querySelector(".proapp").addEventListener("change", (e) => {
   if(d.qsel){ const q = F.qs.find((x) => x.id === d.qsel); if(q && el.value && !q.pins.includes(el.value)){ q.pins.push(el.value); re(); } return; }
   if(d.txt){ TXT_T = el.value; renderPro(route()); return; }
   if(el.id === "mefile"){ if(el.files && el.files[0]) mxLoad(el.files[0]); return; }
-  if(d.mx && MEX && !MEX.err){ mxSnap(); const v = +el.value; if(d.mx === "si"){ MEX.si = v; MEX.shape = mxShape(MEX.sheets[v]); } else MEX.shape[d.mx] = v; renderPro(route()); return; }
+  if(d.mx && MEX && !MEX.err){ mxSnap(); const v = +el.value; if(d.mx === "si"){ MEX.si = v; MEX.siUser = 1; MEX.shape = mxShape(MEX.sheets[v]); } else MEX.shape[d.mx] = v; renderPro(route()); return; }
   if(d.mxs && MEX && !MEX.err){ mxSnap(); MEX.shape.pick[d.mxs] = +el.value; renderPro(route()); return; }
   if(d.qrate){ F.qr = F.qr || {}; if(+el.value) F.qr[d.qrate] = +el.value; else delete F.qr[d.qrate]; wsSave(); return; }
   if(d.goaly){ const v = +el.value; F.goalY = v >= 2026 && v <= 2040 ? v : 0; re(); return; }
