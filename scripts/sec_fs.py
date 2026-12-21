@@ -134,6 +134,22 @@ def one_quarter(qname, z, labels, floats, info):
     return len(keep), n
 
 
+def frame_floats():
+    """유통 시가총액: SEC frames API(dei:EntityPublicFloat) 로 한 번에. 최근 값이 앞."""
+    y = time.gmtime().tm_year
+    out = {}
+    for yy in (y, y - 1, y - 2):
+        for q in ("Q4I", "Q3I", "Q2I", "Q1I"):
+            raw = get("https://data.sec.gov/api/xbrl/frames/dei/EntityPublicFloat/USD/CY%d%s.json" % (yy, q))
+            if not raw:
+                continue
+            for r in json.loads(raw).get("data", []):
+                out.setdefault(int(r["cik"]), [("%d%s" % (yy, q), float(r["val"]))])
+            time.sleep(0.2)
+    print("유통 시가총액 있는 회사", len(out), flush=True)
+    return out
+
+
 def tickers():
     raw = get("https://www.sec.gov/files/company_tickers_exchange.json")
     d = json.loads(raw)
@@ -163,9 +179,11 @@ def main():
             break
     done.sort()
     tk = tickers()
+    for c, v in frame_floats().items():      # 데이터 묶음 num 에는 표지(dei) 값이 없을 수 있어서
+        floats.setdefault(c, v)
     # 회사 고르기
     dom = [c for c, i in info.items() if i["form"] in ("10-K", "10-Q") and c in tk and c in floats]
-    pf = {c: sorted(floats[c])[-1][1] for c in dom}
+    pf = {c: max(floats[c])[1] for c in dom}
     dom.sort(key=lambda c: -pf[c])
     pick = dom[:N_DOMESTIC]
     fx = [c for c, i in info.items() if i["form"] in ("20-F", "40-F") and i["afs"].startswith("1-") and c in tk]
