@@ -183,7 +183,23 @@ def main():
         floats.setdefault(c, v)
     # 회사 고르기
     dom = [c for c, i in info.items() if i["form"] in ("10-K", "10-Q") and c in tk and c in floats]
-    pf = {c: max(floats[c])[1] for c in dom}
+    assets = {}                              # 단위 실수(천 배로 적은 표지 값)를 잡으려고 최근 자산총계
+    for q in done:
+        with gzip.open(os.path.join(WORK, q + ".jsonl.gz"), "rt", encoding="utf-8") as g:
+            for line in g:
+                d = json.loads(line)
+                for st_, tag, dd, qt, uom, v in d["v"]:
+                    if tag == "Assets" and uom == "USD" and qt == 0:
+                        assets[d["cik"]] = max(assets.get(d["cik"], 0), v)
+    pf, fixed = {}, 0
+    for c in dom:
+        v = max(floats[c])[1]
+        a = assets.get(c)
+        if a and v > 300 * a and v / 1000 < 300 * a:
+            v /= 1000
+            fixed += 1
+        pf[c] = v
+    print("표지 값 천 배 실수 고침", fixed, flush=True)
     dom.sort(key=lambda c: -pf[c])
     pick = dom[:N_DOMESTIC]
     fx = [c for c, i in info.items() if i["form"] in ("20-F", "40-F") and i["afs"].startswith("1-") and c in tk]
