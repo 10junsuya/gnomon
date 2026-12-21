@@ -394,10 +394,12 @@ def collect_tle():
 #   영국 국방부(gov.uk): Open Government Licence v3 — 출처 표시
 GOV_HOURS = 3        # 정부 누리집에 부담을 주지 않게 3시간에 한 번만 받아요
 GOV_DAYS = 120       # 이만큼 지난 기록은 버려요
-GOV_V = 3            # 2: 한국 국방부 → 미국 · 영국 국방부 (출처가 바뀌면 바로 다시 받게)
+GOV_V = 4            # 2: 한국 국방부 → 미국 · 영국 국방부 (출처가 바뀌면 바로 다시 받게)
 TWN_RSS = "https://air.mnd.gov.tw/EN/WebInfo/RSS.aspx"
 JPN_PRESS = "https://www.mod.go.jp/js/press/index.html"
 # 미국 국방부(war.gov) RSS 는 GitHub 서버에서 받으면 403 으로 막혀요(12-21 확인) — 막힘을 우회하지 않고 뺐어요.
+# 대신 미군 공식 배포처 DVIDS 의 공개 뉴스 RSS (최근 10건, 키 필요 없음)를 받아요.
+USA_RSS = "https://www.dvidshub.net/rss/news"
 GBR_ATOM = "https://www.gov.uk/search/news-and-communications.atom?organisations%5B%5D=ministry-of-defence"
 WATCH = ("north korea", "dprk", "china", "prc", "taiwan", "iran", "russia", "ukraine", "houthi", "red sea", "hormuz",
          "israel", "gaza", "lebanon", "syria", "strike", "missile", "drone", "sanction", "export control", "deploy", "korea", "japan", "philippine")
@@ -523,6 +525,7 @@ def collect_gov():
     jobs = [
         ("twn", lambda: parse_twn(_rss_items(raw(TWN_RSS).decode("utf-8", "replace"))), lambda r: r["date"]),
         ("jpn", lambda: parse_jpn(raw(JPN_PRESS).decode("utf-8", "replace")), lambda r: r["url"]),
+        ("usa", lambda: parse_feed(raw(USA_RSS).decode("utf-8", "replace"), "https://www.dvidshub.net/"), lambda r: r["url"]),
         ("gbr", lambda: parse_feed(raw(GBR_ATOM).decode("utf-8", "replace"), "https://www.gov.uk/"), lambda r: r["url"]),
     ]
     for name, fn, key in jobs:
@@ -541,10 +544,11 @@ def collect_gov():
         "asof": now().isoformat(timespec="seconds"),
         "source": {"twn": "중화민국 국방부(대만) 공군사령부 RSS, PLA activities — OGDL-Taiwan-1.0",
                    "jpn": "일본 방위성 통합막료감부 보도 발표 — 公共データ利用規約(PDL1.0)",
+                   "usa": "미국 국방부 DVIDS 뉴스 RSS — 미국 정부 저작물(퍼블릭 도메인)",
                    "gbr": "영국 국방부 gov.uk 소식 — Open Government Licence v3.0"},
         "note": "숫자 · 제목 · 날짜 · 원문 링크만이에요. 대만 수치는 그날 오전 6시까지 24시간 기준이에요.",
         "cols": {"twn": ["date", "aircraft", "adiz", "zones", "ships", "official", "balloons"],
-                 "jpn": ["date", "title", "url", "tags"], "gbr": ["date", "title", "url", "watch"]},
+                 "jpn": ["date", "title", "url", "tags"], "usa": ["date", "title", "url", "watch"], "gbr": ["date", "title", "url", "watch"]},
         "feeds": feeds,
     })
     return {"got": got, "kept_rows": {k: len(v) for k, v in feeds.items()}, "errors": errs}
