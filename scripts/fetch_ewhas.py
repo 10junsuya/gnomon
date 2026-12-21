@@ -7,7 +7,7 @@
   - 군용기: adsb.lol (지금 떠 있는 것의 한 장면)
   - 인공위성 궤도: CelesTrak (6시간에 한 번)
   - 광물 생산 · 매장: USGS 광물 요약 2026 데이터 공개본 (퍼블릭 도메인, 30일에 한 번)
-  - 정부 발표: 대만 국방부(중국군 일일 활동 수치), 일본 통합막료감부(보도 발표 목록), 한국 국방부(보도자료 목록) — 3시간에 한 번
+  - 정부 발표: 대만 국방부(중국군 일일 활동 수치), 일본 통합막료감부(보도 발표 목록), 미국 국방부(전쟁부) 발표 · 뉴스, 영국 국방부 소식 — 3시간에 한 번
 
 원칙
   - 지어내지 않아요. 받은 값만 넣고, 실패한 출처는 지난 자료를 그대로 두고 status.json에 오류를 적어요.
@@ -16,6 +16,7 @@
 """
 import csv
 import datetime as dt
+import email.utils
 import html
 import re
 import io
@@ -259,7 +260,18 @@ PW_COLS = ["n_total", "n_tanker", "n_container", "n_dry_bulk", "capacity", "capa
 PW_DAYS = 400
 
 
+PW_HOURS = 24      # 하루 단위 자료라 하루에 한 번만 받아요 (IMF 자동 내려받기 조건 · 부담 줄이기, 12-21)
+
+
 def collect_chokepoints():
+    prev = load("chokepoints.json", {})
+    try:
+        age = (now() - dt.datetime.fromisoformat(prev["asof"])).total_seconds() / 3600
+    except Exception:
+        age = 1e9
+    if age < PW_HOURS and prev.get("ports"):
+        save("chokepoints.json", prev)
+        return {"kept": True, "age_hours": round(age, 1), "latest": prev.get("latest")}
     since = (now() - dt.timedelta(days=PW_DAYS)).strftime("%Y-%m-%d")
     ports, offset, latest = {}, 0, ""
     for _ in range(12):
@@ -379,13 +391,16 @@ def collect_tle():
 # 숫자 · 날짜 · 제목 · 원문 링크만 모아요. 본문 글은 옮기지 않아요(앱에서는 우리 말 요약 + 원문 링크).
 #   대만 국방부: 정부 자료 개방 허가(OGDL-Taiwan-1.0) — 출처 표시
 #   일본 통합막료감부: 공공데이터 이용규약(PDL1.0) — 출처 표시, 가공했으면 가공했다고 표시
-#   한국 국방부: 공공누리 제1유형이 붙은 자료 — 출처 표시 (제목 · 날짜 · 링크만 씀)
+#   미국 국방부(전쟁부): 미국 정부 저작물 — 퍼블릭 도메인
+#   영국 국방부(gov.uk): Open Government Licence v3 — 출처 표시
 GOV_HOURS = 3        # 정부 누리집에 부담을 주지 않게 3시간에 한 번만 받아요
 GOV_DAYS = 120       # 이만큼 지난 기록은 버려요
 TWN_RSS = "https://air.mnd.gov.tw/EN/WebInfo/RSS.aspx"
 JPN_PRESS = "https://www.mod.go.jp/js/press/index.html"
-KOR_RSS = "https://www.mnd.go.kr/bbs/mnd/13000005/rssList.do?row=50"
-KOR_KEYS = ("북한", "북 ", "미사일", "발사", "도발", "군사분계선", "MDL", "NLL", "침범", "합참", "합동참모", "무인기", "오물", "풍선", "포격", "사격")
+USA_RSS = ["https://www.war.gov/news/rss_releases2.xml", "https://www.war.gov/news/afps2.xml"]
+GBR_ATOM = "https://www.gov.uk/search/news-and-communications.atom?organisations%5B%5D=ministry-of-defence"
+WATCH = ("north korea", "dprk", "china", "prc", "taiwan", "iran", "russia", "ukraine", "houthi", "red sea", "hormuz",
+         "israel", "gaza", "lebanon", "syria", "strike", "missile", "drone", "sanction", "export control", "deploy", "korea", "japan", "philippine")
 JPN_TAGS = [("中国", "china"), ("ロシア", "russia"), ("北朝鮮", "nk"), ("艦艇", "ship"), ("軍機", "aircraft"), ("無人機", "drone"),
             ("ミサイル", "missile"), ("緊急発進", "scramble"), ("弾道", "missile"), ("空母", "carrier"), ("海警", "coastguard")]
 
@@ -458,16 +473,34 @@ def parse_jpn(page):
     return rows
 
 
-def parse_kor(items):
+def _rss_date(v):
+    v = (v or "").strip()
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})", v)
+    if m:
+        return "-".join(m.groups())
+    try:
+        return email.utils.parsedate_to_datetime(v).astimezone(UTC).strftime("%Y-%m-%d")
+    except Exception:
+        return ""
+
+
+def parse_feed(text, base):
+    """RSS(item) 이나 Atom(entry) → 날짜 · 제목 · 링크 · 지켜볼 낱말 여부"""
     rows = []
-    for it in items:
-        t = _text(it["title"]).rstrip("}").strip()
-        m = re.match(r"(\d{4})-(\d{2})-(\d{2})", it["pubDate"].strip())
-        if not t or not m:
+    for it in _rss_items(text):
+        rows.append((it["title"], it["link"], it["pubDate"]))
+    for blk in re.findall(r"<entry>(.*?)</entry>", text, flags=re.S):
+        t = re.search(r"<title[^>]*>(.*?)</title>", blk, flags=re.S)
+        l = re.search(r'<link[^>]*href="([^"]+)"', blk)
+        u = re.search(r"<(?:updated|published)>(.*?)</", blk, flags=re.S)
+        rows.append((t.group(1) if t else "", l.group(1) if l else "", u.group(1) if u else ""))
+    out = []
+    for title, link, date in rows:
+        t, d = _text(title), _rss_date(date)
+        if not t or not d:
             continue
-        rows.append({"date": "-".join(m.groups()), "title": t, "url": urllib.parse.urljoin("https://www.mnd.go.kr/", it["link"].strip()),
-                     "watch": any(k in t for k in KOR_KEYS)})
-    return rows
+        out.append({"date": d, "title": t, "url": urllib.parse.urljoin(base, _text(link)), "watch": any(k in t.lower() for k in WATCH)})
+    return out
 
 
 def _merge(old, new, key):
@@ -486,11 +519,12 @@ def collect_gov():
     if age < GOV_HOURS and prev.get("feeds"):
         save("gov.json", prev)
         return {"kept": True, "age_hours": round(age, 1)}
-    feeds, errs, got = dict(prev.get("feeds", {})), [], {}
+    feeds, errs, got = {k: v for k, v in prev.get("feeds", {}).items() if k != "kor"}, [], {}   # 한국 국방부는 12-21 준수 님 결정으로 뺌
     jobs = [
         ("twn", lambda: parse_twn(_rss_items(raw(TWN_RSS).decode("utf-8", "replace"))), lambda r: r["date"]),
         ("jpn", lambda: parse_jpn(raw(JPN_PRESS).decode("utf-8", "replace")), lambda r: r["url"]),
-        ("kor", lambda: parse_kor(_rss_items(raw(KOR_RSS).decode("utf-8", "replace"))), lambda r: r["url"]),
+        ("usa", lambda: [r for u in USA_RSS for r in parse_feed(raw(u).decode("utf-8", "replace"), "https://www.war.gov/")], lambda r: r["url"]),
+        ("gbr", lambda: parse_feed(raw(GBR_ATOM).decode("utf-8", "replace"), "https://www.gov.uk/"), lambda r: r["url"]),
     ]
     for name, fn, key in jobs:
         try:
@@ -507,10 +541,11 @@ def collect_gov():
         "asof": now().isoformat(timespec="seconds"),
         "source": {"twn": "중화민국 국방부(대만) 공군사령부 RSS, PLA activities — OGDL-Taiwan-1.0",
                    "jpn": "일본 방위성 통합막료감부 보도 발표 — 公共データ利用規約(PDL1.0)",
-                   "kor": "대한민국 국방부 보도자료 RSS — 공공누리 제1유형 자료"},
+                   "usa": "미국 국방부(전쟁부) 보도자료 · 뉴스 RSS — 미국 정부 저작물(퍼블릭 도메인)",
+                   "gbr": "영국 국방부 gov.uk 소식 — Open Government Licence v3.0"},
         "note": "숫자 · 제목 · 날짜 · 원문 링크만이에요. 대만 수치는 그날 오전 6시까지 24시간 기준이에요.",
         "cols": {"twn": ["date", "aircraft", "adiz", "zones", "ships", "official", "balloons"],
-                 "jpn": ["date", "title", "url", "tags"], "kor": ["date", "title", "url", "watch"]},
+                 "jpn": ["date", "title", "url", "tags"], "usa": ["date", "title", "url", "watch"], "gbr": ["date", "title", "url", "watch"]},
         "feeds": feeds,
     })
     return {"got": got, "kept_rows": {k: len(v) for k, v in feeds.items()}, "errors": errs}
@@ -650,10 +685,12 @@ def selftest():
                   '<li><a href="/js/pdf/2026/p20261216_01.pdf" target="_blank">2026年12月16日 公表<br>ロシア海軍艦艇の動向について</a></li>')
     assert len(j) == 2 and j[0]["date"] == "2026-12-17" and j[0]["title"].startswith("中国軍機") and j[0]["url"].startswith("https://www.mod.go.jp/js/pdf/"), j
     assert j[0]["tags"] == ["aircraft", "china"] and j[1]["tags"] == ["russia", "ship"], j
-    k = parse_kor(_rss_items('<rss><channel><item><title><![CDATA[국방부, 북한 탄도미사일 발사 관련 입장}]]></title><link>/bbs/mnd/13000005/DPIM_1/artclView.do</link>'
-                             '<pubDate>2026-12-19 10:00:00.0</pubDate></item><item><title>국방부장관, 美 태평양사령부 방문</title><link>/bbs/mnd/13000005/DPIM_2/artclView.do</link>'
-                             '<pubDate>2026-12-18 09:00:00.0</pubDate></item></channel></rss>'))
-    assert len(k) == 2 and k[0]["watch"] and not k[1]["watch"] and k[0]["title"].endswith("입장") and k[0]["url"].startswith("https://www.mnd.go.kr/bbs/"), k
+    u = parse_feed('<rss><channel><item><title>Statement on North Korea Missile Launch</title><link>https://www.war.gov/News/Releases/Release/Article/1/</link>'
+                   '<pubDate>Fri, 01 May 2026 21:14:40 GMT</pubDate></item></channel></rss>', "https://www.war.gov/")
+    assert u == [{"date": "2026-05-01", "title": "Statement on North Korea Missile Launch", "url": "https://www.war.gov/News/Releases/Release/Article/1/", "watch": True}], u
+    g = parse_feed('<feed xmlns="http://www.w3.org/2005/Atom"><entry><id>x</id><updated>2026-12-17T15:25:14+00:00</updated>'
+                   '<link rel="alternate" type="text/html" href="https://www.gov.uk/government/news/a"/><title>New powers to defeat hostile drones</title></entry></feed>', "https://www.gov.uk/")
+    assert g == [{"date": "2026-12-17", "title": "New powers to defeat hostile drones", "url": "https://www.gov.uk/government/news/a", "watch": True}], g
     w = usgs_world("MCS chapter,Section,Commodity,Country,Statistics,Statistics_detail,Unit,Year,Value,Notes\n"
                    "x,World Mine Production and Reserves,Lithium,Chile,Production,Mine production,metric tons,2025,\"56,000\",\n"
                    "x,World Mine Production and Reserves,Lithium,United States,Production,Mine production,metric tons,2025,W,\n"
