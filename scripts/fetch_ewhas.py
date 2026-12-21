@@ -394,12 +394,15 @@ def collect_tle():
 #   영국 국방부(gov.uk): Open Government Licence v3 — 출처 표시
 GOV_HOURS = 3        # 정부 누리집에 부담을 주지 않게 3시간에 한 번만 받아요
 GOV_DAYS = 120       # 이만큼 지난 기록은 버려요
-GOV_V = 4            # 2: 한국 국방부 → 미국 · 영국 국방부 (출처가 바뀌면 바로 다시 받게)
+GOV_V = 5            # 2: 한국 국방부 → 미국 · 영국 국방부 (출처가 바뀌면 바로 다시 받게)
 TWN_RSS = "https://air.mnd.gov.tw/EN/WebInfo/RSS.aspx"
 JPN_PRESS = "https://www.mod.go.jp/js/press/index.html"
 # 미국 국방부(war.gov) RSS 는 GitHub 서버에서 받으면 403 으로 막혀요(12-21 확인) — 막힘을 우회하지 않고 뺐어요.
 # 대신 미군 공식 배포처 DVIDS 의 공개 뉴스 RSS (최근 10건, 키 필요 없음)를 받아요.
 USA_RSS = "https://www.dvidshub.net/rss/news"
+# 한국 국방부 보도자료: 받아 두지만, 쓰기 전에 미국 측 정보와 대조해서 맞을 때만 씀 (12-21 준수 님 결정)
+KOR_RSS = "https://www.mnd.go.kr/bbs/mnd/13000005/rssList.do?row=50"
+KOR_KEYS = ("북한", "북 ", "미사일", "발사", "도발", "군사분계선", "MDL", "NLL", "침범", "합참", "합동참모", "무인기", "오물", "풍선", "포격", "사격")
 GBR_ATOM = "https://www.gov.uk/search/news-and-communications.atom?organisations%5B%5D=ministry-of-defence"
 WATCH = ("north korea", "dprk", "china", "prc", "taiwan", "iran", "russia", "ukraine", "houthi", "red sea", "hormuz",
          "israel", "gaza", "lebanon", "syria", "strike", "missile", "drone", "sanction", "export control", "deploy", "korea", "japan", "philippine")
@@ -505,6 +508,15 @@ def parse_feed(text, base):
     return out
 
 
+def parse_kor(text):
+    out = []
+    for r in parse_feed(text, "https://www.mnd.go.kr/"):
+        t = r["title"].rstrip("}").strip()
+        out.append({"date": r["date"], "title": t, "url": r["url"], "watch": any(k in t for k in KOR_KEYS),
+                    "checked": False})   # 미국 측 정보와 대조하기 전
+    return out
+
+
 def _merge(old, new, key):
     keep = (now() - dt.timedelta(days=GOV_DAYS)).strftime("%Y-%m-%d")
     by = {key(r): r for r in old}
@@ -521,11 +533,12 @@ def collect_gov():
     if age < GOV_HOURS and prev.get("feeds") and prev.get("v") == GOV_V:
         save("gov.json", prev)
         return {"kept": True, "age_hours": round(age, 1)}
-    feeds, errs, got = {k: v for k, v in prev.get("feeds", {}).items() if k != "kor"}, [], {}   # 한국 국방부는 12-21 준수 님 결정으로 뺌
+    feeds, errs, got = dict(prev.get("feeds", {})), [], {}
     jobs = [
         ("twn", lambda: parse_twn(_rss_items(raw(TWN_RSS).decode("utf-8", "replace"))), lambda r: r["date"]),
         ("jpn", lambda: parse_jpn(raw(JPN_PRESS).decode("utf-8", "replace")), lambda r: r["url"]),
         ("usa", lambda: parse_feed(raw(USA_RSS).decode("utf-8", "replace"), "https://www.dvidshub.net/"), lambda r: r["url"]),
+        ("kor", lambda: parse_kor(raw(KOR_RSS).decode("utf-8", "replace")), lambda r: r["url"]),
         ("gbr", lambda: parse_feed(raw(GBR_ATOM).decode("utf-8", "replace"), "https://www.gov.uk/"), lambda r: r["url"]),
     ]
     for name, fn, key in jobs:
@@ -545,10 +558,11 @@ def collect_gov():
         "source": {"twn": "중화민국 국방부(대만) 공군사령부 RSS, PLA activities — OGDL-Taiwan-1.0",
                    "jpn": "일본 방위성 통합막료감부 보도 발표 — 公共データ利用規約(PDL1.0)",
                    "usa": "미국 국방부 DVIDS 뉴스 RSS — 미국 정부 저작물(퍼블릭 도메인)",
+                   "kor": "대한민국 국방부 보도자료 RSS — 공공누리 제1유형 자료. 앱에 쓰기 전에 미국 측 정보(DVIDS · 미국 국방부)와 대조해서 맞을 때만 씀 (checked=false 는 대조 전)",
                    "gbr": "영국 국방부 gov.uk 소식 — Open Government Licence v3.0"},
         "note": "숫자 · 제목 · 날짜 · 원문 링크만이에요. 대만 수치는 그날 오전 6시까지 24시간 기준이에요.",
         "cols": {"twn": ["date", "aircraft", "adiz", "zones", "ships", "official", "balloons"],
-                 "jpn": ["date", "title", "url", "tags"], "usa": ["date", "title", "url", "watch"], "gbr": ["date", "title", "url", "watch"]},
+                 "jpn": ["date", "title", "url", "tags"], "usa": ["date", "title", "url", "watch"], "kor": ["date", "title", "url", "watch", "checked"], "gbr": ["date", "title", "url", "watch"]},
         "feeds": feeds,
     })
     return {"got": got, "kept_rows": {k: len(v) for k, v in feeds.items()}, "errors": errs}
@@ -691,6 +705,9 @@ def selftest():
     u = parse_feed('<rss><channel><item><title>Statement on North Korea Missile Launch</title><link>https://www.war.gov/News/Releases/Release/Article/1/</link>'
                    '<pubDate>Fri, 01 May 2026 21:14:40 GMT</pubDate></item></channel></rss>', "https://www.war.gov/")
     assert u == [{"date": "2026-05-01", "title": "Statement on North Korea Missile Launch", "url": "https://www.war.gov/News/Releases/Release/Article/1/", "watch": True}], u
+    k = parse_kor('<rss><channel><item><title><![CDATA[합참, 북한 탄도미사일 발사 관련 발표}]]></title><link>/bbs/mnd/13000005/1.do</link>'
+                  '<pubDate>Mon, 21 Dec 2026 01:00:00 GMT</pubDate></item></channel></rss>')
+    assert k == [{"date": "2026-12-21", "title": "합참, 북한 탄도미사일 발사 관련 발표", "url": "https://www.mnd.go.kr/bbs/mnd/13000005/1.do", "watch": True, "checked": False}], k
     g = parse_feed('<feed xmlns="http://www.w3.org/2005/Atom"><entry><id>x</id><updated>2026-12-17T15:25:14+00:00</updated>'
                    '<link rel="alternate" type="text/html" href="https://www.gov.uk/government/news/a"/><title>New powers to defeat hostile drones</title></entry></feed>', "https://www.gov.uk/")
     assert g == [{"date": "2026-12-17", "title": "New powers to defeat hostile drones", "url": "https://www.gov.uk/government/news/a", "watch": True}], g
