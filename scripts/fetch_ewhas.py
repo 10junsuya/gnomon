@@ -17,6 +17,7 @@
 import csv
 import datetime as dt
 import email.utils
+import time
 import html
 import re
 import io
@@ -65,10 +66,16 @@ def now():
     return dt.datetime.now(UTC)
 
 
-def raw(url, timeout=60):
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+def raw(url, timeout=60, tries=1):
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except Exception:
+            if i == tries - 1:
+                raise
+            time.sleep(10)
 
 
 def load(name, default):
@@ -538,7 +545,7 @@ def collect_gov():
         ("twn", lambda: parse_twn(_rss_items(raw(TWN_RSS).decode("utf-8", "replace"))), lambda r: r["date"]),
         ("jpn", lambda: parse_jpn(raw(JPN_PRESS).decode("utf-8", "replace")), lambda r: r["url"]),
         ("usa", lambda: parse_feed(raw(USA_RSS).decode("utf-8", "replace"), "https://www.dvidshub.net/"), lambda r: r["url"]),
-        ("kor", lambda: parse_kor(raw(KOR_RSS).decode("utf-8", "replace")), lambda r: r["url"]),
+        ("kor", lambda: parse_kor(raw(KOR_RSS, timeout=90, tries=3).decode("utf-8", "replace")), lambda r: r["url"]),
         ("gbr", lambda: parse_feed(raw(GBR_ATOM).decode("utf-8", "replace"), "https://www.gov.uk/"), lambda r: r["url"]),
     ]
     for name, fn, key in jobs:
