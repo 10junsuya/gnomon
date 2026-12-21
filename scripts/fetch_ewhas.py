@@ -7,7 +7,7 @@
   - 군용기: adsb.lol (지금 떠 있는 것의 한 장면)
   - 인공위성 궤도: CelesTrak (6시간에 한 번)
   - 광물 생산 · 매장: USGS 광물 요약 2026 데이터 공개본 (퍼블릭 도메인, 30일에 한 번)
-  - 정부 발표: 대만 국방부(중국군 일일 활동 수치), 일본 통합막료감부(보도 발표 목록), 미국 국방부(전쟁부) 발표 · 뉴스, 영국 국방부 소식 — 3시간에 한 번
+  - 정부 발표: 대만 국방부(중국군 일일 활동 수치), 일본 통합막료감부(보도 발표 목록), 영국 국방부 소식 — 3시간에 한 번
 
 원칙
   - 지어내지 않아요. 받은 값만 넣고, 실패한 출처는 지난 자료를 그대로 두고 status.json에 오류를 적어요.
@@ -391,14 +391,13 @@ def collect_tle():
 # 숫자 · 날짜 · 제목 · 원문 링크만 모아요. 본문 글은 옮기지 않아요(앱에서는 우리 말 요약 + 원문 링크).
 #   대만 국방부: 정부 자료 개방 허가(OGDL-Taiwan-1.0) — 출처 표시
 #   일본 통합막료감부: 공공데이터 이용규약(PDL1.0) — 출처 표시, 가공했으면 가공했다고 표시
-#   미국 국방부(전쟁부): 미국 정부 저작물 — 퍼블릭 도메인
 #   영국 국방부(gov.uk): Open Government Licence v3 — 출처 표시
 GOV_HOURS = 3        # 정부 누리집에 부담을 주지 않게 3시간에 한 번만 받아요
 GOV_DAYS = 120       # 이만큼 지난 기록은 버려요
-GOV_V = 2            # 2: 한국 국방부 → 미국 · 영국 국방부 (출처가 바뀌면 바로 다시 받게)
+GOV_V = 3            # 2: 한국 국방부 → 미국 · 영국 국방부 (출처가 바뀌면 바로 다시 받게)
 TWN_RSS = "https://air.mnd.gov.tw/EN/WebInfo/RSS.aspx"
 JPN_PRESS = "https://www.mod.go.jp/js/press/index.html"
-USA_RSS = ["https://www.war.gov/news/rss_releases2.xml", "https://www.war.gov/news/afps2.xml"]
+# 미국 국방부(war.gov) RSS 는 GitHub 서버에서 받으면 403 으로 막혀요(12-21 확인) — 막힘을 우회하지 않고 뺐어요.
 GBR_ATOM = "https://www.gov.uk/search/news-and-communications.atom?organisations%5B%5D=ministry-of-defence"
 WATCH = ("north korea", "dprk", "china", "prc", "taiwan", "iran", "russia", "ukraine", "houthi", "red sea", "hormuz",
          "israel", "gaza", "lebanon", "syria", "strike", "missile", "drone", "sanction", "export control", "deploy", "korea", "japan", "philippine")
@@ -524,7 +523,6 @@ def collect_gov():
     jobs = [
         ("twn", lambda: parse_twn(_rss_items(raw(TWN_RSS).decode("utf-8", "replace"))), lambda r: r["date"]),
         ("jpn", lambda: parse_jpn(raw(JPN_PRESS).decode("utf-8", "replace")), lambda r: r["url"]),
-        ("usa", lambda: [r for u in USA_RSS for r in parse_feed(raw(u).decode("utf-8", "replace"), "https://www.war.gov/")], lambda r: r["url"]),
         ("gbr", lambda: parse_feed(raw(GBR_ATOM).decode("utf-8", "replace"), "https://www.gov.uk/"), lambda r: r["url"]),
     ]
     for name, fn, key in jobs:
@@ -543,11 +541,10 @@ def collect_gov():
         "asof": now().isoformat(timespec="seconds"),
         "source": {"twn": "중화민국 국방부(대만) 공군사령부 RSS, PLA activities — OGDL-Taiwan-1.0",
                    "jpn": "일본 방위성 통합막료감부 보도 발표 — 公共データ利用規約(PDL1.0)",
-                   "usa": "미국 국방부(전쟁부) 보도자료 · 뉴스 RSS — 미국 정부 저작물(퍼블릭 도메인)",
                    "gbr": "영국 국방부 gov.uk 소식 — Open Government Licence v3.0"},
         "note": "숫자 · 제목 · 날짜 · 원문 링크만이에요. 대만 수치는 그날 오전 6시까지 24시간 기준이에요.",
         "cols": {"twn": ["date", "aircraft", "adiz", "zones", "ships", "official", "balloons"],
-                 "jpn": ["date", "title", "url", "tags"], "usa": ["date", "title", "url", "watch"], "gbr": ["date", "title", "url", "watch"]},
+                 "jpn": ["date", "title", "url", "tags"], "gbr": ["date", "title", "url", "watch"]},
         "feeds": feeds,
     })
     return {"got": got, "kept_rows": {k: len(v) for k, v in feeds.items()}, "errors": errs}
