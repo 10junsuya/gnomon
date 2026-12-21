@@ -401,7 +401,7 @@ def collect_tle():
 #   영국 국방부(gov.uk): Open Government Licence v3 — 출처 표시
 GOV_HOURS = 3        # 정부 누리집에 부담을 주지 않게 3시간에 한 번만 받아요
 GOV_DAYS = 120       # 이만큼 지난 기록은 버려요
-GOV_V = 5            # 2: 한국 국방부 → 미국 · 영국 국방부 (출처가 바뀌면 바로 다시 받게)
+GOV_V = 6            # 2: 한국 국방부 → 미국 · 영국 국방부 (출처가 바뀌면 바로 다시 받게)
 TWN_RSS = "https://air.mnd.gov.tw/EN/WebInfo/RSS.aspx"
 JPN_PRESS = "https://www.mod.go.jp/js/press/index.html"
 # 미국 국방부(war.gov) RSS 는 GitHub 서버에서 받으면 403 으로 막혀요(12-21 확인) — 막힘을 우회하지 않고 뺐어요.
