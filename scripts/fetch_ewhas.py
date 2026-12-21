@@ -6,6 +6,7 @@
   - 길목 통항: IMF PortWatch (하루 단위)
   - 군용기: adsb.lol (지금 떠 있는 것의 한 장면)
   - 인공위성 궤도: CelesTrak (6시간에 한 번)
+  - 광물 생산 · 매장: USGS 광물 요약 2026 데이터 공개본 (퍼블릭 도메인, 30일에 한 번)
   - 정부 발표: 대만 국방부(중국군 일일 활동 수치), 일본 통합막료감부(보도 발표 목록), 한국 국방부(보도자료 목록) — 3시간에 한 번
 
 원칙
@@ -514,10 +515,59 @@ def collect_gov():
     })
     return {"got": got, "kept_rows": {k: len(v) for k, v in feeds.items()}, "errors": errs}
 
+
+# ---------------------------------------------------------------- 광물 (USGS)
+# USGS Mineral Commodity Summaries 2026 데이터 공개본 (DOI 10.5066/P1WKQ63T, 미국 정부 저작물 · 퍼블릭 도메인)
+# 파일 이름 · 칸 구성을 아직 못 봐서, 먼저 CSV 를 원문 그대로 받아 두고 다음 단계에서 지도용으로 다듬어요.
+USGS_ITEM = "696a75d5d4be0228872d3bf8"
+USGS_DAYS = 30
+USGS_MAX = 12_000_000
+
+
+def _sb(path):
+    return json.loads(raw("https://www.sciencebase.gov/catalog/" + path, timeout=90))
+
+
+def collect_usgs():
+    prev = load("minerals_usgs.json", {})
+    try:
+        age = (now() - dt.datetime.fromisoformat(prev["asof"])).total_seconds() / 86400
+    except Exception:
+        age = 1e9
+    if age < USGS_DAYS and prev.get("files"):
+        save("minerals_usgs.json", prev)
+        return {"kept": True, "age_days": round(age, 1), "files": len(prev["files"])}
+    items = [_sb(f"item/{USGS_ITEM}?format=json&fields=title,files,hasChildren")]
+    if items[0].get("hasChildren"):
+        kids = _sb(f"items?parentId={USGS_ITEM}&format=json&max=50&fields=title,files")
+        items += kids.get("items", [])
+    files, total, skipped = {}, 0, []
+    for it in items:
+        for f in it.get("files", []) or []:
+            name, url = f.get("name", ""), f.get("url") or f.get("downloadUri") or ""
+            if not name.lower().endswith(".csv") or not url:
+                continue
+            body = raw(url, timeout=120).decode("utf-8-sig", "replace")
+            if total + len(body) > USGS_MAX:
+                skipped.append(name)
+                continue
+            files[name] = {"item": it.get("title", ""), "csv": body}
+            total += len(body)
+    if not files:
+        raise RuntimeError("CSV 파일을 못 찾았어요 (항목 %d개)" % len(items))
+    save("minerals_usgs.json", {
+        "asof": now().isoformat(timespec="seconds"),
+        "source": "U.S. Geological Survey, 2026, Mineral Commodity Summaries 2026 data release, https://doi.org/10.5066/P1WKQ63T (퍼블릭 도메인)",
+        "note": "CSV 원문 그대로예요. 지도에 쓰기 전에 칸을 다듬어야 해요.",
+        "files": files, "skipped": skipped,
+    })
+    return {"files": len(files), "bytes": total, "skipped": skipped[:5]}
+
 # ---------------------------------------------------------------- 실행
 SOURCES = [("events", collect_events, "events.json"), ("fires", collect_fires, "fires.json"),
            ("chokepoints", collect_chokepoints, "chokepoints.json"), ("mil", collect_mil, "mil.json"),
-           ("tle", collect_tle, "tle.json"), ("gov", collect_gov, "gov.json")]
+           ("tle", collect_tle, "tle.json"), ("gov", collect_gov, "gov.json"),
+           ("usgs", collect_usgs, "minerals_usgs.json")]
 
 
 def selftest():
