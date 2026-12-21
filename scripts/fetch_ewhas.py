@@ -522,6 +522,42 @@ def collect_gov():
 USGS_ITEM = "696a75d5d4be0228872d3bf8"
 USGS_DAYS = 30
 USGS_MAX = 12_000_000
+USGS_V = 2          # 2: 글자 깨짐 고침(cp1252) + 나라별 생산 · 매장 표(minerals.json)
+
+
+def _dec(b):
+    for enc in ("utf-8-sig", "cp1252"):
+        try:
+            return b.decode(enc)
+        except UnicodeDecodeError:
+            pass
+    return b.decode("utf-8", "replace")
+
+
+def _num(v):
+    v = (v or "").strip().replace(",", "")
+    try:
+        return float(v)
+    except ValueError:
+        return None
+
+
+def usgs_world(csv_text):
+    """MCS 표 → {광물: {unit, prod: {해: {나라: 값}}, res: {해: {나라: 값}}}}. W(비공개) · — (없음)은 None 으로 남겨요."""
+    out = {}
+    for r in csv.DictReader(io.StringIO(csv_text)):
+        sec, stat = (r.get("Section") or ""), (r.get("Statistics") or "")
+        if not sec.startswith("World") or stat not in ("Production", "Reserves"):
+            continue
+        c = out.setdefault(r["Commodity"].strip(), {"unit": (r.get("Unit") or "").strip(), "detail": {}, "prod": {}, "res": {}})
+        k = "prod" if stat == "Production" else "res"
+        det = (r.get("Statistics_detail") or "").split(":")[0].strip()
+        c["detail"].setdefault(k, det)
+        if det != c["detail"][k]:
+            continue        # 한 광물에 여러 종류(광산 · 정련)가 있으면 처음 것만 (섞지 않게)
+        raw_v = (r.get("Value") or "").strip()
+        c[k].setdefault(r["Year"].strip(), {})[r["Country"].strip()] = _num(raw_v) if raw_v not in ("W",) else "W"
+    return out
 
 
 def _sb(path):
@@ -534,8 +570,11 @@ def collect_usgs():
         age = (now() - dt.datetime.fromisoformat(prev["asof"])).total_seconds() / 86400
     except Exception:
         age = 1e9
-    if age < USGS_DAYS and prev.get("files"):
+    if age < USGS_DAYS and prev.get("files") and prev.get("v") == USGS_V:
         save("minerals_usgs.json", prev)
+        old = PREV / "minerals.json"
+        if old.exists():
+            (OUT / "minerals.json").write_bytes(old.read_bytes())
         return {"kept": True, "age_days": round(age, 1), "files": len(prev["files"])}
     items = [_sb(f"item/{USGS_ITEM}?format=json&fields=title,files,hasChildren")]
     if items[0].get("hasChildren"):
@@ -547,7 +586,7 @@ def collect_usgs():
             name, url = f.get("name", ""), f.get("url") or f.get("downloadUri") or ""
             if not name.lower().endswith(".csv") or not url:
                 continue
-            body = raw(url, timeout=120).decode("utf-8-sig", "replace")
+            body = _dec(raw(url, timeout=120))
             if total + len(body) > USGS_MAX:
                 skipped.append(name)
                 continue
@@ -555,13 +594,24 @@ def collect_usgs():
             total += len(body)
     if not files:
         raise RuntimeError("CSV 파일을 못 찾았어요 (항목 %d개)" % len(items))
+    world = {}
+    for name, f in files.items():
+        if "Commodities_Data" in name:
+            world = usgs_world(f["csv"])
+    save("minerals.json", {
+        "asof": now().isoformat(timespec="seconds"),
+        "source": "U.S. Geological Survey, Mineral Commodity Summaries 2026 (퍼블릭 도메인)",
+        "note": "나라별 생산 · 매장. 'W' 는 회사 비밀이라 USGS 가 숫자를 안 밝힌 것, null 은 값 없음이에요.",
+        "commodities": world,
+    })
     save("minerals_usgs.json", {
+        "v": USGS_V,
         "asof": now().isoformat(timespec="seconds"),
         "source": "U.S. Geological Survey, 2026, Mineral Commodity Summaries 2026 data release, https://doi.org/10.5066/P1WKQ63T (퍼블릭 도메인)",
         "note": "CSV 원문 그대로예요. 지도에 쓰기 전에 칸을 다듬어야 해요.",
         "files": files, "skipped": skipped,
     })
-    return {"files": len(files), "bytes": total, "skipped": skipped[:5]}
+    return {"files": len(files), "bytes": total, "commodities": len(world), "skipped": skipped[:5]}
 
 # ---------------------------------------------------------------- 실행
 SOURCES = [("events", collect_events, "events.json"), ("fires", collect_fires, "fires.json"),
@@ -604,6 +654,12 @@ def selftest():
                              '<pubDate>2026-12-19 10:00:00.0</pubDate></item><item><title>국방부장관, 美 태평양사령부 방문</title><link>/bbs/mnd/13000005/DPIM_2/artclView.do</link>'
                              '<pubDate>2026-12-18 09:00:00.0</pubDate></item></channel></rss>'))
     assert len(k) == 2 and k[0]["watch"] and not k[1]["watch"] and k[0]["title"].endswith("입장") and k[0]["url"].startswith("https://www.mnd.go.kr/bbs/"), k
+    w = usgs_world("MCS chapter,Section,Commodity,Country,Statistics,Statistics_detail,Unit,Year,Value,Notes\n"
+                   "x,World Mine Production and Reserves,Lithium,Chile,Production,Mine production,metric tons,2025,\"56,000\",\n"
+                   "x,World Mine Production and Reserves,Lithium,United States,Production,Mine production,metric tons,2025,W,\n"
+                   "x,World Mine Production and Reserves,Lithium,World total,Reserves,Reserves: rounded,metric tons,2025,\"37,000,000\",\n")
+    assert w["Lithium"]["prod"]["2025"] == {"Chile": 56000.0, "United States": "W"} and w["Lithium"]["res"]["2025"]["World total"] == 37e6, w
+    assert _dec("–".encode("cp1252")) == "–"
     print("selftest ok")
 
 
