@@ -395,6 +395,7 @@ def collect_tle():
 #   영국 국방부(gov.uk): Open Government Licence v3 — 출처 표시
 GOV_HOURS = 3        # 정부 누리집에 부담을 주지 않게 3시간에 한 번만 받아요
 GOV_DAYS = 120       # 이만큼 지난 기록은 버려요
+GOV_V = 2            # 2: 한국 국방부 → 미국 · 영국 국방부 (출처가 바뀌면 바로 다시 받게)
 TWN_RSS = "https://air.mnd.gov.tw/EN/WebInfo/RSS.aspx"
 JPN_PRESS = "https://www.mod.go.jp/js/press/index.html"
 USA_RSS = ["https://www.war.gov/news/rss_releases2.xml", "https://www.war.gov/news/afps2.xml"]
@@ -516,7 +517,7 @@ def collect_gov():
         age = (now() - dt.datetime.fromisoformat(prev["asof"])).total_seconds() / 3600
     except Exception:
         age = 1e9
-    if age < GOV_HOURS and prev.get("feeds"):
+    if age < GOV_HOURS and prev.get("feeds") and prev.get("v") == GOV_V:
         save("gov.json", prev)
         return {"kept": True, "age_hours": round(age, 1)}
     feeds, errs, got = {k: v for k, v in prev.get("feeds", {}).items() if k != "kor"}, [], {}   # 한국 국방부는 12-21 준수 님 결정으로 뺌
@@ -538,6 +539,7 @@ def collect_gov():
     if not got:
         raise RuntimeError("하나도 못 받았어요 " + " | ".join(errs))
     save("gov.json", {
+        "v": GOV_V,
         "asof": now().isoformat(timespec="seconds"),
         "source": {"twn": "중화민국 국방부(대만) 공군사령부 RSS, PLA activities — OGDL-Taiwan-1.0",
                    "jpn": "일본 방위성 통합막료감부 보도 발표 — 公共データ利用規約(PDL1.0)",
