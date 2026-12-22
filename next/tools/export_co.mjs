@@ -23,7 +23,7 @@ const INVEST = JSON.parse(fs.readFileSync(path.join(here, 'invest.json'), 'utf8'
 /* 자료를 모으는 프로그램이 잘못 셈한 값을 바로잡아요. 회사가 기준을 바꾸면 '한 해 − 아홉 달' 셈이 어긋나요. 원문과 맞춰 본 것만 적어요 */
 const USD_FROM = {'241560': '2024Q1'};   // 두산밥캣: 이때부터 공시가 미국 달러예요
 for (const [t, from] of Object.entries(USD_FROM)) if (Q.co[t]) { Q.co[t] = {...Q.co[t], cur: 'USD', q: Q.co[t].q.filter(r => r[0] >= from)}; F.co[t] = (F.co[t] || []).filter(r => r[0] >= from); }
-const WRONG = {'051910': {'2025Q4': ['capex']}, '373220': {'2023Q4': ['capex']}, '009830': {'2023Q4': ['cash']}, '023590': {'2024Q4': ['inv']}, '357780': {'2023Q3': ['cogs'], '2023Q4': ['cogs']}};
+const WRONG = {'010950': {'2024Q4': ['capex'], '2025Q4': ['capex']}, '051910': {'2025Q4': ['capex']}, '373220': {'2023Q4': ['capex']}, '009830': {'2023Q4': ['cash']}, '023590': {'2024Q4': ['inv']}, '357780': {'2023Q3': ['cogs'], '2023Q4': ['cogs']}};
 for (const [t, m] of Object.entries(WRONG)) for (const r of F.co[t] || []) for (const c of m[r[0]] || []) r[F.cols.indexOf(c) + 1] = null;
 for (const v of Object.values(Q.co)) if (v.src === 'DART') for (const r of v.q) if (r[1] < 0) r[1] = r[2] = r[3] = null;   // 매출이 0보다 작은 분기는 셈이 틀린 것이에요
 for (const v of Object.values(F.co)) for (const r of v) for (const c of ['cogs', 'capex']) { const i = F.cols.indexOf(c) + 1; if (r[i] < 0) r[i] = null; }
