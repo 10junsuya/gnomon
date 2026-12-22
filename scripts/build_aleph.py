@@ -125,6 +125,35 @@ def similar(co, top=6, floor=0.14):
     return out
 
 
+# 공시 요약 숫자와 사업보고서가 어긋나는데, 표준 계정 번호로도 확인이 안 되는 분기는 순이익을 비워요 (이 분기부터)
+NI_HIDE = {"277810": "2024Q2"}   # 레인보우로보틱스: 네 분기 합이 사업보고서의 연간 순이익과 달라요
+
+
+def fix_kr_net_income(co, kidx):
+    """한국 회사의 순이익은 전체 재무제표에서 표준 계정 번호로 찾은 값(data/kr/detail-*.json)을 먼저 써요.
+    요약 공시는 회사가 이름을 달리 적으면 다른 줄(총포괄이익 등)을 집는 일이 있어요."""
+    import glob
+    good = {}
+    for f in glob.glob(os.path.join(ROOT, "data", "kr", "detail-[0-9]*.json")):
+        d = json.load(open(f, encoding="utf-8"))
+        i = d["cols"].index("ni") + 1
+        for t, e in d.get("co", {}).items():
+            if t in co:
+                good[t] = {r[0]: r[i] for r in e["q"] if r[i] is not None}
+    n = 0
+    for t, e in co.items():
+        if e.get("src") != "DART":
+            continue
+        for r in e["q"]:
+            v = good.get(t, {}).get(r[0])
+            if v is not None and r[3] is not None and abs(v - r[3]) > 1e6:
+                r[3] = v
+                n += 1
+            elif v is None and t in NI_HIDE and r[0] >= NI_HIDE[t]:
+                r[3] = None
+    print("한국 회사 순이익을 표준 계정으로 바로잡은 분기 %d개" % n)
+
+
 def main():
     app = read("index.html")
     m = re.search(r"const ART\s*=\s*\{", app)
@@ -194,6 +223,7 @@ def main():
         for t, e in more.items():
             if t in extra["co"] and t not in quarterly["co"]:
                 quarterly["co"][t] = {k: v for k, v in e.items() if k != "from"}
+    fix_kr_net_income(quarterly["co"], kidx)
     tickers = set(slim["co"])
     # Pro 회사 화면과 비교에 쓰는 재무 항목: 화면에 있는 회사의 모든 분기
     FCOLS = ["cogs", "gp", "sga", "rnd", "cfo", "capex", "assets", "ca", "cash", "ar", "inv", "ppe", "liab", "cl", "ltd", "eq"]
