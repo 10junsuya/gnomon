@@ -47,7 +47,7 @@ for (const t of ticks) {
     if (i.art && i.art !== 'none') art[i.art] = ART[i.art] || ART.chip || '';
     return px[i.name] ? {...i, px: px[i.name]} : i;
   })}));
-  put(t + '.js', t, {t, n: name(t), kr: isKr(t) ? 1 : 0, cat: co.cat, tag: co.tag || '', one: INTRO[t]?.one || co.one || '', intro: INTRO[t] ? {lead: INTRO[t].lead, sec: INTRO[t].sec} : null, mkt: co.mkt || '', priv: co.form === '비상장' ? 1 : 0, stated: co.stated || [],
+  put(t + '.js', t, {t, n: name(t), kr: isKr(t) ? 1 : 0, cat: co.cat, tag: co.tag || '', one: INTRO[t]?.one || co.one || '', intro: INTRO[t] ? {sum: INTRO[t].sum, sec: INTRO[t].sec.map(s => ({h: s.h, k: s.k, rows: s.rows, time: s.time, riv: s.riv.map(link), mix: s.mix, out: s.out, note: s.note, ...(s.rows.length + s.time.length + s.riv.length ? {} : {p: s.p})}))} : null, mkt: co.mkt || '', priv: co.form === '비상장' ? 1 : 0, stated: co.stated || [],
     does: (co.does || []).map(x => { const i = x.indexOf(': '); return i > 0 && i <= 30 ? [x.slice(0, i), x.slice(i + 2)] : [x, '']; }),
     money: co.money || '', chain: (co.chain || '').trim(), role: C?.role || '', lab: C?.lab?.length === 2 ? C.lab : ['사 오는 곳', '파는 곳'],
     up: (C?.up || []).map(link), down: (C?.down || []).map(link), rel: (co.rel || []).filter(isCo).map(r => [name(r), r, '', isKr(r) ? 1 : 0]), peers: suggest(t),

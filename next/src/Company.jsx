@@ -33,24 +33,51 @@ function Gens({g}) {
       {g.note && <p className="note">{g.note}</p>}</section>);
 }
 
-/* 회사 소개: 첫 문단, 그다음 회사마다 다른 물음과 답. 매출 나눔은 가는 막대로 */
-function Intro({d}) {
+/* 돈의 길: 누가 낸 돈이 들어와 누구에게 나가고 얼마가 남는지. 띠의 굵기가 금액이다 */
+function MoneyFlow({s, n}) {
+  const H = 300, GAP = 10, MIN = 46, tot = a => a.reduce((x, m) => x + m[1], 0);
+  const inn = tot(s.mix), out = tot(s.out), rev = out && s.out.some(o => o[0] === '본업 이익') ? out : inn;
+  const left = s.mix.map(m => ({n: m[0], t: m[2], v: (m[1] / inn) * rev, k: 'in'}));
+  const lack = out > rev * 1.02 ? out - rev : 0; if (lack) left.push({n: '모자란 돈', t: `100 벌 때 ${Math.round((lack / rev) * 100)}`, v: lack, k: 'lack'});
+  const right = s.out.map(o => ({n: o[0], t: o[2], v: o[1], w: o[3], k: o[0] === '본업 이익' ? 'keep' : 'out'}));
+  const max = Math.max(tot(left.map(x => [0, x.v])), out || 0), scale = 200 / max;
+  const place = a => {   // 띠는 금액대로, 이름표는 겹치지 않게 최소 간격으로
+    const slot = a.map(x => Math.max(x.w ? MIN + 14 : MIN, x.v * scale)), h = slot.reduce((x, y) => x + y, 0) + GAP * (a.length - 1); let y = Math.max(0, (H - h) / 2), c = (H - 200) / 2;
+    return a.map((x, i) => { const r = {...x, h: Math.max(1.5, x.v * scale), y: y + slot[i] / 2, c}; y += slot[i] + GAP; c += x.v * scale; return r; });
+  };
+  const L = place(left), R = place(right), need = a => a.reduce((x, y) => Math.max(x, y.y + MIN * 0.65), H), HH = Math.max(need(L), need(R));
+  const band = (x, l) => { const y = x.y - x.h / 2, a = l ? [0, y, 100, x.c] : [0, x.c, 100, y]; return `M${a[0]},${a[1]} C50,${a[1]} 50,${a[3]} ${a[2]},${a[3]} L${a[2]},${a[3] + x.h} C50,${a[3] + x.h} 50,${a[1] + x.h} ${a[0]},${a[1] + x.h} Z`; };
+  const pct = x => Math.round((x.v / rev) * 100);
+  const Side = ({a, l}) => <ul className={l ? 'fside l' : 'fside'} style={{blockSize: HH}}>{a.map(x => (
+    <li key={x.n} className={x.k} style={{insetBlockStart: x.y}}><b>{x.n}</b><span>{x.t}{x.k !== 'lack' && <em> {pct(x)}</em>}</span>{x.w && <small>{x.w}</small>}</li>))}</ul>;
+  const Rib = ({a, l}) => <svg viewBox={`0 0 100 ${HH}`} preserveAspectRatio="none" style={{blockSize: HH}} aria-hidden="true">{a.map(x => <path key={x.n} d={band(x, l)} className={x.k} />)}</svg>;
+  return (
+    <figure className="mflow">
+      <div className="fgrid">
+        <Side a={L} l /><Rib a={L} l />
+        <div className="fmid" style={{blockSize: HH}}><i style={{insetBlockStart: (H - 200) / 2, blockSize: max * scale}} /><b>{n}</b></div>
+        {R.length > 0 && <><Rib a={R} /><Side a={R} /></>}
+      </div>
+      <figcaption className="note">{s.note} 이름 옆 작은 숫자는 매출을 100으로 놓았을 때예요.</figcaption>
+    </figure>);
+}
+
+/* 회사 소개: 문단 대신 돈의 길, 이름과 값, 겨루는 회사, 연도로 풀어 한눈에. 접지 않고 다 보여 준다 */
+function Intro({d, n}) {
+  const money = d.sec.find(s => s.mix.length), time = d.sec.find(s => s.time.length), rest = d.sec.filter(s => s !== time);
+  const Rows = ({s}) => (<>
+    {s.riv.length > 0 && <ul className="riv">{s.riv.map(([m, t, x]) => <li key={m}>{t ? <a href={coHref(t)}>{m}</a> : <b>{m}</b>}<span>{x}</span></li>)}</ul>}
+    {s.rows.length > 0 && <dl className="facts">{s.rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
+    {s.p && <p>{s.p}</p>}</>);
   return (
     <section className="cointro">
       <h2>어떤 회사인가요</h2>
-      <p className="colead">{d.lead}</p>
-      {d.sec.map(s => {
-        const sum = s.mix.reduce((a, m) => a + m[1], 0);
-        return (
-          <div key={s.h} className="ask">
-            <h3>{s.h}</h3>
-            <div>
-              <p>{s.p}</p>
-              {sum > 0 && <ul className="revsplit">{s.mix.map(([n, v, t]) => <li key={n}><span>{n}</span><b>{t}</b><i aria-hidden="true"><i style={{inlineSize: `${(v / sum) * 100}%`}} /></i></li>)}</ul>}
-              {s.note && <p className="note">{s.note}</p>}
-            </div>
-          </div>);
-      })}
+      <p className="colead">{d.sum}</p>
+      {money && <MoneyFlow s={money} n={n} />}
+      <div className="blks">{rest.map(s => <div key={s.h} className="blk"><h3>{s.h}</h3><Rows s={s} /></div>)}
+        {time && time.rows.length > 0 && <div className="blk"><h3>{time.h}</h3><Rows s={time} /></div>}</div>
+      {time && <div className="blk"><h3>{time.rows.length ? '걸어온 길' : time.h}</h3>
+        <ol className="years" style={{'--n': time.time.length}}>{time.time.map(([y, x]) => <li key={y + x}><b>{y}</b><span>{x}</span></li>)}</ol></div>}
     </section>);
 }
 
@@ -59,7 +86,7 @@ function Overview({c, go}) {
   return (
     <div className="cols">
       <div className="mainc">
-        {c.intro && <Intro d={c.intro} />}
+        {c.intro && <Intro d={c.intro} n={c.n} />}
         <section>
           <h2>서 있는 자리</h2>
           <ol className="route three">
