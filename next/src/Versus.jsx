@@ -1,4 +1,5 @@
 // 비교 화면: 두 회사를 검색해서 고르면 지금 노몬 앱과 같은 항목을 나란히 놓는다
+import {CoA} from './find';
 import {useState, useId} from 'react';
 import all from './vsall.json';
 
@@ -78,7 +79,7 @@ export default function Versus() {
         <div className="vcols">
           {[[a, A], [b, B]].map(([t, c]) => (
             <section key={t} aria-labelledby={'v' + t}>
-              <h2 id={'v' + t}><a href="?s=co">{c.n}</a> <span className="chip">{t}</span></h2>
+              <h2 id={'v' + t}><CoA t={t} n={c.n} /> <span className="chip">{t}</span></h2>
               <dl className="dl">{['분야', '하는 일', '돈은 어디서 버나', '사 오는 곳', '파는 곳', '정리된 제품'].map(k => <div key={k}><dt>{k}</dt><dd>{v(c, k)}</dd></div>)}</dl>
             </section>))}
         </div>

@@ -1,4 +1,5 @@
 import {useState, lazy, Suspense} from 'react';
+const Company = lazy(() => import('./Company'));
 const Versus = lazy(() => import('./Versus'));
 const Projects = lazy(() => import('./Projects'));
 const Watch = lazy(() => import('./Watch'));
@@ -21,12 +22,10 @@ const PP = new URLSearchParams(location.search).get('p');
 const Parts = lazy(() => import('./Parts'));
 const ProSave = lazy(() => import('./ProSave'));
 import home from './home.json';
-import {co} from './co';
 import {pro} from './pro';
 import {aiMap} from './map';
-import Hairline from './Hairline';
+import Find, {CoA} from './find';
 import MapPage from './MapPage';
-import {useWatch} from './watch';
 
 const S = new URLSearchParams(location.search).get('s') || 'home';
 
@@ -36,13 +35,13 @@ function Top({on}) {
     <header className="top">
       <a className="wordmark" href="?" aria-label="노몬 처음 화면">GNOMON</a>
       <nav aria-label="주 메뉴">{nav.map(n => <a key={n} href={n === '산업 지도' ? '?s=map' : n === '프로젝트' ? '?s=proj' : n === '회사' ? '?s=home' : n === '관심 회사' ? '?s=watch' : n === '발표 캘린더' ? '?s=cal' : n === '지표' ? '?s=ind' : '#'} aria-current={n === on ? 'page' : undefined}>{n}</a>)}</nav>
-      <input className="field" type="search" name="q" aria-label="회사 검색" placeholder="회사 이름이나 기호" autoComplete="off" />
+      <Find placeholder="회사 이름이나 기호" />
       <a className="btn sm" href="?s=pro">Pro workspace</a>
     </header>
   );
 }
 
-const Cos = ({cos}) => <ul className="cos">{cos.map(([n, kr]) => <li key={n}><a className={kr ? 'kr' : ''} href="?s=co">{n}</a></li>)}</ul>;
+const Cos = ({cos}) => <ul className="cos">{cos.map(([n, kr]) => <li key={n}><CoA n={n} className={kr ? 'kr' : ''} /></li>)}</ul>;
 
 function Home() {
   const top = [...home.groups].sort((a, b) => b[1].length - a[1].length).slice(0, 10);
@@ -53,7 +52,7 @@ function Home() {
           <h1>회사와 산업을 한눈에</h1>
           <p className="lead">회사 {home.total}곳을 산업 {home.n}개로 묶었어요. 누구에게서 사고 누구에게 파는지까지 이어 보여 줘요.</p>
         </div>
-        <label className="find">회사 찾기<input className="field big" type="search" name="find" placeholder="엔비디아, 005930, 반도체 장비" autoComplete="off" /></label>
+        <Find big label="회사 찾기" placeholder="엔비디아, 005930, 반도체 장비" />
       </header>
       <div className="wide">
         <section className="band" aria-labelledby="ai">
@@ -76,53 +75,6 @@ function Home() {
             <tr key={n}><th scope="row"><a href="#">{n}</a></th><td className="num fig">{items.length}</td>
               <td className="mut wrap">{items.slice(0, 6).map(i => i[0]).join(', ')}{items.length > 6 ? ` 외 ${items.length - 6}곳` : ''}</td></tr>))}</tbody>
         </table></div>
-      </div>
-    </main>
-  );
-}
-
-function Company() {
-  const [tab, setTab] = useState('개요');
-  const [watch, toggleWatch] = useWatch();
-  const stops = [['파운드리와 메모리', '칩을 만들고 메모리를 대요'], ['AI 칩', '엔비디아, AMD, 브로드컴'], ['데이터센터와 클라우드', 'AI 칩을 모아 빌려줘요'], ['AI 서비스', '']];
-  return (
-    <main className="page co">
-      <header className="chd">
-        <div>
-          <a className="crumb" href="?">알레프 / {co.cat}</a>
-          <h1>{co.name}</h1>
-          <p className="chips"><span className="chip">{co.sym}</span><span className="chip">{co.tag}</span></p>
-          <p className="lead">{co.one}</p>
-          <div className="acts"><button type="button" className="btn pri" aria-pressed={watch.includes(co.sym)} onClick={() => toggleWatch(co.sym)}>{watch.includes(co.sym) ? '관심 회사에서 빼기' : '관심 회사에 추가'}</button><button type="button" className="btn">작업 폴더에 담기</button></div>
-        </div>
-        <figure className="fig-hero"><Hairline name="rack" label="서버를 층층이 쌓은 AI 서버 랙 그림" /><figcaption>AI 서버 랙. 서버에 마우스를 올리면 빠져나와요</figcaption></figure>
-      </header>
-      <div className="tabs" role="tablist" aria-label="회사 정보">{co.tabs.map(([t, n]) => (
-        <button type="button" key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)}>{t}{n && <span>{n}</span>}</button>))}</div>
-      <div className="cols">
-        <div className="mainc">
-          <section>
-            <h2>서 있는 자리</h2>
-            <ol className="route">{stops.map(([n, d], i) => <li key={n} className={i === 1 ? 'here' : ''}><i aria-hidden="true" /><b>{n}</b><span>{d}</span></li>)}</ol>
-          </section>
-          <section className="band">
-            <h2>데이터센터 GPU 세대</h2>
-            <ol className="gens">{co.gens.map(([n, y], i) => (
-              <li key={n} className={i < co.now ? 'done' : i === co.now ? 'now' : 'plan'}><b>{n}</b><span>{y.replace(' · ', ', ')}</span></li>))}</ol>
-          </section>
-          <section>
-            <h2>하는 일</h2>
-            <dl className="dl">{co.does.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-            <p className="note">{co.money}</p>
-          </section>
-        </div>
-        <aside className="rail">
-          <h2>이 회사에 들어오는 것</h2>
-          <ul className="plates">{co.suppliers.map(([n, d, kr]) => <li key={n} className={kr ? 'kr' : ''}><b>{n}</b><span>{d.replace(' · ', '과 ')}</span></li>)}</ul>
-          <p className="note">{co.chain}</p>
-          <h2>비교하기</h2>
-          <ul className="plates open">{co.peers.map(([n, d]) => <li key={n}><b>{n}</b><span>{d}</span></li>)}</ul>
-        </aside>
       </div>
     </main>
   );
@@ -162,7 +114,7 @@ function Pro() {
         <div className="split">
           <section>
             <h2>그사이 바뀐 것</h2>
-            <ul className="feed">{pro.changes.map(([d, c, t], i) => <li key={i}><time dateTime={d}>{d}</time><b>{c}</b><span>{t}</span></li>)}</ul>
+            <ul className="feed">{pro.changes.map(([d, c, t], i) => <li key={i}><time dateTime={d}>{d}</time><b><CoA n={c} /></b><span>{t}</span></li>)}</ul>
           </section>
           <aside>
             <h2>이번 주기</h2>
@@ -180,7 +132,7 @@ export default function App() {
   return (
     <div className="app">
       <Top on={S === 'map' ? '산업 지도' : S === 'co' || S === 'vs' ? '회사' : S === 'proj' ? '프로젝트' : S === 'watch' ? '관심 회사' : S === 'cal' ? '발표 캘린더' : S === 'ind' ? '지표' : ''} />
-      {S === 'home' ? <Home /> : S === 'map' ? <MapPage /> : S === 'ind' ? <Suspense fallback={null}><Indicators /></Suspense> : S === 'cal' ? <Suspense fallback={null}><Calendar /></Suspense> : S === 'watch' ? <Suspense fallback={null}><Watch /></Suspense> : S === 'proj' ? <Suspense fallback={null}><Projects /></Suspense> : S === 'vs' ? <Suspense fallback={null}><Versus /></Suspense> : S === 'parts' ? <Suspense fallback={null}><Parts /></Suspense> : S === 'co' ? <Company /> : PP === 'grid' ? <Suspense fallback={null}><ProGrid /></Suspense> : PP === 'vu' ? <Suspense fallback={null}><ProVu /></Suspense> : PP === 'board' ? <Suspense fallback={null}><ProBoard /></Suspense> : PP === 'me' ? <Suspense fallback={null}><ProMe /></Suspense> : PP === 'folder' ? <Suspense fallback={null}><ProFolder /></Suspense> : PP === 'rel' ? <Suspense fallback={null}><ProRel /></Suspense> : PP === 'news' ? <Suspense fallback={null}><ProNews /></Suspense> : PP === 'src' ? <Suspense fallback={null}><ProSrc /></Suspense> : PP === 'map' ? <Suspense fallback={null}><ProMap /></Suspense> : PP === 'call' ? <Suspense fallback={null}><ProCallPage /></Suspense> : PP === 'cal' ? <Suspense fallback={null}><ProCalPage /></Suspense> : PP === 'find' ? <Suspense fallback={null}><ProFind /></Suspense> : PP === 'out' ? <Suspense fallback={null}><ProOut /></Suspense> : <Pro />}
+      {S === 'home' ? <Home /> : S === 'map' ? <MapPage /> : S === 'ind' ? <Suspense fallback={null}><Indicators /></Suspense> : S === 'cal' ? <Suspense fallback={null}><Calendar /></Suspense> : S === 'watch' ? <Suspense fallback={null}><Watch /></Suspense> : S === 'proj' ? <Suspense fallback={null}><Projects /></Suspense> : S === 'vs' ? <Suspense fallback={null}><Versus /></Suspense> : S === 'parts' ? <Suspense fallback={null}><Parts /></Suspense> : S === 'co' ? <Suspense fallback={null}><Company /></Suspense> : PP === 'grid' ? <Suspense fallback={null}><ProGrid /></Suspense> : PP === 'vu' ? <Suspense fallback={null}><ProVu /></Suspense> : PP === 'board' ? <Suspense fallback={null}><ProBoard /></Suspense> : PP === 'me' ? <Suspense fallback={null}><ProMe /></Suspense> : PP === 'folder' ? <Suspense fallback={null}><ProFolder /></Suspense> : PP === 'rel' ? <Suspense fallback={null}><ProRel /></Suspense> : PP === 'news' ? <Suspense fallback={null}><ProNews /></Suspense> : PP === 'src' ? <Suspense fallback={null}><ProSrc /></Suspense> : PP === 'map' ? <Suspense fallback={null}><ProMap /></Suspense> : PP === 'call' ? <Suspense fallback={null}><ProCallPage /></Suspense> : PP === 'cal' ? <Suspense fallback={null}><ProCalPage /></Suspense> : PP === 'find' ? <Suspense fallback={null}><ProFind /></Suspense> : PP === 'out' ? <Suspense fallback={null}><ProOut /></Suspense> : <Pro />}
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import {coHref} from './find';
 import {useState} from 'react';
 import data from './aimap.json';
 
@@ -99,7 +100,7 @@ export default function MapPage() {
           {sel ? <>
             <h2>{sel}</h2>
             <p className="mut">{(M.co[sel] || {}).t}</p>
-            {(M.co[sel] || {}).tk && <a className="btn sm" href="?s=co">회사 페이지 열기</a>}
+            {(M.co[sel] || {}).tk && <a className="btn sm" href={coHref([].concat(M.co[sel].tk)[0])}>회사 페이지 열기</a>}
             <h3>이 산업 안의 관계 {rel.length}건</h3>
             {rel.length ? <ul className="rels">{rel.map((r, i) => <Rel key={i} r={r} />)}</ul>
               : <p className="empty">이 산업 지도에서 확인된 관계가 아직 없어요.</p>}

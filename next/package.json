@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "data": "node tools/export_co.mjs",
+    "build": "node tools/export_co.mjs && vite build",
     "lint": "oxlint",
     "preview": "vite preview"
   },

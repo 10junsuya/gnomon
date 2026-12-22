@@ -1,4 +1,5 @@
 // 관심 회사 화면
+import {CoA} from './find';
 import all from './vsall.json';
 import {useWatch} from './watch';
 const L = all.labels, ix = k => L.findIndex(l => l.startsWith(k));
@@ -13,7 +14,7 @@ export default function Watch() {
         {rows.length ? <div className="tblwrap"><table className="tbl">
           <thead><tr><th>회사</th><th>분야</th><th>최근 분기</th><th className="num">매출</th><th className="num">영업이익률</th><th className="num">매출 성장</th><th><span className="sr">빼기</span></th></tr></thead>
           <tbody>{rows.map(t => { const c = all.co[t], v = k => c.r[ix(k)]; return (
-            <tr key={t}><th scope="row"><a href="?s=co">{c.n}</a><span className="chip">{t}</span></th><td className="wrap">{v('분야')}</td><td>{v('최근 분기')}</td>
+            <tr key={t}><th scope="row"><CoA t={t} n={c.n} /><span className="chip">{t}</span></th><td className="wrap">{v('분야')}</td><td>{v('최근 분기')}</td>
               <td className="num fig">{v('매출')}</td><td className="num fig">{v('영업이익률')}</td><td className="num fig">{v('매출, 1년 전')}</td>
               <td className="num"><button type="button" className="btn sm" onClick={() => toggle(t)} aria-label={c.n + ' 빼기'}>빼기</button></td></tr>); })}</tbody>
         </table></div>

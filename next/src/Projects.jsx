@@ -1,4 +1,5 @@
 // 프로젝트: 목록(산업·나라·종류로 거르기)과 한 프로젝트의 상세. 자료는 지금 노몬 앱의 프로젝트 82건 그대로
+import {CoA} from './find';
 import {useState} from 'react';
 import P from './proj.json';
 import Hairline from './Hairline';
@@ -85,7 +86,7 @@ function Detail({p}) {
               <thead><tr><th>맡은 일</th><th>내용</th><th>참여 회사</th><th>근거</th></tr></thead>
               <tbody>{p.L.map((l, i) => (
                 <tr key={i}><th scope="row">{l[0]}</th><td className="wrap"><Amt t={l[1]} /></td>
-                  <td className="wrap">{l[3].length ? l[3].map((c, k) => <span key={k}>{k > 0 && ', '}{c[1] ? <a className="lk" href="?s=co">{c[0]}</a> : c[0]}</span>) : <span className="mut">없음</span>}</td>
+                  <td className="wrap">{l[3].length ? l[3].map((c, k) => <span key={k}>{k > 0 && ', '}{c[1] ? <CoA className="lk" t={c[1]} n={c[0]} /> : c[0]}</span>) : <span className="mut">없음</span>}</td>
                   <td className="mut">{l[2]}</td></tr>))}</tbody>
             </table></div>
           </section>

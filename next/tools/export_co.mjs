@@ -1,0 +1,43 @@
+// 앱 자료(aleph.html 에 이미 합쳐진 회사 · 제품 · 실적 · 그림)를 새 화면용으로 회사마다 파일 하나씩 나눠요.
+// 쓰는 법: node next/tools/export_co.mjs   (먼저 scripts/build_aleph.py 를 돌려 두기)
+import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm'; import {fileURLToPath} from 'node:url';
+const here = path.dirname(fileURLToPath(import.meta.url)), root = path.join(here, '..', '..');
+const html = fs.readFileSync(path.join(root, 'aleph.html'), 'utf8');
+const json = id => JSON.parse(new RegExp(`<script type="application/json" id="${id}">([\\s\\S]*?)</script>`).exec(html)[1]);
+const D = json('d-co'), Q = json('d-q'), NAMES = json('d-names');
+const a = html.indexOf('const ART = '), b = html.indexOf('const D = JSON.parse', a);
+const ctx = vm.createContext({}); vm.runInContext(html.slice(a, b).replace('const ART', 'var ART'), ctx, {timeout: 20000});
+const ART = ctx.ART;
+const name = t => D.co[t]?.ko || NAMES[t] || Q.co[t]?.name || t;
+const ticks = Object.keys(D.co).filter(t => D.co[t].cat !== '다른 ETF');
+const isCo = t => !!t && ticks.includes(t);
+const KR_ADR = new Set(['SKHY']);   // 미국에 상장된 한국 회사
+const isKr = t => KR_ADR.has(t) || Q.co[t]?.src === 'DART' || D.co[t]?.mkt === '한국 상장';
+const last = t => { const q = Q.co[t]?.q; return q?.length ? q[q.length - 1][1] || 0 : 0; };
+const link = r => [r[0], isCo(r[1]) ? r[1] : '', r[2] || '', isKr(r[1]) ? 1 : 0];
+function suggest(t) {   // 비교할 회사: 같은 분야 → 거래 상대 → 관련 회사
+  const co = D.co[t], C = D.chain[t], out = [], seen = new Set([t]);
+  const add = (u, why) => { if (isCo(u) && !seen.has(u) && out.length < 3) { seen.add(u); out.push([name(u), u, why, isKr(u) ? 1 : 0]); } };
+  const same = ticks.filter(u => u !== t && D.co[u].cat === co.cat).sort((x, y) => last(y) - last(x));
+  if (same[0]) add(same[0], `같은 분야 (${co.cat})`);
+  if (C) for (const r of [...(C.up || []), ...(C.down || [])]) if (out.length < 2) add(r[1], `거래 상대 (${r[2] || ''})`);
+  for (const r of co.rel || []) add(r, '관련 회사');
+  return out;
+}
+const dir = path.join(here, '..', 'public', 'co'); fs.rmSync(dir, {recursive: true, force: true}); fs.mkdirSync(dir, {recursive: true});
+const put = (f, k, v) => fs.writeFileSync(path.join(dir, f), `(window.NOMON=window.NOMON||{})[${JSON.stringify(k)}]=${JSON.stringify(v)};\n`);
+for (const t of ticks) {
+  const co = D.co[t], P = D.products[t], C = D.chain[t], px = D.px[t] || {}, art = {};
+  const cats = (P?.cats || []).map(c => ({k: c.k, items: c.items.map(i => {
+    if (i.art && i.art !== 'none') art[i.art] = ART[i.art] || ART.chip || '';
+    return px[i.name] ? {...i, px: px[i.name]} : i;
+  })}));
+  put(t + '.js', t, {t, n: name(t), kr: isKr(t) ? 1 : 0, cat: co.cat, tag: co.tag || '', one: co.one || '', mkt: co.mkt || '', priv: co.form === '비상장' ? 1 : 0, stated: co.stated || [],
+    does: (co.does || []).map(x => { const i = x.indexOf(': '); return i > 0 && i <= 30 ? [x.slice(0, i), x.slice(i + 2)] : [x, '']; }),
+    money: co.money || '', chain: (co.chain || '').trim(), role: C?.role || '', lab: C?.lab?.length === 2 ? C.lab : ['사 오는 곳', '파는 곳'],
+    up: (C?.up || []).map(link), down: (C?.down || []).map(link), rel: (co.rel || []).filter(isCo).map(r => [name(r), r, '', isKr(r) ? 1 : 0]), peers: suggest(t),
+    asof: P?.asof || '', src: (P?.src || []).filter(s => /^https:\/\//.test(s[1] || '')), gen: P?.gen || null, cats, art,
+    q: Q.co[t] || null, news: (D.news[t] || []).slice(0, 8)});
+}
+fs.writeFileSync(path.join(here, '..', 'src', 'coindex.json'), JSON.stringify(ticks.map(t => [t, name(t), D.co[t].cat, isKr(t) ? 1 : 0, D.co[t].tag || ''])));
+console.log(`회사 ${ticks.length}곳`);

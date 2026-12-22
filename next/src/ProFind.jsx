@@ -1,4 +1,5 @@
 // Pro의 회사 찾기와 내려받기. 회사 값은 지금 노몬 앱의 408곳 그대로
+import {CoA} from './find';
 import {useState, useMemo} from 'react';
 import all from './vsall.json';
 import T from './protables.json';
@@ -46,7 +47,7 @@ export function ProFind() {
         <thead><tr><th>비교</th><th>회사</th><th>분야</th><th>최근 분기</th>{COLS.map(([k, l]) => <th key={k} className="num" aria-sort={sort.k === k ? (sort.dir < 0 ? 'descending' : 'ascending') : 'none'}><button type="button" className="sortb" onClick={() => flip(k)}>{l}<Arrow on={sort.k === k} dir={sort.dir} /></button></th>)}</tr></thead>
         <tbody>{rows.slice(0, n).map(r => (
           <tr key={r.t}><td><button type="button" className={'btn sm' + (grid.includes(r.t) ? ' pri' : '')} aria-pressed={grid.includes(r.t)} onClick={() => tog(r.t)}>{grid.includes(r.t) ? '담음' : '담기'}</button></td>
-            <th scope="row"><a href="?s=co">{r.n}</a><span className="chip">{r.t}</span></th><td>{r.cat}</td><td>{r.q}</td>
+            <th scope="row"><CoA t={r.t} n={r.n} /><span className="chip">{r.t}</span></th><td>{r.cat}</td><td>{r.q}</td>
             <td className="num fig">{f(r.rev)}{r.rev != null && <small className="unit2"> {r.cur}</small>}</td><td className="num">{f(r.op)}</td><td className="num">{r.opm != null ? r.opmT : ''}</td><td className="num">{f(r.ni)}</td>
             <td className="num">{r.yoy != null ? r.yoyT : ''}</td><td className="num">{f(r.s4)}</td></tr>))}</tbody>
       </table></div>

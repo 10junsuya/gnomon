@@ -1,4 +1,5 @@
 // Pro의 산업 지형도: 같은 AI 산업을 여섯 가지 기준으로 본다. 자료는 지금 노몬 Pro의 지형도 그대로
+import {CoA} from './find';
 import {useState, useId, useEffect} from 'react';
 import D from './promap.json';
 import {ProShell} from './ProMore';
@@ -7,7 +8,7 @@ const stage = n => D.map.find(x => x.name === n);
 const uniq = st => { const m = new Map(); for (const u of st.subs) for (const c of u.cos) if (!m.has(c[0])) m.set(c[0], c); return [...m.values()]; };
 const N = new Set(D.map.flatMap(st => uniq(st).map(c => c[0]))).size;
 const FLOW = ['소재 · 장비', '메모리', '파운드리 · 패키징', 'AI 칩', '데이터센터 · 클라우드', 'AI 모델 · 서비스'];
-const Cos = ({cos, note}) => <ul className="cos">{cos.map(c => <li key={c[0]}><a className={c[1] ? 'kr' : ''} href="?s=co">{c[0]}{note && note(c) && <small>{note(c)}</small>}</a></li>)}</ul>;
+const Cos = ({cos, note}) => <ul className="cos">{cos.map(c => <li key={c[0]}><CoA n={c[0]} className={c[1] ? 'kr' : ''}>{c[0]}{note && note(c) && <small>{note(c)}</small>}</CoA></li>)}</ul>;
 const Subs = ({st}) => <div className="lgroups col">{st.subs.map(u => <div key={u.name}><h4>{u.name}</h4>{u.cos.length ? <Cos cos={u.cos} /> : <p className="mut">확인 전</p>}</div>)}</div>;
 
 function Flow() {
