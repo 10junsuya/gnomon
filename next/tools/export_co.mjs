@@ -10,7 +10,8 @@ const ctx = vm.createContext({}); vm.runInContext(html.slice(a, b).replace('cons
 const X3 = JSON.parse(fs.readFileSync(path.join(here, 'art3d.json'), 'utf8'));   // 실제 모양과 비율로 다시 그린 입체 도면
 const ART = {...ctx.ART, ...X3.art};
 const SYMBOL = new Set(['chart', 'doc', 'brief', 'globe']);   // 제품이 아닌 항목에 붙던 아이콘은 새 화면에서 빼요
-let used3 = 0, dropped = 0;
+const MORE = JSON.parse(fs.readFileSync(path.join(here, 'detail.json'), 'utf8'));   // 새 앱에서 더 채운 제원과 출처
+let used3 = 0, dropped = 0, more = 0;
 const name = t => D.co[t]?.ko || NAMES[t] || Q.co[t]?.name || t;
 const ticks = Object.keys(D.co).filter(t => D.co[t].cat !== '다른 ETF');
 const isCo = t => !!t && ticks.includes(t);
@@ -34,7 +35,8 @@ const put = (f, k, v) => fs.writeFileSync(path.join(dir, f), `(window.NOMON=wind
 for (const t of ticks) {
   const co = D.co[t], P = D.products[t], C = D.chain[t], px = D.px[t] || {}, art = {};
   const cats = (P?.cats || []).map(c => ({k: c.k, items: c.items.map(i0 => {
-    const i = {...i0}, own = X3.map[t]?.[i.name];
+    const add = MORE[t]?.items?.[i0.name], i = {...i0, ...add}; if (add) more++;
+    const own = X3.map[t]?.[i.name];
     if (own) i.art = own; else if (SYMBOL.has(i.art)) { i.art = 'none'; dropped++; }
     if (X3.art[i.art]) used3++;
     if (i.art && i.art !== 'none') art[i.art] = ART[i.art] || ART.chip || '';
@@ -44,9 +46,10 @@ for (const t of ticks) {
     does: (co.does || []).map(x => { const i = x.indexOf(': '); return i > 0 && i <= 30 ? [x.slice(0, i), x.slice(i + 2)] : [x, '']; }),
     money: co.money || '', chain: (co.chain || '').trim(), role: C?.role || '', lab: C?.lab?.length === 2 ? C.lab : ['사 오는 곳', '파는 곳'],
     up: (C?.up || []).map(link), down: (C?.down || []).map(link), rel: (co.rel || []).filter(isCo).map(r => [name(r), r, '', isKr(r) ? 1 : 0]), peers: suggest(t),
-    asof: P?.asof || '', src: (P?.src || []).filter(s => /^https:\/\//.test(s[1] || '')), gen: P?.gen || null, cats, art,
+    asof: MORE[t]?.asof || P?.asof || '', src: [...(MORE[t]?.src || []), ...(P?.src || [])].filter(s => /^https:\/\//.test(s[1] || '')), gen: P?.gen || null, cats, art,
     q: Q.co[t] || null, news: (D.news[t] || []).slice(0, 8)});
 }
 fs.writeFileSync(path.join(here, '..', 'src', 'coindex.json'), JSON.stringify(ticks.map(t => [t, name(t), D.co[t].cat, isKr(t) ? 1 : 0, D.co[t].tag || ''])));
 for (const [t, m] of Object.entries(X3.map)) for (const n of Object.keys(m)) if (!D.products[t]?.cats.some(c => c.items.some(i => i.name === n))) throw new Error(`${t} ${n}: 없는 제품 이름`);
-console.log(`회사 ${ticks.length}곳, 입체 도면 ${used3}개, 뺀 아이콘 ${dropped}개`);
+for (const [t, m] of Object.entries(MORE)) for (const n of Object.keys(m.items || {})) if (!D.products[t]?.cats.some(c => c.items.some(i => i.name === n))) throw new Error(`${t} ${n}: 없는 제품 이름`);
+console.log(`회사 ${ticks.length}곳, 보강 ${more}개, 입체 도면 ${used3}개, 뺀 아이콘 ${dropped}개`);
