@@ -1,6 +1,6 @@
 """tools/pages/*.txt (회사 페이지를 통째로 새로 쓴 글) → tools/pages.json
 =기호 | 기준일 | CIK/접수번호 이름 | 이름 URL ...   # 탭   @ 이름 / 영어 / 그림 / 꼬리표 / 한 줄   - 항목 | 값   > 설명   ^ 사 오는 곳 | 기호 | 무엇   v 파는 곳 | 기호 | 무엇   $ 돈은 어디서 버나"""
-import json, pathlib, re
+import json, os, pathlib, re
 H = pathlib.Path(__file__).parent; O = {}
 for f in sorted((H/'pages').glob('*.txt')):
     for n, l in enumerate(f.read_text().splitlines(), 1):
@@ -23,4 +23,4 @@ for f in sorted((H/'pages').glob('*.txt')):
         elif k == '$': cur['money'] = r
         elif k in '^v': cur.setdefault('up' if k == '^' else 'down', []).append([x.strip() for x in r.split(' | ')])
         else: raise SystemExit(f'{f.name} {n}: {l[:40]}')
-(H/'pages.json').write_text(json.dumps(O, ensure_ascii=False)); print(len(O), '곳', sum(len(c['items']) for v in O.values() for c in v['cats']), '개')
+pathlib.Path(os.environ.get('PAGES_OUT', H/'pages.json')).write_text(json.dumps(O, ensure_ascii=False)); print(len(O), '곳', sum(len(c['items']) for v in O.values() for c in v['cats']), '개')
