@@ -185,6 +185,15 @@ def main():
         if rows:
             quarterly["co"][t] = {"name": kidx[t].get("n", ""), "cur": "KRW", "fs": kidx[t].get("f", ""), "src": "DART",
                                   "q": [[r[0], r[1], r[2], r[3], 1 if (r[-1] or 0) & 1 else 0] for r in rows]}
+    # 새 화면에만 있는 미국 · 외국 회사: SEC 재무제표 묶음(sec_to_aleph.py)과, SEC 에 분기 숫자가 없는 회사의 발표 자료에서 채워요
+    for f in ("quarterly_hand.json", "quarterly_us.json"):
+        try:
+            more = json.loads(read("data", f))["co"]
+        except OSError:
+            continue
+        for t, e in more.items():
+            if t in extra["co"] and t not in quarterly["co"]:
+                quarterly["co"][t] = {k: v for k, v in e.items() if k != "from"}
     tickers = set(slim["co"])
     # Pro 회사 화면과 비교에 쓰는 재무 항목: 화면에 있는 회사의 모든 분기
     FCOLS = ["cogs", "gp", "sga", "rnd", "cfo", "capex", "assets", "ca", "cash", "ar", "inv", "ppe", "liab", "cl", "ltd", "eq"]
@@ -199,6 +208,13 @@ def main():
             if t in tickers and e.get("q"):
                 fund["co"][t] = pick(us["cols"], e["q"])
     except (OSError, ValueError):
+        pass
+    try:
+        us = json.loads(read("data", "fundamentals_us.json"))
+        for t, e in us["co"].items():
+            if t in tickers and t not in fund["co"]:
+                fund["co"][t] = pick(us["cols"], e["q"])
+    except OSError:
         pass
     for t in extra["co"]:
         if not re.fullmatch(r"[0-9A-Z]{6}", t):
