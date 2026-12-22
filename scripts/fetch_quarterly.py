@@ -233,6 +233,11 @@ def cik_for(sym, table):
 
 def main():
     syms = list(json.load(open(SRC, encoding="utf-8"))["co"].keys())
+    try:  # 새 화면에만 있는 미국 · 미국 상장 외국 회사도 받아요 (한국 회사와 비상장 회사는 빼고)
+        more = json.load(open(os.path.join(ROOT, "data", "companies_aleph.json"), encoding="utf-8"))["co"]
+        syms += [t for t, v in more.items() if v.get("form") in ("10-K", "20-F") and t not in syms]
+    except OSError:
+        pass
     if len(sys.argv) > 1:
         syms = [s for s in syms if s in sys.argv[1:]]
     try:
