@@ -27,7 +27,7 @@ import urllib.request
 import zipfile
 
 CONTACT = os.environ.get("SEC_CONTACT", "").strip()
-UA = {"User-Agent": "Gnomon research " + (CONTACT or "team.gnomon.app@gmail.com"), "Accept-Encoding": "identity"}
+UA = {"User-Agent": "Gnomon research " + (CONTACT or "+https://github.com/10junsuya/gnomon"), "Accept-Encoding": "identity"}
 OUT = os.environ.get("SEC_OUT", "sec")
 WORK = os.environ.get("SEC_WORK", "/tmp/secwork")
 N_DOMESTIC = int(os.environ.get("SEC_N", "1500"))
