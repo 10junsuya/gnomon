@@ -279,7 +279,8 @@ def collect_chokepoints():
     if age < PW_HOURS and prev.get("ports"):
         save("chokepoints.json", prev)
         return {"kept": True, "age_hours": round(age, 1), "latest": prev.get("latest")}
-    since = (now() - dt.timedelta(days=PW_DAYS)).strftime("%Y-%m-%d")
+    old = prev.get("ports") if prev.get("cols") == ["date"] + PW_COLS else None
+    since = (now() - dt.timedelta(days=45 if old else PW_DAYS)).strftime("%Y-%m-%d")
     ports, offset, latest = {}, 0, ""
     for _ in range(12):
         q = urllib.parse.urlencode({"where": f"date >= DATE '{since}'", "outFields": "date,portid,portname," + ",".join(PW_COLS),
@@ -303,6 +304,12 @@ def collect_chokepoints():
             break
     if not ports:
         raise RuntimeError("받은 줄이 없어요")
+    if old:
+        first = (now() - dt.timedelta(days=PW_DAYS)).strftime("%Y-%m-%d")
+        for name in set(old) | set(ports):
+            days = {r[0]: r for r in old.get(name, []) if r[0] >= first}
+            days.update({r[0]: r for r in ports.get(name, [])})
+            ports[name] = list(days.values())
     for v in ports.values():
         v.sort()
     save("chokepoints.json", {
@@ -401,7 +408,7 @@ def collect_tle():
 #   영국 국방부(gov.uk): Open Government Licence v3 — 출처 표시
 GOV_HOURS = 3        # 정부 누리집에 부담을 주지 않게 3시간에 한 번만 받아요
 GOV_DAYS = 120       # 이만큼 지난 기록은 버려요
-GOV_V = 6            # 2: 한국 국방부 → 미국 · 영국 국방부 (출처가 바뀌면 바로 다시 받게)
+GOV_V = 7            # 2: 한국 국방부 → 미국 · 영국 국방부 (출처가 바뀌면 바로 다시 받게)
 TWN_RSS = "https://air.mnd.gov.tw/EN/WebInfo/RSS.aspx"
 JPN_PRESS = "https://www.mod.go.jp/js/press/index.html"
 # 미국 국방부(war.gov) RSS 는 GitHub 서버에서 받으면 403 으로 막혀요(12-21 확인) — 막힘을 우회하지 않고 뺐어요.
@@ -409,7 +416,7 @@ JPN_PRESS = "https://www.mod.go.jp/js/press/index.html"
 USA_RSS = "https://www.dvidshub.net/rss/news"
 # 한국 국방부 보도자료: 받아 두지만, 쓰기 전에 미국 측 정보와 대조해서 맞을 때만 씀 (12-21 준수 님 결정)
 KOR_RSS = "https://www.mnd.go.kr/bbs/mnd/13000005/rssList.do?row=50"
-KOR_KEYS = ("북한", "북 ", "미사일", "발사", "도발", "군사분계선", "MDL", "NLL", "침범", "합참", "합동참모", "무인기", "오물", "풍선", "포격", "사격")
+KOR_KEYS = ("북한", "북 ", "미사일", "발사", "도발", "군사분계선", "MDL", "NLL", "침범", "합참", "합동참모", "무인기", "오물", "풍선", "포격", "사격", "방공식별구역", "KADIZ", "영공", "핵협의", "NCG", "한미 국방장관", "안보협의회의")
 GBR_ATOM = "https://www.gov.uk/search/news-and-communications.atom?organisations%5B%5D=ministry-of-defence"
 WATCH = ("north korea", "dprk", "china", "prc", "taiwan", "iran", "russia", "ukraine", "houthi", "red sea", "hormuz",
          "israel", "gaza", "lebanon", "syria", "strike", "missile", "drone", "sanction", "export control", "deploy", "korea", "japan", "philippine")
@@ -470,12 +477,20 @@ def parse_twn(items):
     return rows
 
 
+def _real_date(d):
+    """달력에 있는 날짜이고 앞날(이틀 넘게)이 아닌가 — 누리집에 남은 시험용 줄을 거르려고"""
+    try:
+        return dt.date.fromisoformat(d) <= now().date() + dt.timedelta(days=2)
+    except ValueError:
+        return False
+
+
 def parse_jpn(page):
     rows, seen = [], set()
     for href, text in re.findall(r'<a[^>]+href="([^"]*?/js/pdf/\d{4}/p\d{8}_\d+\.pdf)"[^>]*>(.*?)</a>', page, flags=re.S):
         m = re.search(r"/p(\d{4})(\d{2})(\d{2})_(\d+)\.pdf", href)
         url = urllib.parse.urljoin(JPN_PRESS, href)
-        if url in seen:
+        if url in seen or not _real_date("-".join(m.groups()[:3])):
             continue
         seen.add(url)
         title = _text(text)
@@ -528,7 +543,7 @@ def _merge(old, new, key):
     keep = (now() - dt.timedelta(days=GOV_DAYS)).strftime("%Y-%m-%d")
     by = {key(r): r for r in old}
     by.update({key(r): r for r in new})          # 새로 받은 값이 이겨요 (대만 수치가 고쳐지면 반영)
-    return sorted((r for r in by.values() if r["date"] >= keep), key=lambda r: (r["date"], key(r)), reverse=True)
+    return sorted((r for r in by.values() if r["date"] >= keep and _real_date(r["date"])), key=lambda r: (r["date"], key(r)), reverse=True)
 
 
 def collect_gov():
@@ -554,6 +569,9 @@ def collect_gov():
             if not rows:
                 raise ValueError("받은 줄이 없어요 (형식이 바뀌었을 수 있어요)")
             feeds[name] = _merge(feeds.get(name, []), rows, key)
+            if name == "kor":
+                for r in feeds[name]:
+                    r["watch"] = any(k in r["title"] for k in KOR_KEYS)
             got[name] = len(rows)
         except Exception as e:
             errs.append(f"{name}: {type(e).__name__}: {e}"[:160])
@@ -712,6 +730,8 @@ def selftest():
     u = parse_feed('<rss><channel><item><title>Statement on North Korea Missile Launch</title><link>https://www.war.gov/News/Releases/Release/Article/1/</link>'
                    '<pubDate>Fri, 01 May 2026 21:14:40 GMT</pubDate></item></channel></rss>', "https://www.war.gov/")
     assert u == [{"date": "2026-05-01", "title": "Statement on North Korea Missile Launch", "url": "https://www.war.gov/News/Releases/Release/Article/1/", "watch": True}], u
+    assert _real_date("2026-12-21") and not _real_date("2027-01-00") and not _real_date("2999-01-01")
+    assert parse_jpn('<a href="/js/pdf/2027/p20270100_01.pdf">x</a>') == []
     k = parse_kor('<rss><channel><item><title><![CDATA[합참, 북한 탄도미사일 발사 관련 발표}]]></title><link>/bbs/mnd/13000005/1.do</link>'
                   '<pubDate>Mon, 21 Dec 2026 01:00:00 GMT</pubDate></item></channel></rss>')
     assert k == [{"date": "2026-12-21", "title": "합참, 북한 탄도미사일 발사 관련 발표", "url": "https://www.mnd.go.kr/bbs/mnd/13000005/1.do", "watch": True, "checked": False}], k
