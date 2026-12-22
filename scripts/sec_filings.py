@@ -78,6 +78,7 @@ if __name__ == "__main__":
     ids = {}
     for v in json.loads(get("https://www.sec.gov/files/company_tickers.json")).values():
         ids.setdefault(key(v["ticker"]), v["cik_str"])
+    ids.update({"SATS": 1415404})  # 기호를 다른 회사가 이어 쓰는 곳 (fetch_quarterly.py 의 MOVED 와 같게)
     st = {}
     for i, t in enumerate(want):
         try:

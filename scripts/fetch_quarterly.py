@@ -35,6 +35,7 @@ PAUSE = 0.2  # SEC 한도는 1초에 10번. 넉넉히 1초에 5번만 요청해�
 # 회사마다 같은 숫자를 다른 이름으로 적어요. 앞에 있는 이름부터 찾아요.
 CONCEPTS = {
     "rev": [
+        ("us-gaap", "RevenuesNetOfInterestExpense"),  # 은행 · 카드 회사가 쓰는 매출. Revenues 에는 일부만 적는 곳이 있어요 (아멕스)
         ("us-gaap", "Revenues"),
         ("us-gaap", "RevenueFromContractWithCustomerExcludingAssessedTax"),
         ("us-gaap", "SalesRevenueNet"),
@@ -227,11 +228,20 @@ def by_label(periods, labels):
     return out
 
 
+# 전체 매출을 다른 이름으로 적고 Revenues 에는 부문 매출만 적는 회사 (SEC 회사 번호)
+REV_FIRST = {1002047: "RevenueFromContractWithCustomerExcludingAssessedTax"}  # 넷앱: 하이브리드 클라우드 부문만 Revenues 로 적어요
+
+
+def rev_names(facts_doc):
+    first = REV_FIRST.get(int(facts_doc.get("cik") or 0))
+    return ([("us-gaap", first)] if first else []) + CONCEPTS["rev"]
+
+
 def build(facts_doc):
     facts = facts_doc.get("facts") or {}
     per, cur = {}, None
     for key in ("rev", "op", "ni"):
-        per[key], c = quarter_periods(facts, CONCEPTS[key], drop_negative=(key == "rev"), cur=cur)
+        per[key], c = quarter_periods(facts, rev_names(facts_doc) if key == "rev" else CONCEPTS[key], drop_negative=(key == "rev"), cur=cur)
         cur = cur or c
     labels = end_labels([k for v in per.values() for k in v])
     cols = {key: by_label(per[key], labels) for key in per}
@@ -240,13 +250,21 @@ def build(facts_doc):
     for k in quarters:
         vals = [cols[key].get(k) for key in ("rev", "op", "ni")]
         calc = 1 if any(v and v[1] for v in vals) else 0
+        if calc and vals[0] is None and vals[1] and vals[1][1]:  # 매출을 못 뺀 분기의 영업이익은 다른 항목이 섞인 값일 때가 많아요 (컴포트시스템즈 2025Q4)
+            vals[1] = None
         rows.append([k] + [v[0] if v else None for v in vals] + [calc])
     while rows and rows[0][1] is None:  # 매출 없이 순이익만 있는 아주 옛 분기는 잘라요
         rows.pop(0)
     return rows, cur
 
 
+# 기호가 다른 회사로 넘어간 곳: 우리 기호 → 회사 번호 (SATS 는 2026년 10월부터 스트라이브 우선주, 에코스타는 ECHO)
+MOVED = {"SATS": (1415404, "EchoStar CORP")}
+
+
 def cik_for(sym, table):
+    if sym in MOVED:
+        return MOVED[sym]
     for s in (sym, sym[:-1] + "-" + sym[-1] if len(sym) > 2 else sym, sym.replace(".", "-")):
         if s in table:
             return table[s]

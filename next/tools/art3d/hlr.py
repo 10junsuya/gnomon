@@ -1,7 +1,21 @@
 """입체 모형을 가려진 선까지 계산해서 선 그림(SVG path)으로 바꿔요. 부품: 상자, 밀어낸 판, 돌려 깎은 몸통.
 좌표는 x 오른쪽, y 뒤쪽, z 위쪽. 선 종류: '' 보통, 't' 가는 선, 'a' 강조색."""
-import numpy as np
+import numpy as np, ctypes as _ct, hashlib as _hs, os as _os, pathlib as _pl, pickle as _pk, subprocess as _sp, tempfile as _tf
 from math import cos, sin, pi, radians
+# 가려진 점 찾기는 C 로 계산하고(없으면 numpy), 한 번 그린 그림은 모양이 같으면 다시 계산하지 않아요
+_DIR = _pl.Path(_tf.gettempdir())/'art3d-cache'; _DIR.mkdir(exist_ok=True)
+_SRC = r"""void vis(const double*q,long n,const double*T,long m,double eps,unsigned char*out){const double g=1e-4;
+#define NB 64
+for(long i=0;i<n;i++){double X=q[3*i],Y=q[3*i+1],Z=q[3*i+2]-eps;out[i]=1;for(long j=0;j<m;j++){const double*t=T+14*j;if(X<t[10]||X>t[11]||Y<t[12]||Y>t[13])continue;
+double dx=X-t[6],dy=Y-t[7],u=((t[4]-t[7])*dx+(t[6]-t[3])*dy)/t[9],v=((t[7]-t[1])*dx+(t[0]-t[6])*dy)/t[9],w=1-u-v;if(u>g&&v>g&&w>g&&u*t[2]+v*t[5]+w*t[8]<Z){out[i]=0;break;}}}}"""
+def _lib():
+    so = _DIR/('vis-'+_hs.sha1(_SRC.encode()).hexdigest()[:10]+'.so')
+    try:
+        if not so.exists():
+            c = _DIR/f'vis{_os.getpid()}.c'; c.write_text(_SRC); tmp = str(so)+str(_os.getpid()); _sp.run(['gcc', '-O3', '-shared', '-fPIC', '-o', tmp, str(c)], check=True, capture_output=True); _os.replace(tmp, so); c.unlink()
+        f = _ct.CDLL(str(so)).vis; f.argtypes = [_ct.c_void_p, _ct.c_long, _ct.c_void_p, _ct.c_long, _ct.c_double, _ct.c_void_p]; f.restype = None; return f
+    except Exception: return None
+_VIS = _lib()
 def R(ax, deg):
     c, s = cos(radians(deg)), sin(radians(deg)); return np.array({'x': [[1,0,0],[0,c,-s],[0,s,c]], 'y': [[c,0,s],[0,1,0],[-s,0,c]], 'z': [[c,-s,0],[s,c,0],[0,0,1]]}[ax], float)
 class M:
@@ -33,6 +47,12 @@ def lathe(prof, n=40, cls='', crease=28, ax='z'):
 def cyl(r, h, cls='', n=36, ax='z'): return lathe([(r,0),(r,h)], n, cls, ax=ax)
 def tube(ro, ri, h, cls='', n=36, ax='z'): return lathe([(ri,0),(ro,0),(ro,h),(ri,h),(ri,0)], n, cls, ax=ax) if ri else cyl(ro,h,cls,n,ax)
 def render(parts, yaw=35, pitch=24, w=120, h=80, pad=4, lines=(), step=.35):
+    parts, lines = list(parts), [(c, [tuple(map(float, q)) for q in p]) for c, p in lines]; hh = _hs.sha1(repr((yaw, pitch, w, h, pad, step, lines)).encode())
+    for m in parts: hh.update(np.asarray(m.v, float).tobytes()); hh.update(repr((m.f, m.cls, m.crease)).encode())
+    f = _DIR/('one-'+hh.hexdigest()[:24])
+    if f.exists(): return f.read_text()
+    o = _render(parts, yaw, pitch, w, h, pad, lines, step); tmp = _DIR/(f.name+str(_os.getpid())); tmp.write_text(o); _os.replace(tmp, f); return o
+def _render(parts, yaw, pitch, w, h, pad, lines, step):
     """lines: [(cls, [(x,y,z)...])] 표면에 덧그리는 선"""
     V = R('x', 90-pitch).T if False else None
     a, e = radians(yaw), radians(pitch)
@@ -44,7 +64,10 @@ def render(parts, yaw=35, pitch=24, w=120, h=80, pad=4, lines=(), step=.35):
     P = [scr(p) for p in P]; L = [(c, scr(p)) for c, p in L]
     T = np.concatenate([np.array([[p[f[0]],p[f[i]],p[f[i+1]]] for f in m.f for i in range(1,len(f)-1)]) for m, p in zip(parts, P)])
     a0, b0, c0 = T[:,0], T[:,1], T[:,2]; den = (b0[:,1]-c0[:,1])*(a0[:,0]-c0[:,0])+(c0[:,0]-b0[:,0])*(a0[:,1]-c0[:,1]); ok = np.abs(den) > 1e-7; a0,b0,c0,den = a0[ok],b0[ok],c0[ok],den[ok]
+    X3, Y3 = np.stack([a0[:,0], b0[:,0], c0[:,0]]), np.stack([a0[:,1], b0[:,1], c0[:,1]])
+    TT = np.ascontiguousarray(np.column_stack([a0, b0, c0, den, X3.min(0), X3.max(0), Y3.min(0), Y3.max(0)]))
     def vis(q, eps=.22):
+        if _VIS: q = np.ascontiguousarray(q, float); o = np.zeros(len(q), np.uint8); _VIS(q.ctypes.data, len(q), TT.ctypes.data, len(TT), eps, o.ctypes.data); return o.astype(bool)
         out = np.ones(len(q), bool)
         for i in range(0, len(q), 400):
             x = q[i:i+400,None,:]; u = ((b0[:,1]-c0[:,1])*(x[:,:,0]-c0[:,0])+(c0[:,0]-b0[:,0])*(x[:,:,1]-c0[:,1]))/den; v = ((c0[:,1]-a0[:,1])*(x[:,:,0]-c0[:,0])+(a0[:,0]-c0[:,0])*(x[:,:,1]-c0[:,1]))/den; t = 1-u-v
