@@ -151,7 +151,7 @@ export default function Overview({c, go}) {
   return (
     <Ctx.Provider value={{open, cur: f?.k}}>
       {top.length > 0 && <div className="kpis" style={{'--n': top.length}}>{top.map(x => <button type="button" key={x.k} className="kp" aria-expanded={f?.k === x.k} aria-controls="numpanel" onClick={e => open(x, e.currentTarget)}><span>{x.t}</span><b>{x.now}</b><small>{was(x) || x.nq || '1년 전 숫자 없음'}</small></button>)}</div>}
-      {top.length > 0 && <p className="note kn">{qs.length ? `${quarter(qs.sort().at(-1))} 숫자예요. 분기는 달력 기준으로 맞췄어요. ` : ''}숫자를 누르면 지난 분기와 겨루는 회사, 원문이 열려요.</p>}
+      {top.length > 0 && <p className="note kn">{qs.length ? `${quarter(qs.sort().at(-1))} 숫자예요. 분기는 달력 기준으로 맞췄어요. ` : ''}{c.q?.rs ? `1년 전 값은 회사가 올해 기준으로 다시 적은 값이에요. ` : ''}숫자를 누르면 지난 분기와 겨루는 회사, 원문이 열려요.</p>}
       <div className="cols">
         <div className="mainc ov">
           {!c.inv && c.intro && <p className="colead">{c.intro.sum}</p>}
