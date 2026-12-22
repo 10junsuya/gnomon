@@ -291,7 +291,7 @@ v 텍사스 가정 · 가게 약 260만 곳 |  | TXU에너지 전기
 - 자사주 | 2021년 11월부터 약 67억 달러, 주식 수 약 30% 줄어
 > 여름 더위에 텍사스와 동부 전력망이 7월에 가장 많은 전기를 쓴 기록을 새로 썼어요. 순이익에는 미리 정해 둔 전기값을 지금 시세로 다시 매긴 5억 5,900만 달러가 들어 있어 분기마다 크게 흔들려요.
 
-=CRWV | 2026-12-22 | + | 2026년 3분기 실적 발표 (코어위브) https://investors.coreweave.com/news/news-details/2026/CoreWeave-Reports-Strong-Third-Quarter-2026-Results/default.aspx | 1769628/000176962826000104 연차보고서 10-K (코어위브, 2026년 3월) | 43억 달러 대출 (코어위브, 2026년 12월) https://investors.coreweave.com/news/news-details/2026/CoreWeave-Closes-4-3-Billion-Investment-Grade-Financing-Facility-Further-Capitalizing-on-the-Strength-of-its-Contracted-Customer-Demand/ | 인디언타운 단지 (코어위브, 2026년 12월) https://investors.coreweave.com/news/news-details/2026/CoreWeave-Joins-Fontainebleau-Digital-and-Warfield-18-on-Planned-Development-in-Indiantown-Florida/default.aspx | 메타 210억 달러 계약 (코어위브, 2026년 4월) https://www.businesswire.com/news/home/20260409138818/en/CoreWeave-and-Meta-Announce-21-Billion-Expanded-AI-Infrastructure-Agreement/ | 베라 루빈 첫 실사용 (HPC와이어, 2026년 9월) https://hpcwire.com/off-the-wire/coreweave-delivers-nvidia-vera-rubin-nvl72-performance-at-production-scale-starting-with-cognition | 3분기 8-K 정리 (라스트10K) https://last10k.com/sec-filings/crwv/0001769628-26-000461.htm
+=CRWV | 2026-12-22 | + | 2026년 3분기 실적 발표 (코어위브) https://investors.coreweave.com/news/news-details/2026/CoreWeave-Reports-Strong-Third-Quarter-2026-Results/default.aspx | 1769628/000176962826000104 연차보고서 10-K (코어위브, 2026년 3월) | 43억 달러 대출 (코어위브, 2026년 12월) https://investors.coreweave.com/news/news-details/2026/CoreWeave-Closes-4-3-Billion-Investment-Grade-Financing-Facility-Further-Capitalizing-on-the-Strength-of-its-Contracted-Customer-Demand/ | 인디언타운 단지 (코어위브, 2026년 12월) https://investors.coreweave.com/news/news-details/2026/CoreWeave-Joins-Fontainebleau-Digital-and-Warfield-18-on-Planned-Development-in-Indiantown-Florida/default.aspx | 메타 210억 달러 계약 (코어위브, 2026년 4월) https://www.businesswire.com/news/home/20260409138818/en/CoreWeave-and-Meta-Announce-21-Billion-Expanded-AI-Infrastructure-Agreement/ | 베라 루빈 첫 실사용 (HPC와이어, 2026년 9월) https://hpcwire.com/off-the-wire/coreweave-delivers-nvidia-vera-rubin-nvl72-performance-at-production-scale-starting-with-cognition | 3분기 8-K 정리 (라스트10K) https://last10k.com/sec-filings/crwv/0001769628-26-000461.htm | GPU와 저장 요금표 (코어위브, 2026년 12월 21일 저장본) https://www.coreweave.com/pricing | GPU 요금표 (네비우스, 2026년 12월 22일 저장본) https://nebius.com/prices | GPU 요금표 (람다, 2026년 12월 22일 저장본) https://lambda.com/pricing
 $ 2026년 3분기 매출은 36억 6,100만 달러예요. 몇 해 치를 미리 약속받고 GPU를 빌려준 값이 대부분이고, 안 써도 내야 하는 계약이에요. 2025년에는 매출의 67%가 마이크로소프트 한 곳이었어요.
 ^ 엔비디아 | NVDA | GPU 전부, 2026년 1월 20억 달러어치 주식도 삼
 ^ 델 | DELL | 엔비디아 랙 서버
@@ -319,11 +319,12 @@ v 레이도스 | LDOS | 국방 · 정보기관용 보안 AI 클라우드
 @ GB200 · GB300 NVL72 / GB200 · GB300 NVL72 / magb300 / 지금 주력 / 깔아 둔 랙 대부분을 차지하는 블랙웰 세대 GPU
 - 한 랙 | 블랙웰 GPU 72개
 - GB300 성적 | MLPerf 추론 v6.1에서 클라우드 회사 가운데 서버 처리량 1위
-- 섞어 쓰는 CPU | AMD와 인텔 칩도 사용
-- 장부에 적힌 장비 | 209억 달러 (2025년 말)
+- GPU 하나 한 시간 정가 | GB200 13.77달러, B200 14.38달러, 앞 세대 H100 8.07달러 (2026년 12월, 서버 값을 GPU 수로 나눔)
+- 깎아 주는 값 | 오래 쓰기로 약속하면 최대 60%, 남는 자리를 쓰면 GB200 5.85달러 · GB300 7.69달러
+- 다른 곳 B200 정가 | 네비우스 8.50달러, 람다 7.69달러
 - 장부에서 쓰는 햇수 | 6년 (2023년에 5년에서 늘림)
 - 고객 조건 | 계약서에 엔비디아 GPU만 쓰라고 적힌 곳이 있음
-> GPU는 새 세대가 해마다 나와요. 6년 동안 값을 나눠 적는데, 그 전에 낡아서 싸게 빌려줘야 하면 손해가 나요. 그래서 처음부터 몇 해 치 계약을 받고 사 와요.
+> GPU는 새 세대가 해마다 나와요. 6년 동안 값을 나눠 적는데, 그 전에 낡아서 싸게 빌려줘야 하면 손해가 나요. 그래서 처음부터 몇 해 치 계약을 받고 사 와요. 정가는 약속 없이 한 시간씩 빌리는 손님이 내는 값이라 네비우스나 람다보다 비싸고, 매출 대부분을 내는 긴 계약의 값은 따로 정해요.
 @ 랙끼리 잇는 망 / Quantum-X800 InfiniBand · Spectrum-X / maib / / GPU 수만 개가 서로 계산 결과를 주고받는 길
 - 빠르기 | 퀀텀-X800, 선 하나에 초당 800Gb
 - 함께 쓰는 것 | 퀀텀-2 인피니밴드, 스펙트럼-X 이더넷
@@ -360,7 +361,8 @@ v 레이도스 | LDOS | 국방 · 정보기관용 보안 AI 클라우드
 - 크기 | 엑사바이트(100만 TB)급까지
 - 형태 | 물건처럼 넣고 꺼내는 저장소와 파일 저장소
 - 다른 클라우드 | 거기 있는 자료도 읽어 옴
-- SSD | 솔리다임에서 먼저 받는 계약
+- 1GB 한 달 값 | 자주 쓰는 자료 0.06달러, 가끔 0.03달러, 거의 안 쓰면 0.015달러 (2026년 12월)
+- 꺼내는 값 | 없음, 읽고 쓰는 횟수도 따로 안 받음
 > GPU는 자료가 오기를 기다리는 동안에도 값이 나가요. 멀리 있는 저장소에서 매번 읽지 않고 가까이에 두면 기다림이 줄어요. 자료를 도시마다 복사해 두는 돈도 아껴요.
 @ 웨이츠 앤 바이어시스 / Weights & Biases / mawandb / 2025년 인수 / AI를 가르칠 때마다 결과를 기록하고 견주는 개발 도구
 - 산 값 | 10억 2,900만 달러, 대부분 주식 (2025년 5월 5일)
