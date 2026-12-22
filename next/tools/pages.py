@@ -8,11 +8,12 @@ for f in sorted((H/'pages').glob('*.txt')):
         k, r = l[0], l[1:].strip()
         if k == '=':
             p = [x.strip() for x in r.split(' | ')]; src = []
+            keep = '+' in p; p = [x for x in p if x != '+']
             for s in p[2:]:
                 m = re.match(r'(\d+/\d{18}) (.+)', s)
                 if m: src.append([m[2], 'https://www.sec.gov/Archives/edgar/data/%s/' % m[1]])
                 else: a, u = s.rsplit(' ', 1); assert u.startswith('https://'), (f.name, n); src.append([a, u])
-            cur = O[p[0]] = {'asof': p[1], 'src': src, 'cats': []}
+            cur = O[p[0]] = {'asof': p[1], 'src': src, 'cats': [], 'keep': keep}
         elif k == '#': cur['cats'].append({'k': r, 'items': []})
         elif k == '@':
             q = [x.strip() for x in re.split(r' /(?= )', l[1:])]; assert len(q) == 5, (f.name, n, q)
