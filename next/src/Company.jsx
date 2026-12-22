@@ -33,11 +33,64 @@ function Gens({g}) {
       {g.note && <p className="note">{g.note}</p>}</section>);
 }
 
+/* 동전 100개: 번 돈을 동전 100개로 놓고 누가 냈고 어디에 썼고 몇 개가 남는지. 입체 선 그림, 한 더미는 열 개 */
+const share = (a, sum, n) => {   // 합이 꼭 n 이 되게 나눈다
+  const r = a.map(v => (v / sum) * n), f = r.map(Math.floor); let left = n - f.reduce((x, y) => x + y, 0);
+  r.map((v, i) => [v - f[i], i]).sort((x, y) => y[0] - x[0]).forEach(([, i]) => { if (left-- > 0) f[i]++; }); return f;
+};
+function Coins({n, k, over = 0}) {   // over: 끝에서부터 모자란 돈으로 칠할 개수
+  const RX = 17, RY = 7, T = 5.4, W = 40, H = 72, cols = Math.max(1, Math.ceil(n / 10)), out = [];
+  for (let i = 0; i < n; i++) {
+    const x = (Math.floor(i / 10) + 0.5) * W, y = H - RY - 2 - (i % 10) * T, c = i >= n - over ? 'lack' : k;
+    out.push(<g key={i} className={c}><path d={`M${x - RX},${y - T} V${y} A${RX},${RY} 0 0 0 ${x + RX},${y} V${y - T}`} /><ellipse cx={x} cy={y - T} rx={RX} ry={RY} /></g>);
+    if (i === n - 1 || i % 10 === 9) out.push(<ellipse key={'r' + i} className="rim" cx={x} cy={y - T} rx={RX - 4.5} ry={RY - 2.2} />);
+  }
+  return <svg className="coins" viewBox={`0 0 ${cols * W} ${H}`} style={{inlineSize: `calc(${cols} * var(--coin))`, aspectRatio: `${cols * W} / ${H}`}} aria-hidden="true">{out}</svg>;
+}
+function Hundred({s, won}) {
+  const tot = a => a.reduce((x, m) => x + m[1], 0), keep = s.out.find(o => o[0] === '본업 이익'), rev = keep ? tot(s.out) : tot(s.mix);
+  const spend = Math.round((tot(s.out) / rev) * 100), U = won ? '원' : '달러', O = won ? '원을' : '달러를', I = won ? '원이' : '달러가', Y = won ? '원이에요' : '달러예요';
+  const inn = share(s.mix.map(m => m[1]), tot(s.mix), 100), out = share(s.out.map(o => o[1]), tot(s.out), Math.max(100, spend));
+  const lack = Math.max(0, spend - 100); let rest = lack; const over = out.map(() => 0);
+  for (let i = out.length - 1; i >= 0 && rest > 0; i--) { over[i] = Math.min(out[i], rest); rest -= over[i]; }
+  const kept = keep ? out[s.out.indexOf(keep)] : 0;
+  const Group = ({name, n, t, who, k, ov}) => <li className={n ? k : k + ' tiny'}><Coins n={n || 1} k={k} over={ov} /><div><b>{name}</b><strong>{n || '1 미만'}{n ? U : ''}</strong>{!t.includes('%') && <span>{t}</span>}{who && <small>{who}</small>}</div></li>;
+  return (
+    <figure className="hund">
+      <h3 className="big">{lack ? <>100{O} 버는 동안 {spend}{O} 써요</> : <>100{O} 벌면 {kept}{I} 남아요</>}</h3>
+      <h4>100{O} 내는 곳</h4>
+      <ul>{s.mix.map((m, i) => <Group key={m[0]} name={m[0]} n={inn[i]} t={m[2]} k="in" />)}</ul>
+      <h4>{lack ? `쓰는 곳, 노란 동전 ${lack}개는 번 돈을 넘겨 쓴 돈` : '쓰는 곳과 남는 돈'}</h4>
+      <ul>{s.out.map((o, i) => <Group key={o[0]} name={o[0] === '본업 이익' ? '남는 돈 (본업 이익)' : o[0]} n={out[i]} t={o[2]} who={o[3]} k={o[0] === '본업 이익' ? 'keep' : 'out'} ov={over[i]} />)}</ul>
+      <figcaption className="note">동전 하나가 1{U}, 한 더미가 10{Y}. {s.note.replace(/[.]?$/, '.')}</figcaption>
+    </figure>);
+}
+
+/* 회사 소개: 문단 대신 동전 100개, 이름과 값, 겨루는 회사, 연도로 풀어 한눈에. 접지 않고 다 보여 준다 */
+function Intro({d, won}) {
+  const money = d.sec.find(s => s.mix.length), time = d.sec.find(s => s.time.length), rest = d.sec.filter(s => s !== time);
+  const Rows = ({s}) => (<>
+    {s.riv.length > 0 && <ul className="riv">{s.riv.map(([m, t, x]) => <li key={m}>{t ? <a href={coHref(t)}>{m}</a> : <b>{m}</b>}<span>{x}</span></li>)}</ul>}
+    {s.rows.length > 0 && <dl className="facts">{s.rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
+    {s.p && <p>{s.p}</p>}</>);
+  return (
+    <section className="cointro">
+      <h2>어떤 회사인가요</h2>
+      <p className="colead">{d.sum}</p>
+      {money && <Hundred s={money} won={won} />}
+      <div className="blks">{rest.map(s => <div key={s.h} className="blk"><h3>{s.h}</h3><Rows s={s} /></div>)}
+        {time && time.rows.length > 2 && <div className="blk"><h3>{time.h}</h3><Rows s={time} /></div>}</div>
+      {time && <div className="blk"><h3>{time.rows.length > 2 ? '걸어온 길' : time.h}</h3>
+        <ol className="years" style={{'--n': time.time.length}}>{time.time.map(([y, x]) => <li key={y + x}><b>{y}</b><span>{x}</span></li>)}</ol>{time.rows.length > 0 && time.rows.length < 3 && <Rows s={time} />}</div>}
+    </section>);
+}
+
 function Overview({c, go}) {
   const lead = c.cats.filter(x => x.items.some(i => i.art !== 'none'));
   return (
     <div className="cols">
       <div className="mainc">
+        {c.intro && <Intro d={c.intro} won={/^\d{6}$/.test(c.t)} />}
         <section>
           <h2>서 있는 자리</h2>
           <ol className="route three">
@@ -54,11 +107,11 @@ function Overview({c, go}) {
             return <li key={x.k}><button type="button" onClick={() => go('제품', c.cats.indexOf(x))}><Art c={c} k={i.art} /><b>{x.k}</b><span>{x.items.slice(0, 3).map(y => y.name).join(', ')}{x.items.length > 3 ? ` 외 ${x.items.length - 3}개` : ''}</span></button></li>;
           })}</ul>
         </section>}
-        <section>
+        {!c.intro && <section>
           <h2>하는 일</h2>
           <dl className="dl">{c.does.map(([k, v]) => <div key={k} className={v ? '' : 'one'}><dt>{k}</dt>{v && <dd>{v}</dd>}</div>)}</dl>
-        </section>
-        <section><h2>돈은 어디서 버나</h2><p>{c.money}</p></section>
+        </section>}
+        {!c.intro && <section><h2>돈은 어디서 버나</h2><p>{c.money}</p></section>}
         {c.news.length > 0 && <section><h2>최근 일</h2><ul className="feed">{c.news.map((n, i) => <li key={i}><time dateTime={n.d}>{n.d}</time><b>{n.kind}</b><span>{n.t}</span></li>)}</ul></section>}
       </div>
       <aside className="rail">
@@ -84,7 +137,7 @@ function Products({c, cat, setCat}) {
           {it.art !== 'none' && <div className="band pfig"><Art c={c} k={it.art} /></div>}
           <h2>{it.name}{it.tag && <span className="chip">{it.tag}</span>}</h2>
           {it.en && it.en !== it.name && <p className="mut en">{it.en}</p>}
-          <p className="lead">{it.one}</p>
+          <p className="colead">{it.one}</p>
           {it.specs?.length > 0 && <dl className="dl specs">{it.specs.map(([k, v], i) => <div key={k + i}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
           {it.body && <p className="body">{it.body}</p>}
           <Gens g={it.gen} />
@@ -146,7 +199,7 @@ export default function Company() {
   const [tab, setTab] = useState(TABS.includes(PARAM.get('tab')) ? PARAM.get('tab') : '개요'), [cat, setCat] = useState(+PARAM.get('cat') || 0);
   const [watch, toggle] = useWatch();
   useEffect(() => { load(t).then(x => { document.title = `${x.n}: 노몬`; setC(x); }, () => setBad(true)); }, [t]);
-  if (bad) return <main className="page"><header className="chd"><div><h1>찾는 회사가 없어요</h1><p className="lead">{t} 자료를 열지 못했어요. 위 검색 칸에서 이름으로 찾아보세요.</p></div></header></main>;
+  if (bad) return <main className="page"><header className="chd"><div><h1>찾는 회사가 없어요</h1><p className="colead">{t} 자료를 열지 못했어요. 위 검색 칸에서 이름으로 찾아보세요.</p></div></header></main>;
   if (!c) return <main className="page" aria-busy="true" />;
   const np = c.cats.reduce((a, x) => a + x.items.length, 0), cnt = {제품: np, 실적: c.q?.q?.length ? c.q.q.length + '분기' : 0, '거래 상대': c.up.length + c.down.length};
   const figs = c.cats.flatMap(x => x.items).filter(i => i.art && i.art !== 'none');
@@ -160,7 +213,7 @@ export default function Company() {
           <a className="crumb" href="?">알레프 / {c.cat}</a>
           <h1>{c.n}</h1>
           <p className="chips"><span className="chip">{c.priv ? '비상장' : t}</span>{c.mkt && <span className="chip">{c.mkt}</span>}</p>
-          <p className="lead">{c.one}</p>
+          <p className="colead">{c.one}</p>
           <div className="acts"><button type="button" className="btn pri" aria-pressed={on} onClick={() => toggle(t)}>{on ? '관심 회사에서 빼기' : '관심 회사에 추가'}</button><a className="btn" href="?s=pro&p=folder">작업 폴더에 담기</a></div>
         </div>
         {t === 'NVDA' ? <figure className="fig-hero"><Hairline name="rack" label="서버를 층층이 쌓은 AI 서버 랙 그림" /><figcaption>AI 서버 랙. 서버에 마우스를 올리면 빠져나와요</figcaption></figure>

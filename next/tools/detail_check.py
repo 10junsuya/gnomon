@@ -1,9 +1,9 @@
 """회사 페이지가 얕아지지 않게 막는 검사. python3 detail_check.py [파일이름 조각]  → 기준에 못 미치는 곳이 있으면 끝값 1
 기준은 글자 수가 아니라 알맹이: 항목 수, 항목마다 사실(값) 수, 숫자가 든 사실, 이름을 댄 거래 상대, 출처, 회사만의 탭 이름, 새 그림"""
-import json, pathlib, re, sys
+import json, os, pathlib, re, sys, tempfile
 H = pathlib.Path(__file__).parent; key = sys.argv[1] if len(sys.argv) > 1 else ''
-import subprocess; subprocess.run([sys.executable, str(H/'pages.py')], check=True, stdout=subprocess.DEVNULL)
-O = json.loads((H/'pages.json').read_text()); co = {}
+import subprocess; T = tempfile.mktemp(); subprocess.run([sys.executable, str(H/'pages.py')], check=True, stdout=subprocess.DEVNULL, env={**os.environ, 'PAGES_OUT': T})   # 여럿이 같이 돌려도 안 부딪히게
+O = json.loads(open(T).read()); co = {}
 for f in sorted((H/'pages').glob('*.txt')):
     for l in f.read_text().splitlines():
         if l.startswith('='): co[l[1:].split('|')[0].strip()] = f.stem

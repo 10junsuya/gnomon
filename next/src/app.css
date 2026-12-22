@@ -550,3 +550,23 @@ th:has(> .sr) { position: relative; }
 /* 휴대폰: 로고는 한 줄, 표의 왼쪽 칸은 좁게, 제품은 두 줄로 */
 .top .wm, .top a:first-child { white-space: nowrap; }
 @media (max-width: 40rem) { .page .dl > div:not(.one) { grid-template-columns: 96px minmax(0, 1fr); } .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } .pgrid .art { width: 100%; max-width: 132px; } .fig-hero.flat { display: block; width: 100%; max-width: 300px; margin-inline: auto; } }
+
+/* 회사 소개: 이름과 값, 연도, 겨루는 회사 */
+.cointro .colead { max-width: 40em; font-size: var(--text-lg); line-height: 1.6; margin-bottom: var(--space-lg); }
+.cointro h3 { margin: 0 0 var(--space-sm); font-size: var(--text-md); font-weight: 600; line-height: 1.4; }
+.blk { border-top: 2px solid var(--color-ink); padding: var(--space-sm) 0 0; } .blks { columns: 2; column-gap: var(--space-xl); } .blks .blk { break-inside: avoid; margin-bottom: var(--space-lg); }
+.blks { margin: var(--space-lg) 0 0; }
+.facts { margin: 0; } .facts > div { display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: var(--space-md); padding: var(--space-xs) 0; border-top: var(--rule-hair) solid var(--color-rule); line-height: 1.5; font-size: var(--text-sm); } .facts > div:first-child { border-top: 0; padding-top: 0; }
+.facts dt { color: var(--color-muted); } .facts dd { margin: 0; font-weight: 500; }
+.riv { list-style: none; margin: 0 0 var(--space-xs); padding: 0; font-size: var(--text-sm); } .riv li { display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: var(--space-md); padding: var(--space-xs) 0; border-bottom: var(--rule-hair) solid var(--color-rule); line-height: 1.5; } .riv li:first-child { padding-top: 0; } .riv li:last-child:nth-last-child(1) { border-bottom: 0; }
+.riv + .facts { border-top: var(--rule-hair) solid var(--color-rule); padding-top: var(--space-xs); } .riv a, .riv b { font-weight: 600; } .riv a { color: var(--color-accent); }
+.hund { margin: 0; --coin: 40px; } .hund .tiny .coins { opacity: 0.35; } .cointro .hund .big { font-size: var(--text-xl); margin: 0; } .hund h4 { margin: var(--space-lg) 0 var(--space-sm); font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); }
+.hund ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-md) var(--space-lg); align-items: flex-start; } .hund li { display: grid; gap: var(--space-xs); max-width: 100%; }
+.hund li > div { display: grid; font-size: var(--text-sm); line-height: 1.4; max-width: 190px; } .hund li b { font-weight: 500; } .hund li strong { font-size: var(--text-lg); font-weight: 600; font-variant-numeric: tabular-nums; } .hund li span, .hund li small { font-size: var(--text-xs); color: var(--color-muted); }
+.coins { display: block; max-width: 100%; height: auto; } .coins path, .coins ellipse { fill: var(--color-paper); stroke: var(--color-ink); stroke-width: 1; stroke-linejoin: round; vector-effect: non-scaling-stroke; } .coins .rim { fill: none; stroke-width: 0.6; opacity: 0.5; }
+.coins .in path, .coins .in ellipse { fill: var(--color-accent-wash); } .coins .keep path, .coins .keep ellipse { fill: var(--color-accent-2); } .coins .lack path, .coins .lack ellipse { fill: var(--color-amber); } .hund .keep strong { color: var(--color-accent-deep); }
+.years { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: var(--space-md); } .years li { display: grid; gap: var(--space-2xs); align-content: start; font-size: var(--text-sm); line-height: 1.5; } .years b { font-size: var(--text-md); font-variant-numeric: tabular-nums; }
+@media (max-width: 60rem) { .blks { columns: 1; } .hund { --coin: 15px; } .hund ul { display: grid; } .hund li { grid-template-columns: minmax(0, 150px) minmax(0, 1fr); align-items: center; gap: var(--space-md); } .blks { margin: var(--space-lg) 0; } .years { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); } .years li { grid-template-columns: 56px minmax(0, 1fr); } .facts > div, .riv li { grid-template-columns: 112px minmax(0, 1fr); } }
+.cointro > .blk { margin-top: var(--space-lg); }
+.band .gens { border: 0; border-top: var(--rule-hair) solid var(--color-graphite-rule); border-radius: 0; }
+.years + .facts { margin-top: var(--space-md); }
