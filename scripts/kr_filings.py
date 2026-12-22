@@ -35,8 +35,39 @@ def decode(raw):
     return raw.decode("utf-8", "replace")
 
 
-def to_text(xml):
-    """DART 문서 XML → 글. 표는 한 줄에 한 행, 칸은 ' | ' 로."""
+def grid(table):
+    """표 하나 → 줄들. 여러 줄이나 칸에 걸쳐 합쳐진 칸(ROWSPAN, COLSPAN)의 글을 걸친 자리마다 채워요"""
+    hold, out = {}, []
+    for tr in re.findall(r"<TR[^>]*>(.*?)</TR>", table, re.S | re.I):
+        row, c = [], 0
+
+        def carry():
+            nonlocal c
+            while c in hold:
+                text, left = hold[c]
+                row.append(text)
+                if left > 1:
+                    hold[c] = (text, left - 1)
+                else:
+                    del hold[c]
+                c += 1
+        for attr, body_ in re.findall(r"<T[DHUE]\b([^>]*)>(.*?)</T[DHUE]>", tr, re.S | re.I):
+            carry()
+            text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", body_)).strip()
+            span = {k.upper(): max(1, min(200, int(v))) for k, v in re.findall(r"(ROWSPAN|COLSPAN)\s*=\s*[\"']?(\d+)", attr, re.I)}
+            for _ in range(span.get("COLSPAN", 1)):
+                row.append(text)
+                if span.get("ROWSPAN", 1) > 1:
+                    hold[c] = (text, span["ROWSPAN"] - 1)
+                c += 1
+        carry()
+        if any(row):
+            out.append(" | ".join(row))
+    return out
+
+
+def to_text(xml, fill=False):
+    """DART 문서 XML → 글. 표는 한 줄에 한 행, 칸은 ' | ' 로. fill 이면 합쳐진 칸을 채워요."""
     x = re.sub(r"<(STYLE|SCRIPT|SUMMARY|EXTRACTION[^>]*)[\s>].*?</\1>", " ", xml, flags=re.S | re.I)
     x = re.sub(r"[\r\n\t]+", " ", x)
 
@@ -44,6 +75,8 @@ def to_text(xml):
         cells = re.findall(r"<(?:TD|TH|TU|TE)[^>]*>(.*?)</(?:TD|TH|TU|TE)>", m.group(1), re.S | re.I)
         cells = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", c)).strip() for c in cells]
         return "\n" + " | ".join(cells) if any(cells) else ""
+    if fill:
+        x = re.sub(r"<TABLE[^>]*>((?:(?!<TABLE).)*?)</TABLE>", lambda m: "\n" + "\n".join(grid(m.group(1))) + "\n", x, flags=re.S | re.I)
     x = re.sub(r"<TR[^>]*>(.*?)</TR>", row, x, flags=re.S | re.I)
     x = re.sub(r"<TITLE[^>]*>(.*?)</TITLE>", r"\n\n## \1\n", x, flags=re.S | re.I)
     x = re.sub(r"</(P|LI|TABLE|DIV)>|<BR\s*/?>|<PGBRK[^>]*>", "\n", x, flags=re.I)
@@ -52,7 +85,7 @@ def to_text(xml):
     return "\n".join(s for s in lines if s and s != "|")
 
 
-def body(no):
+def body(no, fill=False):
     blob = call("document.xml", rcept_no=no)
     try:
         z = zipfile.ZipFile(io.BytesIO(blob))
@@ -62,7 +95,7 @@ def body(no):
         m = re.search(rb"<status>(\d+)</status>", blob[:300])
         raise LookupError("본문 없음 " + (m.group(1).decode() if m else "?")) from None
     names = sorted((n for n in z.namelist() if n.lower().endswith(".xml")), key=lambda n: -z.getinfo(n).file_size)
-    return to_text(decode(z.read(names[0]))) if names else ""
+    return to_text(decode(z.read(names[0])), fill) if names else ""
 
 
 def same_period(rows, r):
@@ -127,7 +160,54 @@ def one(code, corp, old):
     return code, meta, "받음"
 
 
+def business(code, corp, year):
+    """그해 사업보고서의 '사업의 내용' 장만, 합쳐진 칸을 채운 것(F)과 그대로 둔 것(P)"""
+    path = os.path.join(OUT, code + ".json.gz")
+    if os.path.exists(path):
+        return "그대로"
+    if time.time() - T0 > LIMIT:
+        return "시간"
+    doc = json.loads(call("list.json", corp_code=corp, bgn_de="%d0101" % (year + 1), end_de="%d1231" % (year + 1), pblntf_ty="A", last_reprt_at="N", page_count="100"))
+    rows = [r for r in doc.get("list") or [] if "사업보고서" in r["report_nm"] and "(%d." % year in r["report_nm"]]
+    for r in sorted(rows, key=lambda r: r["rcept_dt"], reverse=True):
+        blob = call("document.xml", rcept_no=r["rcept_no"])
+        try:
+            z = zipfile.ZipFile(io.BytesIO(blob))
+        except zipfile.BadZipFile:
+            continue
+        names = sorted((n for n in z.namelist() if n.lower().endswith(".xml")), key=lambda n: -z.getinfo(n).file_size)
+        xml = decode(z.read(names[0]))
+        out = {}
+        for key, fill in (("F", True), ("P", False)):
+            t = to_text(xml, fill)
+            a = re.search(r"\n## *II\. *사업의 *내용", "\n" + t)
+            b = re.search(r"\n## *III\. ", ("\n" + t)[a.end():]) if a else None
+            out[key] = ("\n" + t)[a.start():a.end() + b.start()].strip() if a and b else ""
+        with gzip.open(path, "wt", encoding="utf-8") as f:
+            json.dump({"code": code, "year": year, "no": r["rcept_no"], "name": r["report_nm"].strip(), **out}, f, ensure_ascii=False)
+        return "받음" if out["F"] else "장을 못 찾음"
+    return "보고서 없음"
+
+
+def main_business(codes, year):
+    table = corp_codes()
+    count = {}
+    with cf.ThreadPoolExecutor(6) as ex:
+        jobs = {ex.submit(business, c, table[c][0], year): c for c in codes if c in table}
+        for j in cf.as_completed(jobs):
+            try:
+                how = j.result()
+            except Exception as e:                       # 주소에 키가 들어 있을 수 있어서 종류만 적어요
+                how = "실패 " + type(e).__name__
+            count[how] = count.get(how, 0) + 1
+    print("회사", len(codes), count, "%.0f분" % ((time.time() - T0) / 60))
+    return 0 if count.get("받음") or count.get("그대로") else 1
+
+
 def selftest():
+    t = '<TABLE><TR><TD ROWSPAN="2">한수원</TD><TD>가</TD><TD COLSPAN="2">1</TD></TR><TR><TD>나</TD><TD>2</TD><TD>3</TD></TR><TR><TD COLSPAN="2">합계</TD><TD>5</TD><TD>6</TD></TR></TABLE>'
+    assert grid(t) == ["한수원 | 가 | 1 | 1", "한수원 | 나 | 2 | 3", "합계 | 합계 | 5 | 6"], grid(t)
+    assert to_text(t, True) == "\n".join(grid(t))
     x = '<TITLE ATOC="Y">II. 사업의 내용</TITLE><P>가&amp;나</P><TABLE><TR><TD>구분</TD><TD>금액</TD></TR>\n<TR><TU>갑</TU><TE>1,234</TE></TR></TABLE>'
     assert to_text(x) == "## II. 사업의 내용\n가&나\n구분 | 금액\n갑 | 1,234", to_text(x)
     r = [{"report_nm": n, "rcept_no": n, "rcept_dt": d} for n, d in (("사업보고서 (2025.12)", "20260312"), ("분기보고서 (2026.03)", "20260515"),
@@ -143,6 +223,8 @@ def main():
         print("DART_API_KEY 가 없어요. GitHub 비밀값을 확인해 주세요.")
         return 1
     os.makedirs(OUT, exist_ok=True)
+    if os.environ.get("KR_BUSINESS"):                    # 종목코드 목록 파일의 '사업의 내용' 만
+        return main_business(open(os.environ["KR_BUSINESS"], encoding="utf-8").read().split(), int(os.environ.get("KR_YEAR", "2025")))
     idx = os.path.join(OUT, "index.json")
     old = json.load(open(idx, encoding="utf-8")) if os.path.exists(idx) else {}
     table = corp_codes()

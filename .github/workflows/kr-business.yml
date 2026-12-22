@@ -1,0 +1,45 @@
+name: 한국 사업의 내용 모으기 (OpenDART)
+
+# 사업보고서의 '사업의 내용' 장을 표의 합쳐진 칸까지 채워서 data-business-kr 가지에 둬요. AI 를 쓰지 않아요.
+on:
+  workflow_dispatch:
+  push:
+    branches: [kr-filings]
+    paths: [.github/workflows/kr-business.yml, data/kr_business_codes.txt]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kr-business
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/kr_filings.py --selftest
+      - name: 받기
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          KR_OUT: /tmp/out/business-kr
+          KR_BUSINESS: data/kr_business_codes.txt
+        run: |
+          mkdir -p /tmp/out/business-kr
+          if git fetch -q --depth 1 origin data-business-kr; then git archive FETCH_HEAD business-kr | tar -x -C /tmp/out; fi
+          python -u scripts/kr_filings.py
+      - name: data-business-kr 가지에 저장
+        run: |
+          cd /tmp/out
+          git init -q -b data-business-kr
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          du -sh business-kr
+          git add business-kr
+          git commit -q -m "사업의 내용 ($(date -u +%F))"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data-business-kr
