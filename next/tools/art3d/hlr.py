@@ -26,8 +26,9 @@ def lathe(prof, n=40, cls='', crease=28, ax='z'):
     for r, z in prof: v += [(max(r,1e-3)*cos(2*pi*k/n), max(r,1e-3)*sin(2*pi*k/n), z) for k in range(n)]
     for i in range(m-1):
         for k in range(n): f.append([i*n+k, i*n+(k+1)%n, (i+1)*n+(k+1)%n, (i+1)*n+k])
-    if prof[0][0] > .01: f.append(list(range(n))[::-1])
-    if prof[-1][0] > .01: f.append([(m-1)*n+k for k in range(n)])
+    closed = tuple(prof[0]) == tuple(prof[-1])   # 고리는 막지 않아요
+    if prof[0][0] > .01 and not closed: f.append(list(range(n))[::-1])
+    if prof[-1][0] > .01 and not closed: f.append([(m-1)*n+k for k in range(n)])
     o = M(v, f, cls, crease); return o.rot('y', 90) if ax == 'x' else o
 def cyl(r, h, cls='', n=36, ax='z'): return lathe([(r,0),(r,h)], n, cls, ax=ax)
 def tube(ro, ri, h, cls='', n=36, ax='z'): return lathe([(ri,0),(ro,0),(ro,h),(ri,h),(ri,0)], n, cls, ax=ax) if ri else cyl(ro,h,cls,n,ax)
