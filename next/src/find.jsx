@@ -3,7 +3,7 @@ import {useState, useId} from 'react';
 import LIST from './coindex.json';
 
 const BYNAME = new Map(LIST.map(c => [c[1], c[0]])), HAS = new Set(LIST.map(c => c[0]));
-const ALIAS = {'어플라이드': 'AMAT', '동진쎄미켐': '005290', '한미반도체': '042700', ASE: 'ASX', '네이버': '035420', '네이버클라우드': '035420', '구글': 'GOOGL', '아마존 AWS': 'AMZN', 'LG AI연구원': '003550', '이튼': 'ETN', '삼성전자 파운드리': '005930'};
+const ALIAS = {OpenAI: 'OPENAI', '어플라이드': 'AMAT', '동진쎄미켐': '005290', '한미반도체': '042700', ASE: 'ASX', '네이버': '035420', '네이버클라우드': '035420', '구글': 'GOOGL', '아마존 AWS': 'AMZN', 'LG AI연구원': '003550', '이튼': 'ETN', '삼성전자 파운드리': '005930'};
 export const coHref = t => `?s=co&t=${encodeURIComponent(t)}`;
 export const tickOf = n => { const t = HAS.has(n) ? n : BYNAME.get(n) || ALIAS[n]; return t && HAS.has(t) ? t : ''; };
 /* 회사 페이지가 있으면 링크, 없으면 글자 */

@@ -328,7 +328,7 @@ th:has(> .sr) { position: relative; }
 .sbar { width: 22%; min-width: 120px; } .sbar i { display: block; height: 6px; border-radius: 3px; background: var(--color-rule-2); } .sbar i.on { background: var(--color-accent); }
 .steps small { font-size: var(--text-xs); color: var(--color-graphite-muted); }
 .para { max-width: 68ch; margin: 0 0 var(--space-sm); line-height: 1.7; }
-.mainc > section + section { margin-top: var(--space-xl); }
+.mainc > section + section { margin-top: var(--space-sm); }
 .lk { box-shadow: inset 0 -1px 0 var(--color-accent); }
 .feed.pair li { grid-template-columns: 200px 1fr 92px; } .feed.pair time { text-align: right; }
 .dl.side > div { grid-template-columns: 84px 1fr; font-size: var(--text-sm); }
@@ -450,7 +450,7 @@ th:has(> .sr) { position: relative; }
 .qs { list-style: none; margin: 0; padding: 0; }
 .qs li { padding: var(--space-sm) 0; border-top: var(--rule-hair) solid var(--color-rule); }
 .qs label { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--space-sm); align-items: start; font-size: var(--text-sm); line-height: 1.6; cursor: pointer; }
-.qs input { width: 16px; height: 16px; margin-top: 3px; accent-color: var(--color-accent); } .qs .chip { height: 20px; }
+.qs input { width: 16px; height: 16px; margin-top: 4px; accent-color: var(--color-accent); } .qs .chip { height: 20px; }
 .mt { margin-top: var(--space-xl); } .mt2 { margin-top: var(--space-md); }
 .callsplit .bhd { margin-top: 0; align-items: center; }
 .addev { display: flex; align-items: end; gap: var(--space-sm); flex-wrap: wrap; padding: var(--space-md); margin-bottom: var(--space-md); background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); border-radius: 12px; }
@@ -512,9 +512,10 @@ th:has(> .sr) { position: relative; }
 /* 회사 페이지: 모든 회사 (2026-12-22) */
 .art { display: block; width: 100%; height: auto; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 .art .a { stroke: var(--color-accent); } .art .f { fill: currentColor; stroke: none; } .art .af { fill: var(--color-accent); stroke: none; } .art .t { stroke-width: 0.9; }
+.art .x3 path { vector-effect: non-scaling-stroke; stroke-width: 1.5px; } .art .x3 .t { stroke-width: 0.8px; } .plist .art .x3 path { stroke-width: 1px; } .plist .art .x3 .t { stroke-width: 0.5px; }
 .art .k { fill: var(--color-paper-3); stroke-width: 1; } .art .s { stroke: var(--color-muted); stroke-width: 0.8; } .art .d { stroke-dasharray: 3 4; } .art text, .art .m { font-size: 10px; fill: var(--color-muted); stroke: none; font-family: inherit; }
 .band .art .a { stroke: var(--color-amber); } .band .art .af { fill: var(--color-amber); } .band .art .k { fill: var(--color-graphite-2); } .band .art .s { stroke: var(--color-graphite-muted); } .band .art text, .band .art .m { fill: var(--color-graphite-muted); }
-.fig-hero.flat { width: 340px; padding: var(--space-sm) 0; } .fig-hero.flat figcaption { margin-top: var(--space-xs); }
+.fig-hero.flat { width: 440px; padding: var(--space-sm) 0; } .fig-hero.flat figcaption { margin-top: var(--space-xs); }
 .route.three { grid-template-columns: repeat(3, minmax(0, 1fr)); } .route.three span { padding-right: var(--space-md); }
 .plates li > a { display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex: 1; color: inherit; } .plates li > a:hover b { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .plates b { min-width: 0; }
@@ -536,7 +537,7 @@ th:has(> .sr) { position: relative; }
 .rng { display: flex; gap: var(--space-2xs); } .rng button { font: inherit; font-size: var(--text-sm); color: var(--color-graphite-muted); background: none; border: 0; border-radius: 8px; padding: var(--space-2xs) var(--space-sm); cursor: pointer; } .rng button[aria-pressed=true] { background: var(--color-graphite-2); color: var(--color-graphite-ink); }
 .earn .bars { width: 34%; min-width: 120px; } .earn .bars i { display: block; height: 8px; border-radius: 2px; background: var(--color-graphite-muted); }
 .co > .wide { padding-top: var(--space-lg); } .co > .prodp { padding-top: var(--space-sm); } .chl { max-width: 72ch; margin: 0 0 var(--space-lg); }
-.three3 { display: grid; grid-template-columns: minmax(0, 1fr) 240px minmax(0, 1fr); gap: var(--space-lg); align-items: start; } .me3 h2 { margin: 0 0 var(--space-xs); } .me3 .note { margin-top: 0; } .three3 .me3 { margin-top: 38px; }
+.three3 { display: grid; grid-template-columns: minmax(0, 1fr) 240px minmax(0, 1fr); gap: var(--space-lg); align-items: start; } .me3 h2 { margin: 0 0 var(--space-xs); } .me3 .note { margin-top: 0; } .three3 .me3 { margin-top: 40px; }
 .relp { margin-top: var(--space-xl); } .cos.lite a { background: var(--color-key-face); color: var(--color-ink); border-color: var(--color-rule-2); } .cos.lite .kr { background: var(--color-amber); border-color: var(--color-amber); color: var(--color-amber-ink); }
 .cmp3 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin-bottom: var(--space-md); }
 .cos .noco { display: inline-flex; align-items: center; height: var(--control-s); padding: 0 var(--space-sm); font-weight: 600; font-size: var(--text-sm); border: 1px dashed var(--color-graphite-rule); border-radius: var(--cut) 3px; } .cos .noco.kr { color: var(--color-amber); background: none; }
@@ -545,3 +546,7 @@ th:has(> .sr) { position: relative; }
 .app { word-break: keep-all; overflow-wrap: anywhere; }
 .rail .plates li > a, .rail .plates li:not(:has(> a)) { flex-direction: column; align-items: flex-start; gap: 1px; justify-content: center; } .rail .plates span { text-align: left; }
 .mainc > section > p { max-width: 72ch; }
+
+/* 휴대폰: 로고는 한 줄, 표의 왼쪽 칸은 좁게, 제품은 두 줄로 */
+.top .wm, .top a:first-child { white-space: nowrap; }
+@media (max-width: 40rem) { .page .dl > div:not(.one) { grid-template-columns: 96px minmax(0, 1fr); } .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } .pgrid .art { width: 100%; max-width: 132px; } .fig-hero.flat { display: block; width: 100%; max-width: 300px; margin-inline: auto; } }

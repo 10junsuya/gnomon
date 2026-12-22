@@ -50,7 +50,7 @@ function Overview({c, go}) {
         {lead.length > 0 && <section className="band">
           <h2>주요 제품</h2>
           <ul className="pgrid">{lead.map(x => {
-            const i = x.items.find(y => y.art !== 'none');
+            const i = x.items.find(y => c.art[y.art]?.includes('x3')) || x.items.find(y => y.art !== 'none');
             return <li key={x.k}><button type="button" onClick={() => go('제품', c.cats.indexOf(x))}><Art c={c} k={i.art} /><b>{x.k}</b><span>{x.items.slice(0, 3).map(y => y.name).join(', ')}{x.items.length > 3 ? ` 외 ${x.items.length - 3}개` : ''}</span></button></li>;
           })}</ul>
         </section>}
@@ -149,7 +149,8 @@ export default function Company() {
   if (bad) return <main className="page"><header className="chd"><div><h1>찾는 회사가 없어요</h1><p className="lead">{t} 자료를 열지 못했어요. 위 검색 칸에서 이름으로 찾아보세요.</p></div></header></main>;
   if (!c) return <main className="page" aria-busy="true" />;
   const np = c.cats.reduce((a, x) => a + x.items.length, 0), cnt = {제품: np, 실적: c.q?.q?.length ? c.q.q.length + '분기' : 0, '거래 상대': c.up.length + c.down.length};
-  const hero = c.cats.flatMap(x => x.items).find(i => i.art && i.art !== 'none');
+  const figs = c.cats.flatMap(x => x.items).filter(i => i.art && i.art !== 'none');
+  const hero = figs.find(i => c.art[i.art]?.includes('x3')) || figs[0];
   const go = (n, k) => { if (k != null) setCat(k); setTab(n); };
   const on = watch.includes(t);
   return (
