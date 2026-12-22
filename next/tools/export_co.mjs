@@ -14,6 +14,8 @@ const MORE = JSON.parse(fs.readFileSync(path.join(here, 'detail.json'), 'utf8'))
 const PAGES = JSON.parse(fs.readFileSync(path.join(here, 'pages.json'), 'utf8'));   // 탭 구성부터 새로 쓴 회사
 for (const [t, p] of Object.entries(PAGES)) { if (!D.co[t]) throw new Error('없는 회사 ' + t); D.products[t] = {...p, src: [...p.src, ...(p.keep ? D.products[t]?.src || [] : [])], gen: D.products[t]?.gen}; D.px[t] = {}; const C = D.chain[t] ||= {}; if (p.up) C.up = p.up; if (p.down) C.down = p.down; if (p.money) D.co[t].money = p.money; for (const c of p.cats) for (const i of c.items) if (i.art !== 'none' && !X3.art[i.art]) throw new Error(`${t} ${i.name}: 그림 없음 ${i.art}`); }
 for (const [t, u] of [['GOOG', 'GOOGL']]) if (!D.products[t]) { D.products[t] = D.products[u]; D.px[t] = D.px[u]; D.chain[t] = D.chain[u]; D.co[t].chain ||= D.co[u].chain; }   // 같은 회사의 다른 주식
+const INTRO = JSON.parse(fs.readFileSync(path.join(here, 'intro.json'), 'utf8'));   // 회사 소개 글 (tools/intro.py)
+for (const t of Object.keys(INTRO)) if (!D.co[t]) throw new Error('없는 회사 ' + t);
 let used3 = 0, dropped = 0, more = 0;
 const name = t => D.co[t]?.ko || NAMES[t] || Q.co[t]?.name || t;
 const ticks = Object.keys(D.co).filter(t => D.co[t].cat !== '다른 ETF');
@@ -45,11 +47,11 @@ for (const t of ticks) {
     if (i.art && i.art !== 'none') art[i.art] = ART[i.art] || ART.chip || '';
     return px[i.name] ? {...i, px: px[i.name]} : i;
   })}));
-  put(t + '.js', t, {t, n: name(t), kr: isKr(t) ? 1 : 0, cat: co.cat, tag: co.tag || '', one: co.one || '', mkt: co.mkt || '', priv: co.form === '비상장' ? 1 : 0, stated: co.stated || [],
+  put(t + '.js', t, {t, n: name(t), kr: isKr(t) ? 1 : 0, cat: co.cat, tag: co.tag || '', one: INTRO[t]?.one || co.one || '', intro: INTRO[t] ? {lead: INTRO[t].lead, sec: INTRO[t].sec} : null, mkt: co.mkt || '', priv: co.form === '비상장' ? 1 : 0, stated: co.stated || [],
     does: (co.does || []).map(x => { const i = x.indexOf(': '); return i > 0 && i <= 30 ? [x.slice(0, i), x.slice(i + 2)] : [x, '']; }),
     money: co.money || '', chain: (co.chain || '').trim(), role: C?.role || '', lab: C?.lab?.length === 2 ? C.lab : ['사 오는 곳', '파는 곳'],
     up: (C?.up || []).map(link), down: (C?.down || []).map(link), rel: (co.rel || []).filter(isCo).map(r => [name(r), r, '', isKr(r) ? 1 : 0]), peers: suggest(t),
-    asof: MORE[t]?.asof || P?.asof || '', src: [...(MORE[t]?.src || []), ...(P?.src || [])].filter(s => /^https:\/\//.test(s[1] || '')), gen: P?.gen || null, cats, art,
+    asof: MORE[t]?.asof || P?.asof || '', src: [...(INTRO[t]?.src || []), ...(MORE[t]?.src || []), ...(P?.src || [])].filter(s => /^https:\/\//.test(s[1] || '')), gen: P?.gen || null, cats, art,
     q: Q.co[t] || null, news: (D.news[t] || []).slice(0, 8)});
 }
 fs.writeFileSync(path.join(here, '..', 'src', 'coindex.json'), JSON.stringify(ticks.map(t => [t, name(t), D.co[t].cat, isKr(t) ? 1 : 0, D.co[t].tag || ''])));

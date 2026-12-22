@@ -550,3 +550,12 @@ th:has(> .sr) { position: relative; }
 /* 휴대폰: 로고는 한 줄, 표의 왼쪽 칸은 좁게, 제품은 두 줄로 */
 .top .wm, .top a:first-child { white-space: nowrap; }
 @media (max-width: 40rem) { .page .dl > div:not(.one) { grid-template-columns: 96px minmax(0, 1fr); } .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } .pgrid .art { width: 100%; max-width: 132px; } .fig-hero.flat { display: block; width: 100%; max-width: 300px; margin-inline: auto; } }
+
+/* 회사 소개 글 */
+.cointro .colead { max-width: 46em; font-size: var(--text-lg); line-height: 1.7; margin-bottom: var(--space-lg); }
+.ask { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: var(--space-md) var(--space-lg); padding: var(--space-md) 0; border-top: var(--rule-hair) solid var(--color-rule); }
+.ask h3 { margin: 0; font-size: var(--text-md); font-weight: 600; line-height: 1.5; text-wrap: balance; } .ask p { margin: 0; font-size: var(--text-md); max-width: 46em; line-height: 1.7; } .ask .note { font-size: var(--text-sm); margin-top: var(--space-sm); }
+.revsplit { list-style: none; margin: var(--space-md) 0 0; padding: 0; display: grid; gap: var(--space-sm); max-width: 560px; }
+.revsplit li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2xs) var(--space-md); font-size: var(--text-sm); } .revsplit b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.revsplit li > i { grid-column: 1 / -1; display: block; height: 6px; background: var(--color-rule); } .revsplit i i { display: block; height: 100%; background: var(--color-accent); }
+@media (max-width: 60rem) { .ask { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); } }

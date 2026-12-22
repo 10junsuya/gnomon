@@ -33,11 +33,33 @@ function Gens({g}) {
       {g.note && <p className="note">{g.note}</p>}</section>);
 }
 
+/* 회사 소개: 첫 문단, 그다음 회사마다 다른 물음과 답. 매출 나눔은 가는 막대로 */
+function Intro({d}) {
+  return (
+    <section className="cointro">
+      <h2>어떤 회사인가요</h2>
+      <p className="colead">{d.lead}</p>
+      {d.sec.map(s => {
+        const sum = s.mix.reduce((a, m) => a + m[1], 0);
+        return (
+          <div key={s.h} className="ask">
+            <h3>{s.h}</h3>
+            <div>
+              <p>{s.p}</p>
+              {sum > 0 && <ul className="revsplit">{s.mix.map(([n, v, t]) => <li key={n}><span>{n}</span><b>{t}</b><i aria-hidden="true"><i style={{inlineSize: `${(v / sum) * 100}%`}} /></i></li>)}</ul>}
+              {s.note && <p className="note">{s.note}</p>}
+            </div>
+          </div>);
+      })}
+    </section>);
+}
+
 function Overview({c, go}) {
   const lead = c.cats.filter(x => x.items.some(i => i.art !== 'none'));
   return (
     <div className="cols">
       <div className="mainc">
+        {c.intro && <Intro d={c.intro} />}
         <section>
           <h2>서 있는 자리</h2>
           <ol className="route three">
@@ -54,11 +76,11 @@ function Overview({c, go}) {
             return <li key={x.k}><button type="button" onClick={() => go('제품', c.cats.indexOf(x))}><Art c={c} k={i.art} /><b>{x.k}</b><span>{x.items.slice(0, 3).map(y => y.name).join(', ')}{x.items.length > 3 ? ` 외 ${x.items.length - 3}개` : ''}</span></button></li>;
           })}</ul>
         </section>}
-        <section>
+        {!c.intro && <section>
           <h2>하는 일</h2>
           <dl className="dl">{c.does.map(([k, v]) => <div key={k} className={v ? '' : 'one'}><dt>{k}</dt>{v && <dd>{v}</dd>}</div>)}</dl>
-        </section>
-        <section><h2>돈은 어디서 버나</h2><p>{c.money}</p></section>
+        </section>}
+        {!c.intro && <section><h2>돈은 어디서 버나</h2><p>{c.money}</p></section>}
         {c.news.length > 0 && <section><h2>최근 일</h2><ul className="feed">{c.news.map((n, i) => <li key={i}><time dateTime={n.d}>{n.d}</time><b>{n.kind}</b><span>{n.t}</span></li>)}</ul></section>}
       </div>
       <aside className="rail">
@@ -84,7 +106,7 @@ function Products({c, cat, setCat}) {
           {it.art !== 'none' && <div className="band pfig"><Art c={c} k={it.art} /></div>}
           <h2>{it.name}{it.tag && <span className="chip">{it.tag}</span>}</h2>
           {it.en && it.en !== it.name && <p className="mut en">{it.en}</p>}
-          <p className="lead">{it.one}</p>
+          <p className="colead">{it.one}</p>
           {it.specs?.length > 0 && <dl className="dl specs">{it.specs.map(([k, v], i) => <div key={k + i}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
           {it.body && <p className="body">{it.body}</p>}
           <Gens g={it.gen} />
@@ -146,7 +168,7 @@ export default function Company() {
   const [tab, setTab] = useState(TABS.includes(PARAM.get('tab')) ? PARAM.get('tab') : '개요'), [cat, setCat] = useState(+PARAM.get('cat') || 0);
   const [watch, toggle] = useWatch();
   useEffect(() => { load(t).then(x => { document.title = `${x.n}: 노몬`; setC(x); }, () => setBad(true)); }, [t]);
-  if (bad) return <main className="page"><header className="chd"><div><h1>찾는 회사가 없어요</h1><p className="lead">{t} 자료를 열지 못했어요. 위 검색 칸에서 이름으로 찾아보세요.</p></div></header></main>;
+  if (bad) return <main className="page"><header className="chd"><div><h1>찾는 회사가 없어요</h1><p className="colead">{t} 자료를 열지 못했어요. 위 검색 칸에서 이름으로 찾아보세요.</p></div></header></main>;
   if (!c) return <main className="page" aria-busy="true" />;
   const np = c.cats.reduce((a, x) => a + x.items.length, 0), cnt = {제품: np, 실적: c.q?.q?.length ? c.q.q.length + '분기' : 0, '거래 상대': c.up.length + c.down.length};
   const figs = c.cats.flatMap(x => x.items).filter(i => i.art && i.art !== 'none');
@@ -160,7 +182,7 @@ export default function Company() {
           <a className="crumb" href="?">알레프 / {c.cat}</a>
           <h1>{c.n}</h1>
           <p className="chips"><span className="chip">{c.priv ? '비상장' : t}</span>{c.mkt && <span className="chip">{c.mkt}</span>}</p>
-          <p className="lead">{c.one}</p>
+          <p className="colead">{c.one}</p>
           <div className="acts"><button type="button" className="btn pri" aria-pressed={on} onClick={() => toggle(t)}>{on ? '관심 회사에서 빼기' : '관심 회사에 추가'}</button><a className="btn" href="?s=pro&p=folder">작업 폴더에 담기</a></div>
         </div>
         {t === 'NVDA' ? <figure className="fig-hero"><Hairline name="rack" label="서버를 층층이 쌓은 AI 서버 랙 그림" /><figcaption>AI 서버 랙. 서버에 마우스를 올리면 빠져나와요</figcaption></figure>
