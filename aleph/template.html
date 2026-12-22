@@ -808,9 +808,9 @@ function earnHtml(t){
   const seg = [[4,"1년"],[12,"3년"],[0,`전체 (${all[0][0].slice(0,4)}~)`]].map((s) => `<button type="button" data-r="${s[0]}" class="${RANGE===s[0]?"on":""}">${s[1]}</button>`).join("");
   return `<div style="display:flex; flex-direction:column; gap:10px"><div class="bar"><b>분기별 매출과 영업이익</b><div class="seg" role="group" aria-label="기간">${seg}</div></div>
     <div class="tw"><table class="q"><thead><tr><th>분기</th><th>매출</th><th>매출 (${jo ? "조" : "억"} ${esc(curOf(t))})</th><th>영업이익</th><th>영업이익률</th><th>순이익</th></tr></thead><tbody>${body}</tbody></table></div>
-    <span class="note">${E.src === "DART" ? `금융감독원 전자공시(DART) 공시 숫자예요. ${esc(E.fs || "연결")} 재무제표 기준이에요.` : E.src && / 발표$/.test(E.src) ? `${esc(E.src)} 숫자예요. 회사가 직접 낸 실적 자료에서 옮겼고, 분기는 달력 기준으로 맞췄어요.` : "미국 증권거래위원회(SEC) 공시 숫자예요. 분기는 달력 기준으로 맞췄어요."}
+    <span class="note">${E.src === "DART" ? `금융감독원 전자공시(DART) 공시 숫자예요. ${esc(E.fs || "연결")} 재무제표 기준이에요.` : E.src && / 발표$/.test(E.src) ? `${esc(E.src)} 숫자예요. 회사가 낸 실적 자료에서 옮겼고, 분기는 달력 기준으로 맞췄어요.` : "미국 증권거래위원회(SEC) 공시 숫자예요. 분기는 달력 기준으로 맞췄어요."}
     ${E.note?`<br>${esc(E.note)}`:""}
-    ${hasCalc?"<br>* 연간 숫자에서 나머지 세 분기를 빼서 구한 값이에요.":""}
+    ${hasCalc?"<br>* 연간이나 누적 숫자에서 나머지 분기를 빼서 구한 값이에요.":""}
     ${noOp?"<br>— 영업이익: 이 회사는 공시에 영업이익을 따로 적지 않아요.":""}${noRev?"<br>— 매출: 이 회사는 매출을 다른 이름으로 적어서 아직 못 가져왔어요.":""}</span></div>`;
 }
 
