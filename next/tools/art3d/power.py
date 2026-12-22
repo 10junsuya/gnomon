@@ -67,7 +67,7 @@ A['xlbatt']=render(bt+[box(94,2,0,12,10,10),box(94,22,0,12,10,10)],yaw=-30,pitch
 A['xlnuke']=render([box(0,0,0,24,24,34),box(24,2,0,40,20,14),cyl(1.6,60).at(-10,12,0),dome(82,10,9,20),lathe([(4,0),(4,14),(0,16)],24,'a').at(40,-10,0)],yaw=-28,pitch=18,lines=[('t',[(x,-28+1.3*sin(x/4),0) for x in np.linspace(-20,96,60)])]+[L('t',(0,-.05,8+i*8),(24,-.05,8+i*8)) for i in range(3)])
 def mono(x,y,h=60):
     return [cyl(1.4,h,n=14).at(x,y,0)]+[limb((x,y,z),(x+s*r,y,z+2),.8,.4) for z,r in ((h*.62,13),(h*.76,12),(h*.9,11)) for s in (-1,1)], [(x+s*r,y,z-2) for z,r in ((h*.62,13),(h*.76,12),(h*.9,11)) for s in (-1,1)]
-m=[mono(0,0),mono(34,46),mono(68,92)]; A['xlline']=render(sum((x[0] for x in m),[])+[cyl(.7,3,'a',10).at(a,b,c) for x in m for a,b,c in x[1]],yaw=-30,pitch=16,lines=[wire(p,q,6) for a,b in zip(m,m[1:]) for p,q in zip(a[1],b[1])]+[('t',[(-20,-10+0*i,0),(90,110,0)]) for i in (0,)])
+m=[mono(0,0),mono(34,46),mono(68,92)]; A['xlline']=render(sum((x[0] for x in m),[])+[cyl(.7,3,'a',10).at(a,b,c) for x in m for a,b,c in x[1]],yaw=38,pitch=20,lines=[wire(p,q,6) for a,b in zip(m,m[1:]) for p,q in zip(a[1],b[1])]+[('t',[(-20,-10+0*i,0),(90,110,0)]) for i in (0,)])
 # ================= 우라늄: 용해 채굴 단면
 def ground3(w,d,zs,cls='t'): return [(cls,[(0,-.05,z),(w,-.05,z)]) for z in zs]+[(cls,[(w+.05,0,z),(w+.05,d,z)]) for z in zs]
 def isr(w,d,h,wells,orez,oreh,extra=(),lines=()):
