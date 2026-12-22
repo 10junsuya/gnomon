@@ -1,0 +1,42 @@
+name: 미국 상장사 사업 설명 (SEC)
+
+# 비슷한 회사 AI 에 더할 미국 회사의 연간 보고서 사업 설명을 받아 공개 저장소 data-sectext 가지에 둬요 — SEC 공개 자료. AI 를 쓰지 않아요.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/sec_text.py, scripts/sec_text_ciks.json, .github/workflows/sec-text.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sec-text
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 시험
+        run: python scripts/sec_text.py --selftest
+      - name: 받기
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+          SEC_OUT: /tmp/out/sectext
+        run: python -u scripts/sec_text.py
+      - name: data-sectext 가지에 저장
+        run: |
+          cd /tmp/out
+          git init -q -b data-sectext
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ls -la sectext
+          git add sectext
+          git commit -q -m "SEC 사업 설명 ($(date -u +%F))"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data-sectext

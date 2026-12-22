@@ -1,0 +1,43 @@
+name: 미국 대형 · 중형 상장사 5년치 재무제표 (SEC)
+
+# SEC 재무제표 데이터 묶음(공개 자료)에서 유통 시가총액 상위 약 1,500곳 + 외국 대형 신고자의 최근 20분기 재무제표와
+# 회사가 적은 줄 이름을 받아 공개 저장소 data-sec 가지(sec/)에 둬요 — SEC 공개 자료라 공개해도 괜찮아요. AI 를 쓰지 않아요. 분기마다 한 번 다시 돌리면 돼요.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/sec_fs.py, .github/workflows/sec-fs.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sec-fs
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 시험
+        run: python scripts/sec_fs.py --selftest
+      - name: 받기
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+          SEC_OUT: /tmp/out/sec
+        run: python -u scripts/sec_fs.py
+      - name: data-sec 가지에 저장
+        run: |
+          cd /tmp/out
+          git init -q -b data-sec
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ls -la sec
+          git add sec
+          git commit -q -m "SEC 재무제표 ($(date -u +%F))"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data-sec
