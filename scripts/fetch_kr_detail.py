@@ -24,6 +24,7 @@ import datetime
 import glob
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -49,7 +50,7 @@ ITEMS = [
     ("gp", "매출총이익", "is", ("ifrs-full_GrossProfit",), ("매출총이익",)),
     ("sga", "판매비와관리비", "is", ("dart_TotalSellingGeneralAdministrativeExpenses",), ("판매비와관리비",)),
     ("op", "영업이익", "is", ("dart_OperatingIncomeLoss",), ("영업이익",)),
-    ("ni", "순이익", "is", ("ifrs-full_ProfitLoss",), ("당기순이익", "분기순이익", "반기순이익")),
+    ("ni", "순이익", "is", ("ifrs-full_ProfitLoss",), ("당기순이익", "분기순이익", "반기순이익", "당기순손익", "분기순손익", "반기순손익", "당기순손실", "분기순손실", "반기순손실")),
     ("cfo", "영업활동 현금흐름", "cf", ("ifrs-full_CashFlowsFromUsedInOperatingActivities",), ("영업활동현금흐름", "영업활동으로인한현금흐름")),
     ("capex", "유형자산 취득", "cf", ("ifrs-full_PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities",), ("유형자산의취득",)),
     ("assets", "자산총계", "bs", ("ifrs-full_Assets",), ("자산총계",)),
@@ -70,6 +71,15 @@ SJ = {"is": ("IS", "CIS"), "cf": ("CF",), "bs": ("BS",)}
 ABS_KEYS = ("capex",)
 
 
+LEAD = re.compile(r"^[\(\[]?(?:[IVXLivxl]+|[\u2160-\u217f]+|\d+|[가-하])[\)\].]+")   # 'XI. 당기순손실', '(3) ...' 의 앞 번호
+
+
+def plain(name):
+    """계정 이름에서 빈칸, 앞 번호, '연결' 을 떼요"""
+    n = LEAD.sub("", (name or "").replace(" ", ""))
+    return n[2:] if n.startswith("연결") else n.replace("기연결순", "기순", 1)
+
+
 def parse_report(rows):
     """한 보고서의 행들 → {항목: (당기 값, 누적 값)}. 표준 계정 ID 로 먼저 찾고, 없으면 계정 이름으로 찾아요."""
     out = {}
@@ -79,7 +89,7 @@ def parse_report(rows):
             mine = [r for r in rows if r.get("sj_div") == sj]
             hit = next((r for r in mine if r.get("account_id") in ids), None)
             if not hit:
-                hit = next((r for r in mine if any((r.get("account_nm") or "").replace(" ", "").startswith(n) for n in names)), None)
+                hit = next((r for r in mine if any(plain(r.get("account_nm")).startswith(n) for n in names)), None)
             if hit:
                 break
         out[key] = (num(hit.get("thstrm_amount")), num(hit.get("thstrm_add_amount"))) if hit else (None, None)
@@ -199,9 +209,18 @@ def due_quarter(today):
     return due
 
 
+def picked_codes():
+    """회사 페이지에 있는 한국 회사 (data/kr_companies.json)"""
+    try:
+        return {x["code"] for x in json.load(open(SRC, encoding="utf-8"))["list"]}
+    except Exception:
+        return set()
+
+
 def plan(todo, co, state, today):
     """[(순서, 종목코드, 고유번호, 이름, [받을 해])] — 1 새 분기, 2 처음, 3 거슬러 받기"""
     due = due_quarter(today)
+    picked = picked_codes()   # 회사 페이지가 있는 곳: 보고서 번호가 없으면 최근 세 해를 다시 받아 채워요
     fresh = lambda code, days: (today - datetime.date.fromisoformat(state.get(code, {}).get("chk", "2000-01-01"))).days < days
     out = []
     for code, corp, name in todo:
@@ -215,6 +234,8 @@ def plan(todo, co, state, today):
             out.append((1, code, corp, name, list(range(int(newest[:4]), int(due[:4]) + 1))))
         elif int(oldest[:4]) > FIRST_YEAR:
             out.append((3, code, corp, name, [int(oldest[:4]) - 1]))
+        elif code in picked and not co[code].get("r"):
+            out.append((3, code, corp, name, [today.year - 2, today.year - 1, today.year]))
     return sorted(out, key=lambda x: x[0])
 
 
@@ -275,6 +296,7 @@ def main():
             stopped, why = True, "calls"
             break
         have = {r[0]: r[1:] for r in co.get(code, {}).get("q", [])}
+        nos = dict(co.get(code, {}).get("r", {}))   # 분기 → 보고서 접수번호. 숫자에서 전자공시 원문으로 바로 가는 데 써요
         fs = {"연결": "CFS", "개별": "OFS"}.get(co.get(code, {}).get("fs"))
         try:
             for year in years:
@@ -289,6 +311,9 @@ def main():
                             break
                     if doc:
                         got[n] = parse_report(doc.get("list") or [])
+                        no = ((doc.get("list") or [{}])[0].get("rcept_no") or "").strip()
+                        if no:
+                            nos["%dQ%d" % (year, n)] = no
                         note_accounts(doc.get("list") or [], code, seen)
                 have.update(quarters_of_year(year, got))
         except A.Quota as e:
@@ -300,7 +325,7 @@ def main():
             continue
         state[code] = {"chk": today.isoformat()}
         if have:
-            co[code] = {"name": name, "fs": "연결" if fs == "CFS" else "개별" if fs == "OFS" else "", "q": [[k] + have[k] for k in sorted(have)]}
+            co[code] = {"name": name, "fs": "연결" if fs == "CFS" else "개별" if fs == "OFS" else "", "q": [[k] + have[k] for k in sorted(have)], **({"r": {k: nos[k] for k in sorted(nos)}} if nos else {})}
         else:
             state[code]["none"] = True   # 공시가 없던 회사 (금융회사·새 상장 등). 한 달 뒤에 다시 봐요
         done[kind] += 1

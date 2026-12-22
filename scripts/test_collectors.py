@@ -150,6 +150,13 @@ def test_kr_capex_sign():
     assert KD.parse_report(rows)["capex"] == (1000, 3000)
 
 
+def test_kr_plain_names():
+    """앞 번호와 '연결' 이 붙은 계정 이름도 알아봐요"""
+    for a, b in (("XI. 분기순손실", "분기순손실"), ("Ⅸ.당기순이익(손실)", "당기순이익(손실)"), ("연결당기순이익", "당기순이익"), ("당기연결순이익(손실)", "당기순이익(손실)"),
+                 ("I.당기순손익", "당기순손익"), ("매출액", "매출액"), ("(3) 현금", "현금"), ("금융상품관련순손익", "금융상품관련순손익")):
+        assert KD.plain(a) == b, (a, KD.plain(a))
+
+
 def test_kr_detail_plan():
     """매일 조금씩: 새 분기 → 처음 받기 → 거슬러 받기 순서, 다시 보는 간격"""
     import datetime as dt
