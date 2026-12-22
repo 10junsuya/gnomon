@@ -17,6 +17,8 @@ for t, d in O.items():
     m = [f'{k} {r[k]}<{v}' for k, v in MIN.items() if r[k] < v]
     m += ['흔한 탭 이름: '+c['k'] for c in d['cats'] if c['k'] in GEN]
     m += ['사실 3개 미만: '+i['name'] for i in its if len(i['specs']) < 3] + ['설명 없음: '+i['name'] for i in its if len(i['body']) < 30]
+    FILL = re.compile(r'회사 전체|부문 매출|부문 이익|부문 전체|부문 비중|속한 부문|들어가는 부문|국방 매출|해외 매출')   # 옆 항목에 옮겨도 말이 되는 숫자는 디테일이 아니에요
+    m += [f"회사 숫자로 칸 채움: {i['name']}" for i in its if i['art'] != 'none' and sum(bool(FILL.search(a + ' ' + b)) for a, b in i['specs']) >= 2]
     for i in its:
         if i['art'] != 'none':
             if i['art'] in arts: m.append('그림 돌려씀: '+i['art'])
