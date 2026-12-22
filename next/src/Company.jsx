@@ -33,37 +33,41 @@ function Gens({g}) {
       {g.note && <p className="note">{g.note}</p>}</section>);
 }
 
-/* 돈의 길: 누가 낸 돈이 들어와 누구에게 나가고 얼마가 남는지. 띠의 굵기가 금액이다 */
-function MoneyFlow({s, n}) {
-  const H = 300, GAP = 10, MIN = 46, tot = a => a.reduce((x, m) => x + m[1], 0);
-  const inn = tot(s.mix), out = tot(s.out), rev = out && s.out.some(o => o[0] === '본업 이익') ? out : inn;
-  const left = s.mix.map(m => ({n: m[0], t: m[2], v: (m[1] / inn) * rev, k: 'in'}));
-  const lack = out > rev * 1.02 ? out - rev : 0; if (lack) left.push({n: '모자란 돈', t: `100 벌 때 ${Math.round((lack / rev) * 100)}`, v: lack, k: 'lack'});
-  const right = s.out.map(o => ({n: o[0], t: o[2], v: o[1], w: o[3], k: o[0] === '본업 이익' ? 'keep' : 'out'}));
-  const max = Math.max(tot(left.map(x => [0, x.v])), out || 0), scale = 200 / max;
-  const place = a => {   // 띠는 금액대로, 이름표는 겹치지 않게 최소 간격으로
-    const slot = a.map(x => Math.max(x.w ? MIN + 14 : MIN, x.v * scale)), h = slot.reduce((x, y) => x + y, 0) + GAP * (a.length - 1); let y = Math.max(0, (H - h) / 2), c = (H - 200) / 2;
-    return a.map((x, i) => { const r = {...x, h: Math.max(1.5, x.v * scale), y: y + slot[i] / 2, c}; y += slot[i] + GAP; c += x.v * scale; return r; });
-  };
-  const L = place(left), R = place(right), need = a => a.reduce((x, y) => Math.max(x, y.y + MIN * 0.65), H), HH = Math.max(need(L), need(R));
-  const band = (x, l) => { const y = x.y - x.h / 2, a = l ? [0, y, 100, x.c] : [0, x.c, 100, y]; return `M${a[0]},${a[1]} C50,${a[1]} 50,${a[3]} ${a[2]},${a[3]} L${a[2]},${a[3] + x.h} C50,${a[3] + x.h} 50,${a[1] + x.h} ${a[0]},${a[1] + x.h} Z`; };
-  const pct = x => Math.round((x.v / rev) * 100);
-  const Side = ({a, l}) => <ul className={l ? 'fside l' : 'fside'} style={{blockSize: HH}}>{a.map(x => (
-    <li key={x.n} className={x.k} style={{insetBlockStart: x.y}}><b>{x.n}</b><span>{x.t}{x.k !== 'lack' && <em> {pct(x)}</em>}</span>{x.w && <small>{x.w}</small>}</li>))}</ul>;
-  const Rib = ({a, l}) => <svg viewBox={`0 0 100 ${HH}`} preserveAspectRatio="none" style={{blockSize: HH}} aria-hidden="true">{a.map(x => <path key={x.n} d={band(x, l)} className={x.k} />)}</svg>;
+/* 동전 100개: 번 돈을 동전 100개로 놓고 누가 냈고 어디에 썼고 몇 개가 남는지. 입체 선 그림, 한 더미는 열 개 */
+const share = (a, sum, n) => {   // 합이 꼭 n 이 되게 나눈다
+  const r = a.map(v => (v / sum) * n), f = r.map(Math.floor); let left = n - f.reduce((x, y) => x + y, 0);
+  r.map((v, i) => [v - f[i], i]).sort((x, y) => y[0] - x[0]).forEach(([, i]) => { if (left-- > 0) f[i]++; }); return f;
+};
+function Coins({n, k, over = 0}) {   // over: 끝에서부터 모자란 돈으로 칠할 개수
+  const RX = 17, RY = 7, T = 5.4, W = 40, H = 72, cols = Math.max(1, Math.ceil(n / 10)), out = [];
+  for (let i = 0; i < n; i++) {
+    const x = (Math.floor(i / 10) + 0.5) * W, y = H - RY - 2 - (i % 10) * T, c = i >= n - over ? 'lack' : k;
+    out.push(<g key={i} className={c}><path d={`M${x - RX},${y - T} V${y} A${RX},${RY} 0 0 0 ${x + RX},${y} V${y - T}`} /><ellipse cx={x} cy={y - T} rx={RX} ry={RY} /></g>);
+    if (i === n - 1 || i % 10 === 9) out.push(<ellipse key={'r' + i} className="rim" cx={x} cy={y - T} rx={RX - 4.5} ry={RY - 2.2} />);
+  }
+  return <svg className="coins" viewBox={`0 0 ${cols * W} ${H}`} style={{inlineSize: `calc(${cols} * var(--coin))`, aspectRatio: `${cols * W} / ${H}`}} aria-hidden="true">{out}</svg>;
+}
+function Hundred({s, won}) {
+  const tot = a => a.reduce((x, m) => x + m[1], 0), keep = s.out.find(o => o[0] === '본업 이익'), rev = keep ? tot(s.out) : tot(s.mix);
+  const spend = Math.round((tot(s.out) / rev) * 100), U = won ? '원' : '달러', O = won ? '원을' : '달러를', I = won ? '원이' : '달러가', Y = won ? '원이에요' : '달러예요';
+  const inn = share(s.mix.map(m => m[1]), tot(s.mix), 100), out = share(s.out.map(o => o[1]), tot(s.out), Math.max(100, spend));
+  const lack = Math.max(0, spend - 100); let rest = lack; const over = out.map(() => 0);
+  for (let i = out.length - 1; i >= 0 && rest > 0; i--) { over[i] = Math.min(out[i], rest); rest -= over[i]; }
+  const kept = keep ? out[s.out.indexOf(keep)] : 0;
+  const Group = ({name, n, t, who, k, ov}) => <li className={n ? k : k + ' tiny'}><Coins n={n || 1} k={k} over={ov} /><div><b>{name}</b><strong>{n || '1 미만'}{n ? U : ''}</strong>{!t.includes('%') && <span>{t}</span>}{who && <small>{who}</small>}</div></li>;
   return (
-    <figure className="mflow">
-      <div className="fgrid">
-        <Side a={L} l /><Rib a={L} l />
-        <div className="fmid" style={{blockSize: HH}}><i style={{insetBlockStart: (H - 200) / 2, blockSize: max * scale}} /><b>{n}</b></div>
-        {R.length > 0 && <><Rib a={R} /><Side a={R} /></>}
-      </div>
-      <figcaption className="note">{s.note} 이름 옆 작은 숫자는 매출을 100으로 놓았을 때예요.</figcaption>
+    <figure className="hund">
+      <h3 className="big">{lack ? <>100{O} 버는 동안 {spend}{O} 써요</> : <>100{O} 벌면 {kept}{I} 남아요</>}</h3>
+      <h4>100{O} 내는 곳</h4>
+      <ul>{s.mix.map((m, i) => <Group key={m[0]} name={m[0]} n={inn[i]} t={m[2]} k="in" />)}</ul>
+      <h4>{lack ? `쓰는 곳, 노란 동전 ${lack}개는 번 돈을 넘겨 쓴 돈` : '쓰는 곳과 남는 돈'}</h4>
+      <ul>{s.out.map((o, i) => <Group key={o[0]} name={o[0] === '본업 이익' ? '남는 돈 (본업 이익)' : o[0]} n={out[i]} t={o[2]} who={o[3]} k={o[0] === '본업 이익' ? 'keep' : 'out'} ov={over[i]} />)}</ul>
+      <figcaption className="note">동전 하나가 1{U}, 한 더미가 10{Y}. {s.note.replace(/[.]?$/, '.')}</figcaption>
     </figure>);
 }
 
-/* 회사 소개: 문단 대신 돈의 길, 이름과 값, 겨루는 회사, 연도로 풀어 한눈에. 접지 않고 다 보여 준다 */
-function Intro({d, n}) {
+/* 회사 소개: 문단 대신 동전 100개, 이름과 값, 겨루는 회사, 연도로 풀어 한눈에. 접지 않고 다 보여 준다 */
+function Intro({d, won}) {
   const money = d.sec.find(s => s.mix.length), time = d.sec.find(s => s.time.length), rest = d.sec.filter(s => s !== time);
   const Rows = ({s}) => (<>
     {s.riv.length > 0 && <ul className="riv">{s.riv.map(([m, t, x]) => <li key={m}>{t ? <a href={coHref(t)}>{m}</a> : <b>{m}</b>}<span>{x}</span></li>)}</ul>}
@@ -73,11 +77,11 @@ function Intro({d, n}) {
     <section className="cointro">
       <h2>어떤 회사인가요</h2>
       <p className="colead">{d.sum}</p>
-      {money && <MoneyFlow s={money} n={n} />}
+      {money && <Hundred s={money} won={won} />}
       <div className="blks">{rest.map(s => <div key={s.h} className="blk"><h3>{s.h}</h3><Rows s={s} /></div>)}
-        {time && time.rows.length > 0 && <div className="blk"><h3>{time.h}</h3><Rows s={time} /></div>}</div>
-      {time && <div className="blk"><h3>{time.rows.length ? '걸어온 길' : time.h}</h3>
-        <ol className="years" style={{'--n': time.time.length}}>{time.time.map(([y, x]) => <li key={y + x}><b>{y}</b><span>{x}</span></li>)}</ol></div>}
+        {time && time.rows.length > 2 && <div className="blk"><h3>{time.h}</h3><Rows s={time} /></div>}</div>
+      {time && <div className="blk"><h3>{time.rows.length > 2 ? '걸어온 길' : time.h}</h3>
+        <ol className="years" style={{'--n': time.time.length}}>{time.time.map(([y, x]) => <li key={y + x}><b>{y}</b><span>{x}</span></li>)}</ol>{time.rows.length > 0 && time.rows.length < 3 && <Rows s={time} />}</div>}
     </section>);
 }
 
@@ -86,7 +90,7 @@ function Overview({c, go}) {
   return (
     <div className="cols">
       <div className="mainc">
-        {c.intro && <Intro d={c.intro} n={c.n} />}
+        {c.intro && <Intro d={c.intro} won={/^\d{6}$/.test(c.t)} />}
         <section>
           <h2>서 있는 자리</h2>
           <ol className="route three">

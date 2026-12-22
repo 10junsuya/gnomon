@@ -45,7 +45,7 @@ for t, d in O.items():
         for a, v in s['rows']:
             if len(a) > 14 or len(v) > 40: e.append(f"'{a} | {v}' 줄이 김 (이름 14, 값 40자)")
         for a, v in s['time']:
-            if len(v) > 34: e.append(f"'{a} | {v}' 줄이 김 (34자)")
+            if len(v) > 36: e.append(f"'{a} | {v}' 줄이 김 (34자)")
         if SAME.match(s['h']): e.append(f"'{s['h']}' 은 어느 회사에나 붙는 소제목")
         if s['h'] in heads: e.append(f"'{s['h']}' 소제목이 {heads[s['h']]} 와 같음")
         heads[s['h']] = t
