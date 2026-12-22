@@ -286,7 +286,11 @@ def collect_chokepoints():
         q = urllib.parse.urlencode({"where": f"date >= DATE '{since}'", "outFields": "date,portid,portname," + ",".join(PW_COLS),
                                     "orderByFields": "date DESC", "resultOffset": offset, "resultRecordCount": 2000,
                                     "returnGeometry": "false", "f": "json"})
-        j = json.loads(raw(PW + "/query?" + q, timeout=90))
+        for wait in (65, 125, 185, 0):       # 429 는 모두가 같이 쓰는 분당 한도 — 안내대로 1분 넘게 기다렸다 다시
+            j = json.loads(raw(PW + "/query?" + q, timeout=90))
+            if (j.get("error") or {}).get("code") != 429 or not wait:
+                break
+            time.sleep(wait)
         if "error" in j:
             raise RuntimeError(str(j["error"])[:200])
         feats = j.get("features", [])
@@ -408,7 +412,7 @@ def collect_tle():
 #   영국 국방부(gov.uk): Open Government Licence v3 — 출처 표시
 GOV_HOURS = 3        # 정부 누리집에 부담을 주지 않게 3시간에 한 번만 받아요
 GOV_DAYS = 120       # 이만큼 지난 기록은 버려요
-GOV_V = 7            # 2: 한국 국방부 → 미국 · 영국 국방부 (출처가 바뀌면 바로 다시 받게)
+GOV_V = 8            # 2: 한국 국방부 → 미국 · 영국 국방부 (출처가 바뀌면 바로 다시 받게)
 TWN_RSS = "https://air.mnd.gov.tw/EN/WebInfo/RSS.aspx"
 JPN_PRESS = "https://www.mod.go.jp/js/press/index.html"
 # 미국 국방부(war.gov) RSS 는 GitHub 서버에서 받으면 403 으로 막혀요(12-21 확인) — 막힘을 우회하지 않고 뺐어요.
@@ -569,12 +573,11 @@ def collect_gov():
             if not rows:
                 raise ValueError("받은 줄이 없어요 (형식이 바뀌었을 수 있어요)")
             feeds[name] = _merge(feeds.get(name, []), rows, key)
-            if name == "kor":
-                for r in feeds[name]:
-                    r["watch"] = any(k in r["title"] for k in KOR_KEYS)
             got[name] = len(rows)
         except Exception as e:
             errs.append(f"{name}: {type(e).__name__}: {e}"[:160])
+    for r in feeds.get("kor", []):           # 이번에 못 받았어도 쌓아 둔 줄의 표시는 지금 낱말로
+        r["watch"] = any(k in r["title"] for k in KOR_KEYS)
     if not got:
         raise RuntimeError("하나도 못 받았어요 " + " | ".join(errs))
     save("gov.json", {
