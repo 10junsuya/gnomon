@@ -20,7 +20,7 @@ export function fact(c, k) {
 }
 
 /* 앞선 값 한 줄: '1년 전 136억 달러', '2025년 말 957억 달러', '1년 새 27% 증가' */
-const was = f => (!f.was ? '' : /증가|감소/.test(f.was) ? `1년 새 ${f.was}` : `${f.wq || '1년 전'} ${f.was}`);
+const was = f => (!f.was ? '' : /증가|감소/.test(f.was) ? (/^1년 새/.test(f.was) ? f.was : `1년 새 ${f.was}`) : `${f.wq || '1년 전'} ${f.was}`);
 function Num({f, children}) {
   const {open, cur} = useContext(Ctx);
   return <button type="button" className="nb" aria-expanded={cur === f.k} aria-controls="numpanel" onClick={e => open(f, e.currentTarget)}>{children || f.now}</button>;
@@ -85,19 +85,17 @@ function Nums({c, ks}) {
       <tbody>{fs.map(f => <tr key={f.k}><th scope="row">{f.t}<small>{f.d.split(/(?<=요)\. /)[0].replace(/\.?$/, '')}</small></th><td className="num"><Num f={f} /></td><td className="num">{f.was || '아직 못 모음'}{f.wq && <small>{f.wq}</small>}</td><td className="wrap">{f.d.split(/(?<=요)\. /)[0].replace(/\.?$/, '')}</td></tr>)}</tbody></table></div>);
 }
 function Chart({c, b}) {
-  const rows = c.f || (c.q?.q || []).map(r => r.slice(0, 4)), ser = series(rows, b.m, b.n); if (ser.length < 3) return null;
-  const sc = scale(b.m, ser, c.q?.cur || 'USD');
+  const own = c.inv?.m[b.m], rows = c.f || (c.q?.q || []).map(r => r.slice(0, 4)), ser = own ? own.ser.slice(-b.n) : series(rows, b.m, b.n); if (ser.length < 3) return null;
+  const sc = own ? {d: 1, unit: own.unit} : scale(b.m, ser, c.q?.cur || 'USD');
   return <figure className="fig"><figcaption>{b.cap}, {sc.unit}</figcaption><Bars ser={ser.map(s => [s[0], s[1] / sc.d])} unit={sc.unit} label={b.cap} wide={!b.half} /></figure>;
 }
 /* 크기 견주기와, 매출에서 이익까지 빼 나가는 막대 */
 function HBars({b, steps}) {
-  const hi = Math.max(...b.r.map(r => Math.abs(r[1]))); let run = 0;
+  let run = 0; const seg = b.r.map(([, v,,, sum]) => { const a = steps && !sum ? run : 0; run = a + v; return [Math.min(a, run), Math.max(a, run)]; });   // 막대마다 왼쪽 끝과 오른쪽 끝. 손실은 0의 왼쪽으로
+  const lo = Math.min(0, ...seg.map(x => x[0])), all = Math.max(0, ...seg.map(x => x[1])) - lo || 1;
   return (
     <figure className="fig"><figcaption>{b.cap}, {b.u}</figcaption>
-      <ul className="hbars">{b.r.map(([n, v, t, w, sum]) => {
-        const from = steps && !sum ? run + Math.min(0, v) : 0; run = sum ? v : run + v;
-        return <li key={n}><span>{n}{w && <small>{w}</small>}</span><i aria-hidden="true"><u className={v < 0 ? 'loss' : ''} style={{insetInlineStart: `${from / hi * 100}%`, inlineSize: `${Math.max(0.6, Math.abs(v) / hi * 100)}%`}} /></i><b>{t}</b></li>;
-      })}</ul></figure>);
+      <ul className="hbars">{b.r.map(([n, v, t, w], i) => <li key={n}><span>{n}{w && <small>{w}</small>}</span><i aria-hidden="true">{lo < 0 && <s style={{insetInlineStart: `${-lo / all * 100}%`}} />}<u className={v < 0 ? 'loss' : ''} style={{insetInlineStart: `${(seg[i][0] - lo) / all * 100}%`, inlineSize: `${Math.max(0.6, (seg[i][1] - seg[i][0]) / all * 100)}%`}} /></i><b>{t}</b></li>)}</ul></figure>);
 }
 const Table = ({b}) => <div className="tblwrap"><table className="tbl wraps"><thead><tr>{b.h.map(h => <th key={h} scope="col">{h}</th>)}</tr></thead><tbody>{b.r.map((r, i) => <tr key={i}>{r.map((x, j) => j ? <td key={j} data-h={b.h[j]}>{x === '-' ? '아직 못 모음' : x}</td> : <th key={j} scope="row">{x}</th>)}</tr>)}</tbody></table></div>;
 

@@ -66,12 +66,16 @@ for f in sorted((H/'invest').glob('*.txt')):
         except Exception as e: bad.append((at, f'{type(e).__name__} {e} {l[:50]}'))
 for t, d in O.items():
     E = lambda *a: bad.append((t, *a)); names = METRICS | set(d['m'])
-    if t not in PAGES: E('제품 쪽이 없는 회사')
+    co = H.parent/'public'/'co'/f'{t}.js'
+    if t not in PAGES and not (co.exists() and '"cats":[{' in co.read_text()): E('제품 쪽이 없는 회사')
     if not 2 <= len(d['kpi']) <= 5: E('맨 위 숫자는 2~5개')
     if not 3 <= len(d['sec']) <= 9: E(f"칸 {len(d['sec'])}개 (3~9)")
     use = d['kpi'] + [x for s in d['sec'] for b in s['b'] if b['k'] == 'nums' for x in b['r']] + [b['m'] for s in d['sec'] for b in s['b'] if b['k'] == 'chart']
     for x in use:
         if x not in names: E('없는 숫자 ' + x)
+    for s in d['sec']:
+        for b in s['b']:
+            if b['k'] == 'chart' and b['m'] in d['m'] and len(d['m'][b['m']]['ser']) < 3: E('차트에 쓸 지난 값(v)이 없음 ' + b['m'])
     for x in set(d['m']) - set(use): E('안 쓴 숫자 ' + x)
     if sum(b['k'] in ('chart', 'bars', 'steps') for s in d['sec'] for b in s['b']) > 3: E('차트는 셋까지')
     if not any(b['k'] == '제품' for s in d['sec'] for b in s['b']): E('제품 칸이 없음')

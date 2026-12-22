@@ -30,7 +30,7 @@ function Coins({n, k, over = 0}) {   // over: 끝에서부터 모자란 돈으�
 }
 export function Hundred({s, won}) {
   const tot = a => a.reduce((x, m) => x + m[1], 0), keep = s.out.find(o => o[0] === '본업 이익'), rev = keep ? tot(s.out) : tot(s.mix);
-  const spend = Math.round((tot(s.out) / rev) * 100), U = won ? '원' : '달러', O = won ? '원을' : '달러를', I = won ? '원이' : '달러가', Y = won ? '원이에요' : '달러예요';
+  const spend = Math.round((tot(s.out) / rev) * 100), U = won ? '원' : /유로/.test(s.mix[0][2]) ? '유로' : '달러', O = won ? '원을' : U + '를', I = won ? '원이' : U + '가', Y = won ? '원이에요' : U + '예요';
   const flip = spend > 200, got = Math.max(1, Math.round(10000 / spend));   // 번 돈의 두 배 넘게 쓰는 회사는 쓰는 돈을 동전 100개로 놓아요
   const inn = share(s.mix.map(m => m[1]), tot(s.mix), flip ? got : 100), out = share(s.out.map(o => o[1]), tot(s.out), flip ? 100 : Math.max(100, spend));
   const lack = flip ? 100 - got : Math.max(0, spend - 100); let rest = lack; const over = out.map(() => 0);

@@ -622,3 +622,8 @@ th:has(> .sr) { position: relative; }
 /* 옆으로 밀리는 자리에는 막대를 그리지 않아요. 제품은 밀지 않고 다음 줄로 내려요 */
 .top nav, .tabs, .tblwrap { scrollbar-width: none; } .top nav::-webkit-scrollbar, .tabs::-webkit-scrollbar, .tblwrap::-webkit-scrollbar { display: none; }
 .ov .pgrid { grid-template-columns: repeat(auto-fill, minmax(144px, 1fr)) !important; column-gap: var(--space-md); }
+.band .ans, .band .facts dd { color: var(--color-graphite-ink); } .band .facts dt { color: var(--color-graphite-muted); } .band .facts > div { border-top-color: var(--color-graphite-rule); }
+.ntab td small { display: block; font-size: var(--text-xs); color: var(--color-muted); }
+.hbars { display: grid; grid-template-columns: 184px minmax(0, 1fr) minmax(72px, max-content); column-gap: var(--space-md); } .hbars li { grid-column: 1 / -1; grid-template-columns: subgrid; } .hbars b { white-space: nowrap; }
+@media (max-width: 40rem) { .hbars { grid-template-columns: minmax(0, 1fr) auto; } }
+.hbars s { position: absolute; inset-block: -4px; inline-size: 1px; background: var(--color-rule-2); }
