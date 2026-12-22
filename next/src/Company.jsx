@@ -50,15 +50,16 @@ function Coins({n, k, over = 0}) {   // over: 끝에서부터 모자란 돈으�
 function Hundred({s, won}) {
   const tot = a => a.reduce((x, m) => x + m[1], 0), keep = s.out.find(o => o[0] === '본업 이익'), rev = keep ? tot(s.out) : tot(s.mix);
   const spend = Math.round((tot(s.out) / rev) * 100), U = won ? '원' : '달러', O = won ? '원을' : '달러를', I = won ? '원이' : '달러가', Y = won ? '원이에요' : '달러예요';
-  const inn = share(s.mix.map(m => m[1]), tot(s.mix), 100), out = share(s.out.map(o => o[1]), tot(s.out), Math.max(100, spend));
-  const lack = Math.max(0, spend - 100); let rest = lack; const over = out.map(() => 0);
+  const flip = spend > 200, got = Math.max(1, Math.round(10000 / spend));   // 번 돈의 두 배 넘게 쓰는 회사는 쓰는 돈을 동전 100개로 놓아요
+  const inn = share(s.mix.map(m => m[1]), tot(s.mix), flip ? got : 100), out = share(s.out.map(o => o[1]), tot(s.out), flip ? 100 : Math.max(100, spend));
+  const lack = flip ? 100 - got : Math.max(0, spend - 100); let rest = lack; const over = out.map(() => 0);
   for (let i = out.length - 1; i >= 0 && rest > 0; i--) { over[i] = Math.min(out[i], rest); rest -= over[i]; }
   const kept = keep ? out[s.out.indexOf(keep)] : 0;
   const Group = ({name, n, t, who, k, ov}) => <li className={n ? k : k + ' tiny'}><Coins n={n || 1} k={k} over={ov} /><div><b>{name}</b><strong>{n || '1 미만'}{n ? U : ''}</strong>{!t.includes('%') && <span>{t}</span>}{who && <small>{who}</small>}</div></li>;
   return (
     <figure className="hund">
-      <h3 className="big">{lack ? <>100{O} 버는 동안 {spend}{O} 써요</> : <>100{O} 벌면 {kept}{I} 남아요</>}</h3>
-      <h4>100{O} 내는 곳</h4>
+      <h3 className="big">{flip ? <>100{O} 쓸 때 {got}{O} 벌어요</> : lack ? <>100{O} 버는 동안 {spend}{O} 써요</> : <>100{O} 벌면 {kept}{I} 남아요</>}</h3>
+      <h4>{flip ? `${got}${O} 내는 곳` : `100${O} 내는 곳`}</h4>
       <ul>{s.mix.map((m, i) => <Group key={m[0]} name={m[0]} n={inn[i]} t={m[2]} k="in" />)}</ul>
       <h4>{lack ? `쓰는 곳, 노란 동전 ${lack}개는 번 돈을 넘겨 쓴 돈` : '쓰는 곳과 남는 돈'}</h4>
       <ul>{s.out.map((o, i) => <Group key={o[0]} name={o[0] === '본업 이익' ? '남는 돈 (본업 이익)' : o[0]} n={out[i]} t={o[2]} who={o[3]} k={o[0] === '본업 이익' ? 'keep' : 'out'} ov={over[i]} />)}</ul>
