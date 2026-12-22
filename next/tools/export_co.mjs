@@ -12,7 +12,7 @@ const ART = {...ctx.ART, ...X3.art};
 const SYMBOL = new Set(['chart', 'doc', 'brief', 'globe']);   // 제품이 아닌 항목에 붙던 아이콘은 새 화면에서 빼요
 const MORE = JSON.parse(fs.readFileSync(path.join(here, 'detail.json'), 'utf8'));   // 새 앱에서 더 채운 제원과 출처
 const PAGES = JSON.parse(fs.readFileSync(path.join(here, 'pages.json'), 'utf8'));   // 탭 구성부터 새로 쓴 회사
-for (const [t, p] of Object.entries(PAGES)) { if (!D.co[t]) throw new Error('없는 회사 ' + t); D.products[t] = {...p, gen: D.products[t]?.gen}; D.px[t] = {}; const C = D.chain[t] ||= {}; if (p.up) C.up = p.up; if (p.down) C.down = p.down; if (p.money) D.co[t].money = p.money; for (const c of p.cats) for (const i of c.items) if (i.art !== 'none' && !X3.art[i.art]) throw new Error(`${t} ${i.name}: 그림 없음 ${i.art}`); }
+for (const [t, p] of Object.entries(PAGES)) { if (!D.co[t]) throw new Error('없는 회사 ' + t); D.products[t] = {...p, src: [...p.src, ...(p.keep ? D.products[t]?.src || [] : [])], gen: D.products[t]?.gen}; D.px[t] = {}; const C = D.chain[t] ||= {}; if (p.up) C.up = p.up; if (p.down) C.down = p.down; if (p.money) D.co[t].money = p.money; for (const c of p.cats) for (const i of c.items) if (i.art !== 'none' && !X3.art[i.art]) throw new Error(`${t} ${i.name}: 그림 없음 ${i.art}`); }
 for (const [t, u] of [['GOOG', 'GOOGL']]) if (!D.products[t]) { D.products[t] = D.products[u]; D.px[t] = D.px[u]; D.chain[t] = D.chain[u]; D.co[t].chain ||= D.co[u].chain; }   // 같은 회사의 다른 주식
 let used3 = 0, dropped = 0, more = 0;
 const name = t => D.co[t]?.ko || NAMES[t] || Q.co[t]?.name || t;
