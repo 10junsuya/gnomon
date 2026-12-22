@@ -2595,6 +2595,8 @@ function mxTok(V){   // SentencePiece Unigram 그대로 (파이썬 토크나이�
   return (text) => { const ids = [0]; for(const w of String(text).normalize("NFKC").replace(/[\u0000-\u0008\u000B\u000E-\u001F\u007F]/g, "").replace(/\s+/g, " ").trim().split(" ")) if(w) ids.push(...word("\u2581" + w)); if(ids.length > 47) ids.length = 47; ids.push(2); return ids; };
 }
 const mxRtNorm = (name) => String(name).trim().replace(/^\s*(\(?[IVXLlivxⅠ-Ⅻⅰ-ⅻ]+\)?|\(?[0-9]+\)?|\(?[가-하]\)?)\s*[.)]\s*/, "").replace(/\(\s*주(석)?\s*[0-9,\s]+\)/g, "").replace(/\s+/g, "");   // 학습 때와 같은 이름 다듬기
+/* 영어 세부 매출(Service revenue · Export sales 등)은 전체 매출 칸에 넣지 않는다 */
+const mxPart = (n) => { const b = n.toLowerCase().replace(/[^a-z]/g, ""); return /servic|product|subscri|licen[sc]|royalt|commission|export|domestic|rental|segment|relatedpart|advertis|merchandise|support|game|fees/.test(b.replace(/(products?|goods)and(services?|products?)/g, "")); };
 function mxAILoad(){
   if(!MXAI) MXAI = (async () => {
     const ort = await import(MXAI_ORT + "ort.wasm.min.mjs"); ort.env.wasm.wasmPaths = MXAI_ORT; ort.env.wasm.numThreads = 1;
@@ -2605,7 +2607,7 @@ function mxAILoad(){
       const t = enc("query: " + KO[sheet] + ": " + mxRtNorm(name)), L = t.length, ids = BigInt64Array.from(t, BigInt), am = new BigInt64Array(L).fill(1n);
       const z = (await sess.run({input_ids:new ort.Tensor("int64", ids, [1, L]), attention_mask:new ort.Tensor("int64", am, [1, L])})).logits.data;
       const zz = C.classes.map((c, k) => allow[sheet].has(c) ? z[k] : -1e4), m = Math.max(...zz), e = zz.map((v) => Math.exp(v - m)), sum = e.reduce((a, v) => a + v, 0);
-      let k = 0; e.forEach((v, j) => { if(v > e[k]) k = j; }); return {slot:slots.has(C.classes[k]) ? C.classes[k] : "", p:e[k] / sum};
+      let k = 0; e.forEach((v, j) => { if(v > e[k]) k = j; }); const c = C.classes[k]; return {slot:slots.has(c) && !(c === "rev" && mxPart(name)) ? c : "", p:e[k] / sum};
     };
   })();
   return MXAI;
