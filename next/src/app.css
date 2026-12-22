@@ -627,3 +627,4 @@ th:has(> .sr) { position: relative; }
 .hbars { display: grid; grid-template-columns: 184px minmax(0, 1fr) minmax(72px, max-content); column-gap: var(--space-md); } .hbars li { grid-column: 1 / -1; grid-template-columns: subgrid; } .hbars b { white-space: nowrap; }
 @media (max-width: 40rem) { .hbars { grid-template-columns: minmax(0, 1fr) auto; } }
 .hbars s { position: absolute; inset-block: -4px; inline-size: 1px; background: var(--color-rule-2); }
+.band .riv a { color: var(--color-accent-2); } .band .riv li { border-bottom-color: var(--color-graphite-rule); } .band .riv + .facts { border-top-color: var(--color-graphite-rule); }

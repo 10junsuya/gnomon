@@ -65,6 +65,16 @@ def test_us_12_and_16_week_quarters():
     assert [r[-1] for r in rows] == [0, 0, 0, 1, 0]
 
 
+def test_right_unit():
+    from fetch_quarterly import right_unit
+    assert right_unit(3511, 2555600000) == 3511e6          # 백만 단위로 적힌 연간 (아리스타)
+    assert right_unit(53859, -50071000) == -53859000       # 천 단위에 부호까지 빠짐 (블랙스카이)
+    assert right_unit(1448, -29658000) == 1448000          # 천 단위, 한 해는 흑자 (에너지퓨얼스)
+    assert right_unit(-1150000, -1039931000) is None       # 어림해 적은 값은 쓰지 않아요 (루브릭)
+    assert right_unit(-500000, 154100000) == -500000       # 한 해가 본전에 가까운 것은 그대로 (마이크로칩)
+    assert right_unit(3400000000, 2555600000) == 3400000000
+
+
 def test_kr_all():
     got = {n: {"rev": (100 * n, sum(100 * k for k in range(1, n + 1))), "op": (10, 10 * n), "ni": (None, None),
                "assets": (5000 + n, None), "liab": (2000, None), "eq": (3000, None)} for n in (1, 2, 3)}
