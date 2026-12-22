@@ -3,7 +3,7 @@
 
 - 대상: data/kr_companies.json 의 list. 회사 페이지를 쓰고 숫자를 대조할 때만 읽어요. 앱에는 싣지 않고, AI 를 쓰지 않아요.
 - 결과: $KR_OUT/<종목코드>.txt.gz  (분기보고서 먼저, 그다음 사업보고서. 표는 '칸 | 칸' 한 줄로)
-        $KR_OUT/index.json  {종목코드: [[보고서 이름, 접수번호, 접수일], …]}
+        $KR_OUT/index.json  {종목코드: [[보고서 이름, 접수번호, 접수일, 찾은 최신 접수번호], …]}
 - 이미 같은 접수번호로 받아 둔 회사는 건너뛰어요. 키는 DART_API_KEY 에서만 읽고 어디에도 찍지 않아요.
 """
 import concurrent.futures as cf
@@ -59,9 +59,17 @@ def body(no):
     except zipfile.BadZipFile:
         if b"<status>020</status>" in blob[:300]:
             raise OverflowError("하루 한도") from None
-        raise RuntimeError("본문을 못 받음") from None
+        m = re.search(rb"<status>(\d+)</status>", blob[:300])
+        raise LookupError("본문 없음 " + (m.group(1).decode() if m else "?")) from None
     names = sorted((n for n in z.namelist() if n.lower().endswith(".xml")), key=lambda n: -z.getinfo(n).file_size)
     return to_text(decode(z.read(names[0]))) if names else ""
+
+
+def same_period(rows, r):
+    """정정 보고서의 원문 파일이 없을 때 쓸, 같은 기간의 다른 보고서들 (새것부터)"""
+    key = re.sub(r"\[[^\]]*\]|\s", "", r["report_nm"])
+    out = [x for x in rows if re.sub(r"\[[^\]]*\]|\s", "", x.get("report_nm") or "") == key and x["rcept_no"] != r["rcept_no"]]
+    return sorted(out, key=lambda x: x.get("rcept_dt", ""), reverse=True)
 
 
 def newest(rows):
@@ -93,12 +101,27 @@ def one(code, corp, old):
     if not pick:
         return code, None, "보고서 없음"
     meta = [[r["report_nm"].strip(), r["rcept_no"], r["rcept_dt"]] for r in pick]
+    want = [m[1] for m in meta]
     path = os.path.join(OUT, code + ".txt.gz")
-    if old and [m[1] for m in old] == [m[1] for m in meta] and os.path.exists(path):
+    if old and [m[-1] for m in old] == want and os.path.exists(path):
         return code, meta, "그대로"
     text = []
-    for name, no, day in meta:
-        text.append("=== %s | 접수 %s | https://dart.fss.or.kr/dsaf001/main.do?rcpNo=%s ===\n%s" % (name, day, no, body(no)))
+    done = []
+    for r in pick:
+        every = json.loads(call("list.json", corp_code=corp, bgn_de=(today - datetime.timedelta(days=500)).strftime("%Y%m%d"),
+                                end_de=today.strftime("%Y%m%d"), pblntf_ty="A", last_reprt_at="N", page_count="100")).get("list") or []
+        for x in [r] + same_period(every, r):
+            try:
+                t = body(x["rcept_no"])
+            except LookupError as e:
+                print("  ", code, x["report_nm"].strip(), e, flush=True)
+                continue
+            text.append("=== %s | 접수 %s | https://dart.fss.or.kr/dsaf001/main.do?rcpNo=%s ===\n%s" % (x["report_nm"].strip(), x["rcept_dt"], x["rcept_no"], t))
+            done.append([x["report_nm"].strip(), x["rcept_no"], x["rcept_dt"], r["rcept_no"]])
+            break
+    if not text:
+        return code, None, "본문 없음"
+    meta = done
     with gzip.open(path, "wt", encoding="utf-8") as f:
         f.write("\n\n".join(text) + "\n")
     return code, meta, "받음"
@@ -111,6 +134,7 @@ def selftest():
                                                                   ("반기보고서 (2026.06)", "20260814"), ("[기재정정]분기보고서 (2026.09)", "20261201"), ("분기보고서 (2025.09)", "20251114"))]
     assert [m["report_nm"] for m in newest(r)] == ["[기재정정]분기보고서 (2026.09)", "사업보고서 (2025.12)"]
     assert [m["report_nm"] for m in newest(r[:1] + r[4:])] == ["사업보고서 (2025.12)"]
+    assert [m["report_nm"] for m in same_period(r + [{"report_nm": "분기보고서 (2026.09)", "rcept_no": "z", "rcept_dt": "20261114"}], r[3])] == ["분기보고서 (2026.09)"]
     print("시험 통과")
 
 
