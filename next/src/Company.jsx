@@ -82,7 +82,7 @@ function Intro({d, won}) {
       <div className="blks">{rest.map(s => <div key={s.h} className="blk"><h3>{s.h}</h3><Rows s={s} /></div>)}
         {time && time.rows.length > 2 && <div className="blk"><h3>{time.h}</h3><Rows s={time} /></div>}</div>
       {time && <div className="blk"><h3>{time.rows.length > 2 ? '걸어온 길' : time.h}</h3>
-        <ol className="years" style={{'--n': time.time.length}}>{time.time.map(([y, x]) => <li key={y + x}><b>{y}</b><span>{x}</span></li>)}</ol>{time.rows.length > 0 && time.rows.length < 3 && <Rows s={time} />}</div>}
+        <ol className="years" style={{'--n': time.time.length <= 6 ? time.time.length : Math.min(6, Math.ceil(time.time.length / 2))}}>{time.time.map(([y, x]) => <li key={y + x}><b>{y}</b><span>{x}</span></li>)}</ol>{time.rows.length > 0 && time.rows.length < 3 && <Rows s={time} />}</div>}
     </section>);
 }
 
