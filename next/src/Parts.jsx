@@ -1,5 +1,6 @@
 // 부품 비교판: Hallmark 방식으로 쓴 것 / Astryx / 21st에서 옮긴 것
 import {useState, lazy, Suspense, useId} from 'react';
+import {NumBody, Panel} from './Overview';
 import home from './home.json';
 import {pro} from './pro';
 const A = lazy(() => import('./PartsAstryx'));
@@ -43,7 +44,13 @@ function HSearch() {
 }
 function HMenu() { return <details className="menu"><summary className="btn">내려받기</summary><ul>{['표를 CSV로', '표를 엑셀로', '출처 목록'].map(x => <li key={x}><button type="button">{x}</button></li>)}</ul></details>; }
 
+/* 숫자 옆 칸: 마이크론 공시 숫자 그대로 */
+const PC = {n: '마이크론', q: {cik: 723125}}, PF = {k: 'opm', t: '본업 이익률', now: '82.9%', was: '45.0%', q: '2026Q4', d: '매출 100에서 만드는 값과 연구, 판매 비용까지 빼고 남은 몫이에요.', calc: '영업이익 ÷ 매출', unit: '%', ser: [['2025Q4', 45], ['2026Q1', 67.6], ['2026Q2', 80.4], ['2026Q3', 80.7], ['2026Q4', 82.9]], peers: [{n: '샌디스크', t: 'SNDK', now: '79.6%', was: '7.6%', q: '2026Q3', why: '낸드와 SSD'}]};
+data.panel = <NumBody c={PC} f={PF} />;
+function HPanel() { const [f, set] = useState(null); return <><button type="button" className="btn" onClick={() => set(PF)}>숫자 옆 칸 열기</button><Panel c={PC} f={f} close={() => set(null)} /></>; }
+
 const PARTS = [
+  ['panel', '숫자 옆 칸', <HPanel />, <p className="mut">코드를 받지 않고 짜임만 참고했어요. 바뀐 폭의 색 표시는 우리 색 규칙과 겹쳐서 뺐어요</p>],
   ['button', '버튼', <div className="acts"><button className="btn">폴더 설정</button><button className="btn pri">자료 담기</button><button className="btn sm">달력 열기</button></div>],
   ['tabs', '탭', <HTabs />],
   ['table', '표 (정렬)', <HTable />, <HTable pick />],
@@ -58,18 +65,18 @@ export default function Parts() {
   const only = new URLSearchParams(location.search).get('p');
   const mix = new URLSearchParams(location.search).get('v') === 'mix';
   const AST = ['tooltip', 'menu', 'date', 'alert'];
-  const NOTE = {button: 'Astryx 모양을 우리 CSS로 맞춤', tabs: 'Hallmark 방식', table: 'Hallmark 방식 + 21st의 고르기·계산', search: '상자는 Astryx 모양, 자동완성 목록은 Hallmark 방식', tooltip: 'Astryx', menu: 'Astryx', date: 'Astryx', alert: 'Astryx, 색은 파란 계열'};
+  const NOTE = {panel: 'Hallmark 방식 (기본 dialog)', button: 'Astryx 모양을 우리 CSS로 맞춤', tabs: 'Hallmark 방식', table: 'Hallmark 방식 + 21st의 고르기·계산', search: '상자는 Astryx 모양, 자동완성 목록은 Hallmark 방식', tooltip: 'Astryx', menu: 'Astryx', date: 'Astryx', alert: 'Astryx, 색은 파란 계열'};
   if (mix) return (
     <main className="page parts">
       <header className="mhd"><h1>확정한 부품</h1><p className="lead">고르신 대로 섞은 결과예요.</p></header>
-      <div className="pgrid mixg">{PARTS.map(([k, name, h, t]) => [
+      <div className="cmpg mixg">{PARTS.map(([k, name, h, t]) => [
         <h2 key={k + 'n'}>{name}<small>{NOTE[k]}</small></h2>,
         <div className="pc" key={k}>{AST.includes(k) ? <Suspense fallback={null}><A part={k} data={data} /></Suspense> : (t || h)}</div>])}</div>
     </main>);
   return (
     <main className="page parts">
       <header className="mhd"><h1>부품 비교판</h1><p className="lead">같은 부품을 세 가지 방식으로 만들어 나란히 놓았어요.</p></header>
-      <div className="pgrid">
+      <div className="cmpg">
         <div className="ph" /><div className="ph">Hallmark 방식으로 쓴 것</div><div className="ph">Astryx (우리 테마)</div><div className="ph">21st에서 옮긴 것</div>
         {PARTS.filter(p => !only || p[0] === only).map(([k, name, h, t]) => [
           <h2 key={k + 'n'}>{name}</h2>,

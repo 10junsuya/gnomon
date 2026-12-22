@@ -11,6 +11,7 @@ import {Tooltip} from '@astryxdesign/core/Tooltip';
 import {DropdownMenu} from '@astryxdesign/core/DropdownMenu';
 import {Banner} from '@astryxdesign/core/Banner';
 import {DateInput} from '@astryxdesign/core/DateInput';
+import {Drawer, DrawerHeader} from '@astryxdesign/core/Drawer';
 import {HStack} from '@astryxdesign/core/Layout';
 import {nomonTheme} from './astryxTheme';
 
@@ -33,6 +34,8 @@ function ASearch({items}) {
 function ATabs({items}) { const [t, setT] = useState(items[0]); return <TabList value={t} onChange={setT}>{items.map(n => <Tab key={n} value={n} label={n} />)}</TabList>; }
 function ADate({today}) { const [d, setD] = useState(today); return <DateInput label="자료 날짜" value={d} onChange={setD} max={today} presentation="popover" format={v => v.replaceAll('-', '. ') + '.'} />; }
 
+function APanel({children}) { const [on, set] = useState(false); return <><Button label="숫자 옆 칸 열기" variant="secondary" onClick={() => set(true)} /><Drawer isOpen={on} onOpenChange={set} hasScrim={false} width={440} label="본업 이익률"><DrawerHeader title="본업 이익률" onOpenChange={set} /><div className="npin">{children}</div></Drawer></>; }
+
 export default function PartsAstryx({part, data}) {
   return <Wrap>{{
     button: <HStack gap={2}><Button label="폴더 설정" variant="secondary" /><Button label="자료 담기" variant="primary" /><Button label="달력 열기" variant="secondary" size="sm" /></HStack>,
@@ -43,5 +46,6 @@ export default function PartsAstryx({part, data}) {
     menu: <DropdownMenu button={{label: '내려받기', variant: 'secondary'}} items={[{label: '표를 CSV로', value: 'csv'}, {label: '표를 엑셀로', value: 'xlsx'}, {label: '출처 목록', value: 'src'}]} />,
     date: <ADate today={data.today} />,
     alert: <Banner status="info" title="실적 숫자를 2026-12-05에 받았어요" description="그 뒤에 나온 공시는 아직 반영되지 않았어요." />,
+    panel: <APanel>{data.panel}</APanel>,
   }[part]}</Wrap>;
 }

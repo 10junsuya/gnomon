@@ -1,10 +1,10 @@
 // 앱 자료(aleph.html 에 이미 합쳐진 회사 · 제품 · 실적 · 그림)를 새 화면용으로 회사마다 파일 하나씩 나눠요.
 // 쓰는 법: node next/tools/export_co.mjs   (먼저 scripts/build_aleph.py 를 돌려 두기)
-import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm'; import {fileURLToPath} from 'node:url';
+import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm'; import {fileURLToPath} from 'node:url'; import {COLS, METRIC, now, show} from '../src/metrics.js';
 const here = path.dirname(fileURLToPath(import.meta.url)), root = path.join(here, '..', '..');
 const html = fs.readFileSync(path.join(root, 'aleph.html'), 'utf8');
 const json = id => JSON.parse(new RegExp(`<script type="application/json" id="${id}">([\\s\\S]*?)</script>`).exec(html)[1]);
-const D = json('d-co'), Q = json('d-q'), NAMES = json('d-names');
+const D = json('d-co'), Q = json('d-q'), NAMES = json('d-names'), F = json('d-f');
 const a = html.indexOf('const ART = '), b = html.indexOf('const D = JSON.parse', a);
 const ctx = vm.createContext({}); vm.runInContext(html.slice(a, b).replace('const ART', 'var ART'), ctx, {timeout: 20000});
 const X3 = JSON.parse(fs.readFileSync(path.join(here, 'art3d.json'), 'utf8'));   // 실제 모양과 비율로 다시 그린 입체 도면
@@ -17,6 +17,16 @@ for (const [t, p] of Object.entries(PAGES)) { if (!D.co[t]) throw new Error('없
 for (const [t, u] of [['GOOG', 'GOOGL']]) if (!D.products[t]) { D.products[t] = D.products[u]; D.px[t] = D.px[u]; D.chain[t] = D.chain[u]; D.co[t].chain ||= D.co[u].chain; }   // 같은 회사의 다른 주식
 const INTRO = JSON.parse(fs.readFileSync(path.join(here, 'intro.json'), 'utf8'));   // 회사 소개 글 (tools/intro.py)
 for (const t of Object.keys(INTRO)) if (!D.co[t]) throw new Error('없는 회사 ' + t);
+const INVEST = JSON.parse(fs.readFileSync(path.join(here, 'invest.json'), 'utf8'));   // 회사마다 따로 짠 개요 (tools/invest.py)
+/* SK하이닉스는 미국 상장 기호(SKHY)로 실려 있어서 한국 공시 숫자를 이어 붙여요 */
+{ const K = JSON.parse(fs.readFileSync(path.join(root, 'data', 'kr', 'detail-00.json'), 'utf8')), k = K.co['000660'], ix = c => K.cols.indexOf(c) + 1;
+  if (k && !Q.co.SKHY) { Q.co.SKHY = {cur: 'KRW', src: 'DART', fs: k.fs, q: k.q.map(r => [r[0], r[ix('rev')], r[ix('op')], r[ix('ni')], 0])}; F.co.SKHY = k.q.map(r => [r[0], ...F.cols.map(c => (ix(c) ? r[ix(c)] : null))]); } }
+const at = COLS.map(c => F.cols.indexOf(c) + 1);
+/* 분기마다 [분기, 매출, 영업이익, 순이익, ...COLS]. 실적과 재무 숫자를 한 줄로 */
+const ROWS = Object.fromEntries(Object.keys(D.co).map(t => {
+  const f = new Map((F.co[t] || []).map(r => [r[0], r]));
+  return [t, (Q.co[t]?.q || []).map(r => [r[0], r[1], r[2], r[3], ...at.map(i => f.get(r[0])?.[i] ?? null)])];
+}));
 let used3 = 0, dropped = 0, more = 0;
 const name = t => D.co[t]?.ko || NAMES[t] || Q.co[t]?.name || t;
 const ticks = Object.keys(D.co).filter(t => D.co[t].cat !== '다른 ETF');
@@ -27,15 +37,28 @@ const last = t => { const q = Q.co[t]?.q; return q?.length ? q[q.length - 1][1] 
 const BYNAME = new Map(ticks.map(t => [name(t), t]));
 const link = r0 => { const r = [r0[0], isCo(r0[1]) ? r0[1] : BYNAME.get(r0[0]) || '', r0[2]]; return linkOf(r); };
 const linkOf = r => [r[0], isCo(r[1]) ? r[1] : '', r[2] || '', isKr(r[1]) ? 1 : 0];
-function suggest(t) {   // 비교할 회사: 같은 분야 → 거래 상대 → 관련 회사
-  const co = D.co[t], C = D.chain[t], out = [], seen = new Set([t]);
-  const add = (u, why) => { if (isCo(u) && !seen.has(u) && out.length < 3) { seen.add(u); out.push([name(u), u, why, isKr(u) ? 1 : 0]); } };
-  const same = ticks.filter(u => u !== t && D.co[u].cat === co.cat).sort((x, y) => last(y) - last(x));
-  if (same[0]) add(same[0], `같은 분야 (${co.cat})`);
-  if (C) for (const r of [...(C.up || []), ...(C.down || [])]) if (out.length < 2) add(r[1], r[2] ? `거래 상대 (${r[2]})` : '거래 상대');
-  for (const r of co.rel || []) add(r, '관련 회사');
+/* 거래는 양쪽에서 보여야 해요: A 가 B 에 판다고 적었는데 B 쪽에 A 가 없으면 이어 붙여요. 사고파는 말이 분명한 줄만 */
+const BACK = {up: {}, down: {}}, NOTRADE = /지분|주주|배당|자회사|계열|인수|합병|합작|소송|대출|보증|투자|분사|매각|판 곳|부문|거느|운영|경쟁|겨루|표준|과제|공동|함께|협력|제휴|연동|고객|매입처|연결|주고받|파트너|연합|시험|교육|손가락|등록|기능 제공|관계|자동으로|이름이 없/;
+const BUY = /사 오는|원료|자재|부품|만드는 곳/, SELL = /파는 곳|고객|발주처|사 가는/;
+for (const t of ticks) { const C = D.chain[t]; if (!C) continue; const lab = C.lab?.length === 2 ? C.lab : ['사 오는 곳', '파는 곳'];
+  for (const [side, other, ok] of [['down', 'up', SELL.test(lab[1])], ['up', 'down', BUY.test(lab[0])]]) if (ok) for (const r of (C[side] || []).map(link)) if (r[1] && r[1] !== t && r[2] && r[2].length <= 45 && !NOTRADE.test(r[2])) {
+    const U = D.chain[r[1]] || {}, ul = U.lab?.length === 2 ? U.lab : ['사 오는 곳', '파는 곳']; if (!(other === 'up' ? BUY : SELL).test(ul[other === 'up' ? 0 : 1])) continue;
+    if ([...(U.up || []), ...(U.down || [])].some(x => link(x)[1] === t)) continue; const L = BACK[other][r[1]] ||= []; if (!L.some(x => x[1] === t)) L.push([name(t), t, r[2], isKr(t) ? 1 : 0]); } }
+/* 겨루는 회사: 소개 글에 적은 곳 → 나를 상대로 적은 곳 → 같은 분야에서 크기가 가까운 곳. 거래 상대는 넣지 않아요 */
+const rivals = t => (INTRO[t]?.sec || []).flatMap(s => s.riv.map(link)).filter(r => r[1]);
+const FOE = {}; for (const t of ticks) for (const r of rivals(t)) (FOE[r[1]] ||= []).push([name(t), t, r[2], isKr(t) ? 1 : 0]);
+function suggest(t) {
+  const co = D.co[t], out = [], seen = new Set([t]);
+  const add = (u, why) => { if (isCo(u) && !seen.has(u) && out.length < 4) { seen.add(u); out.push([name(u), u, why, isKr(u) ? 1 : 0]); } };
+  for (const r of rivals(t)) add(r[1], r[2]);
+  for (const r of FOE[t] || []) add(r[1], r[2] || '같은 자리에서 겨뤄요');
+  if (out.length < 3 && last(t) > 0 && !['금융', '지주회사'].includes(co.cat)) { const usd = u => last(u) / (Q.co[u]?.cur === 'KRW' ? 1400 : 1), me = usd(t) || 1, trade = new Set([...(D.chain[t]?.up || []), ...(D.chain[t]?.down || [])].map(r => r[1]));
+    ticks.filter(u => u !== t && D.co[u].cat === co.cat && last(u) > 0 && !trade.has(u)).sort((x, y) => Math.abs(Math.log(usd(x) / me)) - Math.abs(Math.log(usd(y) / me))).slice(0, 3 - out.length).forEach(u => add(u, `같은 분야 (${co.cat})`)); }
   return out;
 }
+/* 옆 칸 경쟁사 표: 숫자마다 [이름, 기호, 지금, 1년 전, 분기, 한 줄] */
+const versus = t => Object.fromEntries(Object.keys(METRIC).map(k => [k, suggest(t).map(([n, u, why]) => { const x = ROWS[u]?.length ? now(ROWS[u], k) : null; return x && [n, u, show(k, x.v, Q.co[u].cur), x.was == null ? '' : show(k, x.was, Q.co[u].cur), x.q, why]; }).filter(Boolean)]).filter(x => x[1].length));
+const WEAK = /last10k|fourweekmba|lapaas|kucoin|finanznachrichten|letsdatascience/;   // 원문이 아닌 곳은 출처로 보여 주지 않아요
 const dir = path.join(here, '..', 'public', 'co'); fs.rmSync(dir, {recursive: true, force: true}); fs.mkdirSync(dir, {recursive: true});
 const put = (f, k, v) => fs.writeFileSync(path.join(dir, f), `(window.NOMON=window.NOMON||{})[${JSON.stringify(k)}]=${JSON.stringify(v)};\n`);
 for (const t of ticks) {
@@ -51,11 +74,12 @@ for (const t of ticks) {
   put(t + '.js', t, {t, n: name(t), kr: isKr(t) ? 1 : 0, cat: co.cat, tag: co.tag || '', one: INTRO[t]?.one || co.one || '', intro: INTRO[t] ? {sum: INTRO[t].sum, sec: INTRO[t].sec.map(s => ({h: s.h, k: s.k, rows: s.rows, time: s.time, riv: s.riv.map(link), mix: s.mix, out: s.out, note: s.note, ...(s.rows.length + s.time.length + s.riv.length ? {} : {p: s.p})}))} : null, mkt: co.mkt || '', priv: co.form === '비상장' ? 1 : 0, stated: co.stated || [],
     does: (co.does || []).map(x => { const i = x.indexOf(': '); return i > 0 && i <= 30 ? [x.slice(0, i), x.slice(i + 2)] : [x, '']; }),
     money: co.money || '', chain: (co.chain || '').trim(), role: C?.role || '', lab: C?.lab?.length === 2 ? C.lab : ['사 오는 곳', '파는 곳'],
-    up: (C?.up || []).map(link), down: (C?.down || []).map(link), rel: (co.rel || []).filter(isCo).map(r => [name(r), r, '', isKr(r) ? 1 : 0]), peers: suggest(t),
-    asof: MORE[t]?.asof || P?.asof || '', src: [...(INTRO[t]?.src || []), ...(MORE[t]?.src || []), ...(P?.src || [])].filter(s => /^https:\/\//.test(s[1] || '')), gen: P?.gen || null, cats, art,
-    q: Q.co[t] || null, news: (D.news[t] || []).slice(0, 8)});
+    up: [...(C?.up || []).map(link), ...(BACK.up[t] || [])], down: [...(C?.down || []).map(link), ...(BACK.down[t] || [])], rel: (co.rel || []).filter(isCo).map(r => [name(r), r, '', isKr(r) ? 1 : 0]), peers: suggest(t),
+    asof: MORE[t]?.asof || P?.asof || '', src: [...(INTRO[t]?.src || []), ...(MORE[t]?.src || []), ...(P?.src || [])].filter(s => /^https:\/\//.test(s[1] || '') && !WEAK.test(s[1])).filter((s, i, a) => a.findIndex(x => x[1] === s[1]) === i), gen: P?.gen || null, cats, art,
+    q: Q.co[t] || null, f: (F.co[t] || []).length ? ROWS[t] : null, vs: versus(t), inv: INVEST[t] || null, news: (D.news[t] || []).slice(0, 8)});
 }
 fs.writeFileSync(path.join(here, '..', 'src', 'coindex.json'), JSON.stringify(ticks.map(t => [t, name(t), D.co[t].cat, isKr(t) ? 1 : 0, D.co[t].tag || ''])));
 for (const [t, m] of Object.entries(X3.map)) for (const n of Object.keys(m)) if (!D.products[t]?.cats.some(c => c.items.some(i => i.name === n))) throw new Error(`${t} ${n}: 없는 제품 이름`);
 for (const [t, m] of Object.entries(MORE)) for (const n of Object.keys(m.items || {})) if (!D.products[t]?.cats.some(c => c.items.some(i => i.name === n))) throw new Error(`${t} ${n}: 없는 제품 이름`);
-console.log(`회사 ${ticks.length}곳, 보강 ${more}개, 입체 도면 ${used3}개, 뺀 아이콘 ${dropped}개`);
+if (process.env.BACK) for (const k of ['up', 'down']) for (const [t, l] of Object.entries(BACK[k])) for (const r of l) console.log(k, name(t), '<-', r[0], '|', r[2]);
+console.log(`이어 붙인 거래 ${Object.values(BACK).flatMap(o => Object.values(o)).flat().length}개, 회사 ${ticks.length}곳, 보강 ${more}개, 입체 도면 ${used3}개, 뺀 아이콘 ${dropped}개`);

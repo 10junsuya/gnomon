@@ -163,12 +163,34 @@ def quarter_periods(facts, names, drop_negative=False, cur=None):
         n, gs, ge = max(gaps)
         if not 70 <= n.days <= 125 or any(abs((ge - x).days) <= 10 for x in ends):
             continue
-        val = total - sum(direct[k] for k in inside)
+        part = sum(direct[k] for k in inside)
+        total = right_unit(total, part)
+        if total is None:
+            continue
+        val = total - part
         if drop_negative and val < 0:
             continue
         out[(gs, ge)] = (val, 1)
         ends.add(ge)
     return out, cur
+
+
+def right_unit(total, part):
+    """연간 숫자가 천 · 백만 단위로 잘못 적힌 공시를 바로잡아요 (아리스타, 페덱스, 블랙스카이, 에너지퓨얼스).
+
+    세 분기 합(part)의 백 분의 일도 안 되는데 천이나 백만을 곱하면 크기가 맞으면 그렇게 봐요.
+    천 단위로 딱 떨어지는 값은 본문에 어림해 적은 숫자라 쓰지 않아요 (루브릭).
+    """
+    if not total or abs(part) < 1e7 or abs(total) > abs(part) * 0.01:
+        return total
+    for k in (1e6, 1e3):
+        if abs(total * k) <= abs(part) * 5:
+            if abs(total) % 1000 == 0:
+                return None if total * part > 0 and abs(part) * 0.9 < abs(total * k) < abs(part) * 1.8 else total
+            v = total * k
+            # 손실인데 부호 없이 적은 곳: 크기가 세 분기 합과 비슷하고 부호만 반대면 뒤집어요
+            return -v if v > 0 > part and v < abs(part) * 1.8 and v > abs(part) * 0.9 else v
+    return total
 
 
 def next_label(lab):
