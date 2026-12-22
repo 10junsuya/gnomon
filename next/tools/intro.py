@@ -34,7 +34,7 @@ for t, d in O.items():
     if not 100 <= len(d['lead']) <= 320: e.append(f"첫 문단 {len(d['lead'])}자 (100~320)")
     if not 30 <= len(d['sum']) <= 75: e.append(f"요약(*) {len(d['sum'])}자 (30~75)")
     if len(d['sec']) < 5: e.append(f"소제목 {len(d['sec'])}개 (5개 이상)")
-    if not any(s['mix'] for s in d['sec']): e.append('매출 나눔 막대 없음')
+    if not any(s['mix'] for s in d['sec']) and t not in ('NXE',): e.append('매출 나눔 막대 없음')   # 아직 매출이 없는 회사
     m = next((s for s in d['sec'] if s['mix']), None)
     if m and not m['out']: e.append('돈이 나가는 곳($) 없음')
     for s in d['sec']:
