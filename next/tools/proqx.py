@@ -191,7 +191,7 @@ def r_han(p, x):
     l = next(l for l in x if re.search(r'10% ?이상.*주요 고객[은이]', l)); 
     if re.search(r'주요 고객은 없', l): return 0, None, ['매출 10%를 넘는 고객', ['없음'], 0]
     n = re.search(r'(\d)개', l)[1]; a = re.search(r'매출액은 ?(?:총 ?)?([\d ,]+)백만', l)[1]; return num(a.replace(' ', '')) * .01, None, ['매출 10%를 넘는 고객', [f'{n}곳', a + '백만원'], 1]
-big(h, '매출 10% 넘는 고객 비중', r_han, '매출의 10%를 넘게 차지한 고객을 모두 더한 몫이에요. 몇 곳인지는 아래 원문에 있어요. 회사는 이름을 적지 않았어요.')
+big(h, '10% 넘는 고객 비중', r_han, '매출의 10%를 넘게 차지한 고객을 모두 더한 몫이에요. 몇 곳인지는 아래 원문에 있어요. 회사는 이름을 적지 않았어요.')
 def r_alt(p, x):
     i = next((i for i, l in enumerate(x) if re.search(r'연결실체 ?수익의 10% ?이상|^\| 주요거래처 A', l)), None)
     if i is None: return None
