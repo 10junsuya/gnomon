@@ -48,16 +48,24 @@ def group(c,p1=.55,mx=60):
             if q>=p1 and j!=c: G[j]+=1
     need=max(2,.3*len(H)); return {c}|set(H)|{j for j,m in G.items() if m>=need}
 
+FIN=re.compile('금융|카드|캐피탈|증권|은행|신한지주|인베스트|벤처|창투|리츠|스팩|저축|신탁|자산운용')
+HAND={'000150','000880','034730','003550','001040','078930','028260'}   # 이름에 지주가 없지만 자회사를 거느리는 것이 본업인 곳: 두산 한화 SK LG CJ GS 삼성물산
+HOLD={c for c in C if (c in HAND or re.search('홀딩스|지주$',C[c][0]) or C[c][2]=='지주·투자' and c in HAND) and not FIN.search(C[c][0])}
 def main():
     out={}; n=collections.Counter()
     for c in C:
+        if c in HOLD:   # 지주회사는 지주회사끼리, 매출이 가까운 순서
+            p=sorted((i for i in HOLD if i!=c and not kin(c,i) and gap(c,i)<1.2),key=lambda i:gap(c,i))[:4]; out[c]=[[],p,sorted(HOLD),'지주회사']; n['지주회사']+=1; continue
         p=[i for i in pick(c,.5,.3,.5,14) if not kin(c,i)][:4]; more=[]
         if len(p)<3 and RV[c]:   # 업종이 같은 곳 가운데 매출이 가까운 순서
             more=sorted((i for i in C if i!=c and i not in p and C[i][2]==C[c][2] and not kin(c,i) and gap(c,i)<1),key=lambda i:gap(c,i))[:4-len(p)]
-        g=group(c,.65)&set(C); g=sorted(g) if len(g)>=10 else 0; out[c]=[p,more,g]; n[f'추천 {len(p)}+{len(more)}']+=1; n['무리 따로' if g else '업종 분류대로']+=1
+        g=group(c,.65)&set(C); g=sorted(g) if len(g)>=10 else 0
+        if not p and not more:   # 매출이 많이 다르더라도 업종이 같은 곳. 그래도 없으면 비워 두고 화면에 없다고 적어요
+            more=sorted((i for i in C if i!=c and C[i][2]==C[c][2] and C[c][2] not in ('기타','기타 제조') and not kin(c,i) and RV[i]),key=lambda i:gap(c,i))[:3]; n['매출이 달라도 같은 업종' if more else '비슷한 상장사 없음']+=1
+        out[c]=[p,more,g,'']; n[f'추천 {len(p)}+{len(more)}']+=1; n['무리 따로' if g else '업종 분류대로']+=1
     U=[]; ix={}
     for c,v in out.items():
         if v[2]: k=' '.join(v[2]); v[2]=ix.setdefault(k,len(ix)+1)
-    t='window.PROPEER='+json.dumps({'g':[k for k in ix],'co':{c:[' '.join(v[0]),' '.join(v[1]),v[2]] for c,v in out.items()}},ensure_ascii=False,separators=(',',':'))+';\n'
+    t='window.PROPEER='+json.dumps({'g':[k for k in ix],'co':{c:[' '.join(v[0]),' '.join(v[1]),v[2]]+([v[3]] if v[3] else []) for c,v in out.items()}},ensure_ascii=False,separators=(',',':'))+';\n'
     open('/tmp/wtpro/next/public/propeer.js','w').write(t); print(dict(n),'무리',len(ix),'크기',len(t))
 if __name__=='__main__': main()
