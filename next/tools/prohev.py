@@ -34,6 +34,7 @@ def chg(rs):
     for r in rs:
         if len(r) < 3: continue
         f, a, b = re.sub(r'^[\d\-.\s가-하]{0,3}[.)]\s*', '', r[0]).strip(' -'), r[-2].strip(), r[-1].strip()
+        a, b, f = [re.sub(r'^[①-⑳]\s*', '', z) for z in (a, b, f)]
         if a == b or max(len(a), len(b)) > 70 or re.search('기타 투자|관련공시|참석|사유', f): continue
         out.append([f[:40], a, b])
     return out[:6]
@@ -103,8 +104,9 @@ def company(code, cur):
         if no in FIXV: i['amt'] = FIXV[no]
         if '정정' in title[:12] or '첨부' in title[:8]:
             c = [j for j in it if j['ty'] == ty and base(j['title']) == base(title) and any(near(z, y) for y in o for z in [j['d'], j.get('old') or '', *[h[0] for h in j.get('fix', [])]])]
+            if ty == 'con': c = [j for j in c if sq(j.get('nm', '')) == sq(i.get('nm', '')) or j.get('end') == i.get('end') or re.search('계약명|체결계약', str(fix))]   # 이름이 다르면 이름을 고쳤다고 적힌 때만 같은 계약
             ex = lambda j: 20 if j['d'] in o else 10 if any(h[0] in o for h in j.get('fix', [])) else 0
-            sc = lambda j: ex(j) + (j.get('nm') == i.get('nm')) * 4 + (j.get('t') == i.get('t')) * 2 + (j.get('end') == i.get('end')) + (j.get('amt') == i.get('amt')) + (j.get('who') == i.get('who')) + (j.get('sub') == i.get('sub')) * 2
+            sc = lambda j: ex(j) + (bool(i.get('nm')) and j.get('nm') == i.get('nm')) * 30 + (j.get('t') == i.get('t')) * 2 + (j.get('end') == i.get('end')) * 3 + (j.get('amt') == i.get('amt')) * 3 + (j.get('who') == i.get('who')) + (j.get('sub') == i.get('sub')) * 2
             if c:
                 j = max(c, key=sc); keep = dict(d=j['d'], no0=j.get('no0', j['no']), fix=j.get('fix', []) + [[dt, no, chg(fix)]], old=j.get('old', ''), a0=j.get('a0', j.get('amt')), e0=j.get('e0', j.get('end'))); it.remove(j); i = {**j, **i, **keep}
             else: i['old'] = (min(o) if o else '') or 1; i['fix'] = [[dt, no, chg(fix)]]

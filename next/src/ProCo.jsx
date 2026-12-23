@@ -159,6 +159,6 @@ const spotId = JSON.stringify([t, tab, {num: [k, over, mode, all], prod: sel, ev
           </div> : (hasEv(t) ? <EvShort t={t} open={openEv} /> : <p className="tnone">시안에는 여섯 곳만 넣었어요.</p>)}
         </aside>
       </div>
-      <footer className="tfoot"><span>백스페이스로 뒤로</span><span>화살표로 칸 이동</span><span>숫자를 누르면 셈법과 원문</span><span>＋ 로 다른 회사 겹치기</span><span className="r">금융감독원 전자공시, {P.asof.slice(0, 10)} 기준</span></footer>
+      <footer className="tfoot"><span>백스페이스로 뒤로</span><span>화살표로 칸 이동</span><span>숫자를 누르면 셈법과 원문</span><span>＋ 로 다른 회사 겹치기</span><span className="r">금융감독원 전자공시, {tab === 'ev' ? '2026-12-23' : P.asof.slice(0, 10)} 기준</span></footer>
     </div>);
 }
