@@ -7,6 +7,7 @@ import {TwinLeft, TwinMid, TwinSide, firstTwin} from './ProTwin';
 import {ChainLeft, ChainMid, ChainSide, firstChain, chainFirst, chainAll, chainId} from './ProChain';
 import {ChTop, ChDiff, ChDiffSide, ChNums, ChMore, Them, chainOf, isNew} from './ProChx';
 import {EvLeft, EvMid, EvSide, EvShort, EvNear, EvProd, EvOn, EvHidden, evMarks, hasEv, firstEv} from './ProEv';
+import {evStep, evSheet, evFind} from './ProEvh';
 import {cos, TRIAL, GenLeft, GenMid, GenSide, GenSupply, hasSup, ChainGen, ChainGenLeft, ChainGenSide, chainRows, chainSel, Peers} from './ProCos';
 import {SEG} from './proseg';
 import qx from './proqx.json';
@@ -94,7 +95,7 @@ export default function ProCo() {
   if (!P) return <div className="term"><p className="tnone">숫자를 불러오는 중이에요</p></div>;
   const mine = t === '009150', G = cos(t) && {...cos(t), chain: chainOf(t)}, full = mine || G; const c = P.co[t], Q = P.Q.slice(0, P.Q.indexOf('2026Q3') + 1), show = Q.slice(-12), m = item(t, k) || BY.rev, cell = D[q] || {}, prev = Q[Q.indexOf(q) - 1], ago = `${+q.slice(0, 4) - 1}${q.slice(4)}`;
   const move = a => { setTab(a); if (a === 'vs' && sel.i) setTw(v => { const p = sel.i === 2 ? 'cam' : 'sub'; return v.p === p ? v : {...firstTwin, p}; }); setSide(a === 'prod' && !sel.k ? 'sup' : 'src'); };
-  const openEv = no => { setEv(v => ({...v, k: 'all', noise: false, id: no})); setTab('ev'); setSide('src'); }, openCon = no => { setEv(v => ({...v, k: 'con', noise: false, id: no})); setTab('ev'); setSide('src'); };
+  const openEv = no => { setEv({...firstEv, y: evFind(t, no)?.d.slice(0, 4) || '2026', id: no}); setTab('ev'); setSide('src'); }, openCon = no => { setEv({...firstEv, k: 'con', id: no}); setTab('ev'); setSide('src'); };
   /* 지금 자리 */
   const TN = {sum: '개요', prod: G?.kind === '은행' ? '하는 일' : '제품', num: '숫자', chain: G?.chain?.name || '거래 상대', ev: '공시', vs: '비교'};
 const spotId = JSON.stringify([t, tab, {num: [k, over, mode, all], prod: sel, ev, vs: [tw, by, sel.i], chain: [cn, cg, cx], sum: sm}[tab], side]), peek = pk?.at === spotId ? pk.c : '';   // 다른 것을 고르면 저절로 닫힌다
@@ -112,6 +113,7 @@ const spotId = JSON.stringify([t, tab, {num: [k, over, mode, all], prod: sel, ev
   const RW = rowsOf(t), seen = x => !G?.hide?.includes(x.k) && show.some(z => D[z]?.[x.k] != null), LIST = RW.filter(r => !Array.isArray(r) && seen(r)), RS = RW.filter((r, i) => { if (!Array.isArray(r)) return seen(r); for (let j = i + 1; j < RW.length && !Array.isArray(RW[j]); j++) if (seen(RW[j])) return true; return false; });
   const val = (r, mm) => { const v = r?.[mm.k]; if (mode === 'won' || mm.u || v == null) return [v, mm.u]; if (mm.g && (mm.bs || G?.kind === '은행')) return [null, 'pct']; const b = mm.bs ? r.assets : r.rev; return [b > 0 ? v / b * 100 : null, 'pct']; };
   const key = e => {
+    if (tab === 'ev') { const n = {ArrowDown: 1, ArrowUp: -1}[e.key]; if (n && ev.v !== 'year' && !ev.noise && hasEv(t)) { e.preventDefault(); const id = evStep(t, ev, n); setEv(v => ({...v, id})); setTimeout(() => document.querySelector('.eh tr.on')?.scrollIntoView({block: 'nearest'}), 0); } return; }
     const i = LIST.findIndex(x => x.k === k), j = show.indexOf(q), mv = {ArrowDown: () => setK(LIST[Math.min(i + 1, LIST.length - 1)].k), ArrowUp: () => setK(LIST[Math.max(i - 1, 0)].k), ArrowLeft: () => setQ(show[Math.max(j - 1, 0)]), ArrowRight: () => setQ(show[Math.min(j + 1, show.length - 1)])}[e.key];
     if (mv) { e.preventDefault(); mv(); }
   };
@@ -119,7 +121,7 @@ const spotId = JSON.stringify([t, tab, {num: [k, over, mode, all], prod: sel, ev
   const parts = m.of || [k], calc = i => (cell.calc >> P.cols.indexOf(i)) & 1;
   const toNum = x => { setK(x); setQ('2026Q3'); setTab('num'); setSide('src'); }, L = D['2026Q3'], Y = D['2025Q3'];
   const kpi = C && G ? [{k: 'op', t: '영업이익, 3분기', now: `${jo(L.op)} 원`, was: `1년 전 ${jo(Y.op)} 원`, go: () => toNum('op')}, ...Object.entries(C.inv?.m || {}).slice(0, 4).map(([x, v]) => ({k: x, t: v.t.replace(/ \(.*\)$/, ''), now: v.now, was: v.was ? `${v.wq} ${v.was}` : v.nq}))] : C ? [{k: 'opm', t: '영업이익률, 3분기', now: `${fmt(L.opm, 'pct')}%`, was: `1년 전 ${fmt(Y.opm, 'pct')}%`, go: () => toNum('opm')}, ...['mlasp', 'pkgm', 'adv'].filter(x => C.inv?.m[x]).map(x => { const v = C.inv.m[x]; return {k: x, t: v.t, now: v.now, was: `${v.wq} ${v.was}`}; }), {k: 'capex', t: '설비투자, 3분기', now: `${fmt(L.capex)}억 원`, was: `1년 전 ${fmt(Y.capex)}억 원`, go: () => toNum('capex')}] : [];
-  const csv = () => { const s = '\ufeff' + [['항목', ...Q.map(ql)], ...LIST.map(x => [(x.g ? x.g + ' ' : '') + x.t, ...Q.map(y => D[y]?.[x.k] ?? '')])].map(r => r.map(v => `"${v}"`).join(',')).join('\n'); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([s], {type: 'text/csv'})); a.download = `노몬-${c[0]}.csv`; a.click(); };
+  const csv = () => { const s = '\ufeff' + (tab === 'ev' && hasEv(t) ? evSheet(t, ev) : [['항목', ...Q.map(ql)], ...LIST.map(x => [(x.g ? x.g + ' ' : '') + x.t, ...Q.map(y => D[y]?.[x.k] ?? '')])]).map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n'); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([s], {type: 'text/csv'})); a.download = `노몬-${c[0]}${tab === 'ev' ? '-공시' : ''}.csv`; a.click(); };
   return (
     <div className="term">
       <header className="tbar">
