@@ -1,12 +1,12 @@
 // Pro 차트: 아래 표의 분기 칸과 세로줄을 맞춘다. 위 칸은 고른 항목, 아래 칸은 그 숫자를 움직인 값. 축은 칸마다 하나
 import {useState, useRef, useLayoutEffect} from 'react';
 
-const H = 172, T = 8, MH = 112, SY = 134, SH = 34, U = {pct: '%', day: '일'};
+const H = 184, T = 20, MH = 112, SY = 146, SH = 34, U = {pct: '%', day: '일'};
 const ticks = (lo, hi, n) => { const raw = (hi - lo || Math.abs(hi) || 1) / n, p = 10 ** Math.floor(Math.log10(raw)), s = [1, 2, 2.5, 5, 10].map(v => v * p).find(v => v >= raw), a = []; for (let v = Math.floor(lo / s + 1e-9) * s; v < hi + s * 0.999; v += s) a.push(+v.toFixed(8)); return a; };
 const short = (v, u) => (u ? `${+v.toFixed(1)}${U[u]}` : v.toLocaleString('ko-KR'));
 const ql = q => `${q.slice(0, 4)}년 ${q.slice(5)}분기`;
 
-export default function ProChart({Q, sets, m, sub, at, onAt, fmt, tableRef}) {
+export default function ProChart({Q, sets, m, sub, at, onAt, fmt, tableRef, marks = {}}) {
   const [all, setAll] = useState(false), [hov, setHov] = useState(null), [g, setG] = useState(null), box = useRef(null);
   useLayoutEffect(() => {
     const read = () => { const o = box.current?.getBoundingClientRect(), th = [...(tableRef.current?.querySelectorAll('thead th') || [])].slice(1); if (o && th.length) setG({w: o.width, c: th.map(e => { const r = e.getBoundingClientRect(); return [r.left - o.left, r.width]; })}); };
@@ -41,7 +41,8 @@ export default function ProChart({Q, sets, m, sub, at, onAt, fmt, tableRef}) {
         <line x1="0" x2={R} y1={SY - 7.5} y2={SY - 7.5} className="cut" />
         <text x="16" y={SY + 12} className="sn">{one ? sub.t : `${sets[0].n} ${sub.t}`}</text><text x="16" y={SY + 28} className="sv">{fmt(d0[cur]?.[sub.k] ?? null, sub.u)}{d0[cur]?.[sub.k] != null && (U[sub.u] || '억 원')}</text>
         {sv.map((z, i) => z != null && rect(i, SYv(z), SYv(0), z < 0 ? 'sb neg' : 'sb'))}
-        {all && qs.map((q, i) => (i === 0 || q.endsWith('1')) && <text key={q} x={X(i) - cw / 2 + 5} y={T + 9} className="yt">{q.slice(0, 4)}</text>)}
+        {all && qs.map((q, i) => (i === 0 || q.endsWith('1')) && <text key={q} x={X(i) - cw / 2 + 5} y={T + 4} className="yt">{q.slice(0, 4)}</text>)}
+        {qs.map((q, i) => marks[q] && <text key={q} x={X(i)} y="13" className={'mk' + (i === ci ? ' on' : '')}>공시 {marks[q]}</text>)}
         {qs.map((q, i) => <rect key={q} x={X(i) - cw / 2} width={cw} y="0" height={H} fill="transparent" onMouseEnter={() => setHov(q)} onClick={() => onAt(q)} />)}
       </svg>);
   }
