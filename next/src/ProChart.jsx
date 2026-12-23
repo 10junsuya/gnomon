@@ -6,8 +6,8 @@ const ticks = (lo, hi, n) => { const raw = (hi - lo || Math.abs(hi) || 1) / n, p
 const short = (v, u) => (u ? `${+v.toFixed(u === 'pct2' ? 2 : 1)}${U[u]}` : v.toLocaleString('ko-KR'));
 const ql = q => `${q.slice(0, 4)}년 ${q.slice(5)}분기`;
 
-export default function ProChart({Q, sets, m, sub, at, onAt, fmt, tableRef, marks = {}}) {
-  const [all, setAll] = useState(false), [hov, setHov] = useState(null), [g, setG] = useState(null), box = useRef(null);
+export default function ProChart({Q, sets, m, sub, at, onAt, fmt, tableRef, marks = {}, all, setAll}) {
+  const [hov, setHov] = useState(null), [g, setG] = useState(null), box = useRef(null);
   useLayoutEffect(() => {
     const read = () => { const o = box.current?.getBoundingClientRect(), th = [...(tableRef.current?.querySelectorAll('thead th') || [])].slice(1); if (o && th.length) setG({w: o.width, c: th.map(e => { const r = e.getBoundingClientRect(); return [r.left - o.left, r.width]; })}); };
     read(); const ro = new ResizeObserver(read); ro.observe(box.current); document.fonts?.ready.then(read); return () => ro.disconnect();

@@ -1,5 +1,4 @@
 // Pro 회사 화면의 제품: 한 화면에 제품 하나. 왼쪽 제품 고르기, 가운데 큰 그림과 설명, 오른쪽 그 제품의 부품과 회사 (시안, 삼성전기)
-import {useState, useEffect} from 'react';
 import {Art} from './CoParts';
 import {SEG, M} from './proseg';
 import SUP from './prosupply.json';
@@ -47,7 +46,7 @@ export function Row({t, x, on, flip, go, same, me = '삼성전기'}) {
 }
 
 export function ProdSupply({c, sel, setSel, go, twin, chain}) {
-  const it = c.cats[SEG[sel.i].cat].items[sel.j], z = SUP.prod[it.art], [rel, setRel] = useState(null); useEffect(() => { setRel(null); }, [it.art]);
+  const it = c.cats[SEG[sel.i].cat].items[sel.j], z = SUP.prod[it.art], rel = sel.rel?.[0] === it.art ? sel.rel[1] : null, setRel = h => setSel(v => ({...v, rel: [it.art, h]}));
   return (
     <div className="pp"><h2>들어가는 부품</h2>{z.none && <p className="no">{z.none}</p>}
       <ul>{z.p.map(k => <Row key={k} t={SUP.P[k].t} x={SUP.P[k]} on={sel.pin === k} flip={() => setSel(v => ({...v, pin: v.pin === k ? null : k}))} go={go} />)}</ul>

@@ -1,5 +1,4 @@
 // Pro 회사 화면, 업종이 다른 회사의 제품, 거래 상대, 비교. 무엇을 보일지는 procos.json 이 정한다
-import {useState, useEffect} from 'react';
 import {Art} from './CoParts';
 import {Raw, Row} from './ProProd';
 import SUP from './prosup5.json';
@@ -29,7 +28,7 @@ export function GenMid({c, D, sel, setSel}) {
 }
 
 export function GenSupply({c, sel, setSel, go, chain}) {
-  const O = SUP[c.t], z = supOf(c, sel), [rel, setRel] = useState(null); useEffect(() => { setRel(null); }, [c.t, sel.i, sel.j]);
+  const O = SUP[c.t], z = supOf(c, sel), at = `${c.t}.${sel.i}.${sel.j}`, rel = sel.rel?.[0] === at ? sel.rel[1] : null, setRel = h => setSel(v => ({...v, rel: [at, h]}));
   const parts = a => <ul>{a.map(q => <Row key={q} t={O.P[q].t} x={O.P[q]} me={O.name} on={sel.pin === q} flip={() => setSel(v => ({...v, k: null, pin: v.pin === q ? null : q}))} go={go} />)}</ul>;
   const same = h => /^(같은|만드는 장비|설계|함께)/.test(h) && !/함께/.test(h);
   return <div className="pp">{z.p.length > 0 && <><h2>{O.h}</h2>{parts(z.p)}</>}{z.p2 && <><h2>{O.h2}</h2>{parts(z.p2)}</>}{z.none && <p className="no">{z.none}</p>}

@@ -1,0 +1,24 @@
+// 잠깐 보기: 다른 회사로 넘어가지 않고 오른쪽 칸에서 그 회사 숫자를 본다. 지금 회사와 나란히 놓는다
+const ROW = [['rev', '매출'], ['revg', '1년 전보다', 'pct'], ['op', '영업이익'], ['opm', '영업이익률', 'pct'], ['ni', '순이익'], ['invd', '재고 일수', 'day'], ['ard', '외상 일수', 'day'], ['capex', '설비투자'], ['debt', '부채비율', 'pct']], U = {pct: '%', day: '일'};
+const qn = q => `${q.slice(2, 4)}.${q.slice(5)}Q`;
+
+function Bars({d, Q, k, t, fmt}) {
+  const v = Q.map(q => d[q]?.[k] ?? null), n = v.filter(x => x != null); if (!n.length) return null;
+  const hi = Math.max(0, ...n), lo = Math.min(0, ...n), Y = x => 4 + (hi - x) / (hi - lo || 1) * 52, last = v.at(-1), ago = v.at(-5), W = 288, w = W / Q.length;
+  return <figure className="pkb"><figcaption>{t}<b>{fmt(last)}<small>억 원</small></b>{last != null && ago > 0 && <span>1년 전보다 {last >= ago ? '+' : '−'}{Math.abs((last / ago - 1) * 100).toFixed(1)}%</span>}</figcaption>
+    <svg viewBox={`0 0 ${W} 74`} role="img" aria-label={`${t}, ${qn(Q[0])}부터 ${qn(Q.at(-1))}까지`}>
+      {v.map((x, i) => x != null && <rect key={i} x={i * w + 4} width={w - 8} y={Math.min(Y(x), Y(0))} height={Math.max(1, Math.abs(Y(x) - Y(0)))} className={(x < 0 ? 'neg' : '') + (i === Q.length - 1 ? ' on' : '')}><title>{`${qn(Q[i])} ${fmt(x)}억 원`}</title></rect>)}
+      <line x1="0" x2={W} y1={Math.round(Y(0)) + 0.5} y2={Math.round(Y(0)) + 0.5} />
+      <text x="4" y="72">{qn(Q[0])}</text><text x={W - 4} y="72" textAnchor="end">{qn(Q.at(-1))}</text></svg></figure>;
+}
+
+export default function ProPeek({me, it, Q, q, hide = [], fmt, close, over, go}) {
+  const rows = ROW.filter(([k]) => !hide.includes(k) && it.d[q]?.[k] != null);
+  return <div className="tsrc pk"><button type="button" className="pkx" onClick={close}><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4" /></svg>보던 내용으로</button>
+    <h2>{it.n}<small>{it.g}</small></h2>
+    <Bars d={it.d} Q={Q.slice(-12)} k="rev" t="매출" fmt={fmt} /><Bars d={it.d} Q={Q.slice(-12)} k="op" t="영업이익" fmt={fmt} />
+    <table className="pkt"><thead><tr><th>{`${q.slice(0, 4)}년 ${q.slice(5)}분기`}<small>억 원</small></th><th>{it.n}</th><th>{me.n}</th></tr></thead>
+      <tbody>{rows.map(([k, t, u]) => <tr key={k}><th scope="row">{t}</th>{[it, me].map((s, i) => { const v = s.d[q]?.[k]; return <td key={i} className={v < 0 ? 'neg' : ''}>{fmt(v, u)}{v != null && U[u]}</td>; })}</tr>)}</tbody></table>
+    <p className="tno">두 회사 모두 금융감독원에 낸 연결 숫자예요.</p>
+    <div className="pkg"><button type="button" onClick={over}>{me.n} 그래프에 겹치기</button><button type="button" onClick={go}>{it.n} 화면으로 가기</button></div></div>;
+}
