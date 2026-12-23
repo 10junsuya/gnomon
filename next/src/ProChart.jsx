@@ -1,9 +1,9 @@
 // Pro 차트: 아래 표의 분기 칸과 세로줄을 맞춘다. 위 칸은 고른 항목, 아래 칸은 그 숫자를 움직인 값. 축은 칸마다 하나
 import {useState, useRef, useLayoutEffect} from 'react';
 
-const H = 184, T = 20, MH = 112, SY = 146, SH = 34, U = {pct: '%', day: '일'};
+const H = 184, T = 20, MH = 112, SY = 146, SH = 34, U = {pct: '%', pct2: '%', day: '일', yr: '년'};
 const ticks = (lo, hi, n) => { const raw = (hi - lo || Math.abs(hi) || 1) / n, p = 10 ** Math.floor(Math.log10(raw)), s = [1, 2, 2.5, 5, 10].map(v => v * p).find(v => v >= raw), a = []; for (let v = Math.floor(lo / s + 1e-9) * s; v < hi + s * 0.999; v += s) a.push(+v.toFixed(8)); return a; };
-const short = (v, u) => (u ? `${+v.toFixed(1)}${U[u]}` : v.toLocaleString('ko-KR'));
+const short = (v, u) => (u ? `${+v.toFixed(u === 'pct2' ? 2 : 1)}${U[u]}` : v.toLocaleString('ko-KR'));
 const ql = q => `${q.slice(0, 4)}년 ${q.slice(5)}분기`;
 
 export default function ProChart({Q, sets, m, sub, at, onAt, fmt, tableRef, marks = {}}) {
@@ -15,7 +15,7 @@ export default function ProChart({Q, sets, m, sub, at, onAt, fmt, tableRef, mark
   const qs = all ? Q : Q.slice(-12), cur = hov && qs.includes(hov) ? hov : qs.includes(at) ? at : qs.at(-1), ci = qs.indexOf(cur), u = m.u, one = sets.length === 1;
   const get = (s, q) => s.d[q]?.[m.k] ?? null, vals = sets.flatMap(s => qs.map(q => get(s, q))).filter(v => v != null);
   const y0 = q => `${+q.slice(0, 4) - 1}${q.slice(4)}`, d0 = sets[0].d, pq = Q[Q.indexOf(cur) - 1], v = get(sets[0], cur);
-  const gap = o => { const b = d0[o]?.[m.k]; if (v == null || b == null) return '–'; if (u) { const x = v - b, r = Math.abs(x).toFixed(u === 'day' ? 0 : 1); return `${+r === 0 ? '' : x > 0 ? '+' : '−'}${r}${u === 'pct' ? '%p' : '일'}`; } if (b <= 0) return '–'; const x = (v / b - 1) * 100; return `${x >= 0 ? '+' : '−'}${Math.abs(x).toFixed(1)}%`; };
+  const gap = o => { const b = d0[o]?.[m.k]; if (v == null || b == null) return '–'; if (u) { const x = v - b, r = Math.abs(x).toFixed(u === 'day' ? 0 : u === 'pct2' ? 2 : 1); return `${+r === 0 ? '' : x > 0 ? '+' : '−'}${r}${U[u] === '%' ? '%p' : U[u]}`; } if (b <= 0) return '–'; const x = (v / b - 1) * 100; return `${x >= 0 ? '+' : '−'}${Math.abs(x).toFixed(1)}%`; };
   const head = (
     <div className="chd"><h2>{m.t}{!u && <small>억 원</small>}</h2><span className="cq">{ql(cur)}</span>
       {sets.map((s, n) => <span key={s.t} className="cs">{!one && <i className={'l' + n} />}{!one && s.n} <b>{fmt(get(s, cur), u)}{get(s, cur) != null && U[u]}</b></span>)}
@@ -27,6 +27,7 @@ export default function ProChart({Q, sets, m, sub, at, onAt, fmt, tableRef, mark
     let lo = Math.min(...vals), hi = Math.max(...vals); if (col || lo < 0) { lo = Math.min(0, lo); hi = Math.max(0, hi); }
     const tk = ticks(lo, hi, 3), a = tk[0], b = tk.at(-1), Y = z => T + (b - z) / (b - a) * MH, bar = Math.min(26, Math.round(cw * 0.42));
     const avg = one && u && vals.length > 7 ? vals.reduce((x, z) => x + z, 0) / vals.length : null;
+    const off = a => Math.min(...a.map(q => get(sets[0], q)).filter(z => z != null).map(z => Math.abs(Y(z) - Y(avg))), 99), avl = avg != null && off(qs.slice(0, 2)) > off(qs.slice(-2));   // 평균 글자는 선과 먼 쪽에
     const sv = qs.map(q => d0[q]?.[sub.k] ?? null), sn = sv.filter(z => z != null), slo = Math.min(0, ...sn), shi = Math.max(0, ...sn), SYv = z => SY + (shi - z) / (shi - slo || 1) * SH, near = z => v != null && Math.abs(Y(z) - Y(v)) < 13;
     const rect = (i, y1, y2, c) => <rect key={i} x={X(i) - 0.5 - bar / 2} width={bar} y={Math.min(y1, y2)} height={Math.max(1, Math.abs(y1 - y2))} className={c + (i === ci ? ' on' : '')} />;
     svg = (
@@ -34,7 +35,7 @@ export default function ProChart({Q, sets, m, sub, at, onAt, fmt, tableRef, mark
         <rect x={X(ci) - cw / 2} width={cw} y="0" height={H} className="band" />
         {qs.map((q, i) => i > 0 && q.endsWith('1') && <line key={q} x1={Math.round(X(i) - cw / 2) + 0.5} x2={Math.round(X(i) - cw / 2) + 0.5} y1="0" y2={H} className="yr" />)}
         {tk.map(z => <g key={z}><line x1={L} x2={R} y1={Math.round(Y(z)) + 0.5} y2={Math.round(Y(z)) + 0.5} className={z === 0 ? 'zero' : 'gl'} />{!near(z) && <text x={L - 8} y={Y(z) + 4} className="ax">{short(z, u)}</text>}</g>)}
-        {avg != null && <><line x1={L} x2={R} y1={Math.round(Y(avg)) + 0.5} y2={Math.round(Y(avg)) + 0.5} className="avg" /><text x={R - 6} y={Y(avg) + (Y(avg) > T + 20 ? -5 : 13)} className="avt">평균 {fmt(avg, u)}{U[u]}</text></>}
+        {avg != null && <><line x1={L} x2={R} y1={Math.round(Y(avg)) + 0.5} y2={Math.round(Y(avg)) + 0.5} className="avg" /><text x={avl ? L + 6 : R - 6} style={avl ? {textAnchor: 'start'} : undefined} y={Y(avg) + (Y(avg) > T + 20 ? -5 : 13)} className="avt">평균 {fmt(avg, u)}{U[u]}</text></>}
         {col ? qs.map((q, i) => { const z = get(sets[0], q); return z != null && rect(i, Y(z), Y(0), z < 0 ? 'cb neg' : 'cb'); })
           : [...sets.keys()].reverse().map(n => { const s = sets[n]; let d = '', pen = false; qs.forEach((q, i) => { const z = get(s, q); if (z == null) pen = false; else { d += `${pen ? 'L' : 'M'}${X(i)} ${Y(z).toFixed(1)}`; pen = true; } }); return <g key={s.t} className={'s l' + n}><path d={d} />{qs.map((q, i) => get(s, q) != null && (i === ci || !all) && <circle key={q} cx={X(i)} cy={Y(get(s, q))} r={i === ci ? 4 : 2} className={i === ci ? 'on' : ''} />)}</g>; })}
         {v != null && <g><rect x={L - 54} width="50" y={Y(v) - 8.5} height="17" className="tag" /><text x={L - 8} y={Y(v) + 4} className="tagt">{fmt(v, u)}{U[u]}</text></g>}
