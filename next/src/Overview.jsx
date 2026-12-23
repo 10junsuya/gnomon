@@ -146,7 +146,7 @@ export default function Overview({c, go}) {
   /* 옆 칸은 스크롤을 따라와요. 화면보다 길면 끝이 보이는 데서 멈춰요 */
   const stick = useCallback(el => { if (!el) return; const o = new ResizeObserver(() => el.style.setProperty('--rt', `${Math.min(0, innerHeight - el.offsetHeight)}px`)); o.observe(el); o.observe(document.documentElement); return () => o.disconnect(); }, []);
   const riv = c.peers.slice(0, 4), rail = L.rail.length ? L.rail.map(([h, r]) => [h, r.map(([n, t, d]) => [n, t, d, /^\d{6}$/.test(t) ? 1 : 0])]) : [[c.lab[0], c.up.slice(0, 5)], [c.lab[1], c.down.slice(0, 5)]];
-  if (!rail.some(([h]) => /겨루/.test(h)) && riv.length && !L.sec.some(s => s.b.some(b => b.k === '경쟁'))) rail.push([riv.every(r => /^같은 분야/.test(r[2])) ? '같은 분야의 회사' : '겨루는 곳', riv]);
+  if (!rail.some(([h]) => /겨루/.test(h)) && riv.length && !L.sec.some(s => s.b.some(b => b.k === '경쟁'))) { const near = riv.filter(r => /^같은 분야/.test(r[2])), foe = riv.filter(r => !near.includes(r)); if (foe.length) rail.push(['겨루는 곳', foe]); if (near.length) rail.push(['같은 분야의 회사', near]); }
   const qs = [...new Set(top.map(x => x.q).filter(Boolean))];
   return (
     <Ctx.Provider value={{open, cur: f?.k}}>
