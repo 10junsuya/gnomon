@@ -630,3 +630,4 @@ th:has(> .sr) { position: relative; }
 @media (max-width: 40rem) { .hbars { grid-template-columns: minmax(0, 1fr) auto; } }
 .hbars s { position: absolute; inset-block: -4px; inline-size: 1px; background: var(--color-rule-2); }
 .band .riv a { color: var(--color-accent-2); } .band .riv li { border-bottom-color: var(--color-graphite-rule); } .band .riv + .facts { border-top-color: var(--color-graphite-rule); }
+@media (min-width: 60.01rem) and (max-width: 72rem) { .ov .tbl th, .ov .tbl td { padding-inline: var(--space-xs); } .ov .tbl tbody th { white-space: normal; word-break: keep-all; min-width: 11em; } }   /* 좁은 PC 화면에서 표가 밀리지 않게 */

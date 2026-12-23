@@ -2,7 +2,7 @@
 from hlr import *
 from famous import car, pane
 A = {}
-MAP = {'ENTG': {'노광 (회로 무늬 찍기)': 'r01_litho', '연마 (CMP)': 'r01_cmp', 'CMP 패드': 'r01_pad', '연마 뒤 세정액 · 브러시': 'r01_brush', '특수 가스 · SDS 가스통': 'r01_sds', '액체 필터 · 정제기': 'r01_liq', '웨이퍼 운반 상자 (FOUP)': 'r01_foup', '레티클 포드 (EUV 포드)': 'r01_ret', '감광액 분사 펌프': 'r01_pump', '콜로라도 스프링스': 'r01_fab'},
+MAP = {'ENTG': {'CMP 패드': 'r01_pad', '연마 뒤 세정액 · 브러시': 'r01_brush', '특수 가스 · SDS 가스통': 'r01_sds', '액체 필터 · 정제기': 'r01_liq', '웨이퍼 운반 상자 (FOUP)': 'r01_foup', '레티클 포드 (EUV 포드)': 'r01_ret', '감광액 분사 펌프': 'r01_pump', '콜로라도 스프링스': 'r01_fab'},
  'SWKS': {'신호 키우기': 'r01_pamid', '주파수 골라내기': 'r01_filter', '안테나 맞추기': 'r01_tuner', '와이파이': 'r01_wifi', 'Sky5 플랫폼': 'r01_sky5', '초광대역(UWB)': 'r01_uwb', '자동차 (연결 · 오디오)': 'r01_auto', '절연 칩 · 게이트 드라이버': 'r01_iso', '국방 · 기지국용 질화갈륨': 'r01_gan', '전력 관리 칩': 'r01_drill', '매터 · 지그비 칩': 'r01_bulb', '갈륨비소 · 질화갈륨 웨이퍼 공장': 'r01_gaas'},
  'RMBS': {'DDR5 메모리 인터페이스 칩': 'r01_rdimm', '실리콘 IP': 'r01_rip'},
  'LSCC': {'넥서스 소형 FPGA': 'r01_nexus', '아반트 중형 FPGA': 'r01_avant', 'AMI 서버 펌웨어': 'r01_ami'},

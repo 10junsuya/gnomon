@@ -20,6 +20,18 @@ const INVEST = JSON.parse(fs.readFileSync(path.join(here, 'invest.json'), 'utf8'
 /* SK하이닉스는 미국 상장 기호(SKHY)로 실려 있어서 한국 공시 숫자를 이어 붙여요 */
 { const K = JSON.parse(fs.readFileSync(path.join(root, 'data', 'kr', 'detail-00.json'), 'utf8')), k = K.co['000660'], ix = c => K.cols.indexOf(c) + 1;
   if (k && !Q.co.SKHY) { Q.co.SKHY = {cur: 'KRW', src: 'DART', fs: k.fs, q: k.q.map(r => [r[0], r[ix('rev')], r[ix('op')], r[ix('ni')], 0])}; F.co.SKHY = k.q.map(r => [r[0], ...F.cols.map(c => (ix(c) ? r[ix(c)] : null))]); } }
+/* 자료를 모으는 프로그램이 잘못 셈한 값을 바로잡아요. 회사가 기준을 바꾸면 '한 해 − 아홉 달' 셈이 어긋나요. 원문과 맞춰 본 것만 적어요 */
+const USD_FROM = {'241560': '2024Q1'};   // 두산밥캣: 이때부터 공시가 미국 달러예요
+for (const [t, from] of Object.entries(USD_FROM)) if (Q.co[t]) { Q.co[t] = {...Q.co[t], cur: 'USD', q: Q.co[t].q.filter(r => r[0] >= from)}; F.co[t] = (F.co[t] || []).filter(r => r[0] >= from); }
+const WRONG = {'010950': {'2024Q4': ['capex'], '2025Q4': ['capex']}, '051910': {'2025Q4': ['capex']}, '373220': {'2023Q4': ['capex']}, '009830': {'2023Q4': ['cash']}, '023590': {'2024Q4': ['inv']}, '357780': {'2023Q3': ['cogs'], '2023Q4': ['cogs']}};
+for (const [t, m] of Object.entries(WRONG)) for (const r of F.co[t] || []) for (const c of m[r[0]] || []) r[F.cols.indexOf(c) + 1] = null;
+for (const v of Object.values(Q.co)) if (v.src === 'DART') for (const r of v.q) if (r[1] < 0) r[1] = r[2] = r[3] = null;   // 매출이 0보다 작은 분기는 셈이 틀린 것이에요
+for (const v of Object.values(F.co)) for (const r of v) for (const c of ['cogs', 'capex']) { const i = F.cols.indexOf(c) + 1; if (r[i] < 0) r[i] = null; }
+/* 회사가 이번 보고서에서 다시 적은 1년 전 값. 판 회사를 빼거나 셈법을 바꾸면 옛 값과 견줄 수 없어요 */
+const RESTATED = JSON.parse(fs.readFileSync(path.join(here, '다시적은분기.json'), 'utf8'));
+for (const [t, [rev, op, ni]] of Object.entries(RESTATED).filter(([t]) => t !== '_' && Q.co[t])) { const r = Q.co[t].q.find(r => r[0] === '2025Q3'); if (!r) continue;
+  const big = rev != null && Math.abs(rev / r[1] - 1) > .01; [rev, op, ni].forEach((v, i) => { if (v != null) r[i + 1] = v; }); Q.co[t].rs = '2025Q3';
+  if (big) for (const f of (F.co[t] || []).filter(f => f[0] === '2025Q3')) for (const c of ['cogs', 'gp', 'sga', 'rnd']) f[F.cols.indexOf(c) + 1] = null; }
 const at = COLS.map(c => F.cols.indexOf(c) + 1);
 /* 분기마다 [분기, 매출, 영업이익, 순이익, ...COLS]. 실적과 재무 숫자를 한 줄로 */
 const ROWS = Object.fromEntries(Object.keys(D.co).map(t => {

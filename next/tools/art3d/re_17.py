@@ -512,6 +512,6 @@ def _():   # 동네마다 하나씩, 공장에서 만든 새 가게를 크레인
     return p, l
 _n = lambda **k: {v: 'r17_'+q for q, v in k.items()}
 MAP = {
- 'KO': _n(cola='코카콜라', sprite='스프라이트', fanta='환타', fresca='프레스카', schweppes='슈웹스', thumsup='썸스 업', smart='스마트워터', dasani='다사니', topo='토포 치코', vitamin='비타민워터', powerade='파워에이드', bodyarmor='바디아머', aquarius='아쿠아리우스', ilohas='이로하스', ciel='시엘', minutemaid='미닛메이드', simply='심플리', fairlife='페어라이프', innocent='이노센트', delvalle='델 발레', maaza='마자', santaclara='산타 클라라', costa='코스타 커피', georgia='조지아 커피', goldpeak='골드 피크', fuzetea='퓨즈 티', ayataka='아야타카', peacetea='피스 티', concentrate='원액 사업과 완제품 사업', sweetener='사탕수수 설탕 · 감미료'),
+ 'KO': _n(cola='코카콜라', sprite='스프라이트', fanta='환타', fresca='프레스카', schweppes='슈웹스', thumsup='썸스 업', smart='스마트워터', dasani='다사니와 시엘', topo='토포 치코', vitamin='비타민워터', powerade='파워에이드', bodyarmor='바디아머', aquarius='아쿠아리우스', ilohas='이로하스', minutemaid='미닛메이드', simply='심플리', fairlife='페어라이프', innocent='이노센트', delvalle='델 발레', maaza='마자', santaclara='산타 클라라', costa='코스타 커피', georgia='조지아 커피', goldpeak='골드 피크와 피스 티', fuzetea='퓨즈 티', ayataka='아야타카', concentrate='원액 사업'),
  'MCD': _n(bigarch='빅 아치', bigmac='빅맥 · 쿼터파운더', strips='맥크리스피 스트립', snackwrap='스낵랩', drinks='음료', fries='감자튀김 · 할인 메뉴', franchise='일반 가맹', license='개발 라이선스', joint='합작 — 중국 · 일본', drivethru='직영 매장', landlord='부동산과 가맹 수입', app='앱 · 회원 제도', newstores='매장 늘리기'),
 }

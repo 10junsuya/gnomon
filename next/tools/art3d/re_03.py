@@ -380,7 +380,7 @@ def _():   # 전화기가 곧 가게: 차양 아래 진열 선반, 앞에 쌓인
     return p, l
 _n = lambda **k: {v: 'r03_'+q for q, v in k.items()}
 MAP = {
- 'SMCI': _n(gb200='GB200 NVL72 랙', hgx8='HGX B200 / B300 8-GPU 서버', station='슈퍼 AI 스테이션', dlc2='DLC-2 액체 냉각', dcbbs='데이터센터 빌딩 블록 (DCBBS)', blade='슈퍼블레이드', twin='트윈 계열', petascale='페타스케일 / JBOF 저장 서버', sanjose='산호세 캠퍼스'),
+ 'SMCI': _n(gb200='GB200 NVL72 랙', hgx8='HGX B200 · B300 8-GPU 서버', station='슈퍼 AI 스테이션', dlc2='DLC-2 액체 냉각', dcbbs='데이터센터 빌딩 블록 (DCBBS)', blade='슈퍼블레이드', twin='트윈 계열', petascale='페타스케일 · JBOF 저장 서버', sanjose='산호세 캠퍼스'),
  'NTAP': _n(flash='올플래시 스토리지', afx='AFX · AI 데이터 엔진', ntcloud='퍼블릭 클라우드'),
  'APLD': _n(campus='캠퍼스 전체', forge1='폴라리스 포지 1', forge2='폴라리스 포지 2', delta2='델타 포지 2'),
  'IREN': _n(aicloud='AI 클라우드', horizon='호라이즌 액체 냉각 데이터센터', sweetwater='스위트워터 단지', miner='비트코인 채굴'),

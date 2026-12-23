@@ -97,7 +97,7 @@ function HBars({b, steps}) {
     <figure className="fig"><figcaption>{b.cap}, {b.u}</figcaption>
       <ul className="hbars">{b.r.map(([n, v, t, w], i) => <li key={n}><span>{n}{w && <small>{w}</small>}</span><i aria-hidden="true">{lo < 0 && <s style={{insetInlineStart: `${-lo / all * 100}%`}} />}<u className={v < 0 ? 'loss' : ''} style={{insetInlineStart: `${(seg[i][0] - lo) / all * 100}%`, inlineSize: `${Math.max(0.6, (seg[i][1] - seg[i][0]) / all * 100)}%`}} /></i><b>{t}</b></li>)}</ul></figure>);
 }
-const Table = ({b}) => <div className="tblwrap"><table className="tbl wraps"><thead><tr>{b.h.map(h => <th key={h} scope="col">{h}</th>)}</tr></thead><tbody>{b.r.map((r, i) => <tr key={i}>{r.map((x, j) => j ? <td key={j} data-h={b.h[j]}>{x === '-' ? '아직 못 모음' : x}</td> : <th key={j} scope="row">{x}</th>)}</tr>)}</tbody></table></div>;
+const Table = ({b}) => <div className="tblwrap"><table className="tbl wraps"><thead><tr>{b.h.map(h => <th key={h} scope="col">{h}</th>)}</tr></thead><tbody>{b.r.map((r, i) => <tr key={i}>{r.map((x, j) => j ? <td key={j} data-h={b.h[j]}>{x === '-' ? <span className="muted">–</span> : x}</td> : <th key={j} scope="row">{x}</th>)}</tr>)}</tbody></table></div>;
 
 /* 이어진 차트 둘은 나란히 */
 const pairs = b => b.reduce((a, x) => { const l = a.at(-1); if (x.k === 'chart' && l?.k === 'chart') a[a.length - 1] = [l, {...x, half: 1}]; else a.push(x); return a; }, []).map(x => Array.isArray(x) ? [{...x[0], half: 1}, x[1]] : x);
@@ -151,7 +151,7 @@ export default function Overview({c, go}) {
   return (
     <Ctx.Provider value={{open, cur: f?.k}}>
       {top.length > 0 && <div className="kpis" style={{'--n': top.length}}>{top.map(x => <button type="button" key={x.k} className="kp" aria-expanded={f?.k === x.k} aria-controls="numpanel" onClick={e => open(x, e.currentTarget)}><span>{x.t}</span><b>{x.now}</b><small>{was(x) || x.nq || '1년 전 숫자 없음'}</small></button>)}</div>}
-      {top.length > 0 && <p className="note kn">{qs.length ? `${quarter(qs.sort().at(-1))} 숫자예요. 분기는 달력 기준으로 맞췄어요. ` : ''}숫자를 누르면 지난 분기와 겨루는 회사, 원문이 열려요.</p>}
+      {top.length > 0 && <p className="note kn">{qs.length ? `${quarter(qs.sort().at(-1))} 숫자예요. 분기는 달력 기준으로 맞췄어요. ` : ''}{c.q?.rs ? `1년 전 값은 회사가 올해 기준으로 다시 적은 값이에요. ` : ''}숫자를 누르면 지난 분기와 겨루는 회사, 원문이 열려요.</p>}
       <div className="cols">
         <div className="mainc ov">
           {!c.inv && c.intro && <p className="colead">{c.intro.sum}</p>}
