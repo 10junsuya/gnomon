@@ -85,3 +85,6 @@ export function chainOf(t) {
   cols.forEach(q => q.g.forEach(([, l]) => l.forEach(r => { r.raw ??= []; })));
   return (CACHE[t] = {...D.chain, cols});
 }
+
+/* 개요의 '이번에 달라진 것': 이번 보고서에 처음 적힌 이름과, 지난 보고서까지만 적힌 이름 */
+export const chNews = t => (!hasDiff(t) ? [] : groups(t).flatMap(([, r, l]) => l.filter(x => !H[t].hush?.includes(`${x.side}|${x.n}`)).map(x => ({d: key(x), n: x.n, row: r.t, up: born(x.f) === N - 1, off: dead(x.f) === N - 2})).filter(x => x.up || x.off)));

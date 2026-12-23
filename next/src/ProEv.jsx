@@ -1,6 +1,6 @@
 // Pro 공시: 2026년 것(손으로 확인한 사실)과 다른 화면에 붙이는 조각. 6년 표는 ProEvh.jsx
 import DATA from './proev.json';
-import {EvhLeft, EvhTabs, EvhMid, EvhSide, evNow} from './ProEvh';
+import {evLive, EvhLeft, EvhTabs, EvhMid, EvhSide, evNow} from './ProEvh';
 
 export const hasEv = t => !!DATA[t], evItems = t => DATA[t]?.items || [];
 export const firstEv = {v: 'list', k: 'all', y: '2026', w: '', by: 'd', up: false, fk: 'all', id: null, noise: false};
@@ -39,17 +39,12 @@ export function EvProd({t, i, j, open}) {
 
 /* 개요: 아직 끝나지 않은 계약과 공사를 끝나는 날까지 막대로 */
 const ms = d => Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6)), sumWon = n => { const e = Math.round(n / 1e8), j = Math.floor(e / 1e4), r = e % 1e4; return `${j ? j + '조 ' : ''}${r ? r.toLocaleString('ko-KR') + '억' : ''}`.trim(); };
-export function EvOn({t, open, openCon}) {
-  const live = evItems(t).filter(i => i.end && i.end > NOW && (i.amt || i.k === 'ma')), g = {}, out = [];
-  live.forEach(i => { const key = con(i) && (i.gk || i.go) ? i.gk || i.go.join() : i.no; if (!g[key]) { g[key] = {i, a: []}; out.push(g[key]); } g[key].a.push(i); });
-  const late = evItems(t).filter(i => i.late); if (!out.length) return null;
-  const start = i => { const m = (i.facts || []).map(f => /^(\d{4})-(\d\d)-(\d\d) ~/.exec(f[1])).find(Boolean); return m ? m[1] + m[2] + m[3] : i.d; };
-  const L = out.map(({i, a}) => ({i, n: a.length, amt: a.reduce((s, x) => s + x.amt, 0), s: a.map(start).sort()[0], e: a.map(x => x.end).sort().at(-1)})).sort((a, b) => b.amt - a.amt);
-  const more = L.splice(8).length, y1 = +L.map(x => x.e).sort().at(-1).slice(0, 4), lo = ms('20260701'), hi = ms(`${y1 + 1}0101`), X = d => (Math.min(Math.max(ms(d), lo), hi) - lo) / (hi - lo) * 100;
-  return <section className="evo"><h2>진행 중인 일 <small>파란 막대는 물건을 대는 기간, 검은 막대는 투자나 거래를 마칠 때까지</small></h2>
-    <div className="gx"><i>{[...Array(y1 - 2026 + 1).keys()].filter(n => n || y1 < 2029).map(n => <span key={n} style={{left: `${n ? X(`${2026 + n}0101`) : 0}%`}}>{2026 + n}</span>)}</i></div>
-    {L.map(({i, n, amt, s, e}) => <button key={i.no} type="button" onClick={() => (con(i) && n > 1 ? openCon(i.no) : open(i.no))}><b>{n > 1 ? `${i.gk || i.t} ${n}건` : i.t}</b><span className="gt">{[...Array(y1 - 2026).keys()].map(m => <i key={m} style={{left: `${X(`${2027 + m}0101`)}%`}} />)}<i className="td" style={{left: `${X(NOW)}%`}} /><em className={con(i) ? '' : 'bd'} style={{left: `${X(s)}%`, width: `${X(e) - X(s)}%`}} /></span><span className="ge">{e.slice(0, 4)}년 {+e.slice(4, 6)}월까지</span><span className="ga">{sumWon(amt)}</span></button>)}
-    {more > 0 && <p>이 밖에 {more}갈래는 공시 탭에 있어요.</p>}
+export function EvOn({t, open, openGroup}) {
+  const g = evLive(t); if (!g.length) return null; const L = g.slice(0, 8), more = g.length - L.length, late = evItems(t).filter(i => i.late), con = L.some(x => x.ty === 'con'), y0 = Math.max(2024, Math.min(2026, ...L.map(x => +x.s.slice(0, 4)))), y1 = Math.min(2036, +L.map(x => x.e).sort().at(-1).slice(0, 4)), lo = ms(`${y0}0101`), hi = ms(`${y1 + 1}0101`), X = d => (Math.min(Math.max(ms(d), lo), hi) - lo) / (hi - lo) * 100, yrs = [...Array(y1 - y0 + 1).keys()].map(n => y0 + n), step = yrs.length > 9 ? 2 : 1;
+  return <section className="evo"><h2>진행 중인 일 <small>{con && '파란 막대는 계약 기간, '}검은 막대는 투자나 거래를 마칠 때까지. 세로줄은 오늘</small></h2>
+    <div className="gx"><i>{yrs.filter((y, n) => n % step === 0).map(y => <span key={y} style={{left: `${X(`${y}0101`)}%`}}>{y}</span>)}</i></div>
+    {L.map(x => { const i = x.a[0], n = x.a.length; return <button key={x.k} type="button" onClick={() => (n > 1 ? openGroup(x.k) : open(i.no))}><b>{n > 1 ? `${x.k} ${n}건` : i.t}</b><span className="gt">{yrs.slice(1).map(y => <i key={y} style={{left: `${X(`${y}0101`)}%`}} />)}<em className={x.ty === 'con' ? '' : 'bd'} style={{left: `${X(x.s)}%`, width: `${Math.max(.6, X(x.e) - X(x.s))}%`}} /><i className="td" style={{left: `${X(NOW)}%`}} /></span><span className="ge">{x.e.slice(0, 4)}년 {+x.e.slice(4, 6)}월까지</span><span className="ga">{sumWon(x.amt)}</span></button>; })}
+    {(more > 0 || con) && <p>{L.some(x => x.a[0].sub === '두산에너빌리티') && '공급계약은 자회사 두산에너빌리티가 맺은 것이에요. '}{con && '금액은 계약한 전체 금액이라, 이미 매출로 적은 몫도 들어 있어요.'}{more > 0 && ` 이 밖에 ${more}갈래는 공시 탭의 다가올 날짜에 있어요.`}</p>}
     {late.length > 0 && <p>예정일이 지났는데 끝났다는 공시를 찾지 못한 일: {late.map((i, n) => <span key={i.no}>{n > 0 && ', '}<button type="button" onClick={() => open(i.no)}>{i.t}</button> ({D(i.end)})</span>)}</p>}</section>;
 }
 
