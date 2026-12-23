@@ -6,7 +6,7 @@ import SUP from './prosupply.json';
 
 const RCP = 'https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001915', SHOW = ['rev', 'opm', 'asp', 'use', 'inv', 'exp'], SHARE = ['47%', '23%', '29%'];
 export const first = {i: 0, j: 0, k: null, pin: null};
-export function Raw({r}) { return <div className="oline"><p>{r[0]}</p><div><b>{r[1]}</b>{r[2].map((c, i) => (i === r[3] ? <mark key={i}>{c}</mark> : <span key={i}>{c}</span>))}</div></div>; }
+export function Raw({r}) { return <div className="oline"><p>{r[0]}</p><div><b>{r[1]}</b>{r[4] ? r[2].map((c, i) => c && <span key={i} className={'nm' + (i === r[3] ? ' hit' : '')}><i>{r[4][i]}</i>{c}</span>) : r[2].map((c, i) => (i === r[3] ? <mark key={i}>{c}</mark> : <span key={i}>{c}</span>))}</div></div>; }
 export const Use = ({v}) => <span className="mb"><svg width="44" height="26" aria-hidden="true"><line x1="0" x2="44" y1="0.5" y2="0.5" /><line x1="0" x2="44" y1="25.5" y2="25.5" />{v.map((x, j) => <rect key={j} x={3 + j * 14} width="10" y={25 - x * 0.245} height={x * 0.245} className={j === 2 ? 'now' : ''} />)}</svg><b className="now">{v[2]}%</b></span>;
 
 export function ProdLeft({c, sel, setSel}) {

@@ -18,7 +18,7 @@ def rows(x):
         out.append(c)
     return out
 def won(s):
-    v = float(re.sub(r'[^\d.]', '', s) or 0) / 1e8; jo, ok = int(v // 10000), round(v % 10000)
+    v = float(re.sub(r'[^\d.]', '', s) or 0) / 1e8; v = round(v) if v >= 1000 else v; jo, ok = int(v // 10000), round(v % 10000)
     return f'{jo}조 {ok:,}억' if jo and ok else f'{jo}조' if jo else f'{v:,.0f}억'
 def day(s):
     m = re.findall(r'\d+', s or ''); return f'{m[0]}{int(m[1]):02d}{int(m[2]):02d}' if m and len(m) >= 3 and len(m[0]) == 4 else ''
@@ -77,6 +77,7 @@ out = {}
 it, nz = company('009150')
 a, b = merge(it, '20260702800664', '20261105800383')
 b.update(go=[1, 3], thread=[['20260702', '이사회 결정', LINK(a['no'])], ['20261105', '회사 이름 확정, 날짜 고침', LINK(b['no']), '취득 예정일을 9월 1일에서 11월 5일로 미뤘어요. 해외 기업결합 신고가 늦어진 탓이라고 적었어요. 자본금도 4,821억 원에서 482억 원으로 바로잡았어요.'], ['20261105', '출자금 내는 날', '', '이날 뒤에 끝났다는 공시는 따로 찾지 못했어요.']])
+b['late'] = 1; next(i for i in it if '소각' in i['title'])['late'] = 1
 b['facts'].append(['함께 세우는 곳', '동우화인켐 (일본 스미토모화학 자회사)']); b['facts'].append(['나중에 살 권리', '세운 지 5년 뒤 뜻이 맞지 않으면 삼성전기는 상대 지분을 평가액의 120%에 살 수 있고, 상대는 80%에 팔 수 있어요'])
 con = [i for i in it if '공급계약' in i['title']]; inv = [i for i in it if re.search('시설투자|유형자산', i['title'])]
 for i in inv: i['go'] = [1, 0]

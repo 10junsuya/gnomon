@@ -25,8 +25,8 @@ export function EvMid({t, name, sel, setSel}) {
 }
 
 /* 공시를 그 공시가 바꾸는 자리에 붙인다: 숫자 항목마다 이어지는 갈래 */
-const con = i => i.grp === 'con', inv = i => i.k === 'biz' && i.grp !== 'con' && !i.plan && i.amt, paid = i => i.k === 'hold' && i.amt;
-const ON = {rev: con, revg: con, capex: i => inv(i) || i.k === 'ma', fcf: i => inv(i) || i.k === 'ma', assets: i => inv(i) || i.k === 'ma', cash: i => paid(i) || i.k === 'ma', eq: paid, liab: i => i.k === 'fund' && i.amt, debt: i => i.k === 'fund' && i.amt};
+const con = i => i.grp === 'con', inv = i => (i.grp === 'inv' || (i.k === 'biz' && /증설|사옥/.test(i.t))) && !i.plan && i.amt, paid = i => i.k === 'hold' && i.amt;
+const ON = {rev: i => ['con', 'lic', 'mile'].includes(i.grp), revg: i => ['con', 'lic', 'mile'].includes(i.grp), capex: i => inv(i) || i.k === 'ma', fcf: i => inv(i) || i.k === 'ma', assets: i => inv(i) || i.k === 'ma', cash: i => paid(i) || i.k === 'ma', eq: paid, liab: i => i.k === 'fund' && i.amt, debt: i => i.k === 'fund' && i.amt};
 const SAY = {rev: '공시한 날로 나눴어요. 계약 금액이 이 분기 매출에 들어갔다는 뜻은 아니에요.', capex: '이사회가 정한 전체 금액이에요. 이 분기에 쓴 돈이 아니에요.'};
 SAY.revg = SAY.rev; SAY.fcf = SAY.assets = SAY.capex;
 const qOf = d => `${d.slice(0, 4)}Q${Math.ceil(+d.slice(4, 6) / 3)}`;
@@ -49,15 +49,16 @@ export function EvProd({t, i, j, open}) {
 /* 개요: 아직 끝나지 않은 계약과 공사를 끝나는 날까지 막대로 */
 const ms = d => Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6)), sumWon = n => { const e = Math.round(n / 1e8), j = Math.floor(e / 1e4), r = e % 1e4; return `${j ? j + '조 ' : ''}${r ? r.toLocaleString('ko-KR') + '억' : ''}`.trim(); };
 export function EvOn({t, open, openCon}) {
-  const live = evItems(t).filter(i => i.end && i.end > NOW && i.amt), g = {}, out = [];
-  live.forEach(i => { const key = con(i) && i.go ? i.go.join() : i.no; if (!g[key]) { g[key] = {i, a: []}; out.push(g[key]); } g[key].a.push(i); });
-  const late = evItems(t).filter(i => i.end && i.end < NOW && !con(i) && (i.end !== i.d || i.thread)); if (!out.length) return null;
+  const live = evItems(t).filter(i => i.end && i.end > NOW && (i.amt || i.k === 'ma')), g = {}, out = [];
+  live.forEach(i => { const key = con(i) && (i.gk || i.go) ? i.gk || i.go.join() : i.no; if (!g[key]) { g[key] = {i, a: []}; out.push(g[key]); } g[key].a.push(i); });
+  const late = evItems(t).filter(i => i.late); if (!out.length) return null;
   const start = i => { const m = (i.facts || []).map(f => /^(\d{4})-(\d\d)-(\d\d) ~/.exec(f[1])).find(Boolean); return m ? m[1] + m[2] + m[3] : i.d; };
   const L = out.map(({i, a}) => ({i, n: a.length, amt: a.reduce((s, x) => s + x.amt, 0), s: a.map(start).sort()[0], e: a.map(x => x.end).sort().at(-1)})).sort((a, b) => b.amt - a.amt);
-  const y1 = +L.map(x => x.e).sort().at(-1).slice(0, 4), lo = ms('20260701'), hi = ms(`${y1 + 1}0101`), X = d => (Math.min(Math.max(ms(d), lo), hi) - lo) / (hi - lo) * 100;
-  return <section className="evo"><h2>진행 중인 일 <small>파란 막대는 물건을 대는 기간, 검은 막대는 공장을 짓는 기간</small></h2>
+  const more = L.splice(8).length, y1 = +L.map(x => x.e).sort().at(-1).slice(0, 4), lo = ms('20260701'), hi = ms(`${y1 + 1}0101`), X = d => (Math.min(Math.max(ms(d), lo), hi) - lo) / (hi - lo) * 100;
+  return <section className="evo"><h2>진행 중인 일 <small>파란 막대는 물건을 대는 기간, 검은 막대는 투자나 거래를 마칠 때까지</small></h2>
     <div className="gx"><i>{[...Array(y1 - 2026 + 1).keys()].map(n => <span key={n} style={{left: `${n ? X(`${2026 + n}0101`) : 0}%`}}>{2026 + n}</span>)}</i></div>
-    {L.map(({i, n, amt, s, e}) => <button key={i.no} type="button" onClick={() => (con(i) && n > 1 ? openCon(i.no) : open(i.no))}><b>{i.t}{n > 1 && ` ${n}건`}</b><span className="gt">{[...Array(y1 - 2026).keys()].map(m => <i key={m} style={{left: `${X(`${2027 + m}0101`)}%`}} />)}<i className="td" style={{left: `${X(NOW)}%`}} /><em className={con(i) ? '' : 'bd'} style={{left: `${X(s)}%`, width: `${X(e) - X(s)}%`}} /></span><span className="ge">{e.slice(0, 4)}년 {+e.slice(4, 6)}월까지</span><span className="ga">{sumWon(amt)}</span></button>)}
+    {L.map(({i, n, amt, s, e}) => <button key={i.no} type="button" onClick={() => (con(i) && n > 1 ? openCon(i.no) : open(i.no))}><b>{n > 1 ? `${i.gk || i.t} ${n}건` : i.t}</b><span className="gt">{[...Array(y1 - 2026).keys()].map(m => <i key={m} style={{left: `${X(`${2027 + m}0101`)}%`}} />)}<i className="td" style={{left: `${X(NOW)}%`}} /><em className={con(i) ? '' : 'bd'} style={{left: `${X(s)}%`, width: `${X(e) - X(s)}%`}} /></span><span className="ge">{e.slice(0, 4)}년 {+e.slice(4, 6)}월까지</span><span className="ga">{sumWon(amt)}</span></button>)}
+    {more > 0 && <p>이 밖에 {more}갈래는 공시 탭에 있어요.</p>}
     {late.length > 0 && <p>예정일이 지났는데 끝났다는 공시를 찾지 못한 일: {late.map((i, n) => <span key={i.no}>{n > 0 && ', '}<button type="button" onClick={() => open(i.no)}>{i.t}</button> ({D(i.end)})</span>)}</p>}</section>;
 }
 
@@ -72,7 +73,7 @@ export function EvSide({t, sel, goProd, goNum}) {
   const i = cur(t, sel), th = i.thread || [[i.d, '공시', i.url], ...(i.end && i.end !== i.d ? [[i.end, i.grp === 'con' ? '계약 끝' : '끝날 예정', '']] : [])];
   return <div className="tsrc"><h2>{i.t}</h2>{i.won && <p className="big">{i.won}<small>원</small></p>}{i.pct && <p className="chw">{i.of}의 {i.pct}%</p>}
     <ol className="thr">{th.map(([d, a, u, n], j) => <li key={d + a} className={d > NOW ? 'fut' : ''}><time>{DY(d)}</time><b>{u ? <a href={u} target="_blank" rel="noopener noreferrer">{a}</a> : a}</b>{n && <p>{n}</p>}</li>)}</ol>
-    {!i.thread && i.end && i.end < NOW && i.end !== i.d && <p className="tno">예정일이 지났어요. 끝났다는 공시는 따로 찾지 못했어요.</p>}
+    {i.late && !i.thread && <p className="tno">예정일이 지났어요. 끝났다는 공시는 따로 찾지 못했어요.</p>}
     {i.facts?.length > 0 && <dl className="psp">{i.facts.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>}
     {i.raw?.length > 0 && <><h3>원문</h3><div className="oline erw">{i.raw.map(([a, b]) => <div key={a}><span>{a}</span><b>{b}</b></div>)}</div></>}
     <a className="open" href={i.url} target="_blank" rel="noopener noreferrer">공시 원문 열기</a>{i.go && t === '009150' && <p><button type="button" className="open" onClick={() => goProd(...i.go)}>이 제품 보기</button></p>}{NUMS(i) && <p><button type="button" className="open" onClick={() => goNum(NUMS(i)[0], qOf(i.d))}>{NUMS(i)[1]} 숫자와 같이 보기</button></p>}</div>;
