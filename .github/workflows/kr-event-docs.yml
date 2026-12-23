@@ -1,0 +1,44 @@
+name: 한국 공시 원문 (공급계약 · 투자 · 인수) 모으기 (OpenDART)
+
+# 거래소공시의 금액과 상대를 읽을 원문을 data-events-doc-kr 가지에 둬요. AI 를 쓰지 않아요.
+on:
+  workflow_dispatch:
+  push:
+    branches: [kr-filings]
+    paths: [scripts/kr_event_docs.py, .github/workflows/kr-event-docs.yml, data/kr_event_doc_codes.txt]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kr-event-docs
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: 받기
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          KR_OUT: /tmp/out/events-doc-kr
+          KR_LIST: /tmp/list/events-kr
+        run: |
+          mkdir -p /tmp/out/events-doc-kr /tmp/list
+          git fetch -q --depth 1 origin data-events-kr && git archive FETCH_HEAD events-kr | tar -x -C /tmp/list
+          if git fetch -q --depth 1 origin data-events-doc-kr; then git archive FETCH_HEAD events-doc-kr | tar -x -C /tmp/out; fi
+          python -u scripts/kr_event_docs.py
+      - name: data-events-doc-kr 가지에 저장
+        run: |
+          cd /tmp/out
+          git init -q -b data-events-doc-kr
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add events-doc-kr
+          git commit -q -m "한국 공시 원문: 계약과 투자 ($(date -u +%F))"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data-events-doc-kr

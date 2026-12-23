@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""한국 상장사 공시(주요사항보고 · 거래소공시)의 원문을 글로 받아요 (OpenDART 공개 자료). AI 를 쓰지 않아요.
+
+공급계약 · 시설투자 · 다른 회사 주식 취득 같은 거래소공시는 금액과 상대가 자료로 따로 오지 않아서 원문이 필요해요.
+- 대상: data/kr_event_doc_codes.txt 의 회사, $KR_LIST/list/{B,I}-*.json.gz 에 있는 공시. 설명회 안내 같은 알림은 빼요.
+- 결과: $KR_OUT/<종목코드>.json.gz  {접수번호: [접수일, 보고서 이름, 글]}. 이미 받은 것은 건너뛰어요. 키는 DART_API_KEY 에서만 읽고 찍지 않아요."""
+import concurrent.futures as cf, glob, gzip, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from kr_filings import KEY, body  # noqa: E402
+
+OUT, LIST = os.environ.get("KR_OUT", "/tmp/out/events-doc-kr"), os.environ.get("KR_LIST", "/tmp/out/events-kr")
+MAX = int(os.environ.get("KR_CALLS", "1500"))
+SKIP = re.compile(r"기업설명회|결산실적공시예고|최대주주등소유주식변동|주주명부폐쇄|주주총회|감사보고서|지배구조보고서|지속가능경영|공정거래자율|기타시장안내|집중일|소속부")
+
+
+def wanted(title):
+    return not SKIP.search(re.sub(r"\s", "", title))
+
+
+def main():
+    if not KEY:
+        print("DART_API_KEY 가 없어요."); return 1
+    os.makedirs(OUT, exist_ok=True)
+    codes = open(os.path.join(os.path.dirname(__file__), "..", "data", "kr_event_doc_codes.txt")).read().split()
+    old = {c: (json.load(gzip.open(p)) if os.path.exists(p := os.path.join(OUT, c + ".json.gz")) else {}) for c in codes}
+    todo = []
+    for f in glob.glob(os.path.join(LIST, "list", "[BI]-*.json.gz")):
+        todo += [(r[0], r[1], r[2], r[3]) for r in json.load(gzip.open(f)) if r[0] in old and r[2] not in old[r[0]] and wanted(r[3])]
+    todo = sorted(todo, key=lambda r: r[1], reverse=True)[:MAX]
+    n = {}
+
+    def one(r):
+        try:
+            old[r[0]][r[2]] = [r[1], r[3], body(r[2], True)]; return "받음"
+        except Exception as e:                           # 주소에 키가 들어 있을 수 있어서 종류만 적어요
+            return "실패 " + type(e).__name__
+    with cf.ThreadPoolExecutor(3) as ex:
+        for how in ex.map(one, todo):
+            n[how] = n.get(how, 0) + 1
+    for c, d in old.items():
+        with gzip.open(os.path.join(OUT, c + ".json.gz"), "wt", encoding="utf-8") as f:
+            json.dump(d, f, ensure_ascii=False)
+    print("공시", len(todo), n)
+    return 0 if n.get("받음") or not todo else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
