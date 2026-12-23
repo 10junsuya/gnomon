@@ -15,7 +15,7 @@ export function ProdMid({c, sel, setSel}) {
       <tbody>
         {M.map(m => <tr key={m.k}><th scope="row">{m.t}{m.s && <small>{m.s}</small>}</th>{SEG.map((s, i) => (
           <td key={s.k}><button type="button" className={cls(m.k, i)} onClick={() => setSel(v => ({...v, k: m.k, i}))}>
-            {m.bars ? <span className="mb">{m.bars(i).map((v, j) => <span key={j} className={j === 2 ? 'now' : ''}><i style={{height: `${v * 0.22}px`}} /><b>{v}%</b></span>)}</span> : m.v(i)}</button></td>))}</tr>)}
+            {m.bars ? <span className="mb"><svg width="44" height="26" aria-hidden="true"><line x1="0" x2="44" y1="0.5" y2="0.5" /><line x1="0" x2="44" y1="25.5" y2="25.5" />{m.bars(i).map((v, j) => <rect key={j} x={3 + j * 14} width="10" y={25 - v * 0.245} height={v * 0.245} className={j === 2 ? 'now' : ''} />)}</svg>{m.bars(i).map((v, j) => <b key={j} className={j === 2 ? 'now' : ''}>{v}%</b>)}</span> : m.v(i)}</button></td>))}</tr>)}
         <tr className="grp"><th colSpan={4}>무엇을 어디서 사 오나 (1~9월)</th></tr>
         {[0, 1].map(j => <tr key={j} className="mat"><th scope="row">{j ? '다음으로 큰 원재료' : '가장 큰 원재료'}</th>{MAT.map((a, i) => { const x = a[j]; return (
           <td key={i}><button type="button" className={cls('mat' + j, i)} onClick={() => setSel(v => ({...v, k: 'mat' + j, i}))}><b>{x[0]}</b><span>{x[1]}억 원, {x[2]}</span><span>{x[3]}</span>{x[4] && <span>사 오는 값 1년 전보다 {x[4]}</span>}</button></td>); })}</tr>)}

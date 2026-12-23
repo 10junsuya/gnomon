@@ -2,6 +2,7 @@
 import {useState, useEffect, useMemo, useRef} from 'react';
 import demo from './prodemo.json';
 import {ProdMid, ProdSide} from './ProProd';
+import ProChart from './ProChart';
 import './proco.css';
 
 const loadCo = t => new Promise(ok => { const s = document.createElement('script'); s.src = `./co/${t}.js`; s.onload = () => ok(window.NOMON?.[t]); s.onerror = () => ok(null); document.head.append(s); });
@@ -23,30 +24,13 @@ const UNIT = {pct: '%', day: '일'}, qn = q => `${q.slice(2, 4)}.${q.slice(5)}Q`
 const dart = no => `https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${no}`, day = d => `${d.slice(2, 4)}.${d.slice(4, 6)}.${d.slice(6)}`;
 const FILE = {'2026Q3': ['20261116001915', '분기보고서 (2026.09)'], '2025Q3': ['20261116001915', '분기보고서 (2026.09)의 1년 전 칸'], '2025Q4': ['20261116001915', '분기보고서 (2026.09)의 지난해 말 칸']};
 
+/* 차트 아래 칸: 비율이면 그 비율을 만든 첫 숫자, 금액이면 1년 전보다 늘어난 % */
+const subOf = m => (m.u ? BY[m.of[0]] : {k: m.k + '_y', t: '1년 전보다', u: 'pct'});
 function table(P, t) {
   const c = P.co[t], out = {};
   c[7].forEach((r, i) => { const o = {calc: r?.[17] || 0}; P.cols.forEach((k, j) => { o[k] = r ? r[j] : null; }); out[P.Q[c[6] + i]] = o; });
-  Object.keys(out).forEach(q => { const y = out[`${+q.slice(0, 4) - 1}${q.slice(4)}`]; ITEMS.forEach(m => { if (m.f) out[q][m.k] = m.f(out[q], y); }); });
+  Object.keys(out).forEach(q => { const y = out[`${+q.slice(0, 4) - 1}${q.slice(4)}`]; ITEMS.forEach(m => { if (m.f) out[q][m.k] = m.f(out[q], y); }); ITEMS.forEach(m => { const v = out[q][m.k], b = y?.[m.k]; if (!m.u) out[q][m.k + '_y'] = v != null && b > 0 ? (v / b - 1) * 100 : null; }); });
   return out;
-}
-
-function Chart({Q, sets, u, at, onAt}) {
-  const W = 860, H = 168, L = 4, R = 124, T = 12, B = 20, all = sets.flatMap(s => Q.map(q => s.d[q]?.[s.k])).filter(v => v != null);
-  if (!all.length) return <p className="tnone">이 항목은 공시에 없어요.</p>;
-  let lo = Math.min(...all), hi = Math.max(...all); if (lo > 0 && lo / hi < 0.6) lo = 0; if (hi < 0) hi = 0; const pad = (hi - lo || 1) * 0.08; hi += pad; if (lo !== 0) lo -= pad;
-  const x = i => L + i * (W - L - R) / (Q.length - 1), y = v => T + (hi - v) / (hi - lo) * (H - T - B);
-  const ends = sets.map((s, n) => { const i = Q.findLastIndex(q => s.d[q]?.[s.k] != null); return {n, i, v: s.d[Q[i]]?.[s.k], y: y(s.d[Q[i]]?.[s.k])}; }).sort((a, b) => a.y - b.y); ends.forEach((e, i) => { if (i && e.y - ends[i - 1].y < 15) e.y = ends[i - 1].y + 15; });
-  return (
-    <svg className="tchart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={sets.map(s => s.n).join(', ')}>
-      {[hi - pad, (hi + lo) / 2].map((v, i) => <g key={i}><line x1={L} x2={W - R} y1={y(v)} y2={y(v)} className="gl" /><text x={L} y={y(v) - 4} className="gt hl">{fmt(v, u)}{UNIT[u] || ''}</text></g>)}
-      <line x1={L} x2={W - R} y1={H - B} y2={H - B} className="ax" />
-      <line x1={x(Q.indexOf(at))} x2={x(Q.indexOf(at))} y1={T} y2={H - B} className="cur" />
-      {sets.map((s, n) => { let d = '', pen = false; Q.forEach((q, i) => { const v = s.d[q]?.[s.k]; if (v == null) pen = false; else { d += `${pen ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`; pen = true; } }); return <path key={s.t} d={d} className={'ln l' + n} />; })}
-      {sets[0].d[at]?.[sets[0].k] != null && <circle cx={x(Q.indexOf(at))} cy={y(sets[0].d[at][sets[0].k])} r="4" className="pt" />}
-      {ends.map(e => <text key={e.n} x={W - R + 8} y={e.y + 4} className={'nm l' + e.n}>{sets[e.n].n} <tspan>{fmt(e.v, u)}{UNIT[u] || ''}</tspan></text>)}
-      {Q.map((q, i) => q.endsWith('1') && <text key={q} x={x(i)} y={H - 5} className="gt">{q.slice(0, 4)}</text>)}
-      {Q.map((q, i) => <rect key={q} x={x(i) - (W - L - R) / Q.length / 2} y="0" width={(W - L - R) / Q.length} height={H} fill="transparent" onClick={() => onAt(q)} />)}
-    </svg>);
 }
 
 function Line({f}) {   // 원문의 그 줄: 찾은 칸만 짚어 준다
@@ -54,7 +38,7 @@ function Line({f}) {   // 원문의 그 줄: 찾은 칸만 짚어 준다
 }
 
 export default function ProCo() {
-  const [P, setP] = useState(null), [t, setT] = useState('009150'), [k, setK] = useState('invd'), [q, setQ] = useState('2026Q3'), [over, setOver] = useState([]), [w, setW] = useState(''), [mode, setMode] = useState('won'), [side, setSide] = useState('src'); const [C, setC] = useState(null), [tab, setTab] = useState(new URLSearchParams(location.search).get('v') || 'num'), [sel, setSel] = useState({k: 'use', i: 1, p: {}}); const box = useRef(null), inp = useRef(null);
+  const [P, setP] = useState(null), [t, setT] = useState('009150'), [k, setK] = useState('invd'), [q, setQ] = useState('2026Q3'), [over, setOver] = useState([]), [w, setW] = useState(''), [mode, setMode] = useState('won'), [side, setSide] = useState('src'); const [C, setC] = useState(null), [tab, setTab] = useState(new URLSearchParams(location.search).get('v') || 'num'), [sel, setSel] = useState({k: 'use', i: 1, p: {}}); const box = useRef(null), inp = useRef(null), tab_ = useRef(null);
   useEffect(() => { load().then(setP); }, []);
   useEffect(() => { let on = true; setC(null); loadCo(t).then(c => on && setC(c)); return () => { on = false; }; }, [t]);
   const D = useMemo(() => (P ? table(P, t) : null), [P, t]);
@@ -87,8 +71,8 @@ export default function ProCo() {
           <ul>{hits.map(h => <li key={h.c} aria-current={h.c === t}><button type="button" onClick={() => go(h.c)}><b>{h.n}</b><span>{h.a.map(v => v.toFixed(0)).join(' ')}</span></button><button type="button" className="ov" aria-pressed={over.includes(h.c)} aria-label={`${h.n} 차트에 겹치기`} disabled={h.c === t} onClick={() => setOver(o => (o.includes(h.c) ? o.filter(x => x !== h.c) : [...o.slice(-2), h.c]))}>{over.includes(h.c) ? '−' : '+'}</button></li>)}</ul></aside>
         <main className="tmid" tabIndex={0} ref={box} onKeyDown={key} aria-label="분기 숫자. 화살표로 움직여요">
           {tab === 'prod' ? (mine && C ? <ProdMid c={C} sel={sel} setSel={v => { setSel(v); setSide('src'); }} /> : <p className="tnone">시안에는 삼성전기의 제품만 넣었어요.</p>) : <>
-          <div className="tch"><h2>{m.t}{UNIT[m.u] ? ` (${UNIT[m.u]})` : ' (억 원)'}</h2><Chart Q={Q} u={m.u} at={q} onAt={setQ} sets={[{t, n: c[0], k, d: D}, ...over.map(o => ({t: o, n: P.co[o][0], k, d: table(P, o)}))]} /></div>
-          <table className="tt"><thead><tr><th>{mode === 'won' ? '억 원' : '매출이나 자산에 견준 %'}</th>{show.map(x => <th key={x} className={x === q ? 'on' : ''}>{qn(x)}</th>)}</tr></thead>
+          <ProChart Q={Q} m={m} sub={subOf(m)} fmt={fmt} at={q} onAt={setQ} tableRef={tab_} sets={[{t, n: c[0], d: D}, ...over.map(o => ({t: o, n: P.co[o][0], d: table(P, o)}))]} />
+          <table className="tt" ref={tab_}><thead><tr><th>{mode === 'won' ? '억 원' : '매출이나 자산에 견준 %'}</th>{show.map(x => <th key={x} className={x === q ? 'on' : ''}>{qn(x)}</th>)}</tr></thead>
             <tbody>{ROWS.map(r => (Array.isArray(r) ? <tr key={r[0]} className="grp"><th colSpan={13}>{r[0]}</th></tr>
               : <tr key={r.k} className={(r.k === k ? 'on ' : '') + (r.sub ? 'sub' : '')}><th scope="row"><button type="button" onClick={() => setK(r.k)}>{r.t}</button></th>{show.map(x => { const [v, u] = val(D[x], r); return <td key={x} className={(r.k === k && x === q ? 'cell' : '') + (v < 0 ? ' neg' : '')} onClick={() => { setK(r.k); setQ(x); setSide('src'); }}>{fmt(v, u)}{v != null && UNIT[u] === '%' ? '%' : ''}</td>; })}</tr>))}</tbody></table>
           </>}
