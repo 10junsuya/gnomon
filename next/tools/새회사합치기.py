@@ -15,5 +15,7 @@ for name in sys.argv[1:]:
     new = rd(f'{T}/new/{name}.json'); qf = f'{T}/new/{name}-q.json'; q = rd(qf) if os.path.exists(qf) else {}; memo = q.pop('_note', {})
     assert all(len(r) == 4 for rows in q.values() for r in rows)
     put(f'{R}/companies_aleph.json', new)
+    for rows in q.values():   # 상장 전이라 숫자가 없는 앞 분기는 빼요
+        while rows and rows[0][1:] == [None] * 3: rows.pop(0)
     if q: put(f'{R}/quarterly_hand.json', {t: {'name': new[t]['ko'], 'cur': 'USD', 'src': '회사 분기 발표 · SEC 공시', 'q': [[*r, 0] for r in rows], **({'note': memo[t]} if t in memo else {})} for t, rows in q.items()})
     print(name, {t: (len(r), r[-1][0]) for t, r in q.items()} or list(new))
