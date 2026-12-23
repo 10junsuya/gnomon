@@ -114,7 +114,7 @@ export function VsRank({P, t, sel, setSel}) {
 }
 
 /* 오른쪽: 고른 칸의 셈법과 그 분기 보고서 */
-let RC = null; const loadRc = () => (RC ??= new Promise(ok => { if (window.PRORC) return ok(window.PRORC); const s = document.createElement('script'); s.src = './prorc.js'; s.onload = () => ok(window.PRORC || {}); s.onerror = () => ok({}); document.head.append(s); }));
+let RC = null; export const loadRc = () => (RC ??= new Promise(ok => { if (window.PRORC) return ok(window.PRORC); const s = document.createElement('script'); s.src = './prorc.js'; s.onload = () => ok(window.PRORC || {}); s.onerror = () => ok({}); document.head.append(s); }));
 export function VsSide({P, t, sel, setSel, see}) {
   const [rc, setRc] = useState(null); useEffect(() => { let on = 1; loadRc().then(v => on && setRc(v)); return () => { on = 0; }; }, []);
   const L = listOf(P, t, sel), c = sel.c && (L.includes(sel.c) || sel.v === 'rank') && P.co[sel.c] ? sel.c : t, m = metOf(t, sel), n = sel.n, r = rec(P, c, sel.q, n), y = rec(P, c, ago(sel.q), n), v = val(P, c, sel.q, n, m), Q = P.Q, i = Q.indexOf(sel.q), o = P.co[c], no = q => rc?.[c]?.split(',')[Q.indexOf(q)], use = [...new Set(m[4])], pq = Q[i - 1], gap = q => { const b = q && val(P, c, q, n, m); if (v == null || b == null) return null; if (m[2]) { const d = v - b; return `${show(b, m[2])}, ${d >= 0 ? '+' : '−'}${show(Math.abs(d), m[2]).replace('%', '%p')}`; } return b > 0 ? `${show(b, '')}, ${v >= b ? '+' : '−'}${Math.abs((v / b - 1) * 100).toFixed(1)}%` : show(b, ''); };

@@ -24,7 +24,7 @@ export function SumNums({P, t, D, Q, item, fmt, toNum}) {
 const jo = v => won(v * 1e8).replace(/^$/, '0억');
 export function sumNews({P, t, D, Q, items}) {
   const out = [], seen = new Set(), val = (m, q) => D[q]?.[m.k] ?? null, say = (m, v) => (m.u ? `${v < 0 ? '−' : ''}${Math.abs(v).toFixed(m.u === 'day' ? 0 : m.u === 'pct2' ? 2 : 1)}${U[m.u]}` : `${v < 0 ? '−' : ''}${jo(Math.abs(v))} 원`), big = m => (m.u === 'pct' || m.u === 'pct2' ? ['높아요', '낮아요'] : m.u === 'day' || m.u === 'yr' ? ['길어요', '짧아요'] : ['많아요', '적어요']);
-  items.filter(m => !['revg', 'cogs', 'sga', 'gp', 'ar', 'inv', 'assets', 'liab', 'eq', 'capex'].includes(m.k) && val(m, LQ) != null).forEach(m => {
+  items.filter(m => !['revg', 'cogs', 'sga', 'gp', 'ar', 'inv', 'assets', 'liab', 'eq', 'capex', 'ca', 'cl', 'sgam', 'cfom', 'nir', 'cur'].includes(m.k) && val(m, LQ) != null).forEach(m => {
     const a = Q.map(q => [q, val(m, q)]).filter(x => x[1] != null), n = a.length, v = val(m, LQ), z = a.map(x => x[1]); if (n < 12) return; const nm = m.ft || m.t, w = big(m), from = a[0][0].endsWith('1') ? `${a[0][0].slice(0, 4)}년 이후` : `${a[0][0].slice(0, 4)}년 ${a[0][0].slice(5)}분기 이후`;
     if ((m.k === 'op' || m.k === 'ni') && z[n - 2] * v < 0) { out.push({g: '숫자', s: `${nm}이 ${v > 0 ? '흑자' : '적자'}로 바뀌었어요`, v: say(m, v), go: ['num', m.k], w: 3}); seen.add(m.k); return; }
     if (v === Math.max(...z) && z.filter(x => x === v).length === 1) { out.push({g: '숫자', s: `${nm}, ${from} 가장 ${w[0]}`, v: say(m, v), go: ['num', m.k], w: 2}); seen.add(m.k); return; }

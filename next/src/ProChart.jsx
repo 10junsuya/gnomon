@@ -6,7 +6,7 @@ const ticks = (lo, hi, n) => { const raw = (hi - lo || Math.abs(hi) || 1) / n, p
 const short = (v, u) => (u ? `${+v.toFixed(u === 'pct2' ? 2 : 1)}${U[u]}` : v.toLocaleString('ko-KR'));
 const ql = q => `${q.slice(0, 4)}년 ${q.slice(5)}분기`;
 
-export default function ProChart({Q, sets, m, sub, at, onAt, fmt, tableRef, marks = {}, all, setAll}) {
+export default function ProChart({Q, sets, m, sub, at, onAt, fmt, tableRef, marks = {}, all, setAll, lab, pn, fix}) {
   const [hov, setHov] = useState(null), [g, setG] = useState(null), box = useRef(null);
   useLayoutEffect(() => {
     const read = () => { const o = box.current?.getBoundingClientRect(), th = [...(tableRef.current?.querySelectorAll('thead th') || [])].slice(1); if (o && th.length) setG({w: o.width, c: th.map(e => { const r = e.getBoundingClientRect(); return [r.left - o.left, r.width]; })}); };
@@ -17,10 +17,10 @@ export default function ProChart({Q, sets, m, sub, at, onAt, fmt, tableRef, mark
   const y0 = q => `${+q.slice(0, 4) - 1}${q.slice(4)}`, d0 = sets[0].d, pq = Q[Q.indexOf(cur) - 1], v = get(sets[0], cur);
   const gap = o => { const b = d0[o]?.[m.k]; if (v == null || b == null) return '–'; if (u) { const x = v - b, r = Math.abs(x).toFixed(u === 'day' ? 0 : u === 'pct2' ? 2 : 1); return `${+r === 0 ? '' : x > 0 ? '+' : '−'}${r}${U[u] === '%' ? '%p' : U[u]}`; } if (b <= 0) return '–'; const x = (v / b - 1) * 100; return `${x >= 0 ? '+' : '−'}${Math.abs(x).toFixed(1)}%`; };
   const head = (
-    <div className="chd"><h2>{m.t}{!u && <small>억 원</small>}</h2><span className="cq">{ql(cur)}</span>
+    <div className="chd"><h2>{m.t}{!u && <small>억 원</small>}</h2><span className="cq">{(lab || ql)(cur)}</span>
       {sets.map((s, n) => <span key={s.t} className="cs">{!one && <i className={'l' + n} />}{!one && s.n} <b>{fmt(get(s, cur), u)}{get(s, cur) != null && U[u]}</b></span>)}
-      {one && <><span className="cs">앞 분기보다 <b>{gap(pq)}</b></span><span className="cs">1년 전보다 <b>{gap(y0(cur))}</b></span></>}
-      <span className="crange" role="group" aria-label="기간">{[[false, '3년'], [true, `${Q[0].slice(0, 4)}년부터`]].map(([a, n]) => <button key={n} type="button" aria-pressed={all === a} onClick={() => setAll(a)}>{n}</button>)}</span></div>);
+      {one && <><span className="cs">{pn || '앞 분기보다'} <b>{gap(pq)}</b></span><span className="cs">1년 전보다 <b>{gap(y0(cur))}</b></span></>}
+      {!fix && <span className="crange" role="group" aria-label="기간">{[[false, '3년'], [true, `${Q[0].slice(0, 4)}년부터`]].map(([a, n]) => <button key={n} type="button" aria-pressed={all === a} onClick={() => setAll(a)}>{n}</button>)}</span>}</div>);
   let svg = null;
   if (g && vals.length) {
     const L = g.c[0][0], R = g.w, bw = all ? (R - L) / qs.length : 0, X = i => Math.round(all ? L + bw * (i + 0.5) : g.c[i][0] + g.c[i][1] / 2) + 0.5, cw = all ? bw : g.c[0][1], col = one && !u && !m.bs;
