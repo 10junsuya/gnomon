@@ -1,7 +1,7 @@
 // Pro 회사 작업 화면 (시안). 왼쪽 회사 목록, 가운데 분기 숫자, 오른쪽 셈법과 원문이 한 화면에서 같이 움직인다
 import {useState, useEffect, useMemo, useRef} from 'react';
 import demo from './prodemo.json';
-import {ProdMid, ProdSide} from './ProProd';
+import {ProdMid, ProdSide, ProdSupply} from './ProProd';
 import {SumMid, SumSide} from './ProSum';
 import ProChart from './ProChart';
 import './proco.css';
@@ -39,7 +39,7 @@ function Line({f}) {   // 원문의 그 줄: 찾은 칸만 짚어 준다
 }
 
 export default function ProCo() {
-  const [P, setP] = useState(null), [t, setT] = useState('009150'), [k, setK] = useState('invd'), [q, setQ] = useState('2026Q3'), [over, setOver] = useState([]), [w, setW] = useState(''), [mode, setMode] = useState('won'), [side, setSide] = useState('src'); const [C, setC] = useState(null), [tab, setTab] = useState(new URLSearchParams(location.search).get('v') || 'sum'), [sm, setSm] = useState('s1'), [sel, setSel] = useState({k: 'use', i: 1, p: {}}); const box = useRef(null), inp = useRef(null), tab_ = useRef(null);
+  const [P, setP] = useState(null), [t, setT] = useState('009150'), [k, setK] = useState('invd'), [q, setQ] = useState('2026Q3'), [over, setOver] = useState([]), [w, setW] = useState(''), [mode, setMode] = useState('won'), [side, setSide] = useState('src'); const [C, setC] = useState(null), [tab, setTab] = useState(new URLSearchParams(location.search).get('v') || 'sum'), [sm, setSm] = useState('s1'), [sel, setSel] = useState({k: 'sup', i: 0, pin: 1, p: {}}); const box = useRef(null), inp = useRef(null), tab_ = useRef(null);
   useEffect(() => { load().then(setP); }, []);
   useEffect(() => { let on = true; setC(null); loadCo(t).then(c => on && setC(c)); return () => { on = false; }; }, [t]);
   const D = useMemo(() => (P ? table(P, t) : null), [P, t]);
@@ -81,8 +81,8 @@ export default function ProCo() {
           </>}
         </main>
         <aside className="tright">
-          <div className="ttab" role="tablist">{[['src', tab === 'prod' && sel.k === 'item' ? '제품 설명' : tab === 'sum' && sm[0] === 'q' ? '답과 근거' : '셈법과 원문'], ['ev', '회사에 생긴 일']].map(([a, n]) => <button key={a} type="button" role="tab" aria-selected={side === a} onClick={() => setSide(a)}>{n}</button>)}</div>
-          {side === 'src' && tab === 'sum' ? (mine && C && <SumSide c={C} sel={sm} toNum={toNum} />) : side === 'src' && tab === 'prod' ? (mine && C && <ProdSide c={C} sel={sel} />) : side === 'src' ? <div className="tsrc">
+          <div className="ttab" role="tablist">{[['src', tab === 'prod' && sel.k === 'sup' ? '부품과 회사' : tab === 'prod' && sel.k === 'item' ? '제품 설명' : tab === 'sum' && sm[0] === 'q' ? '답과 근거' : '셈법과 원문'], ['ev', '회사에 생긴 일']].map(([a, n]) => <button key={a} type="button" role="tab" aria-selected={side === a} onClick={() => setSide(a)}>{n}</button>)}</div>
+          {side === 'src' && tab === 'sum' ? (mine && C && <SumSide c={C} sel={sm} toNum={toNum} />) : side === 'src' && tab === 'prod' ? (mine && C && (sel.k === 'sup' ? <ProdSupply i={sel.i} pin={sel.pin} setPin={n => setSel(v => ({...v, pin: n}))} go={x => { go(x); setTab('num'); }} /> : <ProdSide c={C} sel={sel} />)) : side === 'src' ? <div className="tsrc">
             <h2>{m.t}, {ql(q)}</h2><p className="big">{fmt(cell[k], m.u)}<small>{UNIT[m.u] || '억 원'}</small></p>
             <dl><dt>앞 분기</dt><dd>{fmt(D[prev]?.[k], m.u)}{UNIT[m.u] || ''}</dd><dt>1년 전</dt><dd>{fmt(D[ago]?.[k], m.u)}{UNIT[m.u] || ''}</dd></dl>
             {m.how && <><h3>셈법</h3><p className="how">{m.how}</p><p className="how num">{k === 'invd' ? `${fmt(cell.inv)} ÷ ${fmt(cell.cogs)} × 91` : k === 'ard' ? `${fmt(cell.ar)} ÷ ${fmt(cell.rev)} × 91` : k === 'fcf' ? `${fmt(cell.cfo)} − ${fmt(cell.capex)}` : k === 'revg' ? `(${fmt(cell.rev)} − ${fmt(D[ago]?.rev)}) ÷ ${fmt(D[ago]?.rev)}` : `${fmt(cell[m.of[0]])} ÷ ${fmt(cell[m.of[1]])}`}</p></>}
