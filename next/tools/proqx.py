@@ -11,7 +11,7 @@ Q = lambda p: f"{p[:4]}Q{int(p[5:]) // 3}"
 def names(x, i, n):   # 바로 위 머리줄: 칸 수가 같고 숫자가 없는 줄
     for j in range(i - 1, max(-1, i - 45), -1):
         h = re.split(r' ?\| ?', x[j])
-        if len(h) >= n > 3 and len(h) - n <= 1 and not any(re.match(r'^[(△-]?\s*\d', w) and not re.search('[가-힣]', w) for w in h) and sum(bool(w) for w in h[1:]) >= n - 2: return [re.sub(r'\(주\)|㈜|부문$', '', w)[:12] for w in h[1:n]]
+        if len(h) >= n > 3 and len(h) - n <= 1 and not any(re.match(r'^[(△-]?\s*\d', w) and not re.search('[가-힣]', w) for w in h) and sum(bool(w) for w in h[1:]) >= n - 2: return [re.sub(r'\(주\)|㈜|부문$', '', w)[:18] for w in h[1:n]]
         if x[j].startswith('#'): return None
 class Co:
     def __init__(s, code): s.c, s.d, s.rows = code, json.load(gzip.open(f'{HIST}/{code}.json.gz')), []; s.x = {p: v[2].split('\n') for p, v in s.d.items()}; OUT[code] = s
@@ -150,7 +150,7 @@ def se(nm): return lambda p, x: (lambda r: ([r[0]], [r[1]]) if len(r) >= 2 else 
 for key, t, nm, of in [('cu', '콘덴서', '컴포넌트', 'cap'), ('su', '반도체 기판', '패키지솔루션', 'sub'), ('mu', '카메라', '광학', 'camm')]: util(e, key, t, '가동률', se(nm), (0, 3), (0, 3), ('2024Q3',) if key == 'mu' else (), of)
 def ccl(p, x):
     i = next(i for i, l in enumerate(x) if re.search(r'^\(3\) 가동률', l)); r = [l for l in x[i:i + 9] if '동박적층판' in l]; assert len(r) == 4, (p, r); return r, r
-util(d, 'cclu', '동박적층판 공장 네 곳', '전자BG', ccl, (0, 3), (0, 4), of='dbg')
+util(d, 'cclu', '동박적층판 공장 넷', '전자BG', ccl, (0, 3), (0, 4), of='dbg')
 RD = r'^연구개발비용 (합계|계)'
 e.add('rd', '연구개발비', '연구개발', RD, 1, .01, skip=('2024Q3',), note='2024년 3분기는 회사가 기준을 바꿔 적어서 비웠어요.'); k.add('rd', '연구개발비', '연구개발', RD, 1, .01); a.add('rd', '연구개발비', '연구개발', RD, 2, 1e-5)
 # ---- 이름: Pro 는 정식 용어, 쉬운 설명은 오른쪽 칸에
