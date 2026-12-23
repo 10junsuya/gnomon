@@ -90,12 +90,12 @@
 .srail { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); } .srail > div { min-width: 0; } .srail p { overflow-wrap: anywhere; }
 .xs { margin-bottom: 10px; } .xs .oline + .oline { margin-top: 4px; } .xh { padding: 0 14px; font-size: 11.5px; color: var(--color-muted); margin: 6px 0 2px; }
 .tback { display: flex; align-items: center; gap: var(--space-3xs); width: 208px; margin: 0 var(--space-3xs) 0 calc(-1 * var(--space-xs)); }
-.tback button { display: flex; align-items: center; justify-content: center; flex: none; gap: var(--space-2xs); height: 28px; padding: 0 var(--space-xs); border-radius: 12px; color: var(--color-ink-2); transition: background-color var(--dur-micro) var(--ease-out); }
-.tback .b { flex: 0 1 auto; min-width: 0; padding: 0 var(--space-sm) 0 var(--space-xs); font-weight: 600; color: var(--color-ink); background: var(--color-paper-3); } .tback .b span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .tback svg { flex: none; }
+.tback button { display: flex; align-items: center; justify-content: center; flex: none; gap: var(--space-2xs); width: 32px; height: 28px; border-radius: 12px; color: var(--color-ink); transition: background-color var(--dur-micro) var(--ease-out); }
+.tback svg { flex: none; } .tback .b { flex: 0 1 auto; justify-content: flex-start; width: auto; min-width: 0; padding: 0 var(--space-sm) 0 var(--space-xs); font-weight: 600; background: var(--color-paper-3); } .tback .b span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tback button:not(:disabled):hover, .trec [aria-expanded=true] { background: var(--color-rule); } .tback button:not(:disabled):active { background: var(--color-rule-2); }
-.tback button:disabled { font-weight: 400; color: var(--color-muted); background: none; cursor: default; }
+.tback button:disabled { color: var(--color-rule-2); cursor: default; }
 .tback button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.trec { position: relative; margin-left: auto; }
+.trec { position: relative; }
 .trl { position: absolute; z-index: var(--z-dropdown); top: calc(100% + var(--space-2xs)); left: 0; width: 248px; padding: var(--space-2xs); background: var(--color-key-face); border: 1px solid var(--color-rule-2); border-radius: var(--radius-card); box-shadow: var(--shadow-pop); } .trl p { padding: var(--space-2xs) var(--space-xs); font-size: 11.5px; color: var(--color-muted); }
 .trl li button { justify-content: space-between; width: 100%; height: 32px; padding: 0 var(--space-xs); border-radius: 4px; } .trl li b { font-weight: 600; color: var(--color-ink); } .trl li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--color-muted); }
 .tco h1 { white-space: nowrap; }
