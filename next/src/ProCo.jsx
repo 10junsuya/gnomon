@@ -106,7 +106,11 @@ export default function ProCo() {
   }, []);
   if (!P) return <div className="term"><p className="tnone">숫자를 불러오는 중이에요</p></div>;
   const mine = t === '009150', G = cos(t) && {...cos(t), chain: chainOf(t)}, full = mine || G; const c = P.co[t], Q = P.Q.slice(0, P.Q.indexOf('2026Q3') + 1), yrs = [...Q.filter(x => x.endsWith('4')), '2026Q3'], show = per === 'yr' ? yrs : Q.slice(-12), DN = per === 'q' ? D : D4, NQ = per === 'yr' ? yrs : Q, m = item(t, k) || BY.rev, cell = DN[q] || {}, prev = Q[Q.indexOf(q) - 1], prevN = NQ[NQ.indexOf(q) - 1], lab = x => (per === 'q' ? ql(x) : per === 'yr' && x.endsWith('4') ? `${x.slice(0, 4)}년 한 해` : `${ql(x)}까지 1년`), ch = x => (per === 'yr' ? (x.endsWith('4') ? `${x.slice(0, 4)}년` : '최근 1년') : qn(x)), ago = `${+q.slice(0, 4) - 1}${q.slice(4)}`;
-  const move = a => { setTab(a); if (a === 'vs' && sel.i) setTw(v => { const p = sel.i === 2 ? 'cam' : 'sub'; return v.p === p ? v : {...firstTwin, p}; }); setSide(a === 'prod' && !sel.k ? 'sup' : 'src'); };
+  const home = a => {   // 보고 있는 탭을 한 번 더 누르면 그 탭의 첫 화면으로
+    ({num: () => { setK(START[t] || 'invd'); setQ('2026Q3'); setOver([]); setMode('won'); setPer('q'); setAll(false); }, prod: () => setSel(first), ev: () => setEv(firstEv), vs: () => { setBy(vsOf(t)); setTw(firstTwin); }, chain: () => { setCg(''); setCx({v: 'list', d: null}); }, sum: () => setSm(t === '009150' ? 's1' : 'mix0')})[a]?.();
+    setPk(null); setSide(a === 'prod' ? 'sup' : 'src'); document.querySelectorAll('.tmid').forEach(e => { e.scrollTop = 0; });
+  };
+  const move = a => { if (a === tab) return home(a); setTab(a); if (a === 'vs' && sel.i) setTw(v => { const p = sel.i === 2 ? 'cam' : 'sub'; return v.p === p ? v : {...firstTwin, p}; }); setSide(a === 'prod' && !sel.k ? 'sup' : 'src'); };
   const openEv = no => { setEv({...firstEv, y: evFind(t, no)?.d.slice(0, 4) || '2026', id: no}); setTab('ev'); setSide('src'); }, openCon = no => { setEv({...firstEv, k: 'con', id: no}); setTab('ev'); setSide('src'); };
   /* 지금 자리 */
   const TN = {sum: '개요', prod: G?.kind === '은행' ? '하는 일' : '제품', num: '숫자', chain: G?.chain?.name || '거래 상대', ev: '공시', vs: '비교'};
