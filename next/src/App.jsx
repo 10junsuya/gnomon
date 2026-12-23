@@ -11,6 +11,7 @@ const ProFind = lazy(() => import('./ProFind').then(m => ({default: m.ProFind}))
 const ProOut = lazy(() => import('./ProFind').then(m => ({default: m.ProOut})));
 const ProCallPage = lazy(() => import('./ProCall').then(m => ({default: m.ProCallPage})));
 const ProCalPage = lazy(() => import('./ProCall').then(m => ({default: m.ProCalPage})));
+const ProCo = lazy(() => import('./ProCo'));
 const ProMap = lazy(() => import('./ProMap'));
 const ProBoard = lazy(() => import('./ProSmall').then(m => ({default: m.ProBoard})));
 const ProMe = lazy(() => import('./ProSmall').then(m => ({default: m.ProMe})));
@@ -129,6 +130,7 @@ function Pro() {
 }
 
 export default function App() {
+  if (S === 'pro' && PP === 'co') return <div className="app"><Suspense fallback={null}><ProCo /></Suspense></div>;
   return (
     <div className="app">
       <Top on={S === 'map' ? '산업 지도' : S === 'co' || S === 'vs' ? '회사' : S === 'proj' ? '프로젝트' : S === 'watch' ? '관심 회사' : S === 'cal' ? '발표 캘린더' : S === 'ind' ? '지표' : ''} />
