@@ -82,7 +82,7 @@ function Nums({c, ks}) {
   const fs = ks.map(k => fact(c, k)).filter(Boolean); if (!fs.length) return null;
   return (
     <div className="tblwrap"><table className="tbl ntab"><thead><tr><th scope="col"><span className="sr">숫자</span></th><th scope="col" className="num">지금</th><th scope="col" className="num">1년 전</th><th scope="col">무엇을 보여 주나</th></tr></thead>
-      <tbody>{fs.map(f => <tr key={f.k}><th scope="row">{f.t}<small>{f.d.split(/(?<=요)\. /)[0].replace(/\.?$/, '')}</small></th><td className="num"><Num f={f} /></td><td className="num">{f.was || '아직 못 모음'}{f.wq && <small>{f.wq}</small>}</td><td className="wrap">{f.d.split(/(?<=요)\. /)[0].replace(/\.?$/, '')}</td></tr>)}</tbody></table></div>);
+      <tbody>{fs.map(f => <tr key={f.k}><th scope="row">{f.t}<small>{f.d.split(/(?<=요)\. /)[0].replace(/\.?$/, '')}</small></th><td className="num"><Num f={f} /></td><td className="num">{f.was || <span className="muted">–</span>}{f.wq && <small>{f.wq}</small>}</td><td className="wrap">{f.d.split(/(?<=요)\. /)[0].replace(/\.?$/, '')}</td></tr>)}</tbody></table></div>);
 }
 function Chart({c, b}) {
   const own = c.inv?.m[b.m], rows = c.f || (c.q?.q || []).map(r => r.slice(0, 4)), ser = own ? own.ser.slice(-b.n) : series(rows, b.m, b.n); if (ser.length < 3) return null;
@@ -95,7 +95,7 @@ function HBars({b, steps}) {
   const lo = Math.min(0, ...seg.map(x => x[0])), all = Math.max(0, ...seg.map(x => x[1])) - lo || 1;
   return (
     <figure className="fig"><figcaption>{b.cap}, {b.u}</figcaption>
-      <ul className="hbars">{b.r.map(([n, v, t, w], i) => <li key={n}><span>{n}{w && <small>{w}</small>}</span><i aria-hidden="true">{lo < 0 && <s style={{insetInlineStart: `${-lo / all * 100}%`}} />}<u className={v < 0 ? 'loss' : ''} style={{insetInlineStart: `${(seg[i][0] - lo) / all * 100}%`, inlineSize: `${Math.max(0.6, (seg[i][1] - seg[i][0]) / all * 100)}%`}} /></i><b>{t}</b></li>)}</ul></figure>);
+      <ul className="hbars">{b.r.map(([n, v, t, w], i) => <li key={n}><span>{n}{w && <small>{w}</small>}</span><i aria-hidden="true">{lo < 0 && <s style={{insetInlineStart: `${-lo / all * 100}%`}} />}<u className={v < 0 ? 'loss' : ''} style={{insetInlineStart: `${(seg[i][0] - lo) / all * 100}%`, inlineSize: `${Math.max(0.6, (seg[i][1] - seg[i][0]) / all * 100)}%`}} /></i><b>{v < 0 && /^\d/.test(t) ? '−' : ''}{t}</b></li>)}</ul></figure>);
 }
 const Table = ({b}) => <div className="tblwrap"><table className="tbl wraps"><thead><tr>{b.h.map(h => <th key={h} scope="col">{h}</th>)}</tr></thead><tbody>{b.r.map((r, i) => <tr key={i}>{r.map((x, j) => j ? <td key={j} data-h={b.h[j]}>{x === '-' ? <span className="muted">–</span> : x}</td> : <th key={j} scope="row">{x}</th>)}</tr>)}</tbody></table></div>;
 
@@ -146,7 +146,7 @@ export default function Overview({c, go}) {
   /* 옆 칸은 스크롤을 따라와요. 화면보다 길면 끝이 보이는 데서 멈춰요 */
   const stick = useCallback(el => { if (!el) return; const o = new ResizeObserver(() => el.style.setProperty('--rt', `${Math.min(0, innerHeight - el.offsetHeight)}px`)); o.observe(el); o.observe(document.documentElement); return () => o.disconnect(); }, []);
   const riv = c.peers.slice(0, 4), rail = L.rail.length ? L.rail.map(([h, r]) => [h, r.map(([n, t, d]) => [n, t, d, /^\d{6}$/.test(t) ? 1 : 0])]) : [[c.lab[0], c.up.slice(0, 5)], [c.lab[1], c.down.slice(0, 5)]];
-  if (!rail.some(([h]) => /겨루/.test(h)) && riv.length && !L.sec.some(s => s.b.some(b => b.k === '경쟁'))) rail.push(['겨루는 곳', riv]);
+  if (!rail.some(([h]) => /겨루/.test(h)) && riv.length && !L.sec.some(s => s.b.some(b => b.k === '경쟁'))) rail.push([riv.every(r => /^같은 분야/.test(r[2])) ? '같은 분야의 회사' : '겨루는 곳', riv]);
   const qs = [...new Set(top.map(x => x.q).filter(Boolean))];
   return (
     <Ctx.Provider value={{open, cur: f?.k}}>

@@ -586,7 +586,7 @@ th:has(> .sr) { position: relative; }
 .ans { max-width: 46rem; line-height: 1.65; color: var(--color-ink-2); }
 .figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg); align-items: end; } .ov .colead { max-width: 46rem; font-size: var(--text-lg); line-height: 1.6; margin: 0; }
 .ov .hund .big { font-size: var(--text-md); margin: 0; } .ov .facts > div { grid-template-columns: 184px minmax(0, 1fr); } .ov .riv li { grid-template-columns: 184px minmax(0, 1fr); }
-.ntab th small { display: none; font-weight: 400; } .ntab .num { white-space: nowrap; } .ntab td.wrap { color: var(--color-ink-2); }
+.ntab th small { display: none; font-weight: 400; } .ntab .num { white-space: nowrap; } .ntab td.wrap { color: var(--color-ink-2); } .band .ntab td.wrap { color: inherit; } .band .ntab td small { color: inherit; opacity: .7; }
 .wraps td, .wraps th { white-space: normal; } .wraps tbody th { min-width: 9em; }
 .fig { margin: 0; } .fig figcaption { font-size: var(--text-sm); color: var(--color-muted); margin-bottom: var(--space-xs); }
 .qbars { display: block; width: 100%; height: auto; } .qbars rect { fill: var(--color-glyph-2); } .qbars .end { fill: var(--color-accent); } .qbars .loss { fill: var(--color-ink-2); } .qbars line { stroke: var(--color-rule-2); }
