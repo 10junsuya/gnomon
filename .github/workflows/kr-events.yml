@@ -1,0 +1,46 @@
+name: 한국 상장사에 생긴 일 모으기 (OpenDART)
+
+# 전환사채, 소송, 합병, 영업정지 같은 공시 목록과 내용을 data-events-kr 가지에 둬요. AI 를 쓰지 않아요.
+on:
+  workflow_dispatch:
+  push:
+    branches: [kr-filings]
+    paths: [.github/workflows/kr-events.yml, scripts/kr_events.py]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kr-events
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/kr_events.py --selftest
+      - name: 받기
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          KR_OUT: /tmp/out/events-kr
+          KR_FROM: "2026"
+          KR_CALLS: "3000"
+        run: |
+          mkdir -p /tmp/out/events-kr
+          if git fetch -q --depth 1 origin data-events-kr; then git archive FETCH_HEAD events-kr | tar -x -C /tmp/out; fi
+          python -u scripts/kr_events.py
+      - name: data-events-kr 가지에 저장
+        run: |
+          cd /tmp/out
+          git init -q -b data-events-kr
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          du -sh events-kr
+          git add events-kr
+          git commit -q -m "상장사에 생긴 일 ($(date -u +%F))"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data-events-kr
