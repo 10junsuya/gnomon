@@ -13,12 +13,13 @@ export function ProdLeft({c, sel, setSel}) {
   return <><button type="button" className="vsb" aria-pressed={!!sel.vs} onClick={() => setSel(sel.vs ? {...first} : {...first, vs: 1, k: 'use', i: 0})}>사업끼리 견주기</button><h2>제품 {c.cats.reduce((n, g) => n + g.items.length, 0)}개</h2>{SEG.map((s, i) => <section key={s.k} className="pl"><h3>{s.k}<small>매출의 {SHARE[i]}</small></h3><ul>{c.cats[s.cat].items.map((x, j) => <li key={x.name}><button type="button" aria-pressed={!sel.vs && sel.i === i && sel.j === j} onClick={() => setSel({i, j, k: null, pin: null})}>{x.name}</button></li>)}</ul></section>)}</>;
 }
 
-/* 견주기: 사업을 아래로 늘어놓아 몇 개가 되어도 같은 모양. 줄 순서는 고른 칸이 큰 순서 */
+/* 견주기: 사업이 열, 항목이 줄. 왼쪽 항목을 누르면 큰 사업부터 선다 */
 function ProdVs({c, sel, setSel}) {
-  const cols = ['rev', 'share', 'opm', 'asp', 'use', 'inv', 'invp', 'exp'].map(k => M.find(m => m.k === k)), num = (m, i) => (m.bars ? m.bars(i)[2] : +m.v(i).replace(/[,%+]/g, '').replace('−', '-')), by = M.find(m => m.k === sel.k) || cols[0], order = SEG.map((_, i) => i).sort((a, b) => num(by, b) - num(by, a));
-  return <article className="p1"><h2>사업끼리 견주기</h2><p className="lead">2026년 1~9월. 칸을 누르면 그 항목이 큰 순서로 바뀌고 원문이 나와요.</p>
-    <table className="vs"><thead><tr><th>사업</th>{cols.map(m => <th key={m.k} className={sel.k === m.k ? 'on' : ''}>{{invp: '매출에서 시설에 쓴 몫', share: '매출 몫'}[m.k] || m.t}{['rev', 'inv'].includes(m.k) && <small>억 원</small>}{m.k === 'asp' && <small>1년 전보다</small>}{m.k === 'use' && <small>24, 25, 26년</small>}</th>)}</tr></thead>
-      <tbody>{order.map(i => <tr key={i}><th scope="row"><Art c={c} k={c.cats[SEG[i].cat].items[0].art} /><b>{SEG[i].k}</b></th>{cols.map(m => <td key={m.k} className={sel.k === m.k ? 'on' : ''}><button type="button" aria-pressed={sel.k === m.k && sel.i === i} onClick={() => setSel(v => ({...v, k: m.k, i}))}>{m.bars ? <Use v={m.bars(i)} /> : m.v(i)}</button></td>)}</tr>)}</tbody></table></article>;
+  const rows = ['rev', 'share', 'opm', 'asp', 'use', 'inv', 'invp', 'exp'].map(k => M.find(m => m.k === k)), num = (m, i) => (m.bars ? m.bars(i)[2] : +m.v(i).replace(/[,%+]/g, '').replace('−', '-')), by = M.find(m => m.k === (sel.by || 'rev')), order = SEG.map((_, i) => i).sort((a, b) => num(by, b) - num(by, a));
+  return <article className="p1 twin"><h2>사업끼리 견주기</h2><p className="lead">2026년 1~9월. 왼쪽 항목을 누르면 그 항목이 큰 사업부터 서요.</p>
+    <table className="col"><colgroup><col style={{width: 132}} />{order.map(i => <col key={i} />)}</colgroup>
+      <thead><tr><th aria-label="항목" />{order.map(i => <th key={i}><Art c={c} k={c.cats[SEG[i].cat].items[0].art} /><b>{SEG[i].k}</b></th>)}</tr></thead>
+      <tbody>{rows.map(m => <tr key={m.k}><th scope="row"><button type="button" aria-pressed={by === m} onClick={() => setSel(v => ({...v, by: m.k}))}>{m.t}{m.s && <small>{m.s}</small>}</button></th>{order.map(i => <td key={i}><button type="button" aria-pressed={sel.k === m.k && sel.i === i} onClick={() => setSel(v => ({...v, k: m.k, i}))}>{m.bars ? <Use v={m.bars(i)} /> : m.v(i)}</button></td>)}</tr>)}</tbody></table></article>;
 }
 
 export function ProdMid({c, sel, setSel}) {

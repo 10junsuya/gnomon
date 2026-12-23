@@ -15,14 +15,14 @@ export function TwinLeft({sel, setSel}) {
 }
 
 export function TwinMid({c, sel, setSel}) {
-  const [hot, setHot] = useState(null), num = NUM.some(x => x[0] === sel.k), by = num ? sel.k : 'rev', rows = DATA.filter(x => !sel.off.includes(x.t)).sort((a, b) => (b.m[by].v ?? -1e9) - (a.m[by].v ?? -1e9)), pick = (t, k) => setSel(v => ({...v, t, k})), on = (t, k) => sel.t === t && sel.k === k;
-  const cnt = {}; rows.forEach(r => BUY.forEach(([k]) => r.m[k].v.forEach(n => { cnt[n] = (cnt[n] || 0) + 1; }))); const top = Object.entries(cnt).sort((a, b) => b[1] - a[1])[0];
-  return <article className="p1 twin"><div className="twh"><div><h2>카메라 모듈을 만드는 회사</h2><p className="lead">2025년 사업보고서로 맞췄어요. 칸을 누르면 그 항목이 큰 순서로 바뀌고 원문이 나와요.</p></div><Art c={c} k={c.cats[2].items[0].art} /></div>
-    <table className="vs"><thead><tr><th>회사</th>{NUM.map(([k, t, s]) => <th key={k} className={sel.k === k ? 'on' : ''}>{t}{s && <small>{s}</small>}</th>)}</tr></thead>
-      <tbody>{rows.map(r => <tr key={r.t} className={r.t === '009150' ? 'me' : ''}><th scope="row"><b>{r.n}</b><small>{r.scope}</small></th>{NUM.map(([k, , , f]) => { const x = r.m[k]; return <td key={k} className={sel.k === k ? 'on' : ''}><button type="button" aria-pressed={on(r.t, k)} onClick={() => pick(r.t, k)}>{x.b?.every(z => z != null) ? <Use v={x.b} /> : x.v == null ? '–' : f(x.v)}</button></td>; })}</tr>)}</tbody></table>
-    <h3 className="twt">같은 부품을 누구에게 사 오나 {top?.[1] > 1 && <small>{top[0]} 부품은 {rows.length}곳 가운데 {top[1]}곳이 써요. 이름에 마우스를 올리면 같은 곳이 함께 보여요.</small>}</h3>
-    <table className="vs buy"><thead><tr><th>회사</th>{BUY.map(([k, t]) => <th key={k} className={sel.k === k ? 'on' : ''}>{t}</th>)}</tr></thead>
-      <tbody>{rows.map(r => <tr key={r.t} className={r.t === '009150' ? 'me' : ''}><th scope="row"><b>{r.n}</b></th>{BUY.map(([k]) => <td key={k}><button type="button" aria-pressed={on(r.t, k)} onClick={() => pick(r.t, k)}>{r.m[k].v.length ? r.m[k].v.map(n => <span key={n} className={hot === n ? 'hot' : ''} onMouseEnter={() => setHot(n)} onMouseLeave={() => setHot(null)}>{n}</span>) : <em>밝히지 않음</em>}</button></td>)}</tr>)}</tbody></table>
+  const [hot, setHot] = useState(null), by = sel.by || 'rev', cols = DATA.filter(x => !sel.off.includes(x.t)).sort((a, b) => (b.m[by].v ?? -1e9) - (a.m[by].v ?? -1e9)), pick = (t, k) => setSel(v => ({...v, t, k})), on = (t, k) => sel.t === t && sel.k === k;
+  const cnt = {}; cols.forEach(r => BUY.forEach(([k]) => r.m[k].v.forEach(n => { cnt[n] = (cnt[n] || 0) + 1; }))); const top = Object.entries(cnt).sort((a, b) => b[1] - a[1])[0];
+  return <article className="p1 twin"><div className="twh"><div><h2>카메라 모듈을 만드는 회사</h2><p className="lead">2025년 사업보고서로 맞췄어요. 왼쪽 항목을 누르면 그 항목이 큰 회사부터 서요.</p></div><Art c={c} k={c.cats[2].items[0].art} /></div>
+    <table className="col"><colgroup><col style={{width: 112}} />{cols.map(r => <col key={r.t} />)}</colgroup>
+      <thead><tr><th aria-label="항목" />{cols.map(r => <th key={r.t} className={r.t === '009150' ? 'me' : ''}><b>{r.n}</b><small>{r.scope}</small></th>)}</tr></thead>
+      <tbody>{NUM.map(([k, t, s, f]) => <tr key={k}><th scope="row"><button type="button" aria-pressed={by === k} onClick={() => setSel(v => ({...v, by: k}))}>{t}{s && <small>{s}</small>}</button></th>{cols.map(r => { const x = r.m[k]; return <td key={r.t}><button type="button" aria-pressed={on(r.t, k)} onClick={() => pick(r.t, k)}>{x.b?.every(z => z != null) ? <Use v={x.b} /> : x.v == null ? '–' : f(x.v)}</button></td>; })}</tr>)}
+        <tr className="grp"><th colSpan={cols.length + 1}>부품을 누구에게 사 오나{top?.[1] > 1 && <small>{top[0]}는 {cols.length}곳 가운데 {top[1]}곳에 적혀 있어요. 이름에 마우스를 올려 보세요.</small>}</th></tr>
+        {BUY.map(([k, t]) => <tr key={k} className="who"><th scope="row">{t}</th>{cols.map(r => <td key={r.t}><button type="button" aria-pressed={on(r.t, k)} onClick={() => pick(r.t, k)}>{r.m[k].v.length ? r.m[k].v.map(n => <span key={n} className={hot === n ? 'hot' : ''} onMouseEnter={() => setHot(n)} onMouseLeave={() => setHot(null)}>{n}</span>) : <em>밝히지 않음</em>}</button></td>)}</tr>)}</tbody></table>
   </article>;
 }
 
