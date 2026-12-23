@@ -5,7 +5,7 @@ name: 미국 대형 · 중형 상장사 5년치 재무제표 (SEC)
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, us-filings]
     paths: [scripts/sec_fs.py, .github/workflows/sec-fs.yml]
 
 permissions:
@@ -30,14 +30,15 @@ jobs:
         env:
           SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
           SEC_OUT: /tmp/out/sec
+          SEC_N: "3200"
         run: python -u scripts/sec_fs.py
       - name: data-sec 가지에 저장
         run: |
           cd /tmp/out
-          git init -q -b data-sec
+          git init -q -b data-sec-wide
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           ls -la sec
           git add sec
           git commit -q -m "SEC 재무제표 ($(date -u +%F))"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data-sec
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data-sec-wide
