@@ -43,4 +43,38 @@ for c in C:
         if i is None: s = next(l for l in text(t).split('\n') if s in l); s = s[s.index('ACTUATOR'):]; i = len(s.split(' | ')) - 1
         m[k] = dict(v=nm, raw=[line(t, s, i)])
     out.append(dict(t=t, n=c['n'], no=c['no'], scope=c['scope'], m=m)); print(c['n'], {k: (round(v['v'], 1) if isinstance(v['v'], (int, float)) else v['v']) for k, v in m.items()})
-p = os.path.join(os.path.dirname(__file__), '..', 'src', 'protwin.json'); json.dump(out, open(p, 'w'), ensure_ascii=False, separators=(',', ':'))
+cam = out; out = []
+# 반도체 기판. 넓이로 만든 수를 적는 곳이 많아 만든 넓이와 1㎡당 매출로 견준다
+def num(v, raw, **k): return dict(v=v, raw=raw, **k)
+SEM, LGI, DD, ST, KC = '009150', '011070', '353200', '222800', '007810'
+def row(t, n_, no, scope, rev, prev, revl, op, opl, use, usel, area, areal, buy, notes={}):
+    whole = opl is None; r = line(t, revl, revl.split(' | ').index(f'{rev:,}'), '백만 원')
+    m = {'rev': num(rev / 100, [r])}
+    m['g'] = num((rev / prev - 1) * 100, [r], how=f'{rev:,} ÷ {prev:,} − 1') if prev else num(None, [r], d=notes['g'])
+    m['opm'] = num(op[0] / op[1] * 100, [line(t, opl, opl.split(' | ').index(f'{op[0]:,}'), '백만 원'), r], how=f'{op[0]:,} ÷ {op[1]:,}') if not whole else num(op[1] and op[0] / op[1] * 100, [], how=f'{op[0]:,.0f}억 ÷ {op[1]:,.0f}억', d='이 회사는 기판만의 이익을 따로 밝히지 않아 회사 전체로 셈했어요. 네 분기 공시를 더한 값이에요.')
+    m['use'] = num(use[2], [line(t, *usel)], b=use, d=notes.get('use', '만든 양을 만들 수 있는 양으로 나눈 값이에요.'))
+    m['out'] = num(area / 1e4, [line(t, *x) for x in areal], d=notes.get('out')) if area else num(None, [line(t, *x) for x in areal], d=notes['out'])
+    m['per'] = num(rev * 1e6 / area / 1e4, [r, *m['out']['raw']], how=f'{rev / 100:,.0f}억 원 ÷ {area / 1e4:.1f}만 ㎡', d='만든 넓이로 나눈 어림값이에요. 층이 많고 어려운 기판일수록 커져요. 진짜 판매값과는 달라요.') if area else num(None, [], d='만든 양을 넓이가 아니라 장으로 적어서 셈하지 않았어요.')
+    for k in ('ccl', 'abf', 'chem'):
+        x = buy.get(k); m[k] = num(x[0], [line(t, x[1], x[2])]) if x else num([], [], d='사 오는 곳을 보고서에 따로 적지 않았어요.')
+    out.append(dict(t=t, n=n_, no=no, scope=scope, m=m))
+pc = lambda a, b: round(a / b * 100)
+row(SEM, '삼성전기', '20260310003071', '패키지솔루션 부문', 2301753, 2034657, '패키지솔루션 | 반도체패키지기판 | PC용, 스마트폰용 등 | 2,301,753 | 20.34%', (135226, 2301753), '영업손익 | 609,359 | 66.72% | 135,226 | 14.80% | 168,746 | 18.48% | 913,331',
+    [pc(458, 784), pc(509, 788), 70], ('패키지솔루션(천㎡) | 반도체패키지기판 | 810 | 565 | 70%', 4), 565e3, [('패키지솔루션(천㎡) | 반도체패키지기판 | 565 | 509 | 458', 2)],
+    {'ccl': (['미쓰비시', '레조낙'], '패키지솔루션 | 원자재 | CCL/PPG | 기판축 | 107,732 | 21.4% | MITSUBISHI, RESONAC', 6), 'chem': (['아토텍', 'NR G&C'], '원자재 | 약품류 | 도금 | 82,676 | 16.4% | ATOTECH, NR G&C', 5)})
+row(LGI, 'LG이노텍', '20260312001270', '패키지솔루션 부문. 테이프 기판, 포토마스크 포함', 1720017, 1460022, '패키지솔루션 | 반도체기판, Tape Substrate, Photomask 등 | 1,720,017 | 7.9% | 1,460,022 | 6.9% | 1,322,135 | 6.4%', (128875, 1720017), 'Ⅱ. 영업이익 | 482,238 | 128,875 | 53,894 | 665,007',
+    [pc(598, 947), pc(724, 957), 81], ('패키지솔루션 | 반도체기판 | 구미 | 천 시트 | 1,017 | 822 | 80.8%', 6), None, [('패키지솔루션 | 반도체기판 | 구미 | 천 시트 | 822 | 724 | 598', 4)],
+    {'ccl': (['미쓰비시', '두산'], 'CCL/PP | 110,109 | 20% | 81,086 | 18% | 71,554 | 19% | Mitsubishi Gas Chemical, 두산전자 등', 7), 'chem': (['우에무라', '아토텍'], 'Chemical | 92,187 | 16% | 87,695 | 20% | 78,039 | 20% | Uyemura, 아토텍코리아 등', 7)}, {'use': '반도체 기판만이에요.', 'out': '82만 2,000장이에요. 넓이로 적지 않아 다른 회사와 바로 견줄 수 없어요.'})
+row(DD, '대덕전자', '20260318001514', '서버용 여러 층 기판 포함. 이익은 회사 전체', 1110129, 900708, 'PCB사업부문 | 제품 | 인쇄회로기판 | 1,110,129 | 900,708 | 918,139', (490.7, 10654), None,
+    [pc(742, 906), pc(724, 1002), 76], ('제조 | 1,002 | 759 | 76%', 3), 759e3, [('제조 | 인쇄회로기판 | 한국, 베트남 | 759 | 724 | 742', 3)],
+    {'ccl': (['LG화학', '두산'], 'PCB제조/판매 | 원재료 | CCL | PCB제조 | 140,435 | 62.16% | ㈜엘지화학,㈜두산전자사업 外', 6), 'abf': (['아지노모토'], 'PCB제조/판매 | 원재료 | ABF | PCB제조 | 15,114 | 6.69% | Ajinomoto Fine-Techno Co., Inc. 外', 6), 'chem': (['희성촉매'], 'PCB제조/판매 | 부재료 | PGC | PCB제조 | 85,160 | 42.21% | 희성촉매㈜ 外', 6)})
+row(ST, '심텍', '20260317000641', '패키지 기판만. 이익은 회사 전체', 1063840, 904863, '인쇄회로기판 | 제품매출 | Package Substrate | 합계 | 1,063,840 | 904,863 | 798,023', (118.7, 14106), None,
+    [pc(556801, 1164000), pc(684898, 1164000), pc(818540, 1164000)], ('SPS | Substrate 외 | - | 818,540 | 684,898 | 556,801', 3), 818540, [('SPS | Substrate 외 | - | 818,540 | 684,898 | 556,801', 3)],
+    {'ccl': (['LG화학', '두산'], '인쇄회로기판 | 원재료 | COPPER CLAD LAMINATE(동박적층판) | PCB 원판 | 145,864 | 20.2 | 105,264 | 19.5 | 70,767 | 18.8 | Lg Chem, Ltd.,Doosan Electronic (Gimcheon)', 10), 'chem': (['희성촉매'], '인쇄회로기판 | 원재료 | POTASSIUM GOLD CYANIDE(청화금카리) | 금도금 | 258,224 | 35.7 | 173,411 | 32.1 | 106,512 | 28.3 | Heesung Catalysts Corp.', 10)}, {'use': '패키지 기판만 셈했어요. 만든 넓이를 만들 수 있는 넓이 116만 4,000㎡로 나눴어요. 회사 전체로는 75.8%예요.'})
+row(KC, '코리아써키트', '20260319000865', '모든 단단한 기판. 이익은 회사 전체', 937939, None, 'PCB 제조 | 제품 | PCB | 통신기기용 단말기, 메모리모듈 등 반도체 PKG,LED TV 등 | - | 937,939 | 62.13%', (538.1, 15097), None,
+    [None, None, 76], ('(주)코리아써키트 | PCB제조 | 8,760 | 6,668 | 76.12%', 4), 1149e3, [('(주)코리아써키트 | PCB제조 | 684 | 660 | 591', 2), ('(주)테라닉스 | PCB제조 | 465 | 431 | 453', 2)],
+    {'ccl': (['두산', '롯데머티리얼즈'], 'PCB | 원재료 | 동박판 | PCB제조 | 124,291 | 20.90% | 두산전자, 롯데머터리얼외', 6), 'chem': (['엘티메탈', '다이요잉크'], 'PCB | 부재료 | 약품 외 | PCB제조 | 222,075 | 37.34% | 엘티메탈, 다이요잉크 외', 6)},
+    {'g': '2024년에는 휘는 기판과 합친 매출만 적어서 셈하지 않았어요.', 'use': '본사 공장이고, 양이 아니라 시간으로 셈한 값이에요. 자회사 테라닉스는 86.20%예요.', 'out': '본사와 자회사 테라닉스를 더했어요.'})
+for r in out: print(r['n'], {k: (round(v['v'], 1) if isinstance(v['v'], (int, float)) else v['v']) for k, v in r['m'].items()})
+OUT = {'sub': out, 'cam': cam}
+p = os.path.join(os.path.dirname(__file__), '..', 'src', 'protwin.json'); json.dump(OUT, open(p, 'w'), ensure_ascii=False, separators=(',', ':'))
