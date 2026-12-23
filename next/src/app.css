@@ -586,11 +586,11 @@ th:has(> .sr) { position: relative; }
 .ans { max-width: 46rem; line-height: 1.65; color: var(--color-ink-2); }
 .figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg); align-items: end; } .ov .colead { max-width: 46rem; font-size: var(--text-lg); line-height: 1.6; margin: 0; }
 .ov .hund .big { font-size: var(--text-md); margin: 0; } .ov .facts > div { grid-template-columns: 184px minmax(0, 1fr); } .ov .riv li { grid-template-columns: 184px minmax(0, 1fr); }
-.ntab th small { display: none; font-weight: 400; } .ntab .num { white-space: nowrap; } .ntab td.wrap { color: var(--color-ink-2); }
+.ntab th small { display: none; font-weight: 400; } .ntab .num { white-space: nowrap; } .ntab td.wrap { color: var(--color-ink-2); } .band .ntab td.wrap { color: inherit; } .band .ntab td small { color: inherit; opacity: .7; } .band .fig figcaption { color: inherit; opacity: .75; } .band .hbars li { border-color: var(--color-graphite-muted); }
 .wraps td, .wraps th { white-space: normal; } .wraps tbody th { min-width: 9em; }
 .fig { margin: 0; } .fig figcaption { font-size: var(--text-sm); color: var(--color-muted); margin-bottom: var(--space-xs); }
 .qbars { display: block; width: 100%; height: auto; } .qbars rect { fill: var(--color-glyph-2); } .qbars .end { fill: var(--color-accent); } .qbars .loss { fill: var(--color-ink-2); } .qbars line { stroke: var(--color-rule-2); }
-.qbars text { font-size: 12px; font-weight: 600; fill: var(--color-ink); font-variant-numeric: tabular-nums; } .qbars .ax { font-weight: 400; fill: var(--color-muted); }
+.qbars text { font-size: 12px; font-weight: 600; fill: var(--color-ink); font-variant-numeric: tabular-nums; } .qbars .ax { font-weight: 400; fill: var(--color-muted); } .band .qbars text { fill: var(--color-graphite-ink); } .band .qbars .ax { opacity: .7; }
 .hbars { list-style: none; margin: 0; padding: 0; } .hbars li { display: grid; grid-template-columns: 184px minmax(0, 1fr) 72px; gap: var(--space-md); align-items: center; padding: var(--space-xs) 0; border-top: var(--rule-hair) solid var(--color-rule); font-size: var(--text-sm); }
 .hbars i { position: relative; display: block; height: 20px; } .hbars u { position: absolute; inset-block: 0; background: var(--color-glyph-3); } .hbars li:first-child u { background: var(--color-accent); } .hbars .loss { background: var(--color-ink-2) !important; } .hbars b { text-align: right; font-weight: 600; } .hbars small { display: block; color: var(--color-muted); font-size: var(--text-xs); }
 .ext { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
