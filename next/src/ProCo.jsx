@@ -40,7 +40,7 @@ function Line({f}) {   // 원문의 그 줄: 찾은 칸만 짚어 준다
 }
 
 export default function ProCo() {
-  const [P, setP] = useState(null), [t, setT] = useState('009150'), [k, setK] = useState('invd'), [q, setQ] = useState('2026Q3'), [over, setOver] = useState([]), [w, setW] = useState(''), [mode, setMode] = useState('won'), [side, setSide] = useState('src'); const [C, setC] = useState(null), [tab, setTab] = useState(new URLSearchParams(location.search).get('v') || 'sum'), [sm, setSm] = useState('s1'), [sel, setSel] = useState(first), [tw, setTw] = useState(firstTwin); const box = useRef(null), inp = useRef(null), tab_ = useRef(null);
+  const [P, setP] = useState(null), [t, setT] = useState('009150'), [k, setK] = useState('invd'), [q, setQ] = useState('2026Q3'), [over, setOver] = useState([]), [w, setW] = useState(''), [mode, setMode] = useState('won'), [side, setSide] = useState('src'); const [C, setC] = useState(null), [tab, setTab] = useState(new URLSearchParams(location.search).get('v') || window.PROTAB || 'sum'), [sm, setSm] = useState('s1'), [sel, setSel] = useState(first), [tw, setTw] = useState(firstTwin); const box = useRef(null), inp = useRef(null), tab_ = useRef(null);
   useEffect(() => { load().then(setP); }, []);
   useEffect(() => { let on = true; setC(null); loadCo(t).then(c => on && setC(c)); return () => { on = false; }; }, [t]);
   const D = useMemo(() => (P ? table(P, t) : null), [P, t]);
@@ -65,11 +65,11 @@ export default function ProCo() {
         <a href="?" className="tw">GNOMON <b>Pro</b></a>
         <div className="tcmd"><input ref={inp} value={w} onChange={e => setW(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && find[0]) { go(find[0].c); if (find[0].k) setK(find[0].k); box.current?.focus(); } if (e.key === 'Escape') setW(''); }} placeholder="회사와 항목을 이어서 쓰기 (예: 삼성전기 재고 일수)" aria-label="회사와 항목 찾기" />
           {find.length > 0 && <ul>{find.map(f => <li key={f.c}><button type="button" onMouseDown={() => { go(f.c); if (f.k) setK(f.k); }}><b>{f.n}</b><span>{f.w || f.c}</span></button></li>)}</ul>}</div>
-        <nav aria-label="Pro 메뉴">{['오늘', '회사 찾기', '비교', '산업'].map(n => <a key={n} href="#" aria-current={n === '회사 찾기' ? 'page' : undefined}>{n}</a>)}</nav><span className="tfold">첫 폴더</span>
+        <nav aria-label="Pro 메뉴">{['오늘', '회사 찾기', '비교', '산업'].map(n => <a key={n} href="#" onClick={e => e.preventDefault()} aria-current={n === '회사 찾기' ? 'page' : undefined}>{n}</a>)}</nav><span className="tfold">첫 폴더</span>
       </header>
       <div className="tco"><h1>{c[0]}</h1><span>{t}</span><span>{c[1]}</span><span>{c[2]}</span><span>{c[3]} 기준</span><span>{c[4]}월 결산</span>
         <div className="tnav" role="tablist" aria-label="회사 화면">{[['sum', '개요'], ['prod', '제품'], ['num', '숫자'], ['chain', '거래 상대'], ['vs', '비교']].map(([a, n]) => <button key={a} type="button" role="tab" aria-selected={tab === a} disabled={!['sum', 'prod', 'num', 'vs'].includes(a)} onClick={() => setTab(a)}>{n}</button>)}</div>
-        {tab === 'num' && <div className="tseg" role="group" aria-label="보는 법">{[['won', '금액'], ['pct', '비율로']].map(([a, n]) => <button key={a} type="button" aria-pressed={mode === a} onClick={() => setMode(a)}>{n}</button>)}</div>}<button type="button" className="tlink" onClick={csv}>엑셀로 받기</button></div>
+        {tab === 'num' && <div className="tseg" role="group" aria-label="보는 법">{[['won', '금액'], ['pct', '비율로']].map(([a, n]) => <button key={a} type="button" aria-pressed={mode === a} onClick={() => setMode(a)}>{n}</button>)}</div>}{!window.PROTAB && <button type="button" className="tlink" onClick={csv}>엑셀로 받기</button>}</div>
       <div className="tgrid">
         <aside className="tleft" aria-label={tab === 'prod' && mine ? '제품' : '찾은 회사'}>{tab === 'vs' && mine ? <TwinLeft sel={tw} setSel={setTw} /> : tab === 'prod' && mine && C ? <ProdLeft c={C} sel={sel} setSel={v => { setSel(v); setSide(v.vs ? 'src' : 'sup'); }} /> : <><h2>전자부품, 재고 일수가 세 분기 내리 늘어난 곳</h2><p>{hits.length}곳, 매출이 큰 순서</p>
           <ul>{hits.map(h => <li key={h.c} aria-current={h.c === t}><button type="button" onClick={() => go(h.c)}><b>{h.n}</b><span>{h.a.map(v => v.toFixed(0)).join(' ')}</span></button><button type="button" className="ov" aria-pressed={over.includes(h.c)} aria-label={`${h.n} 차트에 겹치기`} disabled={h.c === t} onClick={() => setOver(o => (o.includes(h.c) ? o.filter(x => x !== h.c) : [...o.slice(-2), h.c]))}>{over.includes(h.c) ? '−' : '+'}</button></li>)}</ul></>}</aside>

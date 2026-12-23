@@ -24,7 +24,7 @@ export function TwinMid({c, sel, setSel}) {
     <table className="col"><colgroup><col style={{width: 112}} />{cols.map(r => <col key={r.t} />)}</colgroup>
       <thead><tr><th aria-label="항목" />{cols.map(r => <th key={r.t} className={r.t === '009150' ? 'me' : ''}><b>{r.n}</b><small>{r.scope}</small></th>)}</tr></thead>
       <tbody>{NUM.map(([k, t, s, f]) => <tr key={k}><th scope="row"><button type="button" aria-pressed={by === k} onClick={() => setSel(v => ({...v, by: k}))}>{t}{s && <small>{s}</small>}</button></th>{cols.map(r => { const x = r.m[k]; return <td key={r.t}><button type="button" aria-pressed={on(r.t, k)} onClick={() => pick(r.t, k)}>{x.b?.every(z => z != null) ? <Use v={x.b} /> : x.v == null ? '–' : f(x.v)}</button></td>; })}</tr>)}
-        <tr className="grp"><th colSpan={cols.length + 1}>부품을 누구에게 사 오나{top?.[1] > 1 && <small>{top[0]}는 {cols.length}곳 가운데 {top[1]}곳에 적혀 있어요. 이름에 마우스를 올려 보세요.</small>}</th></tr>
+        <tr className="grp"><th colSpan={cols.length + 1}>부품을 누구에게 사 오나{hot ? <small className="say"><b>{hot}</b>에서 사 온다고 적은 곳 {cols.filter(r => BUY.some(([k]) => r.m[k].v.includes(hot))).length}곳: {cols.filter(r => BUY.some(([k]) => r.m[k].v.includes(hot))).map(r => r.n).join(', ')}</small> : top?.[1] > 1 && <small>이름에 마우스를 올리면 같은 곳에서 사는 회사를 모아 보여요.</small>}</th></tr>
         {BUY.map(([k, t]) => <tr key={k} className="who"><th scope="row">{t}</th>{cols.map(r => <td key={r.t}><button type="button" aria-pressed={on(r.t, k)} onClick={() => pick(r.t, k)}>{r.m[k].v.length ? r.m[k].v.map(n => <span key={n} className={hot === n ? 'hot' : ''} onMouseEnter={() => setHot(n)} onMouseLeave={() => setHot(null)}>{n}</span>) : <em>밝히지 않음</em>}</button></td>)}</tr>)}</tbody></table>
   </article>;
 }
