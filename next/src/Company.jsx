@@ -19,8 +19,12 @@ const load = t => new Promise((ok, no) => {
 const CUR = {USD: '달러', CAD: '캐나다달러', EUR: '유로', JPY: '엔', TWD: '대만달러', CNY: '위안', KRW: '원'};
 const paren = (v, s) => (v < 0 ? `(${s})` : s);
 const eok = v => { if (v == null) return '—'; const a = Math.abs(v / 1e8); return paren(v, a >= 100 ? Math.round(a).toLocaleString('ko-KR') : a >= 1 ? a.toFixed(1) : a.toFixed(2)); };
+/* 석 달 매출이 1억이 안 되는 회사(원화 아님)는 1만 단위로 */
+const man = v => (v == null ? '—' : paren(v, Math.round(Math.abs(v) / 1e4).toLocaleString('ko-KR')));
 const jo = v => (v == null ? '—' : paren(v, (Math.abs(v) / 1e12).toLocaleString('ko-KR', {minimumFractionDigits: 1, maximumFractionDigits: 1})));
 const pct = v => (v == null || !isFinite(v) ? '—' : paren(v, Math.abs(v).toFixed(1) + '%'));
+/* 1,000%가 넘으면 배로 읽는 편이 쉬워요 */
+const times = (v, add) => (v == null || !isFinite(v) || Math.abs(v) < 1000 ? pct(v) : paren(v, Math.round(Math.abs(v) / 100 + (v > 0 ? add : 0)).toLocaleString('ko-KR') + '배'));
 const qn = k => `${k.slice(0, 4)} ${k.slice(5)}분기`;
 
 function Products({c, cat, setCat}) {
@@ -61,7 +65,7 @@ function Earn({c}) {
       <p className="note">비상장 회사라 분기 재무제표를 공시하지 않아요. 공시값이 아니어서 다른 회사와 비교하는 표에는 넣지 않아요.</p></section></div>);
   if (!E?.q?.length) return <div className="wide"><section className="band"><h2>분기별 실적</h2><p>분기 실적 숫자가 아직 없어요.</p></section></div>;
   const all = E.q, rows = (n ? all.slice(-n) : all).slice().reverse(), max = Math.max(1, ...rows.map(r => r[1] || 0));
-  const big = E.cur === 'KRW' && Math.max(...all.map(r => r[1] || 0)) >= 1e13, f = big ? jo : eok;
+  const big = E.cur === 'KRW' && Math.max(...all.map(r => r[1] || 0)) >= 1e13, small = E.cur !== 'KRW' && Math.max(...all.map(r => r[1] || 0)) < 1e8, f = big ? jo : small ? man : eok, unit = big ? '조' : small ? '만' : '억';
   const by = new Map(all.map(r => [r[0], r[1]])), grow = r => { const y = by.get(prevYear(r[0])); return y > 0 && r[1] != null ? (r[1] / y - 1) * 100 : null; };
   const F = new Map((c.f || []).map(r => [r[0], r])), cashRows = rows.map(r => F.get(r[0])).filter(r => r && (r[6] != null || r[8] != null)), debt = cashRows.some(r => r[13] != null);
   const src = E.src === 'DART' ? `금융감독원 전자공시(DART) 공시 숫자예요. ${E.fs || '연결'} 재무제표 기준이에요.` : / 발표$/.test(E.src || '') ? `${E.src} 숫자예요. 회사가 낸 실적 자료에서 옮겼고, 분기는 달력 기준으로 맞췄어요.` : '미국 증권거래위원회(SEC) 공시 숫자예요. 분기는 달력 기준으로 맞췄어요.';
@@ -70,17 +74,17 @@ function Earn({c}) {
       <section className="band">
         <div className="bhd in"><h2>분기별 실적</h2><div className="rng" role="group" aria-label="기간">{[[4, '1년'], [12, '3년'], [0, `전체, ${all[0][0].slice(0, 4)}년부터`]].map(([v, l]) => <button type="button" key={v} aria-pressed={n === v} onClick={() => setN(v)}>{l}</button>)}</div></div>
         <div className="tblwrap"><table className="tbl earn">
-          <thead><tr><th>분기</th><th><span className="sr">매출 크기</span></th><th className="num">매출 ({big ? '조' : '억'} {CUR[E.cur] || E.cur})</th><th className="num">1년 새 변화</th><th className="num">영업이익</th><th className="num">영업이익률</th><th className="num ni">순이익</th></tr></thead>
+          <thead><tr><th>분기</th><th><span className="sr">매출 크기</span></th><th className="num">매출 ({unit} {CUR[E.cur] || E.cur})</th><th className="num">1년 새 변화</th><th className="num">영업이익</th><th className="num">영업이익률</th><th className="num ni">순이익</th></tr></thead>
           <tbody>{rows.map(r => (
             <tr key={r[0]}><th scope="row">{qn(r[0])}{r[4] ? '*' : ''}</th><td className="bars" aria-hidden="true">{r[1] > 0 && <i style={{inlineSize: `${Math.max(0.5, r[1] / max * 100)}%`}} />}</td>
-              <td className="num fig">{f(r[1])}</td><td className="num">{pct(grow(r))}</td><td className="num">{f(r[2])}</td><td className="num">{pct(r[1] && r[2] != null ? r[2] / r[1] * 100 : null)}</td><td className="num ni">{f(r[3])}</td></tr>))}</tbody>
+              <td className="num fig">{f(r[1])}</td><td className="num">{times(grow(r), 1)}</td><td className="num">{f(r[2])}</td><td className="num">{times(r[1] && r[2] != null ? r[2] / r[1] * 100 : null, 0)}</td><td className="num ni">{f(r[3])}</td></tr>))}</tbody>
         </table></div>
-        <p className="note">{src}{E.note ? ' ' + E.note : ''} 괄호는 손실이에요.{rows.some(r => r[4]) ? ' * 연간이나 누적 숫자에서 나머지 분기를 빼서 구한 값이에요.' : ''}{rows.every(r => r[2] == null) ? ' 이 회사는 공시에 영업이익을 따로 적지 않아요.' : ''}</p>
+        <p className="note">{src}{E.note ? ' ' + E.note : ''} 괄호는 손실이에요.{rows.some(r => r[1] && r[2] != null && r[2] / r[1] < -10) ? ' 이익률 칸의 배는 손실이 매출의 몇 배인지예요.' : ''}{rows.some(r => r[4]) ? ' * 연간이나 누적 숫자에서 나머지 분기를 빼서 구한 값이에요.' : ''}{rows.every(r => r[2] == null) ? ' 이 회사는 공시에 영업이익을 따로 적지 않아요.' : ''}</p>
       </section>
       {cashRows.length > 1 && <section className="cashq">
         <h2>들어오고 나간 현금</h2>
         <div className="tblwrap"><table className="tbl earn">
-          <thead><tr><th>분기</th><th className="num">영업으로 들어온 현금 ({big ? '조' : '억'})</th><th className="num">시설과 장비에 쓴 돈</th><th className="num">쓰고 남은 현금</th><th className="num">가진 현금</th>{debt && <th className="num ni">장기 빚</th>}</tr></thead>
+          <thead><tr><th>분기</th><th className="num">영업으로 들어온 현금 ({unit})</th><th className="num">시설과 장비에 쓴 돈</th><th className="num">쓰고 남은 현금</th><th className="num">가진 현금</th>{debt && <th className="num ni">장기 빚</th>}</tr></thead>
           <tbody>{cashRows.map(r => <tr key={r[0]}><th scope="row">{qn(r[0])}</th><td className="num">{f(r[6])}</td><td className="num">{f(r[7])}</td><td className="num fig">{f(r[6] != null && r[7] != null ? r[6] - r[7] : null)}</td><td className="num">{f(r[8])}</td>{debt && <td className="num ni">{f(r[13])}</td>}</tr>)}</tbody>
         </table></div>
         <p className="note">쓰고 남은 현금은 앞의 두 칸을 뺀 값이라 회사가 따로 발표하는 숫자와 다를 수 있어요. 괄호는 나간 돈이 더 많았다는 뜻이고, 줄표는 공시에서 아직 모으지 못한 자리예요.</p>
