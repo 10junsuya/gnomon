@@ -7,7 +7,7 @@ import SUP from './prosupply.json';
 const RCP = 'https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001915', SHOW = ['rev', 'opm', 'asp', 'use', 'inv', 'exp'], SHARE = ['47%', '23%', '29%'];
 export const first = {i: 0, j: 0, k: null, pin: null};
 export function Raw({r}) { return <div className="oline"><p>{r[0]}</p><div><b>{r[1]}</b>{r[2].map((c, i) => (i === r[3] ? <mark key={i}>{c}</mark> : <span key={i}>{c}</span>))}</div></div>; }
-const Use = ({v}) => <span className="mb"><svg width="44" height="26" aria-hidden="true"><line x1="0" x2="44" y1="0.5" y2="0.5" /><line x1="0" x2="44" y1="25.5" y2="25.5" />{v.map((x, j) => <rect key={j} x={3 + j * 14} width="10" y={25 - x * 0.245} height={x * 0.245} className={j === 2 ? 'now' : ''} />)}</svg><b className="now">{v[2]}%</b></span>;
+export const Use = ({v}) => <span className="mb"><svg width="44" height="26" aria-hidden="true"><line x1="0" x2="44" y1="0.5" y2="0.5" /><line x1="0" x2="44" y1="25.5" y2="25.5" />{v.map((x, j) => <rect key={j} x={3 + j * 14} width="10" y={25 - x * 0.245} height={x * 0.245} className={j === 2 ? 'now' : ''} />)}</svg><b className="now">{v[2]}%</b></span>;
 
 export function ProdLeft({c, sel, setSel}) {
   return <><button type="button" className="vsb" aria-pressed={!!sel.vs} onClick={() => setSel(sel.vs ? {...first} : {...first, vs: 1, k: 'use', i: 0})}>사업끼리 견주기</button><h2>제품 {c.cats.reduce((n, g) => n + g.items.length, 0)}개</h2>{SEG.map((s, i) => <section key={s.k} className="pl"><h3>{s.k}<small>매출의 {SHARE[i]}</small></h3><ul>{c.cats[s.cat].items.map((x, j) => <li key={x.name}><button type="button" aria-pressed={!sel.vs && sel.i === i && sel.j === j} onClick={() => setSel({i, j, k: null, pin: null})}>{x.name}</button></li>)}</ul></section>)}</>;
@@ -44,12 +44,13 @@ function Row({t, x, on, flip, go, same}) {
       {x.c.map(([n, tk, ok, d, [sn, su]]) => <dl key={n}><dt>{n}{tk && window.PROKR?.co[tk] && <button type="button" onClick={() => go(tk)}>숫자 보기</button>}</dt><dd>{d}{!same && !ok && '. 삼성전기와 거래하는지는 확인 못 했어요'}{ok === 2 && ' (언론)'}</dd><dd><a href={su} target="_blank" rel="noopener noreferrer">{sn}</a></dd></dl>)}</div>}</li>;
 }
 
-export function ProdSupply({c, sel, setSel, go}) {
+export function ProdSupply({c, sel, setSel, go, twin}) {
   const it = c.cats[SEG[sel.i].cat].items[sel.j], z = SUP.prod[it.art], [rel, setRel] = useState(null); useEffect(() => { setRel(null); }, [it.art]);
   return (
     <div className="pp"><h2>들어가는 부품</h2>{z.none && <p className="no">{z.none}</p>}
       <ul>{z.p.map(k => <Row key={k} t={SUP.P[k].t} x={SUP.P[k]} on={sel.pin === k} flip={() => setSel(v => ({...v, pin: v.pin === k ? null : k}))} go={go} />)}</ul>
       {z.r.length > 0 && <><h2>이어진 회사</h2><ul>{z.r.map(([h, a]) => <Row key={h} t={h} x={{c: a}} same={h === '같은 것을 만드는 곳'} on={rel === h} flip={() => setRel(rel === h ? null : h)} go={go} />)}</ul></>}
+      {twin && z.r.some(([h]) => h === '같은 것을 만드는 곳') && <button type="button" className="vsb tb" onClick={twin}>{SEG[sel.i].k} 만드는 회사끼리 견주기</button>}
       {z.p.length > 0 && <p className="no">사 오는 곳은 {SEG[sel.i].k} 부문 전체로 적혀 있어요. 이 제품에만 쓰인다는 뜻은 아니에요.</p>}
     </div>);
 }
