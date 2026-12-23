@@ -1,55 +1,64 @@
-// Pro 회사 화면의 제품: 메인의 그림과 제품 설명은 그대로, 거기에 부문별 전문 숫자와 원문을 더한다 (시안, 삼성전기)
+// Pro 회사 화면의 제품: 한 화면에 제품 하나. 왼쪽 제품 고르기, 가운데 큰 그림과 설명, 오른쪽 그 제품의 부품과 회사 (시안, 삼성전기)
+import {useState, useEffect} from 'react';
 import {Art} from './CoParts';
-import {useState, useEffect, useRef} from 'react';
-import {SEG, M, MAT} from './proseg';
+import {SEG, M} from './proseg';
 import SUP from './prosupply.json';
 
-const RCP = 'https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001915';
+const RCP = 'https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001915', SHOW = ['rev', 'opm', 'asp', 'use', 'inv', 'exp'], SHARE = ['47%', '23%', '29%'];
+export const first = {i: 0, j: 0, k: null, pin: null};
 export function Raw({r}) { return <div className="oline"><p>{r[0]}</p><div><b>{r[1]}</b>{r[2].map((c, i) => (i === r[3] ? <mark key={i}>{c}</mark> : <span key={i}>{c}</span>))}</div></div>; }
+const Use = ({v}) => <span className="mb"><svg width="44" height="26" aria-hidden="true"><line x1="0" x2="44" y1="0.5" y2="0.5" /><line x1="0" x2="44" y1="25.5" y2="25.5" />{v.map((x, j) => <rect key={j} x={3 + j * 14} width="10" y={25 - x * 0.245} height={x * 0.245} className={j === 2 ? 'now' : ''} />)}</svg><b className="now">{v[2]}%</b></span>;
+
+export function ProdLeft({c, sel, setSel}) {
+  return <><button type="button" className="vsb" aria-pressed={!!sel.vs} onClick={() => setSel(sel.vs ? {...first} : {...first, vs: 1, k: 'use', i: 0})}>사업끼리 견주기</button><h2>제품 {c.cats.reduce((n, g) => n + g.items.length, 0)}개</h2>{SEG.map((s, i) => <section key={s.k} className="pl"><h3>{s.k}<small>매출의 {SHARE[i]}</small></h3><ul>{c.cats[s.cat].items.map((x, j) => <li key={x.name}><button type="button" aria-pressed={!sel.vs && sel.i === i && sel.j === j} onClick={() => setSel({i, j, k: null, pin: null})}>{x.name}</button></li>)}</ul></section>)}</>;
+}
+
+/* 견주기: 사업을 아래로 늘어놓아 몇 개가 되어도 같은 모양. 줄 순서는 고른 칸이 큰 순서 */
+function ProdVs({c, sel, setSel}) {
+  const cols = ['rev', 'share', 'opm', 'asp', 'use', 'inv', 'invp', 'exp'].map(k => M.find(m => m.k === k)), num = (m, i) => (m.bars ? m.bars(i)[2] : +m.v(i).replace(/[,%+]/g, '').replace('−', '-')), by = M.find(m => m.k === sel.k) || cols[0], order = SEG.map((_, i) => i).sort((a, b) => num(by, b) - num(by, a));
+  return <article className="p1"><h2>사업끼리 견주기</h2><p className="lead">2026년 1~9월. 칸을 누르면 그 항목이 큰 순서로 바뀌고 원문이 나와요.</p>
+    <table className="vs"><thead><tr><th>사업</th>{cols.map(m => <th key={m.k} className={sel.k === m.k ? 'on' : ''}>{{invp: '매출에서 시설에 쓴 몫', share: '매출 몫'}[m.k] || m.t}{['rev', 'inv'].includes(m.k) && <small>억 원</small>}{m.k === 'asp' && <small>1년 전보다</small>}{m.k === 'use' && <small>24, 25, 26년</small>}</th>)}</tr></thead>
+      <tbody>{order.map(i => <tr key={i}><th scope="row"><Art c={c} k={c.cats[SEG[i].cat].items[0].art} /><b>{SEG[i].k}</b></th>{cols.map(m => <td key={m.k} className={sel.k === m.k ? 'on' : ''}><button type="button" aria-pressed={sel.k === m.k && sel.i === i} onClick={() => setSel(v => ({...v, k: m.k, i}))}>{m.bars ? <Use v={m.bars(i)} /> : m.v(i)}</button></td>)}</tr>)}</tbody></table></article>;
+}
 
 export function ProdMid({c, sel, setSel}) {
-  const is = (k, i) => sel.k === k && sel.i === i, cls = (k, i) => 'pcell' + (is(k, i) ? ' on' : '');
+  if (sel.vs) return <ProdVs c={c} sel={sel} setSel={setSel} />;
+  const s = SEG[sel.i], it = c.cats[s.cat].items[sel.j], z = SUP.prod[it.art];
   return (
-    <table className="pt"><colgroup><col style={{width: 132}} /><col /><col /><col /></colgroup>
-      <thead><tr><th aria-label="항목" />{SEG.map((s, i) => { const g = c.cats[s.cat], cur = sel.p?.[i] ?? 0; return (
-        <th key={s.k} className={sel.k === 'sup' && sel.i === i ? 'on' : ''}><div className="pic"><Art c={c} k={g.items[sel.k === 'sup' && sel.i === i ? 0 : cur].art} />{sel.k === 'sup' && sel.i === i && <svg className="pins" viewBox="0 0 120 80">{SUP[i].parts.filter(x => x.n).map(x => <g key={x.n} className={sel.pin === x.n ? 'on' : ''} onClick={() => setSel(v => ({...v, pin: x.n}))}><circle cx={x.xy[0]} cy={x.xy[1]} r="6" /><text x={x.xy[0]} y={x.xy[1] + 2.7}>{x.n}</text></g>)}</svg>}</div>
-          <h2><button type="button" aria-pressed={sel.k === 'sup' && sel.i === i} onClick={() => setSel(v => ({...v, k: 'sup', i, pin: 1}))}>{s.k}<small>부품과 회사</small></button></h2>
-          <ul>{g.items.map((x, j) => <li key={x.name}><button type="button" aria-pressed={sel.k === 'item' && sel.i === i && cur === j} onClick={() => setSel(v => ({k: 'item', i, p: {...v.p, [i]: j}}))}>{x.name}</button></li>)}</ul></th>); })}</tr></thead>
-      <tbody>
-        {M.map(m => <tr key={m.k}><th scope="row">{m.t}{m.s && <small>{m.s}</small>}</th>{SEG.map((s, i) => (
-          <td key={s.k}><button type="button" className={cls(m.k, i)} onClick={() => setSel(v => ({...v, k: m.k, i}))}>
-            {m.bars ? <span className="mb"><svg width="44" height="26" aria-hidden="true"><line x1="0" x2="44" y1="0.5" y2="0.5" /><line x1="0" x2="44" y1="25.5" y2="25.5" />{m.bars(i).map((v, j) => <rect key={j} x={3 + j * 14} width="10" y={25 - v * 0.245} height={v * 0.245} className={j === 2 ? 'now' : ''} />)}</svg>{m.bars(i).map((v, j) => <b key={j} className={j === 2 ? 'now' : ''}>{v}%</b>)}</span> : m.v(i)}</button></td>))}</tr>)}
-        <tr className="grp"><th colSpan={4}>무엇을 어디서 사 오나 (1~9월)</th></tr>
-        {[0, 1].map(j => <tr key={j} className="mat"><th scope="row">{j ? '다음으로 큰 원재료' : '가장 큰 원재료'}</th>{MAT.map((a, i) => { const x = a[j]; return (
-          <td key={i}><button type="button" className={cls('mat' + j, i)} onClick={() => setSel(v => ({...v, k: 'mat' + j, i}))}><b>{x[0]}</b><span>{x[1]}억 원, {x[2]}</span><span>{x[3]}</span>{x[4] && <span>사 오는 값 1년 전보다 {x[4]}</span>}</button></td>); })}</tr>)}
-      </tbody></table>);
+    <article className="p1"><h2>{it.name}</h2><p className="lead">{it.one}</p>
+      <div className={'fig' + (z.l.length ? '' : ' plain')}><Art c={c} k={it.art} />
+        {z.l.length > 0 && <svg className="lab" viewBox="0 0 170 80" aria-hidden="true">{z.l.map(([k, x, y]) => <g key={k} className={sel.pin === k ? 'on' : ''}><circle cx={x} cy={y} r="1.1" /></g>)}{z.l.map(([k, x, y, a, b]) => <path key={k} d={`M${x} ${y}L${a - 1.5} ${b}`} className={sel.pin === k ? 'on' : ''} />)}</svg>}
+        {z.l.map(([k, , , a, b]) => <button key={k} type="button" className="tagb" aria-pressed={sel.pin === k} style={{left: `${a / 170 * 100}%`, top: `${b / 80 * 100}%`}} onClick={() => setSel(v => ({...v, k: null, pin: v.pin === k ? null : k}))}>{SUP.P[k].t}</button>)}</div>
+      <div className="pinfo"><p>{it.body}</p><dl>{it.specs.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl></div>
+      <section className="pseg"><h3>{s.k} 부문 전체 <small>2026년 1~9월. 회사는 제품마다가 아니라 부문으로 묶어 밝혀요.</small></h3>
+        <div>{SHOW.map(k => { const m = M.find(x => x.k === k); return <button key={k} type="button" aria-pressed={sel.k === k} onClick={() => setSel(v => ({...v, k}))}><span>{m.t}</span>{m.bars ? <Use v={m.bars(sel.i)} /> : <b>{m.v(sel.i)}{['rev', 'inv'].includes(k) && <small>억</small>}</b>}</button>; })}</div></section>
+    </article>);
 }
 
-/* 회사 한 줄: 채운 네모는 거래가 적힌 곳, 빈 네모는 같은 것을 만들지만 거래는 확인 못 한 곳. 누르면 근거 문장 */
-function Firm({x, id, open, setOpen, go}) {
-  const [n, t, ok, d, [sn, su, q]] = x, on = open === id;
-  return <li className={on ? 'on' : ''}><button type="button" aria-expanded={on} onClick={() => setOpen(on ? null : id)}><i className={'k' + ok} /><b>{n}</b><span>{d}</span></button>
-    {on && <div className="ev">{q && <mark>{q}</mark>}<a href={su} target="_blank" rel="noopener noreferrer">{sn}</a>{t && window.PROKR?.co[t] && <button type="button" onClick={() => go(t)}>{n} 숫자 보기</button>}</div>}</li>;
+/* 부품이든 회사 갈래든 같은 한 줄: 이름과 회사만 보이고, 누르면 설명과 근거 */
+const names = (a, all) => { const y = a.filter(x => x[2]), l = all || !y.length ? a : y; return l.map(x => x[0]).join(', '); };
+function Row({t, x, on, flip, go, same}) {
+  const sure = x.c.some(f => f[2]), line = x.c.length ? names(x.c, same) : x.own || '사 오는 곳을 밝히지 않음';
+  return <li className={on ? 'on' : ''}><button type="button" aria-expanded={on} onClick={flip}><b>{t}</b><span>{line}{!same && x.c.length > 0 && !sure && <small> 거래는 확인 못 함</small>}</span></button>
+    {on && <div className="pd">{x.d && <p>{x.d}</p>}{x.m && <p className="won">{x.m}</p>}
+      {x.c.map(([n, tk, ok, d, [sn, su]]) => <dl key={n}><dt>{n}{tk && window.PROKR?.co[tk] && <button type="button" onClick={() => go(tk)}>숫자 보기</button>}</dt><dd>{d}{!same && !ok && '. 삼성전기와 거래하는지는 확인 못 했어요'}{ok === 2 && ' (언론)'}</dd><dd><a href={su} target="_blank" rel="noopener noreferrer">{sn}</a></dd></dl>)}</div>}</li>;
 }
 
-export function ProdSupply({i, pin, setPin, go}) {
-  const [open, setOpen] = useState(null), g = SUP[i], top = useRef(null); useEffect(() => { setOpen(null); top.current?.parentElement?.scrollTo(0, 0); }, [i]);
-  const list = (a, k) => <ul className="firms">{a.map((x, j) => <Firm key={x[0] + j} x={x} id={k + j} open={open} setOpen={setOpen} go={go} />)}</ul>;
+export function ProdSupply({c, sel, setSel, go}) {
+  const it = c.cats[SEG[sel.i].cat].items[sel.j], z = SUP.prod[it.art], [rel, setRel] = useState(null); useEffect(() => { setRel(null); }, [it.art]);
   return (
-    <div className="sup" ref={top}><p className="legend"><span><i className="k1" />거래가 적힘</span><span><i className="k2" />언론 보도</span><span><i className="k0" />거래는 확인 못 함</span></p>
-      <h2>{SEG[i].k}에 들어가는 것</h2>
-      {g.parts.map(x => <section key={x.t} className={x.n && pin === x.n ? 'on' : ''} onMouseEnter={() => x.n && setPin(x.n)}><h3>{x.n ? <em>{x.n}</em> : null}{x.t}{x.m && <small>{x.m}</small>}</h3>{x.d && <p>{x.d}</p>}{list(x.c, x.t)}</section>)}
-      {g.more.map(([h, a]) => <section key={h}><h2>{h}</h2>{list(a, h)}</section>)}
+    <div className="pp"><h2>들어가는 부품</h2>{z.none && <p className="no">{z.none}</p>}
+      <ul>{z.p.map(k => <Row key={k} t={SUP.P[k].t} x={SUP.P[k]} on={sel.pin === k} flip={() => setSel(v => ({...v, pin: v.pin === k ? null : k}))} go={go} />)}</ul>
+      {z.r.length > 0 && <><h2>이어진 회사</h2><ul>{z.r.map(([h, a]) => <Row key={h} t={h} x={{c: a}} same={h === '같은 것을 만드는 곳'} on={rel === h} flip={() => setRel(rel === h ? null : h)} go={go} />)}</ul></>}
+      {z.p.length > 0 && <p className="no">사 오는 곳은 {SEG[sel.i].k} 부문 전체로 적혀 있어요. 이 제품에만 쓰인다는 뜻은 아니에요.</p>}
     </div>);
 }
 
-export function ProdSide({c, sel}) {
-  const s = SEG[sel.i], open = <a className="open" href={RCP} target="_blank" rel="noopener noreferrer">분기보고서 (2026.09) 열기</a>;
-  if (sel.k === 'item') { const it = c.cats[s.cat].items[sel.p?.[sel.i] ?? 0]; return <div className="tsrc"><h2>{it.name}</h2><p className="pone">{it.one}</p><dl className="psp">{it.specs.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl><p className="pbody">{it.body}</p></div>; }
-  if (sel.k.startsWith('mat')) { const x = MAT[sel.i][+sel.k.slice(3)]; return <div className="tsrc"><h2>{s.k}의 원재료, {x[0]}</h2><p className="big">{x[1]}<small>억 원</small></p><h3>원문</h3><Raw r={['3. 원재료 및 생산설비, 주요 원재료', x[5][0], x[5][1], 1]} />{open}</div>; }
-  const m = M.find(v => v.k === sel.k), h = m.how?.(sel.i), t = m.txt?.(sel.i);
+export function ProdSide({sel}) {
+  const s = SEG[sel.i], open = <a className="open" href={RCP} target="_blank" rel="noopener noreferrer">분기보고서 (2026.09) 열기</a>, m = M.find(v => v.k === (sel.k || 'rev')), h = m.how?.(sel.i), t = m.txt?.(sel.i);
   return (
-    <div className="tsrc"><h2>{s.k}, {m.t}</h2><p className="big">{m.bars ? m.bars(sel.i)[2] + '%' : m.v(sel.i)}</p>
+    <div className="tsrc"><h2>{s.k} 부문, {m.t}</h2><p className="big">{m.bars ? m.bars(sel.i)[2] + '%' : m.v(sel.i)}{['rev', 'inv'].includes(m.k) && <small>억 원</small>}</p>
+      {m.bars && <dl><dt>2024년</dt><dd>{m.bars(sel.i)[0]}%</dd><dt>2025년</dt><dd>{m.bars(sel.i)[1]}%</dd></dl>}
       {h && <><h3>셈법</h3><p className="how">{h[0]}</p><p className="how num">{h[1]}</p></>}
       <h3>{h ? '들어간 숫자의 원문' : '원문'}</h3>
       {t ? <div className="oline"><p>{t[0]}</p><blockquote>{t[1]}</blockquote></div> : m.raw(sel.i).map((r, i) => <Raw key={i} r={r} />)}
