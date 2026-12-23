@@ -17,6 +17,7 @@
   --color-glyph-1: oklch(89% 0.025 254); --color-glyph-2: oklch(81% 0.045 255); --color-glyph-3: oklch(70% 0.085 256); --color-glyph-4: oklch(60% 0.13 257);
   --color-graphite-glyph-1: oklch(33% 0.03 262); --color-graphite-glyph-2: oklch(41% 0.05 260); --color-graphite-glyph-3: oklch(53% 0.1 258);
   --color-key-face: oklch(99.4% 0.003 250); --color-key-edge: oklch(80% 0.016 254);
+  --color-line-1: var(--color-accent); --color-line-2: #d4551a; --color-line-3: #00816c; --color-line-4: #a87200; --color-line-5: #cc4583; --color-line-6: #0a7d1c; --color-line-7: #6a4ce2; --color-line-8: #cf3435;   /* 여러 회사 그래프의 선 색. 색약 검사를 통과한 순서라 바꾸지 않는다 */
   --font-display: "Familjen Grotesk", "IBM Plex Sans KR", system-ui, sans-serif; --font-body: "IBM Plex Sans KR", system-ui, sans-serif;
   --font-outlier: var(--font-body);
   --radius-card: 8px; --radius-input: 6px; --radius-pill: 999px;
