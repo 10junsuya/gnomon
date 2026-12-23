@@ -3,7 +3,7 @@ import DATA from './proev.json';
 import {evLive, EvhLeft, EvhTabs, EvhMid, EvhSide, evNow} from './ProEvh';
 
 export const hasEv = t => !!DATA[t], evItems = t => DATA[t]?.items || [];
-export const firstEv = {v: 'list', k: 'all', y: '2026', w: '', by: 'd', up: false, fk: 'all', id: null, noise: false};
+export const firstEv = {v: 'list', k: 'all', y: '2026', w: '', g: '', by: 'd', up: false, fk: 'all', id: null, noise: false};
 const D = d => `${+d.slice(4, 6)}월 ${+d.slice(6)}일`, NOW = '20261223';
 
 export const EvLeft = ({t, sel, setSel}) => <EvhLeft t={t} sel={sel} setSel={setSel} noise={DATA[t].noise.length} />;

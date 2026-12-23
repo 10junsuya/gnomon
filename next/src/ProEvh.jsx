@@ -20,6 +20,9 @@ const show = (f, v) => (D8(v) ? dd(D8(v)) : kindOf(f, v, v) === 'amt' && NUM(v) 
 const fixes = t => all(t).flatMap(i => (i.fix || []).flatMap(([d, no, rs]) => rs.map(([f, a, b], n) => ({i, d, no, f: f.replace(/\(원\)/g, '').replace(/^.*?내역\s*-?\s*(?=\S)/, '').trim() || f, a, b, n, kd: kindOf(f, a, b), gp: gap(f, a, b)})))).filter(x => !/자기자본대비|매출액대비|발행주식총수|자본금/.test(x.f)).sort((a, b) => (a.d < b.d ? 1 : -1));
 const next = t => all(t).filter(i => i.end && i.end >= NOW && DAY[i.ty]).sort((a, b) => (a.end < b.end ? -1 : 1));
 
+/* 개요에서 한 갈래를 눌러 들어오면 그 갈래의 끝나지 않은 계약만 */
+const nextOf = (t, s) => { const g = s.g && evLive(t).find(x => x.k === s.g); return g ? [...g.a].sort((a, b) => (a.end < b.end ? -1 : 1)) : next(t); };
+
 export function EvhLeft({t, sel, setSel, noise}) {
   const a = all(t), inY = a.filter(i => (sel.y === 'all' || i.d.startsWith(sel.y)) && has(i, sel.w)), n = k => inY.filter(i => i.ty === k).length, set = o => setSel(s => ({...s, v: 'list', noise: false, ...o}));
   return <><label className="ehf"><span>공시 안에서 찾기</span><input type="search" value={sel.w} onChange={e => set({w: e.target.value})} placeholder="상대, 계약 이름" /></label>
@@ -30,7 +33,7 @@ export function EvhLeft({t, sel, setSel, noise}) {
 
 export function EvhTabs({t, sel, setSel}) {
   const n = {list: all(t).length, year: null, fix: fixes(t).length, next: next(t).length};
-  return <div className="cxv" role="tablist" aria-label="보기">{[['list', '목록'], ['year', '해마다'], ['fix', '고친 것'], ['next', '다가올 날짜']].filter(([k]) => n[k] !== 0).map(([k, x]) => <button key={k} type="button" role="tab" aria-selected={sel.v === k} onClick={() => setSel(s => ({...s, v: k, noise: false}))}>{x}{n[k] != null && <small>{n[k]}</small>}</button>)}</div>;
+  return <div className="cxv" role="tablist" aria-label="보기">{[['list', '목록'], ['year', '해마다'], ['fix', '고친 것'], ['next', '다가올 날짜']].filter(([k]) => n[k] !== 0).map(([k, x]) => <button key={k} type="button" role="tab" aria-selected={sel.v === k} onClick={() => setSel(s => ({...s, v: k, noise: false, g: ''}))}>{x}{n[k] != null && <small>{n[k]}</small>}</button>)}</div>;
 }
 
 const Head = ({c, x, sel, setSel, r}) => <th scope="col" className={r ? 'r' : ''} aria-sort={sel.by === c ? (sel.up ? 'ascending' : 'descending') : undefined}><button type="button" onClick={() => setSel(s => ({...s, by: c, up: s.by === c ? !s.up : c === 'end'}))}>{x}</button></th>;
@@ -57,18 +60,18 @@ function Fix({t, sel, setSel, now}) {
       <tbody>{a.map((x, j) => { const same = a[j - 1]?.no === x.no && a[j - 1].i === x.i; return <tr key={x.no + x.f + x.n} className={(now?.no === x.i.no ? 'on' : '') + (same ? ' in' : '')} onClick={() => setSel(s => ({...s, id: x.i.no}))}><td>{!same && dd(x.d)}</td><th scope="row">{!same && <button type="button" title={`${x.i.t}, ${dd(x.i.d)}에 처음 냄`}>{x.i.t}<small>{dd(x.i.d)}</small></button>}</th><td className="w" title={x.f}>{x.f}</td><td className="r w m" title={x.a}>{show(x.f, x.a)}</td><td className="r w" title={x.b}>{show(x.f, x.b)}</td><td className="r n">{x.gp}</td></tr>; })}</tbody></table></div>;
 }
 
-function Next({t, setSel, now}) {
-  const a = next(t); let y = '';
-  return <div className="eh"><table className="nx"><colgroup><col className="c1" /><col className="n2" /><col className="n3" /><col /><col className="c4" /><col className="c5" /></colgroup><thead><tr><th scope="col">날짜</th><th scope="col" className="r">남은 날</th><th scope="col">무슨 날</th><th scope="col">공시</th><th scope="col">상대</th><th scope="col" className="r">금액(원)</th></tr></thead>
+function Next({t, sel, setSel, now}) {
+  const a = nextOf(t, sel); let y = '';
+  return <div className="eh">{sel.g && <p className="lead">{sel.g} {a.length}건, {won(a.reduce((x, i) => x + (i.amt || 0), 0))} 원만 보고 있어요. <button type="button" className="open" onClick={() => setSel(s => ({...s, g: '', id: null}))}>모두 보기</button></p>}<table className="nx"><colgroup><col className="c1" /><col className="n2" /><col className="n3" /><col /><col className="c4" /><col className="c5" /></colgroup><thead><tr><th scope="col">날짜</th><th scope="col" className="r">남은 날</th><th scope="col">무슨 날</th><th scope="col">공시</th><th scope="col">상대</th><th scope="col" className="r">금액(원)</th></tr></thead>
     <tbody>{a.map(i => { const h = i.end.slice(0, 4) !== y; y = i.end.slice(0, 4); return [h && <tr key={y} className="g"><th colSpan="6" scope="rowgroup">{y}년<small>{a.filter(x => x.end.startsWith(y)).length}건</small></th></tr>, <tr key={i.no} className={now?.no === i.no ? 'on' : ''} onClick={() => setSel(s => ({...s, id: i.no}))}><td>{dd(i.end)}</td><td className="r m">{i.end === NOW ? '오늘' : `${days(NOW, i.end).toLocaleString('ko-KR')}일`}</td><td className="m">{DAY[i.ty]}</td><th scope="row"><button type="button" title={i.t}>{i.t}</button></th><td className="w" title={i.who}>{i.who || i.sub || ''}</td><td className="r n">{i.won || ''}</td></tr>]; })}</tbody></table><p className="tno">공시에 적힌 예정일이에요. 실제로는 앞당겨지거나 늦춰질 수 있고, 그때는 고친 공시가 나와요.</p></div>;
 }
 /* 지금 고른 건: 목록 밖의 것이면 맨 위 줄 */
-export const evNow = (t, s) => { const f = s.id && evFind(t, s.id); if (s.v === 'fix') return f || fixes(t)[0]?.i; if (s.v === 'next') return f || next(t)[0]; const a = evRows(t, s); return (f && a.find(i => i.no === f.no)) || a[0]; };
+export const evNow = (t, s) => { const f = s.id && evFind(t, s.id); if (s.v === 'fix') return f || fixes(t)[0]?.i; if (s.v === 'next') return f || nextOf(t, s)[0]; const a = evRows(t, s); return (f && a.find(i => i.no === f.no)) || a[0]; };
 export function EvhMid({t, sel, setSel}) {
   const now = evNow(t, sel), V = {list: List, year: Year, fix: Fix, next: Next}[sel.v] || List; return <V t={t} sel={sel} setSel={setSel} now={now} />;
 }
 /* 위아래 화살표로 줄 옮기기 */
-export const evStep = (t, s, n) => { const a = s.v === 'fix' ? fixes(t).filter(x => s.fk === 'all' || x.kd === s.fk).map(x => x.i).filter((x, i, l) => l.indexOf(x) === i) : s.v === 'next' ? next(t) : evRows(t, s), now = evNow(t, s), i = a.findIndex(x => x.no === now?.no); return a[Math.min(Math.max(i + n, 0), a.length - 1)]?.no || null; };
+export const evStep = (t, s, n) => { const a = s.v === 'fix' ? fixes(t).filter(x => s.fk === 'all' || x.kd === s.fk).map(x => x.i).filter((x, i, l) => l.indexOf(x) === i) : s.v === 'next' ? nextOf(t, s) : evRows(t, s), now = evNow(t, s), i = a.findIndex(x => x.no === now?.no); return a[Math.min(Math.max(i + n, 0), a.length - 1)]?.no || null; };
 /* 엑셀로 받을 표 */
 export const evSheet = (t, s) => [['처음 낸 날', '갈래', '내용', '상대', '금액(원)', '크기(%)', '무엇에 견준', '끝나는 날', '고친 횟수', '원문'], ...evRows(t, s).map(i => [i.d, K[i.ty], i.t, i.who || i.sub || '', i.amt || '', i.pct || '', i.of || '', i.end || '', i.fix?.length || 0, dart(i.no)])];
 
