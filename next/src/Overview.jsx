@@ -72,10 +72,10 @@ const Years = ({s}) => <ol className="years" style={{'--n': s.time.length <= 6 ?
 const IntroSec = ({s}) => <>{s.riv.length > 0 && <Riv r={s.riv} />}{s.rows.length > 0 && <Facts r={s.rows} />}{s.time.length > 0 && <Years s={s} />}{s.p && !s.rows.length && !s.riv.length && !s.time.length && <p>{s.p}</p>}</>;
 const News = ({c}) => <ul className="feed">{c.news.map((n, i) => <li key={i}><time dateTime={n.d}>{n.d}</time><b>{n.kind}</b><span>{n.t} {n.src?.[0] && <a className="ext" href={n.src[0][1]} target="_blank" rel="noopener noreferrer">원문<span className="sr"> ({n.src[0][0]}, 새 창)</span></a>}</span></li>)}</ul>;
 function Goods({c, go}) {
-  const lead = c.cats.filter(x => x.items.some(i => i.art !== 'none'));
+  const pic = c.cats.filter(x => x.items.some(i => i.art !== 'none')), real = pic.filter(x => !/^사업보고서|^실적|부 실적|한 해|고유 사안|지원과 주주|와 실적/.test(x.k)), lead = real.length ? real : pic;   // 파는 것만 (실적 묶음은 제품 탭에서)
   return <ul className="pgrid">{lead.map(x => {
     const i = x.items.find(y => c.art[y.art]?.includes('x3')) || x.items.find(y => y.art !== 'none');
-    return <li key={x.k}><button type="button" onClick={() => go('제품', c.cats.indexOf(x))}><Art c={c} k={i.art} /><b>{x.k}</b><span>{x.items.slice(0, 3).map(y => y.name).join(', ')}{x.items.length > 3 ? ` 외 ${x.items.length - 3}개` : ''}</span></button></li>;
+    return <li key={x.k}><button type="button" onClick={() => go('제품', c.cats.indexOf(x))}><Art c={c} k={i.art} /><b>{x.k}</b><span>{[...x.items].sort((a, b) => (a.art === 'none') - (b.art === 'none')).slice(0, 3).map(y => y.name).join(', ')}{x.items.length > 3 ? ` 외 ${x.items.length - 3}개` : ''}</span></button></li>;
   })}</ul>;
 }
 function Nums({c, ks}) {

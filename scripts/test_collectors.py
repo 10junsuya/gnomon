@@ -75,6 +75,20 @@ def test_right_unit():
     assert right_unit(3400000000, 2555600000) == 3400000000
 
 
+def test_rev_names():
+    from fetch_quarterly import build, rev_names
+    f = lambda name, v: {name: {"units": {"USD": [{"start": "2026-07-01", "end": "2026-09-30", "val": v, "filed": "2026-10-20"}]}}}
+    bank = {"cik": 4962, "facts": {"us-gaap": {**f("Revenues", 11), **f("RevenuesNetOfInterestExpense", 20)}}}
+    assert build(bank)[0][0][1] == 20                      # 아멕스: 이자 비용을 뺀 전체 매출
+    part = {**f("Revenues", 21), **f("RevenueFromContractWithCustomerExcludingAssessedTax", 23)}
+    assert build({"cik": 1002047, "facts": {"us-gaap": part}})[0][0][1] == 23   # 넷앱: 부문이 아니라 전체
+    assert build({"cik": 1, "facts": {"us-gaap": part}})[0][0][1] == 21         # 다른 회사는 하던 대로
+    import fetch_fundamentals as F
+    cap = {"us-gaap": {**f("Revenues", 21), **f("PaymentsToAcquirePropertyPlantAndEquipment", 7), **f("NetCashProvidedByUsedInOperatingActivities", 9)}}
+    i = [k for k, *_ in F.FLOW].index("capex")
+    assert F.build({"cik": 1, "facts": cap})[0][0][1 + i] == 7 and F.build({"cik": 1878848, "facts": cap})[0][0][1 + i] is None
+
+
 def test_kr_all():
     got = {n: {"rev": (100 * n, sum(100 * k for k in range(1, n + 1))), "op": (10, 10 * n), "ni": (None, None),
                "assets": (5000 + n, None), "liab": (2000, None), "eq": (3000, None)} for n in (1, 2, 3)}

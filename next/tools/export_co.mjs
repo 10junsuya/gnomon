@@ -9,7 +9,6 @@ const a = html.indexOf('const ART = '), b = html.indexOf('const D = JSON.parse',
 const ctx = vm.createContext({}); vm.runInContext(html.slice(a, b).replace('const ART', 'var ART'), ctx, {timeout: 20000});
 const X3 = JSON.parse(fs.readFileSync(path.join(here, 'art3d.json'), 'utf8'));   // 실제 모양과 비율로 다시 그린 입체 도면
 const ART = {...ctx.ART, ...X3.art};
-const SYMBOL = new Set(['chart', 'doc', 'brief', 'globe']);   // 제품이 아닌 항목에 붙던 아이콘은 새 화면에서 빼요
 const MORE = JSON.parse(fs.readFileSync(path.join(here, 'detail.json'), 'utf8'));   // 새 앱에서 더 채운 제원과 출처
 const PAGES = JSON.parse(fs.readFileSync(path.join(here, 'pages.json'), 'utf8'));   // 탭 구성부터 새로 쓴 회사
 for (const t of Object.keys(PAGES)) { delete MORE[t]; if (X3.map[t]) { const now = new Set(PAGES[t].cats.flatMap(c => c.items.map(i => i.name))); for (const n of Object.keys(X3.map[t])) if (!now.has(n)) delete X3.map[t][n]; } }   // 새로 쓴 회사는 옛 덧글과 옛 그림 이름을 안 써요
@@ -37,6 +36,10 @@ const last = t => { const q = Q.co[t]?.q; return q?.length ? q[q.length - 1][1] 
 const BYNAME = new Map(ticks.map(t => [name(t), t]));
 const link = r0 => { const r = [r0[0], isCo(r0[1]) ? r0[1] : BYNAME.get(r0[0]) || '', r0[2]]; return linkOf(r); };
 const linkOf = r => [r[0], isCo(r[1]) ? r[1] : '', r[2] || '', isKr(r[1]) ? 1 : 0];
+/* 자료 파일에 남은 옛 문장 고치기 (tools/고침.json) */
+const FIXES = JSON.parse(fs.readFileSync(path.join(here, '고침.json'), 'utf8')); let fixed = 0; const LATE = {};
+for (const [t, L] of Object.entries(FIXES)) { if (t === '_') continue; const parts = ['products', 'chain', 'co'].filter(k => D[k]?.[t]);
+  for (const [a, b] of L) { let hit = 0; for (const k of parts) { const s = JSON.stringify(D[k][t]); if (s.includes(a)) { D[k][t] = JSON.parse(s.split(a).join(b)); hit++; } } hit ? fixed++ : (LATE[t] ||= []).push([a, b]); } }   /* 여기 없으면 다 합친 뒤(거래 상대, 출처)에서 한 번 더 찾아요 */
 /* 거래는 양쪽에서 보여야 해요: A 가 B 에 판다고 적었는데 B 쪽에 A 가 없으면 이어 붙여요. 사고파는 말이 분명한 줄만 */
 const BACK = {up: {}, down: {}}, NOTRADE = /지분|주주|배당|자회사|계열|인수|합병|합작|소송|대출|보증|투자|분사|매각|판 곳|부문|거느|운영|경쟁|겨루|표준|과제|공동|함께|협력|제휴|연동|고객|매입처|연결|주고받|파트너|연합|시험|교육|손가락|등록|기능 제공|관계|자동으로|이름이 없/;
 const BUY = /사 오는|원료|자재|부품|만드는 곳/, SELL = /파는 곳|고객|발주처|사 가는/;
@@ -58,15 +61,19 @@ function suggest(t) {
 }
 /* 옆 칸 경쟁사 표: 숫자마다 [이름, 기호, 지금, 1년 전, 분기, 한 줄] */
 const versus = t => Object.fromEntries(Object.keys(METRIC).map(k => [k, suggest(t).map(([n, u, why]) => { const x = ROWS[u]?.length ? now(ROWS[u], k) : null; return x && [n, u, show(k, x.v, Q.co[u].cur), x.was == null ? '' : show(k, x.was, Q.co[u].cur), x.q, why]; }).filter(Boolean)]).filter(x => x[1].length));
+// 분기 숫자가 한 해 넘게 멈춘 곳(옛 양식을 그만 쓴 외국 회사)은 옛 숫자를 지금 값처럼 보이지 않게 빼요
+const NEWEST = Object.values(Q.co).map(v => v.q?.at(-1)?.[0] || '').sort().at(-1), OLD = (+NEWEST.slice(0, 4) - 1) + NEWEST.slice(4);
+const fresh = t => { const v = Q.co[t]; if (!v?.q?.length) return !!v; return v.q.at(-1)[0] >= OLD; };
+const ADVICE = /목표 ?주가|'매수'|매수 의견|투자 의견/;   // 남이 매긴 값과 사고팔라는 말은 보여 주지 않아요
 const WEAK = /last10k|fourweekmba|lapaas|kucoin|finanznachrichten|letsdatascience/;   // 원문이 아닌 곳은 출처로 보여 주지 않아요
 const dir = path.join(here, '..', 'public', 'co'); fs.rmSync(dir, {recursive: true, force: true}); fs.mkdirSync(dir, {recursive: true});
-const put = (f, k, v) => fs.writeFileSync(path.join(dir, f), `(window.NOMON=window.NOMON||{})[${JSON.stringify(k)}]=${JSON.stringify(v)};\n`);
+const put = (f, k, v) => { let s = JSON.stringify(v); for (const [a, b] of LATE[f.slice(0, -3)] || []) if (s.includes(a)) { s = s.split(a).join(b); fixed++; } else console.log('고침.json: 이제 없는 문장', f, a.slice(0, 50)); JSON.parse(s); fs.writeFileSync(path.join(dir, f), `(window.NOMON=window.NOMON||{})[${JSON.stringify(k)}]=${s};\n`); };
 for (const t of ticks) {
   const co = D.co[t], P = D.products[t], C = D.chain[t], px = D.px[t] || {}, art = {};
-  const cats = (P?.cats || []).map(c => ({k: c.k, items: c.items.map(i0 => {
+  const cats = (P?.cats || []).map(c => ({k: c.k, items: c.items.filter(i => !ADVICE.test(i.tag || '')).map(i => i.specs?.some(r => ADVICE.test(r.join(' '))) ? {...i, specs: i.specs.filter(r => !ADVICE.test(r.join(' ')))} : i).map(i0 => {
     const add = MORE[t]?.items?.[i0.name], i = {...i0, ...add}; if (add) more++;
     const own = X3.map[t]?.[i.name];
-    if (own) i.art = own; else if (SYMBOL.has(i.art)) { i.art = 'none'; dropped++; }
+    if (own) i.art = own; else if (i.art && i.art !== 'none' && !X3.art[i.art]) { i.art = 'none'; dropped++; }   // 옛 납작한 아이콘은 쓰지 않아요. 새로 그릴 때까지 비워 둬요
     if (X3.art[i.art]) used3++;
     if (i.art && i.art !== 'none') art[i.art] = ART[i.art] || ART.chip || '';
     return px[i.name] ? {...i, px: px[i.name]} : i;
@@ -76,7 +83,7 @@ for (const t of ticks) {
     money: co.money || '', chain: (co.chain || '').trim(), role: C?.role || '', lab: C?.lab?.length === 2 ? C.lab : ['사 오는 곳', '파는 곳'],
     up: [...(C?.up || []).map(link), ...(BACK.up[t] || [])], down: [...(C?.down || []).map(link), ...(BACK.down[t] || [])], rel: (co.rel || []).filter(isCo).map(r => [name(r), r, '', isKr(r) ? 1 : 0]), peers: suggest(t),
     asof: MORE[t]?.asof || P?.asof || '', src: [...(INTRO[t]?.src || []), ...(MORE[t]?.src || []), ...(P?.src || [])].filter(s => /^https:\/\//.test(s[1] || '') && !WEAK.test(s[1])).filter((s, i, a) => a.findIndex(x => x[1] === s[1]) === i), gen: P?.gen || null, cats, art,
-    q: Q.co[t] || null, f: (F.co[t] || []).length ? ROWS[t] : null, vs: versus(t), inv: INVEST[t] || null, news: (D.news[t] || []).slice(0, 8)});
+    q: fresh(t) ? Q.co[t] : null, f: fresh(t) && (F.co[t] || []).length ? ROWS[t] : null, vs: versus(t), inv: INVEST[t] || null, news: (D.news[t] || []).slice(0, 8)});
 }
 fs.writeFileSync(path.join(here, '..', 'src', 'coindex.json'), JSON.stringify(ticks.map(t => [t, name(t), D.co[t].cat, isKr(t) ? 1 : 0, D.co[t].tag || ''])));
 for (const [t, m] of Object.entries(X3.map)) for (const n of Object.keys(m)) if (!D.products[t]?.cats.some(c => c.items.some(i => i.name === n))) throw new Error(`${t} ${n}: 없는 제품 이름`);

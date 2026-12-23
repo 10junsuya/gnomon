@@ -21,7 +21,7 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from fetch_quarterly import CONCEPTS, PAUSE, SRC, by_label, cik_for, day, end_labels, get, pick_unit, quarter_periods  # noqa: E402
+from fetch_quarterly import CONCEPTS, PAUSE, SRC, by_label, cik_for, day, end_labels, get, pick_unit, quarter_periods, rev_names  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "fundamentals.json")
@@ -102,16 +102,24 @@ def instants(facts, names, cur=None):
     return {e: v for e, (v, _) in box.items()}, cur
 
 
+# 한 항목을 여러 이름으로 쪼개 적어, 받은 값이 일부뿐인 회사. 틀린 숫자를 보이느니 비워 둬요 (SEC 회사 번호)
+PART_ONLY = {1878848: ("capex",)}  # 아이렌: 컴퓨터 장비 값을 따로 적어서 시설 투자가 절반도 안 되게 나와요
+
+
 def build(facts_doc):
     facts = facts_doc.get("facts") or {}
     per, cur = {}, None
     # 분기 이름은 매출·영업이익·순이익과 같은 기준으로 붙여요 (data/quarterly.json 과 어긋나지 않게)
     base = []
     for key in ("rev", "op", "ni"):
-        p, c = quarter_periods(facts, CONCEPTS[key], drop_negative=(key == "rev"), cur=cur)
+        p, c = quarter_periods(facts, rev_names(facts_doc) if key == "rev" else CONCEPTS[key], drop_negative=(key == "rev"), cur=cur)
         cur = cur or c
         base += list(p)
+    skip = PART_ONLY.get(int(facts_doc.get("cik") or 0), ())
     for key, _, neg, names in FLOW:
+        if key in skip:
+            per[key] = {}
+            continue
         per[key], c = quarter_periods(facts, names, neg, cur)
         cur = cur or c
     labels = end_labels(base + [k for v in per.values() for k in v])

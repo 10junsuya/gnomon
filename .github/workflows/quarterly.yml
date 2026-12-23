@@ -4,6 +4,9 @@ name: 분기 실적 받아오기 (SEC)
 # 앱 화면(index.html)은 건드리지 않아요. 키는 필요 없고, SEC가 요구하는 연락처만 비밀값 SEC_CONTACT 에서 읽어요.
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/fetch_quarterly.py]
   schedule:
     - cron: "41 20 * * 6"  # 매주 일요일 한국 05:41
 
