@@ -63,7 +63,7 @@ function Earn({c}) {
     <div className="wide"><section className="band"><h2>회사가 밝혔거나 보도된 숫자</h2>
       {c.stated.length ? <div className="tblwrap"><table className="tbl"><thead><tr><th>항목</th><th>내용</th><th>누가 밝혔나</th><th>언제</th></tr></thead><tbody>{c.stated.map((r, i) => <tr key={i}><th scope="row">{r[0]}</th><td className="wrap">{r[1]}</td><td className="wrap">{r[2]}</td><td>{r[3]}</td></tr>)}</tbody></table></div> : <p>아직 정리한 숫자가 없어요.</p>}
       <p className="note">비상장 회사라 분기 재무제표를 공시하지 않아요. 공시값이 아니어서 다른 회사와 비교하는 표에는 넣지 않아요.</p></section></div>);
-  if (!E?.q?.length) return <div className="wide"><section className="band"><h2>분기별 실적</h2><p>분기 실적 숫자가 아직 없어요.</p></section></div>;
+  if (!E?.q?.length) return <div className="wide"><section className="band"><h2>분기별 실적</h2><p>분기마다 실적을 내지 않거나 아직 모으지 못한 회사예요. 최근 숫자는 개요에 있어요.</p></section></div>;
   const all = E.q, rows = (n ? all.slice(-n) : all).slice().reverse(), max = Math.max(1, ...rows.map(r => r[1] || 0));
   const big = E.cur === 'KRW' && Math.max(...all.map(r => r[1] || 0)) >= 1e13, small = E.cur !== 'KRW' && Math.max(...all.map(r => r[1] || 0)) < 1e8, f = big ? jo : small ? man : eok, unit = big ? '조' : small ? '만' : '억';
   const by = new Map(all.map(r => [r[0], r[1]])), grow = r => { const y = by.get(prevYear(r[0])); return y > 0 && r[1] != null ? (r[1] / y - 1) * 100 : null; };
