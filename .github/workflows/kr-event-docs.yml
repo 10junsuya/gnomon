@@ -32,10 +32,10 @@ jobs:
           mkdir -p /tmp/out/events-doc-kr /tmp/list
           git fetch -q --depth 1 origin data-events-kr && git archive FETCH_HEAD events-kr | tar -x -C /tmp/list
           if git fetch -q --depth 1 origin data-events-doc-kr; then git archive FETCH_HEAD events-doc-kr | tar -x -C /tmp/out; fi
-          # 하룻밤 17,000건을 네 번에 나눠 받고, 받을 때마다 저장해요 (하루 한도 20,000건에서 매일 도는 수집 몫을 남겨요)
+          # 하룻밤 12,000건을 네 번에 나눠 받고, 받을 때마다 저장해요 (하루 한도 20,000건에서 매일 도는 수집 몫을 남겨요)
           cd /tmp/out && git init -q -b data-events-doc-kr && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com" && cd - >/dev/null
           for n in 1 2 3 4; do
-            r=0; KR_CALLS=4250 python -u scripts/kr_event_docs.py || r=$?
+            r=0; KR_CALLS=3000 python -u scripts/kr_event_docs.py || r=$?
             [ $r = 0 ] || [ $r = 3 ] || exit $r
             ( cd /tmp/out && git add events-doc-kr && git commit -q --allow-empty -m "한국 공시 원문: 계약과 투자 ($(date -u +%F) $n)" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data-events-doc-kr )
             [ $r = 3 ] && break
