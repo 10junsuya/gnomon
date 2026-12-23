@@ -3,7 +3,7 @@ import {Art} from './CoParts';
 import {SEG, M, MAT} from './proseg';
 
 const RCP = 'https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001915';
-function Raw({r}) { return <div className="oline"><p>{r[0]}</p><div><b>{r[1]}</b>{r[2].map((c, i) => (i === r[3] ? <mark key={i}>{c}</mark> : <span key={i}>{c}</span>))}</div></div>; }
+export function Raw({r}) { return <div className="oline"><p>{r[0]}</p><div><b>{r[1]}</b>{r[2].map((c, i) => (i === r[3] ? <mark key={i}>{c}</mark> : <span key={i}>{c}</span>))}</div></div>; }
 
 export function ProdMid({c, sel, setSel}) {
   const is = (k, i) => sel.k === k && sel.i === i, cls = (k, i) => 'pcell' + (is(k, i) ? ' on' : '');
