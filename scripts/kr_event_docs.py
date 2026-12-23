@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kr_filings import KEY, body  # noqa: E402
 
 OUT, LIST = os.environ.get("KR_OUT", "/tmp/out/events-doc-kr"), os.environ.get("KR_LIST", "/tmp/out/events-kr")
-MAX = int(os.environ.get("KR_CALLS", "1500"))
+MAX = int(os.environ.get("KR_CALLS", "2500"))
 SKIP = re.compile(r"기업설명회|결산실적공시예고|최대주주등소유주식변동|주주명부폐쇄|주주총회|감사보고서|지배구조보고서|지속가능경영|공정거래자율|기타시장안내|집중일|소속부")
 
 
