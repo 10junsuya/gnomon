@@ -56,7 +56,7 @@ export function EvOn({t, open, openCon}) {
   const L = out.map(({i, a}) => ({i, n: a.length, amt: a.reduce((s, x) => s + x.amt, 0), s: a.map(start).sort()[0], e: a.map(x => x.end).sort().at(-1)})).sort((a, b) => b.amt - a.amt);
   const more = L.splice(8).length, y1 = +L.map(x => x.e).sort().at(-1).slice(0, 4), lo = ms('20260701'), hi = ms(`${y1 + 1}0101`), X = d => (Math.min(Math.max(ms(d), lo), hi) - lo) / (hi - lo) * 100;
   return <section className="evo"><h2>진행 중인 일 <small>파란 막대는 물건을 대는 기간, 검은 막대는 투자나 거래를 마칠 때까지</small></h2>
-    <div className="gx"><i>{[...Array(y1 - 2026 + 1).keys()].map(n => <span key={n} style={{left: `${n ? X(`${2026 + n}0101`) : 0}%`}}>{2026 + n}</span>)}</i></div>
+    <div className="gx"><i>{[...Array(y1 - 2026 + 1).keys()].filter(n => n || y1 < 2029).map(n => <span key={n} style={{left: `${n ? X(`${2026 + n}0101`) : 0}%`}}>{2026 + n}</span>)}</i></div>
     {L.map(({i, n, amt, s, e}) => <button key={i.no} type="button" onClick={() => (con(i) && n > 1 ? openCon(i.no) : open(i.no))}><b>{n > 1 ? `${i.gk || i.t} ${n}건` : i.t}</b><span className="gt">{[...Array(y1 - 2026).keys()].map(m => <i key={m} style={{left: `${X(`${2027 + m}0101`)}%`}} />)}<i className="td" style={{left: `${X(NOW)}%`}} /><em className={con(i) ? '' : 'bd'} style={{left: `${X(s)}%`, width: `${X(e) - X(s)}%`}} /></span><span className="ge">{e.slice(0, 4)}년 {+e.slice(4, 6)}월까지</span><span className="ga">{sumWon(amt)}</span></button>)}
     {more > 0 && <p>이 밖에 {more}갈래는 공시 탭에 있어요.</p>}
     {late.length > 0 && <p>예정일이 지났는데 끝났다는 공시를 찾지 못한 일: {late.map((i, n) => <span key={i.no}>{n > 0 && ', '}<button type="button" onClick={() => open(i.no)}>{i.t}</button> ({D(i.end)})</span>)}</p>}</section>;
