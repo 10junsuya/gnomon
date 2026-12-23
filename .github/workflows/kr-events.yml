@@ -28,8 +28,8 @@ jobs:
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           KR_OUT: /tmp/out/events-kr
-          KR_FROM: "2026"
-          KR_CALLS: "3000"
+          KR_FROM: "2021"
+          KR_CALLS: "9000"
         run: |
           mkdir -p /tmp/out/events-kr
           if git fetch -q --depth 1 origin data-events-kr; then git archive FETCH_HEAD events-kr | tar -x -C /tmp/out; fi

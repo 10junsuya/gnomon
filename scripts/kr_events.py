@@ -5,7 +5,7 @@
         한 줄 = [종목코드, 접수일, 접수번호, 보고서 이름, 비고]
 2단계 내용: 주요사항보고가 있던 회사만 종류별로 (전환사채 금액, 소송 상대와 금액 등).  $KR_OUT/detail/<주소>.json.gz
 이미 받은 달과 회사는 건너뛰고, 정해 둔 요청 수나 시간이 되면 저장하고 멈춰요. 키는 DART_API_KEY 에서만 읽고 찍지 않아요."""
-import calendar, datetime, gzip, json, os, re, sys, time
+import calendar, concurrent.futures as cf, datetime, gzip, json, os, re, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fetch_quarterly_kr import KEY, call, corp_codes  # noqa: E402
 
@@ -17,7 +17,7 @@ T0, N = time.time(), 0
 # 보고서 이름에 든 말 → (주소, 우리말 이름). 긴 말을 먼저 봐요
 KINDS = [
     ("유무상증자", "pifricDecsn", "유무상증자"), ("유상증자", "piicDecsn", "유상증자"), ("무상증자", "fricDecsn", "무상증자"), ("감자", "crDecsn", "감자"),
-    ("전환사채권매도", "", "전환사채 매도"), ("전환사채", "cvbdIsDecsn", "전환사채"), ("신주인수권부사채", "bdwtIsDecsn", "신주인수권부사채"), ("교환사채", "exbdIsDecsn", "교환사채"),
+    ("자기전환사채만기전취득", "", "자기 전환사채 되사들임"), ("자기전환사채매도", "", "자기 전환사채 되팖"), ("전환사채매수선택권", "", "전환사채 살 권리"), ("전환사채", "cvbdIsDecsn", "전환사채"), ("신주인수권부사채", "bdwtIsDecsn", "신주인수권부사채"), ("교환사채", "exbdIsDecsn", "교환사채"),
     ("상각형조건부자본증권", "wdCocobdIsDecsn", "상각형 조건부자본증권"),
     ("소송", "lwstLg", "소송"), ("영업정지", "bsnSp", "영업정지"), ("부도", "dfOcr", "부도"), ("회생절차", "ctrcvsBgrq", "회생절차"), ("해산", "dsRsOcr", "해산"),
     ("채권은행등의관리절차개시", "bnkMngtPcbg", "채권은행 관리 시작"), ("채권은행등의관리절차중단", "bnkMngtPcsp", "채권은행 관리 끝"),
@@ -110,20 +110,28 @@ def details(today):
         file = f"{OUT}/detail/{path}.json.gz"
         have = load(file, {})
         try:
+            jobs = []
             for code, nos in sorted(need[path].items()):
                 newest = max(nos)
                 if code in have and have[code]["to"] >= newest and have[code].get("from", 9999) <= FROM:
                     continue
                 c = corps.get(code)
                 c = c[0] if isinstance(c, (list, tuple)) else c
-                if not c:
-                    continue
+                if c:
+                    jobs.append((code, newest, c))
+
+            def one(j):
                 try:
-                    d = get(path + ".json", corp_code=c, bgn_de=f"{FROM}0101", end_de=today.strftime("%Y%m%d"))
+                    return j, get(path + ".json", corp_code=j[2], bgn_de=f"{FROM}0101", end_de=today.strftime("%Y%m%d")), None
                 except RuntimeError as e:
-                    err[str(e)] = err.get(str(e), 0) + 1
-                    continue
-                have[code] = {"to": newest, "from": FROM, "list": [{k: v for k, v in r.items() if k not in ("corp_code", "corp_name", "corp_cls") and v not in ("-", "")} for r in (d or {}).get("list", [])]}
+                    return j, None, str(e)
+            with cf.ThreadPoolExecutor(4) as ex:
+                for i in range(0, len(jobs), 40):
+                    for (code, newest, _c), d, bad in ex.map(one, jobs[i:i + 40]):
+                        if bad:
+                            err[bad] = err.get(bad, 0) + 1
+                            continue
+                        have[code] = {"to": newest, "from": FROM, "list": [{k: v for k, v in r.items() if k not in ("corp_code", "corp_name", "corp_cls") and v not in ("-", "")} for r in (d or {}).get("list", [])]}
         finally:
             save(file, have)
         print("내용", path, len(have), "곳 · 요청", N)
@@ -137,6 +145,7 @@ def main():
         assert kind("[기재정정]주요사항보고서(회사분할합병결정)")[0] == "cmpDvmgDecsn"
         assert kind("주요사항보고서(유무상증자결정)")[0] == "pifricDecsn"
         assert kind("주요사항보고서(타법인주식및출자증권양수결정)")[1] == "다른 회사 주식 양수"
+        assert kind("주요사항보고서(자기전환사채매도결정)") == ("", "자기 전환사채 되팖")
         assert kind("주요사항보고서(소송등의제기)")[0] == "lwstLg"
         print("자체 시험 통과")
         return
