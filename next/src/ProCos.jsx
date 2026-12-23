@@ -42,16 +42,19 @@ export function GenSide({D, sel}) {
   return <div className="tsrc"><h2>{s.k}, {m.t}</h2><p className="big">{m.v}</p>{m.how && <><h3>셈법</h3><p className="how">{m.how[0]}</p><p className="how num">{m.how[1]}</p></>}<h3>{m.how ? '들어간 숫자의 원문' : '원문'}</h3>{m.raw.map((r, i) => <Raw key={i} r={r} />)}{m.u && <p className="tno">{m.u}</p>}<File D={D} /></div>;
 }
 
-const all = D => D.chain.cols.flatMap((q, n) => q.g.flatMap(([, a]) => a.map(r => [`${n}|${r.n}`, r])));
-export function ChainGen({D, sel, setSel}) {
+export const chainRows = C => C.cols.flatMap((q, n) => q.g.flatMap(([, a]) => a.map(r => [`${n}|${r.n}`, {...r, side: n}])));
+const all = D => chainRows(D.chain);
+export const chainSel = (D, sel) => all(D).find(([a]) => a === sel) || all(D)[0];
+export function ChainGen({D, sel, setSel, isNew}) {
   const id = all(D).some(([a]) => a === sel) ? sel : all(D)[0][0];
-  return <div className="ch">{D.chain.cols.map((q, n) => <section key={q.t}><h2>{q.t}<small>{q.s}</small></h2>{q.g.map(([h, a]) => <div key={h}><h3>{h}</h3><ul>{a.map(r => <li key={r.n}><button type="button" aria-pressed={id === `${n}|${r.n}`} onClick={() => setSel(`${n}|${r.n}`)}><b>{r.n}</b><span className="amt">{r.amt}</span><span className="wh">{r.what}</span></button></li>)}</ul></div>)}</section>)}</div>;
+  return <div className="ch">{D.chain.cols.map((q, n) => <section key={q.t}><h2>{q.t}<small>{q.s}</small></h2>{q.g.map(([h, a]) => <div key={h}><h3>{h}</h3><ul>{a.map(r => <li key={r.n}><button type="button" aria-pressed={id === `${n}|${r.n}`} onClick={() => setSel(`${n}|${r.n}`)}><b>{r.n}{r.them && <em>상대가 적음</em>}{isNew(`${n}|${r.n}`) && <em>새로 적힘</em>}</b><span className={'amt' + (r.two ? ' sum' : '')}>{r.two && <small>여럿 합쳐 </small>}{r.amt}</span><span className="wh">{r.what}</span></button></li>)}</ul></div>)}</section>)}</div>;
 }
-export function ChainGenSide({D, sel, go, openEv}) {
+export function ChainGenSide({D, sel, go, openEv, more, Them}) {
   const r = (all(D).find(([a]) => a === sel) || all(D)[0])[1];
   return <div className="tsrc"><h2>{r.n}</h2><p className={r.amt ? 'big' : 'big nm'}>{r.amt || r.what}</p>{r.amt && <p className="chw">{r.what}</p>}{r.note && <p className="pone">{r.note}</p>}
+    {more}{r.them && <Them n={r.n} x={r.them} />}
     {(r.raw.length > 0 || r.q) && <h3>원문</h3>}{r.raw.map((x, i) => <Raw key={i} r={x} />)}{r.q && <div className="oline"><blockquote>{r.q}</blockquote></div>}
-    {r.no ? <button type="button" className="open" onClick={() => openEv(r.no)}>공시 탭에서 보기</button> : r.u ? <a className="open" href={r.u} target="_blank" rel="noopener noreferrer">{r.un} 열기</a> : <File D={D} />}
+    {r.evs || (r.them && !r.raw.length) ? null : r.no ? <button type="button" className="open" onClick={() => openEv(r.no)}>공시 탭에서 보기</button> : r.u ? <a className="open" href={r.u} target="_blank" rel="noopener noreferrer">{r.un} 열기</a> : <File D={D} />}
     {r.t && window.PROKR?.co[r.t] && <p><button type="button" className="open" onClick={() => go(r.t)}>{r.n} 분기 숫자 보기</button></p>}</div>;
 }
 export function ChainGenLeft({D, sel, setSel}) {

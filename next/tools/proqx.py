@@ -153,6 +153,59 @@ def ccl(p, x):
 util(d, 'cclu', '동박적층판 공장 넷', '전자BG', ccl, (0, 3), (0, 4), of='dbg')
 RD = r'^연구개발비용 (합계|계)'
 e.add('rd', '연구개발비', '연구개발', RD, 1, .01, skip=('2024Q3',), note='2024년 3분기는 회사가 기준을 바꿔 적어서 비웠어요.'); k.add('rd', '연구개발비', '연구개발', RD, 1, .01); a.add('rd', '연구개발비', '연구개발', RD, 2, 1e-5)
+# ---- 큰 고객: 회사가 보고서에 적은 만큼만. 이름을 숨긴 곳은 숨긴 대로
+KP = json.loads(re.search(r'\{.*\}', open('/home/claude/pro-sian/prokr.js').read(), re.S)[0])
+def revcum(code, p):   # 1월부터 그 분기까지 매출, 억 원
+    T = KP['co'][code]; y, m = p.split('.'); n = 0
+    for i in range(1, int(m) // 3 + 1):
+        r = T[7][KP['Q'].index(f'{y}Q{i}') - T[6]]
+        if not r or r[0] is None: return None
+        n += r[0]
+    return n
+def big(o, t, rows, note, name='큰 고객'):   # rows(p, x) → (억 원 또는 None, 비율 또는 None, 근거 줄)
+    v, src, amt = OD(), {}, OD()
+    for p in sorted(o.d):
+        r = rows(p, o.x[p])
+        if not r: print('큰 고객 없음', o.c, p); continue
+        a, pc, l = r; q = Q(p)
+        if pc is None:
+            c = revcum(o.c, p)
+            if not c: continue
+            pc = a / c * 100
+        v[q] = round(pc, 4); src[q] = [[o.d[p][0], *l]]
+    o.rows.append(dict(k='big', t=t, g=name, u='pct', v=v, src=src, cum=True, won='', note=note, sub='', of='rev', ev='', how='' if o.c == '009150' else '그 고객에게 판 돈 ÷ 전체 매출'))
+def r_sem(p, x):
+    m = next(m for m in (re.search(r'매출 ?비중은 ?전체 ?매출액 ?대비 ?(약 ?([\d.]+) ?%)', l) for l in x if '주요 매출처는 삼성전자' in l) if m); return None, float(m[2]), ['주요 매출처', ['삼성전자와 그 종속회사', m[1]], 1]
+big(e, '삼성전자 비중', r_sem, '삼성전자와 그 자회사에 판 몫이에요. 1월부터 쌓인 매출로 회사가 적은 값이에요.')
+def r_kra(p, x):
+    l = next((l for l in x if l.startswith('주요고객(A) | ')), None)
+    if not l:
+        i = next((i for i, l in enumerate(x) if re.search(r'연결회사 ?(?:매출액|영업수익)의 ?10% ?이상', l)), None); l = i is not None and next((l for l in x[i:i + 14] if re.match(r'수익 \| [\d,]+', l)), None)
+    if not l:   # 한 줄로 붙은 표
+        m = next((m for m in (re.search(r'주요고객\(A\) \| ([\d,]+)', z) for z in x) if m), None)
+        if not m: print('   찾기', p, [z[:200] for z in x if '10% 이상' in z or '주요고객' in z or '주요 고객' in z][:6]); return None
+        l = f'주요고객(A) | {m[1]}'
+    c = l.split(' | '); return num(c[1]) * 1e-5, None, ['주요고객(A)', c[1:3], 0]
+big(k, '가장 큰 고객 비중', r_kra, '고객 한 곳이 낸 몫이에요. 회사는 누구인지 적지 않았어요. 1월부터 쌓인 매출이에요. 2025년 4분기부터는 광고 회사 ADK 매출이 더해져 몫이 낮아졌어요.')
+def r_han(p, x):
+    l = next(l for l in x if re.search(r'10% ?이상.*주요 고객[은이]', l)); 
+    if re.search(r'주요 고객은 없', l): return 0, None, ['매출 10%를 넘는 고객', ['없음'], 0]
+    n = re.search(r'(\d)개', l)[1]; a = re.search(r'매출액은 ?(?:총 ?)?([\d ,]+)백만', l)[1]; return num(a.replace(' ', '')) * .01, None, ['매출 10%를 넘는 고객', [f'{n}곳', a + '백만원'], 1]
+big(h, '매출 10% 넘는 고객 비중', r_han, '매출의 10%를 넘게 차지한 고객을 모두 더한 몫이에요. 몇 곳인지는 아래 원문에 있어요. 회사는 이름을 적지 않았어요.')
+def r_alt(p, x):
+    i = next((i for i, l in enumerate(x) if re.search(r'연결실체 ?수익의 10% ?이상|^\| 주요거래처 A', l)), None)
+    if i is None: return None
+    j = next((j for j in range(i, i + 14) if re.match(r'수익[^|]* \| [\d,]+', x[j])), None)
+    if j: c = x[j].split(' | '); a = [num(z) or 0 for z in c[1:]]; n = a.index(max(a)); return a[n] * 1e-8, None, [f"주요거래처 {'ABCDEFG'[n]}", c[1:7], n]
+    L = [l.split(' | ') for l in x[i:i + 9] if l.startswith('주요거래처')]; a = [num(c[1]) or 0 for c in L]; c = L[a.index(max(a))]; return max(a) * 1e-8, None, [c[0], c[1:3], 0]
+big(a, '가장 큰 고객 비중', r_alt, '고객 한 곳이 낸 몫이에요. 회사는 이름 대신 A, B로 적었고, 분기마다 다른 곳일 수 있어요. 1월부터 쌓인 매출이에요.')
+def r_doo(p, x):
+    i = next((i for i, l in enumerate(x) if re.search(r'매출액?의 10% ?이상을 차지하는', l)), None)
+    if i is None: return None
+    l = next((l for l in x[i:i + 6] if re.match(r'(그룹사 A|수익|고객과의 계약에서 생기는 수익) \| [\d,]+', l)), None)
+    if not l: return None
+    c = l.split(' | '); return num(c[1]) * .01, None, ['그룹사 A', c[1:3], 0]
+big(d, '가장 큰 고객 비중', r_doo, '두산 전체에서 고객 그룹 한 곳이 낸 몫이에요. 회사는 그룹사 A라고만 적었어요. 1월부터 쌓인 매출이에요.')
 # ---- 이름: Pro 는 정식 용어, 쉬운 설명은 오른쪽 칸에
 NAME = {'105560': dict(ii=('순이자이익', '빌려주고 받은 이자에서 예금에 준 이자를 뺀 돈'), fee=('순수수료이익', '카드, 증권, 펀드 같은 일에서 받은 수수료'), nim=('순이자마진, 은행', '굴린 돈에 견준 이자 이익 (NIM). 1월부터 그때까지의 평균이라 석 달치만은 보고서에 없음'), sga2=('일반관리비', '사람과 사무실에 쓴 돈'), prov=('충당금 전입액', '떼일 것에 대비해 이익에서 미리 뺀 돈'), npl=('고정이하여신비율', '돌려받기 어렵다고 본 대출의 몫. 그룹 전체, 분기 말'), ovd=('연체율, 은행', '한 달 넘게 밀린 대출의 몫. 분기 말'), cet=('보통주자본비율', '위험을 견준 자산에 대한 보통주 자본의 몫 (CET1). 2023년 3분기까지는 다른 방식으로 적어 비웠음')),
   '196170': dict(tech=('ALT-B4 기술료', '권리를 넘기거나 개발 단계를 넘긴 날 한꺼번에 적어서 분기마다 크게 다름'), prodt=('ALT-B4 제품', '파는 약에 들어가는 ALT-B4를 만들어 넘긴 값'), good=('상품', '자회사가 사 와서 파는 약')),
@@ -160,7 +213,7 @@ NAME = {'105560': dict(ii=('순이자이익', '빌려주고 받은 이자에서 
   '042660': dict(bk=('수주잔고', '받아 두고 아직 짓지 않은 일. 새로 받으면 늘고 지은 만큼 줄며 환율로도 바뀜'), bks=('상선', ''), bkn=('특수선과 해양', '잠수함, 군함과 바다 위 설비. 2026년부터는 공장 짓는 일(E&I)을 합친 이름'), done=('공사 매출', '지은 만큼 매출로 적은 돈'), yrs=('수주잔고, 몇 년 치', '지난 1년과 같은 빠르기로 지을 때 남은 햇수')),
   '000150': {x: (y, '회사끼리 사고판 것을 빼기 전 숫자라, 더해도 전체 영업이익과 조금 다름') for x, y in dict(dbg='전자BG', dbc='두산밥캣', dee='두산에너빌리티', dfc='두산퓨얼셀', det='기타부문').items()}, '009150': {}}
 GR = {'이자와 수수료 (그룹)': '이자와 수수료', '손실에 대비한 힘': '건전성과 자본', '부문마다 번 순이익': '부문별 순이익', '매출 갈래': '매출 종류', '어디서 하는 게임인가': '기기별 매출', '어디에 돈을 썼나': '비용', '받아 둔 일감': '수주', '회사마다 번 이익': '부문별 영업이익', '사업마다 판 돈': '사업별 매출', '사업마다 번 이익': '사업별 영업이익', '사업 이익률': '사업별 이익률'}
-ORD = {'009150': ['사업별 매출', '사업별 영업이익', '사업별 이익률', '가동률', '연구개발'], '000150': ['부문별 영업이익', '전자BG']}
+ORD = {'009150': ['사업별 매출', '사업별 영업이익', '사업별 이익률', '가동률', '연구개발', '큰 고객'], '000150': ['부문별 영업이익', '전자BG', '큰 고객']}
 for c_, o in OUT.items():
     for r in o.rows:
         r['g'] = GR.get(r['g'], r['g'])
