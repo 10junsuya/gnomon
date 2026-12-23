@@ -39,11 +39,11 @@ export function ProdMid({c, sel, setSel, on}) {
 
 /* 부품이든 회사 갈래든 같은 한 줄: 이름과 회사만 보이고, 누르면 설명과 근거 */
 const names = (a, all) => { const y = a.filter(x => x[2]), l = all || !y.length ? a : y; return l.map(x => x[0]).join(', '); };
-function Row({t, x, on, flip, go, same}) {
+export function Row({t, x, on, flip, go, same, me = '삼성전기'}) {
   const sure = x.c.some(f => f[2]), line = x.c.length ? names(x.c, same) : x.own || '사 오는 곳을 밝히지 않음';
   return <li className={on ? 'on' : ''}><button type="button" aria-expanded={on} onClick={flip}><b>{t}</b><span>{line}{!same && x.c.length > 0 && !sure && <small> 거래는 확인 못 함</small>}</span></button>
-    {on && <div className="pd">{x.d && <p>{x.d}</p>}{x.m && <p className="won">{x.m}</p>}
-      {x.c.map(([n, tk, ok, d, [sn, su]]) => <dl key={n}><dt>{n}{tk && window.PROKR?.co[tk] && <button type="button" onClick={() => go(tk)}>숫자 보기</button>}</dt><dd>{d}{!same && !ok && '. 삼성전기와 거래하는지는 확인 못 했어요'}{ok === 2 && ' (언론)'}</dd><dd><a href={su} target="_blank" rel="noopener noreferrer">{sn}</a></dd></dl>)}</div>}</li>;
+    {on && <div className="pd">{x.d && <p>{x.d}</p>}{x.m && <p className="won">{x.m}</p>}{x.raw && <Raw r={x.raw} />}
+      {x.c.map(([n, tk, ok, d, [sn, su]]) => <dl key={n}><dt>{n}{tk && window.PROKR?.co[tk] && <button type="button" onClick={() => go(tk)}>숫자 보기</button>}</dt><dd>{d}{!same && !ok && '. ' + me + '와 거래하는지는 확인 못 했어요'}{ok === 2 && ' (언론)'}</dd><dd><a href={su} target="_blank" rel="noopener noreferrer">{sn}</a></dd></dl>)}</div>}</li>;
 }
 
 export function ProdSupply({c, sel, setSel, go, twin, chain}) {

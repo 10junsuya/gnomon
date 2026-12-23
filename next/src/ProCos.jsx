@@ -1,6 +1,8 @@
 // Pro 회사 화면, 업종이 다른 회사의 제품, 거래 상대, 비교. 무엇을 보일지는 procos.json 이 정한다
+import {useState, useEffect} from 'react';
 import {Art} from './CoParts';
-import {Raw} from './ProProd';
+import {Raw, Row} from './ProProd';
+import SUP from './prosup5.json';
 import COS from './procos.json';
 
 export const cos = t => COS[t];
@@ -12,13 +14,27 @@ export function GenLeft({c, D, sel, setSel}) {
   return <><h2>{D.kind === '은행' ? '하는 일' : '제품'} {c.cats.reduce((n, g) => n + g.items.length, 0)}개</h2>{c.cats.map((g, i) => <section key={g.k} className="pl"><h3>{g.k}</h3><ul>{g.items.map((x, j) => <li key={x.name}><button type="button" aria-pressed={sel.i === i && sel.j === j} onClick={() => setSel({i, j, k: null, pin: null})}>{x.name}</button></li>)}</ul></section>)}</>;
 }
 
+const supOf = (c, s) => SUP[c.t]?.prod[`${s.i}.${s.j}`];
+export const hasSup = (t, s) => { const z = SUP[t]?.prod[`${s.i}.${s.j}`]; return !!z && (z.p.length > 0 || z.r.length > 0 || !!z.none); };
 export function GenMid({c, D, sel, setSel}) {
-  const it = (c.cats[sel.i] || c.cats[0]).items[sel.j] || c.cats[0].items[0], s = seg(D, sel), k = sel.k || s?.m[0].k;
+  const z = supOf(c, sel), PT = SUP[c.t]?.P, lab = z?.l || [];
+  const it = (c.cats[sel.i] || c.cats[0]).items[sel.j] || c.cats[0].items[0], s = seg(D, sel), k = sel.k;
   return <article className="p1"><h2>{it.name}</h2><p className="lead">{it.one}</p>
-    {it.art !== 'none' && <div className="fig plain gen"><Art c={c} k={it.art} /></div>}
+    {it.art !== 'none' && <div className={'fig' + (lab.length ? '' : ' plain gen')}><Art c={c} k={it.art} />
+      {lab.length > 0 && <svg className="lab" viewBox="0 0 170 80" aria-hidden="true">{lab.map(([q, x, y]) => <g key={q} className={sel.pin === q ? 'on' : ''}><circle cx={x} cy={y} r="1.1" /></g>)}{lab.map(([q, x, y, a, b]) => <path key={q} d={`M${x} ${y}L${a - 1.5} ${b}`} className={sel.pin === q ? 'on' : ''} />)}</svg>}
+      {lab.map(([q, , , a, b]) => <button key={q} type="button" className="tagb" aria-pressed={sel.pin === q} style={{left: `${a / 170 * 100}%`, top: `${b / 80 * 100}%`}} onClick={() => setSel(v => ({...v, k: null, pin: v.pin === q ? null : q}))}>{PT[q].t}</button>)}</div>}
     <div className="pinfo"><p>{it.body}</p><dl>{(it.specs || []).map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl></div>
     {s ? <section className="pseg"><h3>{s.k} <small>{D.segnote}</small></h3><div style={{gridTemplateColumns: `repeat(${s.m.length}, auto)`}}>{s.m.map(m => <button key={m.k} type="button" aria-pressed={k === m.k} onClick={() => setSel(v => ({...v, k: m.k}))}><span>{m.t}</span><b>{m.v}</b></button>)}</div></section>
       : <section className="pseg"><p className="tno">이것만 따로 밝힌 숫자는 보고서에 없어요.</p></section>}</article>;
+}
+
+export function GenSupply({c, sel, setSel, go, chain}) {
+  const O = SUP[c.t], z = supOf(c, sel), [rel, setRel] = useState(null); useEffect(() => { setRel(null); }, [c.t, sel.i, sel.j]);
+  const parts = a => <ul>{a.map(q => <Row key={q} t={O.P[q].t} x={O.P[q]} me={O.name} on={sel.pin === q} flip={() => setSel(v => ({...v, k: null, pin: v.pin === q ? null : q}))} go={go} />)}</ul>;
+  const same = h => /^(같은|만드는 장비|설계|함께)/.test(h) && !/함께/.test(h);
+  return <div className="pp">{z.p.length > 0 && <><h2>{O.h}</h2>{parts(z.p)}</>}{z.p2 && <><h2>{O.h2}</h2>{parts(z.p2)}</>}{z.none && <p className="no">{z.none}</p>}
+    {z.r.length > 0 && <><h2>이어진 회사</h2><ul>{z.r.map(([h, a]) => <Row key={h} t={h} x={{c: a}} me={O.name} same={same(h)} on={rel === h} flip={() => setRel(rel === h ? null : h)} go={go} />)}</ul></>}
+    {chain && <button type="button" className="vsb tb" onClick={chain[1]}>{chain[0]} 모두 보기</button>}{O.foot && <p className="no">{O.foot}</p>}</div>;
 }
 
 export function GenSide({D, sel}) {
