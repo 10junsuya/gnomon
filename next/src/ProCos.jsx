@@ -9,13 +9,13 @@ export const TRIAL = [['009150', '삼성전기', '부품'], ['105560', 'KB금융
 const seg = (D, s) => D.seg[D.of[s.i]?.[s.j]];
 const File = ({D}) => <a className="open" href={`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${D.files[0][0]}`} target="_blank" rel="noopener noreferrer">{D.files[0][1]} 열기</a>;
 
-export function GenLeft({c, D, sel, setSel}) {
-  return <><h2>{D.kind === '은행' ? '하는 일' : '제품'} {c.cats.reduce((n, g) => n + g.items.length, 0)}개</h2>{c.cats.map((g, i) => <section key={g.k} className="pl"><h3>{g.k}</h3><ul>{g.items.map((x, j) => <li key={x.name}><button type="button" aria-pressed={sel.i === i && sel.j === j} onClick={() => setSel({i, j, k: null, pin: null})}>{x.name}</button></li>)}</ul></section>)}</>;
+export function GenLeft({c, D, sel, setSel, all}) {
+  return <>{all && <button type="button" className="vsb" aria-pressed={!!sel.vs} onClick={() => setSel(sel.vs ? {i: 0, j: 0, k: null, pin: null} : {i: 0, j: 0, k: null, pin: null, vs: 1})}>사업 모두 견주기</button>}<h2>{D.kind === '은행' ? '하는 일' : '제품'} {c.cats.reduce((n, g) => n + g.items.length, 0)}개</h2>{c.cats.map((g, i) => <section key={g.k} className="pl"><h3>{g.k}</h3><ul>{g.items.map((x, j) => <li key={x.name}><button type="button" aria-pressed={!sel.vs && sel.i === i && sel.j === j} onClick={() => setSel({i, j, k: null, pin: null})}>{x.name}</button></li>)}</ul></section>)}</>;
 }
 
 const supOf = (c, s) => SUP[c.t]?.prod[`${s.i}.${s.j}`];
 export const hasSup = (t, s) => { const z = SUP[t]?.prod[`${s.i}.${s.j}`]; return !!z && (z.p.length > 0 || z.r.length > 0 || !!z.none); };
-export function GenMid({c, D, sel, setSel}) {
+export function GenMid({c, D, sel, setSel, flow}) {
   const z = supOf(c, sel), PT = SUP[c.t]?.P, lab = z?.l || [];
   const it = (c.cats[sel.i] || c.cats[0]).items[sel.j] || c.cats[0].items[0], s = seg(D, sel), k = sel.k;
   return <article className="p1"><h2>{it.name}</h2><p className="lead">{it.one}</p>
@@ -24,7 +24,7 @@ export function GenMid({c, D, sel, setSel}) {
       {lab.map(([q, , , a, b]) => <button key={q} type="button" className="tagb" aria-pressed={sel.pin === q} style={{left: `${a / 170 * 100}%`, top: `${b / 80 * 100}%`}} onClick={() => setSel(v => ({...v, k: null, pin: v.pin === q ? null : q}))}>{PT[q].t}</button>)}</div>}
     <div className="pinfo"><p>{it.body}</p><dl>{(it.specs || []).map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl></div>
     {s ? <section className="pseg"><h3>{s.k} <small>{D.segnote}</small></h3><div style={{gridTemplateColumns: `repeat(${s.m.length}, auto)`}}>{s.m.map(m => <button key={m.k} type="button" aria-pressed={k === m.k} onClick={() => setSel(v => ({...v, k: m.k}))}><span>{m.t}</span><b>{m.v}</b></button>)}</div></section>
-      : <section className="pseg"><p className="tno">이것만 따로 밝힌 숫자는 보고서에 없어요.</p></section>}</article>;
+      : <section className="pseg"><p className="tno">이것만 따로 밝힌 숫자는 보고서에 없어요.</p></section>}{flow}</article>;
 }
 
 export function GenSupply({c, sel, setSel, go, chain}) {
