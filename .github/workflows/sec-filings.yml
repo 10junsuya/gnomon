@@ -4,7 +4,7 @@ name: 미국 공시 원문 모으기 (SEC)
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, us-filings]
     paths: [scripts/sec_filings.py, scripts/sec_filings_tickers.json, .github/workflows/sec-filings.yml]
   schedule:
     - cron: "41 20 * * 1-5"  # 한국 05:41, 미국 장이 끝난 뒤
