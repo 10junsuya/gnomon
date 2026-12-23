@@ -31,7 +31,23 @@ jobs:
           SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
           SEC_OUT: /tmp/out/sec
           SEC_N: "3200"
-        run: python -u scripts/sec_fs.py
+        run: |
+          python -u scripts/sec_fs.py
+          # 파일 하나가 100MB 를 넘지 않게, 회사 페이지를 만드는 회사 것만 남겨요
+          python - <<'P'
+          import gzip, json, os
+          want = set(json.load(open("scripts/sec_filings_tickers.json")))
+          d = json.load(open("/tmp/out/sec/companies.json"))
+          key = next(k for k, v in d.items() if isinstance(v, (list, dict)) and len(v) > 100)
+          rows = d[key].values() if isinstance(d[key], dict) else d[key]
+          ciks = {int(r["cik"]) for r in rows if want & set(t for v in r.values() for t in (v if isinstance(v, list) else [v]) if isinstance(t, str))} if all(isinstance(r, dict) for r in rows) else None
+          print("남길 회사", ciks and len(ciks))
+          p = "/tmp/out/sec/fin.jsonl.gz"
+          with gzip.open(p, "rt") as a, gzip.open(p + ".new", "wt") as b:
+              for l in a:
+                  if json.loads(l)["cik"] in ciks: b.write(l)
+          os.replace(p + ".new", p); os.remove("/tmp/out/sec/labels.jsonl.gz")
+          P
       - name: data-sec 가지에 저장
         run: |
           cd /tmp/out
