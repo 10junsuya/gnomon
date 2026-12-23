@@ -1,5 +1,5 @@
 """한국 회사 글에 빠진 새 계약과 시설투자 찾기. 공시 원문(data-events-doc-kr 가지)의 금액이 그 회사 글에 있는지 봐요.
-python3 새계약확인.py <공시 저장소> [YYYYMMDD부터] [코드 ...]   (먼저 git fetch origin data-events-doc-kr)"""
+python3 새계약확인.py <공시 저장소> [YYYYMMDD부터] [코드 ...]   (먼저 git fetch origin +data-events-doc-kr:refs/remotes/origin/data-events-doc-kr)"""
 import glob, gzip, json, re, subprocess, sys
 repo, since, only = sys.argv[1], (sys.argv[2:3] or ['20261001'])[0], set(sys.argv[3:])
 T = __file__.rsplit('/', 1)[0] + '/'; txt = {}
@@ -8,7 +8,7 @@ for f in glob.glob(T + 'pages/*.txt') + glob.glob(T + 'invest/*.txt'):
 get = lambda p, s: (re.search(p, s) or [None, ''])[1].strip()
 n = 0
 for c in sorted(only or txt):
-    r = subprocess.run(['git', '-C', repo, 'show', f'FETCH_HEAD:events-doc-kr/{c}.json.gz'], capture_output=True)
+    r = subprocess.run(['git', '-C', repo, 'show', f'origin/data-events-doc-kr:events-doc-kr/{c}.json.gz'], capture_output=True)
     if r.returncode or c not in txt: continue
     for k, v in sorted(json.loads(gzip.decompress(r.stdout)).items()):
         s = v[2]
