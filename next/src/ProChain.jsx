@@ -18,8 +18,8 @@ export function ChainLeft({sel, setSel}) {
 
 function Side({side, t, sum, sel, setSel, foot}) {
   const g = DATA[side].map(([h, a]) => [h, a.filter(r => ok(r, sel))]).filter(([, a]) => a.length);
-  return <section><h2>{t}<small>{sum}</small></h2>{g.length ? g.map(([h, a]) => <div key={h}><h3>{h}</h3><ul>{a.map(r => <li key={r.n + r.what}><button type="button" aria-pressed={sel.id === id(r, side)} onClick={() => setSel(s => ({...s, id: id(r, side)}))}>
-    <b>{r.n}{r.who === 'both' && <em>서로 적음</em>}</b><span className={'amt' + (r.both2 ? ' sum' : '')}>{r.both2 && <small>둘 합쳐 </small>}{r.amt}</span><span className="wh">{r.what}</span></button></li>)}</ul></div>) : <p className="tnone">고른 조건에 맞는 곳이 없어요.</p>}{foot}</section>;
+  return <section><h2>{t}<small>{sum}</small></h2>{foot}{g.length ? g.map(([h, a]) => <div key={h}><h3>{h}</h3><ul>{a.map(r => <li key={r.n + r.what}><button type="button" aria-pressed={sel.id === id(r, side)} onClick={() => setSel(s => ({...s, id: id(r, side)}))}>
+    <b>{r.n}{r.who === 'both' && <em>서로 적음</em>}</b><span className={'amt' + (r.both2 ? ' sum' : '')}>{r.both2 && <small>둘 합쳐 </small>}{r.amt}</span><span className="wh">{r.what}</span></button></li>)}</ul></div>) : <p className="tnone">고른 조건에 맞는 곳이 없어요.</p>}</section>;
 }
 
 export function ChainMid({foot, ...p}) {
