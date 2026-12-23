@@ -40,7 +40,7 @@ export default function ProChart({Q, sets, m, sub, at, onAt, fmt, tableRef, mark
           : [...sets.keys()].reverse().map(n => { const s = sets[n]; let d = '', pen = false; qs.forEach((q, i) => { const z = get(s, q); if (z == null) pen = false; else { d += `${pen ? 'L' : 'M'}${X(i)} ${Y(z).toFixed(1)}`; pen = true; } }); return <g key={s.t} className={'s l' + n}><path d={d} />{qs.map((q, i) => get(s, q) != null && (i === ci || !all) && <circle key={q} cx={X(i)} cy={Y(get(s, q))} r={i === ci ? 4 : 2} className={i === ci ? 'on' : ''} />)}</g>; })}
         {v != null && <g><rect x={L - 54} width="50" y={Y(v) - 8.5} height="17" className="tag" /><text x={L - 8} y={Y(v) + 4} className="tagt">{fmt(v, u)}{U[u]}</text></g>}
         <line x1="0" x2={R} y1={SY - 7.5} y2={SY - 7.5} className="cut" />
-        <text x="16" y={SY + 12} className="sn">{one ? sub.t : `${sets[0].n} ${sub.t}`}</text><text x="16" y={SY + 28} className="sv">{fmt(d0[cur]?.[sub.k] ?? null, sub.u)}{d0[cur]?.[sub.k] != null && (U[sub.u] || '억 원')}</text>
+        <text x="16" y={SY + 12} className="sn">{one ? sub.t : `${sets[0].n} ${sub.t}`}</text><text x="16" y={SY + 28} className="sv">{fmt(d0[cur]?.[sub.k] ?? null, sub.u)}{d0[cur]?.[sub.k] != null && (U[sub.u] || (Math.abs(d0[cur][sub.k]) >= 1e6 ? ' 원' : '억 원'))}</text>
         {sv.map((z, i) => z != null && rect(i, SYv(z), SYv(0), z < 0 ? 'sb neg' : 'sb'))}
         {all && qs.map((q, i) => (i === 0 || q.endsWith('1')) && <text key={q} x={X(i) - cw / 2 + 5} y={T + 4} className="yt">{q.slice(0, 4)}</text>)}
         {qs.map((q, i) => marks[q] && <text key={q} x={X(i)} y="13" className={'mk' + (i === ci ? ' on' : '')}>공시 {marks[q]}</text>)}
