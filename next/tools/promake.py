@@ -5,8 +5,8 @@
 ok: 2 = 실적 ÷ 능력(또는 시간)이 적힌 가동률과 맞음, 1 = 합계 줄과 맞음, 0 = 견줄 것이 없음"""
 import collections, gzip, json, os, re, sys
 MET = [('rate', re.compile(r'가 ?동 ?[률율]|조업[률율]|이용[률율]|^Utiliz', re.I)), ('hp', re.compile(r'(?:가동 ?가능|가능|총 ?가동|표준|기준|계획).{0,8}(?:시간|일수)|가동 ?가능 ?(?:분|시간)|생산 ?가능 ?(?:시간|일수)')), ('ha', re.compile(r'(?:실제|실) ?(?:가동|생산|작업|조업|투입)? ?(?:시간|일수)|^생산 ?일수|^가동 ?(?:시간|일수)$')), ('cap', re.compile(r'생산 ?능 ?력|가능 ?생산 ?량|가능 ?수량|최대 ?생산 ?(?:량|수량|능력)|목표 ?생산|생산 ?가능 ?(?:량|수량|대수)|CAPA|생산 ?규모', re.I)), ('out', re.compile(r'생산 ?실 ?적|생산 ?량|생산 ?대수|생산 ?수량|실제 ?생산 ?(?:량|수량)|^실적$|생산 ?금액'))]
-BAD = re.compile(r'장부|소재지|상각|취득|소유|투자|자산|면적|단가|매입|인원|재고|시간당|1일|일일|하루|월 ?평균|일 ?평균|스펙|규격|매출|판매|수주')
-FACT = re.compile(r'구축물|비품|차량|자산|금형|^대체$|^처분|투입 ?공수|가동 ?월수|월 ?평균|목표 ?시간|^대수$|평균 ?(?:작업|가동|근무|설비|생산)|작업 ?인원|설비 ?대수|부하율|재 ?고|^기초|^기말|작업 ?(?:시간|일수)|가동 ?일수|근무 ?일수|^건 ?물$|^기계 ?장치$|^토 ?지$|년차|수율|효율|불량|증감|시간당|^일 ?생산|^월 ?생산|1일|일일|판매|출하|^주\d?\)|산출')
+BAD = re.compile(r'장부|상각|취득|소유|투자|자산|면적|단가|매입|인원|재고|시간당|1일|일일|하루|월 ?평균|일 ?평균|스펙|규격|매출|판매|수주')
+FACT = re.compile(r'^구축물|비품$|차량 ?운반구|건설 ?중인|자산$|^대체$|^처분|투입 ?공수|가동 ?월수|월 ?평균|목표 ?시간|^대수$|평균 ?(?:작업|가동|근무|설비|생산)|작업 ?인원|설비 ?대수|부하율|재 ?고|^기초|^기말|작업 ?(?:시간|일수)|가동 ?일수|근무 ?일수|^건 ?물$|^기계 ?장치$|^토 ?지$|년차|수율|효율|불량|증감|시간당|^일 ?생산|^월 ?생산|1일|일일|판매|출하|^주\d?\)|산출')
 SUM = re.compile(r'^[\[<(]?(?:총|소|합|누|중)? ?계[\])>]?$|^합 ?계|^총 ?합|^총 ?계|^소 ?계|합계$|소계$|^평 ?균$'); YR = re.compile(r'20\d\d|(?:^|\D)\d{2}년|제? ?\d+ ?\(?(?:당|전|전전)?\)? ?기|당 ?기|전 ?기|전전기|당해|당 ?사업|연간|누적')
 UNIT = re.compile(r'단 ?위\s*[:;]?\s*([^)|\]]*)'); n_ = lambda s: re.sub(r'\s+', ' ', s).strip()
 def val(s):
@@ -91,7 +91,7 @@ def table(R, pre, unit, last=None):
         isum = any(SUM.search(c.replace(' ', '')) for c in lab); full = prev[:left - nl] + lab
         if not isum: prev = full
         elif not any(c for c in lab if c): continue
-        if any(FACT.search(c) for c in lab): continue
+        if any(FACT.search(c) or re.fullmatch(r'\(?(?:명|인|인원|시간|일|일수|HR|Hr|hr|라인)\)?', c) for c in lab): continue
         name = [c for c in dict.fromkeys(full if not isum else lab) if c and not EMP(c) and not met(c) and val(c) is None and not SUM.search(c.replace(' ', '')) and not re.fullmatch(r'수 ?량|금 ?액|(?:수량|금액)?\(.*\)', c)]
         cells = [(h[i], v) for i, v in zip(cols, vals)] if cols else list(zip(per, vals)); G = collections.defaultdict(list)
         for hh, v in cells:
