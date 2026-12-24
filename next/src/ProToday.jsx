@@ -1,0 +1,66 @@
+// Pro 오늘. 지난번 본 뒤 달라진 것: 보는 회사의 공시, 저장한 질문, 시장 전체. 오른쪽은 고른 공시나 다가오는 날
+import {useState, useEffect, useMemo} from 'react';
+import {EVT, EVG, run, show, tab as tabOf} from './proseek';
+import {clean} from './ProSeek';
+import {won} from './ProFact';
+
+const KEY = 'gnomon-today', read = () => { try { return {w: [], seen: '', ...JSON.parse(localStorage.getItem(KEY))}; } catch { return {w: [], seen: ''}; } };
+export function useWatch() { const [v, set] = useState(read); return [v, f => set(o => { const n = {...o, ...f(o)}; try { localStorage.setItem(KEY, JSON.stringify(n)); } catch { /* 저장을 못 쓰는 곳 */ } return n; })]; }
+export function useToday(on) { const [d, set] = useState(window.PROTODAY || null); useEffect(() => { if (!on || d) return; const s = document.createElement('script'); s.src = './today.js'; s.onload = () => set(window.PROTODAY); s.onerror = () => set({bad: 1}); document.head.append(s); }, [on, d]); return d; }
+export const PER = [['seen', '지난번 본 뒤'], ['d1', '하루'], ['d7', '일주일'], ['d30', '한 달']];
+export const perOf = (st, W) => st.per || (W.seen ? 'seen' : 'd7');
+const back = (d, n) => { const x = new Date(Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6)) - n * 864e5); return x.toISOString().slice(0, 10).replace(/-/g, ''); };
+const md = d => `${+d.slice(4, 6)}월 ${+d.slice(6)}일`, dot = d => (d ? `${d.slice(0, 4)}.${d.slice(4, 6)}.${d.slice(6)}` : ''), wk = d => '일월화수목금토'[new Date(Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6))).getUTCDay()];
+const dart = no => `https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${no}`, eok = v => won(v / 1e8), OWN = ['fac'];
+const fresh = r => !(r[4] & 14), kind = (r, T) => `${EVT[r[3]] || T.T[r[5]].replace(/ ?\(\d{4}\.\d{2}\)$/, '')}${r[4] & 4 ? ' 철회' : r[4] & 10 ? ' (고침)' : ''}`;
+/* 어느 접수번호 뒤부터 새것으로 볼지 */
+export const since = (T, W, p) => (p === 'seen' ? W.seen || back(T.asof, 7) + '999999' : back(T.asof, {d1: 1, d7: 7, d30: 30}[p]) + '999999');
+const late = (r, a) => (r[1] + r[2].slice(8) > a);
+const change = e => (e[7] == null || e[0] == null ? '' : e[7] !== e[0] ? `${eok(e[7])}에서 ${eok(e[0])}으로` : e[8] && e[6] && e[8] !== e[6] ? `끝나는 날 ${dot(e[8])}에서 ${dot(e[6])}로` : '');
+const What = ({r}) => { const e = r[6]; if (!e) return r[4] & 1 ? '자회사의 일' : ''; const h = change(e); return <span>{h ? <><b>{h}</b> </> : ''}{e[2]}{e[3] ? `, ${e[3]}` : ''}</span>; };
+const pct = r => (r[6]?.[1] != null ? `${OWN.includes(r[3]) ? '자기자본' : '매출'}의 ${r[6][1] >= 10 ? r[6][1].toFixed(0) : r[6][1].toFixed(1)}%` : '');
+function Rows({L, T, X, st, put, who, one, n = 12}) {
+  const [m, set] = useState(n); let was = '';
+  return <><table className="tdr"><tbody>{L.slice(0, m).map(r => { const d = one || r[1] !== was; was = r[1]; return <tr key={r[2] + r[0]} className={st.no === r[2] + r[0] ? 'on' : ''} onClick={() => put({no: r[2] + r[0]})}><td className="d">{d ? md(r[1]) : ''}</td>{who && <th scope="row"><button type="button" aria-pressed={st.no === r[2] + r[0]}>{X.co[r[0]][0]}</button></th>}{!one && <td className="k">{who ? kind(r, T) : <button type="button">{kind(r, T)}</button>}</td>}<td className="w"><What r={r} /></td><td className="n">{r[6]?.[0] ? eok(r[6][0]) : ''}</td><td className="n p">{pct(r)}</td></tr>; })}</tbody></table>
+    {L.length > m && <button type="button" className="fmore" onClick={() => set(m + 40)}>나머지 {(L.length - m).toLocaleString('ko-KR')}건 보기</button>}</>;
+}
+const saved = () => { try { return JSON.parse(localStorage.getItem('gnomon-find')) || []; } catch { return []; } };
+/* 보고서 내는 날: 사업보고서는 결산 뒤 90일, 분기와 반기보고서는 45일 */
+const due = (o, asof) => { const fm = +o[4] || 12, y = +asof.slice(0, 4), out = []; for (let i = -4; i < 6; i++) { const e = new Date(Date.UTC(y, fm + i * 3, 0)), z = ((i % 4) + 4) % 4, x = new Date(+e + (z ? 45 : 90) * 864e5); while ([0, 6].includes(x.getUTCDay())) x.setUTCDate(x.getUTCDate() + 1); const d = x.toISOString().slice(0, 10).replace(/-/g, ''); if (d > asof) out.push([d, ['사업보고서', '1분기보고서', '반기보고서', '3분기보고서'][z]]); } return out[0]; };
+
+export function TodayLeft({T, P, W, setW, st, put, recent}) {
+  const [s, setS] = useState(''), a = since(T, W, perOf(st, W)), N = useMemo(() => { const n = {}; T.r.forEach(r => { if (W.w.includes(r[0]) && r[3] !== 'x' && late(r, a)) n[r[0]] = (n[r[0]] || 0) + 1; }); return n; }, [T, W.w, a]);
+  const z = s.trim().toLowerCase().replace(/\s/g, ''), F = z ? Object.keys(P.co).filter(c => !W.w.includes(c) && (P.co[c][0].replace(/\s/g, '').toLowerCase().includes(z) || c.startsWith(z))).sort((x, y) => P.co[x][0].length - P.co[y][0].length).slice(0, 7) : [], add = c => { setW(o => ({w: [...o.w, c]})); setS(''); }, R = recent.filter(c => !W.w.includes(c)).slice(0, 5);
+  return <section className="pl skl tdl"><h3>보는 회사</h3><input value={s} onChange={e => setS(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && F[0]) add(F[0]); if (e.key === 'Escape') setS(''); }} placeholder="회사 이름을 써서 더하기" aria-label="보는 회사 더하기" />
+    {F.length > 0 && <ul className="tdf">{F.map(c => <li key={c}><button type="button" onClick={() => add(c)}>{P.co[c][0]}<small>{P.co[c][2]}</small></button></li>)}</ul>}
+    {!F.length && <ul>{W.w.length > 1 && <li><button type="button" aria-pressed={!st.co} onClick={() => put({co: '', no: ''})}>모두<small>{Object.values(N).reduce((x, y) => x + y, 0)}건</small></button></li>}{W.w.map(c => <li key={c}><button type="button" aria-pressed={st.co === c} onClick={() => put({co: st.co === c ? '' : c, no: ''})}>{P.co[c]?.[0] || c}<small>{N[c] ? `${N[c]}건` : ''}</small></button><button type="button" className="x" aria-label={`${P.co[c]?.[0]} 빼기`} onClick={() => { setW(o => ({w: o.w.filter(x => x !== c)})); if (st.co === c) put({co: ''}); }}>빼기</button></li>)}</ul>}
+    {!F.length && R.length > 0 && <><h3 className="tdh">아까 본 회사</h3><ul>{R.map(c => <li key={c}><button type="button" onClick={() => add(c)}>{P.co[c][0]}<small>더하기</small></button></li>)}</ul></>}</section>;
+}
+export function TodayMid({T, P, X, W, setW, st, put, find}) {
+  const p = perOf(st, W), a = since(T, W, p), mine = useMemo(() => T.r.filter(r => (st.co ? r[0] === st.co : W.w.includes(r[0])) && late(r, a)), [T, W.w, st.co, a]), main = mine.filter(r => r[3] !== 'x'), L = st.x ? mine : main;
+  const Q = useMemo(() => (X ? saved().map(q => { const h = run(clean(q.c), X).hit.map(z => z.code); return {q, n: h.length, up: h.filter(z => !q.h.includes(z)), dn: q.h.filter(z => !h.includes(z))}; }) : null), [X]);
+  const days = T.days.slice(-10), M = useMemo(() => { const m = {}; T.r.forEach(r => { if (!fresh(r)) return; const o = m[r[3]] ||= {}; o[r[1]] = (o[r[1]] || 0) + 1; }); return m; }, [T]), full = T.days.slice(0, -1), avg = k => full.reduce((s, d) => s + (M[k]?.[d] || 0), 0) / full.length;
+  const by = d => T.r.reduce((s, r) => s + (r[1] === d), 0), half = by(T.asof) < full.reduce((s, d) => s + by(d), 0) / full.length * .4, c = st.cell || {k: 'con', d: ''}, G = useMemo(() => T.r.filter(r => r[3] === c.k && fresh(r) && (c.d ? r[1] === c.d : days.includes(r[1]))).sort((x, y) => (y[6]?.[1] ?? -1) - (x[6]?.[1] ?? -1) || (y[1] > x[1] ? 1 : y[1] < x[1] ? -1 : 0)), [T, c.k, c.d]);
+  const Co = ({a: A}) => A.slice(0, 6).map((z, i) => <span key={z}>{i > 0 && ', '}<button type="button" onClick={() => put({go: z})}>{P.co[z]?.[0]}</button></span>);
+  return <div className="sk td"><section><header><h2>보는 회사{st.co ? `, ${P.co[st.co][0]}` : ''}</h2><p>{W.w.length > 0 && `${main.length}건`}{mine.length > main.length && <button type="button" onClick={() => put({x: !st.x})}>{st.x ? '중요한 공시만' : `그 밖의 공시 ${mine.length - main.length}건도`}</button>}</p></header>
+      {!W.w.length ? <p className="tno">왼쪽에서 회사를 더하면 그 회사에 새로 나온 공시가 여기에 모여요.</p> : L.length ? <Rows key={st.co + p} L={L} T={T} X={P} st={st} put={put} who={!st.co} /> : <p className="tno">이 기간에 새로 나온 것이 없어요.</p>}</section>
+    <section><header><h2>저장한 질문</h2></header>{!Q ? <p className="tno">불러오는 중이에요.</p> : Q.length ? <table className="tdq"><thead><tr><th>질문</th><th>지금</th><th>새로 걸린 회사</th><th>빠진 회사</th></tr></thead><tbody>{Q.map(({q, n, up, dn}, i) => <tr key={i}><th scope="row"><button type="button" onClick={() => find(q.c)}>{q.n}</button></th><td>{n}곳</td><td>{up.length ? <><b>{up.length}곳</b> <Co a={up} />{up.length > 6 && ' …'}</> : '없음'}</td><td>{dn.length ? <><b>{dn.length}곳</b> <Co a={dn} />{dn.length > 6 && ' …'}</> : '없음'}</td></tr>)}</tbody></table> : <p className="tno">회사 찾기에서 질문을 저장하면, 새로 걸린 회사와 빠진 회사가 여기에 나와요.</p>}</section>
+    <section><header><h2>시장 전체, 하루에 나온 공시</h2><p>고친 공시는 빼고 셌어요. 평소의 두 배가 넘는 날은 굵게{half && `. ${md(T.asof)}은 아직 다 받지 않은 날`}</p></header>
+      <table className="tdm"><thead><tr><th />{days.map(d => <th key={d}>{+d.slice(4, 6)}.{d.slice(6)}<br /><i>{wk(d)}</i></th>)}<th>평소<br />하루</th></tr></thead><tbody>{EVG.map(([h, A]) => [<tr key={h} className="grp"><th colSpan={12}>{h}</th></tr>, ...A.filter(k => M[k] && days.some(d => M[k][d])).map(k => { const v = avg(k); return <tr key={k} className={c.k === k ? 'on' : ''}><th scope="row"><button type="button" aria-pressed={c.k === k && !c.d} onClick={() => put({cell: {k, d: ''}, no: ''})}>{EVT[k]}</button></th>{days.map(d => { const n = M[k][d]; return <td key={d} className={c.k === k && c.d === d ? 'cell' : ''}>{n ? <button type="button" className={n >= 4 && n > v * 2 ? 'b' : ''} onClick={() => put({cell: {k, d}, no: ''})}>{n}</button> : ''}</td>; })}<td className="a">{v.toFixed(1)}</td></tr>; })])}</tbody></table></section>
+    <section id="tdg"><header><h2>{EVT[c.k]}, {c.d ? md(c.d) : '최근 열 영업일'}</h2><p>{G.length}건{G.some(r => r[6]) && (OWN.includes(c.k) ? '. 자기자본에 견줘 큰 순서' : '. 매출에 견줘 큰 순서')}</p></header>{G.length ? <Rows key={c.k + c.d} L={G} T={T} X={P} st={st} put={put} who one n={15} /> : <p className="tno">이날은 없어요.</p>}</section></div>;
+}
+const Coming = ({L, P, put, all}) => <ul className="sev tdu">{L.map((u, i) => <li key={i}><time>{dot(u[1])}</time><div>{all && <button type="button" onClick={() => put(u[0])}>{P.co[u[0]][0]}</button>} {u[2] === 'due' ? `${u[3]} 내는 날` : <>{u[2] === 'order' ? '계약 끝나는 날' : '투자 끝나는 날'}<p>{u[3]}{u[4] ? `, ${u[4]}` : ''}, {eok(u[5])}{u[6] != null && `, ${u[2] === 'order' ? '매출' : '자기자본'}의 ${u[6].toFixed(1)}%`} {u[7] && <a href={dart(u[7])} target="_blank" rel="noopener noreferrer">원문</a>}</p></>}</div></li>)}</ul>;
+export function TodaySide({T, P, X, W, setW, st, go}) {
+  const r = st.no && T.r.find(x => x[2] + x[0] === st.no), who = r ? [r[0]] : st.co ? [st.co] : W.w;
+  const U = useMemo(() => [...T.up.filter(u => who.includes(u[0])), ...who.filter(c => P.co[c]).map(c => { const d = due(P.co[c], T.asof); return d && [c, d[0], 'due', d[1]]; }).filter(Boolean)].sort((a, b) => (a[1] < b[1] ? -1 : 1)), [who.join(), T]);
+  if (!r) return <div className="tsrc aks sks">{who.length ? <><h2>다가오는 날</h2><p className="tno">공시에 적힌 계약과 투자가 끝나는 날, 정기보고서를 내야 하는 날이에요. 여섯 달까지 보여요.</p><Coming L={U.slice(0, 30)} P={P} put={go} all={who.length > 1} /></> : <p className="tno">공시를 누르면 금액과 상대, 지난 공시를 보여 줘요. 보는 회사를 더하면 다가오는 날도 나와요.</p>}</div>;
+  const o = P.co[r[0]], e = r[6], old = (X?.F.ev[r[0]]?.[r[3]] || []).filter(z => z[1] !== r[2]).sort((a, b) => (a[0] < b[0] ? 1 : -1)), h = e && change(e), D = tabOf(P, r[0], X?.table), y = ['2025Q4', '2026Q1', '2026Q2', '2026Q3'].map(q => D?.[q]?.rev), on = W.w.includes(r[0]);
+  return <div className="tsrc aks sks"><h2>{o[0]}</h2><p className="chw">{kind(r, T)}</p>{e?.[0] ? <p className="big">{eok(e[0])}{pct(r) && <small>{pct(r)}</small>}</p> : null}
+    <dl className="tdd"><dt>나온 날</dt><dd>{dot(r[1])}</dd>{h && <><dt>바뀐 것</dt><dd>{h}</dd></>}{e && <>{e[2] && <><dt>내용</dt><dd>{e[2]}</dd></>}{e[3] && <><dt>상대</dt><dd>{e[3]}</dd></>}{(e[5] || e[6]) && <><dt>기간</dt><dd>{dot(e[5])} ~ {dot(e[6])}</dd></>}</>}{r[4] & 1 ? <><dt>누구의 일</dt><dd>자회사</dd></> : null}<dt>공시 제목</dt><dd>{T.T[r[5]]}</dd><dt>업종</dt><dd>{o[2]}</dd>{y.every(v => v != null) && <><dt>최근 1년 매출</dt><dd>{show('rev', y.reduce((a, b) => a + b, 0))}</dd></>}</dl>
+    {!e && EVT[r[3]] && <p className="tno">금액은 아직 읽어 오지 못했어요. 원문에서 볼 수 있어요.</p>}
+    <p className="sgo"><a className="open" href={dart(r[2])} target="_blank" rel="noopener noreferrer">공시 원문</a><button type="button" className="open" onClick={() => go(r[0])}>회사 화면</button><button type="button" className="open" onClick={() => setW(x => ({w: on ? x.w.filter(c => c !== r[0]) : [...x.w, r[0]]}))}>{on ? '보는 회사에서 빼기' : '보는 회사에 넣기'}</button></p>
+    {r[3] === 'mgmt' && <p className="tno">지정된 것뿐 아니라 우려가 있다는 안내도 들어 있어요. 어느 쪽인지는 공시 제목을 보세요.</p>}
+    {EVT[r[3]] && X && <><h3>지난 2년, 이 회사의 {EVT[r[3]]}</h3>{old.length ? <><ul className="sev">{old.slice(0, 8).map(z => <li key={z[1]}><a href={dart(z[1])} target="_blank" rel="noopener noreferrer">{dot(z[0])}</a>{z[2] ? '자회사' : ''}</li>)}</ul>{old.length > 8 && <p className="tno">이 밖에 {old.length - 8}건이 더 있어요.</p>}</> : <p className="tno">이번 말고는 없어요.</p>}</>}
+    <h3>다가오는 날</h3><Coming L={U.slice(0, 6)} P={P} put={go} /></div>;
+}
+export const todaySheet = (T, P, W, st) => { const a = since(T, W, perOf(st, W)); return [['날짜', '회사', '코드', '공시', '내용', '상대', '금액 (원)', '매출이나 자기자본에 견줘 (%)', '원문'], ...T.r.filter(r => W.w.includes(r[0]) && late(r, a)).map(r => [dot(r[1]), P.co[r[0]][0], r[0], T.T[r[5]] + (r[4] & 10 ? ' (고침)' : ''), r[6]?.[2] || '', r[6]?.[3] || '', r[6]?.[0] || '', r[6]?.[1] ?? '', dart(r[2])])]; };
