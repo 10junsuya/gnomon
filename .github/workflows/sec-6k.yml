@@ -1,0 +1,48 @@
+name: 외국 회사 분기 실적 발표문 받기 (SEC 6-K)
+# 미국에 상장한 외국 회사의 분기 실적 발표문을 SEC 공개 자료에서 찾아 data-6k 가지에 둬요. AI 를 쓰지 않아요.
+on:
+  push:
+    branches: [us-filings]
+    paths: [.github/workflows/sec-6k.yml]
+permissions:
+  contents: write
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+          SEC_OUT: /tmp/out/q
+        run: |
+          mkdir -p /tmp/out/q && cd scripts
+          python3 - <<'P'
+          import json, re, gzip, os
+          import sec_filings as S
+          C = {"TSM": 1046179, "ASX": 1122411, "STM": 932787, "CCJ": 1009001, "ASML": 937966, "MDA": 1857047, "SIDU": 1879726, "CLS": 1030894}
+          for t, c in C.items():
+              r = json.loads(S.get("https://data.sec.gov/submissions/CIK%010d.json" % c))["filings"]["recent"]
+              rows = [dict(zip(("form", "acc", "doc", "filed"), x)) for x in zip(r["form"], r["accessionNumber"], r["primaryDocument"], r["filingDate"])]
+              rows = [x for x in rows if x["filed"] >= "2025-09-01" and x["form"] in ("6-K", "6-K/A", "10-Q", "10-K", "40-F")]
+              print(t, r["name"] if "name" in r else "", len(rows)); out = []
+              for x in rows:
+                  try:
+                      base = "https://www.sec.gov/Archives/edgar/data/%d/%s/" % (c, x["acc"].replace("-", ""))
+                      names = [f["name"] for f in json.loads(S.get(base + "index.json"))["directory"]["item"] if re.search(r"\.html?$", f["name"], re.I) and not re.search(r"index|^R\d", f["name"])]
+                      for n in names[:5]:
+                          s = S.clean(S.get(base + n))
+                          if re.search(r"(?i)(three|nine|six|twelve) months ended|(first|second|third|fourth) quarter|[1-4]Q2[56]|Q[1-4] ?20?2[56]", s) and re.search(r"(?i)income from operations|operating (income|profit|loss)|earnings from operations|loss from operations|operating \(loss", s) and re.search(r"(?i)revenue|net sales", s):
+                              i = [m.start() for m in re.finditer(r"(?i)income from operations|operating (income|profit|loss)|loss from operations|earnings before income taxes", s)][:40]
+                              keep = []; last = -9999
+                              for k in i:
+                                  if k > last: keep.append(s[max(0, k - 2500):k + 900]); last = k + 900
+                              out.append("#### %s | %s | %s\n%s\n" % (x["form"], x["filed"], base + n, "\n…\n".join(keep)[:60000]))
+                  except Exception as e:
+                      print("  건너뜀", x["acc"], str(e)[:80])
+              print("  받음", len(out)); gzip.open("/tmp/out/q/%s.txt.gz" % t, "wt", encoding="utf-8").write("\n".join(out))
+          P
+          cd /tmp/out && git init -q -b data-6k
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add q && git commit -q -m "외국 회사 분기 발표문"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data-6k
