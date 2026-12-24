@@ -25,6 +25,11 @@ const USD_FROM = {'241560': '2024Q1'};   // 두산밥캣: 이때부터 공시가
 for (const [t, from] of Object.entries(USD_FROM)) if (Q.co[t]) { Q.co[t] = {...Q.co[t], cur: 'USD', q: Q.co[t].q.filter(r => r[0] >= from)}; F.co[t] = (F.co[t] || []).filter(r => r[0] >= from); }
 const WRONG = {'010950': {'2024Q4': ['capex'], '2025Q4': ['capex']}, '051910': {'2025Q4': ['capex']}, '373220': {'2023Q4': ['capex']}, '009830': {'2023Q4': ['cash']}, '023590': {'2024Q4': ['inv']}, '357780': {'2023Q3': ['cogs'], '2023Q4': ['cogs']}};
 for (const [t, m] of Object.entries(WRONG)) for (const r of F.co[t] || []) for (const c of m[r[0]] || []) r[F.cols.indexOf(c) + 1] = null;
+/* 4분기 칸에 1년 치가 들어간 곳: 한 해에서 앞 세 분기를 빼요. [분기, 고칠 칸(1 매출, 2 본업 이익)] */
+const YEARLY = {LHX: [['2024Q4', [1, 2]], ['2025Q4', [1, 2]]], ORCL: ['2018Q2', '2019Q2', '2020Q2', '2021Q2', '2022Q2'].map(k => [k, [1]])};
+for (const [t, L] of Object.entries(YEARLY)) for (const [k, cols] of L) { const q = Q.co[t]?.q || [], i = q.findIndex(r => r[0] === k); if (i < 3) continue;
+  const p = q.slice(i - 3, i); if (!(q[i][1] > 2.4 * Math.max(...p.map(r => r[1])))) { console.warn('1년 치가 아니에요, YEARLY 에서 지우세요', t, k); continue; }   /* 자료가 고쳐지면 건드리지 않아요 */
+  for (const c of cols) q[i][c] = p.every(r => r[c] != null) ? q[i][c] - p.reduce((a, r) => a + r[c], 0) : null; }
 for (const v of Object.values(Q.co)) if (v.src === 'DART') for (const r of v.q) if (r[1] < 0) r[1] = r[2] = r[3] = null;   // 매출이 0보다 작은 분기는 셈이 틀린 것이에요
 for (const v of Object.values(F.co)) for (const r of v) for (const c of ['cogs', 'capex']) { const i = F.cols.indexOf(c) + 1; if (r[i] < 0) r[i] = null; }
 /* 회사가 이번 보고서에서 다시 적은 1년 전 값. 판 회사를 빼거나 셈법을 바꾸면 옛 값과 견줄 수 없어요 */
