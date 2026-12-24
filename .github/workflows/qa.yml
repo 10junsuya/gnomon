@@ -1,15 +1,13 @@
 name: Keene · 화면 QA
 
-# 앱을 실제 브라우저로 열어 모든 화면·계산기·데이터를 검사한다.
-# 앱 파일은 수정하지 않고, 보고서와 캡처만 결과물(artifact)로 남긴다.
+# 새 앱(next/)을 빌드해 실제 브라우저로 모든 화면과 모든 회사 페이지를 연다. 문제가 하나라도 있으면 빨간불.
+# 앱 파일은 수정하지 않고, 보고서와 캡처만 결과물(artifact)로 남긴다. 옛 화면(index.html) 검사기는 qa/run_qa.py 에 그대로 있다.
 on:
-  push:
-    branches: [main]
-    paths: ["index.html", "qa/**", ".github/workflows/qa.yml"]
   pull_request:
+    paths: ["next/**", "qa/**", ".github/workflows/qa.yml"]
   workflow_dispatch:
   schedule:
-    - cron: "17 23 * * 5"   # 매주 토요일 08:17 (한국 시간), AI 검토(08:49) 직전
+    - cron: "17 23 * * 5"   # 매주 토요일 08:17 (한국 시간)
 
 permissions:
   contents: read
@@ -17,7 +15,7 @@ permissions:
 jobs:
   qa:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
@@ -25,11 +23,16 @@ jobs:
           python-version: "3.12"
       - name: 설치
         run: |
-          pip install playwright pillow
+          pip install playwright
           python -m playwright install --with-deps chromium
           sudo apt-get install -y fonts-noto-cjk
+      - name: 새 앱 빌드
+        working-directory: next
+        run: |
+          npm ci --no-audit --no-fund
+          npx vite build --outDir ../qa-dist --emptyOutDir
       - name: 검사 실행
-        run: python qa/run_qa.py --app index.html --out qa-out --strict
+        run: python qa/run_next.py --app qa-dist --out qa-out
       - name: 요약
         if: always()
         run: cat qa-out/report.md >> "$GITHUB_STEP_SUMMARY" || true
