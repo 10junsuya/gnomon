@@ -4,6 +4,7 @@ import O from '../../data/official.json';
 import FX from './fxco.json';
 import M from './macro.json';
 import {CoA} from './find';
+import {next} from './when';
 
 /* 이름, 단위, 자리수, 한 줄 설명 */
 const D = {
@@ -78,7 +79,8 @@ function Beside({k, set}) {
 const Side = ({k, set, n}) => (k === 'usd' ? <Cos n={n} /> : k === 'cpi' && O.ind.items ? <Items /> : <Beside k={k} set={set} />);
 function Note({k}) {
   const b = [S[k].lo, S[k].hi].map(x => `${x[0].length === 10 ? full(x[0]).slice(6) : when(x[0])} ${val(k, x[1])}`);
-  return <p className="s">{!STEP.includes(k) && <>올해 가장 높은 때 {b[1]}, 가장 낮은 때 {b[0]}. </>}{D[k][3]} {['cpi', 'core'].includes(k) && '2025년 10월은 미국 정부가 조사하지 못해서 2025년 10월과 2026년 10월 값이 없어요. '}{GROUP.at(-1)[1].includes(k) && '한 달 평균 값이에요. '}<Src k={k} /></p>;
+  const nx = next(k);
+  return <p className="s">{!STEP.includes(k) && <>올해 가장 높은 때 {b[1]}, 가장 낮은 때 {b[0]}. </>}{D[k][3]} {['cpi', 'core'].includes(k) && '2025년 10월은 미국 정부가 조사하지 못해서 2025년 10월과 2026년 10월 값이 없어요. '}{GROUP.at(-1)[1].includes(k) && '한 달 평균 값이에요. '}{nx && <>다음 발표는 {+nx.d.slice(5, 7)}월 {+nx.d.slice(8)}일 {nx.t}{nx.ref ? ` (${nx.ref} 값)` : ''}이에요. </>}<Src k={k} /></p>;
 }
 const HOME = ['usd', 'us10y', 'us2y', 'fomc', 'wti', 'export', 'cpi', 'kcpi'].filter(k => S[k]);
 export function HomeInd() {
