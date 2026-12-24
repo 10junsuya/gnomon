@@ -4,7 +4,7 @@ name: 공식 지표 받기
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, calendar-official]
     paths: ["scripts/fetch_official.py", ".github/workflows/official.yml"]
   schedule:
     - cron: "41 0 * * *"     # 한국 09:41

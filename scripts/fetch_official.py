@@ -134,7 +134,7 @@ def wb():
 
 def main():
     old = json.loads(OUT.read_text()) if OUT.exists() else {"ind": {}}; ind, err = dict(old["ind"]), {}
-    d3 = f"{Y - 3}-01-01"
+    d3 = f"{Y - 3}-01-01"; CAL = {}
     def put(k, s, src, url, p=None, **x):
         s = {a: v for a, v in s.items() if a >= (d3 if len(a) == 10 and not x.get("step") else str(Y - 7))}
         if len(s) < 3:
@@ -167,16 +167,58 @@ def main():
         L = json.loads(get(f"https://ecos.bok.or.kr/api/StatisticItemList/{ECOS}/json/kr/1/100/901Y118"))["StatisticItemList"]["row"]
         c = next(x for x in L if x["ITEM_NAME"].replace(" ", "").startswith(("수출금액", "수출액", "수출")) and x["CYCLE"] == "M"); print("수출 항목", c["ITEM_CODE"], c["ITEM_NAME"], c.get("UNIT_NAME"))
         v = ecos("901Y118", "M", c["ITEM_CODE"], f"{Y - 8}01"); print("수출 값", sorted(v.items())[-3:]); put("export", yoy(v), "관세청, 한국은행 ECOS", "https://ecos.bok.or.kr/", table="901Y118", last=sorted(v.items())[-1][1], unit=c.get("UNIT_NAME"))
+    def cal():
+        """발표 일정: 연준 회의와 경제분석국은 바로 받고, 나머지는 손으로 확인해 적은 schedule_hand.json"""
+        H = json.loads((OUT.parent / "schedule_hand.json").read_text()); out = {}
+        for g in H.values():
+            if isinstance(g, dict):
+                for k, v in g.items():
+                    if isinstance(v, list):
+                        out[k] = {"src": g["src"], "url": g["url"], "time": g["time"], "tz": g["tz"], "d": v}
+        keep = (old.get("cal") or {}); bad = []
+        try:
+            h = text("https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"); d = []
+            for y, b in re.findall(r"(20\d\d) FOMC Meetings(.*?)(?=20\d\d FOMC Meetings|$)", h, re.S):
+                if int(y) < Y:
+                    continue
+                for m, dd in re.findall(r'fomc-meeting__month[^>]*>\s*<strong>([^<]+)</strong>.*?fomc-meeting__date[^>]*>([^<]+)<', b, re.S):
+                    n = re.findall(r"\d+", dd)
+                    if "unscheduled" in dd or "notation" in dd or not n:
+                        continue
+                    mm = MON[m.split("/")[-1].strip()[:3].upper()]; d.append(f"{y}-{mm:02d}-{int(n[-1]):02d}")
+            if len(d) < 6:
+                raise RuntimeError(f"회의 {len(d)}개")
+            out["fomc"] = {"src": "미국 연방준비제도", "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm", "time": "14:00", "tz": "ET", "d": sorted(set(d))}
+        except Exception as e:  # noqa: BLE001
+            bad.append(f"연준 {type(e).__name__} {str(e)[:60]}"); out["fomc"] = keep.get("fomc")
+        try:
+            j = json.loads(get("https://apps.bea.gov/API/signup/release_dates.json")); k = next(x for x in j if x.startswith("Personal Income and Outlays")); d = sorted({x[:10] for x in j[k]["release_dates"]}); print("경제분석국", k, d[-14:], [x for x in j[k]["release_dates"]][-1:])
+            out["pce"] = {"src": "미국 경제분석국", "url": "https://www.bea.gov/news/schedule", "time": "08:30", "tz": "ET", "d": [x for x in d if x >= f"{Y - 1}-12"]}
+        except Exception as e:  # noqa: BLE001
+            bad.append(f"경제분석국 {type(e).__name__} {str(e)[:60]}"); out["pce"] = keep.get("pce")
+        try:
+            got = {}
+            for y in (Y, Y + 1):
+                for c in cells(text(f"https://www.mods.go.kr/lcofNewsPln.es?mid=a70303000000&sYear={y}&startDate={y}-01-01&endDate={y}-12-31")):
+                    m = re.match(r"(20\d\d-\d\d-\d\d)", c[0] if c else "")
+                    if m and any("소비자물가동향" in x for x in c):
+                        got[m[1]] = 1
+            print("국가데이터처", sorted(got)[-14:])
+            if got:
+                out["kcpi"]["d"] = sorted(set(out["kcpi"]["d"]) | set(got))
+        except Exception as e:  # noqa: BLE001
+            bad.append(f"국가데이터처 {type(e).__name__} {str(e)[:60]}")
+        CAL.update({k: v for k, v in out.items() if v}); print("일정", {k: len(v["d"]) for k, v in CAL.items()}, bad)
     def co():
         w = wb(); u = "https://www.worldbank.org/en/research/commodity-markets"; print("세계은행 이름", w.pop("_names"))
         for k, (s, unit) in w.items():
             put(k, s, "세계은행", u, unit=unit)
-    for n, f in (("환율", fx), ("달러 지수", dxy), ("미국 국채", tr), ("미국 기준금리", fo), ("노동통계국", la), ("개인소비 물가", pc), ("한국은행", kr), ("한국 수출", ex), ("원자재", co)):
+    for n, f in (("환율", fx), ("달러 지수", dxy), ("미국 국채", tr), ("미국 기준금리", fo), ("노동통계국", la), ("개인소비 물가", pc), ("한국은행", kr), ("한국 수출", ex), ("원자재", co), ("발표 일정", cal)):
         try:
             f(); print("받음", n)
         except Exception as e:  # noqa: BLE001
             m = f"{type(e).__name__}: {e}"; err[n] = (m.replace(ECOS, "***") if ECOS else m)[:200]; print("실패", n, err[n])
-    OUT.write_text(json.dumps({"at": NOW.strftime("%Y-%m-%d %H:%M"), "err": err, "ind": ind}, ensure_ascii=False, separators=(",", ":")) + "\n")
+    OUT.write_text(json.dumps({"at": NOW.strftime("%Y-%m-%d %H:%M"), "err": err, "cal": CAL or old.get("cal") or {}, "ind": ind}, ensure_ascii=False, separators=(",", ":")) + "\n")
     for k, v in ind.items():
         print(k, len(v.get("s") or v.get("rows")), (v.get("s") or v.get("rows"))[-2:], v.get("unit", ""))
     return 0
