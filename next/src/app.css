@@ -82,6 +82,7 @@ h2 { font-size: var(--text-section); margin-bottom: var(--space-sm); max-width: 
 
 /* 먹판: 화면에 한두 곳. 숫자와 한국 회사만 호박색 */
 .band { background: var(--color-graphite); color: var(--color-graphite-ink); border-radius: var(--cut-l) 4px; padding: var(--space-lg); }
+.band .feed time { color: var(--color-graphite-muted); } .band .feed li { border-color: var(--color-graphite-rule); }
 .band .mut, .band .note { color: var(--color-graphite-muted); }
 .band .tbl th, .band .tbl td { border-bottom-color: var(--color-graphite-rule); }
 .band .tbl thead th, .band .tbl thead th:first-child { color: var(--color-graphite-muted); border-bottom-color: var(--color-graphite-muted); }
