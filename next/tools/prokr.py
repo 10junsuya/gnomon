@@ -29,3 +29,5 @@ s = 'window.PROKR=' + json.dumps(out, ensure_ascii=False, separators=(',', ':'))
 p = os.path.join(os.path.dirname(__file__), '..', 'public', 'prokr.js'); open(p, 'w').write(s)
 print(len(co), '곳', len(s.encode()) // 1000, 'KB', '원문 번호', sum(1 for v in co.values() if v[5]))
 import collections; print(collections.Counter(v[2] for v in co.values()).most_common(12)); print(names)
+
+import subprocess, sys; subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'proind.py')], check=True)   # 업종 이름 바로잡기

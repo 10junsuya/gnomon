@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """사업보고서에서 읽은 생산, 매입, 고객을 Pro 화면이 쓰는 모양으로 묶어요. 회사마다 public/fact/<코드>.js 하나.
 쓰기: python3 profact.py <보고서 폴더>   (make, buy, cust, deal.json.gz 는 이 폴더에 있어요)"""
+from pronames import keys
 import collections, gzip, json, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 from procust import norm
@@ -66,6 +67,18 @@ def sub(n, me=''):
     for a, b in SHORT:
         if n.startswith(a): n = b + n[len(a):]; break
     return '' if n in ('', '-') or n.replace(' ', '') == me.replace(' ', '') else n[:40]
+def join(E):
+    """이름만 다르게 적힌 같은 상대를 하나로"""
+    out, at = [], {}
+    for e in E:
+        K = keys(e['n']); hit = next((at[k] for k in K if k in at), None)
+        if hit is None: hit = {**e, 'r': list(e['r']), 'd': list(e['d']), 'b': list(e['b'])}; out.append(hit)
+        else:
+            for f in 'rdb': hit[f] += [z for z in e[f] if z not in hit[f]]
+            hit['c'] = hit['c'] or e['c']
+            if len(e['n']) < len(hit['n']): hit['n'] = e['n']
+        for k in K: at.setdefault(k, hit)
+    return out
 def deals(L, me=''):
     """아직 끝나지 않은 계약과 투자, 그리고 9월 30일 뒤에 나온 것"""
     out = []
@@ -94,7 +107,7 @@ def main(src):
         if c in M: o['make'] = make(M[c]['p'], int(y[:4]))
         if c in B: o['buy'] = buy(B[c]['b'])
         if c in C:
-            o['cust'] = [[e['n'], e['c'], [[a[0], a[1], a[3]] for a in e['r']][:3], [[d[0], d[1], d[2], d[3], d[4]] + ([SB[d[4]]] if SB.get(d[4]) else []) for d in sorted(e['d'], key=lambda d: d[2], reverse=True)][:60], [[b[0], b[2]] for b in e['b']][:3]] for e in C[c].values()]
+            o['cust'] = [[e['n'], e['c'], [[a[0], a[1], a[3]] for a in e['r']][:3], [[d[0], d[1], d[2], d[3], d[4]] + ([SB[d[4]]] if SB.get(d[4]) else []) for d in sorted(e['d'], key=lambda d: d[2], reverse=True)][:60], [[b[0], b[2]] for b in e['b']][:3]] for e in join(C[c].values())]
         if c in V: o['comp'] = comp(V[c]['c'])
         if c in L: o['deal'] = deals(L[c], me)
         for k in ('make', 'buy', 'cust', 'comp', 'deal'): n[k] += bool(o.get(k))
