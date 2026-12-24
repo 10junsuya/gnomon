@@ -1,0 +1,49 @@
+name: 공식 지표 받기
+
+# 지표를 만든 곳(연준, 재무부, 노동통계국, 경제분석국, 한국은행, 세계은행)에서 바로 받아 data/official.json 에 넣는다.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, macro-official]
+    paths: ["scripts/fetch_official.py", ".github/workflows/official.yml"]
+  schedule:
+    - cron: "41 0 * * *"     # 한국 09:41
+    - cron: "11 14 * * 1-5"  # 한국 23:11 (미국 발표 뒤)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-writer
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q openpyxl==3.1.5
+      - run: python scripts/fetch_official.py
+        env:
+          ECOS_API_KEY: ${{ secrets.ECOS_API_KEY }}
+      - name: 저장
+        env:
+          REF: ${{ github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp data/official.json /tmp/new.json
+          for i in 1 2 3 4; do
+            git fetch -q origin "$REF" && git reset -q --hard "origin/$REF"
+            cp /tmp/new.json data/official.json
+            git add data/official.json
+            git diff --cached --quiet && exit 0
+            git commit -q -m "공식 지표 업데이트"
+            git push -q origin "HEAD:$REF" && exit 0
+            sleep $((i*7))
+          done
+          exit 1
