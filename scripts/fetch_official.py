@@ -163,11 +163,15 @@ def main():
         S = "한국은행 ECOS"; u = "https://ecos.bok.or.kr/"
         put("bok", steps(ecos("722Y001", "D", "0101000", f"{Y - 8}0101")), S, u, 2, step=1, table="722Y001"); put("kr3y", ecos("817Y002", "D", "010200000", f"{Y - 3}0101"), S, u, 2, table="817Y002")
         put("kcpi", yoy(ecos("901Y009", "M", "0", f"{Y - 8}01")), S, u, table="901Y009")
+    def ex():
+        L = json.loads(get(f"https://ecos.bok.or.kr/api/StatisticItemList/{ECOS}/json/kr/1/100/901Y118"))["StatisticItemList"]["row"]
+        c = next(x for x in L if x["ITEM_NAME"].replace(" ", "").startswith(("수출금액", "수출액", "수출")) and x["CYCLE"] == "M"); print("수출 항목", c["ITEM_CODE"], c["ITEM_NAME"], c.get("UNIT_NAME"))
+        v = ecos("901Y118", "M", c["ITEM_CODE"], f"{Y - 8}01"); print("수출 값", sorted(v.items())[-3:]); put("export", yoy(v), "관세청, 한국은행 ECOS", "https://ecos.bok.or.kr/", table="901Y118", last=sorted(v.items())[-1][1], unit=c.get("UNIT_NAME"))
     def co():
         w = wb(); u = "https://www.worldbank.org/en/research/commodity-markets"; print("세계은행 이름", w.pop("_names"))
         for k, (s, unit) in w.items():
             put(k, s, "세계은행", u, unit=unit)
-    for n, f in (("환율", fx), ("달러 지수", dxy), ("미국 국채", tr), ("미국 기준금리", fo), ("노동통계국", la), ("개인소비 물가", pc), ("한국은행", kr), ("원자재", co)):
+    for n, f in (("환율", fx), ("달러 지수", dxy), ("미국 국채", tr), ("미국 기준금리", fo), ("노동통계국", la), ("개인소비 물가", pc), ("한국은행", kr), ("한국 수출", ex), ("원자재", co)):
         try:
             f(); print("받음", n)
         except Exception as e:  # noqa: BLE001
