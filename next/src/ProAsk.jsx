@@ -1,6 +1,7 @@
 // Pro 실적 발표 준비, 예상 질문. 가운데는 질문, 오른쪽은 그 질문이 나온 숫자와 원문, 답 메모
 import {useState} from 'react';
 import {asks, usual} from './proask';
+import {talk} from './proscript';
 import {Spark} from './ProSumx';
 import {FactSide, Quote, File} from './ProFact';
 import {GenSumSide} from './ProSumGen';
@@ -8,7 +9,7 @@ import {SumSide} from './ProSum';
 import {vsNear} from './ProVs';
 
 const KEY = 'gnomon-ask', read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
-export function useMemoNote(t) { const [m, set] = useState(read); return [m[t] || {}, (id, v) => set(o => { const n = {...o, [t]: {...o[t], [id]: v}}; if (!v) delete n[t][id]; try { localStorage.setItem(KEY, JSON.stringify(n)); } catch { /* 저장을 못 쓰는 곳에서는 이 화면에서만 남는다 */ } return n; })]; }
+export function useMemoNote(t) { const [m, set] = useState(read); return [m[t] || {}, (id, v) => set(o => { const n = {...o, [t]: {...o[t], [id]: v}}; if (v == null || (v === '' && !id.startsWith('p:'))) delete n[t][id]; try { localStorage.setItem(KEY, JSON.stringify(n)); } catch { /* 저장을 못 쓰는 곳에서는 이 화면에서만 남는다 */ } return n; })]; }
 export function askList({P, t, D, f, C}) {
   const a = asks({P, t, D, f}).map(x => ({...x, sec: 'num'})), s = (C?.inv?.sec || []).filter(x => x.a).map((x, i) => ({id: `s${i}`, sec: 'page', q: x.h, a: x.a, i})), u = usual(vsNear(P, t, 1).n).map(x => ({...x, sec: 'usual'}));
   return [...a, ...s, ...u];
@@ -36,3 +37,19 @@ export function AskSide({L, sel, D, Q, f, c, ch, memo, setMemo, toNum, go, see})
     {x.sec === 'page' ? <SumSide c={c} sel={`q${x.i}`} toNum={toNum} /> : <Src />}</>;
 }
 export const askSheet = (L, memo) => [['번호', '질문', '나온 숫자', '이어서 나올 질문', '답할 사람', '답 메모'], ...L.map((x, i) => [i + 1, x.q, (x.ev || []).map(([l, a, b]) => `${l} ${a}${b ? ` (전 ${b})` : ''}`).join(' / ') || x.a || '', (x.n || []).join(' / '), x.who || '', memo[x.id] || ''])];
+
+/* 대본: 가운데는 말할 글, 오른쪽은 그 문단의 숫자와 뒤에 나올 질문 */
+const Area = ({v, on, ...p}) => <textarea value={v} rows={1} ref={e => { if (e && !CSS.supports('field-sizing', 'content')) { e.style.height = 'auto'; e.style.height = `${e.scrollHeight}px`; } }} onChange={e => on(e.target.value)} {...p} />;
+export function ScriptMid({S, sel, setSel, memo, setMemo}) {
+  if (!S.length) return <p className="tnone">2026년 3분기 숫자가 아직 없어서 대본을 만들지 못했어요.</p>;
+  const n = talk(S, memo), left = S.filter(x => x.blank && !memo['b:' + x.id]).length, on = S.some(x => x.id === sel) ? sel : (S[1] || S[0]).id;
+  return <div className="sc"><header><h2>발표 대본</h2><p>지금 {n.toLocaleString('ko-KR')}자, 읽으면 {Math.max(1, Math.round(n / 300))}분쯤 (1분에 300자).{left > 0 && ` 직접 쓸 곳이 ${left}군데 남았어요.`}</p></header>
+    <ol>{S.map(x => { const o = x.s.join(' '), v = memo['p:' + x.id] ?? o; return <li key={x.id} className={on === x.id ? 'on' : ''} onFocus={() => on !== x.id && setSel(x.id)} onClick={() => on !== x.id && setSel(x.id)}><div className="sh2"><b>{x.h}</b><span>{x.who}</span>{v !== o && <button type="button" onClick={() => setMemo('p:' + x.id, null)}>처음 문장으로</button>}</div>
+      <div>{o && <Area v={v} on={z => setMemo('p:' + x.id, z === o ? null : z)} aria-label={`${x.h} 문장`} />}{x.blank && <Area className="bl" v={memo['b:' + x.id] || ''} on={z => setMemo('b:' + x.id, z)} placeholder={x.blank} aria-label={`${x.h}, 직접 쓸 것`} />}</div></li>; })}</ol></div>;
+}
+export function ScriptSide({S, L, sel, D, f, c, ch, toNum, go, see, ask}) {
+  const x = S.find(z => z.id === sel) || S[1] || S[0]; if (!x) return null; const Qs = L.filter(z => x.ask.includes(z.id) || (z.sec === 'usual' && (x.id === 'next' ? z.who !== '사업 책임자' : x.id === 'biz' && z.who === '사업 책임자'))), q3 = x.n.some(r => r[2] || r[3]);
+  return <><div className="tsrc aks"><h2>{x.h}</h2>{x.n.length > 0 && <><h3>이 문단의 숫자</h3><table>{q3 && <thead><tr><th /><td>1년 전</td><td>앞 분기</td><td>이번</td></tr></thead>}<tbody>{x.n.map(([l, a, b, y, k], i) => <tr key={i}><th scope="row">{k ? <button type="button" onClick={() => toNum(k)}>{l}</button> : l}</th>{q3 && <><td>{y}</td><td>{b}</td></>}<td><b>{a}</b></td></tr>)}</tbody></table></>}
+    {(x.ask.length > 0 || Qs.length > 0) && <h3>이 말 뒤에 나올 질문</h3>}{!x.ask.length && !Qs.length ? null : Qs.length ? <ul className="akn aka">{Qs.map(z => <li key={z.id}><button type="button" onClick={() => ask(z.id)}>{z.q}</button></li>)}</ul> : <p className="tno">숫자와 공시에서 따로 걸린 것이 없어요.</p>}</div>
+    {x.d && <GenSumSide c={null} f={f} ch={ch} sel={x.d} toNum={toNum} go={go} see={see} />}</>;
+}

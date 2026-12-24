@@ -1,0 +1,45 @@
+// 실적 발표 대본. 숫자가 든 문장은 공시된 숫자로 채우고, 까닭과 전망은 회사만 아는 것이라 비워 둔다. 한 문장에 숫자 하나를 지킨다.
+import {rateOf, won, pc} from './ProFact';
+import {cutn, con, bat} from './proask';
+import {vsNear} from './ProVs';
+const LQ = '2026Q3', PQ = '2026Q2', YQ = '2025Q3';
+const W = v => `${v < 0 ? '−' : ''}${won(Math.abs(v))} 원`, P1 = v => `${v < 0 ? '−' : ''}${Math.abs(v).toFixed(1)}%`, pp = v => `${Math.abs(v).toFixed(1)}%p`, ym = d => `${d.slice(0, 4)}년 ${+d.slice(4, 6)}월`, wa = s => s + (bat(s) ? '과' : '와');
+const grow = (a, b) => { const g = (a / b - 1) * 100; return Math.abs(g) < .5 ? '거의 같습니다' : g > 300 ? `×${(a / b).toFixed(1)}` : `${Math.abs(g).toFixed(1)}% ${g > 0 ? '늘었습니다' : '줄었습니다'}`; };
+const than = (a, b, s) => { const t = grow(a, b); if (t[0] === '×') return `${s}의 ${t.slice(1)}배입니다.`; return t === '거의 같습니다' ? `${s}와 거의 같습니다.` : `${s}보다 ${t}.`; };
+/* 이익: 흑자와 적자가 바뀐 것까지 */
+const prof = (n, a, b) => (b == null ? [`${a < 0 ? n.replace('이익', '손실') : n}은 ${W(Math.abs(a))}입니다.`] : a >= 0 && b > 0 ? [`${n}은 ${W(a)}입니다.`, than(a, b, '1년 전')] : a < 0 && b < 0 ? [`${n.replace('이익', '손실')}은 ${W(-a)}입니다.`, `1년 전 손실 ${W(-b)}보다 ${-a < -b ? '줄었습니다' : '늘었습니다'}.`] : a >= 0 ? [`${n}은 ${W(a)}입니다.`, `1년 전에는 ${W(-b)} 적자였고, 이번에 흑자로 돌아섰습니다.`] : [`${n.replace('이익', '손실')}은 ${W(-a)}입니다.`, `1년 전에는 ${W(b)} 흑자였습니다.`]);
+
+export function script({P, t, D, f}) {
+  const nz = r => r && Object.fromEntries(Object.entries(r).map(([k, v]) => [k, typeof v === 'number' && Math.abs(v) < .05 ? null : v])), c = P.co[t], q = nz(D[LQ]), y = nz(D[YQ]) || {}, p = nz(D[PQ]) || {}, bank = /은행|증권|보험|금융/.test(vsNear(P, t, 1).n), nm = c[0], when = c[4] === '12' ? '2026년 3분기' : '2026년 7월부터 9월까지의'; if (!q || (q.rev == null && q.op == null && q.ni == null)) return [];
+  const CEO = '대표', CFO = '재무 책임자', BIZ = '사업 책임자', IR = 'IR 담당자', out = [], add = o => out.push({ask: [], n: [], s: [], ...o}), row = (l, k, F) => q[k] != null && [l, F(q[k]), p[k] != null ? F(p[k]) : '', y[k] != null ? F(y[k]) : '', k], rows = (...a) => a.filter(Boolean);
+  add({id: 'open', who: IR, h: '여는 말', s: [`안녕하십니까. ${nm} ${when} 실적 발표를 시작하겠습니다.`, '오늘 말씀드리는 숫자에는 회계법인의 검토가 끝나지 않은 것이 있을 수 있습니다.', '앞으로에 대한 말씀은 지금 판단이며 실제 결과와 다를 수 있습니다.']});
+  const head = []; if (q.rev > 0) head.push(`이번 분기 매출은 ${W(q.rev)}입니다.`); if (q.op != null) head.push(...prof('영업이익', q.op, y.op).slice(0, 1)); else if (q.ni != null) head.push(...prof('순이익', q.ni, y.ni).slice(0, 1));
+  const all = Object.keys(D).filter(k => k <= LQ), top = k => { const a = all.map(z => D[z]?.[k]).filter(v => v != null); return a.length >= 12 && q[k] > 0 && q[k] === Math.max(...a) ? a.length : 0; }, best = top('op') ? ['영업이익', top('op')] : top('rev') ? ['매출', top('rev')] : null; if (best) head.push(`${best[0]}은 최근 ${best[1]}개 분기 가운데 가장 많습니다.`);
+  add({id: 'sum', who: CEO, h: '이번 분기 한눈에', s: head, blank: '이번 분기에 가장 중요했던 일 하나', n: rows(row('매출', 'rev', W), row('영업이익', 'op', W)), ask: ['best', 'peer']});
+  if (q.rev > 0) add({id: 'rev', who: CFO, h: '매출', s: [`매출은 ${W(q.rev)}입니다.`, ...(y.rev > 0 ? [than(q.rev, y.rev, '1년 전')] : []), ...(p.rev > 0 ? [than(q.rev, p.rev, '앞 분기')] : [])], blank: y.rev > 0 ? `매출이 ${q.rev >= y.rev ? '는' : '준'} 까닭. 판매량과 판매가격을 나눠서` : '매출을 이끈 제품', n: rows(row('매출', 'rev', W)), ask: ['cross', 'cust']});
+  if (q.op != null) {
+    const s = prof('영업이익', q.op, y.op), cr = q.cogs != null && y.cogs != null && q.rev > 0 && y.rev > 0 ? q.cogs / q.rev * 100 - y.cogs / y.rev * 100 : null, sr = cr != null && q.sga != null && y.sga != null ? q.sga / q.rev * 100 - y.sga / y.rev * 100 : null;
+    if (q.opm != null && q.op > 0) s.push(`영업이익률은 ${P1(q.opm)}입니다.`); if (q.opm != null && q.op > 0 && y.op > 0 && Math.abs(q.opm - y.opm) >= .3) s.push(`1년 전보다 ${pp(q.opm - y.opm)} ${q.opm > y.opm ? '올랐습니다' : '내렸습니다'}.`);
+    if (cr != null && Math.abs(cr) >= .5) s.push(`매출에서 원가가 차지한 비율은 ${pp(cr)} ${cr > 0 ? '올랐습니다' : '내렸습니다'}.`); if (sr != null && Math.abs(sr) >= .5) s.push(`판매비와 관리비의 비율은 ${pp(sr)} ${sr > 0 ? '올랐습니다' : '내렸습니다'}.`);
+    const big = cr != null && Math.abs(cr) >= .5 && (sr == null || Math.abs(cr) >= Math.abs(sr)) ? `원가 비율이 ${cr > 0 ? '오른' : '내린'} 까닭` : sr != null && Math.abs(sr) >= .5 ? `판매비와 관리비 비율이 ${sr > 0 ? '오른' : '내린'} 까닭` : '이익이 움직인 까닭';
+    add({id: 'op', who: CFO, h: '영업이익', s, blank: `${big}. 한 번뿐인 비용이나 이익이 있으면 금액까지`, n: rows(row('영업이익', 'op', W), row('영업이익률', 'opm', P1), row('매출총이익률', 'gpm', P1), row('판관비율', 'sgam', P1)), ask: ['opm', 'cross', 'buy']});
+  }
+  if (q.ni != null) { const far = q.op > 0 && (q.ni < q.op * .35 || q.ni > q.op * 1.25); add({id: 'ni', who: CFO, h: '순이익', s: [...prof('순이익', q.ni, y.ni), ...(far ? [`영업이익과 ${W(Math.abs(q.op - q.ni))} 차이가 납니다.`] : [])], blank: far ? '차이가 난 까닭. 환율, 이자, 투자자산, 세금을 나눠서' : null, n: rows(row('순이익', 'ni', W), row('영업이익', 'op', W)), ask: ['ni']}); }
+  const st = []; if (q.invd != null && y.invd != null && q.invd < 900) st.push(`재고 일수는 ${Math.round(q.invd)}일입니다.`, ...(Math.abs(q.invd - y.invd) >= 1 ? [`1년 전보다 ${Math.round(Math.abs(q.invd - y.invd))}일 ${q.invd > y.invd ? '길어졌습니다' : '짧아졌습니다'}.`] : [])); if (q.ard != null && y.ard != null && q.ard < 900 && Math.abs(q.ard - y.ard) >= 5) st.push(`물건을 팔고 돈을 받기까지는 ${Math.round(q.ard)}일이 걸렸습니다.`);
+  if (st.length) add({id: 'stock', who: CFO, h: '재고와 외상', s: st, blank: q.invd - y.invd >= 12 ? '재고가 는 까닭과 언제 줄어드는지' : null, n: rows(row('재고 일수', 'invd', v => `${Math.round(v)}일`), row('외상 일수', 'ard', v => `${Math.round(v)}일`)), ask: ['invd', 'ard']});
+  const cs = []; if (q.cfo != null) cs.push(q.cfo >= 0 ? `영업으로 들어온 현금은 ${W(q.cfo)}입니다.` : `영업에서 현금 ${W(-q.cfo)}이 나갔습니다.`); if (q.capex > 0) cs.push(`설비투자에는 ${W(q.capex)}을 썼습니다.`); if (q.cash > 0) cs.push(`분기 말에 가진 현금은 ${W(q.cash)}입니다.`); if (q.debt != null && q.debt > 0 && q.rev > 0) cs.push(`부채비율은 ${P1(q.debt)}입니다.`);
+  if (cs.length && !bank) add({id: 'cash', who: CFO, h: '현금과 투자', s: cs, blank: q.cfo < 0 ? '현금이 나간 까닭과 앞으로 들어올 때' : null, n: rows(row('영업현금흐름', 'cfo', W), row('설비투자', 'capex', W), row('가진 현금', 'cash', W), row('부채비율', 'debt', P1)), ask: ['cash', 'capex', 'debt', 'run', 'inv']});
+  const L = (f?.deal || []).map((d, i) => ({...d, i})), nmd = d => `${d.sub ? d.sub + '의 ' : ''}${cutn(d.n || '이름을 밝히지 않은 계약', 40)}`, nw = L.filter(d => d.k === 'con' && d.d > '20260930' && d.a > 0).sort((a, b) => b.a - a.a), cut = L.filter(d => d.k === 'end' && d.a > 0), iv = L.filter(d => d.k === 'inv' && d.live && d.a > 0).sort((a, b) => b.a - a.a)[0];
+  let ct = null; if (nw.length || cut.length) { const s = []; if (nw.length) s.push(nw.length > 1 ? `10월 뒤로 공시한 큰 계약은 ${nw.length}건, 모두 ${W(nw.reduce((x, d) => x + d.a, 0) / 1e8)}입니다.` : '10월 뒤로 공시한 큰 계약은 한 건입니다.', `${nw.length > 1 ? '가장 큰 것은 ' : ''}${ym(nw[0].d)}에 ${nw[0].w ? wa(cutn(nw[0].w, 34)) + ' 맺은 ' : '맺은 '}${con(nmd(nw[0]))}입니다.`, `금액은 ${W(nw[0].a / 1e8)}입니다.`); if (cut.length) s.push(`${ym(cut[0].d)}에는 ${con(nmd(cut[0]))} ${W(cut[0].a / 1e8)}어치가 해지됐습니다.`); ct = {id: 'deal', who: BIZ, h: '새로 받은 일', s, blank: '이 계약이 매출로 잡히는 때와 이익률', n: nw.slice(0, 4).map(d => [nmd(d), W(d.a / 1e8), '', '', null]), ask: ['new', 'end', 'cut'], d: nw[0] ? 'd' + nw[0].i : null}; }
+  const tidy = s => s.replace(/(^|, )([가-힣]) ([가-힣])(?=$|, )/g, '$1$2$3').trim(), Y = f?.y ? String(f.y) : '', big = {}; (f?.make || []).forEach(r => { const v = r.cap[Y] || r.out[Y] || 0; big[r.u] = Math.max(big[r.u] || 0, v); }); const M = (f?.make || []).filter(r => rateOf(r, Y) && !r.s && !((r.cap[Y] || r.out[Y]) && (r.cap[Y] || r.out[Y]) < big[r.u] * .15)).map(r => [cutn(tidy(r.t.split(' > ').slice(-2).join(', ')), 34), rateOf(r, Y)[0], tidy(r.t.split(' > ')[0]), r.t.includes(' > ')]).filter(([n, , , sub], i, a) => sub || !a.some(z => z[3] && z[2] === n)).slice(0, 2);
+  const mk = M.length || iv ? {id: 'make', who: BIZ, h: '생산과 증설', s: [...M.map(([n, v]) => `${n} 가동률은 ${Y}년에 ${pc(v)}였습니다.`), ...(iv ? [`${nmd(iv)}에는 모두 ${W(iv.a / 1e8)}을 쓸 계획입니다.`, ...(iv.e?.length === 8 ? [`${ym(iv.e)}에 마칠 예정입니다.`] : [])] : [])], blank: M.length ? '이번 분기 가동률. 공시에는 분기마다 나오지 않는 숫자' : '지금까지 쓴 돈과 공사 진행', n: M.map(([n, v]) => [n, pc(v), '', '', null]), ask: ['rate', 'inv', 'capex'], d: iv ? 'd' + iv.i : null} : null;
+  const biz = [ct && {...ct}, mk && {...mk}].filter(Boolean).map(o => ({ask: [], n: [], s: [], ...o}));
+  /* 일감이 먼저인 업종은 계약을 이익보다 앞에 둔다 */
+  if (/조선|건설|방산|기계|전선|전동기|장비|로봇/.test(c[2])) out.splice(2, 0, ...biz); else out.push(...biz);
+  add({id: 'biz', who: BIZ, h: '사업별 설명', blank: /바이오|의약품/.test(c[2]) ? '임상과 허가 진행, 기술료가 들어올 조건' : /게임/.test(c[2]) ? '게임별 매출과 다음 게임이 나오는 때' : bank ? '이자이익과 수수료, 쌓아 둔 돈' : '사업마다 매출과 이익이 움직인 까닭', ask: ['share', 'cust']});
+  add({id: 'next', who: CEO, h: '앞으로', blank: '다음 분기와 올해 전체를 보는 눈. 숫자를 말하면 공시 대상인지 먼저 확인'});
+  add({id: 'close', who: IR, h: '맺는 말', s: ['이상으로 발표를 마치겠습니다.', '이제 질문을 받겠습니다.']});
+  return out;
+}
+export const scriptText = (L, m) => L.map(x => `[${x.who}] ${x.h}\n${[m['p:' + x.id] ?? x.s.join(' '), m['b:' + x.id] || (x.blank ? `(쓸 것: ${x.blank})` : '')].filter(Boolean).join('\n')}`).join('\n\n');
+export const talk = (L, m) => L.reduce((n, x) => n + (m['p:' + x.id] ?? x.s.join(' ')).length + (m['b:' + x.id] || '').length, 0);
