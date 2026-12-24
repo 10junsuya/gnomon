@@ -100,7 +100,10 @@ export function VsCmp({P, t, sel, setSel, go}) {
 const Chev = ({l}) => <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={l ? 'M9 3L5 7l4 4' : 'M5 3l4 4-4 4'} /></svg>;
 
 /* 업종 안 자리: 같은 무리 모든 회사에서 몇 번째인가 */
-const groupOf = (P, t) => { const [n, f, x] = SET[t] || [P.co[t][2], c => c[2] === P.co[t][2], []], list = [...new Set([t, ...x.filter(c => P.co[c]), ...Object.keys(P.co).filter(c => f(P.co[c]))])]; return {n, list, hand: !!SET[t] && x.length > 5}; };
+/* 손으로 고른 무리에 든 회사는 누구 화면에서 봐도 같은 무리로 센다 */
+const setOf = (P, t) => SET[t] || Object.values(SET).find(([, f, x]) => x.includes(t) || f(P.co[t]));
+const groupOf = (P, t) => { const S = setOf(P, t), [n, f, x] = S || [P.co[t][2], c => c[2] === P.co[t][2], []], list = [...new Set([t, ...x.filter(c => P.co[c]), ...Object.keys(P.co).filter(c => f(P.co[c]))])]; return {n, list, hand: !!S && x.length > 5}; };
+export const vsNear = (P, t, n = 7) => { const g = groupOf(P, t); return {n: g.n, all: g.list.length - 1, a: g.list.filter(c => c !== t).map(c => [c, rec(P, c, LQ, 1)?.assets || 0]).sort((a, b) => b[1] - a[1]).slice(0, n).map(x => x[0])}; };
 const place = (P, list, t, q, n, m) => { const a = list.map(c => [c, val(P, c, q, n, m)]).filter(x => x[1] != null && isFinite(x[1])).sort((x, y) => y[1] - x[1]), i = a.findIndex(x => x[0] === t), at = f => { const k = (a.length - 1) * f, d = Math.floor(k); return a[d][1] + ((a[d + 1] || a[d])[1] - a[d][1]) * (k - d); }; return {a, i, me: a[i]?.[1], q: a.length > 3 ? [at(.75), at(.5), at(.25)] : null}; };
 export function VsRank({P, t, sel, setSel}) {
   const g = useMemo(() => groupOf(P, t), [P, t]), R = useMemo(() => M.map(([n, a]) => [n, a.filter(x => !HIDE[t]?.includes(x[0])).map(x => ({x, now: place(P, g.list, t, sel.q, sel.n, x), was: place(P, g.list, t, ago(sel.q), sel.n, x)})).filter(o => o.now.i >= 0 && o.now.q)]), [P, t, sel.q, sel.n, g]), m = metOf(t, sel), L = listOf(P, t, sel);

@@ -187,3 +187,8 @@
 .oline blockquote > span + span::before { content: ''; display: inline-block; width: 1px; height: 10px; margin: 0 8px; background: var(--color-rule-2); }
 .term .tsrc .big > small { margin-left: 8px; }
 @media (max-width: 1360px) { .ft { font-size: 12.5px; } .ft th, .ft td { padding-right: 8px; } .ft .s { padding-left: 12px !important; } .ft td { letter-spacing: -0.02em; } }
+.sf thead th small { margin-left: 6px; font-size: 11px; font-weight: 400; } .sf tr.me th, .sf tr.me td { font-weight: 700; color: var(--color-ink); } .sf tr.mr, .sf tr.mr:hover { cursor: default; background: none; } .sf tr.mr td { width: auto; padding: 4px 16px 6px; text-align: left; } .term .sf tr.mr button { font-size: 12px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; } .sf tbody th { overflow-wrap: anywhere; padding-right: 8px; }
+.shr .hit { font-weight: 700; } .term .evo > button[aria-pressed=true] { background: var(--color-accent-wash); } .evo > button b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ft tbody th { overflow-wrap: anywhere; } .ft td.u { white-space: normal; } @media (max-width: 1240px) { .ft th, .ft td { padding-right: 6px; } .ft .s { padding-left: 8px !important; } .sf td { padding-right: 10px; width: 54px; font-size: 12px; } .sf tbody th { min-width: 0; } }
+@media (max-width: 1240px) { .skpi b { letter-spacing: -0.04em; } }
+.sqw h2 { margin: 0; padding: 9px 16px 5px; font-size: 12px; font-weight: 600; color: var(--color-muted); } .sqw .sq { display: grid; grid-template-columns: 1fr 1fr; }

@@ -6,15 +6,15 @@ export function useFact(t, on) {
   useEffect(() => { if (!on) return; let live = true; const done = () => live && setF({t, d: window.PROFACT?.[t] || {}}); if (window.PROFACT?.[t]) { done(); return; } const s = document.createElement('script'); s.src = `./fact/${t}.js`; s.onload = done; s.onerror = done; document.head.append(s); return () => { live = false; }; }, [t, on]);
   return f?.t === t ? f.d : null;
 }
-const n0 = v => (v == null ? '' : v >= 1000 || Number.isInteger(v) ? Math.round(v).toLocaleString('ko-KR') : v.toLocaleString('ko-KR', {maximumFractionDigits: 2}));
-const won = v => (v >= 1e4 ? `${Math.floor(v / 1e4)}조 ${Math.round(v % 1e4).toLocaleString('ko-KR')}억` : v >= 10 ? `${Math.round(v).toLocaleString('ko-KR')}억` : v >= 0.01 ? `${+v.toFixed(v >= 1 ? 1 : 2)}억` : `${Math.round(v * 1e4)}만`);
-const pc = v => `${v.toFixed(1)}%`;
+export const n0 = v => (v == null ? '' : v >= 1000 || Number.isInteger(v) ? Math.round(v).toLocaleString('ko-KR') : v.toLocaleString('ko-KR', {maximumFractionDigits: 2}));
+export const won = v => (v >= 1e4 ? `${Math.floor(v / 1e4)}조 ${Math.round(v % 1e4).toLocaleString('ko-KR')}억` : v >= 10 ? `${Math.round(v).toLocaleString('ko-KR')}억` : v >= 0.01 ? `${+v.toFixed(v >= 1 ? 1 : 2)}억` : `${Math.round(v * 1e4)}만`);
+export const pc = v => `${v.toFixed(1)}%`;
 /* 가동률: 회사가 적은 것이 먼저, 없으면 실적 ÷ 능력 */
 export const rateOf = (r, y) => { if (r.rate[y] != null) return [r.rate[y], 0]; const a = r.out[y], b = r.cap[y]; if (a == null || !b) return null; const v = a / b * 100; return v >= 1 && v <= 160 ? [v, 1] : null; };
 const file = f => `https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${f.r}`;
-const File = ({f}) => <a className="open" href={file(f)} target="_blank" rel="noopener noreferrer">{f.y}년 사업보고서 열기</a>;
+export const File = ({f}) => <a className="open" href={file(f)} target="_blank" rel="noopener noreferrer">{f.y}년 사업보고서 열기</a>;
 const Bold = ({t, hit}) => { const i = hit ? t.indexOf(hit) : -1; return i < 0 ? t : <>{t.slice(0, i)}<b>{hit}</b>{t.slice(i + hit.length)}</>; };
-const Quote = ({q, hit}) => <div className="oline"><blockquote>{q.split(' | ').map((c, i) => <span key={i}><Bold t={c} hit={hit} /></span>)}</blockquote></div>;
+export const Quote = ({q, hit}) => <div className="oline"><blockquote>{q.split(' | ').map((c, i) => <span key={i}><Bold t={c} hit={hit} /></span>)}</blockquote></div>;
 const group = (a, k) => { const m = new Map(); a.forEach((r, i) => { const g = k(r); if (!m.has(g)) m.set(g, []); m.get(g).push([r, i]); }); return [...m]; };
 
 export function FactMid({f, sel, setSel}) {
