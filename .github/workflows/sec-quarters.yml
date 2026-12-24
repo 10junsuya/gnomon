@@ -21,7 +21,7 @@ jobs:
           for t, c in (("ONDS", 1646188), ("RCAT", 748268), ("PKE", 76267)):
               r = urllib.request.Request(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{c:010d}.json", headers={"User-Agent": "Gnomon " + os.environ["SEC_CONTACT"]})
               d = json.load(urllib.request.urlopen(r, timeout=60)); g = d["facts"]["us-gaap"]
-              o = {"name": d["entityName"], "facts": {k: [{a: x.get(a) for a in ("start", "end", "val", "form", "filed")} for x in g[k]["units"]["USD"] if x["end"] > "2020-06"] for k in tags if k in g}}
+              o = {"name": d["entityName"], "facts": {k: [{a: x.get(a) for a in ("start", "end", "val", "form", "filed")} for x in g[k]["units"]["USD"] if x["end"] > "2020-06"] for k in g if ("Revenue" in k or "Sales" in k or k in tags) and "USD" in g[k]["units"]}, "tax": {n: [k for k in d["facts"][n] if "evenue" in k or "ales" in k] for n in d["facts"]}}
               json.dump(o, open(f"small/{t}.json", "w")); print(t, o["name"], {k: len(v) for k, v in o["facts"].items()}); time.sleep(1)
           P
           git init -q -b data-sec-small
