@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "data": "node tools/export_co.mjs",
-    "build": "node tools/export_co.mjs && vite build",
+    "build": "node tools/export_co.mjs && vite build && vite build --config vite.pro.config.js",
     "lint": "oxlint",
     "preview": "vite preview"
   },
