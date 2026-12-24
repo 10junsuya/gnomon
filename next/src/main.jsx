@@ -9,7 +9,7 @@ import './app.css';
 import App from './App.jsx';
 
 const q = new URLSearchParams(location.search);
-if (q.get('s') === 'pro' && q.get('p') === 'co') {   // Pro 는 무거워서 열 때만 받는다
+if (q.get('s') === 'pro' && ['co', 'ind'].includes(q.get('p'))) {   // Pro 는 무거워서 열 때만 받는다
   const s = document.createElement('script');
   s.src = './pro.js'; s.onerror = () => { document.getElementById('root').textContent = 'Pro 화면을 불러오지 못했어요. 새로 고침해 주세요.'; };
   document.head.append(s);
