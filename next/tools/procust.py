@@ -46,14 +46,14 @@ def pieces(s):   # 괄호 밖 쉼표로 나눠요
     out, d, b = [], 0, ''
     for i, ch in enumerate(s):
         d += ch in '([（'; d -= ch in ')]）'
-        if d <= 0 and (ch in ',、/·ㆍ;' ) and not (ch == ',' and re.match(r'\s*(?:Ltd|Inc|LTD|INC|Co|CO|LLC|Limited|Corp|S\.|GmbH|L\.)', s[i + 1:])) and not (ch in '/·ㆍ' and re.search(r'[A-Za-z]$', b) and re.match(r'[A-Za-z]', s[i + 1:])): out.append(b); b = ''
+        if d <= 0 and (ch in ',、/·ㆍ;' ) and not (ch == ',' and re.match(r'\s*(?:(?:Ltd|Inc|LTD|INC|Co|CO|LLC|Limited|Corp|GmbH)\b|S\.|L\.)', s[i + 1:])) and not (ch in '/·ㆍ' and re.search(r'[A-Za-z]$', b) and re.match(r'[A-Za-z]', s[i + 1:])): out.append(b); b = ''
         else: b += ch
     return out + [b]
 def good(n):
     if not (2 <= len(n) <= 45) or TOT.search(n) or NOT.search(n): return 0
     if ANON.search(n): return -1
     if re.search(r'^(?:Technology|Co|Ltd|Inc|Corp|Company|Limited|International)\b|원청|^경우|^전량|^통해|[가-힣](?:은|는|에게|에서)$|^각 |장비$|etcher', n, re.I): return 0
-    if n.count('(') != n.count(')') or n.count(',') > 1 or re.search(r'[가-힣](?:\(주\)|㈜)[가-힣(㈜]|(?:\bINC|LTD|LLC|CO)[A-Z]{3}|[\'"“”‘’;:]|수요처|구역|[가-힣]{2,}(?:은|는|의|인|과|와) |^[^\w(㈜㈔]|채널$|순\)|\(주\) [가-힣]{5,}$|(?:도이체|LG에너지솔루션).{4,}', n.replace("KOHL'S", '').replace("LOWE'S", '').replace("L'O", '').replace("De'L", '')) or len(re.findall(r'\(주\)|㈜|주식회사', n)) > 1: return 0
+    if n.count('(') != n.count(')') or n.count(',') > 1 or re.search(r'[가-힣](?:\(주\)|㈜)[가-힣(㈜]|(?:\bINC|LTD|LLC)[A-Z]{3}|[\'"“”‘’;:]|수요처|구역|[가-힣]{2,}(?:은|는|의|인|과|와) |^[^\w(㈜㈔]|채널$|순\)|\(주\) [가-힣]{5,}$|(?:도이체|LG에너지솔루션).{4,}', n.replace("KOHL'S", '').replace("LOWE'S", '').replace("L'O", '').replace("De'L", '')) or len(re.findall(r'\(주\)|㈜|주식회사', n)) > 1: return 0
     if re.search(r'습니다|있으며|하는|되는|위한|대한|통해|으로 |에서|로서|따라|및 ', n) or n.count(' ') > 6: return 0
     return 1
 num = lambda s: float(re.sub(r'[^\d.]', '', s)) if re.fullmatch(r'\s*약?\s*\d{1,3}(?:\.\d+)?\s*%?\s*(?:내외|수준)?\s*', s) else None
