@@ -86,16 +86,8 @@ def yoy(s):
     return o
 
 
-def cpi_items():
-    """노동통계국 물가 발표 표 7: 항목마다 비중, 1년 전보다, 전체에 보탠 몫"""
-    h = text("https://www.bls.gov/news.release/cpi.t07.htm"); t = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h[:200000]))
-    m = re.search(r"12-month analysis table.*?\b([A-Z][a-z]+) (20\d\d)", t); rows = []
-    for c in cells(h):
-        if len(c) >= 4 and re.search(r"[A-Za-z]", c[0]) and re.fullmatch(r"[\d.]+", c[1] or "x"):
-            rows.append(c[:6])
-    if len(rows) < 100:
-        raise RuntimeError(f"표 7 줄 {len(rows)}")
-    return {"ref": f"{m[2]}-{MON[m[1][:3].upper()]:02d}" if m else "", "rows": rows}
+ITEMS = (("집세", "CUUR0000SAH1"), ("휘발유", "CUUR0000SETB01"), ("항공료", "CUUR0000SETG01"), ("장보기", "CUUR0000SAF11"), ("외식", "CUUR0000SEFV"), ("병원", "CUUR0000SEMD01"), ("전기", "CUUR0000SEHF01"),
+         ("도시가스", "CUUR0000SEHF02"), ("옷", "CUUR0000SAA"), ("새 차", "CUUR0000SETA01"), ("중고차", "CUUR0000SETA02"), ("약", "CUUR0000SEMF01"), ("담배", "CUUR0000SEGA"), ("학비와 보육", "CUUR0000SEEB"))
 
 
 def bea():
@@ -111,7 +103,7 @@ def bea():
 
 def ecos(code, cyc, item, since):
     end = {"D": NOW.strftime("%Y%m%d"), "M": NOW.strftime("%Y%m")}[cyc]
-    j = json.loads(get(f"https://ecos.bok.or.kr/api/StatisticSearch/{ECOS}/json/kr/1/3000/{code}/{cyc}/{since}/{end}/{item}"))
+    j = json.loads(get(f"https://ecos.bok.or.kr/api/StatisticSearch/{ECOS}/json/kr/1/10000/{code}/{cyc}/{since}/{end}/{item}"))
     r = j.get("StatisticSearch", {}).get("row")
     if not r:
         raise RuntimeError(str(j)[:160])
@@ -160,11 +152,11 @@ def main():
     def fo():
         put("fomc", fomc(), "미국 연방준비제도", "https://www.federalreserve.gov/monetarypolicy/openmarket.htm", 2, step=1)
     def la():
-        b = bls(["CUUR0000SA0", "CUUR0000SA0L1E", "WPUFD4", "LNS14000000", "CES0000000001"]); S = "미국 노동통계국"
+        b = bls(["CUUR0000SA0", "CUUR0000SA0L1E", "WPUFD4", "LNS14000000", "CES0000000001"] + [x for _, x in ITEMS]); S = "미국 노동통계국"
         put("cpi", yoy(b["CUUR0000SA0"]), S, "https://www.bls.gov/cpi/"); put("core", yoy(b["CUUR0000SA0L1E"]), S, "https://www.bls.gov/cpi/"); put("ppi", yoy(b["WPUFD4"]), S, "https://www.bls.gov/ppi/"); put("unrate", b["LNS14000000"], S, "https://www.bls.gov/cps/")
         n = b["CES0000000001"]; k = sorted(n); put("nfp", {y: n[y] - n[x] for x, y in zip(k, k[1:]) if (int(y[:4]) * 12 + int(y[5:])) - (int(x[:4]) * 12 + int(x[5:])) == 1}, S, "https://www.bls.gov/ces/", 0)
-    def it():
-        ind["items"] = {"src": "미국 노동통계국", "url": "https://www.bls.gov/news.release/cpi.t07.htm", "at": NOW.strftime("%Y-%m-%d"), **cpi_items()}
+        ref = ind["cpi"]["s"][-1][0]; rows = [[n, yoy(b[x]).get(ref)] for n, x in ITEMS]
+        ind["items"] = {"src": S, "url": "https://www.bls.gov/cpi/", "at": NOW.strftime("%Y-%m-%d"), "ref": ref, "rows": [x for x in rows if x[1] is not None]}
     def pc():
         put("pce", yoy(bea()), "미국 경제분석국", "https://www.bea.gov/data/personal-consumption-expenditures-price-index")
     def kr():
@@ -175,7 +167,7 @@ def main():
         w = wb(); u = "https://www.worldbank.org/en/research/commodity-markets"; print("세계은행 이름", w.pop("_names"))
         for k, (s, unit) in w.items():
             put(k, s, "세계은행", u, unit=unit)
-    for n, f in (("환율", fx), ("달러 지수", dxy), ("미국 국채", tr), ("미국 기준금리", fo), ("노동통계국", la), ("물가 항목", it), ("개인소비 물가", pc), ("한국은행", kr), ("원자재", co)):
+    for n, f in (("환율", fx), ("달러 지수", dxy), ("미국 국채", tr), ("미국 기준금리", fo), ("노동통계국", la), ("개인소비 물가", pc), ("한국은행", kr), ("원자재", co)):
         try:
             f(); print("받음", n)
         except Exception as e:  # noqa: BLE001
