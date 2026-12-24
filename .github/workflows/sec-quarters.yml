@@ -1,0 +1,30 @@
+name: 작은 미국 회사 옛 분기 숫자 받기 (SEC)
+# 재무제표 묶음에 없는 회사의 분기 매출 · 본업 이익 · 순이익을 SEC 공개 자료(companyfacts)에서 받아 data-sec-small 가지에 둬요.
+on:
+  push:
+    branches: [us-filings]
+    paths: [.github/workflows/sec-quarters.yml]
+permissions:
+  contents: write
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+        run: |
+          mkdir -p /tmp/out/small && cd /tmp/out
+          python3 - <<'P'
+          import json, os, time, urllib.request
+          tags = ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "SalesRevenueNet", "OperatingIncomeLoss", "NetIncomeLoss", "ProfitLoss"]
+          for t, c in (("ONDS", 1646188), ("RCAT", 748268), ("PKE", 76267)):
+              r = urllib.request.Request(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{c:010d}.json", headers={"User-Agent": "Gnomon " + os.environ["SEC_CONTACT"]})
+              d = json.load(urllib.request.urlopen(r, timeout=60)); g = d["facts"]["us-gaap"]
+              o = {"name": d["entityName"], "facts": {k: [{a: x.get(a) for a in ("start", "end", "val", "form", "filed")} for x in g[k]["units"]["USD"] if x["end"] > "2020-06"] for k in tags if k in g}}
+              json.dump(o, open(f"small/{t}.json", "w")); print(t, o["name"], {k: len(v) for k, v in o["facts"].items()}); time.sleep(1)
+          P
+          git init -q -b data-sec-small
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add small && git commit -q -m "작은 회사 분기 숫자"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data-sec-small
