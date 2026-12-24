@@ -11,6 +11,8 @@ const TYPE = {earn: '실적', event: '행사', launch: '발사', ind: '지표'};
 const INDEV = DATES.filter(x => x.d >= '2026-11-13').map(x => ({d: x.d, type: 'ind', title: `${WHAT[x.k][0]}${x.ref ? `, ${x.ref}` : ''}`, short: WHAT[x.k][0], when: `${x.t} · ${x.src}`, what: WHAT[x.k][1], k: x.k, src: [[x.src, x.url]]}));
 const EVENTS = [...M.events, ...NEXT, ...INDEV];
 const short = e => { const t = e.short || e.title.replace(/ 실적 발표$/, '').replace(/ 발표 행사$/, ''); return t.length > 9 ? t.slice(0, 8) + '…' : t; };
+/* 같은 날은 시각 순서로. 시각이 없으면 맨 뒤 */
+const at = e => { const w = e.when || '', m = /^(\d{1,2}):(\d{2})/.exec(w); return m ? +m[1] * 60 + +m[2] : /^새벽/.test(w) ? 300 : /^(아침|오전)/.test(w) ? 540 : /^(낮|점심)/.test(w) ? 720 : /^오후/.test(w) ? 960 : /^(저녁|밤)/.test(w) ? 1260 : 9999; };
 function Ev({e}) {
   return (
     <li>
@@ -60,22 +62,24 @@ export function Calendar() {
   const [type, setType] = useState('');
   const [past, setPast] = useState(false);
   const [view, setView] = useState(new URLSearchParams(location.search).get('v') === 'month' ? 'month' : 'list');
-  const all = EVENTS.filter(e => past ? e.d < TODAY : e.d >= TODAY).filter(e => !type || e.type === type).sort((a, b) => past ? b.d.localeCompare(a.d) : a.d.localeCompare(b.d));
+  const all = EVENTS.filter(e => past ? e.d < TODAY : e.d >= TODAY).filter(e => !type || e.type === type).sort((a, b) => past ? b.d.localeCompare(a.d) : a.d.localeCompare(b.d) || at(a) - at(b));
   const days = [...new Set(all.map(e => e.d))];
+  const months = [...new Set(days.map(d => d.slice(0, 7)))];
   const count = t => EVENTS.filter(e => (view === 'month' || (past ? e.d < TODAY : e.d >= TODAY)) && (!t || e.type === t)).length;
   return (
     <main className="page cal">
       <header className="mhd calhd"><div><h1>발표 캘린더</h1><p className="lead">실적 발표, 회사 행사, 경제 지표 발표를 모았어요. 시각은 모두 한국 시각이에요.</p></div>
         <div className="seg" role="group" aria-label="보기 방식"><button type="button" aria-pressed={view === 'list'} onClick={() => setView('list')}>목록</button><button type="button" aria-pressed={view === 'month'} onClick={() => setView('month')}>달력</button></div></header>
       <div className="tabs" role="tablist" aria-label="종류 고르기">
-        {[['', '전체'], ['earn', '실적'], ['event', '행사'], ['ind', '지표'], ['launch', '발사']].map(([k, n]) => <button key={k} role="tab" aria-selected={k === type} onClick={() => setType(k)}>{n}<span>{count(k)}</span></button>)}
+        {[['', '전체'], ['earn', '실적'], ['event', '행사'], ['ind', '지표'], ['launch', '발사']].filter(([k]) => !k || k === type || count(k)).map(([k, n]) => <button key={k} role="tab" aria-selected={k === type} onClick={() => setType(k)}>{n}<span>{count(k)}</span></button>)}
       </div>
       <div className="wide">
         {view === 'month' ? <Month type={type} /> : <>
           <div className="filters"><label className="check"><input type="checkbox" checked={past} onChange={e => setPast(e.target.checked)} />지난 일정 보기</label><span className="count" role="status">{all.length}건, 오늘 {TODAY}</span></div>
-          {days.map(d => (
-            <section className="cday" key={d}>
-              <h2>{day(d)}<small>{d}</small></h2>
+          {months.length > 1 && <nav className="cmon" aria-label="달로 가기">{months.map(m => <a key={m} href={'#m' + m}>{+m.slice(5)}월 <span>{all.filter(e => e.d.startsWith(m)).length}</span></a>)}</nav>}
+          {days.map((d, i) => (
+            <section className="cday" key={d} id={!i || days[i - 1].slice(0, 7) !== d.slice(0, 7) ? 'm' + d.slice(0, 7) : undefined}>
+              <h2>{day(d)}</h2>
               <ul className="cev">{all.filter(e => e.d === d).map((e, i) => <Ev key={i} e={e} />)}</ul>
             </section>))}
           {!all.length && <div className="empty"><p>이 조건에 맞는 일정이 없어요.</p><button type="button" className="btn sm" onClick={() => setType('')}>전체 보기</button></div>}

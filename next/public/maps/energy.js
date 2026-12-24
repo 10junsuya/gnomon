@@ -9,14 +9,14 @@ const cell=([h,d,L,O])=>{L=[...L].sort((a,b)=>val(b[0])-val(a[0]));return`<secti
 document.addEventListener('click',e=>{const m=e.target.closest('.mo');if(m){const o=m.parentElement.classList.toggle('op');m.setAttribute('aria-expanded',o);m.textContent=o?'접기':m.dataset.l}});
 const r=t=>`<button type="button" class="b2" data-t="${t}"><b>${D[t].n}</b><span>${D[t].p}</span></button>`,BZ=L=>q('#biz').innerHTML=L.map(([h,p,L])=>`<div><h3>${h}</h3><p>${p}</p><small>본업 이익률</small>${L.map(r).join('')}</div>`).join('');
 
-const cap=(id,M,L)=>q(id).innerHTML=L.map(([n,d,v,s,w])=>`<div><b>${n}<small>${d}</small></b><i style="width:${(v/M*100).toFixed(1)}%"></i><span><strong>${s}</strong>${w||''}</span></div>`).join('');
+const cap=(id,M,L)=>q(id).innerHTML=L.map(([n,d,v,s,w,lo])=>`<div><b>${n}<small>${d}</small></b><i style="width:${(v/M*100).toFixed(1)}%${lo?`;background:linear-gradient(90deg,var(--c1) ${(lo/v*100).toFixed(1)}%,transparent 0);box-shadow:inset 0 0 0 1.5px var(--c1)`:''}"></i><span><strong>${s}</strong>${w||''}</span></div>`).join('');
 const mx=(id,H,L)=>q(id).innerHTML=`<div class="r hd" style="--n:${H.length}"><span></span>${H.map(h=>`<span>${h}</span>`).join('')}</div>`+L.map(([t,...V])=>`<div class="r" style="--n:${H.length}"><button type="button" class="b2" data-t="${t}"><b>${D[t].n}</b></button>${H.map((h,k)=>V[k]?`<div data-h="${h}"><b>${V[k]}%</b><i style="width:${V[k]}%"></i></div>`:'<div class="no0"></div>').join('')}</div>`).join('');
 
 /* 1. 원유 한 통 */
 {const L=[['가스와 LPG','6.7','가스는 정유 공장을 데우고, LPG는 난로와 택시, 화학 공장으로 가요'],['휘발유','44.8','승용차에 들어가요'],['항공유','11.3','비행기에 들어가요'],['경유','30.7','트럭, 배, 공장, 난방에 써요'],['나머지','11.2','아스팔트, 코크스, 배 기름, 윤활유, 화학 원료예요']];
 q('#brl').innerHTML=L.map(([n,v,d],i)=>`<div style="--h:${v}"><i class="k${i}"></i><p><b>${v}%</b><strong>${n}</strong><span>${d}</span></p></div>`).join('')}
 mx('#mx',['캐기','정유','화학, 윤활유','나르기, 가스'],[['COP',100],['OXY',98,0,0,2],['CVX',54,46],['XOM',42,52],['MPC',0,82,0,16],['VLO',0,97],['096770',0,87,0,12],['010950',0,63,38]]);
-cap('#cap',370,[['목표','정부와 회사들, 2025년 8월',370,'270만~370만 톤'],['멈추기로 한 양','대산 110만, 여수 139만',249,'249만 톤'],['새로 생긴 양','울산 샤힌, S-Oil',180,'180만 톤']]);
+cap('#cap',370,[['목표','정부와 회사들, 2025년 8월',370,'270만~370만 톤','테두리는 270만에서 370만 사이',270],['멈추기로 한 양','대산 110만, 여수 139만',249,'249만 톤'],['새로 생긴 양','울산 샤힌, S-Oil',180,'180만 톤']]);
 const Z=[['캐내요','땅속과 바다 밑에서 원유와 가스를 꺼내요. 값이 오르면 그대로 이익이 돼요.',[['XOM','가이아나, 퍼미안'],['CVX','퍼미안, 카자흐스탄'],['COP','미국 셰일'],['OXY','퍼미안'],['047050','미얀마 가스전. 매출은 철강 무역이 커요']],[['사우디아람코','사우디'],['셸, BP','영국'],['토탈에너지','프랑스']]],
 ['정유 공장에서 나눠요','원유 값과 제품 값의 차이가 벌이예요.',[['VLO','미국 정유'],['MPC','미국에서 가장 커요'],['096770','SK에너지, 울산'],['010950','온산, 샤힌'],['078930','GS칼텍스 지분'],['267250','HD현대오일뱅크']],[['시노펙','중국'],['릴라이언스','인도']]],
 ['가스를 들여와 나눠요','배로 들여와 도시가스와 발전소에 넘겨요. 요금이 정해져 있어 이익이 얇아요.',[['036460','LNG 수입'],['018670','LPG 수입'],['017940','LPG 수입'],['004690','도시가스']],[['셰니어','미국'],['카타르에너지','카타르']]],

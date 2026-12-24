@@ -31,13 +31,17 @@ import MapPage from './MapPage';
 const S = new URLSearchParams(location.search).get('s') || 'home';
 
 function Top({on}) {
-  const nav = ['산업 지도', '회사', '프로젝트', '관심 회사', '발표 캘린더', '지표', '국제 정세'];
+  const nav = [['산업 지도', 'map'], ['회사', 'home'], ['프로젝트', 'proj'], ['관심 회사', 'watch'], ['발표 캘린더', 'cal'], ['지표', 'ind']], [open, setOpen] = useState(false);
+  const links = nav.map(([n, k]) => <a key={k} href={'?s=' + k} aria-current={n === on ? 'page' : undefined}>{n}</a>);
   return (
     <header className="top">
       <a className="wordmark" href="?" aria-label="노몬 처음 화면">GNOMON</a>
-      <nav aria-label="주 메뉴">{nav.map(n => <a key={n} href={n === '산업 지도' ? '?s=map' : n === '프로젝트' ? '?s=proj' : n === '회사' ? '?s=home' : n === '관심 회사' ? '?s=watch' : n === '발표 캘린더' ? '?s=cal' : n === '지표' ? '?s=ind' : '#'} aria-current={n === on ? 'page' : undefined}>{n}</a>)}</nav>
+      <a className="skip" href="#main" onClick={e => { e.preventDefault(); const m = document.querySelector('main'); if (m) { m.tabIndex = -1; m.focus(); m.scrollIntoView(); } }}>본문으로</a>
+      <nav className="wide-nav" aria-label="주 메뉴">{links}</nav>
       <Find placeholder="회사 이름이나 기호" />
-      <a className="btn sm" href="?s=pro">Pro workspace</a>
+      <a className="btn sm prow" href="?s=pro">Pro workspace</a>
+      <button type="button" className="btn sm menub" aria-expanded={open} aria-controls="mnav" onClick={() => setOpen(!open)}>{open ? '닫기' : '메뉴'}</button>
+      <nav className="mnav" id="mnav" aria-label="주 메뉴" hidden={!open}>{links}<a href="?s=pro">Pro workspace</a></nav>
     </header>
   );
 }
@@ -61,7 +65,7 @@ function Home() {
         <div className="tblwrap"><table className="tbl">
           <thead><tr><th>산업</th><th className="num">회사</th><th>들어 있는 회사</th></tr></thead>
           <tbody>{top.map(([n, items]) => (
-            <tr key={n}><th scope="row"><a href="#">{n}</a></th><td className="num fig">{items.length}</td>
+            <tr key={n}><th scope="row">{n}</th><td className="num fig">{items.length}</td>
               <td className="mut wrap">{items.slice(0, 6).map(i => i[0]).join(', ')}{items.length > 6 ? ` 외 ${items.length - 6}곳` : ''}</td></tr>))}</tbody>
         </table></div>
       </div>
@@ -117,7 +121,9 @@ function Pro() {
   );
 }
 
+const TITLE = {map: '산업 지도', proj: '프로젝트', watch: '관심 회사', cal: '발표 캘린더', ind: '지표', vs: '회사 비교', pro: 'Pro'};
 export default function App() {
+  useState(() => { if (TITLE[S]) document.title = `${TITLE[S]}: 노몬`; });
   return (
     <div className="app">
       <Top on={S === 'map' ? '산업 지도' : S === 'co' || S === 'vs' ? '회사' : S === 'proj' ? '프로젝트' : S === 'watch' ? '관심 회사' : S === 'cal' ? '발표 캘린더' : S === 'ind' ? '지표' : ''} />

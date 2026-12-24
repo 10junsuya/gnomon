@@ -17,7 +17,7 @@ const load = t => new Promise((ok, no) => {
 
 /* 1억 단위. 통화는 공시에 적힌 그대로. 음수는 괄호 */
 const CUR = {USD: '달러', CAD: '캐나다달러', EUR: '유로', JPY: '엔', TWD: '대만달러', CNY: '위안', KRW: '원', GBP: '파운드'};
-const paren = (v, s) => (v < 0 ? `(${s})` : s);
+const paren = (v, s) => (v < 0 ? `−${s}` : s);
 const eok = v => { if (v == null) return '—'; const a = Math.abs(v / 1e8); return paren(v, a >= 100 ? Math.round(a).toLocaleString('ko-KR') : a >= 1 ? a.toFixed(1) : a.toFixed(2)); };
 /* 석 달 매출이 1억이 안 되는 회사(원화 아님)는 1만 단위로 */
 const man = v => (v == null ? '—' : paren(v, Math.round(Math.abs(v) / 1e4).toLocaleString('ko-KR')));
@@ -72,14 +72,14 @@ function Earn({c}) {
   return (
     <div className="wide">
       <section className="band">
-        <div className="bhd in"><h2>분기별 실적</h2><div className="rng" role="group" aria-label="기간">{[[4, '1년'], [12, '3년'], [0, `전체, ${all[0][0].slice(0, 4)}년부터`]].map(([v, l]) => <button type="button" key={v} aria-pressed={n === v} onClick={() => setN(v)}>{l}</button>)}</div></div>
+        <div className="bhd in rngh"><h2>분기별 실적</h2><span className="unit">단위 {unit} {CUR[E.cur] || E.cur}</span><div className="rng" role="group" aria-label="기간">{[[4, '1년'], [12, '3년'], [0, `전체, ${all[0][0].slice(0, 4)}년부터`]].map(([v, l]) => <button type="button" key={v} aria-pressed={n === v} onClick={() => setN(v)}>{l}</button>)}</div></div>
         <div className="tblwrap"><table className="tbl earn">
-          <thead><tr><th>분기</th><th><span className="sr">매출 크기</span></th><th className="num">매출 ({unit} {CUR[E.cur] || E.cur})</th><th className="num">1년 새 변화</th><th className="num">영업이익</th><th className="num">영업이익률</th><th className="num ni">순이익</th></tr></thead>
+          <thead><tr><th>분기</th><th><span className="sr">매출 크기</span></th><th className="num">매출</th><th className="num">1년 새 변화</th><th className="num">영업이익</th><th className="num">영업이익률</th><th className="num ni">순이익</th></tr></thead>
           <tbody>{rows.map(r => (
             <tr key={r[0]}><th scope="row">{qn(r[0])}{r[4] ? '*' : ''}</th><td className="bars" aria-hidden="true">{r[1] > 0 && <i style={{inlineSize: `${Math.max(0.5, r[1] / max * 100)}%`}} />}</td>
-              <td className="num fig">{f(r[1])}</td><td className="num">{times(grow(r), 1)}</td><td className="num">{f(r[2])}</td><td className="num">{times(r[1] && r[2] != null ? r[2] / r[1] * 100 : null, 0)}</td><td className="num ni">{f(r[3])}</td></tr>))}</tbody>
+              <td className="num fig">{f(r[1])}</td><td className="num">{grow(r) > 0 ? '+' : ''}{times(grow(r), 1)}</td><td className="num">{f(r[2])}</td><td className="num">{times(r[1] && r[2] != null ? r[2] / r[1] * 100 : null, 0)}</td><td className="num ni">{f(r[3])}</td></tr>))}</tbody>
         </table></div>
-        <p className="note">{src}{E.note ? ' ' + E.note : ''} 괄호는 손실이에요.{rows.some(r => r[1] && r[2] != null && r[2] / r[1] < -10) ? ' 이익률 칸의 배는 손실이 매출의 몇 배인지예요.' : ''}{rows.some(r => r[4]) ? ' * 연간이나 누적 숫자에서 나머지 분기를 빼서 구한 값이에요.' : ''}{rows.every(r => r[2] == null) ? ' 이 회사는 공시에 영업이익을 따로 적지 않아요.' : ''}</p>
+        <p className="note">{src}{E.note ? ' ' + E.note : ''} 앞에 −가 붙은 돈은 손실이에요.{rows.some(r => r[1] && r[2] != null && r[2] / r[1] < -10) ? ' 이익률 칸의 배는 손실이 매출의 몇 배인지예요.' : ''}{rows.some(r => r[4]) ? ' * 연간이나 누적 숫자에서 나머지 분기를 빼서 구한 값이에요.' : ''}{rows.every(r => r[2] == null) ? ' 이 회사는 공시에 영업이익을 따로 적지 않아요.' : ''}</p>
       </section>
       {cashRows.length > 1 && <section className="cashq">
         <h2>들어오고 나간 현금</h2>
@@ -87,7 +87,7 @@ function Earn({c}) {
           <thead><tr><th>분기</th><th className="num">영업으로 들어온 현금 ({unit})</th><th className="num">시설과 장비에 쓴 돈</th><th className="num">쓰고 남은 현금</th><th className="num">가진 현금</th>{debt && <th className="num ni">장기 빚</th>}</tr></thead>
           <tbody>{cashRows.map(r => <tr key={r[0]}><th scope="row">{qn(r[0])}</th><td className="num">{f(r[6])}</td><td className="num">{f(r[7])}</td><td className="num fig">{f(r[6] != null && r[7] != null ? r[6] - r[7] : null)}</td><td className="num">{f(r[8])}</td>{debt && <td className="num ni">{f(r[13])}</td>}</tr>)}</tbody>
         </table></div>
-        <p className="note">쓰고 남은 현금은 앞의 두 칸을 뺀 값이라 회사가 따로 발표하는 숫자와 다를 수 있어요. 괄호는 나간 돈이 더 많았다는 뜻이고, 줄표는 공시에서 아직 모으지 못한 자리예요.</p>
+        <p className="note">쓰고 남은 현금은 앞의 두 칸을 뺀 값이라 회사가 따로 발표하는 숫자와 다를 수 있어요. 앞에 −가 붙으면 나간 돈이 더 많았다는 뜻이고, 줄표는 공시에서 아직 모으지 못한 자리예요.</p>
       </section>}
     </div>);
 }
@@ -113,28 +113,30 @@ export default function Company() {
   const [c, setC] = useState(null), [bad, setBad] = useState(false);
   const [tab, setTab] = useState(TABS.includes(PARAM.get('tab')) ? PARAM.get('tab') : '개요'), [cat, setCat] = useState(+PARAM.get('cat') || 0);
   const [watch, toggle] = useWatch();
+  useEffect(() => { const f = () => { const p = new URLSearchParams(location.search); setTab(TABS.includes(p.get('tab')) ? p.get('tab') : '개요'); setCat(+p.get('cat') || 0); }; addEventListener('popstate', f); return () => removeEventListener('popstate', f); }, []);
   useEffect(() => { load(t).then(x => { document.title = `${x.n}: 노몬`; setC(x); }, () => setBad(true)); }, [t]);
   if (bad) return <main className="page"><header className="chd"><div><h1>찾는 회사가 없어요</h1><p className="colead">{t} 자료를 열지 못했어요. 위 검색 칸에서 이름으로 찾아보세요.</p></div></header></main>;
   if (!c) return <main className="page" aria-busy="true" />;
   const np = c.cats.reduce((a, x) => a + x.items.length, 0), cnt = {제품: np, 실적: c.q?.q?.length ? c.q.q.length + '분기' : 0, '거래 상대': c.up.length + c.down.length};
   const figs = c.cats.flatMap(x => x.items).filter(i => i.art && i.art !== 'none');
   const hero = figs.find(i => c.art[i.art]?.includes('x3')) || figs[0];
-  const go = (n, k) => { if (k != null) setCat(k); setTab(n); };
+  /* 탭을 주소에 적어 새로 고침과 뒤로 가기가 보던 탭으로 돌아오게 해요 */
+  const go = (n, k) => { if (k != null) setCat(k); setTab(n); const u = new URL(location.href), P = u.searchParams; if (n === '개요') P.delete('tab'); else P.set('tab', n); if (k != null && n === '제품') P.set('cat', k); else P.delete('cat'); if (u.href !== location.href) history.pushState(null, '', u); };
   const on = watch.includes(t);
   return (
     <main className="page co">
       <header className="chd">
         <div>
-          <a className="crumb" href="?">알레프 / {c.cat}</a>
+          <a className="crumb" href="?">회사 / {c.cat}</a>
           <h1>{c.n}</h1>
           <p className="chips"><span className="chip">{c.priv ? '비상장' : t}</span>{c.mkt && <span className="chip">{c.mkt}</span>}</p>
           <p className="colead">{c.one}</p>
-          <div className="acts"><button type="button" className="btn pri" aria-pressed={on} onClick={() => toggle(t)}>{on ? '관심 회사에서 빼기' : '관심 회사에 추가'}</button><a className="btn" href="?s=pro&p=folder">작업 폴더에 담기</a></div>
+          <div className="acts"><button type="button" className="btn pri" aria-pressed={on} onClick={() => toggle(t)}>{on ? '관심 회사에서 빼기' : '관심 회사에 추가'}</button></div>
         </div>
         {t === 'NVDA' ? <figure className="fig-hero"><Hairline name="rack" label="서버를 층층이 쌓은 AI 서버 랙 그림" /><figcaption>AI 서버 랙. 서버에 마우스를 올리면 빠져나와요</figcaption></figure>
           : hero && <figure className="fig-hero flat"><Art c={c} k={hero.art} /><figcaption>{hero.name}</figcaption></figure>}
       </header>
-      <div className="tabs" role="tablist" aria-label="회사 정보">{TABS.map(n => <button type="button" key={n} role="tab" aria-selected={tab === n} onClick={() => setTab(n)}>{n}{cnt[n] ? <span>{cnt[n]}</span> : null}</button>)}</div>
+      <div className="tabs" role="tablist" aria-label="회사 정보">{TABS.map(n => <button type="button" key={n} role="tab" aria-selected={tab === n} onClick={() => go(n)}>{n}{cnt[n] ? <span>{cnt[n]}</span> : null}</button>)}</div>
       {tab === '개요' ? <Overview c={c} go={go} /> : tab === '제품' ? <Products c={c} cat={cat} setCat={setCat} /> : tab === '실적' ? <Earn c={c} /> : tab === '거래 상대' ? <Chain c={c} /> : <Compare c={c} />}
     </main>);
 }

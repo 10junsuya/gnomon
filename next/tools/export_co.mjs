@@ -102,6 +102,16 @@ for (const t of ticks) {
     asof: MORE[t]?.asof || P?.asof || '', src: [...(INTRO[t]?.src || []), ...(MORE[t]?.src || []), ...(P?.src || [])].filter(s => /^https:\/\//.test(s[1] || '') && !WEAK.test(s[1])).filter((s, i, a) => a.findIndex(x => x[1] === s[1]) === i), gen: P?.gen || null, cats, art,
     q: fresh(t) ? Q.co[t] : null, f: fresh(t) && (F.co[t] || []).length ? ROWS[t] : null, vs: versus(t), inv: INVEST[t] || null, news: (D.news[t] || []).slice(0, 8)});
 }
+/* 비교와 관심 회사, Pro 회사 찾기가 읽는 표. 회사 화면과 같은 ROWS 에서 셈해요. m = [매출, 본업 이익, 순이익, 최근 네 분기 매출] */
+{ const CN = {KRW: '원', USD: '달러', EUR: '유로', JPY: '엔', GBP: '파운드', CAD: '캐나다달러', TWD: '대만달러', CNY: '위안', NOK: '크로네', SEK: '크로나', DKK: '덴마크 크로네'}, NOV = '밝히지 않음', NOQ = '노몬에 아직 없음';
+  const labels = ['분야', '하는 일', '돈은 어디서 버나', '최근 분기', '매출', '영업이익', '영업이익률 계산값', '순이익', '매출, 1년 전 같은 분기 대비 계산값', '최근 4개 분기 매출 합 계산값', '사 오는 곳', '파는 곳', '정리된 제품'], co = {};
+  const names = L => { const s = [...new Set((L || []).map(r => r[0]))]; return s.length ? s.slice(0, 8).join(', ') + (s.length > 8 ? ` 외 ${s.length - 8}곳` : '') : '아직 적지 않았어요'; };
+  for (const t of ticks) { const c = D.co[t], cur = CN[Q.co[t]?.cur] || Q.co[t]?.cur || '', R = fresh(t) ? ROWS[t] : [], i = R.length - 1, r = R[i];
+    const won = (v, e = NOV) => v == null ? (r ? e : NOQ) : `${v < 0 ? '−' : ''}${Math.round(Math.abs(v) / 1e8).toLocaleString('en-US')} 억 ${cur}`, pc = (v, sg) => v == null || !isFinite(v) ? (r ? NOV : NOQ) : `${v < 0 ? '−' : sg ? '+' : ''}${Math.abs(v).toFixed(1)}%`;
+    const f4 = r && i >= 3 ? R.slice(i - 3, i + 1) : null, idx = k => +k.slice(0, 4) * 4 + +k[5], s4 = f4 && idx(f4[3][0]) - idx(f4[0][0]) === 3 && f4.every(x => x[1] != null) ? f4.reduce((a, x) => a + x[1], 0) : null;
+    const y = r && R.find(x => x[0] === `${+r[0].slice(0, 4) - 1}${r[0].slice(4)}`), C = D.chain[t];
+    co[t] = {n: name(t), cur, m: [r?.[1] ?? null, r?.[2] ?? null, r?.[3] ?? null, s4], r: [c.cat + (c.tag ? ' · ' + c.tag : ''), INTRO[t]?.one || c.one || '', c.money || '', r ? `${r[0].slice(0, 4)} ${r[0][5]}분기` : NOQ, won(r?.[1]), won(r?.[2]), pc(r?.[1] > 0 && r[2] != null ? r[2] / r[1] * 100 : null), won(r?.[3]), y?.[1] > 0 && r[1] != null ? pc((r[1] / y[1] - 1) * 100, 1) : r ? (r[1] == null ? NOV : '1년 전 값 없음') : NOQ, won(s4, r && r[1] == null ? NOV : '네 분기가 다 없음'), names([...(C?.up || []), ...(BACK.up[t] || [])]), names([...(C?.down || []), ...(BACK.down[t] || [])]), `${(D.products[t]?.cats || []).reduce((a, k) => a + k.items.length, 0)}개`]}; }
+  fs.writeFileSync(path.join(here, '..', 'src', 'vsall.json'), JSON.stringify({labels, co})); }
 fs.writeFileSync(path.join(here, '..', 'src', 'coindex.json'), JSON.stringify(ticks.map(t => [t, name(t), D.co[t].cat, isKr(t) ? 1 : 0, D.co[t].tag || ''])));
 for (const [t, m] of Object.entries(X3.map)) for (const n of Object.keys(m)) if (!D.products[t]?.cats.some(c => c.items.some(i => i.name === n))) throw new Error(`${t} ${n}: 없는 제품 이름`);
 for (const [t, m] of Object.entries(MORE)) for (const n of Object.keys(m.items || {})) if (!D.products[t]?.cats.some(c => c.items.some(i => i.name === n))) throw new Error(`${t} ${n}: 없는 제품 이름`);
