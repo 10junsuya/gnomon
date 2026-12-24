@@ -8,7 +8,7 @@ def ind(k):
         if k[:n] in K: return K[k[:n]]
     return '기타'
 Q = [f'{y}Q{q}' for y in range(2021, 2027) for q in range(1, 5)]
-rcp = {}
+rcp = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'bizno.json')))   # 사업보고서 접수번호. 새 사업보고서를 받은 폴더가 있으면 그것으로 덮는다
 for f in glob.glob('/tmp/bizkr/*.gz'):
     d = json.loads(gzip.open(f).read()); rcp[d['code']] = [d['no'], d['name']]
 co, cols, names, asof = {}, None, None, ''

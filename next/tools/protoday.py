@@ -22,6 +22,30 @@ for c, v in json.load(gzip.open(DEAL)).items():
     for x in v:
         for i, h in enumerate(x.get('hist') or [[x['date'], x['no'], x['amt'], x.get('end')]]): B[h[1]] = (x, h, (x.get('hist') or [None])[i - 1] if i else None)
         if c in CO and x['kind'] != 'end' and not x.get('lost') and not x.get('bad') and x.get('end') and asof < x['end'] <= lim: UP.append([c, x['end'], x['kind'], x.get('name') or '', x.get('who') or x.get('sub') or '', x['amt'], x.get('pct'), x['no']])
+# 주요사항보고서는 금액이 자료로 따로 온다: 접수번호 → [금액, 비율, 내용, 상대, 정한 날, 시작, 끝, 앞 금액, 앞 끝, 무엇에 견준 비율]
+def dd(s): m = re.search(r'(\d{4})\D+(\d{1,2})\D+(\d{1,2})', s or ''); return f'{m[1]}{int(m[2]):02d}{int(m[3]):02d}' if m else ''
+def nn(s): s = re.sub(r'[,\s원]', '', s or ''); return float(s) if re.fullmatch(r'-?\d+(\.\d+)?', s) else None
+def dot(s): s = dd(s); return f'{s[:4]}.{s[4:6]}.{s[6:]}' if s else ''
+def j(*a): return ', '.join(x for x in a if x)
+def price(k, s): v = nn(s); return f'{k} {int(v):,}원' if v else ''
+def bond(k, vs): return lambda x: [nn(x.get('bd_fta')), nn(x.get(vs)), j(x.get('bdis_mthn'), price(*k(x)), f"만기 {dot(x.get('bd_mtd'))}" if dd(x.get('bd_mtd')) else ''), '', dd(x.get('bddd')), '', '', None, None, '주식 총수']
+def paid(x):
+    a = [nn(v) for q, v in x.items() if q.startswith('fdpp_')]; a = sum(v for v in a if v); n, o = nn(x.get('nstk_ostk_cnt')), nn(x.get('bfic_tisstk_ostk'))
+    return [a or None, round(n / o * 100, 2) if n and o else None, j(x.get('ic_mthn'), f'새 주식 {int(n):,}주' if n else ''), '', '', '', '', None, None, '앞선 주식 수']
+DT = {'cvbdIsDecsn': bond(lambda x: ('전환가', x.get('cv_prc')), 'cvisstk_tisstk_vs'), 'bdwtIsDecsn': bond(lambda x: ('행사가', x.get('ex_prc')), 'nstk_isstk_tisstk_vs'), 'exbdIsDecsn': bond(lambda x: ('교환가', x.get('ex_prc')), 'extg_tisstk_vs'), 'piicDecsn': paid,
+      'tsstkAqDecsn': lambda x: [nn(x.get('aqpln_prc_ostk')), None, j(re.sub(r'\s+', ' ', x.get('aq_pp') or '')[:60], f"{int(nn(x['aqpln_stk_ostk'])):,}주" if nn(x.get('aqpln_stk_ostk')) else ''), '', dd(x.get('aq_dd')), dd(x.get('aqexpd_bgd')), dd(x.get('aqexpd_edd')), None, None, ''],
+      'tsstkAqTrctrCnsDecsn': lambda x: [nn(x.get('ctr_prc')), None, '증권사에 맡겨 삼(신탁)', '', dd(x.get('bddd')), dd(x.get('ctr_pd_bgd')), dd(x.get('ctr_pd_edd')), None, None, ''],
+      'tsstkDpDecsn': lambda x: [nn(x.get('dppln_prc_ostk')), None, j(re.sub(r'\s+', ' ', x.get('dp_pp') or '')[:60], f"{int(nn(x['dppln_stk_ostk'])):,}주" if nn(x.get('dppln_stk_ostk')) else ''), '', dd(x.get('dp_dd')), dd(x.get('dpprpd_bgd')), dd(x.get('dpprpd_edd')), None, None, ''],
+      'bsnSp': lambda x: [nn(x.get('bsnsp_amt')), nn(x.get('sl_vs')), re.sub(r'\s+', ' ', x.get('bsnsp_rm') or '')[:80], '', dd(x.get('bddd')), dd(x.get('bsnspd')), '', None, None, '매출'],
+      'otcprStkInvscrInhDecsn': lambda x: [nn(x.get('inhdtl_inhprc')), None, re.sub(r'\s+', ' ', x.get('inh_pp') or '')[:80], re.sub(r'\s+', ' ', x.get('dlptn_cmpnm') or '')[:40], dd(x.get('bddd')), '', '', None, None, '']}
+DB = {}
+for f, fn in DT.items():
+    raw = git('show', f'{REF}:events-kr/detail/{f}.json.gz')
+    for v in (json.loads(gzip.decompress(raw)).values() if raw else ()):
+        for x in v['list']:
+            if x['rcept_no'] >= frm:
+                r = fn(x); r[0] = int(r[0]) if r[0] else None
+                if r[0]: DB[x['rcept_no']] = r
 T, TI, out = [], {}, []
 for c, d, no, t in R.values():
     if d < frm: continue
@@ -33,6 +57,7 @@ for c, d, no, t in R.values():
     r = [c, d, no, k, (1 if '자회사' in z else 0) | (2 if fix else 0) | (4 if off else 0) | (8 if att else 0), TI[n]]; e = B.get(no)
     if e:
         x, h, p = e; r.append([h[2] or x['amt'], x.get('pct') if (h[2] or x['amt']) == x['amt'] else (round(h[2] / x['base'] * 100, 2) if x.get('base') else None), x.get('name') or '', x.get('who') or '', x.get('sign') or '', x.get('start') or '', h[3] if len(h) > 3 and h[3] else x.get('end') or '', p[2] if p else None, p[3] if p and len(p) > 3 else None])
+    elif no in DB: r.append(DB[no])
     out.append(r)
 out.sort(key=lambda r: (r[1], r[2]), reverse=True); UP.sort(key=lambda r: r[1])
 day = {}
