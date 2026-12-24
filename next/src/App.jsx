@@ -3,7 +3,7 @@ const Company = lazy(() => import('./Company'));
 const Versus = lazy(() => import('./Versus'));
 const Projects = lazy(() => import('./Projects'));
 const Watch = lazy(() => import('./Watch'));
-const Indicators = lazy(() => import('./Macro').then(m => ({default: m.Indicators})));
+const Indicators = lazy(() => import('./Ind').then(m => ({default: m.IndPage})));
 const Calendar = lazy(() => import('./Macro').then(m => ({default: m.Calendar})));
 const ProGrid = lazy(() => import('./ProMore').then(m => ({default: m.ProGrid})));
 const ProVu = lazy(() => import('./ProMore').then(m => ({default: m.ProVu})));
@@ -24,6 +24,7 @@ const ProSave = lazy(() => import('./ProSave'));
 import LIST from './coindex.json';
 import {pro} from './pro';
 import {AiHome} from './AiDeals';
+import {HomeInd} from './Ind';
 import Find, {CoA} from './find';
 import MapPage from './MapPage';
 
@@ -54,6 +55,7 @@ function Home() {
         <Find big label="회사 찾기" placeholder="엔비디아, 005930, 반도체 장비" />
       </header>
       <div className="wide">
+        <HomeInd />
         <AiHome />
         <div className="bhd"><h2>모든 산업</h2><span>회사가 많은 순서로 {top.length}개, 전체 {GROUPS.length}개</span></div>
         <div className="tblwrap"><table className="tbl">
