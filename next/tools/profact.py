@@ -59,13 +59,20 @@ def buy(B):
         if r.get('a') == 0 and not r['p'] and not r['s']: continue
         out.append(r)
     return out
-def deals(L):
+SHORT = [('에이치디씨', 'HDC'), ('에이치디', 'HD'), ('에이치엘', 'HL'), ('디엘', 'DL'), ('엘에스', 'LS'), ('에스케이', 'SK'), ('케이씨', 'KC'), ('엘지', 'LG'), ('씨제이', 'CJ'), ('지에스', 'GS')]
+def sub(n, me=''):
+    """자회사가 맺은 계약이면 그 자회사 이름. 법인 표시를 떼고 한글로 적은 영문은 흔히 쓰는 꼴로"""
+    n = re.sub(r'\s+', ' ', re.sub(r'\(주\)|㈜|주식회사|\(유\)|유한회사', ' ', n or '')).strip(' ,')
+    for a, b in SHORT:
+        if n.startswith(a): n = b + n[len(a):]; break
+    return '' if n in ('', '-') or n.replace(' ', '') == me.replace(' ', '') else n[:40]
+def deals(L, me=''):
     """아직 끝나지 않은 계약과 투자, 그리고 9월 30일 뒤에 나온 것"""
     out = []
     for d in L:
         live = d['kind'] in ('order', 'invest') and not d.get('cut') and (d.get('end') or '') > NOW
         if not live and not (d['date'] > '20260930' and d.get('amt')): continue
-        out.append({'k': {'order': 'con', 'invest': 'inv', 'end': 'end'}[d['kind']], 'n': (d.get('name') or '')[:70], 'w': d.get('who') or '', 'a': d.get('amt'), 'd': d['date'], 's': d.get('start') or d.get('sign') or d['date'], 'e': d.get('end') or '', 'no': d['no'], 'p': d.get('pct'), 'live': int(live), 'fix': int(bool(d.get('fix'))), 'sub': d.get('sub') or ''})
+        out.append({'k': {'order': 'con', 'invest': 'inv', 'end': 'end'}[d['kind']], 'n': (d.get('name') or '')[:70], 'w': d.get('who') or '', 'a': d.get('amt'), 'd': d['date'], 's': d.get('start') or d.get('sign') or d['date'], 'e': d.get('end') or '', 'no': d['no'], 'p': d.get('pct'), 'live': int(live), 'fix': int(bool(d.get('fix'))), 'sub': sub(d.get('sub'), me)})
     return sorted(out, key=lambda d: -(d['a'] or 0))[:60]
 NOW = '20261224'
 def comp(L):
@@ -81,15 +88,15 @@ def main(src):
     for f in sorted(os.listdir(src)):
         c = f[:6]
         if all(c not in q for q in (M, B, C, V, L)): continue
-        x = json.load(gzip.open(os.path.join(src, f), 'rt', encoding='utf-8')); ys = [k for k, r in x['reports'].items() if r.get('biz')]
+        x = json.load(gzip.open(os.path.join(src, f), 'rt', encoding='utf-8')); me = x['name']; SB = {d['no']: sub(d.get('sub'), me) for d in L.get(c, []) if d.get('sub')}; ys = [k for k, r in x['reports'].items() if r.get('biz')]
         if not ys: continue
         y = max(ys); r = x['reports'][y]; o = {'y': int(y[:4]), 'r': r['r'], 'd': r['d']}
         if c in M: o['make'] = make(M[c]['p'], int(y[:4]))
         if c in B: o['buy'] = buy(B[c]['b'])
         if c in C:
-            o['cust'] = [[e['n'], e['c'], [[a[0], a[1], a[3]] for a in e['r']][:3], [[d[0], d[1], d[2], d[3], d[4]] for d in sorted(e['d'], key=lambda d: d[2], reverse=True)][:6], [[b[0], b[2]] for b in e['b']][:3]] for e in C[c].values()]
+            o['cust'] = [[e['n'], e['c'], [[a[0], a[1], a[3]] for a in e['r']][:3], [[d[0], d[1], d[2], d[3], d[4]] + ([SB[d[4]]] if SB.get(d[4]) else []) for d in sorted(e['d'], key=lambda d: d[2], reverse=True)][:60], [[b[0], b[2]] for b in e['b']][:3]] for e in C[c].values()]
         if c in V: o['comp'] = comp(V[c]['c'])
-        if c in L: o['deal'] = deals(L[c])
+        if c in L: o['deal'] = deals(L[c], me)
         for k in ('make', 'buy', 'cust', 'comp', 'deal'): n[k] += bool(o.get(k))
         s = f'(window.PROFACT=window.PROFACT||{{}})["{c}"]=' + json.dumps(o, ensure_ascii=False, separators=(',', ':')); size += len(s.encode()); open(os.path.join(OUT, c + '.js'), 'w', encoding='utf-8').write(s); n['회사'] += 1
     print(dict(n), f'{size / 1e6:.1f}MB')

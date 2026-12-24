@@ -27,14 +27,14 @@ export function factRows(f, ch) {
 }
 
 /* 이름이 같은 계약이 여럿이면 상대 이름을 붙인다 */
-const nameOf = (d, a) => { const n = d.n || '이름을 밝히지 않은 계약'; return d.w && a.filter(x => x.n === d.n).length > 1 ? `${d.w}, ${n}` : n; };
+const nameOf = (d, a) => { const n = d.n || '이름을 밝히지 않은 계약'; if (d.sub) return `${d.sub}, ${n}`; return d.w && a.filter(x => x.n === d.n).length > 1 ? `${d.w}, ${n}` : n; };
 function On({f, sel, setSel}) {
   const all = (f.deal || []).map((d, i) => ({...d, i})).filter(d => d.live && d.a && d.s && d.e), L = all.slice(0, 8); if (!L.length) return null;
   const y0 = Math.max(2023, Math.min(2026, ...L.map(x => +x.s.slice(0, 4)))), y1 = +L.map(x => x.e).sort().at(-1).slice(0, 4), lo = ms(`${y0}0101`), hi = ms(`${y1 + 1}0101`), X = d => (Math.min(Math.max(ms(d), lo), hi) - lo) / (hi - lo) * 100, yrs = [...Array(y1 - y0 + 1).keys()].map(n => y0 + n), step = Math.ceil(yrs.length / 9), con = L.some(x => x.k === 'con');
   return <section className="evo"><h2>진행 중인 일 <small>{con && '파란 막대는 계약 기간'}{con && L.some(x => x.k === 'inv') && ', '}{L.some(x => x.k === 'inv') && '검은 막대는 투자 기간'}. 세로줄은 오늘</small></h2>
     <div className="gx"><i>{yrs.filter((y, n) => n % step === 0).map(y => <span key={y} style={{left: `${X(`${y}0101`)}%`}}>{y}</span>)}</i></div>
     {L.map(x => <button key={x.no} type="button" aria-pressed={sel === 'd' + x.i} onClick={() => setSel('d' + x.i)}><b title={nameOf(x, L)}>{nameOf(x, L)}</b><span className="gt">{yrs.filter((y, n) => n && n % step === 0).map(y => <i key={y} style={{left: `${X(`${y}0101`)}%`}} />)}<em className={x.k === 'con' ? '' : 'bd'} style={{left: `${X(x.s)}%`, width: `${Math.max(.6, X(x.e) - X(x.s))}%`}} /><i className="td" style={{left: `${X(NOW)}%`}} /></span><span className="ge">{x.e.slice(0, 4)}년 {+x.e.slice(4, 6)}월까지</span><span className="ga">{won(x.a / 1e8)}</span></button>)}
-    <p>{con && '금액은 계약한 전체 금액이라, 이미 매출로 적은 몫도 들어 있어요.'}{all.length > 8 && ` 이 밖에 ${all.length - 8}건이 더 있어요.`}</p></section>;
+    <p>{con && '금액은 계약한 전체 금액이라, 이미 매출로 적은 몫도 들어 있어요.'}{all.length > 8 && ` 이 밖에 ${all.length - 8}건이 더 있어요.`}{L.some(x => x.sub) && ' 앞에 회사 이름이 있는 것은 그 자회사가 맺은 계약이에요.'}</p></section>;
 }
 
 export function GenSum({P, t, D, Q, c, f, ch, item, fmt, toNum, list, news, kpi, sel, setSel, tab}) {
@@ -59,7 +59,7 @@ export function GenSumSide({c, f, ch, sel, toNum, go, see}) {
   if (/^[mb]\d+$/.test(x) && f?.r) return <FactSide f={f} sel={{k: x[0], i: +x.slice(1)}} go={see} />;
   if (/^[01]\|/.test(x) && ch && chainPick(ch, x)) return <FactChainSide f={f} c={ch} sel={x} go={go} see={see} />;
   const d = /^d\d+$/.test(x) && f?.deal?.[+x.slice(1)];
-  if (d) return <div className="tsrc"><h2>{d.n || '이름을 밝히지 않은 계약'}</h2><p className="big">{d.a ? won(d.a / 1e8) + ' 원' : '금액 비공개'}</p><dl className="psp">{[[d.k === 'inv' ? '종류' : '상대', d.k === 'inv' ? '시설이나 사업에 투자' : d.w || '밝히지 않음'], d.sub && ['맺은 곳', d.sub], ['기간', d.e ? `${day(d.s)}부터 ${day(d.e)}까지` : ''], d.p && [d.k === 'inv' ? '자기자본의' : '최근 매출의', pc(d.p)], [d.fix ? '고친 공시' : '공시한 날', day(d.d)]].filter(q => q && q[1]).map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl><a className="open" href={`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${d.no}`} target="_blank" rel="noopener noreferrer">공시 원문 열기</a></div>;
+  if (d) return <div className="tsrc"><h2>{d.n || '이름을 밝히지 않은 계약'}</h2><p className="big">{d.a ? won(d.a / 1e8) + ' 원' : '금액 비공개'}</p><dl className="psp">{[[d.k === 'inv' ? '종류' : '상대', d.k === 'inv' ? '시설이나 사업에 투자' : d.w || '밝히지 않음'], d.sub && ['맺은 자회사', d.sub], ['기간', d.e ? `${day(d.s)}부터 ${day(d.e)}까지` : ''], d.p && [d.k === 'inv' ? '자기자본의' : '최근 매출의', pc(d.p)], [d.fix ? '고친 공시' : '공시한 날', day(d.d)]].filter(q => q && q[1]).map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl><a className="open" href={`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${d.no}`} target="_blank" rel="noopener noreferrer">공시 원문 열기</a></div>;
   const m = x.match(/^c(\d+)\.(\d+)$/), z = m && f?.comp?.[+m[1]];
   if (z && (z.k === 'me' || z.k === 'say' && z.n[+m[2]] || z.r?.[+m[2]])) { const r = z.r?.[+m[2]], Y = z.y || [];
     return <div className="tsrc"><h2>{z.k === 'say' ? '회사가 밝힌 경쟁사' : z.k === 'rev' ? `${r[1]} 매출` : `${r ? [r[1], r[2]].filter(Boolean).join(', ') || '이 회사' : '이 회사'} 점유율`}</h2>{z.k === 'say' ? <p className="big nm">{z.n[+m[2]]}</p> : <p className="big">{z.k === 'rev' ? n0(r[3][0]) : pc(r ? r[3][0] ?? 0 : z.v)}<small>{z.k === 'rev' ? z.u : yl(Y[0] || '')}</small></p>}
