@@ -571,9 +571,9 @@ th:has(> .sr) { position: relative; }
 .years + .facts { margin-top: var(--space-md); }
 
 /* 투자자용 개요: 맨 위 숫자, 누르면 열리는 옆 칸, 회사마다 고른 칸 */
-.kpis { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); padding-inline: var(--space-xl); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.kpis { display: grid; grid-template-columns: repeat(var(--n), minmax(max-content, 1fr)); padding-inline: var(--space-xl); border-bottom: var(--rule-hair) solid var(--color-rule); }
 .kp { display: grid; gap: var(--space-3xs); align-content: start; padding: var(--space-md) var(--space-md) var(--space-md) 0; text-align: left; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-.kp span, .kp small { font-size: var(--text-sm); color: var(--color-muted); } .kp b { font-size: var(--text-3xl); font-weight: 600; line-height: 1.25; white-space: nowrap; }
+.kp span, .kp small { font-size: var(--text-sm); color: var(--color-muted); } .kpis .kp > span, .kpis .kp > small { width: 0; min-width: 100%; } .kp b { font-size: var(--text-3xl); font-weight: 600; line-height: 1.25; white-space: nowrap; }
 .kp b, .nb { text-decoration: underline; text-decoration-color: var(--color-rule-2); text-decoration-thickness: 1px; text-underline-offset: 6px; }
 .nb { position: relative; font: inherit; font-weight: 600; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-underline-offset: 4px; } .nb::before { content: ""; position: absolute; inset: -12px -8px; }
 .kp[aria-expanded=true] b, .nb[aria-expanded=true] { color: var(--color-accent); text-decoration-color: currentColor; }
