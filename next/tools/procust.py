@@ -174,7 +174,7 @@ def main(src, deals, dst):
         for t, s in x['reports'][y]['biz'].items():
             if t.startswith('3.'): B += [dict(z, buyer=f[:6], bn=x['name'], sec=t, no=x['reports'][y].get('no')) for z in buys(s)]
             r, L = read(s, t)
-            for z in r: z['sec'] = t; z['q'] = L[z['l']][:260]; a.append(z)
+            for z in r: z['sec'] = t; z['q'] = L[z['l']][:260]; z['f'] = L[z['l']]; a.append(z)
         n['회사'] += 1; n['고객 있는 회사'] += any(z['n'] for z in a); n['이름 가린 회사'] += bool(a) and not any(z['n'] for z in a); n['줄'] += sum(bool(z['n']) for z in a); n['비중 있는 줄'] += sum(bool(z['n']) and z['s'] is not None for z in a)
         if a: O[f[:6]] = {'name': x['name'], 'year': y, 'no': x['reports'][y].get('no'), 'c': a}
     for v in O.values():
@@ -191,6 +191,11 @@ def main(src, deals, dst):
             if z['n'] and (norm(z['n']) == norm(v['name']) or z['why'] == 'co:' + c): z['why'] = 'self'
         A = [z for z in v['c'] if z['why'] not in ('', 'self', 'anon')]; n['회사'] += bool(A); n['줄'] += len(A); n['비중'] += sum(z['s'] is not None for z in A)
         for z in v['c']: n['까닭 ' + z['why'][:3]] += 1
+    for v in O.values():   # 긴 문단이면 그 이름이 있는 문장부터
+        for z in v['c']:
+            t = z.pop('f', ''); i = t.find(z['n'][:12]) if z['n'] else -1
+            if z['k'] != 't' and len(t) > 240 and i > 0:
+                b = max([m.end() for m in re.finditer(r'다\.\s*|음\.\s*', t[:i])] or [0]); b = b if i - b < 200 else i - 120; z['q'] = ('…' if b else '') + t[b:b + 300].strip() + ('…' if b + 300 < len(t) else '')
     # 세 자료 겹치기: 사업보고서(r), 계약 공시(d), 상대 회사가 적은 사 오는 곳(b)
     M = collections.defaultdict(dict); nm = {c: v['name'] for c, v in O.items()}
     def put(c, name, code, src, d):
