@@ -1,16 +1,15 @@
 // 실적 발표 대본. 숫자가 든 문장은 공시된 숫자로 채우고, 까닭과 전망은 회사만 아는 것이라 비워 둔다. 한 문장에 숫자 하나를 지킨다.
 import {rateOf, won, pc} from './ProFact';
-import {cutn, con, bat} from './proask';
+import {cutn, con, bat, back} from './proask';
 import {vsNear} from './ProVs';
-const LQ = '2026Q3', PQ = '2026Q2', YQ = '2025Q3';
 const W = v => `${v < 0 ? '−' : ''}${won(Math.abs(v))} 원`, P1 = v => `${v < 0 ? '−' : ''}${Math.abs(v).toFixed(1)}%`, pp = v => `${Math.abs(v).toFixed(1)}%p`, ym = d => `${d.slice(0, 4)}년 ${+d.slice(4, 6)}월`, wa = s => s + (bat(s) ? '과' : '와');
 const grow = (a, b) => { const g = (a / b - 1) * 100; return Math.abs(g) < .5 ? '거의 같습니다' : g > 300 ? `×${(a / b).toFixed(1)}` : `${Math.abs(g).toFixed(1)}% ${g > 0 ? '늘었습니다' : '줄었습니다'}`; };
 const than = (a, b, s) => { const t = grow(a, b); if (t[0] === '×') return `${s}의 ${t.slice(1)}배입니다.`; return t === '거의 같습니다' ? `${s}와 거의 같습니다.` : `${s}보다 ${t}.`; };
 /* 이익: 흑자와 적자가 바뀐 것까지 */
 const prof = (n, a, b) => (b == null ? [`${a < 0 ? n.replace('이익', '손실') : n}은 ${W(Math.abs(a))}입니다.`] : a >= 0 && b > 0 ? [`${n}은 ${W(a)}입니다.`, than(a, b, '1년 전')] : a < 0 && b < 0 ? [`${n.replace('이익', '손실')}은 ${W(-a)}입니다.`, `1년 전 손실 ${W(-b)}보다 ${-a < -b ? '줄었습니다' : '늘었습니다'}.`] : a >= 0 ? [`${n}은 ${W(a)}입니다.`, `1년 전에는 ${W(-b)} 적자였고, 이번에 흑자로 돌아섰습니다.`] : [`${n.replace('이익', '손실')}은 ${W(-a)}입니다.`, `1년 전에는 ${W(b)} 흑자였습니다.`]);
 
-export function script({P, t, D, f}) {
-  const nz = r => r && Object.fromEntries(Object.entries(r).map(([k, v]) => [k, typeof v === 'number' && Math.abs(v) < .05 ? null : v])), c = P.co[t], q = nz(D[LQ]), y = nz(D[YQ]) || {}, p = nz(D[PQ]) || {}, bank = /은행|증권|보험|금융/.test(vsNear(P, t, 1).n), nm = c[0], when = c[4] === '12' ? '2026년 3분기' : '2026년 7월부터 9월까지의'; if (!q || (q.rev == null && q.op == null && q.ni == null)) return [];
+export function script({P, t, D, f, LQ = '2026Q3'}) {
+  const PQ = back(LQ, 1), YQ = back(LQ, 4), nz = r => r && Object.fromEntries(Object.entries(r).map(([k, v]) => [k, typeof v === 'number' && Math.abs(v) < .05 ? null : v])), c = P.co[t], q = nz(D[LQ]), y = nz(D[YQ]) || {}, p = nz(D[PQ]) || {}, bank = /은행|증권|보험|금융/.test(vsNear(P, t, 1).n), nm = c[0], yy = LQ.slice(0, 4), qq = +LQ.slice(5), when = c[4] === '12' ? `${yy}년 ${qq}분기` : `${yy}년 ${qq * 3 - 2}월부터 ${qq * 3}월까지의`; if (!q || (q.rev == null && q.op == null && q.ni == null)) return [];
   const CEO = '대표', CFO = '재무 책임자', BIZ = '사업 책임자', IR = 'IR 담당자', out = [], add = o => out.push({ask: [], n: [], s: [], ...o}), row = (l, k, F) => q[k] != null && [l, F(q[k]), p[k] != null ? F(p[k]) : '', y[k] != null ? F(y[k]) : '', k], rows = (...a) => a.filter(Boolean);
   add({id: 'open', who: IR, h: '여는 말', s: [`안녕하십니까. ${nm} ${when} 실적 발표를 시작하겠습니다.`, '오늘 말씀드리는 숫자에는 회계법인의 검토가 끝나지 않은 것이 있을 수 있습니다.', '앞으로에 대한 말씀은 지금 판단이며 실제 결과와 다를 수 있습니다.']});
   const head = []; if (q.rev > 0) head.push(`이번 분기 매출은 ${W(q.rev)}입니다.`); if (q.op != null) head.push(...prof('영업이익', q.op, y.op).slice(0, 1)); else if (q.ni != null) head.push(...prof('순이익', q.ni, y.ni).slice(0, 1));

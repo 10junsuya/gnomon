@@ -2,7 +2,7 @@
 // 숫자는 분기 재무(prokr.js), 사업보고서에서 읽은 것(fact), 계약과 투자 공시에서만 온다. 까닭은 지어내지 않고 물어보기만 한다.
 import {rateOf, won, pc} from './ProFact';
 import {vsPlace} from './ProVs';
-const LQ = '2026Q3', NOW = '20261224', back = (q, n) => { const k = +q.slice(0, 4) * 4 + +q.slice(5) - 1 - n; return `${Math.floor(k / 4)}Q${k % 4 + 1}`; };
+const NOW = '20261224'; export const back = (q, n) => { const k = +q.slice(0, 4) * 4 + +q.slice(5) - 1 - n; return `${Math.floor(k / 4)}Q${k % 4 + 1}`; };
 const W = v => `${v < 0 ? '−' : ''}${won(Math.abs(v))} 원`, P1 = v => `${v < 0 ? '−' : ''}${Math.abs(v).toFixed(1)}%`, D0 = v => `${Math.round(v)}일`, up = v => (v > 0 ? '늘었는데' : '줄었는데');
 export const bat = s => { const c = s.replace(/\([^)]*\)$|㈜$/g, '').trim().at(-1)?.charCodeAt(0); if (c >= 0xac00 && c <= 0xd7a3) return (c - 0xac00) % 28; return /[lmnr136780]$/i.test(s) ? 1 : 0; };
 const iga = s => s + (bat(s) ? '이' : '가'), eul = s => s + (bat(s) ? '을' : '를'), wa = s => s + (bat(s) ? '과' : '와');
@@ -12,10 +12,10 @@ export const cutn = (s, n) => { s = s.replace(/\s+/g, ' ').trim(); if (s.length 
 const CFO = '재무 책임자', CEO = '대표', BIZ = '사업 책임자';
 
 /* 평소 1년 사이에 움직이던 폭에 견주면 몇 배인가 */
-function odd(D, k) { const a = []; for (let i = 1; i < 16; i++) { const x = D[back(LQ, i)]?.[k], y = D[back(LQ, i + 4)]?.[k]; if (x != null && y != null) a.push(Math.abs(x - y)); } const x = D[LQ]?.[k], y = D[back(LQ, 4)]?.[k]; if (a.length < 6 || x == null || y == null) return 1; a.sort((p, q) => p - q); return Math.min(4, Math.abs(x - y) / Math.max(a[a.length >> 1], 1e-6)); }
+function oddAt(D, k, LQ) { const a = []; for (let i = 1; i < 16; i++) { const x = D[back(LQ, i)]?.[k], y = D[back(LQ, i + 4)]?.[k]; if (x != null && y != null) a.push(Math.abs(x - y)); } const x = D[LQ]?.[k], y = D[back(LQ, 4)]?.[k]; if (a.length < 6 || x == null || y == null) return 1; a.sort((p, q) => p - q); return Math.min(4, Math.abs(x - y) / Math.max(a[a.length >> 1], 1e-6)); }
 
-export function asks({P, t, D, f}) {
-  const out = [], q = D[LQ], y = D[back(LQ, 4)], S = (k, n = 0) => { let s = 0; for (let i = n; i < n + 4; i++) { const v = D[back(LQ, i)]?.[k]; if (v == null) return null; s += v; } return s; };
+export function asks({P, t, D, f, LQ = '2026Q3'}) {
+  const odd = (d, k) => oddAt(d, k, LQ), out = [], q = D[LQ], y = D[back(LQ, 4)], S = (k, n = 0) => { let s = 0; for (let i = n; i < n + 4; i++) { const v = D[back(LQ, i)]?.[k]; if (v == null) return null; s += v; } return s; };
   const add = o => out.push({id: o.k, ...o});
   if (q && y && q.rev > 0 && y.rev > 0) {
     const g = (q.rev / y.rev - 1) * 100, dm = q.opm - y.opm, cr = q.cogs != null && y.cogs != null ? [q.cogs / q.rev * 100, y.cogs / y.rev * 100] : null, sr = cr && q.sga != null && y.sga != null ? [q.sga / q.rev * 100, y.sga / y.rev * 100] : null;
@@ -34,7 +34,7 @@ export function asks({P, t, D, f}) {
     if (x4 > 30 && xp > 0 && Math.abs(x4) > Math.abs(xp) * 1.5 && x4 / r4 > .04) add({k: 'capex', g: '현금과 투자', who: CEO, w: 3 + Math.min(2, x4 / xp / 2), q: `최근 1년 설비투자가 ${W(x4)}으로 그 앞 1년 ${W(xp)}보다 크게 늘었습니다. 어디에 썼고 매출에는 언제부터 잡힙니까?`, ev: [['설비투자, 최근 1년', W(x4), W(xp), 'capex'], ['영업현금흐름, 최근 1년', c4 == null ? '' : W(c4), '', 'cfo']], n: ['받아 줄 고객이 정해져 있습니까?', '모자란 돈은 빌립니까, 주식을 새로 냅니까?'], sp: 'capex'});
     if (o4 < 0 && f4 < 0 && q.cash > 0) { const n = q.cash / (-f4 / 4); if (n < 14) add({k: 'run', g: '현금과 투자', who: CFO, w: 5 + (n < 6 ? 2 : 0), q: `최근 1년에 번 돈보다 ${eul(W(-f4))} 더 썼고 가진 현금은 ${W(q.cash)}입니다. 이 속도면 ${n < 1.5 ? '한 분기 남짓' : `${Math.floor(n)}개 분기`} 쓸 돈입니다. 다음 자금은 어떻게 마련합니까?`, ev: [['쓰고 남은 현금, 최근 1년', W(f4), '', 'fcf'], ['가진 현금', W(q.cash), y.cash > 0 ? W(y.cash) : '', 'cash'], ['영업이익, 최근 1년', W(o4), '', 'op']], n: ['주식을 새로 낼 계획이 있습니까?', '흑자로 돌아서는 매출은 얼마입니까?'], sp: 'cash'}); }
     if (!FIN.test(P.co[t][2]) && q.debt != null && y.debt != null && q.debt - y.debt >= 25 && q.debt > 80 && q.debt < 3000) add({k: 'debt', g: '현금과 투자', who: CFO, w: 2.5 + odd(D, 'debt') / 2 + (q.debt > 250 ? 1 : 0), q: `부채비율이 1년 전 ${P1(y.debt)}에서 ${P1(q.debt)}로 높아졌습니다. 빌린 돈이 는 것입니까, 미리 받은 돈이 는 것입니까? 어디까지 괜찮다고 보십니까?`, ev: [['부채비율', P1(q.debt), P1(y.debt), 'debt'], ['부채총계', W(q.liab), W(y.liab), 'liab']], n: ['1년 안에 갚을 돈은 얼마입니까?'], sp: 'debt'});
-    const pl = vsPlace(P, t, 'opm'), ps = vsPlace(P, t, 'rev'); if (pl && ps && pl.n >= 10 && ps.i <= Math.max(3, ps.n * .15) && pl.i > pl.n * .6 && q.opm < 12) add({k: 'peer', g: '경쟁', who: CEO, w: 3.2 + pl.i / pl.n, q: `${pl.g} ${pl.n}곳 가운데 매출은 ${ps.i}번째인데 영업이익률은 ${pl.i}번째입니다. 큰 회사인데 덜 남기는 까닭은 무엇이고, 좁힐 계획이 있습니까?`, ev: [['매출 순서', `${ps.n}곳 중 ${ps.i}번째`, ps.was ? `${ps.was}번째` : '', 'rev'], ['영업이익률 순서', `${pl.n}곳 중 ${pl.i}번째`, pl.was ? `${pl.was}번째` : '', 'opm']], n: ['이익률이 낮은 사업을 줄일 생각이 있습니까?'], sp: 'opm'});
+    const pl = LQ === '2026Q3' && vsPlace(P, t, 'opm'), ps = vsPlace(P, t, 'rev'); if (pl && ps && pl.n >= 10 && ps.i <= Math.max(3, ps.n * .15) && pl.i > pl.n * .6 && q.opm < 12) add({k: 'peer', g: '경쟁', who: CEO, w: 3.2 + pl.i / pl.n, q: `${pl.g} ${pl.n}곳 가운데 매출은 ${ps.i}번째인데 영업이익률은 ${pl.i}번째입니다. 큰 회사인데 덜 남기는 까닭은 무엇이고, 좁힐 계획이 있습니까?`, ev: [['매출 순서', `${ps.n}곳 중 ${ps.i}번째`, ps.was ? `${ps.was}번째` : '', 'rev'], ['영업이익률 순서', `${pl.n}곳 중 ${pl.i}번째`, pl.was ? `${pl.was}번째` : '', 'opm']], n: ['이익률이 낮은 사업을 줄일 생각이 있습니까?'], sp: 'opm'});
     const h = Object.keys(D).filter(z => z <= LQ).map(z => D[z]?.op).filter(v => v != null); if (h.length >= 12 && q.op > 30 && q.op === Math.max(...h) && y.op > 0 && q.op > y.op * 1.2) add({k: 'best', g: '이익', who: CEO, w: 2.6, q: `영업이익 ${iga(W(q.op).replace(' 원', ''))} 최근 ${h.length}개 분기 가운데 가장 많습니다. 이 가운데 다음 분기에는 없을 이익이 얼마입니까?`, ev: [['영업이익', W(q.op), W(y.op), 'op'], ['매출', W(q.rev), W(y.rev), 'rev']], n: ['지금 받아 둔 주문으로 몇 달을 채웁니까?'], sp: 'op'});
   }
   if (f?.r) {

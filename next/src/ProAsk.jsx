@@ -10,15 +10,16 @@ import {vsNear} from './ProVs';
 
 const KEY = 'gnomon-ask', read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
 export function useMemoNote(t) { const [m, set] = useState(read); return [m[t] || {}, (id, v) => set(o => { const n = {...o, [t]: {...o[t], [id]: v}}; if (v == null || (v === '' && !id.startsWith('p:'))) delete n[t][id]; try { localStorage.setItem(KEY, JSON.stringify(n)); } catch { /* 저장을 못 쓰는 곳에서는 이 화면에서만 남는다 */ } return n; })]; }
-export function askList({P, t, D, f, C}) {
-  const a = asks({P, t, D, f}).map(x => ({...x, sec: 'num'})), s = (C?.inv?.sec || []).filter(x => x.a).map((x, i) => ({id: `s${i}`, sec: 'page', q: x.h, a: x.a, i})), u = usual(vsNear(P, t, 1).n).map(x => ({...x, sec: 'usual'}));
+export function askList({P, t, D, f, C, LQ}) {
+  const a = asks({P, t, D, f, LQ}).map(x => ({...x, sec: 'num'})), s = (C?.inv?.sec || []).filter(x => x.a).map((x, i) => ({id: `s${i}`, sec: 'page', q: x.h, a: x.a, i})), u = usual(vsNear(P, t, 1).n).map(x => ({...x, sec: 'usual'}));
   return [...a, ...s, ...u];
 }
 const SEC = [['num', '이번 숫자와 공시에서 나온 질문'], ['page', '노몬이 답을 찾아 둔 것'], ['usual', '업종에서 늘 나오는 질문']];
 
-export function AskMid({L, sel, setSel, memo, who}) {
+export const MineBar = ({on, flip}) => <p className="mb">{on ? '내가 넣은 2026년 4분기 숫자로 만들었어요.' : '공시된 2026년 3분기 숫자로 만들었어요.'}<button type="button" onClick={flip}>{on ? '공시된 3분기로 보기' : '내 4분기 숫자로 보기'}</button></p>;
+export function AskMid({L, sel, setSel, memo, who, bar}) {
   const on = L.some(x => x.id === sel) ? sel : L[0]?.id, show = L.filter(x => !who || x.who === who); let n = 0;
-  return <div className="ak">{SEC.map(([k, h]) => { const a = show.filter(x => x.sec === k); return a.length > 0 && <section key={k}><h2>{h} <small>{a.length}개</small></h2><ol>{a.map(x => { n++; return <li key={x.id}><button type="button" aria-pressed={on === x.id} onClick={() => setSel(x.id)}><i>{n}</i><span className="aq">{x.q}</span>{x.ev && <span className="ae">{x.ev.slice(0, 3).map(([l, v, w]) => <span key={l}>{l} <b>{v}</b>{w && `, 이전 ${w}`}</span>)}</span>}{x.a && <span className="ae">{x.a}</span>}<span className="aw">{x.who || ''}{memo[x.id] && <em>답 적음</em>}</span></button></li>; })}</ol></section>; })}</div>;
+  return <div className="ak">{bar}{SEC.map(([k, h]) => { const a = show.filter(x => x.sec === k); return a.length > 0 && <section key={k}><h2>{h} <small>{a.length}개</small></h2><ol>{a.map(x => { n++; return <li key={x.id}><button type="button" aria-pressed={on === x.id} onClick={() => setSel(x.id)}><i>{n}</i><span className="aq">{x.q}</span>{x.ev && <span className="ae">{x.ev.slice(0, 3).map(([l, v, w]) => <span key={l}>{l} <b>{v}</b>{w && `, 이전 ${w}`}</span>)}</span>}{x.a && <span className="ae">{x.a}</span>}<span className="aw">{x.who || ''}{memo[x.id] && <em>답 적음</em>}</span></button></li>; })}</ol></section>; })}</div>;
 }
 
 export function AskLeft({L, who, setWho, memo}) {
@@ -40,10 +41,10 @@ export const askSheet = (L, memo) => [['번호', '질문', '나온 숫자', '이
 
 /* 대본: 가운데는 말할 글, 오른쪽은 그 문단의 숫자와 뒤에 나올 질문 */
 const Area = ({v, on, ...p}) => <textarea value={v} rows={1} ref={e => { if (e && !CSS.supports('field-sizing', 'content')) { e.style.height = 'auto'; e.style.height = `${e.scrollHeight}px`; } }} onChange={e => on(e.target.value)} {...p} />;
-export function ScriptMid({S, sel, setSel, memo, setMemo}) {
+export function ScriptMid({S, sel, setSel, memo, setMemo, bar}) {
   if (!S.length) return <p className="tnone">2026년 3분기 숫자가 아직 없어서 대본을 만들지 못했어요.</p>;
   const n = talk(S, memo), left = S.filter(x => x.blank && !memo['b:' + x.id]).length, on = S.some(x => x.id === sel) ? sel : (S[1] || S[0]).id;
-  return <div className="sc"><header><h2>발표 대본</h2><p>지금 {n.toLocaleString('ko-KR')}자, 읽으면 {Math.max(1, Math.round(n / 300))}분쯤 (1분에 300자).{left > 0 && ` 직접 쓸 곳이 ${left}군데 남았어요.`}</p></header>
+  return <div className="sc">{bar}<header><h2>발표 대본</h2><p>지금 {n.toLocaleString('ko-KR')}자, 읽으면 {Math.max(1, Math.round(n / 300))}분쯤 (1분에 300자).{left > 0 && ` 직접 쓸 곳이 ${left}군데 남았어요.`}</p></header>
     <ol>{S.map(x => { const o = x.s.join(' '), v = memo['p:' + x.id] ?? o; return <li key={x.id} className={on === x.id ? 'on' : ''} onFocus={() => on !== x.id && setSel(x.id)} onClick={() => on !== x.id && setSel(x.id)}><div className="sh2"><b>{x.h}</b><span>{x.who}</span>{v !== o && <button type="button" onClick={() => setMemo('p:' + x.id, null)}>처음 문장으로</button>}</div>
       <div>{o && <Area v={v} on={z => setMemo('p:' + x.id, z === o ? null : z)} aria-label={`${x.h} 문장`} />}{x.blank && <Area className="bl" v={memo['b:' + x.id] || ''} on={z => setMemo('b:' + x.id, z)} placeholder={x.blank} aria-label={`${x.h}, 직접 쓸 것`} />}</div></li>; })}</ol></div>;
 }
