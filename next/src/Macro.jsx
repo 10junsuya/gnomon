@@ -1,23 +1,15 @@
-// 발표 캘린더 (지표 화면은 Ind.jsx). 자료는 지금 노몬 앱(data/macro.json, views.json, events.json)의 실제 값만
+// 발표 캘린더 (지표 화면은 Ind.jsx). 지표 날짜는 기관 일정표(data/official.json 의 cal), 실적과 행사는 손으로 확인해 적은 것(macro.json 의 events, data/events_next.json)
 import {useState} from 'react';
 import M from './macro.json';
+import NEXT from '../../data/events_next.json';
+import {DATES, NOW, WHAT} from './when';
 
-const TODAY = M.gen.slice(0, 10);
-const IND = M.ind, K = Object.keys(IND);
+const TODAY = NOW;
 const WD = ['일', '월', '화', '수', '목', '금', '토'];
 const day = d => { const x = new Date(d + 'T00:00:00'); return `${x.getMonth() + 1}월 ${x.getDate()}일 ${WD[x.getDay()]}요일`; };
-/** 발표 시각을 한국 시각으로. 미국 동부 시각은 그날의 서머타임 여부를 따져 바꾼다. */
-function kst([d, t, z]) {
-  if (z === 'KST') return {d, t};
-  const guess = new Date(`${d}T${t}:00-05:00`);
-  const ny = new Intl.DateTimeFormat('en-GB', {timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', hour12: false}).format(guess);
-  const utc = ny === t ? guess : new Date(guess.getTime() - 3600e3);
-  const k = new Date(utc.getTime() + 9 * 3600e3).toISOString();
-  return {d: k.slice(0, 10), t: k.slice(11, 16)};
-}
 const TYPE = {earn: '실적', event: '행사', launch: '발사', ind: '지표'};
-const INDEV = K.filter(k => IND[k].next).map(k => { const n = kst(IND[k].next), x = IND[k]; return {d: n.d, type: 'ind', title: `${x.name} 발표`, short: x.name, when: `${n.t} · ${x.org}`, what: x.one, k}; });
-const EVENTS = [...M.events, ...INDEV];
+const INDEV = DATES.filter(x => x.d >= '2026-11-13').map(x => ({d: x.d, type: 'ind', title: `${WHAT[x.k][0]}${x.ref ? `, ${x.ref}` : ''}`, short: WHAT[x.k][0], when: `${x.t} · ${x.src}`, what: WHAT[x.k][1], k: x.k, src: [[x.src, x.url]]}));
+const EVENTS = [...M.events, ...NEXT, ...INDEV];
 const short = e => { const t = e.short || e.title.replace(/ 실적 발표$/, '').replace(/ 발표 행사$/, ''); return t.length > 9 ? t.slice(0, 8) + '…' : t; };
 function Ev({e}) {
   return (
@@ -28,7 +20,7 @@ function Ev({e}) {
         <p className="mut">{e.when}{e.q ? ` · ${e.q}` : ''}</p>
         {(e.sum || e.what) && <p className="para">{e.sum || e.what}</p>}
         {e.watch && !e.done && <p className="watch"><span>볼 것</span>{e.watch.join(' / ')}</p>}
-        {e.src && <p className="srcl">{e.src.slice(0, 2).map((x, k) => <a key={k} className="lk" href={x[1]} rel="noreferrer">출처 {k + 1}</a>)}</p>}
+        {e.src && <p className="srcl">{e.src.slice(0, 2).map((x, k) => <a key={k} className="lk" href={x[1]} rel="noreferrer">{x[0] || `출처 ${k + 1}`}</a>)}</p>}
       </div>
     </li>);
 }
@@ -80,7 +72,7 @@ export function Calendar() {
       </div>
       <div className="wide">
         {view === 'month' ? <Month type={type} /> : <>
-          <div className="filters"><label className="check"><input type="checkbox" checked={past} onChange={e => setPast(e.target.checked)} />지난 일정 보기</label><span className="count" role="status">{all.length}건, 기준일 {TODAY}</span></div>
+          <div className="filters"><label className="check"><input type="checkbox" checked={past} onChange={e => setPast(e.target.checked)} />지난 일정 보기</label><span className="count" role="status">{all.length}건, 오늘 {TODAY}</span></div>
           {days.map(d => (
             <section className="cday" key={d}>
               <h2>{day(d)}<small>{d}</small></h2>
