@@ -1,9 +1,10 @@
 import {coHref} from './find';
 import {useState} from 'react';
 import data from './aimap.json';
+import {AiGrid} from './AiDeals';
 
 const Q = new URLSearchParams(location.search);
-const FORM = {ai: 'stack', dc: 'stack', cloud: 'stack', semi: 'pipe', ev: 'pipe', bio: 'pipe', robot: 'pipe', power: 'lanes', quantum: 'lanes', space: 'orbit'};
+const FORM = {dc: 'stack', cloud: 'stack', semi: 'pipe', ev: 'pipe', bio: 'pipe', robot: 'pipe', power: 'lanes', quantum: 'lanes', space: 'orbit'};
 const PIPE = {robot: ['brain', 'body', 'use']};
 const HOW = {
   stack: '위층이 아래층의 것을 사서 쓰는 산업이라 층으로 쌓았어요. 위가 쓰는 쪽, 아래가 대는 쪽이에요.',
@@ -49,7 +50,7 @@ export default function MapPage() {
       <div className="tabs" role="tablist" aria-label="산업 고르기">
         {data.industries.map(([k, n]) => <button key={k} role="tab" aria-selected={k === ind} onClick={() => pick(k)}>{n}<span>{Object.keys(data[k].co).length}</span></button>)}
       </div>
-      <div className="mcols">
+      {ind === 'ai' ? <div className="wide"><AiGrid sel={sel} setSel={setSel} /></div> : <div className="mcols">
         <section className="band layers" aria-labelledby="mt">
           <div className="lhd">
             <h2 id="mt">{meta[1]}: {meta[2]}</h2>
@@ -112,7 +113,7 @@ export default function MapPage() {
           </>}
           <p className="note">공정 흐름, 국가, 이익 풀처럼 다른 기준으로 보려면 <a href="?s=pro">Pro workspace</a>의 지형도를 여세요.</p>
         </aside>
-      </div>
+      </div>}
     </main>
   );
 }
