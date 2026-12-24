@@ -1,9 +1,11 @@
 name: 미국 대형 · 중형 상장사 5년치 재무제표 (SEC)
 
 # SEC 재무제표 데이터 묶음(공개 자료)에서 유통 시가총액 상위 약 1,500곳 + 외국 대형 신고자의 최근 20분기 재무제표와
-# 회사가 적은 줄 이름을 받아 공개 저장소 data-sec 가지(sec/)에 둬요 — SEC 공개 자료라 공개해도 괜찮아요. AI 를 쓰지 않아요. 분기마다 한 번 다시 돌리면 돼요.
+# 회사가 적은 줄 이름을 받아 공개 저장소 data-sec 가지(sec/)에 둬요 — SEC 공개 자료라 공개해도 괜찮아요. AI 를 쓰지 않아요. 매일 다시 받아요.
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "27 2 * * 2-6"  # 한국 화~토 11:27
   push:
     branches: [main]
     paths: [scripts/sec_fs.py, .github/workflows/sec-fs.yml]

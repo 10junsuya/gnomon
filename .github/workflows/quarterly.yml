@@ -8,13 +8,13 @@ on:
     branches: [main]
     paths: [scripts/fetch_quarterly.py]
   schedule:
-    - cron: "41 20 * * 6"  # 매주 일요일 한국 05:41
+    - cron: "41 23 * * 1-5"  # 한국 화~토 08:41, 미국 장이 끝나고 공시가 다 올라온 뒤
 
 permissions:
   contents: write
 
 concurrency:
-  group: data-writer
+  group: quarterly
   cancel-in-progress: false
 
 jobs:

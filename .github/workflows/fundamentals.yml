@@ -8,7 +8,7 @@ on:
     branches: [main]
     paths: [scripts/fetch_fundamentals.py]
   schedule:
-    - cron: "11 21 * * 6"  # 매주 일요일 한국 06:11
+    - cron: "11 0 * * 2-6"  # 한국 화~토 09:11
 
 permissions:
   contents: write

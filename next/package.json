@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "data": "node tools/export_co.mjs",
-    "build": "node tools/export_co.mjs && vite build",
+    "build": "python3 ../scripts/build_aleph.py && node tools/export_co.mjs && vite build",
     "lint": "oxlint",
     "preview": "vite preview"
   },
