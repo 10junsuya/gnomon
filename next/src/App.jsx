@@ -21,9 +21,9 @@ const ProSrc = lazy(() => import('./ProSmall').then(m => ({default: m.ProSrc})))
 const PP = new URLSearchParams(location.search).get('p');
 const Parts = lazy(() => import('./Parts'));
 const ProSave = lazy(() => import('./ProSave'));
-import home from './home.json';
+import LIST from './coindex.json';
 import {pro} from './pro';
-import {aiMap} from './map';
+import {AiHome} from './AiDeals';
 import Find, {CoA} from './find';
 import MapPage from './MapPage';
 
@@ -41,34 +41,21 @@ function Top({on}) {
   );
 }
 
-const Cos = ({cos}) => <ul className="cos">{cos.map(([n, kr]) => <li key={n}><CoA n={n} className={kr ? 'kr' : ''} /></li>)}</ul>;
-
+const GROUPS = [...LIST.reduce((m, c) => m.set(c[2], [...(m.get(c[2]) || []), c]), new Map())].map(([g, l]) => [g, l.map(c => [c[1], c[0]]).sort((a, b) => a[0].localeCompare(b[0], 'ko'))]);
 function Home() {
-  const top = [...home.groups].sort((a, b) => b[1].length - a[1].length).slice(0, 10);
+  const top = [...GROUPS].sort((a, b) => b[1].length - a[1].length).slice(0, 10);
   return (
     <main className="page home">
       <header className="hhd">
         <div>
           <h1>회사와 산업을 한눈에</h1>
-          <p className="lead">회사 {home.total}곳을 산업 {home.n}개로 묶었어요. 누구에게서 사고 누구에게 파는지까지 이어 보여 줘요.</p>
+          <p className="lead">회사 {LIST.length}곳을 산업 {GROUPS.length}개로 묶었어요. 누구에게서 사고 누구에게 파는지까지 이어 보여 줘요.</p>
         </div>
         <Find big label="회사 찾기" placeholder="엔비디아, 005930, 반도체 장비" />
       </header>
       <div className="wide">
-        <section className="band" aria-labelledby="ai">
-          <div className="bhd in"><h2 id="ai">AI 산업: 칩이 서비스가 되기까지</h2><a href="?s=map&i=ai">산업 지도에서 자세히 보기</a></div>
-          <div className="line">{aiMap.line.map((st, i) => {
-            const sup = aiMap.support.find(s => s.under === i);
-            return (
-              <div className="stop" key={st.name}><i aria-hidden="true" />
-                <h3>{st.name}</h3><p>{st.note}</p>
-                {st.groups.map((g, j) => <div key={j}>{g.name && <h4>{g.name}</h4>}<Cos cos={g.cos} /></div>)}
-                {sup && <div className="under"><h4>받쳐 주는 산업: {sup.name}</h4><Cos cos={sup.cos} /></div>}
-              </div>);
-          })}</div>
-          <p className="key"><span><b />한국 회사</span><span>회사 이름을 누르면 회사 페이지가 열려요</span></p>
-        </section>
-        <div className="bhd"><h2>모든 산업</h2><span>회사가 많은 순서로 {top.length}개, 전체 {home.n}개</span></div>
+        <AiHome />
+        <div className="bhd"><h2>모든 산업</h2><span>회사가 많은 순서로 {top.length}개, 전체 {GROUPS.length}개</span></div>
         <div className="tblwrap"><table className="tbl">
           <thead><tr><th>산업</th><th className="num">회사</th><th>들어 있는 회사</th></tr></thead>
           <tbody>{top.map(([n, items]) => (
