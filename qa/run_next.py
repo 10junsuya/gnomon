@@ -4,7 +4,7 @@
 빌드한 앱을 진짜 브라우저로 열어 모든 화면과 모든 회사 페이지를 보고, 화면 오류, 빈 화면, 깨진 글자(NaN 등),
 옆으로 넘침, 없는 파일을 찾는다. 앱 파일은 고치지 않는다. 하나라도 있으면 실패(1)로 끝난다.
 
-사용:  cd next && npx vite build --outDir ../qa-dist --emptyOutDir && cd .. && python qa/run_next.py --app qa-dist --out qa-out
+사용:  cd next && npm run build -- --outDir ../qa-dist --emptyOutDir && cd .. && python qa/run_next.py --app qa-dist --out qa-out
 """
 import argparse, functools, http.server, json, pathlib, re, sys, threading, time
 from playwright.sync_api import sync_playwright

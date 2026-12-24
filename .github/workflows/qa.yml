@@ -30,7 +30,7 @@ jobs:
         working-directory: next
         run: |
           npm ci --no-audit --no-fund
-          npx vite build --outDir ../qa-dist --emptyOutDir
+          npm run build -- --outDir ../qa-dist --emptyOutDir
       - name: 검사 실행
         run: python qa/run_next.py --app qa-dist --out qa-out
       - name: 요약
