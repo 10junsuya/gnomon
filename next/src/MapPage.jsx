@@ -2,6 +2,9 @@ import {coHref} from './find';
 import {useState} from 'react';
 import data from './aimap.json';
 import {AiGrid} from './AiDeals';
+import MapView from './MapView';
+import MAPS from './mapindex.json';
+import LIST from './coindex.json';
 
 const Q = new URLSearchParams(location.search);
 const FORM = {dc: 'stack', cloud: 'stack', semi: 'pipe', ev: 'pipe', bio: 'pipe', robot: 'pipe', power: 'lanes', quantum: 'lanes', space: 'orbit'};
@@ -14,8 +17,40 @@ const HOW = {
 };
 const KINDS = ['공급', '투자', '클라우드', '협력', '전력', '건설'];
 
+const OLD = {cloud: 'software', ev: 'car'}, BACK = {software: 'cloud', car: 'ev'}, NM = new Map(LIST.map(c => [c[0], c[1]]));
+/* 첫 화면: 산업 열여덟 장. 회사 이름으로도 찾는다 */
+function MapHome() {
+  const [q, setQ] = useState(''), s = q.trim().toLowerCase();
+  const hit = s ? Object.entries(MAPS.maps).flatMap(([k, m]) => m.co.filter(c => (NM.get(c[0]) || '').toLowerCase().includes(s) || c[0].toLowerCase() === s || (s.length > 1 && (c[1] + ' ' + c[2]).toLowerCase().includes(s))).map(c => [k, m.n, ...c])).sort((a, b) => !(NM.get(a[2]) || '').toLowerCase().includes(s) - !(NM.get(b[2]) || '').toLowerCase().includes(s) || (NM.get(a[2]) || '').localeCompare(NM.get(b[2]) || '', 'ko')).slice(0, 14) : [];
+  return (
+    <main className="page mhome">
+      <header className="mhd">
+        <h1>산업 지도</h1>
+        <p className="lead">산업이 어떻게 돌아가고, 회사마다 어느 자리에서 무엇을 하는지 봐요.</p>
+        <label className="find">회사가 어느 산업에 있는지 찾기<input className="field big" type="text" value={q} placeholder="삼성전기, 트랜스다임, 변압기" autoComplete="off" onChange={e => setQ(e.target.value)} /></label>
+        {s && (hit.length ? <ul className="mhit">{hit.map(([k, n, t, a, d]) => <li key={k + t}><a href={`?s=map&i=${k}&t=${encodeURIComponent(t)}`}><b>{NM.get(t)}</b><span>{n}{a && `, ${a}`}</span><i>{d}</i></a></li>)}</ul> : <p className="empty">'{q}'에 맞는 회사가 산업 지도에 없어요.</p>)}
+      </header>
+      {MAPS.groups.map(([g, L]) => (
+        <section className="mgrp" key={g} aria-label={g}>
+          <h2>{g}</h2>
+          <ul>{L.map(([k, n]) => { const m = MAPS.maps[k]; return (
+            <li key={k}><a href={`?s=map&i=${k}`}><h3>{n}</h3><p>{m.h}</p><span>회사 {m.co.length}곳</span></a></li>); })}
+            {g === '기술' && <li><a href="?s=map&i=quantum"><h3>양자컴퓨터</h3><p>큐비트를 만드는 방식이 회사마다 달라요</p><span>회사 {Object.keys(data.quantum.co).length}곳</span></a></li>}
+          </ul>
+        </section>))}
+    </main>
+  );
+}
+
 export default function MapPage() {
-  const [ind, setInd] = useState(Q.get('i') || 'ai');
+  const i = Q.get('i') || '', k = OLD[i] || i, m = MAPS.maps[k];
+  if (!i) return <MapHome />;
+  if (m && Q.get('v') !== 'deal') { const o = data[BACK[k] || k]; return <MapView k={k} name={m.n} deals={o ? o.e.length : 0} />; }
+  return <DealMap first={data[BACK[k] || k] ? BACK[k] || k : 'ai'} />;
+}
+
+function DealMap({first}) {
+  const [ind, setInd] = useState(first);
   const [sel, setSel] = useState(Q.get('c') || '');
   const M = data[ind];
   const meta = data.industries.find(x => x[0] === ind);
@@ -44,8 +79,9 @@ export default function MapPage() {
   return (
     <main className="page map">
       <header className="mhd">
-        <h1>산업 지도</h1>
-        <p className="lead">산업을 하나 고르면 그 산업의 층과 회사, 회사 사이 거래를 보여 줘요.</p>
+        <p className="mback"><a href="?s=map">산업 지도 모두 보기</a></p>
+        <h1>출처가 있는 거래</h1>
+        <p className="lead">회사 사이에서 확인한 거래를 출처와 함께 모았어요.</p>
       </header>
       <div className="tabs" role="tablist" aria-label="산업 고르기">
         {data.industries.map(([k, n]) => <button key={k} role="tab" aria-selected={k === ind} onClick={() => pick(k)}>{n}<span>{Object.keys(data[k].co).length}</span></button>)}
