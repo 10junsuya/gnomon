@@ -20,7 +20,7 @@ jobs:
           python3 - <<'P'
           import json, re, gzip, os
           import sec_filings as S
-          C = {"TSM": 1046179, "ASX": 1122411, "STM": 932787, "CCJ": 1009001, "ASML": 937966, "MDA": 1857047, "SIDU": 1879726, "CLS": 1030894}
+          C = {"ARGX": 1697862, "NBIS": 1513845, "TSAT": 1845840, "MDA": 1857047}
           for t, c in C.items():
               r = json.loads(S.get("https://data.sec.gov/submissions/CIK%010d.json" % c))["filings"]["recent"]
               rows = [dict(zip(("form", "acc", "doc", "filed"), x)) for x in zip(r["form"], r["accessionNumber"], r["primaryDocument"], r["filingDate"])]
@@ -42,7 +42,7 @@ jobs:
                       print("  건너뜀", x["acc"], str(e)[:80])
               print("  받음", len(out)); gzip.open("/tmp/out/q/%s.txt.gz" % t, "wt", encoding="utf-8").write("\n".join(out))
           P
-          cd /tmp/out && git init -q -b data-6k
+          cd /tmp/out && if git clone -q --depth 1 -b data-6k "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" old; then cp -n old/q/* q/; rm -rf old; fi; git init -q -b data-6k
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add q && git commit -q -m "외국 회사 분기 발표문"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data-6k
