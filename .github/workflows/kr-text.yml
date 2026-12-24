@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: data-writer
+  group: kr-text
   cancel-in-progress: false
 
 jobs:
