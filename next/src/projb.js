@@ -20,7 +20,7 @@ export const before = (J, of) => { const x = (J?.past || []).find(z => z.of === 
 /* 몇 %인지는 바로 위 핵심 지표에 있어서 되풀이하지 않는다 */
 const turn = ([a, b]) => { const f = `1년 전 ${won(b)}에서 ${won(a)}으로`; if (b > 0 && a > 0) { const g = a / b; return Math.abs(g - 1) < .005 ? `1년 전 ${won(b)}, 이번 ${won(a)}으로 거의 그대로예요` : g >= 3 && g < 30 && b >= 10 ? `${f} ${g.toFixed(1)}배가 됐어요` : `${f} ${g > 1 ? '늘었어요' : '줄었어요'}`; } return b <= 0 && a > 0 ? `${f} 바뀌어 흑자가 됐어요` : b > 0 && a <= 0 ? `${f} 바뀌어 적자가 됐어요` : `${f} 손실이 ${a < b ? '커졌어요' : '줄었어요'}`; };
 /* '매출이 는', '영업손실이 커진' */
-const how = (k, [a, b]) => (a < 0 && b < 0 ? `${NM[k].replace('이익', '손실')}이 ${a < b ? '커진' : '줄어든'}` : `${NM[k]}이 ${a >= b ? '는' : '준'}`);
+const how = (k, [a, b]) => (a < 0 && b < 0 ? `${NM[k].replace('이익', '손실')}이 ${a < b ? '커진' : '줄어든'}` : `${NM[k]}이 ${a >= b ? '늘어난' : '줄어든'}`);
 /* 화면 위 표(D)와 기준이 다른가: 표는 별도, 장부는 연결인 회사가 몇 곳 있다 */
 export const apart = (J, r) => ['rev', 'op', 'ni'].some(k => J.head[k] && r?.[k] != null && Math.abs(J.head[k][0] - r[k]) > Math.max(5, Math.abs(r[k]) * .01));
 /* 개요의 '이번 분기에 달라진 것'. [{h: 묶음, a: [{id, s, big, dim}]}] */
@@ -55,8 +55,8 @@ export function jbAsks(J, list) {
     const Z = seg.it.filter(([n]) => !/기타|조정|제거|합 ?계|공통|국가|나라/.test(n)), tot = seg.it.reduce((s, r) => s + Math.abs(r[1] - r[2]), 0), z = Z.sort((a, b) => a[1] - a[2] - (b[1] - b[2]))[0], u = Z.at(-1), per = seg.per === '누적' ? '1~9월에' : '3분기에';
     if (z && z[1] - z[2] < -.2 * tot && z[2] - z[1] > Math.max(10, .1 * Math.abs(z[2]))) add('seg', '이익', BIZ, 2.1, `${/부문$|사업$/.test(z[0]) ? z[0] : `${z[0]} 부문`} 영업이익이 ${per} ${won(z[2])}에서 ${won(z[1])}으로 줄었습니다. ${u && u !== z && u[1] - u[2] > Math.max(10, .1 * Math.abs(u[2])) ? `같은 때 ${eun(u[0])} ${won(u[2])}에서 ${won(u[1])}으로 늘었습니다. ` : ''}${z[1] < 0 ? '언제 흑자로 돌아섭니까?' : seg.per === '누적' && J.head.op?.[0] > J.head.op?.[1] ? '회사 전체로는 3분기에 늘었습니다. 이 부문도 3분기 석 달만 보면 돌아섰습니까?' : '무엇이 줄었고, 언제 멈춥니까?'}`, [[`${z[0]} 영업이익`, won(z[1]), won(z[2])]], seg); }
   const m = J.tie.find(x => x.of === 'op' && x.k === 'clash' && /재료에 든 돈이 매출보다 빨리/.test(x.say)); if (m && !has(/^buy$/)) add('mat', '재료', BIZ, 1.9, `${m.say.split('. ')[0].replace(/어요\.?$/, '습니다')}. 재료값이 오른 것입니까, 많이 쓴 것입니까? 판매가격에는 얼마나 옮겼습니까?`, [], m);
-  const one = J.why.filter(x => x.kind === 'acct' && x.t !== '환율' && !/−|이번에는 거의 없/.test(x.pro[0]) && x.cur > x.prev).map(x => [x, WHATIF.find(([r]) => r.test(x.t))]).find(([x, y]) => y && Math.abs(x.amt) >= 20 && !list.some(z => z.q.includes(x.t.slice(0, 8)))); if (one) { const [x, y] = one; add('one', '순이익', CFO, 1.8, `${eun(x.t)} ${x.pro[0].split('. ')[0].replace('바뀌었어요', '바뀌었습니다')}. ${y[1]}`, [], x); }
-  const got = because(J, 'inv'); if (got && !has(/^v:invq/)) { const x = lineOf(J, got.id); add('acq', '재고와 외상', CFO, 2, `재고 가운데 ${eun(x.t.replace(/재고자산$/, '것').replace(/에서 넘겨받은 것/, '에서 산 날 넘겨받은 것'))} ${won(x.amt)}입니다. 이것을 빼고도 재고가 는 곳은 어디입니까?`, [['넘겨받은 재고', won(x.amt), '']], x); }
+  const one = J.why.filter(x => x.kind === 'acct' && x.t !== '환율' && !/−|이번에는 거의 없/.test(x.pro[0]) && x.cur > x.prev).map(x => [x, WHATIF.find(([r]) => r.test(x.t))]).find(([x, y]) => y && Math.abs(x.amt) >= 20 && !list.some(z => z.q.includes(x.t.slice(0, 8)))); if (one) { const [x, y] = one; add('one', '순이익', CFO, 1.8, `${eun(x.t)} ${x.pro[0].split('. ')[0].replace(/^0억 원에서 (.+?)으?로 바뀌었어요/, '1년 전에는 거의 없었는데 이번에는 $1입니다').replace('바뀌었어요', '바뀌었습니다')}. ${y[1]}`, [], x); }
+  const got = because(J, 'inv'); if (got && !has(/^v:invq/)) { const x = lineOf(J, got.id); add('acq', '재고와 외상', CFO, 2, `재고 가운데 ${eun(x.t.replace(/재고자산$/, '것').replace(/에서 넘겨받은 것/, '에서 산 날 넘겨받은 것'))} ${won(x.amt)}입니다. 이것을 빼고도 재고가 늘어난 곳은 어디입니까?`, [['넘겨받은 재고', won(x.amt), '']], x); }
   return out.sort((a, b) => b.w - a.w).slice(0, 4);
 }
 /* 이미 보고서에 적은 답. 인수로 넘겨받은 재고가 있으면 '안 팔려 쌓였나'라는 물음은 뺀다 */

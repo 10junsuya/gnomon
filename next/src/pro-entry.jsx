@@ -9,4 +9,6 @@ import './app.css';
 import {createRoot} from 'react-dom/client';
 import ProCo from './ProCo';
 import ProInd from './ProInd';
-createRoot(document.getElementById('root')).render(<div className="app">{new URLSearchParams(location.search).get('p') === 'ind' ? <ProInd /> : <ProCo />}</div>);
+import ProIndShip from './ProIndShip';
+const q = new URLSearchParams(location.search);   // i=ship 은 조선 시안. 고르는 자리에는 아직 없다
+createRoot(document.getElementById('root')).render(<div className="app">{q.get('p') !== 'ind' ? <ProCo /> : q.get('i') === 'ship' ? <ProIndShip /> : <ProInd />}</div>);

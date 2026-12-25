@@ -83,5 +83,28 @@ export function sound(x, now) {
   if (Array.isArray(x.s)) { const s = x.s.join(' ').replace(/\s/g, ''); if ((x.q.match(TOK) || []).some(n => !s.includes(n.replace(/\s/g, '')))) return false; }
   return !now || x.ev.every(([l, v]) => { const k = KEYS[String(l).trim()]; return !k || now[k] == null || W(now[k]) === v; });
 }
-export const ready = (t, now) => { const F = globalThis.PROASKAI?.[t]; if (!F || (F.lq && F.lq !== '2026Q3')) return []; const seen = new Set(); return (F.q || []).map((x, i) => [x, i]).filter(([x]) => sound(x, now) && !seen.has(x.q) && seen.add(x.q)).map(([x, i]) => ({id: `am:${i}`, sec: x.k === GAP ? 'gap' : 'floor', g: x.k, who: WHO[x.k], q: x.q, why: x.why, ev: x.ev})); };
+/* 답할 사람: 돈 이야기는 재무, 공장과 제품과 고객은 사업 책임자. 나머지는 갈래대로 */
+const MAN = x => (/환율|파생|순이익|순손실|현금|차입|빚|부채|전환사채|유상증자|매출채권|평가손실|원가율|이익률|재고자산/.test(x.q) ? '재무 책임자' : /가동|공장|임상|고객|입점|제품|증설|출시|요금제|수주|주문|양산|개발|납품|생산/.test(x.q) ? '사업 책임자' : WHO[x.k]);
+export const ready = (t, now) => { const F = globalThis.PROASKAI?.[t]; if (!F || (F.lq && F.lq !== '2026Q3')) return []; const seen = new Set(); return (F.q || []).map((x, i) => [x, i]).filter(([x]) => sound(x, now) && !seen.has(x.q) && seen.add(x.q)).map(([x, i]) => ({id: `am:${i}`, sec: x.k === GAP ? 'gap' : 'floor', g: x.k, who: MAN(x), q: x.q, why: x.why, ev: x.ev, ...(x.txt ? {txt: x.txt, docs: [['분기보고서 (2026.09)', x.txt.n]], src: []} : {})})); };
+/* 질문이 무엇을 묻나: 이익, 순이익, 재고, 외상, 현금, 투자, 빚, 가동률, 부문 하나. AI 질문이 물은 것은 규칙이 다시 묻지 않게 견준다 */
+const ONE = l => {
+  l = String(l).replace(/\([^)]*\)|,.*$/g, '').trim();
+  if (/현금흐름|영업으로 들어온 현금/.test(l)) return 'cash'; if (/현금/.test(l)) return 'pile'; if (/매출채권|외상/.test(l)) return 'ar'; if (/재고|재공품|반제품|미착품|저장품|원재료$|부재료|^(제품|상품)$/.test(l)) return 'inv';
+  if (/갚을|차입|부채|빚|이자/.test(l)) return 'debt'; if (/유형자산|시설|증설|신설/.test(l)) return 'capex'; if (/가동률/.test(l)) return 'rate';
+  if (/순이익|환율|파생|지분법|평가|법인세|세금|영업 ?밖|영업외|세후|처분이익|금융손익|기타손익|기타비용|투자손익|외환/.test(l)) return 'ni';
+  if (/^(매출|영업이익|영업손실|영업이익률|영업손실률|매출원가율|판매비와 관리비|판매비와 관리비 ÷ 매출|매출 100원에)/.test(l) && !/매출 .*(고객|부문)/.test(l) || /사용액|광고선전비|급여|수수료|연구개발비/.test(l)) return 'profit';
+  const m = /^(.{2,}?)(?: 부문| 사업)?,? ?(매출 비중|매출|영업이익|영업손실|비중|평균 판매가격)/.exec(l); return m ? `s:${m[1].replace(/\s|부문|사업/g, '').slice(0, 6)}` : null;
+};
+const TPS = {loss: 'profit', rev: 'profit', buy: 'profit', sga: 'profit', profit: 'profit', ni: 'ni', inv: 'inv', ar: 'ar', cash: 'cash', pile: 'pile', fund: 'cash', capex: 'capex', invest: 'capex', debt: 'debt', rate: 'rate'};
+const names = s => (s.match(/[가-힣A-Za-z0-9]{3,}/g) || []).map(w => w.replace(/(으로|에서|에게|에는|에|의|과|와|을|를|은|는|이|가)$/, '')).filter(w => w.length > 2 && !/^\d+$|^\d+(년|월|일|억|조)|공급계약|공장|사업|부문|시설투자|투자|설비|제조|생산|건설|매출|영업|이익|손실|지난해|이번|분기|재고|가동률|현금|얼마|있습니|입니|했습니|늘었|줄었|높아|낮아|고객|올해|계약|언제|무엇|까닭/.test(w));
+const SAY = [[/재고(?!를 줄인)/, 'inv'], [/매출채권/, 'ar'], [/현금흐름/, 'cash'], [/가동률/, 'rate'], [/순이익|순손실/, 'ni'], [/환율/, 'ni'], [/갚을 빚|부채비율/, 'debt'], [/영업이익률|매출원가율|판매비와 관리비/, 'profit']];
+const first = q => q.replace(/[^.?]*\?/g, '');   // 사실을 말한 문장만. 묻는 말에 든 낱말은 주제가 아니다
+export function about(x, rule) { const T = new Set((x.ev || []).map(e => ONE(e[0])).filter(Boolean)); if (rule) { (x.tp || []).forEach(z => TPS[z] && T.add(TPS[z])); } else SAY.forEach(([r, k]) => r.test(first(x.q)) && T.add(k)); return T; }
+/* AI 질문이 있는 회사: 규칙 질문은 '보고서에서 어긋난 곳'을 앞에 두고, AI 가 이미 물은 일·부문·계약이면 뺀다. 발표장 질문은 계약, 투자, 빚처럼 AI 가 놓친 것만 둘까지 */
+const PLUS = /^((cut|end|new|inv|debt|liqr|run|lossrun)$|v:(inv(?!q)|lta|cust|bank)|j:)/, num = q => new Set(q.match(/\d[\d,.]*(?=조|억|%|일)/g) || []);
+export function apart(rules, ai) {
+  if (!ai.length) return rules; const A = ai.map(x => ({t: about(x), n: num(x.q + ' ' + x.ev.map(e => e.slice(1).join(' ')).join(' ')), w: new Set(names(x.q + ' ' + x.ev.map(e => e[0]).join(' ')))})), all = new Set(A.flatMap(x => [...x.t]));
+  const hit = r => { const T = [...about(r, true)], n = [...num(r.q)], w = names((r.ev || []).map(e => e[0]).join(' ')); if (T.some(k => all.has(k))) return true; return A.some(a => n.filter(z => a.n.has(z)).length >= Math.min(2, n.length || 9) || w.some(z => a.w.has(z))); };
+  const L = rules.filter(r => !hit(r)); return [...L.filter(x => x.sec !== 'gap' && PLUS.test(x.id)).slice(0, 2), ...L.filter(x => x.sec === 'gap').slice(0, 5)];
+}
 export {whyNot, mend};

@@ -43,8 +43,8 @@ def unit(f, j):
         if m: return m[1].strip()
     return ''
 def line(f, j, text=None, h=None):
-    k = (f, j, text)
-    if k not in LX: LX[k] = len(L); L.append([T[f][0], unit(f, j) if h is None else '', head(f, j) if h is None else h, re.sub(r'\s*\|\s*', ' | ', text or T[f][1][j]).strip(' |')])
+    k = (f, j, text, h)
+    if k not in LX: LX[k] = len(L); L.append([T[f][0], unit(f, j) if h != '' else '', head(f, j) if h is None else h, re.sub(r'\s*\|\s*', ' | ', text or T[f][1][j]).strip(' |')])
     return LX[k]
 def tail(s, n, j=''):
     c = [x.strip() for x in s.split('|')]; assert len(c) >= n and all(isn(x) or x == '' for x in c[-n:]), (j, n, s[:160]); return [num(x) for x in c[-n:]]
@@ -136,13 +136,13 @@ def banks():
     for p, i in (('b', 1), ('c', 2), ('d', 5)): put(m, 'cet', p, num(c[i]), line('086790y', j))
     m = bank('wr', '우리은행', 'si', '316140', '이자율·건전성은 은행 별도'); avg(m, 'wr')
     for f, cols in YQ('316140'):
-        S = [r'건전성 지표|건전성에 관한|^라\. 건전성', r'^【 ?우리은행 ?】', r'^총 여 신 \|']; amt(m, f, 'tl', S, r'^총여신\|', cols); amt(m, f, 'npl', S, r'고정이하여신비율', cols, raw=True); amt(m, f, 'nplC', [*S, r'고정이하여신비율'], r'^\|?기업\|', cols, off=1, raw=True); amt(m, f, 'nplH', [*S, r'고정이하여신비율'], r'^\|?가계\|', cols, off=1, raw=True); amt(m, f, 'cov', S, r'^대손충당금적립률', cols, raw=True)
+        S = [r'건전성 지표|건전성에 관한|^라\. 건전성', r'^【 ?우리은행 ?】', r'^총 여 신 \|']; amt(m, f, 'tl', S, r'^총여신\|', cols); amt(m, f, 'tlC', S, r'^기업\|', cols); amt(m, f, 'tlH', S, r'^가계\|', cols); amt(m, f, 'npl', S, r'고정이하여신비율', cols, raw=True); amt(m, f, 'nplC', [*S, r'고정이하여신비율'], r'^\|?기업\|', cols, off=1, raw=True); amt(m, f, 'nplH', [*S, r'고정이하여신비율'], r'^\|?가계\|', cols, off=1, raw=True); amt(m, f, 'cov', S, r'^대손충당금적립률', cols, raw=True)
         C = [r'자본적정성 현황', r'^【 ?우리은행 ?】']; amt(m, f, 'rwa', C, r'^위험가중자산', cols); amt(m, f, 'bis', C, r'^BIS자기자본비율\(A/B', cols, raw=True)
     j = find('316140y', [r'^구 분 \| 2025년\(제192기\)', r'^지표 \| 증감'], r'^연체율\|'); v = tail(T['316140y'][1][j], 5)
     for p, i in (('b', 0), ('c', 2), ('d', 4)): put(m, 'dq', p, v[i], line('316140y', j))
     m = bank('im', 'iM뱅크', 'si', '139130', '2026년 분기보고서를 아직 열지 못해 2025년까지'); f = '139130y'; S = [r'자산 건전성 현황']
     amt(m, f, 'nim', [r'주요경영지표 \| ROA'], r'^순이자마진\(은행\)', ['b', 'c', '_', 'd'], raw=True); m['nim'].pop('_')
-    amt(m, f, 'tl', S, r'^합계\|', Y3); amt(m, f, 'npl', [*S, r'^고정이하여신고정이하여신비율', r'^신용카드'], r'^합계\|', Y3, off=1, raw=True); amt(m, f, 'nplC', S, r'^고정이하여신고정이하여신비율\|기업', Y3, off=1, raw=True); amt(m, f, 'nplH', [*S, r'^고정이하여신고정이하여신비율'], r'^\|?가계\|', Y3, off=1, raw=True)
+    amt(m, f, 'tl', S, r'^합계\|', Y3); amt(m, f, 'tlC', S, r'^총여신\|기업', Y3); amt(m, f, 'tlH', S, r'^가계\|', Y3); amt(m, f, 'npl', [*S, r'^고정이하여신고정이하여신비율', r'^신용카드'], r'^합계\|', Y3, off=1, raw=True); amt(m, f, 'nplC', S, r'^고정이하여신고정이하여신비율\|기업', Y3, off=1, raw=True); amt(m, f, 'nplH', [*S, r'^고정이하여신고정이하여신비율'], r'^\|?가계\|', Y3, off=1, raw=True)
     for x, r in (('cov', r'^대손충당금적립률'), ('dq', r'^연체율\|총대출'), ('dqC', r'^기업대출기준'), ('dqH', r'^가계대출기준')): amt(m, f, x, S, r, Y3, raw=True)
     C = [r'주요 자회사 지표', r'BIS기준']; amt(m, f, 'rwa', C, r'^위험가중자산', Y3); amt(m, f, 'cet', C, r'^보통주자본비율', Y3, raw=True); amt(m, f, 'bis', C, r'^자기자본비율', Y3, raw=True); amt(m, f, 'lcr', C, r'^유동성커버리지비율', Y3, raw=True)
     m = bank('bs', '부산은행', 'ji', '138930', '이자율·건전성은 은행 별도'); avg(m, 'bs'); A0 = [r'^2\. 주요 자회사 재무지표|주요 자회사 재무지표', r'가\. 부산은행']
@@ -193,7 +193,7 @@ def banks():
         for x, r in (('eC', r'^기업자금대출'), ('eH', r'^가계자금대출'), ('eP', r'^공공'), ('eT', r'^합계')): amt(m, f, x, O, r, cols, 2, 0)
     m = bank('ky', '케이뱅크', 'in', '279570', '2026년 분기보고서를 아직 열지 못해 2025년까지'); avg(m, 'ky'); f = '279570y'
     for x, r in (('nim', r'^명목순이자마진'), ('sprd', r'^원화예대금리차')): amt(m, f, x, [r'^\(2\) 수익성지표'], r, Y3, raw=True)
-    S = [r'자산건전성 현황']; N = [*S, r'^고정이하여신고정이하여신비율']; amt(m, f, 'tl', S, r'^총여신주2\)\|합계', Y3); amt(m, f, 'eC', S, r'^\|?기업\|', Y3); amt(m, f, 'eH', S, r'^\|?가계\|', Y3); amt(m, f, 'eT', S, r'^총여신주2\)\|합계', Y3); amt(m, f, 'npl', S, r'^고정이하여신고정이하여신비율', Y3, off=1, raw=True); amt(m, f, 'nplC', N, r'^\|?기업\|', Y3, off=1, raw=True); amt(m, f, 'nplH', N, r'^\|?가계\|', Y3, off=1, raw=True)
+    S = [r'자산건전성 현황']; N = [*S, r'^고정이하여신고정이하여신비율']; amt(m, f, 'tl', S, r'^총여신주2\)\|합계', Y3); amt(m, f, 'tlC', S, r'^기업\|', Y3); amt(m, f, 'tlH', S, r'^가계\|', Y3); amt(m, f, 'npl', S, r'^고정이하여신고정이하여신비율', Y3, off=1, raw=True); amt(m, f, 'nplC', N, r'^\|?기업\|', Y3, off=1, raw=True); amt(m, f, 'nplH', N, r'^\|?가계\|', Y3, off=1, raw=True)
     D = [*S, r'^연체율']
     for x, a, r in (('cov', S, r'^대손충당금적립률'), ('dq', S, r'^연체율주3\)\|합계'), ('dqC', D, r'^\|?기업\|'), ('dqH', D, r'^\|?가계\|'), ('cet', [r'자본적정성\(BIS비율\)'], r'^보통주자본비율\(Aa1'), ('bis', [r'자본적정성\(BIS비율\)'], r'^총자본비율'), ('lcr', [r'^\(2\) 유동성 비율'], r'^유동성커버리지비율')): amt(m, f, x, a, r, Y3, raw=True)
     amt(m, f, 'rwa', [r'자본적정성\(BIS비율\)'], r'^위험가중자산\(B', Y3)
@@ -316,7 +316,13 @@ def rets():
             if t == '024110' and f.endswith('q'): continue   # 3분기보고서에는 주요배당지표 표가 없다
             for k, r, raw, mu in (('dv', r'^현금배당금총액', 0, .01), ('po', r'^\(연결\)현금배당성향', 1, 1), ('dps', r'^주당현금배당금\(원\)\|보통주', 1, 1), ('ni', r'^\(연결\)당기순이익', 0, .01)): amt(m, f, k, [r'주당액면가액'], r, cols, raw=bool(raw), mul=mu)
         E = json.loads(re.search(r'=(\{.*\});?\s*$', open(f'public/evx/{t}.js').read(), re.S)[1]); m['ev'] = [[x['d'], x['no'], x['ty'], round(x['amt'] / 1e8, 1) if x.get('amt') else None, x['t'], x.get('end', '')] for x in E['i'] if x['ty'] in ('buy', 'burn', 'plan') and not x.get('sub') and not x.get('old') and x['d'] >= '20230101']; m['evd'] = E['d']
-    P = {'105560': r'1차 주주환원 결정', '055550': r'향후 배당 수준의 방향성 2026년 주주환원율', '086790': r'주주환원 이후에도 보통주자본비율을', '138930': r'주주환원율 50% 이상', '175330': r'총주주환원율 50% 수준을 목표로'}
+    # 회사가 적은 주주환원 계획 한 대목을 그대로
+    P = {'105560': ('q', r'1차 주주환원 결정 : .*?재원으로 활용'), '055550': ('q', r'2026년 주주환원율 50% 이상 수준을 목표로.*?결정할 예정'), '086790': ('q', r'연간 주주환원율은 ROE와.*?목표로 합니다\.'), '138930': ('q', r'자기자본이익률\(ROE\) 10\.5% 이상 시현을.*?주주환원율 50% 이상'), '175330': ('q', r'당사는 지속가능한 범위 내에서.*?검토하고 있습니다\.'), '323410': ('q', r'① BIS비율이 직전연도.*?\(FY2024~2026\)'), '024110': ('y', r'당행은 안정적인 수익 창출을.*?정하고 있습니다\.')}
+    for t, (f, r) in P.items():
+        for x in T[t + f][1]:
+            z = re.search(r, x)
+            if z: RET[t]['pol'] = [re.sub(r'(?<=\S)- ', ' - ', z[0]), T[t + f][0]]; break
+        else: raise SystemExit(f'계획을 못 찾음 {t}')
 def main():
     load(); banks(); grp(); series(); segs(); rets()
     A = json.loads(re.search(r'=\s*(\{.*\});?\s*$', open('public/prokr.js').read(), re.S)[1]) if False else None

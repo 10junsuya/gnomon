@@ -64,6 +64,7 @@ def pick(u, s):   # "천개, 백만원" 가운데 이 값의 단위
     return P[0] if len(P) == 1 else ', '.join(P)
 SITEH = re.compile(r'^(?:사업소|사업장|공 ?장|소 ?재 ?지|생산 ?지|지 ?역|장 ?소|생산 ?공장|생산 ?거점)(?: ?명)?$')
 PLACE = re.compile(r'공장|본사|본점|사업장|사업소|국 ?내|해 ?외|법인|지점|지사|빌딩|본부|센타|공단|공사$|GmbH|Sp\.|연구소|센터|단지|캠퍼스|㈜|\(주\)|Ltd|Inc|LLC|Co\.|소재|[가-힣]{2,}(?:시|군|도|구|읍|면|동)$|서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충북|충남|충청|전북|전남|전라|경북|경남|경상|제주|수원|성남|용인|안산|안양|안성|평택|화성|시흥|군포|부천|파주|김포|이천|여주|오산|의왕|양주|포천|구미|김천|포항|경주|경산|영천|칠곡|왜관|상주|안동|창원|마산|진해|김해|양산|함안|창녕|사천|진주|거제|통영|밀양|천안|아산|당진|서산|예산|공주|논산|보령|홍성|청주|충주|진천|음성|제천|증평|오창|오송|옥천|영동|괴산|전주|군산|익산|완주|김제|정읍|남원|고창|여수|순천|광양|목포|영암|나주|장성|담양|함평|화순|원주|춘천|강릉|동해|횡성|남양|시화|풍세|광혜원|청양|부여|태안|금산|영월|단양|삼척|고성|하동|산청|거창|합천|의령|고령|성주|의성|영주|문경|예천|무안|해남|완도|고흥|보성|곡성|부안|연천|가평|양평|철원|홍천|속초|정선|평창|태백|보은|서천|반월|남동|송도|판교|기흥|동탄|향남|온산|온양|중국|미국|베트남|인도|태국|일본|멕시코|브라질|폴란드|헝가리|체코|슬로바키아|튀르키예|터키|러시아|독일|영국|프랑스|이태리|이탈리아|스페인|말레이시아|필리핀|싱가포르|대만|캄보디아|미얀마|방글라데시|스리랑카|우즈벡|칠레|캐나다|호주|상해|상하이|북경|베이징|천진|톈진|청도|칭다오|연태|옌타이|위해|웨이하이|소주|쑤저우|남경|난징|무석|우시|심양|대련|광저우|동관|둥관|혜주|하노이|호치민|하이퐁|박닌|첸나이|텍사스|조지아|앨라배마|오하이오|테네시|미시간|사우디|남아공|남아프리카|이집트|카자흐|파키스탄|네덜란드|벨기에|오스트리아|스위스|스웨덴|노르웨이|포르투갈|아일랜드|덴마크|홍콩|몽골|라오스|뉴질랜드|아르헨티나|콜롬비아|페루|다낭|하이즈엉|빈즈엉|동나이|박장|빈증')
+UCELL = re.compile(r'(?:천|백만|십만|만|억|k|K|M)? ?(?:개|대|톤|EA|PCS|Pcs|TON|KG|M/T|MT|㎡|m2|㎥|m3|KL|㎘|ℓ|[MkK]Wh|MWH|Gcal|배럴|매|장|척|box|켤레|족|km|YD|원|CBM|대수|roll|set|m)(?: ?/ ?(?:월|일|년))?|%', re.I)
 def table(R, pre, unit, last=None):
     h, k = heads(R)
     if not h or len(h) < 2 or k >= len(R) or BAD.search(' '.join(h)): return []
@@ -79,7 +80,7 @@ def table(R, pre, unit, last=None):
     P = title(pre, last)
     if P == 'x' and not any(met(c) for r in [h] + R[:4] for c in r): return []
     P = None if P == 'x' else P; pm = (None, 0)
-    out, prev, tot = [], [''] * left, []; lead = []; site = left - 1 if left > 1 and SITEH.match(h[left - 1]) else None; seen = {n_(r[site]) for r in R[k:] if site is not None and len(r) == W}
+    out, prev, tot = [], [''] * left, []; lead = []; lname = ([], False); site = left - 1 if left > 1 and SITEH.match(h[left - 1]) else None; seen = {n_(r[site]) for r in R[k:] if site is not None and len(r) == W}
     for x, r in enumerate(R[k:]):
         r = [n_(c) for c in r]
         if len(r) > W and nv + tail < len(r) <= W + 3 and all(val(c) is not None or EMP(c) for c in r[len(r) - nv - tail:len(r) - tail]) and not any(val(c) is not None for c in r[:len(r) - nv - tail]):   # 머리보다 이름 칸이 많은 줄 (기타 | 제약 | 일반제 | 정제 | T)
@@ -101,16 +102,30 @@ def table(R, pre, unit, last=None):
         if any(val(c) is not None for c in lab) and not any(re.search(r'\D', c) for c in lab): continue
         isum = any(SUM.search(c.replace(' ', '')) or re.search(r'\S{2} 계$', c) for c in lab); full = prev[:left - nl] + lab
         if site is not None and (nl == 1 < left or 1 < nl < left and re.search(r'부문$|사업$|사업부$|부$', lab[0].replace(' ', ''))) and prev[site] and lab[-1] not in seen and PLACE.search(prev[site].replace(' ', '')) and not PLACE.search(lab[-1].replace(' ', '')) and lab[-1][:3] != prev[site][:3] and not met(lab[-1]) and not isum: full = prev[:left - nl - 1] + lab + [prev[site]]   # 공장 칸이 위와 합쳐진 줄: 적힌 것은 공장이 아니라 품목
+        pi = next((i for i, c in enumerate(h[:left]) if re.fullmatch(r'(?:주요 ?)?(?:품 ?목|제 ?품)(?: ?명)?', c)), None)
+        if nl == 1 < left and pi is not None and re.fullmatch(r'\(?단 ?위\)?', h[left - 1]) and prev[left - 1] and UCELL.fullmatch(prev[left - 1]) and not UCELL.fullmatch(lab[0]) and re.search(r'[가-힣A-Za-z]{2}', lab[0]) and not isum and not met(lab[0]): full = prev[:pi] + lab + prev[pi + 1:]   # 공장과 단위 칸이 위와 합쳐진 줄: 적힌 것은 품목
         full = [prev[j] if j < len(prev) and re.fullmatch(r'[″"〃〞”]+|상동', c) else c for j, c in enumerate(full)]
         if not isum: prev = full
         elif not any(c for c in lab if c): continue
         if any(FACT.search(c) or re.fullmatch(r'\(?(?:명|인|인원|시간|일|일수|HR|Hr|hr|라인)\)?', c) for c in lab): continue
         name = [c for c in dict.fromkeys(full if not isum else lab) if c and not EMP(c) and not met(c) and val(c) is None and not SUM.search(c.replace(' ', '')) and not re.search(r'\S{2} 계$', c) and not re.fullmatch(r'수 ?량|금 ?액|(?:수량|금액)?\(.*\)', c)]
         name = [c for c in lead if c and c not in name] + name if lead and not isum else name
+        uc = ''; hu = next((i for i, c in enumerate(h[:left]) if re.fullmatch(r'\(?단 ?위\)?', c)), None)   # 단위 칸이나 이름 뒤에 적힌 단위는 이름이 아니라 단위
+        if name and (UCELL.fullmatch(name[-1]) or hu is not None and hu < len(full) and not isum and name[-1] == full[hu] and not re.search(r'[가-힣]{3}', name[-1])): uc = name[-1]; name = name[:-1]
+        if uc and not name and not isum and not (mt and met(r[0])): name, uc = [uc], ''   # 'BOX' 라는 품목
+        if uc and '/' not in uc and re.fullmatch(r'[^,]*/ ?(?:일|월|시간)', unit): uc += '/' + unit.split('/')[-1].strip()   # 표 단위가 하루치면 하루치
+        if uc and re.search(r'수량 ?[-:] ?천$', unit): uc = '천' + uc
+        for i, c in enumerate(name):
+            q = re.search(r'\s*\( ?단 ?위 ?[:;] ?([^()]{1,12})\)', c)
+            if q: uc = uc or q[1].strip(); name[i] = (c[:q.start()] + c[q.end():]).strip()
+        if name or isum: lname = (name, isum)
+        elif uc and mt and met(r[0]): name, isum = list(lname[0]), lname[1]   # 능력 줄 아래의 '생산실적 | 개 | …'
         cells = [(h[i], v) for i, v in zip(cols, vals)] if cols else list(zip(per, vals)); G = collections.defaultdict(list)
         clear = not any(met(c) and re.search(r'\d|[×*]', c) for c in r[:left + 1])
         one = len({met(re.sub(YR, '', hh)) for hh, _ in cells} - {None}) < 2   # 머리가 능력과 실적을 가르지 않으면 줄에 적힌 이름이 먼저
         for hh, v in cells:
+            if met(re.sub(YR, '', hh)) == 'cap' and re.search(r'^월 ?(?:간|평균|최대)? ?(?:생산|Capa|능력)|/ ?month', hh, re.I) and val(v):   # 한 달치 능력: 그 줄에 열두 배가 적혀 있으면 그것이 한 해 능력
+                v = next((q for q in r if val(q) and abs(val(q) / val(v) / 12 - 1) < .001), '-')
             if re.search(r'^일 ?생산|^월 ?생산|\(일\)|\(월\)|일 ?최대|/ ?(?:일|월|day)\b', hh): continue   # 하루나 한 달치 능력
             m = (mt if mt and one and clear else None) or met(re.sub(YR, '', hh)) or mt or P
             if m in ('cap', 'out') and re.search(r'(?:시간|일|%)$', v.strip()): continue
@@ -127,9 +142,13 @@ def table(R, pre, unit, last=None):
             if m == 'rate' and a[0][2] and '%' not in a[0][3]:   # 능력 | 실적 | 비율 줄에서 실적을 비율로 읽은 것
                 N = [q for q in (val(c) for c in r) if q]; v = a[0][2]; g = N.index(v) if v in N else 0; t = next((q for u in N[:g] for q in N[g + 1:] if u > 10 and q > 5 and abs(q - v / u * 100) < .06), None)   # 차례도 맞아야
                 if t: a = [(a[0][0], a[0][1], t, '')]
+            if m == 'cap' and len(a) == 1 and a[0][2] and not YR.search(a[0][1]):   # 하루 | 한 달 | 한 해 능력이 나란한 표에서 한 달치를 읽은 것
+                q = next((q for q in map(val, r[left + 1:]) if q and abs(q / a[0][2] / 12 - 1) < .001), None)
+                if q: a = [(a[0][0], a[0][1], q, '')]
+            if m in ('cap', 'out') and any(re.search(r'(?:설비|장비|기계|보유) ?(?:대 ?)?수$|가동 ?시간$|작업 ?기간', re.sub(r'\(.*?\)', '', c).strip()) for c in name): continue   # 설비 대수와 시간은 만드는 양이 아님
             w = [v for _, _, v, _ in a if v]
             if len(w) > 1 and m != 'rate' and any(600 < max(p, q) / min(p, q) < 1500 for p, q in zip(w, w[1:])): continue   # 자릿수를 잘못 적은 줄
-            out.append({'t': name, 'm': m, 's': s, 'v': [v for _, _, v, _ in a][:4], 'y': [n_(re.sub(r'(?:수 ?량|금 ?액)$', '', hh)) for _, hh, _, _ in a][:4], 'u': '%' if m == 'rate' else pick(uu, s or ('수량' if any('금액' in c.replace(' ', '') for c in h) else '')), 'l': k + x, 'sum': isum})
+            out.append({'t': name, 'm': m, 's': s, 'v': [v for _, _, v, _ in a][:4], 'y': [n_(re.sub(r'(?:수 ?량|금 ?액)$', '', hh)) for _, hh, _, _ in a][:4], 'u': '%' if m == 'rate' else uc if uc and uc != '%' and not s else pick(uu, s or ('수량' if any('금액' in c.replace(' ', '') for c in h) else '')), 'l': k + x, 'sum': isum})
     for z in out:   # 돈 단위가 둘인 표: 그 나라 공장은 그 나라 돈, 나머지는 원
         if '#' in z['u']:
             a, b = z['u'].split('#'); t = ' '.join(z['t']); b = b.split('|')

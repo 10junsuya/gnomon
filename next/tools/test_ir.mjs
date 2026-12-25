@@ -39,7 +39,7 @@ const R = [
   [`^1년 전에는 (깎은|더한) 돈이 ${A}이었습니다\\.$`, (x, w, a) => !!x.bl && is(a, Math.abs(x.bl[2])) && (w === '깎은') === x.bl[2] < 0],
   [`^최근 1년 영업이익은 ${A}인데 영업으로 (오히려 현금|들어온 현금은) ${A}(?:[이가] 나갔습니다|입니다)\\.$`, (x, a, w, b) => is(a, x.S('op')) && is(b, w.startsWith('오') ? -x.S('cfo') : x.S('cfo')) && (w.startsWith('오') === x.S('cfo') < 0)],
   [`^1년 사이 (재고|매출채권)[가이] ${A} 늘었습니다\\.$`, (x, k, a) => is(a, k === '재고' ? x.q.inv - x.y.inv : x.q.ar - x.y.ar)],
-  ['^재고와 매출채권이 는 것보다 더 모자랍니다\\.$', x => { const d = k => (x.q[k] > 0 && x.y[k] > 0 ? Math.max(0, x.q[k] - x.y[k]) : 0), u = d('inv'), v = d('ar'); return Math.max(u, v) <= (x.S('op') - x.S('cfo')) * .3; }],
+  ['^재고와 매출채권이 늘어난 것보다 더 모자랍니다\\.$', x => { const d = k => (x.q[k] > 0 && x.y[k] > 0 ? Math.max(0, x.q[k] - x.y[k]) : 0), u = d('inv'), v = d('ar'); return Math.max(u, v) <= (x.S('op') - x.S('cfo')) * .3; }],
   [`^재고 일수가 1년 전 ${N}일에서 ${N}일(?:으로|로) 길어졌습니다\\.$`, (x, a, b) => day(a, x.y.invd) && day(b, x.q.invd) && +b > +a],
   [`^재고는 ${A} 늘어 ${A}입니다\\.$`, (x, a, b) => is(a, x.q.inv - x.y.inv) && is(b, x.q.inv)],
   [`^재고는 ${A} 줄었지만 파는 속도가 더 많이 느려졌습니다\\.$`, (x, a) => is(a, x.y.inv - x.q.inv) && x.q.invd > x.y.invd],

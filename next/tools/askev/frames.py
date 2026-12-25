@@ -66,7 +66,7 @@ def f_cut(c):
         a,h0=m; A_=[z[2]/1e8 for z in x['hist'] if z[2]]
         e=next((p for p in c.k('prog') if p['e']==x['e'] and p['who'] and x['who'] and (p['who'] in x['who'] or x['who'] in p['who']) and any(abs(p['p']/z-1)<.02 for z in A_)),None) # 진행표는 금액까지 맞는 것만 같은 계약
         if not a or abs(x['v']/a-1)<.1 or abs(x['v']-a)<c.ry*.02: continue
-        dn=x['v']<a; W=f"{wa(cap(x['who']))} 맺은 " if x['who'] else ''; left=max(mon('20261001',x['e'])/12,.25); q=f"{W}{nm(x['s'])}{'' if re.search('계약|공사|사업|건설|용역$',x['s'][-8:]) else ' 계약'} 금액이 {mv(x['v'],a)} {'줄었' if dn else '늘었'}습니다."
+        dn=x['v']<a; W=f"{wa(cap(x['who']))} 맺은 " if x['who'] else ''; left=max(mon('20261001',x['e'])/12,.25); q=f"{W}{nm(x['s'])}{'' if re.search('계약|공사|사업|건설|용역$',nm(x['s'])[-8:]) else ' 공급계약'} 금액이 {mv(x['v'],a)} {'줄었' if dn else '늘었'}습니다."
         ev=[['계약 금액',won(x['v']),won(a)]]
         if e and e['v']>0:
             y=(x['v']-e['v'])/left; q+=f" {ym(e['asof'])}까지 {j(won(e['v']),'을','를')} 넘겼으니 {x['e'][:4]}년까지 해마다 {won(y)}쯤을 더 넘겨야 합니다."; ev.append([f"{ym(e['asof'])}까지 넘긴 것",won(e['v']),''])
@@ -113,7 +113,7 @@ def f_inv(c):
     if q and q['D'].get('inv') and q['date']>='202601' and d>0 and q['D']['inv'][0]>d*.25 and q['D']['inv'][0]>10:
         a=q['D']['inv'][0]; rs=max(parts,key=lambda e:e['res'][1]-e['res'][0]); dr=rs['res'][1]-rs['res'][0]; rest=d-a
         who=q['s']+(f" 등 {len(q['all'])}곳" if len(q['all'])>1 else ''); t=f"재고가 아홉 달 사이 {mv(T['v'],T['p'])} 늘었는데, 그 가운데 {j(won(a),'은','는')} {ym(q['date']+'01')}에 사들인 {who}에서 넘겨받은 것입니다. "
-        t+=f"{rs['s']}에서 값을 깎아 적은 돈도 {mv(-rs['res'][0],-rs['res'][1])} 늘었습니다. 사들인 회사에서 따라온 것입니까, 사들인 뒤에 새로 깎은 것입니까?" if dr>max(5,d*.05) else f"나머지 {j(won(rest),'은','는')} 원래 사업에서 는 것입니까?" if rest>d*.15 else f"넘겨받은 재고를 다 파는 데 몇 달이 걸립니까?"
+        t+=f"{rs['s']}에서 값을 깎아 적은 돈도 {mv(-rs['res'][0],-rs['res'][1])} 늘었습니다. 사들인 회사에서 따라온 것입니까, 사들인 뒤에 새로 깎은 것입니까?" if dr>max(5,d*.05) else f"나머지 {j(won(rest),'은','는')} 원래 사업에서 늘어난 것입니까?" if rest>d*.15 else f"넘겨받은 재고를 다 파는 데 몇 달이 걸립니까?"
         c.add('v:invq','gap','재고와 외상',CFO,2+d/c.ry*4,t,[['재고',won(T['v']),won(T['p'])],['넘겨받은 재고',won(a),'']]+([[f"{rs['s']} 깎아 적은 돈",won(-rs['res'][0]),won(-rs['res'][1])]] if dr>5 else []),[('사들이며 합쳐진 것','회사가 새로 쌓은 재고가 아니에요',[f'넘겨받은 재고가 {won(a)}이에요'],[]),('사들인 뒤 덜 팔린 것','값을 깎아 적는 손실이 더 나올 수 있어요',[dr>5 and '깎아 적은 돈이 늘었어요'],[])],['사들인 재고는 언제까지 팝니까?'],[T,(q['D']['inv'][1],q['D']['inv'][2]),rs if dr>5 else None]); return
     dr=[(e['res'][1]-e['res'][0],e) for e in parts]; w,e=max(dr,key=lambda x:x[0]); q0=-e['res'][0]/max(e['gross'][0],1); q1=-e['res'][1]/max(e['gross'][1],1)
     if w>max(10,T['v']*.02) and q0>q1+.03 and e['v']>T['v']*.1:
@@ -174,8 +174,8 @@ def f_ni(c):
 def f_fin(c):
     if not isf(c): return
     S=[e for e in c.k('seg_op') if e['p'] and not re.search('^기타',e['s'])]; S.sort(key=lambda e:-abs(e['v']-e['p']))
-    FN={'seg_fee':('수수료 이익',{'증권':'주식 거래 수수료와 투자은행 수수료 가운데 어느 쪽입니까? 거래가 식으면 얼마나 줄어듭니까?','은행':'신탁과 펀드 판매 가운데 어디서 늘었습니까?'}),'seg_nii':('이자이익',{'은행':'대출이 는 몫과 금리 차이가 벌어진 몫은 각각 얼마입니까?'}),'seg_etc':('기타영업손익',{}),'seg_prov':('못 받을 돈에 쌓은 돈',{})}
-    DEF={'seg_fee':'어떤 수수료가 움직였고 내년에도 남습니까?','seg_nii':'빌려준 돈이 는 것입니까, 금리 차이가 바뀐 것입니까?','seg_etc':'가진 채권과 주식의 값이 바뀐 몫은 얼마이고, 한 번뿐인 비용이 있습니까?','seg_prov':'어떤 대출 때문이고 더 쌓아야 합니까?'}
+    FN={'seg_fee':('수수료 이익',{'증권':'주식 거래 수수료와 투자은행 수수료 가운데 어느 쪽입니까? 거래가 식으면 얼마나 줄어듭니까?','은행':'신탁과 펀드 판매 가운데 어디서 늘었습니까?'}),'seg_nii':('이자이익',{'은행':'대출이 늘어난 몫과 금리 차이가 벌어진 몫은 각각 얼마입니까?'}),'seg_etc':('기타영업손익',{}),'seg_prov':('못 받을 돈에 쌓은 돈',{})}
+    DEF={'seg_fee':'어떤 수수료가 움직였고 내년에도 남습니까?','seg_nii':'빌려준 돈이 늘어난 것입니까, 금리 차이가 바뀐 것입니까?','seg_etc':'가진 채권과 주식의 값이 바뀐 몫은 얼마이고, 한 번뿐인 비용이 있습니까?','seg_prov':'어떤 대출 때문이고 더 쌓아야 합니까?'}
     for i,a in enumerate(S[:3]):
         d=a['v']-a['p']
         if abs(d)<max(20,abs(a['p'])*.06): continue
@@ -190,7 +190,7 @@ def f_bank(c):
     if not isf(c) or any(q['id'].startswith('v:fs') for q in c.out) or c.op is None or c.y.get('op') is None: return
     I=[e for e in c.k('is') if e.get('three')]; a=next((i for i,e in enumerate(I) if re.search('^영업이익|^영업손익',e['s'])),None)
     if a is None: return
-    B=[('순이자(손익|이익)|^이자이익$','빌려준 돈이 는 몫과 금리 차이가 바뀐 몫은 각각 얼마입니까?','빌려준 돈이 준 것입니까, 금리 차이가 좁아진 것입니까?'),('순수수료','어떤 수수료가 늘었고 내년에도 남습니까?','어떤 수수료가 줄었습니까?'),('보험(서비스)? ?(손익|결과)|보험영업','보험금이 덜 나간 덕입니까, 새 계약의 이익이 는 덕입니까?','보험금이 더 나간 것입니까, 전에 쌓은 이익이 준 것입니까?'),('^순?투자(서비스)? ?(손익|결과|이익)','가진 채권과 주식의 값이 바뀐 몫은 얼마입니까?','가진 채권과 주식의 값이 바뀐 몫은 얼마입니까?'),('당기손익.*금융상품.*(손익|이익)|트레이딩','가진 채권과 주식의 값이 바뀐 몫은 얼마입니까?','가진 채권과 주식의 값이 바뀐 몫은 얼마입니까?'),('신용손실|대손','어떤 대출 때문이고 더 쌓아야 합니까?','어떤 대출 때문이고 더 쌓아야 합니까?')]
+    B=[('순이자(손익|이익)|^이자이익$','빌려준 돈이 늘어난 몫과 금리 차이가 바뀐 몫은 각각 얼마입니까?','빌려준 돈이 줄어든 것입니까, 금리 차이가 좁아진 것입니까?'),('순수수료','어떤 수수료가 늘었고 내년에도 남습니까?','어떤 수수료가 줄었습니까?'),('보험(서비스)? ?(손익|결과)|보험영업','보험금이 덜 나간 덕입니까, 새 계약의 이익이 는 덕입니까?','보험금이 더 나간 것입니까, 전에 쌓은 이익이 줄어든 것입니까?'),('^순?투자(서비스)? ?(손익|결과|이익)','가진 채권과 주식의 값이 바뀐 몫은 얼마입니까?','가진 채권과 주식의 값이 바뀐 몫은 얼마입니까?'),('당기손익.*금융상품.*(손익|이익)|트레이딩','가진 채권과 주식의 값이 바뀐 몫은 얼마입니까?','가진 채권과 주식의 값이 바뀐 몫은 얼마입니까?'),('신용손실|대손','어떤 대출 때문이고 더 쌓아야 합니까?','어떤 대출 때문이고 더 쌓아야 합니까?')]
     R=[(abs(e['v']-e['p']),e,b) for e in I[:a] for b in B if re.search(b[0],e['s']) and re.search('순|손익$|결과|신용손실|대손',e['s']) and not re.search('반영|영업이익|일반관리|환입',e['s'])]
     if not R: return
     d,e,b=max(R,key=lambda x:x[0]); D=c.op-c.y['op']
@@ -226,7 +226,7 @@ def f_seg(c):
     D=sum(e['v']-e['p'] for e in S); S.sort(key=lambda e:-abs(e['v']-e['p'])); a=S[0]; per=a['per'].replace('3분기','3분기에').replace('1~9월','1~9월에'); r=R.get(a['s']); d=a['v']-a['p']
     if abs(d)>max(20,abs(a['p'])*.12) and abs(d)>c.ry*.002:
         ap=next((x for x in c.k('asp') if x['s'][:3] in a['s'] or a['s'][:3] in x['s'] or any('|' in l and a['s'] in l and x['s'][:4] in l for l in c.G['L'][:900])),None)
-        sh=f" 부문을 모두 더한 이익이 {'는' if D>0 else '준'} 폭의 {d/D*100:.0f}%입니다." if D*d>0 and .4<d/D<1 else ''
+        sh=f" 부문을 모두 더한 이익이 {'늘어난' if D>0 else '줄어든'} 폭의 {d/D*100:.0f}%입니다." if D*d>0 and .4<d/D<1 else ''
         t=moved(seg(a['s']),a['v'],a['p'],per+' ')+sh; ev=[[f"{a['s']} 영업이익",won(a['v']),won(a['p'])]]
         if r: ev.append([f"{a['s']} 매출",won(r['v']),won(r['p'])])
         cand=[('파는 값이나 제품 구성이 바뀐 것','값이 돌아서면 이익도 바로 돌아서요',[],[]),('판 양이나 비용이 바뀐 것','더 오래가요',[],[])]
@@ -235,14 +235,14 @@ def f_seg(c):
         elif r and r['p']>0 and r['v']>0:
             m0,m1=a['p']/r['p']*100,a['v']/r['v']*100
             if abs(r['v']/r['p']-1)<.06: t+=f" 매출은 {mv(r['v'],r['p'])} 거의 그대로인데 100원 팔아 {'남긴' if m1>0 else '잃은'} 돈이 {m0:.1f}원에서 {m1:.1f}원이 됐습니다. 파는 값입니까, 줄인 비용입니까?" if d>0 and m0>0 else f" 매출은 {mv(r['v'],r['p'])} 거의 그대로입니다. 무슨 비용이 늘었고 언제까지 이어집니까?" if d<0 else f" 매출은 거의 그대로인데 이익이 돌아왔습니다. 지난해에 한 번 든 비용이 빠진 몫은 얼마입니까?"
-            else: t+=f" 매출은 {mv(r['v'],r['p'])} 움직였습니다. "+(f"는 매출 100원에서 {(d)/(r['v']-r['p'])*100:.0f}원이 이익으로 남은 셈입니다. 다음 분기에도 이만큼 남습니까?" if d>0 and r['v']>r['p'] and d<(r['v']-r['p']) else '더 팔고도 이익이 준 까닭은 무엇입니까?' if d<0 and r['v']>r['p'] else '덜 팔리고도 이익이 는 까닭은 무엇입니까?' if d>0 and r['v']<r['p'] else '이익이 매출보다 크게 움직인 까닭은 무엇입니까?')
+            else: t+=f" 매출은 {mv(r['v'],r['p'])} 움직였습니다. "+(f"늘어난 매출 100원에서 {(d)/(r['v']-r['p'])*100:.0f}원이 이익으로 남은 셈입니다. 다음 분기에도 이만큼 남습니까?" if d>0 and r['v']>r['p'] and d<(r['v']-r['p']) else '더 팔고도 이익이 줄어든 까닭은 무엇입니까?' if d<0 and r['v']>r['p'] else '덜 팔리고도 이익이 늘어난 까닭은 무엇입니까?' if d>0 and r['v']<r['p'] else '이익이 매출보다 크게 움직인 까닭은 무엇입니까?')
         else: t+=' 가장 크게 움직인 제품과 까닭은 무엇입니까?'
         c.add('v:seg','floor','사업',BIZ,2.3,t,ev,cand,[],[a,r,ap])
     b=next((e for e in S[1:] if (e['v']-e['p'])<0 and d>0 and max(abs(e['v']),abs(e['p']))>max(30,abs(c.op or 0)*.05) and (e['s'] not in R or R[e['s']]['v']>c.rev*.03) and abs(e['v']-e['p'])>max(15,abs(e['p'])*.12,abs(d)*.1)),None)
     if b:
         r=R.get(b['s']); bd=b['v']-b['p']; loss=b['v']<0
         t=moved(seg(b['s']),b['v'],b['p'],per+' ')+f" 같은 때 {seg(a['s'])} 이익은 {won(d)} 늘었습니다."
-        t+=(f" 매출은 {mv(r['v'],r['p'])} 오히려 늘었습니다. 팔수록 손해가 나는 계약이 섞여 있습니까?" if r and r['v']>r['p']*1.03 and loss else f" 매출은 {mv(r['v'],r['p'])} 늘었는데 이익이 준 까닭은 무엇입니까?" if r and r['v']>r['p']*1.03 else f" 매출도 {mv(r['v'],r['p'])} 줄었습니다. 고정비를 줄일 계획이 있습니까?" if r and r['v']<r['p']*.97 else ' 무엇이 이익을 깎았고 언제까지 이어집니까?')
+        t+=(f" 매출은 {mv(r['v'],r['p'])} 오히려 늘었습니다. 팔수록 손해가 나는 계약이 섞여 있습니까?" if r and r['v']>r['p']*1.03 and loss else f" 매출은 {mv(r['v'],r['p'])} 늘었는데 이익이 줄어든 까닭은 무엇입니까?" if r and r['v']>r['p']*1.03 else f" 매출도 {mv(r['v'],r['p'])} 줄었습니다. 고정비를 줄일 계획이 있습니까?" if r and r['v']<r['p']*.97 else ' 무엇이 이익을 깎았고 언제까지 이어집니까?')
         c.add('v:segb','gap','사업',BIZ,1.9,t,[[f"{b['s']} 영업이익",won(b['v']),won(b['p'])]]+([[f"{b['s']} 매출",won(r['v']),won(r['p'])]] if r else []),[('시장이 나빠진 것','시장이 돌아서면 함께 나아져요',[r and r['v']<r['p']*.97 and '매출도 줄었어요'],[r and r['v']>r['p']*1.03 and '매출은 줄지 않았어요']),('이 사업의 비용이 늘었거나 계약 값이 낮은 것','매출이 늘어도 나아지지 않아요',[r and r['v']>r['p']*1.03 and '매출은 늘었어요'],[])],[],[b,r])
 def f_rate(c):
     def tie(e): # 그 공장이나 그 제품의 투자만 이어요. 데이터센터 투자와 양극재 가동률은 남남이에요
@@ -267,7 +267,7 @@ def f_rate(c):
     t=f"{s} 가동률이 지난해 {e['p']:g}%에서 올해 1~9월 {ro(f'''{e['v']:g}%''')} {'올랐' if up else '내렸'}습니다."+(f" {j(o['s'],'은','는')} {o['p']:g}%에서 {ro(f'''{o['v']:g}%''')} {'내렸' if up else '올랐'}습니다." if o else '')
     if up and e['v']>=85: t+=(f" {nm(iv['s'],34)}에 {j(won(iv['v']),'을','를')} 쓰는 공사는 {ym(iv['e'])}에야 끝납니다. 그때까지 늘어난 주문은 어떻게 받습니까?" if iv else ' 더 받을 자리가 얼마나 남았고, 증설을 정했습니까?')
     elif up: t+=f" 남은 {100-e['v']:.0f}%를 채울 주문이 있습니까?"
-    else: t+=(' 만든 양이 준 것입니까, 만들 수 있는 자리가 는 것입니까?' if not iv else f" 그런데도 {nm(iv['s'],34)}에 {j(won(iv['v']),'을','를')} 쓰는 까닭은 무엇입니까?")
+    else: t+=(' 만든 양이 줄어든 것입니까, 만들 수 있는 자리가 늘어난 것입니까?' if not iv else f" 그런데도 {nm(iv['s'],34)}에 {j(won(iv['v']),'을','를')} 쓰는 까닭은 무엇입니까?")
     c.add('v:rate','floor','생산',BIZ,1.8+min(abs(e['v']-e['p'])/20,1),t,[[f'{s} 가동률',f"{e['v']:g}%",f"{e['p']:g}%"]]+([[f"{o['s']} 가동률",f"{o['v']:g}%",f"{o['p']:g}%"]] if o else []),[],['이번 분기만 보면 몇 %입니까?'],[e,o,iv if (up and e['v']>=85) or not up else None])
 def f_cust(c):
     if isf(c): return
@@ -278,7 +278,7 @@ def f_cust(c):
     e=max(A,key=lambda x:abs(x['v']-x['p'])); d=e['v']-e['p']; D=T-T0; n=e['s']; an=bool(re.fullmatch(r'.{0,8}[A-Z가-하]?(사|회사|고객|거래처)?.{0,3}',n)) and len(n)<10
     t=f"{'이름을 밝히지 않고 '+ro(n)+' 적은 고객' if an else n}에서 나온 1~9월 매출이 {mv(e['v'],e['p'])} {'줄었' if d<0 else '늘었'}습니다. 매출에서 차지하는 몫은 {e['p']/T0*100:.0f}%에서 {ro(f'''{e['v']/T*100:.0f}%''')} 바뀌었습니다."
     if d<0: t+=(f" 그런데 회사 매출은 {won(D)} 늘었습니다. 빈자리를 채운 고객은 누구이고, " if D>0 else ' ')+'이 고객은 다른 곳에서 사기 시작했습니까, 쌓아 둔 것을 먼저 쓰는 것입니까?'
-    else: t+=(f" 회사 전체가 는 매출 {won(D)}의 {min(d/D,9)*100:.0f}%입니다." if D>0 and .3<d/D<=1 else '')+' 한 번에 들어온 큰 주문입니까, 해마다 이어질 거래입니까?'
+    else: t+=(f" 회사 전체가 늘어난 매출 {won(D)}의 {min(d/D,9)*100:.0f}%입니다." if D>0 and .3<d/D<=1 else '')+' 한 번에 들어온 큰 주문입니까, 해마다 이어질 거래입니까?'
     c.add('v:cust','floor' if d>0 else 'gap','고객',BIZ,2+abs(d)/T,t,[[f'{n} 매출, 1~9월',won(e['v']),won(e['p'])]],[('쌓아 둔 물량을 먼저 쓰는 것','다 쓰면 주문이 돌아와요',[],[]),('다른 회사로 옮긴 것','돌아오지 않아요',[D>0 and '다른 고객 매출은 늘었어요'],[])] if d<0 else [('한 번에 받은 큰 주문','다음 해에는 없을 수 있어요',[],[]),('해마다 이어질 거래','다음 해의 바닥이 올라가요',[],[])],[],[e])
 def f_invest(c):
     I=[x for x in c.k('d_invest') if x['v']>max(c.ry*.05,50) and x['e']>'20270101' and x['d']>'20250901' and not x['sub']]
@@ -301,7 +301,7 @@ def f_sga(c):
         R.append((e['v']-e['p']*max(.5,1+c.g),e))
     if not R: return
     lo=[e for x,e in R if e['v']<e['p']*.4 and e['p']>c.y['rev']*.008]; lo.sort(key=lambda e:-e['p'])
-    if len(lo)>=2: a,b=lo[:2]; c.add('v:move','gap','비용',CFO,1.4,f"{j(a['s'],'이','가')} {mv(a['v'],a['p'])}, {j(b['s'],'이','가')} {mv(b['v'],b['p'])} 한꺼번에 줄었습니다. 이 비용을 매출원가로 옮겨 적은 것입니까, 실제로 덜 쓴 것입니까? 옮겨 적었다면 지난해와 같은 자로 잰 영업이익률은 얼마입니까?",[[a['s'],won(a['v']),won(a['p'])],[b['s'],won(b['v']),won(b['p'])]],[('다른 줄로 옮겨 적은 것','비용이 준 것이 아니에요',['두 비용이 같은 때 크게 줄었어요'],[]),('실제로 덜 쓴 것','이익률이 좋아진 채로 이어져요',[],[c.g>-.05 and '매출은 거의 줄지 않았어요'])],[],[a,b])
+    if len(lo)>=2: a,b=lo[:2]; c.add('v:move','gap','비용',CFO,1.4,f"{j(a['s'],'이','가')} {mv(a['v'],a['p'])}, {j(b['s'],'이','가')} {mv(b['v'],b['p'])} 한꺼번에 줄었습니다. 이 비용을 매출원가로 옮겨 적은 것입니까, 실제로 덜 쓴 것입니까? 옮겨 적었다면 지난해와 같은 자로 잰 영업이익률은 얼마입니까?",[[a['s'],won(a['v']),won(a['p'])],[b['s'],won(b['v']),won(b['p'])]],[('다른 줄로 옮겨 적은 것','비용이 줄어든 것이 아니에요',['두 비용이 같은 때 크게 줄었어요'],[]),('실제로 덜 쓴 것','이익률이 좋아진 채로 이어져요',[],[c.g>-.05 and '매출은 거의 줄지 않았어요'])],[],[a,b])
     x,e=max(R,key=lambda z:z[0])
     if x>max(c.rev*.008,abs(c.op or 0)*.08) and e['v']>e['p']*1.15:
         a,b=e['v']/c.rev*100,e['p']/c.y['rev']*100; tot=(c.f.get('sga') or 0)-(c.y.get('sga') or 0)*(1+c.g)
@@ -309,7 +309,7 @@ def f_sga(c):
         if acq: t+=f" {ym(acq['date']+'01')}부터 {j(acq['s'],'이','가')} 합쳐졌습니다. {j(acq['s'],'을','를')} 빼고 봐도 늘었습니까?"
         else:
             mx=max([m for m in c.k('mix') if m['v']-m['p']>4],key=lambda m:m['v']-m['p'],default=None); ch=next((m for m in c.k('chan') if m['v']-m['p']>3),None)
-            m=ch or mx; t+=(f" 같은 때 {m['s']} 매출 비중이 {m['p']:g}%에서 {ro(f'''{m['v']:g}%''')} 커졌습니다. {ch and '파는 곳이 바뀐' or m['s']+(' ' if 0 else '이' if bat(m['s']) else '가')+' 커진'} 데 따른 비용입니까, 원래 사업에서도 늘었습니까?" if m else f" 는 비용은 한 번으로 끝납니까, 다음 분기에도 나갑니까?")
+            m=ch or mx; t+=(f" 같은 때 {m['s']} 매출 비중이 {m['p']:g}%에서 {ro(f'''{m['v']:g}%''')} 커졌습니다. {ch and '파는 곳이 바뀐' or m['s']+(' ' if 0 else '이' if bat(m['s']) else '가')+' 커진'} 데 따른 비용입니까, 원래 사업에서도 늘었습니까?" if m else f" 늘어난 비용은 한 번으로 끝납니까, 다음 분기에도 나갑니까?")
         c.add('v:sga','gap','비용',CFO,1+x/c.rev*10,t,[[e['s'],won(e['v']),won(e['p'])],['매출 100원에',f'{a:.1f}원',f'{b:.1f}원']],[('한 번뿐이거나 새 사업의 첫 비용','자리를 잡으면 줄어요',[acq and '올해 사들인 회사가 있어요'],[]),('매출이 늘어도 따라오는 비용','이익률이 돌아오지 않아요',[e['v']/e['p']>1+c.g+.15 and '매출보다 빨리 늘었어요'],[])],[],[e,acq])
 F_=[f_cut,f_slow,f_late,f_end,f_inv,f_ar,f_sub,f_ni,f_fin,f_bank,f_lta,f_seg,f_rate,f_cust,f_invest,f_sga]
 def questions(G):

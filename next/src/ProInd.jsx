@@ -2,7 +2,7 @@
 import {Fragment, useState, useEffect, useMemo, useRef, useLayoutEffect} from 'react';
 import {loadRc} from './ProVs';
 import {agoRaw, noAgo, mix} from './prowas';
-import IndFig from './ProIndFig';
+import IndFig from './ProIndFig'; import ProIndBank from './ProIndBank';
 import './proco.css';
 import './proind.css';
 
@@ -248,6 +248,7 @@ function Out({I}) { const n = t => I.P.co[t][0]; return <div className="iout"><h
 
 const FIRST = {v: 'how', hs: '', ln: '', th: '', g: 'all', k: 'Mopm', q: '2026Q3', c: '', m: 'rev', y: '', f: '', w: 'opm', d: 'op', pk: 'tool', u: '', x: '8542', xm: '', xk: 'a'}, read = () => ({...FIRST, ...Object.fromEntries(new URLSearchParams(location.hash.slice(1)))});
 export default function ProInd() {
+  if (new URLSearchParams(location.search).get('i') === 'bank') return <ProIndBank />;   // 은행은 제 화면이 있다. 주소는 한 번 열리면 안 바뀐다
   const [I, setI] = useState(null), [rc, setRc] = useState(null), [F, setF] = useState(null), [s, setS] = useState(read), tref = useRef(null), deep = useRef(0), [n, setN] = useState(0), right = useRef(null);
   useEffect(() => { Promise.all([js('./prokr.js', () => window.PROKR), js('./ind/semi.js', () => window.PROIND?.semi)]).then(([P, D]) => setI(build(P, D))); loadRc().then(setRc); js('./find.js', () => window.PROFIND).then(setF, () => setF({})); }, []);
   const set = (o, soft) => setS(x => { const y = {...x, ...o}, h = '#' + new URLSearchParams(Object.entries(y).filter(([k, v]) => v !== FIRST[k])); if (h !== location.hash) { try { if (soft) history.replaceState(history.state, '', h); else { history.pushState({d: deep.current + 1}, '', h); setN(++deep.current); } } catch { /* 주소를 못 바꾸는 곳에서는 뒤로 없이 쓴다 */ } } return y; });

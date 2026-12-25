@@ -65,6 +65,9 @@ def buy(D, r, y):
         bad.append(w)
     return bad[0]
 def make(D, r, y):
+    if any(re.search(r'(?:설비|장비|기계) ?(?:대 ?)?수$|가동 ?시간$|작업 ?기간', p) for p in r['t'].split(' > ')): return '설비 대수나 시간을 만드는 양으로'
+    a = list(r['cap'].values())
+    if len(a) == 1 and a[0] and any(num(c) and abs(num(c) / a[0] / 12 - 1) < .001 for c in cells(r['q'][0])): return '한 달치를 한 해 능력으로'
     out = []
     V = [('cap', r['cap'].get(str(y))), ('out', r['out'].get(str(y))), ('rate', r['rate'].get(str(y)))]; Q = [(i, D.ctx(i)) for q in r['q'] for i in D.find(q)[:4]]
     if not Q: return '원문 줄 없음'
