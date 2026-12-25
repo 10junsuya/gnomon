@@ -1,1 +1,0 @@
-(window.PROFACT=window.PROFACT||{})["393890"]={"y":2025,"r":"20260319001310","d":"20260319","make":[],"part":{"make":[["생산능력",null]]}}

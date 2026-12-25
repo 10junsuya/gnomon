@@ -1,1 +1,0 @@
-(window.PROFACT=window.PROFACT||{})["187420"]={"y":2025,"r":"20260320001238","d":"20260320","cust":[["Saputo Dairy UK","",[],[["Lactazyme-B 효소 공급 계약 체결(Supply agreement on Lactazyme-B)",6878024668,"20250630","20250630","20250630901080"]],[]]],"deal":[]}

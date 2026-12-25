@@ -8,7 +8,7 @@ import prochk, protbl
 from procust import LAW, Known, clean, good, norm, pieces
 SUP = re.compile(r'매입 ?처|구입 ?처|구매 ?처|조달 ?처|공급 ?처|공급 ?업체|공급 ?사|공급 ?선|매입 ?거래처|구입 ?업체'); SUPNO = re.compile(r'관계|여부|특이|안정|현황|비중|비율|금액')
 ITEM = re.compile(r'품 ?목|원 ?재 ?료|원 ?부 ?재 ?료|품 ?명|자재|재료명|상품명|매입 ?품'); KIND = re.compile(r'매입 ?유형|^유 ?형|^구 ?분'); SEG = re.compile(r'부 ?문|부 ?분|사 ?업|회 ?사|법 ?인|제 ?품'); USE = re.compile(r'용 ?도|생산 ?(?:품 ?목|제 ?품)|적용 ?제 ?품'); PCT = re.compile(r'비 ?중|비 ?율|구성비|점유|\(%\)|^%$'); AMT = re.compile(r'매입 ?액|금 ?액|매입 ?금액|구입 ?액|투입 ?액|사용 ?액'); YR = re.compile(r'20\d\d|제? ?\d+ ?\(?당?\)? ?기|당 ?기|당기')
-SUM = re.compile(r'^[\[<(]?(?:합|총|소) ?[계計]|^(?:合|總|小)?計$|^(?:총|소|합|누|중|부문)? ?계$|^합 ?계|^총 ?합|^총 ?계|^소 ?계|^계 ?\(|합계$|소계$|총 ?계$|(?:품|재료|자재|비|외|타|문|사업|공장|법인|팀) ?계$')
+SUM = re.compile(r'^총 ?(?:매입|구입|구매)|^[\[<(]?(?:합|총|소) ?[계計]|^(?:合|總|小)?計$|^(?:총|소|합|누|중|부문)? ?계$|^합 ?계|^총 ?합|^총 ?계|^소 ?계|^계 ?\(|합계$|소계$|총 ?계$|(?:품|재료|자재|비|외|타|문|사업|공장|법인|팀) ?계$')
 NOSUP = re.compile(r'^(?:국내외?|해외|수입|다수|업체|기타|자체|내부|직접|특수|관계|없음|해당|당사|협력|외주|대리점|상사|현지|국내 ?업체|농가|산지|시장|일반|개인|제조사|공개|비공개|미공개|거래처|주요|중국|일본|미국|독일|베트남|유럽|한국|대만|인도|호주|브라질|태국|영국|프랑스|스위스|이탈리아|인도네시아|말레이시아)(?:$|[\s,(/·]|산$|등|업체|외|현지|회사)|업체$|농가$|회사$|^주 ?\d|^\(?\*|^[-\d.,% ]+$|생산|제조$|원재료|부재료|상품|\d{4}')
 n_ = lambda s: re.sub(r'\s+', ' ', s).strip()
 ORG = re.compile(r'^(?:달러|외화|원화|USD|US\$|국 ?내|수 ?입|국 ?외|해 ?외|내 ?수|국내산|수입산|외산|국산)$'); OGEN = re.compile(r'류$|관계|공용품|(?-i:^[A-Z][가-힣]{2,3}$)|\(주\) (?=\S{3})|[A-Za-z]기$|\s\d$|^\w?\d사$|^B2B|^and\b|^(?:LED|LENS|SCREW|SPIRIT|POWER|IC|PCB|FET|CABLE|FILM|PANEL|LCD|MOTOR|SENSOR|TUBE|BOX|PET|PP|PE|ABS)$|^(?:카타르|사우디|오만|캐나다|칠레|페루|스페인|덴마크|네덜란드|벨기에|싱가포르|홍콩|터키|러시아|인도|멕시코|오스트리아|스웨덴|노르웨이|핀란드|뉴질랜드)$|\s계$|^etc|^건재$|[가-힣]O|O[가-힣]|\*|(?-i:[a-z]{3}[A-Z]{4})|법인.+법인|^(.{3,})\1$|\bIC\b|suppliers?$|traders?$|recycler|packline|수입품|직수입|직거래|(?:연료|원단|콘트롤러|베젤|기판|필름|강판|부품|자재|약품|장비|설비|포장재|용기)$|구매대행|내부조달|출판사|기공소', re.I)
@@ -31,7 +31,7 @@ def heads(R):
     if not k: return None, 0
     W = collections.Counter(len(r) for r in R[k:]).most_common(); top = max(len(r) for r in R[k:]) if R[k:] else 0; h = [n_(c) for c in R[0]]
     y0 = [i for i, c in enumerate(h) if YR.search(c)]
-    if k >= 2 and (len(R[1]) != len(h) or y0 and y0[0] > 0 and len(R[1]) % len(y0) == 0 and top == y0[0] + len(R[1]) > len(h) and len(set(R[1])) < len(R[1])):   # 둘째 줄은 해마다 (매입액, 비율)
+    if k >= 2 and (len(R[1]) != len(h) or y0 and y0[0] > 0 and len(R[1]) % len(y0) == 0 and top == y0[0] + len(R[1]) > len(h)):   # 둘째 줄은 해마다 (매입액, 비율)
         ty = any(re.search(r'당 ?기', c) for c in h); y = [i for i, c in enumerate(h) if YR.search(c) or ty and re.search(r'^전+ ?기', c)]
         if y and len(R[1]) % len(y) == 0 and y == list(range(y[0], y[0] + len(y))): q = len(R[1]) // len(y); sub = [n_(c) for c in R[1]]; h = h[:y[0]] + [h[y[a // q]] + ' ' + sub[a] for a in range(len(sub))] + h[y[-1] + 1:]
         elif y and len(R[1]) == len(y): h = [c if i not in y else c + ' ' + R[1][y.index(i)] for i, c in enumerate(h)]
@@ -272,7 +272,7 @@ def main(src, deals, dst):
                     old = [int(v) for v in re.findall(r'20\d\d', z['h'] + ' ' + z['g'] + ' ' + z['k'] + ' ' + z.pop('yr', ''))]
                     if not old and z['cy']: old = [int(z['cy'])]
                     if old and max(old) < int(y[:4]): n['지난해 줄'] += 1; continue
-                    if re.fullmatch(r'아시아|미주|유럽|중국|북미|미국|내수|수출', z['i']): n['지역 이름뿐인 줄'] += 1; continue
+                    if re.fullmatch(r'아시아|미주|유럽|중국|북미|미국|내수|수출|한국|인도|일본|베트남|멕시코|브라질|동남아|중동', z['i']): n['지역 이름뿐인 줄'] += 1; continue
                     if not z['un']: u = re.search(r'(백만|천|억)? ?원(?=\)|,|$)', z['h'] + ' ' + L[z['l']]); z['un'] = u[0].replace(' ', '') if u and (u[1] or '(원)' in z['h']) else '?'   # 표 위에 단위가 없으면 머리 칸에서
                     z['s'] = [q for q in z['s'] if norm(q) != norm(x['name']) and K.co.get(norm(q)) != f[:6]]; z['q'] = L[z['l']][:300]; z['c'] = [K.co.get(norm(q), '') for q in z['s']]; a.append(z)
         W1 = {'원': 1, '천원': 1e3, '만원': 1e4, '백만원': 1e6, '억원': 1e8, '조원': 1e12}; rev = REV(f[:6], y[:4]) or max([d.get('base') or 0 for d in DL.get(f[:6], [])] or [0]); m = {}

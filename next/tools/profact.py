@@ -119,6 +119,7 @@ def make(P, y):
         elif (r['u'] or '').startswith('(') and ')' not in r['u']: r['u'] = r['u'][1:]
         c, o = r['cap'].get(str(y)), r['out'].get(str(y))
         if c and o and o / c > 3 and r['rate'].get(str(y)) is None: r['cap'] = {}   # 하루치 능력이나 단위가 다른 능력: 나란히 두면 오해해서 뺌
+    L = [r for r in L if not re.fullmatch(r'(?:.* > )?(?:소|합|총) ?계', r['t']) and not any(len(q) > 70 for q in r['t'].split(' > '))]
     return [r for r in L if not r['s'] or len(L) > 2]
 def part(B, name):
     """합계를 다 못 채운 표: [이름, 읽은 비율 %]. 화면은 '일부만 읽었어요'라고 적어요. 5% 아래는 단위가 섞인 표일 때가 많아 비율은 None"""

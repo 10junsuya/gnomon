@@ -1,1 +1,0 @@
-(window.PROFACT=window.PROFACT||{})["377030"]={"y":2025,"r":"20260316001419","d":"20260316","comp":[{"k":"say","n":["Upskill","ScopeAR","Atheer","XMReality"],"q":"산업용 AR 솔루션 시장은 세계적으로는 PTC, Upskill, ScopeAR, Atheer, XMReality 등이 경쟁하고 있으며 국내에서는 PTC 코리아와 B사 가 있습니다"}]}

@@ -1,1 +1,0 @@
-(window.PROFACT=window.PROFACT||{})["044990"]={"y":2025,"r":"20260306000209","d":"20260306","comp":[{"k":"say","n":["써니전자","Epson","TXC","CREC","Hosonic"],"q":"- 경쟁사로는 국내 써니전자(주), 해외 Murata, Epson, TXC, CREC, Hosonic 등이 있으며, 기술력이 크게 필요하지 않고 가격경쟁력이 심한 Type의 오실레이터는 협력업체(외주처)를 통해 생산하고 있음"}]}

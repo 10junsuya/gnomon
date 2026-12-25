@@ -1,1 +1,0 @@
-(window.PROFACT=window.PROFACT||{})["039130"]={"y":2025,"r":"20260319001345","d":"20260319","cust":[["HANATOUR JAPAN CO., LTD","",[["시스템 개발 및 유지 보수",null,"시스템 개발 및 유지 보수 | HANATOUR JAPAN SYSTEM VIETNAM COMPANY LIMITED | HANATOUR JAPAN CO., LTD. | 여행관리 및 운영에 관한 시스템 개발, 전자결재, 인사관리 등 내부관리 시스템 개발"]],[],[]]]}

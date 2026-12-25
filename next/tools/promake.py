@@ -35,7 +35,7 @@ def heads(R):
     if k >= 2:
         s = [n_(c) for c in R[1]]
         y0 = [i for i, c in enumerate(h) if YR.search(c) or met(c)]; W0 = max(len(r) for r in R[k:]) if R[k:] else 0
-        if len(s) == len(h) and not (y0 and y0[0] > 0 and len(s) % len(y0) == 0 and W0 == y0[0] + len(s) > len(h) and len(set(s)) < len(s)): h = [a if a == b else a + ' ' + b for a, b in zip(h, s)]
+        if len(s) == len(h) and not (y0 and y0[0] > 0 and len(s) % len(y0) == 0 and W0 == y0[0] + len(s) > len(h)): h = [a if a == b else a + ' ' + b for a, b in zip(h, s)]
         else:
             y = [i for i, c in enumerate(h) if YR.search(c) or met(c)]
             if y and y == list(range(y[0], y[0] + len(y))) and len(s) % len(y) == 0: q = len(s) // len(y); h = h[:y[0]] + [h[y[a // q]] + ' ' + s[a] for a in range(len(s))] + h[y[-1] + 1:]

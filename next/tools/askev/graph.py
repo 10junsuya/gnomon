@@ -99,7 +99,7 @@ def rates(L):
 UNITW=re.compile(r'[\d,.]*\s*(?:천|백만|억|만|십억|백)?\s*(?:개|대|톤|매|장|본|갑|병|포|정|캡슐|미터|시트|박스|배치|시간|척|원|㎡|㎥|ton|Ton|TON|MT|M/T|kg|KG|EA|ea|SET|Set|set|PCS|pcs|Box|box|BOX|m|km|KM|L|kL|KL|T|C|V|M|MW|MWh|GWh|Kpcs|K)(?: 기준)?')
 def rname(k,O):
     """화면에 쓸 이름. 길면 다른 줄과 갈라 주는 가장 짧은 칸. 못 줄이면 버려요 (잘린 이름은 안 써요)"""
-    t=[re.sub(r'\((?:단위 ?:? ?)?[^()가-힣]{0,8}\)|\((?:천|백만|억)?(?:개|대|톤|매|장|㎡|대수|시간)\)|\(단위[^)]*\)','',clean(x)).strip() for x in O[k][0] if x]; t=[x for x in t if x and not UNITW.fullmatch(x)]
+    t=[re.sub(r'\((?:단위 ?:? ?)?[^()가-힣]{0,8}\)|\((?:천|백만|억)?(?:개|대|톤|매|장|㎡|대수|시간)\)|\(단위[^)]*\)','',clean(re.sub(r'\(?주 ?\d+\)|\*+\)?$','',x))).strip() for x in O[k][0] if x]; t=[x for x in t if x and not UNITW.fullmatch(x)]
     if not t and any(O[k][0]): return ''
     if not t: return '공장'
     full=' '.join(dict.fromkeys(t))
