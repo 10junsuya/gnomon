@@ -124,7 +124,7 @@ export default function Company() {
   const go = (n, k) => { if (k != null) setCat(k); setTab(n); const u = new URL(location.href), P = u.searchParams; if (n === '개요') P.delete('tab'); else P.set('tab', n); if (k != null && n === '제품') P.set('cat', k); else P.delete('cat'); if (u.href !== location.href) history.pushState(null, '', u); };
   const on = watch.includes(t);
   return (
-    <main className="page co">
+    <main className="page co" data-tab={tab}>
       <header className="chd">
         <div>
           <a className="crumb" href="?">회사 / {c.cat}</a>

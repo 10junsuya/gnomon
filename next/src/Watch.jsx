@@ -18,7 +18,7 @@ export default function Watch() {
               <td className="num fig">{v('매출')}</td><td className="num fig">{v('영업이익률')}</td><td className="num fig">{v('매출, 1년 전')}</td>
               <td className="num"><button type="button" className="btn sm" onClick={() => toggle(t)} aria-label={c.n + ' 빼기'}>빼기</button></td></tr>); })}</tbody>
         </table></div>
-        : <div className="empty"><p>아직 추가한 회사가 없어요.</p><a className="btn sm" href="?s=home">회사 찾아보기</a></div>}
+        : <div className="empty"><p>아직 추가한 회사가 없어요.</p><a className="btn pri" href="?s=home">회사 찾아보기</a></div>}
         {rows.length >= 2 && <p className="note">두 회사를 나란히 보려면 <a className="lk" href={`?s=vs&a=${rows[0]}&b=${rows[1]}`}>회사 비교</a>로 가세요.</p>}
       </div>
     </main>);
