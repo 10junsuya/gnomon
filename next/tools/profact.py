@@ -241,6 +241,23 @@ FIXED = collections.Counter()
 def once(D):
     """이름, 금액, 날짜가 모두 같은 계약을 두 번 공시한 것은 한 번만"""
     S = set(); return [d for d in D if not d[1] or not ((d[0], d[1], d[2], d[3]) in S or S.add((d[0], d[1], d[2], d[3])))]
+def older(L):
+    """고친 공시를 새 계약으로 또 세지 않게: 같은 계약의 앞 공시 번호들. 이름이 같고 ① 체결일이 같고 시작일이 같거나 한쪽이 빈 것
+    ② 체결일은 달라도 시작일이 같고 한 해 넘게 전인 것(해마다 늘려 온 계약). 상대가 다르면 금액까지 같을 때만. 같은 날 나온 공시는 서로 다른 계약이에요"""
+    z = lambda s: re.sub(r'\W', '', s or '').lower(); day = lambda s: int(s[:4]) * 365 + int(s[4:6]) * 30 + int(s[6:8]); last = lambda d: max([h[0] for h in d.get('hist') or []] + [d['date']])
+    W = lambda d: keys(re.sub(r'\([^)]*\)', '', d.get('who') or '')) if d.get('who') else set(); D = sorted([d for d in L if d['kind'] == 'order' and not d.get('cut') and d.get('name')], key=lambda d: (last(d), d['date'], d['no'])); out = {}
+    def one(a, b):
+        if z(a['name']) != z(b['name']) or a['date'] == b['date'] or a.get('amt') and b.get('amt') and not .4 < a['amt'] / b['amt'] < 2.5: return False
+        g, t = (a.get(k) and a.get(k) == b.get(k) for k in ('sign', 'start')); eq = a.get('amt') and a['amt'] == b.get('amt')
+        if not (set(W(a)) & set(W(b)) or not a.get('who') and not b.get('who') and eq or eq and g): return False
+        return bool(g and (t or not a.get('start') or not b.get('start') or eq) or t and b.get('sign') and day(b['sign']) - day(b['start']) > 365)
+    for i, a in enumerate(D):
+        c = [b for b in D[i + 1:] if one(a, b)]
+        if not c: continue
+        m = [b for b in c if b.get('end') == a.get('end')]; T = [d for d in D if d is not a and d['date'] == a['date'] and z(d['name']) == z(a['name']) and any(one(d, b) for b in c)]
+        if T and not m: continue   # 한날 맺은 쌍둥이 계약이면 끝나는 날까지 같은 것끼리만
+        out[a['no']] = (m or c)[-1]['no']
+    return out
 def byhand(R, E, key):
     """사람이 원문을 읽고 고친 줄(생산-고침.json). 원문 줄(q)이 글자 그대로 있을 때만 걸려서, 새 보고서가 오면 저절로 꺼져요. → 감춘 줄 이름"""
     w = lambda v: re.sub(r'\s+', ' ', v).strip(); out = []
@@ -392,10 +409,13 @@ def main(src):
         HID.clear()
         if c in M: o['make'] = make(M[c]['p'], int(y[:4]), me)
         if c in B: o['buy'] = buy(B[c]['b'])
+        OLD = older(L.get(c, [])); n['고쳐서 다시 낸 계약 공시'] += len(OLD)
         if c in C:
+            for e in C[c].values(): e['d'] = [d for d in e['d'] if d[4] not in OLD]
+            C[c] = {k: e for k, e in C[c].items() if e['r'] or e['d'] or e['b']}
             o['cust'] = [[e['n'], e['c'], known(e['r'])[:3], [[d[0], d[1], d[2], d[3], d[4]] + ([SB[d[4]]] if SB.get(d[4]) else []) for d in sorted(once(e['d']), key=lambda d: d[2], reverse=True)][:60], [[b[0], b[2]] for b in e['b']][:3]] for e in join(C[c].values())]
         if c in V: o['comp'] = comp(V[c]['c'])
-        if c in L: o['deal'] = deals(L[c], me)
+        if c in L: o['deal'] = deals([d for d in L[c] if d['no'] not in OLD], me)
         if c in Q3 and o.get('make'): k = now9(o['make'], Q3[c], me); n['1~9월 가동률 줄'] += k; o.update({'n9': Q3[c]['no']} if k else {})
         for k, key in (('make', 't'), ('buy', 'i')):
             for t in byhand(o.get(k) or [], [e for e in FX.get(c, []) if e['k'] == k], key):

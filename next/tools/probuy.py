@@ -105,6 +105,7 @@ def table(R, pre, unit, tp=''):
     kd = F(KIND)[:1]; it = it or kd
     if not it or (a is None and p is None and not sup): return []
     dup = [i for i in F(ITEM, USE) if i < it[0] and h[i] == h[it[0]]]; seg = dup[:1] or [i for i in F(SEG, re.compile(r'년 ?도|기 ?간|연 ?도')) if i < it[0] and i not in kd][:1]; yc = [i for i in F(re.compile(r'년 ?도|기 ?간|연 ?도')) if i < it[0]][:1]; left = min([x for x in am + pc] or [W]); out, prev = [], [''] * W
+    YC = [i for i in F(YR) if i not in sup and i not in pc and i not in it]
     was = kin = big_ = False; rest, skip, cuts = [], 0, []   # 못 읽은 줄, 일부러 뺀 줄(인건비 따위)의 금액
     def amt(r):
         """합쳐진 칸 때문에 짧은 줄도 오른쪽 끝에서 세면 금액 칸이 어디인지 알아요"""
@@ -152,8 +153,9 @@ def table(R, pre, unit, tp=''):
                     if m: w = [m[1], m[2]]; S += w; continue
                     kn = [KN and KN.why(v)[:2] in ('co', 'de') for v in w]
                     S += w if len(w) == 2 and (all(kn) or any(kn) and all(k or re.search(r'..(?:화학|산업|전자|정밀|상사|금속|물산|제지|공업)$', v) for k, v in zip(kn, w))) else [q]
+        if S and a is None and YC and all(row[i] in ('-', '－', '−', '--') for i in YC): rest.pop(); continue   # 해마다의 칸이 모두 '-': 산 것이 없는 곳
         mo = int(bool(S) and (len(pieces(row[sup[0]])) > len(S) or bool(re.search(r'(?:^|[,\s])[A-Z]{1,2} ?사(?![가-힣])|[*○●]{2}', row[sup[0]])) or any(prochk.many(q) for q in re.split(r'[,/·]', row[sup[0]]))))   # 이름 말고도 산 곳이 더 있음
-        if a is not None and A is None and (P == 0 or P is None and any(num(row[q]) for q in am if q != a)): rest.pop(); continue   # 올해는 안 사고 지난해에만 산 것
+        if a is not None and A is None and (P == 0 or P is None and (row[a] in ('-', '－', '−') or any(num(row[q]) for q in am if q != a))): rest.pop(); continue   # 올해는 안 사고 지난해에만 산 것
         if kd and d <= kd[0]: big_ = False   # 갈래를 새로 적은 줄
         if d and kd and kd[0] < d and big_: row = row[:kd[0]] + [''] + row[kd[0] + 1:]   # '나종자 총계' 다음 줄은 나종자가 아님
         name = row[it[0]]; org = next((c.replace(' ', '') for c in row[:left] if ORG.match(c)), '')

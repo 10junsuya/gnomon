@@ -8,3 +8,4 @@
 @media (hover: hover) { .term .skl li:is(:hover, :focus-within) { padding-bottom: 0; } .term .skl li:is(:hover, :focus-within) > button:first-child small { visibility: hidden; } } .term .skl li > .x { top: 6px; bottom: auto; left: auto; right: 12px; width: max-content; height: auto; min-height: 0; padding: 0; background: none; justify-self: end; }
 .term .tleft .vn .vo b { grid-column: 1 / -1; } .term .tleft .vn .vo a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-rule); } .term .tleft .vn .vo a:hover { text-decoration-color: currentColor; }
 .term .tleft .pl h3 small { white-space: nowrap; } .term .tleft .vn .vo b span { word-spacing: normal; }
+.term .skind button { margin: 0; flex: none; }

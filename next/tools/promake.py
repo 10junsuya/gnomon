@@ -200,6 +200,7 @@ def table(R, pre, unit, last=None, foot=()):
     if left > 2 and SITEH.match(h[left - 1]) and max((len(r) for r in R[k:]), default=0) == W - 1 and not any(PLACE.search(r[left - 2].replace(' ', '')) for r in R[k:] if len(r) == W - 1): h = h[:left - 1] + h[left:]; W -= 1; left -= 1; vc = [i - 1 for i in vc]   # 사업소 칸이 머리에만 있는 표
     h = [re.sub(r'(?<=[가-힣]) (?=[가-힣])', '', c) if i < left else c for i, c in enumerate(h)]   # '사 업 소' → '사업소'
     # 이 표가 무엇을 적은 것인지: 바로 앞 제목
+    if re.search(r'단위 ?면적 ?당|\d+ ?a ?당', ' '.join(pre[-2:])[-120:] + ' ' + ' '.join(h)): return []   # 밭 넓이당 수확량
     P = title(pre, last)
     if P == 'x' and not any(met(c) for r in [h] + R[:4] for c in r): return []
     P = None if P == 'x' else P; pm = (None, 0)
@@ -254,7 +255,7 @@ def table(R, pre, unit, last=None, foot=()):
         if not isum: prev = full
         elif not any(c for c in lab if c): continue
         if any(FACT.search(c) or re.fullmatch(r'\(?(?:명|인|인원|시간|일|일수|HR|Hr|hr|라인)\)?', c) for c in lab): continue
-        name = [c for c in dict.fromkeys(full if not isum else lab) if c and not EMP(c) and not met(c) and val(c) is None and not re.search(r'\d ?(?:hr|시간|일|day|month|EA)?\w* ?[*×] ?(?:UPH)?\d.*[*×]', c, re.I) and not SUM.search(c.replace(' ', '')) and not re.search(r'\S{2} 계$', c) and not re.fullmatch(r'수 ?량|금 ?액|(?:수량|금액)?\(.*\)', c)]
+        name = [c for c in dict.fromkeys(full if not isum else [c for c, c0 in zip(lab, r) if not re.fullmatch(r'["″〃〞”]+|상동', c0)]) if c and not EMP(c) and not met(c) and val(c) is None and not re.search(r'\d ?(?:hr|시간|일|day|month|EA)?\w* ?[*×] ?(?:UPH)?\d.*[*×]', c, re.I) and not SUM.search(c.replace(' ', '')) and not re.search(r'\S{2} 계$', c) and not re.fullmatch(r'수 ?량|금 ?액|(?:수량|금액)?\(.*\)', c)]
         name = [c for c in name if not re.fullmatch(r'[\d,.]+ ?\S{1,6}/ ?(?:Hr|hr|H|h|시간|일|월)', c)] or name
         name = [c for c in lead if c and c not in name] + name if lead and not isum else name
         if not name:
@@ -287,7 +288,7 @@ def table(R, pre, unit, last=None, foot=()):
             m = (mt if mt and one and clear else None) or met(re.sub(YR, '', hh)) or mt or (P if not re.search(r'일수|시간|인원|단가|대수\b|횟수|공수|수율|효율|라인|교대|개월', hh) else None)
             if P == 'cap' and not mt and re.fullmatch(r'생산 ?수량 제? ?\d+ ?기|(?:연간? ?)?생산 ?(?:량|수량)', hh) and (hh[-1] == '기' or last != 'cap' and not re.search(r'산출|근거', ' '.join(pre[-3:])[-120:]) and not any(met(q) == 'cap' for q in h)): m = 'cap'   # '(1) 생산능력' 표의 머리에 '생산수량' 이라고만 적은 것
             if m in ('cap', 'out') and re.search(r'(?:시간|일|%)$', v.strip()): continue
-            if m == 'cap' and any(met(c) == 'cap' and re.search(r'/ ?(?:Hr|hr|시간|H)\b|시간당', c) for c in r[:left + 1]): continue   # 한 시간에 만드는 양
+            if m == 'cap' and any(re.search(r'능 ?력.*/ ?(?:Hr|hr|HR|시간|H)\b|시간당|목표 ?시간', c) for c in r[:left + 1] + full): continue   # 한 시간에 만드는 양
             if not m or re.search(r'증감|비율$', hh) and m != 'rate': continue
             s = '금액' if re.search(r'금 ?액', hh) else ''
             G[m, s].append((when(hh), hh, None if EMP(v) else val(v), v))

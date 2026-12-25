@@ -25,34 +25,53 @@ def nine(P):
         r = dict(zip(Q[v[6]:], v[7])); q = [(r.get(f'2026Q{i}') or [None] * 9)[ix] for i in (1, 2, 3)]
         return None if None in q else sum(q)
     return f
+def pc(x): m = re.fullmatch(r'(\d{1,3}(?:\.\d+)?) ?%', x.strip()); return float(m[1]) if m else None
+def inrow(L, i):
+    """'고객사A | 당분기의 매출액의 10% 이상을 차지하는 … | 3,603,078,205': 설명 문장이 줄마다 되풀이되는 표. 올해 줄만"""
+    u = next((unit(l) for l in L[max(0, i - 3):i][::-1] if unit(l)), None); out = []
+    for l in L[i:i + 24]:
+        c = [n_(x) for x in l.split('|')]; k = next((k for k, x in enumerate(c) if TEN.search(x)), None)
+        if not u or not k or k + 2 != len(c) or not re.match('당', c[k]) or not num(c[-1]): break
+        if not BADN.fullmatch(c[k - 1]): out.append((c[k - 1], num(c[-1]) * u, l[:260], None))
+    return out if u else []
 def tbl(L, i):
-    """'10% 이상을 차지하는 고객' 줄 아래의 표 → [(이름, 억원, 원문)]"""
+    """'10% 이상을 차지하는 고객' 줄 아래의 표 → [(이름, 억원, 원문, 원문에 적힌 비중)]"""
+    if '|' in L[i] and re.search(r'\|\s*[당전]분?기의? ', L[i]): return inrow(L, i)
     u = unit(L[i]); j = i + 1; H = []; out = []
     while j < len(L) and j < i + 5 and ('|' not in L[j] or unit(L[j]) and not any(num(c) for c in L[j].split('|'))):
         if L[j].startswith('#') or len(L[j]) > 90: return []
         u = unit(L[j]) or u; j += 1
     if not u: return []
-    k = 0; three = False; W = None
+    three = False; W = None
     for l in L[j:j + 24]:
         if '|' not in l: break
-        c = [n_(x) for x in l.split('|')]; v = [num(x) for x in c]; q = next((z for z in range(len(c)) if all(x is not None for x in v[z:])), len(c))
-        if q == len(c) or q == 0 or not any(v[q:]):
+        c = ['-' if k and re.fullmatch(r'\((?:\*|주) ?\d*\)', n_(x)) else n_(x) for k, x in enumerate(l.split('|'))]; v = [num(x) for x in c]; ok = [x is not None or pc(y) is not None for x, y in zip(v, c)]; q = next((z for z in range(len(c)) if all(ok[z:])), len(c))
+        if q and q < len(c) and any(x is not None and y for x, y in zip(v[:q], c)):   # 'A사 | 금액 | 13% | A사 | 금액 | 16%': 해마다 이름을 되풀이한 표는 첫 묶음만
+            k = next(k for k, x in enumerate(ok) if x and c[k]); z = next((z for z in range(k, len(c)) if not ok[z]), len(c))
+            if k != 1 or c[z] != c[0] and not any(re.match('전', x) for h in H for x in h[1:]): return []
+            c, v, ok, q = c[:z], v[:z], ok[:z], k
+        if q < len(c) and q and not any(v[q:]) and not any(pc(y) for y in c[q:]) and out: continue   # 올해도 지난해도 '-'
+        if q == len(c) or q == 0 or not any(v[q:]) and not any(pc(y) for y in c[q:]):
             if out: break
             H.append(c); three |= any(re.search(r'3 ?개월', x) for x in c); u = unit(l) or u; continue
-        N = v[q:]; nm = next((x for x in c[:q] if x and not BADN.fullmatch(x)), '')
+        nm = next((x for x in c[:q] if x and not BADN.fullmatch(x)), '')
+        if re.match('전', c[0]) or re.match(r'기 ?타', nm): continue
         if not H or not any(re.search(r'당 ?(?:분|3분)?기|2026|제 ?\d+|누 ?적|매출|금액', x) for h in H for x in h): break
-        W = W or len(N)
+        N = list(zip(v[q:], c[q:])); W = W or len(N)
         if len(N) != W: break
-        a = N[1] if three and W in (2, 4) else N[0]
+        h = next((x for x in reversed(H) if any(re.search(r'비 ?[중율]|비 ?율|%|금 ?액|매출', y) for y in x)), []); h = h[-W:] if len(h) >= W else [''] * W   # 칸 이름은 오른쪽 끝부터 맞춰요
+        P = [k for k in range(W) if re.search(r'비 ?중|비 ?율|%', h[k]) or N[k][1].endswith('%')]; A = [N[k][0] for k in range(W) if k not in P]
+        if not A: break
+        a = A[1] if three and len(A) in (2, 4) else A[0]; k = P[1 if three and len(P) == len(A) and len(A) in (2, 4) else 0] if P else None; r = None if k is None else pc(N[k][1]) if N[k][1].endswith('%') else N[k][0]
         if NOWHO.search(nm): return []
-        if nm and (WHO_.search(nm) or KN.why(clean(nm)) or good(nm) == -1): out.append((nm, a * u, l[:260]))
+        if re.search(r'10 ?%.*(?:수|개)$', nm): continue
+        if nm and (WHO_.search(nm) or KN.why(clean(nm)) or good(nm) == -1): out.append((nm, (a or 0) * u, l[:260], r))
         elif nm: return []
-    pct = None
     D = collections.Counter(z[0] for z in out)
-    return [(f'{a} ({q[2].split(" | ")[0]})' if D[a] > 1 and n_(q[2].split('|')[0]) != a else a, b, c) for q in out for a, b, c in [q]] if len({(z[0], z[2].split('|')[0]) for z in out}) == len(out) else []
-def xbrl(L, i):
+    return [(f'{a} ({b[1].split(" | ")[0]})' if D[a] > 1 and n_(b[1].split('|')[0]) != a else a, *b) for a, *b in out] if len({(z[0], z[2].split('|')[0]) for z in out}) == len(out) else []
+def xbrl(L, i, ti=False):
     """'주요 고객에 대한 정보'가 옆으로 누운 표: 이름은 위 줄, 금액은 '수익' 줄"""
-    a = max(0, i - 8); b = i + 4; u = None; per = ''; nm = []
+    a = i if ti else max(0, i - 8); b = i + 7; u = None; per = ''; nm = []
     for j in range(a, min(b, len(L))):
         l = L[j]
         if l.startswith('## '): nm = []; per = ''; u = None
@@ -63,26 +82,43 @@ def xbrl(L, i):
         if per in ('당분기', '당기') and u and re.match(r'(?:주요 ?고객에 대한 ?)?(?:수익|매출액|영업수익)', c[0]) and nm:
             v = [num(x) for x in c[1:]]; h = next((h for h in reversed(nm) if len(h) == len(v)), None)
             if h and None not in v:
-                O = [(x, y * u, l[:260]) for x, y in zip(h, v) if not re.search(r'합계|^기타|부문$|10 ?%', x) and not NOWHO.search(x) and y]
-                if O and len({x for x, *_ in O}) == len(O): return O
+                O = [(x, y * u, l[:260], None) for x, y in zip(h, v) if not re.search(r'합계|^기타|부문$|10 ?%', x) and not NOWHO.search(x) and y]
+                if O and len({z[0] for z in O}) == len(O): return O
     return []
 def sent(l):
     """'… 거래처는 A이며, 매출액 782,128백만원(전분기: …)으로 총매출액의 34.27%' 문장만 잘라요"""
     m = TEN.search(l); a = max([x.end() for x in re.finditer(r'다\.\s*|\)\s*(?=당분기|당기|연결)|정보\s*(?=당)', l[:m.start()])] or [0]); a = a if m.start() - a < 160 else m.start(); z = re.search(r'다\.|음\.|함\.|\.\s|$', l[m.end():]); return n_(l[a:m.end() + z.end()])[:300]
-def top(text, rev):
+def top(text, rev, kind='연결'):
+    """연결 주석을 먼저 읽어요. 거기에 아무 말이 없을 때만 별도 주석을 읽고, 별도의 금액은 연결 매출로 나누지 않아요 (sep)"""
     L = text.split('\n'); st = [i for i, l in enumerate(L) if l.startswith('=== ')]; L = L[st[0] if st else 0:st[1] if len(st) > 1 else len(L)]; m = re.search(r'rcpNo=(\d{14})', L[0] if L else '')
     if not m or '분기보고서 (2026.09)' not in L[0]: return None
-    o = {'no': m[1]}; say = none = None
+    two = next((i for i, l in enumerate(L) if re.match(r'## \d+\. ?재무제표 ?주석', l)), None); con = any(re.match(r'## \d+\. ?연결 ?재무제표 ?주석', l) for l in L)
+    if kind != '연결' or not con or two is None: return top1(L, m[1], rev)
+    o = top1(L[:two], m[1], rev)
+    if o: return o
+    o = top1(L[two:], m[1], None, rev)
+    return {**o, 'sep': 1} if o else None
+def top1(L, no, rev, big=None):
+    """rev 가 없으면(별도 주석) 원문에 비중이 적힌 것만 숫자로 써요"""
+    o = {'no': no}; say = none = None
     for i, l in enumerate(L):
-        if not TEN.search(l) or re.search(r'신용 ?위험|채권 ?(?:금액|잔액)|회수', l[:200]) or re.search(r'매출채권', sent(l)): continue
-        s = sent(l)
-        for T in ((lambda: tbl(L, i)), (lambda: xbrl(L, i))):
-            R = T()
-            if not R or not rev or rev <= 0: continue
-            p = [a / rev * 100 for _, a, _ in R]
-            if 9.4 <= max(p) <= 100.5 and sum(p) <= 104 and len(R) <= 12:
-                o['r'] = [[('고객 ' if re.fullmatch(r'\W?[A-Z가-하]\W*(?:\(?\*?주?\d*\)?)?', n) else '') + re.sub(r'\s*\(?\*+\d*\)?$|\s*\(주 ?\d+\)$', '', re.sub(r'^주요 ?고객 ?매출 ?', '고객 ', n))[:40], round(a, 1), round(q, 1), t] for (n, a, t), q in zip(R, p) if a > 0]; return o
-        if NONE.search(s) and '|' not in s: none = none or s
+        if re.fullmatch(r'주요 ?고객에 대한 ?(?:공시|정보)', l.strip()): s = ''   # 10%라는 말 없이 표만 있는 곳. 비중이 10% 안팎인지는 아래에서 봐요
+        elif not TEN.search(l) or re.search(r'신용 ?위험|채권 ?(?:금액|잔액)|회수', l[:200]) or re.search(r'매출채권', sent(l)): continue
+        else: s = sent(l)
+        if re.search(r'(?:당|2026).{0,60}(?:없|존재하지).{0,30}(?:전|2025)', s) and '|' not in s: none = none or s; continue   # 올해는 없고, 아래 표는 지난해 것
+        for T in ((lambda: tbl(L, i)), (lambda: xbrl(L, i, not s))):
+            R = T(); R = [z for z in R if z[1] > 0]
+            if not R or not s and not all((WHO_.search(z[0]) or good(z[0]) == -1 or KN.why(clean(z[0]))) and not re.search(r'관련 고객|^(?:홍콩|대만|인도|독일|프랑스|스페인|발전|내수|수출|로컬수출)$|사업$', z[0]) for z in R): continue
+            own = [z[3] for z in R]; f = 100 if all(own) and max(own) <= 1 else 1
+            q = [a / rev * 100 for _, a, *_ in R] if rev and rev > 0 else None
+            if q is None and not all(own):   # 별도 주석에 비중이 없으면 금액만. 회사가 10%를 넘는다고 적은 고객이에요
+                if s and len(R) <= 6 and not rev and big and big * .03 < max(z[1] for z in R) and sum(z[1] for z in R) < big * 1.2: q = [None] * len(R)
+                else: continue
+            p = [z[3] * f if z[3] else b for z, b in zip(R, q or own)]   # 원문에 적힌 비중이 먼저
+            if q and any(a and b and not .4 < a / b < 2.5 for a, b in zip(p, q)): continue   # 칸을 잘못 짚었을 수 있어요
+            if None in p or 9.4 <= max(p) <= 100.5 and sum(p) <= 104 and len(R) <= 12:
+                o['r'] = [['10%를 넘는 고객 모두' if re.search(r'10 ?% ?(?:이상|초과)', n) else ('고객 ' if re.fullmatch(r'\W?[A-Z가-하]\W*(?:\(?\*?주?\d*\)?)?', n) else '') + re.sub(r'\s*\(?\*+\d*\)?$|\s*\(주 ?\d+\)$', '', re.sub(r'^주요 ?고객 ?매출 ?', '고객 ', n))[:40], round(a, 1), None if x is None else round(x, 1), t] for (n, a, t, _), x in zip(R, p)]; return o
+        if NONE.search(s) and '|' not in s and not (re.search('전 ?분?기', s) and not re.search('당|2026', s)): none = none or s
         elif re.search(r'\d{3}|\d(?:\.\d+)? ?%', s.replace('10%', '').replace('10 %', '')) and '|' not in s and not re.search(r'다음과 같', s): say = say or s
     if say: o['say'] = say
     elif none: o['none'] = none
@@ -152,7 +188,7 @@ def main(src, deals, dst):
     for f in sorted(os.listdir(src)):
         c = f[:6]; x = json.load(gzip.open(os.path.join(src, f), 'rt', encoding='utf-8')); o = {}; ys = [k for k, r in x['reports'].items() if r.get('biz')]; q = f'{FI}/{c}.txt.gz'
         if os.path.exists(q):
-            z = top(gzip.open(q, 'rt', encoding='utf-8').read(), R9(c))
+            z = top(gzip.open(q, 'rt', encoding='utf-8').read(), R9(c), (P['co'].get(c) or [0] * 4)[3])
             if z: o['top'] = z; n['10% 고객 숫자' if 'r' in z else '10% 고객 문장' if 'say' in z else '10% 고객 없음']  += 1
         if ys:
             for t, s in x['reports'][max(ys)]['biz'].items():
