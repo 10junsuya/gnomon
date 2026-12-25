@@ -747,3 +747,5 @@ select.field { appearance: none; padding-right: 34px; background-image: url("dat
 .co[data-tab]:not([data-tab="개요"]) .chd { padding-block: var(--space-lg) var(--space-md); } .co[data-tab]:not([data-tab="개요"]) :is(.fig-hero, .colead) { display: none; }
 .cc .hd { position: relative; flex-wrap: nowrap; } .cc .hd .pr { flex: none; align-self: flex-start; } .cc .hd .q span { white-space: nowrap; }
 @media (max-width: 80rem) and (min-width: 40.01rem) { .cc .hd .pr button { padding: 0 8px; } }
+.page > .empty, .page div > .empty { background: none; border: 0; padding-inline: 0; } .mac .t tbody :is(th, td) { height: 38px; }
+.cc .hd .q span { display: block; margin: 0; padding: 0; }

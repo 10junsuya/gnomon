@@ -28,7 +28,7 @@ function Num({f, children}) {
 
 /* 지난 분기 막대. 강조는 마지막 하나, 글자는 처음 · 마지막 · 가장 높은 때와 낮은 때만 */
 export function Bars({ser, unit, label, wide}) {
-  const W = wide ? 760 : 390, H = wide ? 210 : 176, B = 24, T = 20, v = ser.map(s => s[1]), hi = Math.max(0, ...v), lo = Math.min(0, ...v), y = n => T + (hi - n) / (hi - lo || 1) * (H - T - B - (lo < 0 ? 14 : 0));
+  const W = Math.min(wide ? 760 : 390, innerWidth - 80), H = wide ? 210 : 176, B = 24, T = 20, v = ser.map(s => s[1]), hi = Math.max(0, ...v), lo = Math.min(0, ...v), y = n => T + (hi - n) / (hi - lo || 1) * (H - T - B - (lo < 0 ? 14 : 0));
   const step = Math.min(44, W / v.length), bw = Math.max(3, Math.min(24, step - 3)), x0 = 0, end = v.length - 1, top = v.indexOf(hi), low = v.indexOf(Math.min(...v)), mark = new Set([end]);
   const far = (a, b) => Math.abs(a - b) * step > 42; if (top >= 0 && far(top, end)) mark.add(top); if (far(low, end) && (low === top || far(low, top))) mark.add(low);
   const X = i => x0 + i * step + (step - bw) / 2, span = v.length * step, short = k => `${k.slice(2, 4)}년 ${k.slice(5)}분기`;
