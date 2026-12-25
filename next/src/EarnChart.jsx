@@ -11,8 +11,8 @@ const num = (v, d) => (v < 0 ? '−' : '') + Math.abs(v).toLocaleString('ko-KR',
 
 export default function EarnChart({rows, div, unit, cur, name}) {
   const box = useRef(null), ch = useRef(null), last = rows.length - 1, [sel, setSel] = useState(last), [w, setW] = useState(0);
-  const i = Math.min(sel, last), r = rows[i], y = rows[i - 4], hasOp = rows.some(x => x[2] != null);
-  const mar = x => (x && x[1] > 0 && x[2] != null ? x[2] / x[1] * 100 : null), M = rows.map(mar), hasM = M.some(v => v != null && Math.abs(v) <= 100) && M.every(v => v == null || Math.abs(v) <= 100);
+  const i = Math.min(sel, last), r = rows[i], y = rows[i - 4], K = rows.some(x => x[2] != null) ? 2 : 3, L = K === 2 ? '영업이익' : '순이익', hasOp = rows.some(x => x[K] != null);
+  const mar = x => (x && x[1] > 0 && x[K] != null ? x[K] / x[1] * 100 : null), M = rows.map(mar), hasM = M.some(v => v != null && Math.abs(v) <= 100) && M.every(v => v == null || Math.abs(v) <= 100);
   useEffect(() => { setSel(rows.length - 1); }, [rows.length]);
   useEffect(() => {
     let c, ro, off = false;
@@ -36,13 +36,13 @@ export default function EarnChart({rows, div, unit, cur, name}) {
     ch.current.setOption({
       animation: false, textStyle: {fontFamily: font}, axisPointer: {link: [{xAxisIndex: 'all'}], show: true, triggerOn: 'mousemove|click'},
       grid: [{left: 56, right: 4, top, height: h1}, ...(hasM ? [{left: 56, right: 4, top: t2, height: 92}] : [])],
-      xAxis: [x(0, !hasM), ...(hasM ? [x(1, true)] : [])], yAxis: [Y(0, `${unit} ${cur}`), ...(hasM ? [Y(1, '영업이익률')] : [])],
+      xAxis: [x(0, !hasM), ...(hasM ? [x(1, true)] : [])], yAxis: [Y(0, `${unit} ${cur}`), ...(hasM ? [Y(1, `${L}률`)] : [])],
       series: [
         {type: 'bar', barWidth: '64%', silent: true, emphasis: {disabled: true}, data: rows.map(a => (a[1] == null ? '-' : a[1] / div)), itemStyle: {color: p => (p.dataIndex === i ? C.g3 : p.dataIndex === i - 4 ? C.g2 : C.g1)}},
-        ...(hasOp ? [{type: 'bar', barWidth: '64%', barGap: '-100%', silent: true, emphasis: {disabled: true}, data: rows.map(a => (a[2] == null ? '-' : a[2] / div)), itemStyle: {color: p => (p.dataIndex === i ? C.acc : p.dataIndex === i - 4 ? C.g4 : C.g3)}}] : []),
+        ...(hasOp ? [{type: 'bar', barWidth: '64%', barGap: '-100%', silent: true, emphasis: {disabled: true}, data: rows.map(a => (a[K] == null ? '-' : a[K] / div)), itemStyle: {color: p => (p.dataIndex === i ? C.acc : p.dataIndex === i - 4 ? C.g4 : C.g3)}}] : []),
         ...(hasM ? [{type: 'line', xAxisIndex: 1, yAxisIndex: 1, silent: true, emphasis: {disabled: true}, data: M.map((v, k) => ({value: v ?? '-', symbolSize: k === i ? 9 : k === i - 4 ? 7 : 0, itemStyle: {color: k === i ? C.acc : C.g4}})), symbol: 'circle', showAllSymbol: true, lineStyle: {color: C.acc, width: 2}}] : [])],
     }, true);
-  }, [rows, div, unit, cur, i, hasOp, hasM, w]);
+  }, [rows, div, unit, cur, i, hasOp, hasM, w, K, L]);
   const a = v => (v == null ? '—' : num(v / div, Math.abs(v / div) >= 1000 ? 0 : 1)), up = y?.[1] > 0 && r[1] != null ? (r[1] / y[1] - 1) * 100 : null;
   const key = e => { const d = {ArrowLeft: -1, ArrowRight: 1}[e.key]; if (d) { e.preventDefault(); setSel(Math.max(0, Math.min(last, i + d))); } };
   if (w < 0) return null;
@@ -51,10 +51,10 @@ export default function EarnChart({rows, div, unit, cur, name}) {
       <figcaption>
         <p className="q" aria-live="polite">{r[0].slice(0, 4)}년 {r[0].slice(5)}분기</p>
         <p className="k0"><span>매출</span><b>{a(r[1])}<small>{unit} {cur}</small></b><em>{up == null ? '1년 전 값 없음' : `1년 전 ${a(y[1])}, ${up > 0 ? '+' : ''}${num(up, 1)}%`}</em></p>
-        {hasOp && <p className="k1"><span>영업이익</span><b>{a(r[2])}<small>{unit} {cur}</small></b><em>{y ? `1년 전 ${a(y[2])}` : '1년 전 값 없음'}</em></p>}
-        {hasM && <p className="k2"><span>영업이익률</span><b>{mar(r) == null ? '—' : num(mar(r), 1) + '%'}</b><em>{mar(y) == null ? '1년 전 값 없음' : `1년 전 ${num(mar(y), 1)}%`}</em></p>}
+        {hasOp && <p className="k1"><span>{L}</span><b>{a(r[K])}<small>{unit} {cur}</small></b><em>{y ? `1년 전 ${a(y[K])}` : '1년 전 값 없음'}</em></p>}
+        {hasM && <p className="k2"><span>{L}률</span><b>{mar(r) == null ? '—' : num(mar(r), 1) + '%'}</b><em>{mar(y) == null ? '1년 전 값 없음' : `1년 전 ${num(mar(y), 1)}%`}</em></p>}
       </figcaption>
-      <div ref={box} className="ecb" style={{blockSize: hasM ? 456 : 390}} role="img" tabIndex={0} onKeyDown={key} aria-label={`${name} 분기 매출과 영업이익 그래프. 왼쪽, 오른쪽 화살표로 분기를 옮겨요. 같은 숫자가 아래 표에 있어요.`} />
+      <div ref={box} className="ecb" style={{blockSize: hasM ? 456 : 390}} role="img" tabIndex={0} onKeyDown={key} aria-label={`${name} 분기 매출과 ${L} 그래프. 왼쪽, 오른쪽 화살표로 분기를 옮겨요. 같은 숫자가 아래 표에 있어요.`} />
       <p className="note">가장 짙은 막대는 고른 분기, 그다음 짙은 막대는 1년 전 같은 분기예요. 그래프에 마우스를 올리거나 누르면 분기가 바뀌어요.</p>
     </figure>);
 }

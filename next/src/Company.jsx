@@ -84,7 +84,7 @@ function Earn({c}) {
             <tr key={r[0]}><th scope="row">{qn(r[0])}{r[4] ? '*' : ''}</th><td className="bars" aria-hidden="true">{r[1] > 0 && <i style={{inlineSize: `${Math.max(0.5, r[1] / max * 100)}%`}} />}</td>
               <td className="num fig">{f(r[1])}</td><td className="num">{grow(r) > 0 ? '+' : ''}{times(grow(r), 1)}</td><td className="num">{f(r[2])}</td><td className="num">{times(r[1] && r[2] != null ? r[2] / r[1] * 100 : null, 0)}</td><td className="num ni">{f(r[3])}</td></tr>))}</tbody>
         </table></div>
-        <p className="note">{src}{E.note ? ' ' + E.note : ''} 앞에 −가 붙은 돈은 손실이에요.{rows.some(r => r[1] && r[2] != null && r[2] / r[1] < -10) ? ' 이익률 칸의 배는 손실이 매출의 몇 배인지예요.' : ''}{rows.some(r => r[4]) ? ' * 연간이나 누적 숫자에서 나머지 분기를 빼서 구한 값이에요.' : ''}{rows.every(r => r[2] == null) ? ' 이 회사는 공시에 영업이익을 따로 적지 않아요.' : ''}</p>
+        <p className="note">{src}{E.note ? ' ' + E.note : ''} 앞에 −가 붙은 돈은 손실이에요.{rows.some(r => r[1] && r[2] != null && r[2] / r[1] < -10) ? ' 이익률 칸의 배는 손실이 매출의 몇 배인지예요.' : ''}{rows.some(r => r[4]) ? ' * 연간이나 누적 숫자에서 나머지 분기를 빼서 구한 값이에요.' : ''}{rows.every(r => r[2] == null) ? ' 이 회사는 공시에 영업이익을 따로 적지 않아서 그래프에는 순이익을 그렸어요.' : ''}</p>
       </section>
       {cashRows.length > 1 && <section className="cashq">
         <h2>들어오고 나간 현금</h2>
