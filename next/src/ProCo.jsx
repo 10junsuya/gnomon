@@ -79,7 +79,7 @@ export function table(P, t) {
 }
 
 /* 최근 1년: 분기마다 앞 세 분기를 더한다. 한 분기라도 비면 비운다. 분기 말 숫자는 그대로, 비율은 더한 숫자로 다시 셈한다 */
-function yearOf(D, t, QS, P) {
+export function yearOf(D, t, QS, P) {
   const out = {}, its = itemsOf(t);
   QS.forEach((q, i) => { const o = {days: 365, calc: 0}, w = QS.slice(i - 3, i + 1).map(x => D[x]); its.forEach(m => { if (m.f) return; if (m.bs) o[m.k] = D[q]?.[m.k] ?? null; else if (m.u) o[m.k] = null; else o[m.k] = i > 2 ? year4(P, t, q, m.k, w.every(x => x?.[m.k] != null) ? w.reduce((s, x) => s + x[m.k], 0) : null) : null; }); out[q] = o; });
   QS.forEach(q => { const o = out[q], y1 = out[y0(q)], y2 = ago4(P, t, q, y1), y = y2 && y2 !== y1 ? {...y2} : y2; if (y && y2 !== y1) ITEMS.forEach(m => { if (m.f && m.k !== 'revg') y[m.k] = m.f({days: 365, ...y}); }); its.forEach(m => { if (m.f) o[m.k] = m.f(o, y); else if (m.g && m.u && m.parts) { const v = div(o[m.parts[0]], o[m.parts[1]]); o[m.k] = v == null || m.u === 'yr' ? null : v * 100; } }); its.forEach(m => { const v = o[m.k], b = y?.[m.k]; if (!m.u) o[m.k + '_y'] = v != null && b > 0 ? (v / b - 1) * 100 : null; }); if (y !== y1) Object.defineProperty(o, 'ago', {value: y || null, enumerable: false, configurable: true}); });
