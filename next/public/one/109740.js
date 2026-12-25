@@ -1,1 +1,0 @@
-(window.PROONE=window.PROONE||{})["109740"]={"k":"2. 주요 제품 및 서비스","s":[["제조부문",95.1]],"q":["제조부문 | 제품 | 이차전지장비, 카메라모듈장비, FPD용 Bonding System 및 In-line System | 이차전지장비, 카메라모듈장비, 중대형 FPD In Line Type Bonding, 수지도포검사기, 공정개선 등 | 36,934,517 | 85.5%","제품 | Linear System & 기타 | Linear System 외 | 4,150,401 | 9.6%"],"r":""}

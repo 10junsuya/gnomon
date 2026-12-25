@@ -1,1 +1,0 @@
-(window.PROONE=window.PROONE||{})["095610"]={"k":"2. 주요 제품 및 서비스","s":[["반도체 및 디스플레이, UVC LED 장비",85.5],["parts",14.5]],"q":["전사 | 제품(장비) | 반도체 및 디스플레이,UVC LED 장비 등 | - 반도체 장비 (PECVD, Gas Etcher 등)- 디스플레이 및 UVC LED 장비 | Challenger300HTi,Challenger300HTx,CUMAX Series 등 | 300,268 | 85.5%","제품 외(기타) | parts 등 | - 유지보수를 위한 부품, 서비스 등 | - | 50,848 | 14.5%"],"r":""}

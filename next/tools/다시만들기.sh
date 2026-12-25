@@ -5,7 +5,7 @@
 #   예: bash tools/다시만들기.sh /tmp/ai-j13/corpus/kr /tmp/filings-kr:/tmp/qkr/quarter-kr /tmp/ai30/t/raw
 # 차례 (앞의 것이 뒤의 바탕이라 바꾸면 안 돼요)
 #   ① evall   공시 → 계약(deal.json.gz), 회사마다 공시(evx), 오늘(today.js)
-#   ② prior   분기보고서에 다시 적은 1년 전 손익 → prior.json
+#   ② fiscal  결산 달이 12월이 아닌 회사의 분기를 달력에 맞추기 → fy.json, last3 원문에서 채울 3분기와 다른 돈 → last3.json, prior 분기보고서에 다시 적은 1년 전 손익 → prior.json
 #   ③ prokr ↔ prioryear   재무 → 앞 해 칸 → 재무. 둘이 서로의 답을 쓰므로 더 바뀌지 않을 때까지(많아야 여섯 번)
 #   ④ prosga  판관비를 견줄 수 없는 때, prointro 회사 소개
 #   ⑤ factall 생산, 매입, 고객, 점유율 (줄마다 원문과 맞추고, 걸린 줄은 감추고, 3%를 넘으면 멈춤)
@@ -29,7 +29,7 @@ open(f, 'w', encoding='utf-8').write(f"// {s}\nexport const {n} = new Set(('{' '
 P
 }
 if step 1 "공시와 계약" && [ $# -ge 3 ]; then bash tools/evall.sh "$3"; fi
-if step 2 "다시 적은 1년 전 손익"; then cp tools/prior.json "$W/prior0"; python3 -B tools/prior.py "$FILINGS"; python3 - "$W/prior0" tools/prior.json <<'P' || { cp "$W/prior0" tools/prior.json; exit 1; }
+if step 2 "다시 적은 1년 전 손익"; then cp tools/prior.json "$W/prior0"; python3 -B tools/fiscal.py "$FILINGS" "$BK"; python3 -B tools/last3.py "$FILINGS"; python3 -B tools/prokr.py > "$W/log"; python3 -B tools/prior.py "$FILINGS"; python3 - "$W/prior0" tools/prior.json <<'P' || { cp "$W/prior0" tools/prior.json; exit 1; }
 import json, sys
 a, b = (len(json.load(open(p))) for p in sys.argv[1:]); print('읽힌 회사', a, '→', b); sys.exit(b < .95 * a and '줄어서 멈춤')
 P
@@ -45,6 +45,7 @@ if step 3 "재무와 앞 해"; then
     if grep -qF "$n" "$W/seen"; then [ "$(stat -c %s "$W/py1")" -le "$(stat -c %s tools/prior-year.json)" ] || { cp "$W/py1" tools/prior-year.json; python3 -B tools/prokr.py > "$W/log2" || back; }; echo "두 답을 오가서 더 많이 찾은 쪽으로 정했어요"; ok=1; break; fi
   done
   if [ -n "$ok" ]; then echo "$i번 돌려 정해졌어요"; else echo "여섯 번을 돌려도 아직 바뀌어요"; back; fi; head -5 "$W/log2" | cut -c1-200; python3 -B tools/prokr_check.py | tail -3 || back
+  python3 -B tools/test_unit.py "$FILINGS" | tail -5 || back   # 화면의 3분기 숫자가 원문과 같은 돈, 같은 단위인지 모든 회사
 fi
 if step 4 "판관비, 소개"; then python3 -B tools/prosga.py; python3 -B tools/prointro.py "$BK"; fi
 if step 5 "사업보고서의 표"; then bash tools/factall.sh "$BK"; fi

@@ -15,10 +15,17 @@ def filing(c, p, k=0):
     open(p, 'w').write(s[i + 1:] if k else s[:i] if i > 0 else s)
 def one(c, p, year=None):
     """장부 하나. 금액을 원문과 다시 맞춰 안 맞는 줄은 빼요"""
+    z = ledger.P.get('fy', {}).get(c)
+    if z and (year or 'off' in z or z['m'] == 9): return None, 0, 0   # 결산 달이 다르면 한 해나 아홉 달이라는 말이 틀려요
+    if c in ledger.P.get('cur', {}): return None, 0, 0   # 원이 아닌 돈
     filing(c, p, 1 if year else 0); J = B(c, p, year).run()
     if 'fail' in J: return None, 0, 0
     n, bad = run(J, p); ids = {b[0] for b in bad}
     for k in BOX: J[k] = [x for x in J[k] if x['id'] not in ids]
+    if c in ledger.P.get('own', []): J['own'] = 1   # 연결을 더 안 내는 곳: 앞 숫자와 다른 것은 고쳐 적은 것이 아니에요
+    if z:   # 쌓인 숫자가 1월부터가 아니라 사업연도 첫 달부터예요
+        w = f"{z['m'] % 12 + 1}~9월"; q = lambda x: {k: (v if k in ('src', 'q') else q(v)) for k, v in x.items()} if isinstance(x, dict) else [q(v) for v in x] if isinstance(x, list) else x.replace('1~9월', w) if isinstance(x, str) else x
+        J = {k: v if k == 'q' else q(v) for k, v in J.items()}
     return J, n, len(ids)
 def flags(J):
     """찾기가 쓰는 표지"""

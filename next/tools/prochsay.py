@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""공급망 탭의 빈칸 채우기 (AI 없음). 쓰기: python3 prochsay.py <사업보고서 폴더(corpus/kr)> <deal.json.gz> <나갈 파일.json.gz>
+① top   3분기보고서 주석의 '매출의 10% 이상을 차지하는 고객'. 이름이 '고객 A'여도 금액과 비중을 적어요. 앞에서 읽은 1~9월 매출로 나눠 10% 안팎인지 맞을 때만 숫자를 쓰고, 아니면 문장만
+② u, c  표로 못 읽은 매입처, 고객 이름. '주요 매입처' 소제목 아래나 '매입처는 A, B' 문장에 있고, 아는 회사일 때만
+③ no    회사가 이름을 밝히지 않는다고 적은 문장"""
+import collections, gzip, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import prochk
+from procust import Known, clean, good, norm, pieces, LAW
+FI = os.environ.get('FILINGS', '/tmp/filings-kr'); n_ = lambda s: re.sub(r'\s+', ' ', s).strip()
+U = {'원': 1e-8, '천원': 1e-5, '백만원': 1e-2, '억원': 1.0}
+def num(s):
+    s = s.replace(' ', ''); m = re.fullmatch(r'(\d[\d,]*(?:\.\d+)?)(?:원|천원|백만원|억원)?', s); return float(m[1].replace(',', '')) if m else 0.0 if s in ('-', '－', '') else None
+def unit(l):
+    m = re.search(r'단위\s*[:：;]?\s*(백만원|천원|억원|원)', l.replace(' ', '')); return U[m[1]] if m else None
+TEN = re.compile(r'(?:10 ?%|10 ?퍼센트|100분의 ?10) ?(?:을|를|의)? ?(?:이상|초과|상회|넘).{0,60}(?:고객|거래처|매출처|거래 ?상대방|곳|개사)|(?:고객|거래처|매출처).{0,60}(?:10 ?%|10 ?퍼센트) ?(?:을|를|의)? ?(?:이상|초과|상회|넘)')
+WHO_ = re.compile(r'고객|거래처|매출처|업체|회사|기업|그룹|^\W?[가-하A-Z]\W?$|^[A-Z]{1,2}\W?[사社]|[A-Z가-하] ?(?:사|社)$|은행|공사$|공단$|Ltd|Inc|Corp|Co\b', re.I); NOWHO = re.compile(r'자산|부채|매출$|수익$|이익|비용|부문|대한민국|한국$|중국$|미국$|베트남$|유럽$|일본$|아시아|기타|재화나|시점에|걸쳐|국가$|아프리카|아메리카|오세아니아|^국[내외]$|해외|^외국$|채권|관련 금액|사업부|지배기업$')
+NONE = re.compile(r'(?:고객|거래처|매출처|거래 ?상대방).{0,30}(?:없|존재하지|해당 ?사항)|해당 ?사항 ?(?:이 ?)?없')
+BADN = re.compile(r'^(?:합 ?계|소 ?계|계|기 ?타|총 ?.*|매출액?|수 ?익.*|비 ?율|비 ?중|구 ?분|부 ?문|주요 ?고객.*합계|주요 ?고객(?:사|명)?|.*합계|당 ?분?기.*|전 ?분?기.*|3개월|누 ?적|누계|영업수익|외부 ?고객.*|.*부문|국내|해외|그 외.*|기업전체.*|\d.*)$')
+def nine(P):
+    Q = P['Q']; ix = P['cols'].index('rev')
+    def f(c):
+        v = P['co'].get(c)
+        if not v or v[4] != '12': return None
+        r = dict(zip(Q[v[6]:], v[7])); q = [(r.get(f'2026Q{i}') or [None] * 9)[ix] for i in (1, 2, 3)]
+        return None if None in q else sum(q)
+    return f
+def tbl(L, i):
+    """'10% 이상을 차지하는 고객' 줄 아래의 표 → [(이름, 억원, 원문)]"""
+    u = unit(L[i]); j = i + 1; H = []; out = []
+    while j < len(L) and j < i + 5 and ('|' not in L[j] or unit(L[j]) and not any(num(c) for c in L[j].split('|'))):
+        if L[j].startswith('#') or len(L[j]) > 90: return []
+        u = unit(L[j]) or u; j += 1
+    if not u: return []
+    k = 0; three = False; W = None
+    for l in L[j:j + 24]:
+        if '|' not in l: break
+        c = [n_(x) for x in l.split('|')]; v = [num(x) for x in c]; q = next((z for z in range(len(c)) if all(x is not None for x in v[z:])), len(c))
+        if q == len(c) or q == 0 or not any(v[q:]):
+            if out: break
+            H.append(c); three |= any(re.search(r'3 ?개월', x) for x in c); u = unit(l) or u; continue
+        N = v[q:]; nm = next((x for x in c[:q] if x and not BADN.fullmatch(x)), '')
+        if not H or not any(re.search(r'당 ?(?:분|3분)?기|2026|제 ?\d+|누 ?적|매출|금액', x) for h in H for x in h): break
+        W = W or len(N)
+        if len(N) != W: break
+        a = N[1] if three and W in (2, 4) else N[0]
+        if NOWHO.search(nm): return []
+        if nm and (WHO_.search(nm) or KN.why(clean(nm)) or good(nm) == -1): out.append((nm, a * u, l[:260]))
+        elif nm: return []
+    pct = None
+    D = collections.Counter(z[0] for z in out)
+    return [(f'{a} ({q[2].split(" | ")[0]})' if D[a] > 1 and n_(q[2].split('|')[0]) != a else a, b, c) for q in out for a, b, c in [q]] if len({(z[0], z[2].split('|')[0]) for z in out}) == len(out) else []
+def xbrl(L, i):
+    """'주요 고객에 대한 정보'가 옆으로 누운 표: 이름은 위 줄, 금액은 '수익' 줄"""
+    a = max(0, i - 8); b = i + 4; u = None; per = ''; nm = []
+    for j in range(a, min(b, len(L))):
+        l = L[j]
+        if l.startswith('## '): nm = []; per = ''; u = None
+        m = re.match(r'\s*(당분기|전분기|당기|전기)', l)
+        if m: per = m[1]; nm = []
+        u = unit(l) or u; c = [n_(x) for x in l.split('|')]
+        if c[0] == '' and len(c) > 1 and not re.search('3개월', l) and not any(num(x) for x in c): nm.append(c[1:])
+        if per in ('당분기', '당기') and u and re.match(r'(?:주요 ?고객에 대한 ?)?(?:수익|매출액|영업수익)', c[0]) and nm:
+            v = [num(x) for x in c[1:]]; h = next((h for h in reversed(nm) if len(h) == len(v)), None)
+            if h and None not in v:
+                O = [(x, y * u, l[:260]) for x, y in zip(h, v) if not re.search(r'합계|^기타|부문$|10 ?%', x) and not NOWHO.search(x) and y]
+                if O and len({x for x, *_ in O}) == len(O): return O
+    return []
+def sent(l):
+    """'… 거래처는 A이며, 매출액 782,128백만원(전분기: …)으로 총매출액의 34.27%' 문장만 잘라요"""
+    m = TEN.search(l); a = max([x.end() for x in re.finditer(r'다\.\s*|\)\s*(?=당분기|당기|연결)|정보\s*(?=당)', l[:m.start()])] or [0]); a = a if m.start() - a < 160 else m.start(); z = re.search(r'다\.|음\.|함\.|\.\s|$', l[m.end():]); return n_(l[a:m.end() + z.end()])[:300]
+def top(text, rev):
+    L = text.split('\n'); st = [i for i, l in enumerate(L) if l.startswith('=== ')]; L = L[st[0] if st else 0:st[1] if len(st) > 1 else len(L)]; m = re.search(r'rcpNo=(\d{14})', L[0] if L else '')
+    if not m or '분기보고서 (2026.09)' not in L[0]: return None
+    o = {'no': m[1]}; say = none = None
+    for i, l in enumerate(L):
+        if not TEN.search(l) or re.search(r'신용 ?위험|채권 ?(?:금액|잔액)|회수', l[:200]) or re.search(r'매출채권', sent(l)): continue
+        s = sent(l)
+        for T in ((lambda: tbl(L, i)), (lambda: xbrl(L, i))):
+            R = T()
+            if not R or not rev or rev <= 0: continue
+            p = [a / rev * 100 for _, a, _ in R]
+            if 9.4 <= max(p) <= 100.5 and sum(p) <= 104 and len(R) <= 12:
+                o['r'] = [[('고객 ' if re.fullmatch(r'\W?[A-Z가-하]\W*(?:\(?\*?주?\d*\)?)?', n) else '') + re.sub(r'\s*\(?\*+\d*\)?$|\s*\(주 ?\d+\)$', '', re.sub(r'^주요 ?고객 ?매출 ?', '고객 ', n))[:40], round(a, 1), round(q, 1), t] for (n, a, t), q in zip(R, p) if a > 0]; return o
+        if NONE.search(s) and '|' not in s: none = none or s
+        elif re.search(r'\d{3}|\d(?:\.\d+)? ?%', s.replace('10%', '').replace('10 %', '')) and '|' not in s and not re.search(r'다음과 같', s): say = say or s
+    if say: o['say'] = say
+    elif none: o['none'] = none
+    return o if len(o) > 1 else None
+HU = re.compile(r'(?:매입 ?처|구입 ?처|구매 ?처|공급 ?처|공급 ?업체|공급 ?사|매입 ?거래처|조달 ?처|(?:매입|구입|구매) ?업체)'); HC = re.compile(r'(?:매출 ?처|고객 ?사?|거래 ?처|판매 ?처|납품 ?처|수요 ?처)')
+HIDE = re.compile(r'(?:비밀|기밀|대외비|보안|영업적으로 ?보호|익명)|(?:매입처|구입처|구매처|공급처|매출처|고객사?|거래처|고객명|거래처명|상세 ?내용|정보|사항|내역|내용|명칭)[^.]{0,30}(?:기재|공시|공개|표기|표시)[^.]{0,8}(?:생략|않|아니|제외)|(?:기재|공시|공개|표기)(?:를|을)? ?생략')
+def say(sec, H, K, me):
+    """소제목 '주요 매입처' 아래 여덟 줄과, 한 줄 안의 문장. → (이름들 [(이름, 종목코드, 원문)], 밝히지 않는다는 문장)"""
+    L = sec.split('\n'); N = collections.OrderedDict(); no = None; ok = lambda q: good(q) == 1 and K.why(q)[:2] in ('co', 'la', 'de') and norm(q) != norm(me) and not re.search(r'\S\(주\)\S|^\(주\) ?와|종속 ?기업', q)
+    def put(q, l):
+        q = clean(q); w = K.why(q)
+        if ok(q) and not (w[:3] == 'co:' and not LAW.search(q) and len(norm(q)) < 3): N.setdefault(norm(q), (q, w[3:] if w[:3] == 'co:' else '', n_(l)[:260]))
+    for i, l in enumerate(L):
+        if '|' in l or not H.search(l): continue
+        for s in re.split(r'(?<=다\.)\s*|(?<=음\.)\s*|(?<=함\.)\s*', l):   # 문장
+            if not H.search(s): continue
+            if HIDE.search(s) and re.search(r'기재|생략|않|유보|가명|익명|간소화|제한', s) and 12 <= len(s) and not re.search(r'보안(?:이|을)? ?(?:중요|및|세미나|문제|서비스)|고객사 보안', s) and not re.search(r'신용 ?위험|대손|소송|경쟁사.{0,20}(?:대비|보다)|비밀번호|보안 ?(?:솔루션|제품|사업|시장)|가동률', s) and (H is HU or re.search(r'매출 ?처|거래처|고객(?:사|명)', s) and not (re.search(r'수주', s) and not re.search(r'매출 ?처|고객명|거래처명|상대방', s))): no = no or n_(s)[:260]
+            m = re.search(r'(?:주요 ?(?:[가-힣]{2,4} ?){0,2}|당사의|회사의|국내|해외) ?' + H.pattern + r'(?:로는|로서는|는|은|로|:|이며)?\s*[:：]?\s*(.{4,200}?)(?:등(?:이|으로|에|을|의|과|입|임|\s|$)|이 ?있|입니다|이며|이고|이다|$)', s)
+            if m and not re.search(r'특수(?:한)? ?관계|독과점|경쟁', s[:m.end() + 30]):
+                Q = [re.sub(r'^(?:와|과|및|또는|이 중|[A-Z]+(?:은|는)) ?(?=\(주\)|㈜)', '', clean(q)) for p in pieces(m[1]) for q in re.split(r'(?<=[가-힣A-Za-z)]) ?(?:와|과|및) (?:연결 ?)?(?:종속 ?회사 ?)?(?=[가-힣A-Z(㈜])', p)]
+                Q = [re.sub(r'(?<=[가-힣]{2})(?:로|이)$', '', q) for q in Q]
+                for q in Q: put(q, s)
+                if any(norm(q) in N for q in Q):   # 아는 회사와 나란히 적힌 이름
+                    for q in Q:
+                        if good(q) == 1 and 2 < len(q) <= 20 and ' ' not in q and not re.search(r'업체|회사|기업|시장|고객|제품|부품|판매|구매|[을를은는]$', q) and norm(q) != norm(me): N.setdefault(norm(q), (q, '', n_(s)[:260]))
+        if len(l) <= 70 and re.search(r'주요 ?' + H.pattern, l) and not re.search(r'다\.|습니다', l):   # 소제목
+            for q in L[i + 1:i + 14]:
+                if re.match(r'\s*(?:##|[\[■□]|\(?[가-하\d]{1,2}[).]\s*\S{2,})', q) and '|' not in q and len(q) < 60: break
+                if '|' in q:
+                    c = [n_(x) for x in q.split('|')]
+                    for x in c[:4] if H is HC else c:
+                        if num(x) is None and len(x) < 90:
+                            for y in pieces(x): put(y, q)
+                elif HIDE.search(q) and not re.search(r'특수(?:한)? ?관계', q) and len(q) < 400: no = no or n_(re.split(r'(?<=다\.)\s*', q)[0])[:260]
+                elif q.strip() and len(q) < 200:
+                    for y in pieces(re.sub(r'\s*(?:등(?:이 있습니다|입니다|이|임)?\.?|입니다\.)$', '', q)): put(y, q)
+    return list(N.values())[:12], no
+from probuy import NOSUP, SUPNO, ORG
+MASK = re.compile(r'(?:(?:국내|해외|외주 ?가공처|매입 ?처|거래처|구매처|공급처|업체) ?)?[A-Z가-하]\d? ?(?:사|社|업체|기업)|(?:매입 ?처|거래처|업체) ?[A-Z\d]|.*[*○●]+.*|[가-힣]O+|[A-Z]제약')
+NOTN = re.compile(r'%|^본?국내$|^[A-Z]\d$|류$|^(?:원단|필름|LNG|LPG|암모니아|카타르|Fe-Si|원유|전력|연료|경유|항공유|도시가스|목장|낙농가|OPC|철스크랩)$|연료$|[a-zA-Z]기$|종속 ?회사|자회사|특수 ?관계')
+def cols(sec, K, me):
+    """머리에 '매입처' 칸이 있는 표에서 그 칸만. → (이름들, 이름을 A사, B사로 가려 적은 줄)"""
+    L = prochk.join(sec); N = collections.OrderedDict(); mask = None; i = 0; hd = re.compile(r'^(?:주요 ?)?' + HU.pattern + r'(?: ?명)?(?:\([^)]*\))?$|^(?:업체|거래처) ?명$')
+    while i < len(L):
+        H = [n_(x) for x in L[i].split('|')]; a = next((k for k, x in enumerate(H) if hd.search(x) and not SUPNO.search(x)), None) if len(H) > 1 else None
+        if a is None or re.search(r'매출|판매|공시지가|차입|임차', L[i]): i += 1; continue
+        B_ = [len(q.split('|')) for q in L[i + 1:i + 30] if '|' in q]
+        if re.match(r'비 ?고$', H[-1]) and a < len(H) - 1 and B_ and max(B_) == len(H) - 1: H = H[:-1]
+        j = i + 1; near = ' '.join(L[max(0, i - 4):i]); ok = re.search(r'매입|구입|구매|원 ?재 ?료|공급', near + L[i])
+        while j < len(L) and '|' in L[j] and j < i + 40:
+            c = [n_(x) for x in L[j].split('|')]; W = len(H); C = [c[a]] if len(c) >= W else [c[len(c) - (W - a)]] if len(c) >= W - a and len(c) - (W - a) >= 0 else []
+            if len(c) == W + 1: C = [c[a + 1]]
+            for x in C if ok else []:
+                if not x or num(x) is not None or re.search(r'습니다|\d{3}', x) or SUPNO.search(x): continue
+                P = [clean(y) for p in pieces(x) for y in re.split(r'(?<=[가-힣)]) ?(?:및|와|과) (?=[가-힣A-Z(㈜])', p)]
+                if any(MASK.fullmatch(y) for y in P): mask = mask or n_(L[j])[:260]; continue
+                for y in P:
+                    y = re.sub(r'^(.{3,})\1$', r'\1', y); w = K.why(y)
+                    if NOTN.search(y): continue
+                    if good(y) != 1 or norm(y) == norm(me) or NOSUP.search(y) or NOSUP.search(y.replace(' ', '')) or ORG.match(y) or re.search(r'^(?:기타|다수|개인|농가|국내|해외|수입|내수|원화|외화|상동)|매출$|업체|없음|관계', y) or len(y) < 2: continue
+                    if w or re.search(r'(?:외|外|등)\s*(?:\d+ ?(?:개)?(?:사|社)?)?$', x) or len(P) > 1 or len(c) == W: N.setdefault(norm(y), (y, w[3:] if w[:3] == 'co:' else '', n_(L[j])[:260]))
+            j += 1
+        i = j
+    return list(N.values())[:12], mask
+def main(src, deals, dst):
+    t = open(os.environ.get('PROKR') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '../public/prokr.js'), encoding='utf-8').read(); P = json.loads(re.sub(r';?\s*$', '', t.split('window.PROKR=', 1)[1].split('\n')[0])); R9 = nine(P); K = Known(src, deals); globals()['KN'] = K; O = {}; n = collections.Counter()
+    for f in sorted(os.listdir(src)):
+        c = f[:6]; x = json.load(gzip.open(os.path.join(src, f), 'rt', encoding='utf-8')); o = {}; ys = [k for k, r in x['reports'].items() if r.get('biz')]; q = f'{FI}/{c}.txt.gz'
+        if os.path.exists(q):
+            z = top(gzip.open(q, 'rt', encoding='utf-8').read(), R9(c))
+            if z: o['top'] = z; n['10% 고객 숫자' if 'r' in z else '10% 고객 문장' if 'say' in z else '10% 고객 없음']  += 1
+        if ys:
+            for t, s in x['reports'][max(ys)]['biz'].items():
+                for k, a, H in (('u', '3.', HU), ('c', '4.', HC)):
+                    if not t.startswith(a): continue
+                    N, no = say(s, H, K, x['name'])
+                    if k == 'u':
+                        N2, mk = cols(s, K, x['name']); N = N2 or N
+                        if mk and not N: o['mku'] = mk; n['u 가림'] += 1
+                    if N: o[k] = [list(v) for v in N]; n[k + ' 이름'] += 1
+                    if no: o['no' + k] = no; n[k + ' 안 밝힘'] += 1
+        if o: O[c] = o
+    json.dump(O, gzip.open(dst, 'wt', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); print(dict(n))
+if __name__ == '__main__': main(*sys.argv[1:4])

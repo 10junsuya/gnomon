@@ -1,1 +1,0 @@
-(window.PROONE=window.PROONE||{})["348210"]={"n":["AEGIS","KROKY","Setup"],"q":["제품 | AEGIS-DP | 2016.09 | - | - | - | 34,061(33.7%) | 검사모드: Dark-field, Bright-field","당사의 KROKY 장비는 12단 HBM3E부터 실제 양산 라인에 적용되어,","용역매출 | Setup, Repair비용, wafer검사 등 | 국내 | 8,458 | 4,095 | 3,520"],"r":"20260323000883"}

@@ -78,10 +78,12 @@ export const aiOf = k => all()[k] || null; export function aiPut(k, v) { const o
 /* 상장사에 미리 만들어 둔 것(public/askai/<코드>.js, 만드는 것은 toapp.py). 없으면 빈 목록이고 규칙 질문이 그대로 나온다.
    읽을 때 다시 거른다: 자리표가 남았거나, 물음이 아니거나, 쓸 수 있는 값(s)에 없는 숫자가 들었거나, 만든 뒤에 우리 재무 숫자가 바뀐 질문은 버린다 */
 const TOK = /(?:\d[\d,]*조 ?)?\d[\d,]*(?:\.\d+)?(?:억|조|만)? ?(?:원|%p|%|달러)/g, KEYS = {'매출': 'rev', '영업이익': 'op', '순이익': 'ni', '재고자산': 'inv', '매출채권': 'ar'};
+/* "−1조 2,345억 원"을 억으로. 질문은 원문에서 한 번만 반올림해서, 우리 재무 칸과 끝자리 1이 다를 수 있다 */
+const eok = v => { const m = /^(−?)(?:([\d,]+)조)? ?(?:([\d,.]+)(억|만))? ?원$/.exec(String(v).trim()); if (!m) return NaN; const n = x => +String(x || 0).replace(/,/g, ''); return (m[1] ? -1 : 1) * (n(m[2]) * 1e4 + n(m[3]) * (m[4] === '만' ? 1e-4 : 1)); };
 export function sound(x, now) {
   if (!x || typeof x.q !== 'string' || !/[?？]$/.test(x.q.trim()) || /[{}]|undefined|NaN/.test(x.q) || !Array.isArray(x.ev) || !WHO[x.k]) return false;
   if (Array.isArray(x.s)) { const s = x.s.join(' ').replace(/\s/g, ''); if ((x.q.match(TOK) || []).some(n => !s.includes(n.replace(/\s/g, '')))) return false; }
-  return !now || x.ev.every(([l, v]) => { const k = KEYS[String(l).trim()]; return !k || now[k] == null || W(now[k]) === v; });
+  return !now || x.ev.every(([l, v]) => { const k = KEYS[String(l).trim()]; return !k || now[k] == null || W(now[k]) === v || Math.abs(eok(v) - now[k]) <= Math.max(1, Math.abs(now[k]) * .002); });
 }
 /* 답할 사람: 돈 이야기는 재무, 공장과 제품과 고객은 사업 책임자. 나머지는 갈래대로 */
 const MAN = x => (/환율|파생|순이익|순손실|현금|차입|빚|부채|전환사채|유상증자|매출채권|평가손실|원가율|이익률|재고자산/.test(x.q) ? '재무 책임자' : /가동|공장|임상|고객|입점|제품|증설|출시|요금제|수주|주문|양산|개발|납품|생산/.test(x.q) ? '사업 책임자' : WHO[x.k]);

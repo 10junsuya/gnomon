@@ -170,18 +170,46 @@ W = [w.split('|') for w in W]
 def rx(p): return re.escape(p) if not re.fullmatch(r'[A-Za-z0-9\-/]+', p) else r'(?<![A-Za-z0-9])' + re.escape(p) + r'(?![A-Za-z0-9])'
 ONE = {'화장품 ODM': r'화장품[^|\n]{0,24}(?:ODM|OEM)|(?:ODM|OEM)[^|\n]{0,16}화장품', '김': r'조미김|마른김|김스낵|재래김|돌김', 'IDC': r'(?<![A-Za-z])IDC(?![A-Za-z])', '교육': r'교육사업|교육 사업|학원|학습지|교육서비스|교육 서비스', '위성': r'위성체|인공위성|위성시스템|위성 시스템|위성통신|초소형위성|초소형 위성', '공연': r'공연사업|공연기획|공연 기획|콘서트', '골프': r'골프장|골프클럽|골프용품|스크린골프|골프웨어|골프공', '신발': r'신발', '여행': r'여행사업|여행상품|여행 상품|패키지여행|여행알선', '구리': r'전기동|구리', '벌크': r'벌크선|벌크화물|벌크 화물', 'VR': r'(?<![A-Za-z])VR(?![A-Za-z])', '수소': r'수소연료|수소전기|수소충전|수소 충전|수소탱크|수소저장|수소 저장|수소차|수소생산|수소 생산|액화수소|수전해|그린수소', '백신': r'백신(?!\s?(?:프로그램|소프트))', '니켈': r'니켈'}
 AMT = re.compile(r'\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)? ?%|\| *\d+\.\d+ *(?:\||$)'); CHAN = re.compile(r'판매 ?경로|판매 ?조직|대리점|직판|→|매출처|채널|할인점')
+UTIL = re.compile(r'(?:^|> |, )(?:스팀|증기|전기|전력|용수|하역|운송|발전|폐수|열)(?: |$|,)|합계|소계'); TOT = re.compile(r'^(?:모두|합계|총계|전체|계)$')
+def one(c):
+    """매출이 큰 차례의 부문: [(적힌 줄, 비중)]"""
+    p = PUB + f'one/{c}.js'
+    if not os.path.exists(p): return []
+    o = js(p); return [(q, s[1]) for q, s in zip(o.get('q') or [], o.get('s') or [])]
+def js(p): t = open(p, encoding='utf-8').read(); return json.loads(t[t.index(']=') + 2:].rstrip().rstrip(';'))
+WD = lambda t: {w for w in re.findall(r'[가-힣]{2,}|[A-Za-z]{2,}', t) if w not in ('사업', '부문', '사업부문', '제품', '상품', '매출', '기타', '제조', '공장', '국내', '해외', '내수', '수출', '등')}
+def rate(f, o, y):
+    """회사 전체의 가동률: [올해, 작년, 줄 이름, 가장 낮은 줄, 가장 높은 줄]. 회사가 적은 전체 값이 있으면 그것, 없으면 단위가 같은 줄끼리 능력으로 무게를 둔 값.
+    공장 하나의 가장 낮은 값을 회사 값으로 쓰지 않는다. 단위가 다른 묶음은 낮은 값과 높은 값을 같이 둔다"""
+    M = [r for r in o.get('make') or [] if not UTIL.search(r['t'])]; pv = str(o['y'] - 1)
+    def rt(r, q):
+        v = r['rate'].get(q)
+        if v is None and not r.get('nr') and r['out'].get(q) is not None and r['cap'].get(q): v = r['out'][q] / r['cap'][q] * 100
+        return v if v is not None and 1 <= v <= 160 else None
+    def put(v, b, n, lo, hi): return [round(v, 1), round(b, 1) if b is not None else None, n[:24], round(lo, 1), round(hi, 1)]
+    for r in M:
+        if r.get('s') and TOT.match(r['t'].split(' > ')[-1].strip()) and rt(r, y) is not None and sum(1 for q in M if q.get('s') and rt(q, y) is not None) == 1: return put(rt(r, y), rt(r, pv), '회사 전체', rt(r, y), rt(r, y))
+    A = [r for r in M if not r.get('s') and rt(r, y) is not None]
+    if not A: return None
+    S = one(f[:-3]); sq = lambda t: re.sub(r'\s', '', t); has = lambda q: any(w in sq(q) or w[:2] in sq(q.split(' | ')[0]) for r in M for w in WD(r['t']) | WD(sq(r['t'])))
+    if S and S[0][1] >= 50 and not re.match(r'상품|내수|수출|국내|해외|제품|전사|재화', sq(S[0][0])) and not any('전사' in r['t'] for r in M) and not has(S[0][0]) and any(WD(q) & WD(r['t']) for q, _ in S[1:] for r in M): return None   # 가장 큰 사업의 공장이 자료에 없다
+    G = {}
+    for i, r in enumerate(A): G.setdefault((r['u'], 1) if r['cap'].get(y) else (r['u'], 'x', i), []).append(r)
+    V = []
+    for k, L in G.items():
+        c = sum(r['cap'].get(y) or 0 for r in L); v = sum(rt(r, y) * (r['cap'].get(y) or 0) for r in L) / c if c else rt(L[0], y)
+        P = [r for r in L if rt(r, pv) is not None and (r['cap'].get(pv) or not c)]; cp = sum(r['cap'].get(pv) or 0 for r in P); b = None if len(P) < len(L) else sum(rt(r, pv) * (r['cap'].get(pv) or 0) for r in P) / cp if cp else rt(P[0], pv)
+        V.append((v, b, L))
+    lo, hi = min(v for v, *_ in V), max(v for v, *_ in V); top = WD(S[0][0]) if S else set()
+    v, b, L = max(V, key=lambda z: (any(top & WD(r['t']) for r in z[2]), len(z[2]))); n = L[0]['t'].split(' > ')[-1]
+    return put(v, b, n if len(A) == 1 else f'공장 줄 {len(L)}개', lo, hi)
 def facts():
     """fact 에서 가동률, 고객 비중, 계약, 투자"""
     F = {}
     for f in os.listdir(PUB + 'fact'):
-        t = open(PUB + 'fact/' + f, encoding='utf-8').read(); o = json.loads(t[t.index(']=') + 2:]); x = {}; y = str(o['y']); big = {}
-        for r in o.get('make') or []: big[r['u']] = max(big.get(r['u'], 0), r['cap'].get(y) or r['out'].get(y) or 0)
-        for r in o.get('make') or []:
-            v = r['cap'].get(y) or r['out'].get(y) or 0
-            if r.get('s') or v and v < big[r['u']] * .15: continue
-            def rt(q): return r['rate'].get(q) if r['rate'].get(q) is not None else (r['out'][q] / r['cap'][q] * 100 if not r.get('nr') and r['out'].get(q) is not None and r['cap'].get(q) else None)
-            a, b = rt(y), rt(str(o['y'] - 1))
-            if a is not None and 1 <= a <= 160: x['rate'] = [round(a, 1), round(b, 1) if b is not None and 1 <= b <= 160 else None, r['t'].split(' > ')[-1][:24]]; break
+        t = open(PUB + 'fact/' + f, encoding='utf-8').read(); o = json.loads(t[t.index(']=') + 2:]); x = {}; y = str(o['y'])
+        w = rate(f, o, y)
+        if w: x['rate'] = w
         p = [(q[1], e[0]) for e in o.get('cust') or [] for q in e[2] if q[1] is not None and 0 < q[1] <= 100 and q[3:4] == ['전체'] and not q[4]]   # 분모가 회사 전체이고 한 곳인 비중만
         if p: x['cust'] = [round(max(p)[0], 1), max(p)[1]]
         L = [d for d in o.get('deal') or [] if d['live'] and d['a']]
@@ -218,7 +246,7 @@ def main(src, repo):
             elif not re.search('기업설명회|소유주식|주주총회|감사보고서|주주명부|기준가|안내공시|보고서|풍문|주식명의|추가상장|변경상장', z): un[z[:24]] += 1
     for c in E:
         for k in E[c]: E[c][k].sort(reverse=True); E[c][k] = E[c][k][:12]
-    F = facts()
+    F = facts(); amounts(E, last)
     out = {'asof': last, 'ev': E, 'f': F, 'cu': buyers()}; s = 'window.PROFIND=' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';'; open(PUB + 'find.js', 'w', encoding='utf-8').write(s)
     print('사건', len(E), {k: sum(k in v for v in E.values()) for k, _ in EV}, f'{len(s) / 1e6:.1f}MB', last); print('못 넣은 제목', un.most_common(25)); print('사실', {k: sum(k in v for v in F.values()) for k in ('rate', 'cust', 'ord', 'inv')})
     P = [re.compile('|'.join(ONE.get(p) or rx(p) for p in w)) for w in W]; ALL = re.compile('|'.join(f'(?:{p.pattern})' for p in P)); IX = [{} for _ in W]
@@ -242,9 +270,26 @@ def main(src, repo):
             if len(q) > 130: s0 = max(0, j - 50); q = ('… ' if s0 else '') + q[s0:s0 + 125].strip() + ' …'
             IX[i][c] = [3 if top or len(pr) >= 8 else 2 if pr else 1, len(hit), q]
     s = 'window.PROFINDW=' + json.dumps({'w': W, 'x': IX}, ensure_ascii=False, separators=(',', ':')) + ';'; open(PUB + 'findw.js', 'w', encoding='utf-8').write(s); print('말', len(W), f'{len(s.encode()) / 1e6:.1f}MB'); print([(w[0], sum(v[0] == 3 for v in x.values()), len(x)) for w, x in zip(W, IX)])
+def amounts(E, last):
+    """공시마다 회사가 적은 금액(억 원)과 매출이나 자기자본에 견준 비율을 붙인다: [날짜, 번호, 자회사, 금액, 비율]. 읽지 못한 공시는 비워 둔다. 중대재해 발생도 넣는다"""
+    n = collections.Counter(); g = collections.Counter()
+    for c in os.listdir(PUB + 'evx'):
+        o = js(PUB + 'evx/' + c); c = c[:-3]; A = {}
+        for e in o['i']:
+            if e.get('amt') or e.get('pct') is not None:
+                for no in [e['no'], *[x[1] for x in e.get('fix') or []]]: A[no] = (round(e['amt'] / 1e8, 1) if e.get('amt') else None, e.get('pct'), e.get('of'))
+            t = e.get('t') or ''; kk = 'acci' if t == '중대재해 발생' else 'ctrl' if '경영권분쟁' in t and '제기' in t else 'pat' if re.search(r'특허권? ?취득', t) else None   # 제목 묶음에 없는 사건
+            if kk and FROM <= e['d'] <= last and not any(z[1] == e['no'] for z in E.get(c, {}).get(kk, [])): E.setdefault(c, {}).setdefault(kk, []).append([e['d'], e['no']] + ([1] if e.get('sub') else []))
+        for k, L in E.get(c, {}).items():
+            if k in ('acci', 'ctrl', 'pat'): L.sort(reverse=True); continue
+            for i, z in enumerate(L):
+                n[k] += 1; a = A.get(z[1])
+                if a and k in AMTS: g[k] += 1; L[i] = [z[0], z[1], z[2] if len(z) > 2 else 0, a[0], a[1] if k in PCTS and (k not in ('con', 'end') or '매출' in (a[2] or '매출')) else None]
+    print('금액을 읽은 공시', {k: f'{g[k]}/{n[k]}' for k in AMTS})
+AMTS = ('cb', 'bw', 'eb', 'paid', 'both', 'buy', 'sell', 'acq', 'disp', 'fac', 'con', 'end', 'guar', 'law'); PCTS = ('con', 'end', 'fac', 'acq', 'disp')
 def again():
     """공시 목록은 그대로 두고 fact 에서 온 숫자만 새로"""
-    p = PUB + 'find.js'; s = open(p, encoding='utf-8').read(); o = json.loads(s[s.index('=') + 1:].rstrip().rstrip(';')); a = o['f']; o['f'] = b = facts(); o['cu'] = buyers()
+    p = PUB + 'find.js'; s = open(p, encoding='utf-8').read(); o = json.loads(s[s.index('=') + 1:].rstrip().rstrip(';')); a = o['f']; o['f'] = b = facts(); o['cu'] = buyers(); amounts(o['ev'], o['asof'])
     if len(b) < len(a) * .9: raise SystemExit(f'회사가 너무 줄었어요: {len(a)} -> {len(b)}')
     open(p + '.new', 'w', encoding='utf-8').write('window.PROFIND=' + json.dumps(o, ensure_ascii=False, separators=(',', ':')) + ';'); os.replace(p + '.new', p); print('회사 찾기의 사실', {k: (sum(k in v for v in a.values()), sum(k in v for v in b.values())) for k in ('rate', 'cust', 'ord', 'inv')})
 if __name__ == '__main__': again() if sys.argv[1:] == ['--fact'] else main(sys.argv[1], sys.argv[2])

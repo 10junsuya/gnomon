@@ -15,6 +15,6 @@ for (const t of show.length ? show : Object.keys(P.co)) {
   for (const g of G) st[g.h] = (st[g.h] || 0) + (g.a.some(a => !a.dim) ? 1 : 0);
   /* 방향: '늘었어요'면 이번이 크고, 문장의 두 금액이 그 칸의 값 */
   for (const a of L.filter(a => a.k && !['sea'].includes(a.id))) { const w = D[LQ][a.k], b = (['inv', 'ar', 'cash', 'liab', 'capex', 'cfo'].includes(a.k) ? D[y0(LQ)] : 'ago' in D[LQ] ? D[LQ].ago : D[y0(LQ)])[a.k], s = moveSay(a.k, w, b); T(`${a.k} 말과 숫자 ${a.s}`, a.s.startsWith(s) && (!/늘었어요\.$|흑자가 됐어요\.$/.test(s) || w > b) && (!/줄었어요\.$/.test(s) || (/손실/.test(s) ? w > b : w < b))); }
-  for (const a of L.filter(a => a.no)) { const i = X.i.find(z => z.no === a.no || z.fix?.some(f => f[1] === a.no)); T('공시 번호', !!i); T('자회사의 일을 회사 일처럼 ' + a.s, !i.sub || /자회사/.test(a.s)); if (i.d < '20260701') T('옛 공시를 새것처럼 ' + a.s, /고쳤어요/.test(a.s)); }
+  for (const a of L.filter(a => a.no)) { const i = X.i.find(z => z.no === a.no || z.fix?.some(f => f[1] === a.no)); T('공시 번호', !!i); T('자회사의 일을 회사 일처럼 ' + a.s, !i.sub || /자회사/.test(a.s)); if (i.d < '20260701') T('옛 공시를 새것처럼 ' + a.s, /고친 공시예요/.test(a.s)); }
 }
 if (!show.length) { console.log('시험', n, '떨어짐', bad.length, '줄', len, st); bad.slice(0, 40).forEach(b => console.log(...b)); process.exit(bad.length ? 1 : 0); }

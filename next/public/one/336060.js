@@ -1,1 +1,0 @@
-(window.PROONE=window.PROONE||{})["336060"]={"k":"2. 주요 제품 및 서비스","s":[["SMART-SM",25.0],["GeOnAirXGeOnAIGeOnCity",21.0],["공간정보 SI",20.4]],"q":["공간정보 SM | SMART-SM | 15,509,497 | 25.0","공간정보 플랫폼 | GeOnAirXGeOnAIGeOnCity | 13,785,488 | 21.0","솔루션 | 공간정보 SI | WeMapWeFramworkImFramwork | 11,937,941 | 20.4 | 주1)"],"r":""}

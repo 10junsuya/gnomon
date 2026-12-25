@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["032580"]={"k":"2. 주요 제품 및 서비스","s":[["반도체",100.0]],"q":["제 조 | 제품매출 | 반도체 | Mobile Application용 Memory | Fidelix | 52,229(97.4%)","기타매출 | 기타 | Memory 설계용역 등 | - | 1,386(2.6%)"],"r":""}

@@ -77,8 +77,9 @@ def filing(t, con):
     return R, no
 def main(BK, FL):
     s = open(H + '/../public/prokr.js').read(); J = json.loads(s[s.index('{'):s.rindex('}') + 1]); P, Q, C = J['co'], J['Q'], {k: i for i, k in enumerate(J['cols'])}; old = J.get('re', {})
-    out, st = {}, collections.Counter()
+    out, st = {}, collections.Counter(); FY = J.get('fy', {})
     for c, x in P.items():
+        if c in FY or c in J.get('cur', {}): continue   # 결산 달이 다르면 한 해와 아홉 달의 뜻이 달라요. 이 표는 12월 결산만 (fiscal.py)
         at = lambda q: (lambda i: x[7][i] if 0 <= i < len(x[7]) else None)(Q.index(q) - x[6]) if q in Q else None; raw = old.get(c, {}).get('e', {})   # 앞서 바꾼 잔액은 처음 값으로 되돌려 견준다(다시 돌려도 같은 답)
         def year(y):
             o = {}

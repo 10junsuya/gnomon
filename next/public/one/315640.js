@@ -1,1 +1,1 @@
-(window.PROONE=window.PROONE||{})["315640"]={"k":"2. 주요 제품 및 서비스","s":[["DEEP:SECURITY, DEEP:FACTORY",90.1],["DEEP:NEURO, DEEP:CHEST",9.9]],"q":["산업AI | DEEP:SECURITY, DEEP:FACTORY | 6,734,427 | 90.1","의료AI | DEEP:NEURO,DEEP:CHEST, DEEP:LUNG | 737,564 | 9.9"],"r":""}
+(window.PROONE=window.PROONE||{})["315640"]={"k":"2. 주요 제품 및 서비스","s":[["산업AI",90.1],["의료AI",9.9]],"q":["산업AI | DEEP:SECURITY, DEEP:FACTORY | 6,734,427 | 90.1","의료AI | DEEP:NEURO,DEEP:CHEST, DEEP:LUNG | 737,564 | 9.9","합계 | 7,471,991 | 100.0"],"r":""}

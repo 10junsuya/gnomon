@@ -47,6 +47,13 @@ export function Mark({P, t, q, k, of}) {
   return <>{W.map(([w, n]) => <p key={w} className="tno"><b>{n}</b> {w}</p>)}{S && ['rev', 'op', 'opm', 'assets', 'revg'].includes(k) && <p className="tno">이 표는 개별 재무제표예요. DART 주요 계정에는 같은 분기 {k === 'assets' ? `자산총계가 ${won(S[3])}` : `매출이 ${won(S[1] ?? 0)}`} 원으로 적혀 있어요(연결이 있으면 연결).</p>}</>;
 }
 
+/* 판관비를 1년 전과 바로 견줄 수 없는 때 (tools/prosga.py) */
+let sgw; const loadSga = () => (sgw ??= new Promise(ok => { if (window.PROSGA) return ok(window.PROSGA); const s = document.createElement('script'); s.src = './sgam.js'; s.onload = () => ok(window.PROSGA); s.onerror = () => { sgw = null; ok(null); }; document.head.append(s); }));
+export function Sga({t, q, k, of, per}) {
+  const mine = (of || [k]).includes('sga'), [S, setS] = useState(window.PROSGA || null); useEffect(() => { if (!mine) return; let on = 1; loadSga().then(v => on && setS(v)); return () => { on = 0; }; }, [mine]);
+  const c = S?.co?.[t]; return mine && c && (per === 'q' ? c.q?.includes(q) : q.endsWith('Q4') && c.y?.includes(q.slice(0, 4))) ? <p className="tno">{S.say}</p> : null;
+}
+
 /* 최근 1년으로 볼 때: 더한 네 분기를 그대로 보여 준다 */
 export function Four({qs, D, m, k, fmt, go}) {
   if (m.bs) return <p className="tno">분기 말 숫자라 더하지 않고 마지막 분기 것을 써요.</p>; if (m.u) return null;

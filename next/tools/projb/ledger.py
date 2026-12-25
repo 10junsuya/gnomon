@@ -9,7 +9,7 @@ LQ, PQ, YQ = '2026Q3', '2026Q2', '2025Q3'
 _p = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../public/prokr.js')).read(); P = json.loads(_p[_p.index('{'):_p.rindex('}') + 1]); QS = P['Q']; C = P['cols']
 won = lambda v: ('−' if v < 0 else '') + (f'{abs(v)/1e4:,.2f}조' if abs(v) >= 1e4 else f'{abs(v):,.0f}억' if abs(v) >= 10 or abs(v) < .05 else f'{abs(v):,.1f}억'); W = lambda v: won(v) + ' 원'
 bat = lambda s: (ord(s[-1]) - 0xac00) % 28 if '가' <= s[-1] <= '힣' else (1 if re.search('[LMNRlmnr136780]$', s) else 0)
-clean = lambda s: re.sub(r'^본사 소재지 국가$', '본사가 있는 나라', re.sub(r'\s+', ' ', re.sub(r', 판관비|\((?:금융수익|금융원가|금융비용)\)|\s*\((?:주|\*)[^)]*\)|\(매출액\)|^(?:[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩIVX]+|\d{1,2})\. ?', '', s)).strip())
+clean = lambda s: re.sub(r'^본사 소재지 국가$', '한국', re.sub(r'\s+', ' ', re.sub(r', 판관비|\((?:금융수익|금융원가|금융비용)\)|\s*\((?:주|\*)[^)]*\)|\(매출액\)|^(?:[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩIVX]+|\d{1,2})\. ?', '', s)).strip())
 iga = lambda s: s + ('이' if bat(re.sub(r'\W+$', '', s) or '가') else '가'); eun = lambda s: s + ('은' if bat(re.sub(r'\W+$', '', s) or '가') else '는')
 FIN = re.compile('은행|보험|증권|금융|지주·투자')
 def tab(c):
@@ -164,6 +164,22 @@ def find(nd, pat):
     for k in nd.kids:
         r = find(k, pat)
         if r: return r
+def plain(t):
+    """'0억 원으로 바뀌어', 회계 표의 붙여 쓴 이름을 읽히는 말로"""
+    t = re.sub(r'(?:세후 ?)?중단(?:된)? ?영업(?:부문)?(?: ?(?:당기|분기)?순)?(?:이익|손익|손실)(?:\((?:손실|이익|손익)\))?', '접은 사업의 손익', t); Z = r'(?<![\d.,])0억 원'
+    t = re.sub(rf'^(.+?)[은는] ((?:이익 |손실 )?[−\d.,조억]+ 원)에서 (?:이익 |손실 )?{Z}으로 바뀌어', lambda m: f'{eun(m[1])} 1년 전 {m[2]}이었는데 이번에는 거의 없어', t)
+    t = re.sub(rf'^(.+?)[은는] (?:이익 |손실 )?{Z}에서 ((?:이익 |손실 )?[−\d.,조억]+ 원)으로 바뀌어', lambda m: f'{eun(m[1])} 1년 전에는 거의 없었는데 이번에 {m[2]}이 되어', t)
+    t = re.sub(rf'^(.+?) {Z}의 속을 나눈 표를 분기보고서 주석에서 찾지 못했어요\. 1년 전에는 (.+?)이었어요\.', lambda m: f'{eun(m[1])} 이번에는 거의 없고 1년 전에는 {m[2]}이었어요. 그 속을 나눈 표는 분기보고서 주석에서 찾지 못했어요.', t)
+    return re.sub(rf'→ {Z}', '→ 거의 없음', re.sub(rf'{Z} →', '거의 없음 →', t))
+def fair(a, nd):
+    """부문으로 나눈 줄을 말해도 되는가. 한 부문이 거의 전부(90% 위)면 아무것도 설명하지 못하고, 부문 합이 회사 전체보다 크면 부문끼리 판 것이 든 숫자라 전체와 견줘 읽을 수 없어요"""
+    i = 0 if a.per == '3' else 2; v = [z.v[i] for z in a.kids if not re.search('제거|조정', z.name) and z.v[i] is not None]; t = sum(abs(x) for x in v); T = nd.v[i] if len(nd.v) > i else None
+    return bool(t) and max(map(abs, v)) < .9 * t and (T is None or sum(v) <= max(T * 1.02, T + 1) or T <= 0)
+def cols(line, kids, nd, j):
+    """원문 줄의 칸마다 붙일 이름. 그 줄의 숫자와 이 부문의 숫자가 같을 때만 이름을 붙여요"""
+    c = [num(x) if x.strip() else None for x in line.split('|')[1:]]; V = [(clean(z.name), z.v[j]) for z in kids if len(z.v) > j and z.v[j] is not None] + ([('회사 전체', nd.v[j])] if len(nd.v) > j and nd.v[j] is not None else [])
+    best = max(((u, sum(any(x is not None and abs(x * u - v) <= max(.006, abs(v) * 1e-6) for _, v in V) for x in c)) for u in (1e-8, 1e-5, 1e-2, 1)), key=lambda z: z[1])[0]
+    return [next((n for n, v in V if x is not None and v and abs(x * best - v) <= max(.006, abs(v) * 1e-6)), '') for x in c]
 def period(year=None):
     """석 달(분기보고서) 또는 한 해(사업보고서). 사건의 때도 같이 바꿔요"""
     global LQ, YQ, PW, P1W, SAME, NOWT
@@ -179,7 +195,8 @@ class B:
         s.J = {'v': 1, 'per': '한 해' if s.yr else '석 달', 'code': c, 'name': s.nm, 'ind': s.ind, 'q': LQ, 'cmp': YQ, 'fs': '연결' if any('연결' in n and n.startswith('2-') for _, n in s.secs) else '별도', 'doc': {'R': {'no': s.no, 't': m[1], 'd': m[2]}}, 'move': [], 'where': [], 'event': [], 'tie': [], 'why': [], 'near': [], 'unk': [], 'no': []}
     def sec(s, l): return next((n for a, n in reversed(s.secs) if a < l), '')
     def src(s, l, doc='R', q=None): return {'doc': doc, 'l': l, 'sec': re.sub(r'\s*\(연결\)', '', s.sec(l)) if doc == 'R' else '', 'q': (q if q is not None else s.L[l - 1]).strip()[:300]}
-    def add(s, box, **o): s.id += 1; o = {'id': f'{box[0]}{s.id}', **{a: b for a, b in o.items() if b not in (None, [], '')}}; s.J[box].append(o); return o
+    def add(s, box, **o):
+        s.id += 1; o = {**o, **({'say': plain(o['say'])} if o.get('say') else {})}; o = {'id': f'{box[0]}{s.id}', **{a: b for a, b in o.items() if b not in (None, [], '')}}; s.J[box].append(o); return o
     def moves(s):
         T = dict(ALL.setdefault(s.c, tab(s.c))); T[LQ], T[YQ] = dict(T.get(LQ, {})), dict(T.get(YQ, {})); s.T = T; q, y = T[LQ], T[YQ]; R = []; old = dict(y); s.redo = []
         # 회사가 1년 전 숫자를 고쳐 적었으면(다시 셈함, 접은 사업을 뺌) 고친 숫자로 견줘요
@@ -295,11 +312,13 @@ class B:
                 if not C_: 
                     if lab == 'rev' and not s.fin: s.add('unk', of='rev', t='seg', say='매출을 부문이나 지역으로 나눠 1년 전과 견줄 수 있는 표를 찾지 못했어요.', src=[s.src(nd.src[1])])
                     continue
-                a = C_[0]; i = 0 if a.per == '3' else 2; K = sorted((z for z in a.kids if not re.search('제거|조정', z.name)), key=lambda z: -abs(z.d(i) or 0)); td = a.d(i); use = [z for z in K if abs(z.d(i) or 0) >= .2 * max(abs(td or 0), abs(K[0].d(i) or 0))][:3]
+                a = next((a for a in C_ if fair(a, nd)), None)
+                if not a: continue
+                i = 0 if a.per == '3' else 2; K = sorted((z for z in a.kids if not re.search('제거|조정', z.name)), key=lambda z: -abs(z.d(i) or 0)); td = a.d(i); use = [z for z in K if abs(z.d(i) or 0) >= .2 * max(abs(td or 0), abs(K[0].d(i) or 0))][:3]
                 if not use: continue
                 per = '석 달' if i == 0 else '1~9월'; w = {'rev': '매출', 'op': '영업이익'}[lab]; 
                 up = [z for z in use if z.d(i) > 0]; dn = [z for z in use if z.d(i) < 0]; fm = lambda Z: ', '.join(f"{clean(z.name)} {W(z.v[i + 1])} → {W(z.v[i])}" for z in Z)
-                x = s.add('where', of=lab, k='부문', d=round(td, 1), per='석달' if i == 0 else '누적', chk=['두 숫자 같음', '합계 맞음'], say=f"{per} {eun(w)[:-1]}{'을' if bat(w) else '를'} 나눠 보면 " + '. '.join(t for t in ((f"늘어난 곳은 {fm(up)}" if up else ''), (f"줄어든 곳은 {fm(dn)}" if dn else '')) if t) + '이에요.', it=[[clean(z.name), round(z.v[i], 2), round(z.v[i + 1], 2)] for z in K[:8]], src=[s.src(use[0].src[1])] + ([s.src(use[0].src[2])] if use[0].src[2] else []))
+                x = s.add('where', of=lab, k='부문', d=round(td, 1), per='석달' if i == 0 else '누적', chk=['두 숫자 같음', '합계 맞음'], say=(f"석 달 {w}{'을' if bat(w) else '를'} 나눠 보면 " if i == 0 else f"석 달이 아니라 1~9월을 모두 더한 {w}{'을' if bat(w) else '를'} 나눠 보면 ") + '. '.join(t for t in ((f"늘어난 곳은 {fm(up)}" if up else ''), (f"줄어든 곳은 {fm(dn)}" if dn else '')) if t) + '이에요.', it=[[clean(z.name), round(z.v[i], 2), round(z.v[i + 1], 2)] for z in K[:8]], src=[{**s.src(use[0].src[j + 1]), 'c': cols(s.L[use[0].src[j + 1] - 1], a.kids, nd, i + j)} for j in ((0, 1) if use[0].src[2] else (0,))])
                 s.S.append((lab, i, use, x))
                 q3 = nd.d(0)
                 if i == 2 and q3 is not None and td * q3 < 0 and abs(q3) > .05 * abs(nd.v[1] or 1): s.add('unk', of=lab, t='q3seg', say=f"이번 석 달 {eun(w)} {W(abs(q3))} {'늘었' if q3 > 0 else '줄었'}는데 1~9월은 {W(abs(td))} {'늘었' if td > 0 else '줄었'}어요. 부문 표는 1~9월 것만 있어서, 석 달 사이에 어느 부문이 방향을 바꿨는지 이 보고서만으로는 몰라요.", need='반기보고서의 1~6월 부문 숫자를 빼면 알 수 있어요', src=[s.src(nd.src[1]), s.src(use[0].src[1])])

@@ -1,1 +1,0 @@
-(window.PROONE=window.PROONE||{})["205500"]={"k":"4. 매출 및 수주상황","s":[["Opengame Foundation",42.0],["OGF (BVI) Ltd",40.2],["Google Play",4.8]],"q":["용역매출 등 | Opengame Foundation | 15,433,558 | 42.03%","OGF (BVI) Ltd. | 14,754,537 | 40.18%","게임매출 | Google Play | 1,743,860 | 4.75%"],"r":"20260318001674"}

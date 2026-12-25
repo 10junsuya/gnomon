@@ -57,6 +57,14 @@ export function reSay(P, c, q, ks, per, D) {
 export const thin = r => (!r || r.eq == null ? '' : r.eq <= 0 ? '−' : r.assets > 0 && r.eq < r.assets * .01 ? '0' : '');
 export const perEq = (r, v, m = 100) => (v == null || r?.eq == null || thin(r) ? null : v / r.eq * m);
 export const EQK = ['debt', 'roe'];
+/* 한 번 난 이익이나 손실: 영업과 상관없는 석 달 순이익이 자본의 10%를 넘으면(빚 탕감, 큰 매각과 손상) 4를 곱해 1년 치라고 말하지 않는다. 석 달을 1년으로 늘리는 ROE, ROA 는 모두 여기를 거친다 */
+export const burst = r => r?.ni != null && r.op != null && r.eq > 0 && !thin(r) && Math.abs(r.ni - r.op * (r.op > 0 ? .78 : 1)) > .1 * r.eq;
+export const yearly = (r, v, a, m = 100) => (a === 4 && burst(r) ? null : v == null ? null : v * a * m);
+export const burstSay = r => (burst(r) ? `이번 석 달에 영업과 상관없이 ${r.ni > r.op ? '번' : '잃은'} 돈이 커서, 순이익에 4를 곱해 1년 치로 보지 않아요. 최근 1년은 LTM에서 볼 수 있어요` : '');
+/* 결산 달이 12월이 아닌 회사(tools/fiscal.py)와 원이 아닌 돈으로 적는 회사(tools/last3.py). 화면이 까닭을 말하고, 숫자를 못 맞추는 곳은 글을 쓰지 않는다 */
+export const fyOf = (P, c) => P.fy?.[c] || null;
+export const noNum = (P, c) => (P.cur?.[c] ? '이 회사는 재무제표를 미국 달러로 적어요. 원으로 바꾼 숫자가 보고서에 없어 비웠어요.' : fyOf(P, c)?.off || '');
+export const fySay = (P, c) => { const n = noNum(P, c), z = fyOf(P, c); if (n) return n; if (P.own?.includes(c)) return '이번 3분기 보고서에는 자회사를 더한 연결 재무제표가 없어요. 3분기 숫자와 견준 1년 전 숫자는 이번 보고서에 적힌 것이고, 빈 분기는 받은 자료에 없어요. 고객, 매입, 생산은 자회사까지 든 지난해 사업보고서의 숫자예요.'; if (!z) return ''; const e = z.m % 3, w = e ? ` 분기가 달력과 ${e === 2 ? '한' : '두'} 달 어긋나, 3분기는 ${e === 2 ? '6~8월' : '5~7월'}이에요.` : ''; return `이 회사는 ${z.m}월에 결산해요. 다른 회사와 견줄 수 있게 분기를 달력에 맞춰 옮겼어요.${w} 한 해 숫자도 달력 기준이라 사업보고서와 달라요.`; };
 export const eqSay = (r, more) => { const z = thin(r); return !z ? '' : `${z === '−' ? '자본이 마이너스라 셈하지 않아요' : '자본이 0에 아주 가까워 셈하지 않아요'}${more ? ` (자본총계 ${eok(r.eq)})` : ''}`; };
 /* 네 분기 합은 어디서 말하든 이것 하나로 셈한다(표, 질문, 대본, 개요, 회사 찾기, 오늘). 표가 비운 값은 글도 말하지 않는다. 시험: tools/test_ltm.mjs */
 const bk = (q, n) => { const i = +q.slice(0, 4) * 4 + +q[5] - 1 - n; return `${Math.floor(i / 4)}Q${i % 4 + 1}`; };

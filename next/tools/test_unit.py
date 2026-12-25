@@ -1,0 +1,21 @@
+#!/usr/bin/env python3
+"""화면의 2026년 3분기 숫자를 모든 회사에서 보고서 원문과 견준다: 단위(천, 백만), 돈(달러), 석 달과 누적, 연결과 개별, 결산 달. 아주 작은 값도.
+python3 tools/test_unit.py <보고서 원문 폴더>   목록은 test-unit.json. 자산이나 매출이 다르면 끝 값 1"""
+import collections, gzip, json, os, re, sys
+H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); import prioryear as Y
+FL = sys.argv[1] if len(sys.argv) > 1 else '/tmp/qkr/quarter-kr'; s = open(H + '/../public/prokr.js').read(); P = json.loads(s[s.index('{'):s.rindex('}') + 1]); I = {k: i for i, k in enumerate(P['cols'])}; e = P['Q'].index('2026Q3'); st = collections.Counter(); bad = []
+for c, v in P['co'].items():
+    f = f'{FL}/{c}.txt.gz'; r = v[7][e - v[6]] if 0 <= e - v[6] < len(v[7]) else None
+    if not os.path.exists(f): st['원문 없음'] += 1; continue
+    if not r or all(x is None for x in r[:17]): st['화면이 빔'] += 1; continue
+    t = gzip.open(f, 'rt', errors='replace').read(); fs = P.get('own', []); R, _ = Y.filing(t, v[3] == '연결' and c not in fs); q = R.get('Q3', {}); full = re.search(r'제 ?\d+ ?기 (20\d\d\.\d\d)\.\d\d 부터 2026\.09', t); st['회사'] += 1
+    u = re.search(r'(?m)^## [24]-1\. .*재무상태표.*$', t); u = u and re.search(r'단위\s*[:：]?\s*([^)\n|]{1,12})', t[u.end():u.end() + 600])
+    if u and not re.search('원', u[1]): bad.append(['돈', c, v[0], u[1], r[I['assets']], '']); continue
+    for k in ('assets', 'eq', 'rev', 'op', 'ni'):
+        z = q.get(k) or []; a = r[I[k]]
+        if k in Y.IS: b = None if full or len(z) < 4 else z[0] if z[0] is not None else 0 if z[1] is not None else None
+        else: b = z[0] if z else None
+        if a is None or b is None: st[k + ' 못 견줌'] += 1; continue
+        st[k] += 1
+        if abs(a - b) > max(.06, abs(b) * .002, .6 if abs(b) >= 1000 else 0): bad.append([k, c, v[0], a, b, round(a / b, 5) if b else ''])
+json.dump(bad, open(H + '/test-unit.json', 'w'), ensure_ascii=False, indent=0); n = collections.Counter(b[0] for b in bad); print(dict(st)); [print('다름', *b) for b in bad[:40]]; print('다른 칸', dict(n)); sys.exit(1 if n['돈'] or n['assets'] or n['rev'] else 0)

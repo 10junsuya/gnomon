@@ -1,1 +1,0 @@
-(window.PROONE=window.PROONE||{})["131290"]={"k":"2. 주요 제품 및 서비스","s":[["Probe Card",46.1],["Interface Board",30.4],["Test Socket",13.6]],"q":["제품매출 | Probe Card | 143,423,103,771 | 46.1","Interface Board | 94,580,831,075 | 30.4","Test Socket | 42,392,743,159 | 13.6"],"r":""}

@@ -1,1 +1,0 @@
-(window.PROONE=window.PROONE||{})["246720"]={"k":"2. 주요 제품 및 서비스","s":[["IDSys,REDS",80.9],["MicroPrep kit, uFocus plateITO glass",15.9]],"q":["Data Generation Unit 및 진단시스템 | 질량분석장치 | IDSys,REDS | 2,100 | 80.92%","제품및 상품 | 시료 전처리 시스템 | MALDI-TOF 시료 전처리소모품 | MicroPrep kit,uFocus plateITO glass | 413 | 15.92%"],"r":""}

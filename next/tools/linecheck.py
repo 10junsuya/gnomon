@@ -38,7 +38,7 @@ class Doc:
             elif len(h) < W and h: out.append('…' + ' '.join(h))
         return ' '.join(out)
 def above(D, c, i, words, far=0):
-    T = sq(' '.join(D.L[c['a']:i + 1]) + ' '.join(c['title']) + ' '.join(l for l in D.L[max(0, c['a'] - far):c['a']] if '|' not in l and len(l) < 60))   # far: 회사나 부문 제목은 표보다 한참 위에 있기도 해요
+    T = sq(' '.join(D.L[c['a']:i + 1]) + ' '.join(c['title']) + ' '.join(l for l in D.L[max(0, c['a'] - far):c['a']] if len(l) < 110 and ('|' not in l or l.count('|') < 2 and '단위' in l)))   # far: 회사나 부문 제목은 표보다 한참 위에 있기도 해요
     return [w for w in words if sq(w) and sq(w) not in T]
 def newest(h, c):
     """머리에 해가 여럿이면 가장 새 해의 칸인가"""
@@ -178,12 +178,12 @@ def make(D, r, y):
     i, c = Q[0]; miss = [w for w in re.split(r' > |, ', r['t']) if w != '모두' and all(above(D, cc, ii, [w], 80) for ii, cc in Q)]
     if miss: out.append(f'이름이 표에 없음 {miss[:2]}')
     u = r['u'] or ''
-    if u and not any(sq(u) in sq(c['unit'] + ' '.join(D.L[max(0, c['a'] - 1):c['b'] + 1]) + ' '.join(c['title'])) for _, c in Q): out.append('단위가 표에 없음')
+    if u and not any(sq(u) in sq(c['unit'] + ' '.join(D.L[max(0, c['a'] - 1):c['b'] + 6]) + ' '.join(c['title'])) for _, c in Q): out.append('단위가 표에 없음')
     if u and any(len({x for x in re.split(r'[,/]', re.sub(r'\s', '', c['unit'])) if re.search(r'원$|RMB|USD|위안|엔$', x)}) > 1 for _, c in Q) and re.search(r'RMB|USD|위안|엔$', u) and not re.search('중국|상해|미국|일본|베트남|해외', r['t']): out.append('돈 단위가 둘인데 외화로')
     return out[0] if out else ''
 def hide(src, fact):
     """생산: 시험에 걸린 줄은 화면 자료에서 빼요. 걸린 비율이 3%를 넘으면 읽는 프로그램이 망가진 것이라 멈춰요"""
-    n = k = 0; why = collections.Counter()
+    n = k = 0; why = collections.Counter(); lp = fact.rstrip('/') + '-감춘줄.json'; LOG = json.load(open(lp)) if os.path.exists(lp) else {}
     for f in sorted(os.listdir(fact)):
         s = open(f'{fact}/{f}', encoding='utf-8').read(); a, b = s.split(']=', 1); o = json.loads(b.rstrip().rstrip(';')); p = f'{src}/{f[:6]}.json.gz'
         if not o.get('make') or not os.path.exists(p): continue
@@ -191,7 +191,9 @@ def hide(src, fact):
         for r in o['make']:
             w = make(D, r, o['y']); n += 1; k += bool(w); why[re.sub(r' \[.*', '', w)] += bool(w)
             if not w: keep.append(r)
-        if len(keep) < len(o['make']): o['make'] = keep; open(f'{fact}/{f}', 'w', encoding='utf-8').write(a + ']=' + json.dumps(o, ensure_ascii=False, separators=(',', ':')))
+            else: LOG.setdefault(f[:6], [x['name']]).append([r['t'], w])
+        if len(keep) < len(o['make']): o['make'] = keep; o.setdefault('part', {}).setdefault('make', [['', None]]); open(f'{fact}/{f}', 'w', encoding='utf-8').write(a + ']=' + json.dumps(o, ensure_ascii=False, separators=(',', ':')))
+    json.dump(LOG, open(lp, 'w'), ensure_ascii=False, indent=0)
     print(f'생산 {n}줄 가운데 {k}줄을 감췄어요 ({k / max(1, n) * 100:.1f}%)', dict(why.most_common())); return k / max(1, n) * 100
 def cust(n, r, raw):
     if r[1] is None: return None

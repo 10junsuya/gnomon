@@ -4,7 +4,7 @@
 import collections, gzip, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import prochk
-WHO = r'(?:매출 ?처|거래 ?처|고객 ?사?|판매 ?처|납품 ?처|수요 ?처)'
+WHO = r'(?:매출 ?처|거래 ?처|고객 ?사?|판매 ?처|납품 ?처|수요 ?처|판매 ?회사)'
 HEAD = re.compile(r'^[\W\d가-하ivx]{0,12}(?:국내외 ?|당사의? ?|연결회사의? ?|회사의? ?)?주요 ?' + WHO)
 COL = re.compile(r'^(?:주요 ?)?(?:국내 ?|해외 ?)?' + WHO + r'(?: ?(?:명|명칭|현황|별))?(?:\([^)]*\))?$')
 COL3 = re.compile(r'^(?:주요 ?)?(?:발주 ?처|발주자|발주 ?기관|발주 ?사|주문 ?처|주문자|수주 ?처|도급자|계약 ?상대방?|계약 ?처|선주|계약 ?기관)(?:명)?(?:\([^)]*\))?$')
@@ -18,6 +18,7 @@ def clean(s):
     s = re.sub(r'\s+', ' ', s).strip(' .·ㆍ-–※▶■□○●"\'“”‘’[]<>')
     s = re.sub(r'^.*(?:회사|업체|고객|기업|모회사|자회사)인 (?=\S)', '', s); s = re.sub(r'^(?:\(?\d{1,2}[).]|[①-⑳]|주\d?\))\s*', '', s); s = re.sub(r'\s*\(?(?:\*|주)\s?\d?\)+$|\s*\(\*+\d*\)', '', s)
     s = re.sub(r'\s*\((?:가나다순|한글순|알파벳 ?순|국내|수출|내수|\d+(?:\.\d+)? ?%)\)\s*로?$|\s사$', '', s); s = re.sub(r'\s*등 ?\d+ ?개 ?(?:사|처|곳|업체)$|\s?外.*$|\s외\s.*$|\s외 ?\([^)]*\)$', '', s)
+    s = re.sub(r'\s*\((?:특수 ?관계(?:인|자)|계열 ?회사|관계 ?회사|종속 ?회사)\)', '', s)
     return re.sub(r'\s*(?:등(?: ?다수)?(?: ?(?:의|을|이|에|으로))?|외(?: ?다수)?(?: ?\d+ ?(?:개|곳|사|개사|개처))?|외 ?\d+.*|향|向)$', '', s).strip()
 LAW = re.compile(r'\((?:주|유|재|사|합)\)|㈜|㈔|주식회사|유한회사|유한책임회사|(?:co\.?,? ?\.?)?(?:ltd|inc|corp|llc|gmbh|limited|corporation|company|plc|s\.?a\.?|n\.?v\.?|b\.?v\.?)\b\.?', re.I)
 def norm(n):   # 같은 회사인지 견줄 때 쓰는 꼴
@@ -29,6 +30,7 @@ class Known:
     def __init__(s, src, deals):
         s.co = {}; s.deal = collections.Counter(); s.law = collections.Counter()
         for f in os.listdir(src): s.co[norm(json.load(gzip.open(os.path.join(src, f), 'rt', encoding='utf-8'))['name'])] = f[:6]
+        s.co.update({'모비스': s.co.get('현대모비스', ''), '글로비스': s.co.get('현대글로비스', '')})   # 자동차 부품 회사들이 줄여 부르는 이름. 코스닥의 '모비스'가 아니에요
         for l in json.load(gzip.open(deals)).values():
             for d in l:
                 if d.get('who') and LAW.search(d['who']) and not re.search(r'[,외]', LAW.sub('', d['who'])): s.deal[norm(d['who'])] += 1
@@ -56,6 +58,7 @@ def good(n):
     if ANON.search(n): return -1
     if re.search(r'^(?:Technology|Co|Ltd|Inc|Corp|Company|Limited|International)\b|원청|^경우|^전량|^통해|[가-힣](?:은|는|에게|에서)$|^각 |장비$|etcher', n, re.I): return 0
     if n.count('(') != n.count(')') or n.count(',') > 1 or re.search(r'[가-힣](?:\(주\)|㈜)[가-힣(㈜]|(?:\bINC|LTD|LLC)[A-Z]{3}|[\'"“”‘’;:]|수요처|구역|[가-힣]{2,}(?:은|는|의|인|과|와) |^[^\w(㈜㈔]|채널$|순\)|\(주\) [가-힣]{5,}$|(?:도이체|LG에너지솔루션).{4,}', n.replace("KOHL'S", '').replace("LOWE'S", '').replace("L'O", '').replace("De'L", '')) or len(re.findall(r'\(주\)|㈜|주식회사', n)) > 1: return 0
+    if re.search(r'(?:공사|공단|청)(?=(?:한국|서울|조달|국가)[가-힣]{2,})|^(?:현금|어음|전자결제|직매|일반 ?소비자)', n): return 0
     if re.search(r'습니다|있으며|하는|되는|위한|대한|통해|으로 |에서|로서|따라|및 ', n) or n.count(' ') > 6: return 0
     return 1
 num = lambda s: float(re.sub(r'[^\d.]', '', s)) if re.fullmatch(r'\s*약?\s*\d{1,3}(?:\.\d+)?\s*%?\s*(?:내외|수준)?\s*', s) else None
@@ -66,6 +69,7 @@ def table(rows, i0, need, sec=''):
     for r in rows[:3]:
         if sum(bool(re.search(r'\d{2,}', c)) and not re.search(r'\d{4}|제\s?\d+|\d분기|\d+월', c) for c in r) >= 1 and hd: break
         hd.append(r)
+    if len(hd) > 1 and any(COL.match(x) for x in rows[0]) and not any(COL.match(x) or SHARE.search(x) or AMT.search(x) or re.search(r'20\d\d|\d ?기|^\W*(?:당기|전기)|구 ?분', x) for r in hd[1:] for x in r): hd = hd[:1]   # 숫자가 하나도 없는 표는 첫 줄만 머리
     W = max(len(r) for r in rows); H = [' '.join(dict.fromkeys(r[j] for r in hd if j < len(r))) for j in range(W)]
     each = [[r[j] for r in hd if j < len(r)] for j in range(W)]
     c = [j for j in range(W) if any(COL.match(x) for x in each[j])]

@@ -1,1 +1,0 @@
-(window.PROONE=window.PROONE||{})["002350"]={"k":"2. 주요 제품 및 서비스","s":[["WINGUARD ice 3 Milecap 2i.Q series 1",95.1],["NEXT-LEVEL(렌탈)",4.7],["운송보관 수익",0.2]],"q":["WINGUARD ice 3 Milecap 2i.Q series 1 | 3,032,934 | 95.09%","기타 | 임대, 렌탈 및 용역 등 | 임대, 렌탈수익 및용역 등 | NEXT-LEVEL(렌탈) | 148,862 | 4.67%","비타이어 | 운송보관 | 운송보관 | 운송보관 수익 | - | 7,009 | 0.22%"],"r":""}

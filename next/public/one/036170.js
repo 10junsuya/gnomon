@@ -1,1 +1,1 @@
-(window.PROONE=window.PROONE||{})["036170"]={"k":"2. 주요 제품 및 서비스","s":[["CHIP LED",55.5],["LDS",20.8],["Heat Jacket, Heat Bellows",13.9]],"q":["LED 사업부 | 제품 | CHIP LED | 차량용 LED | 17,611 | 55.5%","반도체장비 사업부 | 제품용역 | LDS | 반도체, Display, OLED 장비 | 6,586 | 20.8%","Heat Jacket, Heat Bellows | 반도체, Display, OLED 장비 | 4,403 | 13.9%"],"r":""}
+(window.PROONE=window.PROONE||{})["036170"]={"k":"4. 매출 및 수주상황","s":[["LED 패키지",100.0]],"q":["내 수 | 13,824 | 10,854 | 9,765","LED 사업부 | 제품 | LED 패키지 | 수 출 | 3,884 | 4,309 | 4,759","계 | 17,708 | 15,163 | 14,524"],"r":""}

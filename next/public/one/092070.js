@@ -1,1 +1,1 @@
-(window.PROONE=window.PROONE||{})["092070"]={"k":"2. 주요 제품 및 서비스","s":[["DIPAS",93.7]],"q":["반도체 | - DPT 제품 : DPT 제품(Double Patterning Tech.용 소재) | DIPAS | 74,167,523 | 93.72%"],"r":"20260318001118"}
+(window.PROONE=window.PROONE||{})["092070"]={"k":"2. 주요 제품 및 서비스","s":[["반도체",100.0]],"q":["반도체 | - DPT 제품 : DPT 제품(Double Patterning Tech.용 소재) | DIPAS | 74,167,523 | 93.72%","- 기타 (연구 제품: High-k, Low-k, Metal 소재 등) | 기타 | 4,965,930 | 6.28%","합 계 | 79,133,453 | 100.00%"],"r":"20260318001118"}

@@ -19,6 +19,8 @@ WHY = {
     16: '한 분기 설비투자가 유형자산의 절반을 넘는데 유형자산은 늘지 않아서, 다른 숫자가 들어온 것으로 보고 비웠어요.',
     11: '재무상태표가 앞 분기 말과 1원까지 똑같아, 앞 분기 것이 다시 들어온 것으로 보고 비웠어요.',
     10: '앞뒤 분기 말과 견줘 한 번만 20분의 1 아래로 꺼져, 다른 줄이 들어온 것으로 보고 비웠어요.',
+    17: '보고서의 석 달 칸은 비어 있고 1월부터 쌓인 숫자만 있어, 이 석 달은 0으로 바로잡았어요.',
+    18: '원가가 매출에서 영업이익을 뺀 것보다 커서 있을 수 없는 숫자라 비웠어요.',
     9: '매출총이익 칸에 다른 숫자가 들어 있어 매출에서 원가를 뺀 값으로 바꿨어요.',
 }
 IS = ('rev', 'cogs', 'gp', 'sga', 'op', 'ni'); BS = ('assets', 'ca', 'cash', 'ar', 'inv', 'ppe', 'liab', 'cl', 'eq')
@@ -153,6 +155,16 @@ def clean(rows, two=None, ind='', step='all', E8=1e8):
             for a, q in list(zip(Q, Q[1:]))[::-1]:
                 z = [k for k in BS if g(q, k) is not None and g(a, k) is not None]
                 if len(z) >= 6 and all(g(q, k) == g(a, k) for k in z) and abs(g(q, 'assets') or 0) > 20 * E8: [put(q, k, None, 11) for k in BS]
+        # 17 석 달 칸이 빈 보고서: 받은 석 달 값이 그해 앞 분기를 더한 값과 1원까지 같으면 누적이 들어온 것이다
+        if E8 > 1:
+            for y in sorted({q[:4] for q in Q}):
+                for k in IS:
+                    pre = g(f'{y}Q1', k)
+                    for n in (2, 3):
+                        v = g(f'{y}Q{n}', k)
+                        if v is None or pre is None: break
+                        if v == pre and abs(v) >= 1000: put(f'{y}Q{n}', k, 0, 17); v = 0
+                        pre += v
         # 2 석 달 칸에 든 누적
         for q in Q:
             n = int(q[5])
@@ -250,6 +262,7 @@ def clean(rows, two=None, ind='', step='all', E8=1e8):
         # 6, 7 남은 모순
         for q in Q:
             r, c, p, s, o = (g(q, k) for k in ('rev', 'cogs', 'gp', 'sga', 'op'))
+            if p is None and None not in (r, c, o) and (ind not in FIN or c > 1.5 * abs(r)) and c > r - o + max(3 * E8, .03 * abs(r)): put(q, 'cogs', None, 18); c = None   # 총이익 칸이 없으면 아래 셈이 못 본다
             if r is not None and r < 0 and ind not in FIN: [put(q, k, None, 7) for k in ('rev', 'cogs', 'gp', 'sga', 'op')]
             elif None not in (r, c, p) and not near(r - c, p): [put(q, k, None, 6) for k in ('cogs', 'gp')]
             elif c is not None and c < 0: [put(q, k, None, 7) for k in ('cogs', 'gp')]

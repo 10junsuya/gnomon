@@ -1,1 +1,1 @@
-(window.PROONE=window.PROONE||{})["083640"]={"k":"2. 주요 제품 및 서비스","s":[["영상장비",87.6],["ICT",12.4]],"q":["ICT | 제품 & 상품 | 영상장비 등 | - Recorder - Camera - S/W - 기타 | Netsafe Trium FD Clebo등 | 44,511 | 87.6%","용역 | 영상솔루션 등 | - 통합관제센터 구축 등 | 6,309 | 12.4%"],"r":""}
+(window.PROONE=window.PROONE||{})["083640"]={"k":"2. 주요 제품 및 서비스","s":[["ICT",100.0]],"q":["ICT | 제품 & 상품 | 영상장비 등 | - Recorder - Camera - S/W - 기타 | Netsafe Trium FD Clebo등 | 44,511 | 87.6%","용역 | 영상솔루션 등 | - 통합관제센터 구축 등 | 6,309 | 12.4%","계 | 50,821 | 100.0%"],"r":""}

@@ -5,7 +5,7 @@ python3 prior.py [보고서 글 폴더]   글은 <종목코드>.txt.gz, 첫 줄�
 ③ 매출-원가=총이익, 총이익-판관비=영업이익이 지난해 칸에서도 맞음(셋이 다 있을 때). 하나라도 어긋난 줄은 버린다. 까닭은 적지 않는다."""
 import gzip, json, os, re, sys, glob
 H = os.path.dirname(os.path.abspath(__file__)); SRC = sys.argv[1] if len(sys.argv) > 1 else '/tmp/filings-kr'
-s = open(H + '/../public/prokr.js').read(); J = json.loads(s[s.index('{'):s.rindex('}') + 1]); P, Q = J['co'], J['Q']; ix = {k: i for i, k in enumerate(J['cols'])}
+s = open(H + '/../public/prokr.js').read(); J = json.loads(s[s.index('{'):s.rindex('}') + 1]); P, Q = J['co'], J['Q']; FY = J.get('fy', {}); ix = {k: i for i, k in enumerate(J['cols'])}
 PRE = r'^(?:[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩIVX\d]+ ?\.)? ?'
 PAT = {'rev': r'(?:매출액|수익 ?\(매출액\)|매출|영업수익|수익)', 'cogs': r'매출원가', 'gp': r'매출총이익', 'sga': r'판매비와 ?(?:일반)?관리비', 'op': r'영업이익', 'ni': r'(?:연결 ?)?(?:당기|분기|당분기) ?순이익'}
 END = r'(?: ?\([^|)]*\))*(?: ?\(주[^|]*)? ?\|'
@@ -20,7 +20,7 @@ def read(c, text):
     for k, p in PAT.items():
         v = now[ix[k]]
         if v is None or abs(v) < .5: continue
-        cum = None if any(r is None or r[ix[k]] is None for r in r3) else sum(r[ix[k]] for r in r3)
+        cum = None if c in FY or any(r is None or r[ix[k]] is None for r in r3) else sum(r[ix[k]] for r in r3)
         for m in re.finditer(PRE + p + END + r'.*$', text, re.M):
             a = [num(z) for z in m.group(0).split('|')[1:]]; a = [z for z in a if z is not None]
             if len(a) != 4 or a[0] == 0: continue
@@ -39,10 +39,10 @@ if __name__ == '__main__':
     R, n, head = {}, 0, 0
     for f in sorted(glob.glob(SRC + '/*.txt.gz')):
         c = os.path.basename(f)[:-7]
-        if c not in P: continue
+        if c not in P or 'off' in FY.get(c, {}): continue
         try: t = gzip.open(f, 'rt', errors='ignore').read()
         except (OSError, EOFError): print('못 엶', c); continue
-        n += 1; h = re.search(r'분기보고서 \(2026\.09\).*?rcpNo=(\d{14})', t[:400])
+        n += 1; h = re.search(r'(?:분기|반기)보고서 \(2026\.09\).*?rcpNo=(\d{14})', t[:400])
         if not h: continue
         head += 1; r = read(c, t)
         if 'rev' in r or 'op' in r: R[c] = {'q': '2025Q3', 'no': h[1], 'v': {k: [round(x, 2) for x in v] for k, v in r.items()}}

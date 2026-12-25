@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""회사 소개 한두 문장의 재료: 사업보고서 '2. 주요 제품 및 서비스'(없으면 4. 매출, 1. 개요)의 표에서 제품 이름과 매출 비중을 읽는다 → public/one/<종목코드>.js
-문장은 화면(src/prodelta.js)이 만든다. 회사가 쓴 문장은 옮기지 않는다. 비중은 그 줄에 있는 숫자만 쓰고, 머리줄이 '비중, 비율, 구성비, %'인 칸이거나 % 가 붙은 칸이라야 한다.
-한 표의 비중 합이 101을 넘거나 합계 줄이 100 이 아니면 버린다. python3 prointro.py [회사 글 폴더]"""
+"""회사 소개 한두 문장의 재료: 사업보고서 '2. 주요 제품 및 서비스'와 '4. 매출'의 표에서 제품 이름과 매출 비중을 읽는다 → public/one/<종목코드>.js
+문장은 화면(src/prodelta.js)이 만든다. 회사가 쓴 문장은 옮기지 않는다. 표를 믿는 조건은 introtab.py. python3 prointro.py [회사 글 폴더]"""
 import gzip, json, os, re, sys, glob, collections
+import introtab
+SAY = {'008770': {'TR': '면세점(TR)'}, '005930': {'DX': '가전과 스마트폰(DX)', 'DS': '반도체(DS)', 'SDC': '디스플레이(SDC)'}}   # 약자를 풀어 쓴 이름. 같은 보고서가 TR 을 면세로 풀어 적었다
 H = os.path.dirname(os.path.abspath(__file__)); SRC = sys.argv[1] if len(sys.argv) > 1 else '/tmp/ai-j13/corpus/kr'; OUT = H + '/../public/one'
 P = json.loads((lambda s: s[s.index('{'):s.rindex('}') + 1])(open(H + '/../public/prokr.js').read()))['co']; NO = json.load(open(H + '/bizno.json'))
 N = lambda s: (lambda m: float(m[1].replace(',', '')) if m else None)(re.fullmatch(r'\(?\s*(\d[\d,]*(?:\.\d+)?)\s*%?\s*\)?', s.strip()))
@@ -109,27 +110,22 @@ def main():
             z['y' + k] = (n or 0, b or 0)
             if b is not None and n is not None and abs(n - b) > max(1, abs(b) * .02): z[k] = (n / b - 1) * 100 if b > 0 and n > 0 else 1e9 * (1 if n > b else -1)
         return z
+    FY = J.get('fy', {}); NOW = J['Q'].index('2026Q3')
+    def full(c):
+        """(사업보고서의 해, 그 한 해 매출). 결산 달이 다르면 그 달에 끝나는 네 분기"""
+        x = P[c]; m = FY.get(c, {}).get('m', 12); e = (m + 2) // 3
+        if 'off' in FY.get(c, {}): return '2025', None
+        y = '2026' if m < 9 else '2025'; v = J['re'].get(c, {}).get('y', {}).get('2025', {}).get('rev') if m == 12 else None
+        if v: return y, v
+        z = [(lambda i: x[7][i][C['rev']] if 0 <= i < len(x[7]) and x[7][i] else None)(J['Q'].index(f'{y}Q{e}') - n - x[6]) for n in range(4)]; return y, None if None in z else sum(z)
     for c in P:
         f = f'{SRC}/{c}.json.gz'; r5 = json.load(gzip.open(f))['reports'].get('2025', {}) if os.path.exists(f) else {}; b = r5.get('biz'); o = {}
         FIN = re.search(r'은행|증권|보험|투자·신탁|금융 서비스|리츠', P[c][2])
-        if b:
-            for k in sorted(b, key=lambda k: '24137'.find(k[0]) if k[0] in '24137' else 9):
-                if k[0] not in '241' or FIN: continue
-                g = pick(b[k], P[c][0])
-                if g and (g[0][0] or k[0] == '1'): o = {'k': k, 's': same([[cut(n), p] for n, p, _ in g[1][:4]])[:3], 'q': list(dict.fromkeys(z for _, _, L in g[1][:3] for z in L))[:4]}; st['비중 ' + k[0]] += 1; break
-            if not o:   # 비중이 없으면 이름만: 앞선 정리에서 뽑은 제품 이름 가운데 보고서에 그대로 있는 것
-                m = re.match(r'주력 (?:사업|제품)[^:]*: (.*?)(?: / |$)', rt.get(c, '')); T = '\n'.join(b.values()); z = []
-                for x in re.split(r' · (?![^(]*\))|, (?![^(]*\))', m[1]) if m else []:
-                    x = clean(re.sub(r' ?[\d.]+%$', '', x))
-                    if x and 1 < len(x) < 30 and not BAD.search(x) and T.count(x) > 1 and x not in z and '[' not in x and not FIN and not (x in ('기아', '현대자동차', '삼성전자', '화장품 산업', '전자', '기계', '건설', '제조', '금융지주')) and x not in P[c][0]: z.append(x)
-                if z: q = [next(l for l in T.split('\n') if x in l)[:200] for x in z[:3]]; o = {'n': z[:3], 'q': list(dict.fromkeys(q))}; st['이름만'] += 1
-        if not o and not FIN and os.path.exists(f'{H}/../public/fact/{c}.js'):   # 공장과 생산 표에 적힌 품목
-            fa = open(f'{H}/../public/fact/{c}.js').read(); mk = json.JSONDecoder().raw_decode(fa[fa.index(']=') + 2:])[0].get('make') or []; z = []; q = []; TT = '\n'.join(v for k, v in (b or {}).items() if k[0] in '12')
-            for r in mk:
-                g = [clean(x) for x in r['t'].split(' > ')]; g = [x for x in g if x and 1 < len(x) < 24 and not BAD.search(x) and not re.search(r'공장|사업장|본사|법인|라인|제조$|부문$|사업$|센터|생산|\d{3}|합계|㎡|톤$', x) and x not in LIST and P[c][0][:2] not in x and x in TT and not re.search(r'모두|계$|^기기$|^소모품$', x)]
-                if g and g[-1] not in z and r.get('q'): z.append(g[0] if len(g) == 1 else g[-1] if len(g) == 2 else g[1]); q.append(r['q'][0][:200])
-            z = list(dict.fromkeys(z))[:3]
-            if z: o = {'m': z, 'q': list(dict.fromkeys(q))[:3]}; st['생산 표'] += 1
+        y, R = full(c); b = (json.load(gzip.open(f))['reports'].get(y, {}) if os.path.exists(f) else {}).get('biz')
+        if b and R and not FIN:   # 읽은 표의 합이 회사의 한 해 매출과 맞는 곳만. 이름만 나열하거나 일부만 읽은 것은 말하지 않는다 (introtab.py)
+            g = [(introtab.read(b[k], R, P[c][0]), k) for k in b if k[0] in '24']; g = [x for x in g if x[0]]
+            if g: g, k = max(g, key=lambda z: z[0][0]); o = {'k': k, 's': [[SAY.get(c, {}).get(n, n), p] for n, p in g[1]], 'q': list(dict.fromkeys(g[2]))[:4]}; st['비중 ' + k[0]] += 1
+            if o and c in FY: o['y'] = f"{y}년 {FY[c]['m']}월까지 1년"
         w = said(r5['mdna'], G(c)) if r5.get('mdna') else {}
         if w: o['w'] = w; st['지난해 까닭'] += 1; [st.__setitem__('까닭 ' + k, st['까닭 ' + k] + 1) for k in w]
         if not o: st['없음'] += 1; continue

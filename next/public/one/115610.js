@@ -1,1 +1,1 @@
-(window.PROONE=window.PROONE||{})["115610"]={"n":["Touch","Grip"],"q":["□ Touch Controller IC","Grip | 수출 | 1,792,837 | 363,693 | 1,463,151"],"r":"20260707000432"}
+(window.PROONE=window.PROONE||{})["115610"]={"k":"2. 주요 제품 및 서비스","s":[["Touch",49.9],["GRIP",30.0]],"q":["Touch | 제품 | IST4050NPT | Touch Controller IC | 6,597(50.7%)","GRIP | 제품 | ISG6320 | 그립 센서 IC | 3,964(30.4%)","기타 | 제품/상품 | ISA100AISDR23715ISP7022 | Haptic Controller ICPOWERMST | 2,661(18.9%)","합계 | 13,222(100%)"],"r":"20260707000432"}

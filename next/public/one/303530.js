@@ -1,1 +1,0 @@
-(window.PROONE=window.PROONE||{})["303530"]={"n":["영상인식"],"q":["IOD | 영상데이터에서 객체만을 스스로 인식하여 디코딩 절차 없이 분석이 이루어지도록 하는 영상인식 AI (Innodep Object Detector)"],"r":"20260323000880"}

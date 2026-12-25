@@ -1,1 +1,0 @@
-(window.PROONE=window.PROONE||{})["226590"]={"n":["기업용"],"q":["당사는 메모리 반도체(DRAM, NAND)와 시스템 반도체(SSD Controller)가 결합된 SSD(Solid State Drive)을 설계-제조-조립·검사-판매·유통의 전과정을 직접 수행하는 SSD 전문기업으로 기업용, 소비자용, BGA(Ball Grid Array) SSD등 SSD 관련 모든 사업을 영위하고 있습니다. 특히 클라우드, AI/Big d"],"r":""}

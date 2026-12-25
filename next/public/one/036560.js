@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["036560"]={"k":"2. 주요 제품 및 서비스","s":[["펌프밸브주물",100.0]],"q":["유체기계사업부 | 제품상품 | 펌프밸브주물 | Chemical Process PumpChemical Plant Valve주강, 스테인레스강 | MAGGUARDSTARVAL | 110,513(100%)","합계 | - | - | - | - | 110,513(100%)"],"r":"20260311004507"}

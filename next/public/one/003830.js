@@ -1,1 +1,1 @@
-(window.PROONE=window.PROONE||{})["003830"]={"n":["Polyester"],"q":["제조 | Polyester 원사제조 | -"],"r":""}
+(window.PROONE=window.PROONE||{})["003830"]={"k":"2. 주요 제품 및 서비스","s":[["Polyester",89.9],["임대수익",10.1]],"q":["POLYESTER | 제품 | Polyester | 직물용 外 | ACEPORA | 97,268(89.87%)","기타매출 | 임대 | 임대수익 | - | - | 10,958(10.13%)","계 | 108,226(100.00%)"],"r":""}

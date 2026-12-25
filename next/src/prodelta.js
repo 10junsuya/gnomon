@@ -19,22 +19,23 @@ export const spot = x => SPOT.test(x.trim()) || LAND.test(x.trim());
 export function intro(P, t, o0) {
   const ind = BIZ[t]?.x ? BIZ[t].i[0] : P.co[t]?.[2], a = ind && ind !== '기타' ? `${ind} 업종이에요.` : '', S0 = (o0?.s || []).filter(x => x[1] >= 1), land = S0.length > 0 && S0.every(x => LAND.test(x[0].trim())), o = o0 && {...o0, s: S0.length && !land && spot(S0[0][0]) ? [] : S0.filter(x => land || !spot(x[0])), n: (o0.n || []).filter(x => !spot(x)), m: (o0.m || []).filter(x => !spot(x))}, L = o?.s || [];
   if (land) return {s: `${a} 2025년 매출은 지역별로 ${L.map(x => `${x[0]} ${x[1]}%`).join(', ')}예요. 제품별 매출은 찾지 못했어요.`.trim(), q: o.q, r: o.r, k: 's'};
-  if (L.length) { L.forEach((x, i) => { L[i] = [x[0].replace(/\s*,\s*/g, '·'), x[1]]; }); const top = L[0], w = L.length === 1 || top[1] >= 90 ? `2025년 매출의 ${top[1]}%가 ${ro(top[0]).slice(0, top[0].length)}에서 나왔어요.` : `2025년 매출 비중은 ${L.map(x => `${x[0]} ${x[1]}%`).join(', ')}예요.`; return {s: `${a} ${w}`.trim(), q: o.q, r: o.r, k: 's'}; }
-  if (o?.n?.length && !(o.n.length === 1 && ind && same(o.n[0], ind))) return {s: `${a} 사업보고서에 적힌 주요 제품과 사업은 ${o.n.join(', ')}${bat(o.n.at(-1)) ? '이에요' : '예요'}.`.trim(), q: o.q, r: o.r, k: 'n'};
-  if (o?.m?.length) return {s: `${a} 공장에서 만드는 것으로 적힌 품목은 ${o.m.join(', ')}${bat(o.m.at(-1)) ? '이에요' : '예요'}.`.trim(), q: o.q, r: o.r, k: 'm'};
-  if (FIN.test(ind || '')) return {s: a, q: [], k: ''}; return a ? {s: `${a} 제품별 매출은 사업보고서에서 찾지 못했어요.`, q: [], r: o?.r, k: ''} : null;
+  if (L.length) { L.forEach((x, i) => { L[i] = [x[0].replace(/\s*,\s*/g, '·'), x[1]]; }); const top = L[0], w = L.length === 1 || top[1] >= 90 ? `${o.y || '2025년'} 매출의 ${top[1]}%가 ${ro(top[0]).slice(0, top[0].length)}에서 나왔어요.` : `${o.y || '2025년'} 매출 비중은 ${L.map(x => `${x[0]} ${x[1]}%`).join(', ')}예요.${L.reduce((s, x) => s + x[1], 0) > 101 ? ' 부문끼리 판 것을 빼기 전이라 더하면 100%가 넘어요.' : ''}`; return {s: `${a} ${w}`.trim(), q: o.q, r: o.r, k: 's'}; }
+  if (FIN.test(ind || '')) return {s: a, q: [], k: ''}; return {s: `${a} 제품별 매출 비중은 사업보고서에서 확실하게 읽지 못해 적지 않았어요.`.trim(), q: [], r: o?.r, k: ''};
 }
 
 /* ── 큰 공시 ── X = evx 의 줄. 이번 분기 첫날 뒤의 것. 고친 공시는 금액이 바뀐 계약만, 처음 금액과 함께 적는다 */
 const RANK = {own: 0, reorg: 0, fraud: 0, merge: 1, red: 1, mkt: 2, end: 2, stop: 2, halt: 2, paid: 3, cb: 3, raise: 3, free: 4, sell: 3, ma: 3, inv: 3, con: 3, law: 2, loss: 3, loan: 5, ceo: 5};
 const QUIET = /병합|전자등록|액면|신주인수권증서|단기과열|시간외|결산 관련|투자유의안내 \(투자경고|투자경고종목|투자주의종목|공매도|기타 시장 안내 \((추가상장|변경상장|매매거래정지 해제)|해제|자율공시|권리락|배당락/, WORD = {own: '최대주주 관련', reorg: '회생, 부도', fraud: '횡령, 배임', merge: '합병, 분할', red: '감자', mkt: '거래소 조치', end: '계약 해지', stop: '영업정지, 사고', halt: '영업정지, 사고', paid: '유상증자', cb: '전환사채', raise: '증자, 사채', free: '무상증자', sell: '자산 처분', ma: '지분 취득', inv: '시설투자', con: '공급계약', law: '소송, 제재', loss: '손실', loan: '단기차입', ceo: '대표이사'};
 const base = s => s.replace(/\(.*?\)|\)|\s|결정$|발행/g, '').slice(0, 12), N = s => { const x = String(s || '').replace(/[,\s]/g, ''); return /^\d+(\.\d+)?$/.test(x) ? +x : null; };
+/* '25,131,559,824 6.24' 처럼 금액과 비율이 한 칸에 있는 고친 값에서 금액만 */
+export const amtIn = s => { const m = /\d{1,3}(?:,\d{3}){2,}|\d{7,}/.exec(String(s || '')); return m ? +m[0].replace(/,/g, '') : null; };
 export function bigEv(I, {from = '20260701', sales = null} = {}) {
   const out = [], seen = {}, A = I || [];
   for (const i of A) {
-    if (!(i.ty in RANK) || i.off) continue; const f = (i.fix || []).filter(x => x[0] >= from && x[1] !== (i.no0 || i.no));
-    if (i.d < from || i.old && i.old !== 1 && +String(i.old).slice(0, 8) < +from) {   // 앞서 낸 것을 이번에 고침: 금액이 바뀐 것만
-      for (const [d, no, rs = []] of f) { const r = rs.find(x => /계약금액|투자금액|취득금액|양수금액|처분금액|양도금액/.test(x[0].replace(/\s/g, '')) && !/대비|비율|%/.test(x[0]) && N(x[1]) && N(x[2]) && Math.abs(N(x[2]) / N(x[1]) - 1) >= .01); if (r) { out.push({no, d, ty: i.ty, fix: 1, t: i.t, a: N(r[1]) / 1e8, b: N(r[2]) / 1e8, d0: i.d, r: 3, sz: Math.abs(N(r[2]) - N(r[1])) / 1e8, src: i}); break; } }
+    if (!(i.ty in RANK) || i.off) continue; const f = (i.fix || []).filter(x => x[0] >= from && (x[1] !== (i.no0 || i.no) || i.old));
+    if (i.d < from || i.old && (i.old !== 1 && +String(i.old).slice(0, 8) < +from || i.old === 1 && i.ty === 'con' && !i.u)) {   // 앞서 낸 것을 이번에 고침: 금액이 바뀐 것만. 이번 분기의 첫 고침 앞 값에서 마지막 값으로
+      const Z = f.map(([d, no, rs = []]) => ({d, no, r: rs.map(x => [x, amtIn(x[1]), amtIn(x[2])]).find(([x, a, b]) => /계약금액|투자금액|취득금액|양수금액|처분금액|양도금액/.test(x[0].replace(/\s/g, '')) && a && b)})).filter(z => z.r).sort((x, y) => (x.d + x.no > y.d + y.no ? 1 : -1));
+      if (Z.length) { const a = Z[0].r[1], b = Z.at(-1).r[2], z = Z.at(-1), kin = A.find(x => x !== i && x.ty === i.ty && x.t === i.t && String(x.old || '').length === 8); if (Math.abs(b / a - 1) >= .01 && !out.some(o => o.fix && o.t === i.t && o.b === b / 1e8)) out.push({no: z.no, d: z.d, ty: i.ty, fix: 1, t: i.t, a: a / 1e8, b: b / 1e8, d0: i.old ? (String(i.old).length === 8 ? i.old : kin?.old || '') : i.d, r: 3, sz: Math.abs(b - a) / 1e8, src: i}); }
       continue;
     }
     if (QUIET.test(i.t) || i.ty === 'mkt' && /안내/.test(i.t) && !/정지|불성실|관리종목|상장폐지|실질심사/.test(i.t)) continue;
@@ -49,7 +50,7 @@ export function bigEv(I, {from = '20260701', sales = null} = {}) {
 }
 const cutT = s => (s.length > 40 ? s.slice(0, 38) + '…' : s), am = v => (v < 1 ? `${Math.round(v * 1e4).toLocaleString('ko-KR')}만 원` : won(v));
 export function evSay(o) {
-  if (o.fix) return `${md(o.d)}, ${o.d0.slice(0, 4)}년 ${+o.d0.slice(4, 6)}월에 낸 ${o.src.sub ? (o.src.sub === '자회사' ? '자회사의 ' : `자회사 ${o.src.sub}의 `) : ''}‘${cutT(o.t)}’ 공시의 금액을 ${am(o.a)}에서 ${ro(am(o.b))} 고쳤어요.`;
+  if (o.fix) return `${md(o.d)}, ${o.d0 ? `${o.d0.slice(0, 4)}년 ${+o.d0.slice(4, 6)}월에 처음 낸` : '앞서 낸'} ${o.src.sub ? (o.src.sub === '자회사' ? '자회사의 ' : `자회사 ${o.src.sub}의 `) : ''}‘${cutT(o.t)}’의 금액이 ${am(o.a)}에서 ${ro(am(o.b))} 바뀌었어요. 새 ${o.ty === 'con' ? '계약' : '일'}이 아니라 고친 공시예요.`;
   const w = WORD[o.ty], t = cutT(o.t), nm = o.src.u || !o.a || w.split(', ').some(x => o.t.replace(/\s/g, '').includes(x.replace(/\s/g, ''))) ? t : `${w} ‘${t}’`; const who = o.sub ? (o.sub === '자회사' ? '자회사의 ' : `자회사 ${o.sub}의 `) : ''; return `${md(o.d)}, ${who}${nm}${o.a ? `, ${am(o.a)}` : ''}${o.pct && o.of ? ` (${o.of}의 ${o.pct}%)` : ''}.${o.all > 1 ? ` 7월 뒤 ${who ? '자회사 ' : ''}${w} 공시가 모두 ${o.all}건이에요.` : ''}`;
 }
 

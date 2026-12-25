@@ -1,5 +1,6 @@
 // Pro 오늘. 지난번 본 뒤 달라진 것: 보는 회사의 공시, 저장한 질문, 시장 전체. 오른쪽은 고른 공시나 다가오는 날
 // 차례는 tools/prosurp.py 가 만들 때 셈해 둔 값(r[7][0]), 화면에는 값 대신 왜 위에 있는지 한마디(r[7][1])만 보인다
+import {amtIn} from './prodelta';
 import {useState, useEffect, useMemo, Fragment} from 'react';
 import {EVT, EVG, run, show, tab as tabOf} from './proseek';
 import {clean, read as readQ} from './ProSeek';
@@ -28,13 +29,13 @@ const pack = L => { const m = new Map(); L.forEach(r => { const k = r[0] + r[3] 
 export const since = (T, W, p) => (p === 'seen' ? W.seen || back(T.asof, 7) + '999999' : back(T.asof, {d1: 1, d7: 7, d30: 30}[p]) + '999999');
 const late = (r, a) => (r[1] + r[2].slice(8) > a);
 const say = v => (/^\d{4}-\d\d-\d\d$/.test(v) ? v.replace(/-/g, '.') : /^[\d,]{9,}$/.test(v) ? eok(+v.replace(/,/g, '')) : v);
-const change = e => (!e ? '' : e[7] == null || e[0] == null ? '' : e[7] !== e[0] ? `${eok(e[7])}에서 ${eok(e[0])}으로` : e[8] && e[6] && e[8] !== e[6] ? `끝나는 날 ${dot(e[8])}에서 ${dot(e[6])}로` : e[10]?.length ? `${e[10][0][0]} ${say(e[10][0][1])}에서 ${say(e[10][0][2])}로` : '');
+const amtFix = e => { const z = e?.[10]?.map(x => [x, amtIn(x[1]), amtIn(x[2])]).find(([x, a, b]) => /금액/.test(x[0]) && a && b && a !== b); return z ? `${eok(z[1])}에서 ${eok(z[2])}으로` : ''; }, change = e => (!e ? '' : amtFix(e) ? amtFix(e) : e[7] == null || e[0] == null ? '' : e[7] !== e[0] ? `${eok(e[7])}에서 ${eok(e[0])}으로` : e[8] && e[6] && e[8] !== e[6] ? `끝나는 날 ${dot(e[8])}에서 ${dot(e[6])}로` : e[10]?.length ? `${e[10][0][0]} ${say(e[10][0][1])}에서 ${say(e[10][0][2])}로` : '');
 /* 원문을 못 읽은 줄은 공시 제목을 그대로 보인다. 갈래 이름과 같은 말이면 비운다 */
 /* 자회사가 한 일은 늘 '자회사 ○○'로 시작한다. 이름은 tools/todaysub.py */
 const subOf = (T, r) => (r[4] & 1 ? `자회사${T.sub?.[r[2] + r[0]] ? ` ${T.sub[r[2] + r[0]]}` : ''}` : '');
 /* 글 속의 긴 원 금액은 억으로 */
 const short = s => (s || '').replace(/(\d{1,3}(?:,\d{3}){2,}) ?원/g, (m, n) => `${eok(+n.replace(/,/g, ''))} 원`);
-const What = ({r, T}) => { const e = r[6]; if (!e) { const n = T.T[r[5]], z = x => (x || '').replace(/[^가-힣]|결정|공시|발생/g, ''), same = z(n) === z(EVT[r[3]]); return r[3] === 'x' || r[3] === 'rep' ? subOf(T, r) : [subOf(T, r), same ? '' : n, r[4] & 2 ? '고친 내용은 원문에서' : ''].filter(Boolean).join(', '); } const h = change(e); return <span>{r[4] & 1 ? <><em className="sub1">{subOf(T, r)}</em> </> : ''}{h ? <><b>{h}</b> </> : ''}{short(e[2])}{e[3] ? `, ${e[3]}` : ''}</span>; };
+const What = ({r, T}) => { const e = r[6]; if (!e) { const n = T.T[r[5]], z = x => (x || '').replace(/[^가-힣]|결정|공시|발생/g, ''), same = z(n) === z(EVT[r[3]]); return r[3] === 'x' || r[3] === 'rep' ? subOf(T, r) : [subOf(T, r), same ? '' : n, r[4] & 2 ? '고친 내용은 원문에서' : ''].filter(Boolean).join(', '); } const h = change(e); return <span>{r[4] & 1 ? <><em className="sub1">{subOf(T, r)}</em> </> : ''}{h ? <><b>{r[3] === 'con' ? `바뀐 계약, ${h}` : h}</b> </> : ''}{short(e[2])}{e[3] ? `, ${e[3]}` : ''}</span>; };
 const base = r => r[6]?.[9] ?? (OWN.includes(r[3]) ? '자기자본' : '매출');
 const pct = r => (r[6]?.[1] != null ? `${base(r)}의 ${r[6][1] >= 10 ? r[6][1].toFixed(0) : r[6][1].toFixed(1)}%` : '');
 function Rows({L: L0, T, X, st, put, who, one, top, n = 12}) {

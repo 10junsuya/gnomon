@@ -12,27 +12,41 @@ rcp = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'b
 for f in glob.glob('/tmp/bizkr/*.gz'):
     d = json.loads(gzip.open(f).read()); rcp[d['code']] = [d['no'], d['name']]
 co, cols, names, asof = {}, None, None, ''
-import proguard as guard
+import proguard as guard, fiscal
+L3 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'last3.json')))   # 원문에서 채운 2026년 3분기, 원이 아닌 돈으로 적는 회사 (last3.py)
+FY = fiscal.load()   # 결산 달이 12월이 아닌 곳. 분기를 달력에 맞춘다 (fiscal.py)
 src = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'prosrc.json')))   # 보고서 원문에서 읽은 설비투자와 잔액 (prosrc.py)
 two, mend = {}, {}   # two: DART 주요 계정에서 받은 다른 갈래(여섯 칸). mend: 고친 칸
 for f in glob.glob(f'{D}/q-*.json'):
     d = json.load(open(f))
     for c, r in d['co'].items(): two[c] = {x[0]: dict(zip(d['cols'], x[1:])) for x in r}
-USD = {'241560': '2023Q4'}   # 두산밥캣: 2024년부터 천 달러로 적는다. 2023년 4분기는 두 통화를 뺀 값이라 함께 비운다
+USD = {**{c: '2021Q1' for c in L3['cur']}, '241560': '2023Q4'}   # 두산밥캣: 2024년부터 천 달러로 적는다. 2023년 4분기는 두 통화를 뺀 값이라 함께 비운다
 r1 = lambda v: None if v is None else (round(v / 1e8, 1) if abs(v) < 1e11 else round(v / 1e8))
 for g in sorted(glob.glob(f'{D}/detail-*.json')):
     d = json.load(open(g)); asof = max(asof, d.get('asof', ''))
     if d.get('cols'): cols, names = d['cols'], d['names']
     for c, v in d.get('co', d).items():
         i = ix.get(c)
-        if not isinstance(v, dict) or 'q' not in v or not i or i['m'] == '기타' or i['q'] < '2026Q2': continue
-        by = {x[0]: x for x in v['q'] if x[0] in Q}
+        if not isinstance(v, dict) or 'q' not in v or not i or i['m'] == '기타' or i['q'] < '2026Q2' and c not in L3['co']: continue
+        z = FY.get(c); by = {x[0]: x for x in v['q'] if x[0] in Q} if not z else {}
+        if z:   # 사업연도 분기로 바로 빼고, 셈을 맞춘 다음 달력 분기로 옮긴다
+            L = [] ; m = z['m']
+            if 'off' in z: F = {'2026Q3': fiscal.once(z, cols)}
+            else:
+                F = fiscal.align({x[0]: x[1:] for x in v['q']}, cols, m); fiscal.fill(F, m, z); F = {q: {k: r.get(k) for k in cols} for q, r in F.items() if any(x is not None for x in r.values())}
+                if two.get(c): two[c] = {fiscal.fis(fiscal.name(int(q[:4]) * 4 + (fiscal.end(m, int(q[5])) + 2) // 3 - 1), m): {k: None if k in fiscal.IS and q[5] == '4' and m <= 3 else x for k, x in r.items()} for q, r in two[c].items()}
+                L = guard.clean(F, two.get(c), ind(i['k'] or ''), 'fix'); F = {fiscal.cal(q, m): r for q, r in F.items()}; two[c] = {fiscal.cal(q, m): r for q, r in two.get(c, {}).items()}
+            mend[c] = [(fiscal.cal(q, m), *x) for q, *x in L]; by = {q: [q, *(r[k] for k in cols), 0] for q, r in F.items() if q in Q}
+        if c in L3['co'] and '2026Q3' not in by: by['2026Q3'] = ['2026Q3', *(None if L3['co'][c]['v'].get(k) is None else L3['co'][c]['v'][k] * 1e8 for k in cols), 0]
         if not by: continue
         s = Q.index(min(by)); e = Q.index(max(by))
-        raw = {q: dict(zip(cols, r[1:18])) for q, r in by.items()}; mend[c] = guard.clean(raw, two.get(c), ind(i['k'] or ''), 'fix') + guard.source(raw, src.get(c, {}).get(v.get('fs') or i['f'], {})) if c not in USD else []   # 셈이 맞는 값으로 고치기. 까닭은 proguard.py
+        raw = {q: dict(zip(cols, r[1:18])) for q, r in by.items()}
+        x3 = [('2026Q3', k, raw['2026Q3'][k], x * 1e8, 2) for k, x in L3['fx'].get(c, {}).items()]
+        for q3, k, o3, n3, _ in x3: raw[q3][k] = n3
+        if not z: mend[c] = x3 + guard.clean(raw, two.get(c), ind(i['k'] or ''), 'fix') + guard.source(raw, src.get(c, {}).get(v.get('fs') or i['f'], {})) if c not in USD else []   # 셈이 맞는 값으로 고치기. 까닭은 proguard.py
         by = {q: [q, *(raw[q][k] for k in cols), *r[18:]] for q, r in by.items()}
         rows = [[r1(x) for x in by[q][1:18]] + [by[q][18] if len(by[q]) > 18 else 0] if q in by else None for q in Q[s:e + 1]]
-        co[c] = [i['n'], {'유가증권': '코스피'}.get(i['m'], i['m']), ind(i['k'] or ''), v.get('fs') or i['f'], i['fy'], rcp.get(c), s, rows]
+        co[c] = [i['n'], {'유가증권': '코스피'}.get(i['m'], i['m']), ind(i['k'] or ''), v.get('fs') or i['f'], f"{z['m']:02d}" if z else i['fy'], rcp.get(c), s, rows]
 # 내보내기 전 검사: 셈으로 모순이 드러난 칸은 비운다. 외화로 적는 회사는 통화를 알기 전까지 넣지 않는다
 C = {k: i for i, k in enumerate(cols)}; bad = []
 def drop(c, q, r, ks, why):
@@ -54,10 +68,11 @@ def prior(co, path):
         dif = {k: (v[0], o3[C[k]]) for k, v in r['v'].items() if o3[C[k]] is not None and abs(v[0] - o3[C[k]]) > max(.3, abs(o3[C[k]]) * .002)}
         if not dif: continue
         w = {'q': r['q'], 'v': [r['v'][k][0] if k in r['v'] and k in IS else None for k in cols], 'no': r['no']}; w['v'] = [None if x is None else round(x, 1) if abs(x) < 1000 else round(x) for x in w['v']]
+        if c in FY: w['cut'] = r['q']
         w['say'] = int(any(k in ('rev', 'op', 'ni') and abs(a - b) >= max(1, abs(b) * .01) for k, (a, b) in dif.items())); w['cut'] = y + 'Q4'
         # 4분기 = 1년 - 9개월. 1년 보고서가 이미 새 기준이면 옛 9개월을 빼서 틀린 값이 된다 (삼성바이오로직스 3,086억). 새 9개월을 빼면 앞뒤 분기와 훨씬 잘 이어질 때만 고친다
         nine = [at(f'{y}Q{i}') for i in (1, 2, 3)]; k = 'rev'
-        if o4 and n1 and all(nine) and k in r['v'] and None not in [x[C[k]] for x in nine + [o4, n1]]:
+        if c not in FY and o4 and n1 and all(nine) and k in r['v'] and None not in [x[C[k]] for x in nine + [o4, n1]]:
             old9, new9 = sum(x[C[k]] for x in nine), r['v'][k][1]; ref = (r['v'][k][0] + n1[C[k]]) / 2; e0, e1 = abs(o4[C[k]] / ref - 1), abs((old9 + o4[C[k]] - new9) / ref - 1)
             if ref > 0 and abs(new9 / old9 - 1) > .005 and e1 < e0 / 2:
                 w['cut'] = r['q']; w['y'] = [None] * len(cols)
@@ -76,7 +91,8 @@ redo, rst = prioryear.effects(co, Q, cols, HERE + '/prior-year.json', was); prin
 mark = {}
 for c, v in co.items():
     rows = {Q[v[6] + i]: dict(zip(cols, r)) for i, r in enumerate(v[7]) if r}
-    L = guard.clean(rows, {q: {k: None if x is None else x / 1e8 for k, x in r.items()} for q, r in two.get(c, {}).items()}, v[2], 'cut', 1)
+    m_ = FY.get(c, {}).get('m', 12); off = lambda q: fiscal.fis(q, m_); rows = {off(q): r for q, r in rows.items()}
+    L = guard.clean(rows, {off(q): {k: None if x is None else x / 1e8 for k, x in r.items()} for q, r in two.get(c, {}).items()}, v[2], 'cut', 1); L = [(fiscal.cal(q, m_), *x) for q, *x in L]
     for q, k, o, n, w in L: v[7][Q.index(q) - v[6]][C[k]] = n; bad.append([c, v[0], q, k, o, guard.WHY[w]])
     if redo.get(c, {}).get('m'):   # 비운 4분기로 되살린 최근 1년도 못 믿는다
         [redo[c]['m'].pop(k, 0) for q, k, o, n, w in L if q == '2025Q4' and n is None]
@@ -97,7 +113,7 @@ for c, v in co.items():
 print('연결 숫자가 따로 있는 개별 회사', len(sep), '최근 분기', sum(x[-1][0] == Q.index('2026Q3') for x in sep.values()))
 json.dump([[c, co[c][0], q, k, None if o is None else round(o / 1e8, 1), None if n is None else round(n / 1e8, 1), guard.WHY[w]] for c, L in mend.items() if c in co for q, k, o, n, w in L], open(HERE + '/prokr-고친칸.json', 'w'), ensure_ascii=False, indent=0)
 print('고친 칸', sum(len(m) for c, m in mend.items() if c in co), '비운 칸', len(bad), '회사', len({b[0] for b in bad}))
-out = {'asof': asof, 'why': guard.WHY, 'mark': mark, 'sep': sep, 'cols': cols, 'names': names, 'Q': Q, 'was': was, 're': redo, 'co': co}
+out = {'asof': asof, 'why': guard.WHY, 'mark': mark, 'sep': sep, 'cols': cols, 'names': names, 'Q': Q, 'was': was, 're': redo, 'cur': {c: x for c, x in L3['cur'].items() if c in co}, 'own': [c for c, z in L3['co'].items() if c in co and z['fs'] != z['was']], 'fy': {c: {'m': z['m'], **({'off': z['off']} if 'off' in z else {})} for c, z in FY.items() if c in co}, 'co': co}
 s = 'window.PROKR=' + json.dumps(out, ensure_ascii=False, separators=(',', ':'))
 p = os.path.join(os.path.dirname(__file__), '..', 'public', 'prokr.js'); open(p, 'w').write(s)
 print(len(co), '곳', len(s.encode()) // 1000, 'KB', '원문 번호', sum(1 for v in co.values() if v[5]))

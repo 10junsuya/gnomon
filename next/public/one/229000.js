@@ -1,1 +1,1 @@
-(window.PROONE=window.PROONE||{})["229000"]={"m":["GenesWell BCT"],"q":["GenesWell BCT | 38,400 | 38,400 | 38,400"],"r":""}
+(window.PROONE=window.PROONE||{})["229000"]={"k":"2. 주요 제품 및 서비스","s":[["암진단",97.2]],"q":["암진단 매출 | GenesWell BCTDroplex EGFR Mutation Test v2, Droplex POLE Mutation Test 등 | 7,333,768 | 97.16%","기타 | 장비 소모품 납품 및 연구 용역 등 | 214,452 | 2.84%","합 계 | 7,548,220 | 100.00%"],"r":""}
