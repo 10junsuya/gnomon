@@ -14,7 +14,8 @@ MAX = int(os.environ.get("KR_CALLS", "2500"))
 SKIP = re.compile(r"기업설명회|결산실적공시예고|최대주주등소유주식변동|주주명부폐쇄|주주총회|감사보고서|지배구조보고서|지속가능경영|공정거래자율|기타시장안내|집중일|소속부")
 
 
-WIDE = re.compile(r"단일판매.?공급계약|신규시설투자")   # 모든 회사에서 받을 것
+WIDE = re.compile(r"단일판매.?공급계약|신규시설투자")   # 모든 회사에서 가장 먼저 받을 것
+MORE = re.compile(r"배당결정|채무보증결정|최대주주.?변경|소각결정|소송등의|전환사채권발행결정|신주인수권부사채권발행|교환사채권발행|유상증자결정|합병결정|분할결정|타법인주식및출자증권(취득|처분|양수|양도)결정|자기주식(취득|처분)|영업정지|유형자산(취득|처분|양수|양도)결정|금전대여|주식교환")   # 그다음, 2025년부터
 
 
 def wanted(title):
@@ -30,8 +31,8 @@ def main():
     old = {c: (json.load(gzip.open(p)) if os.path.exists(p := os.path.join(OUT, c + ".json.gz")) else {}) for c in codes}
     todo = []
     for f in glob.glob(os.path.join(LIST, "list", "[BI]-*.json.gz")):
-        todo += [(r[0], r[1], r[2], r[3]) for r in json.load(gzip.open(f)) if r[0] in old and r[2] not in old[r[0]] and (wanted(r[3]) if r[0] in deep else WIDE.search(re.sub(r"\s", "", r[3])))]
-    todo = sorted(todo, key=lambda r: r[1], reverse=True); print("남은 공시", len(todo), "이번에", min(MAX, len(todo)), flush=True); todo = todo[:MAX]
+        todo += [(r[0], r[1], r[2], r[3]) for r in json.load(gzip.open(f)) if r[0] in old and r[2] not in old[r[0]] and (wanted(r[3]) if r[0] in deep else WIDE.search(t := re.sub(r"\s", "", r[3])) or r[1] >= "2025" and MORE.search(t) and not SKIP.search(t))]
+    todo = sorted(todo, key=lambda r: (bool(WIDE.search(re.sub(r"\s", "", r[3]))) or r[0] in deep, r[1]), reverse=True); print("남은 공시", len(todo), "이번에", min(MAX, len(todo)), flush=True); todo = todo[:MAX]
     n = {}; full = []
 
     def one(r):
