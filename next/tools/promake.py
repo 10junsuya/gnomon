@@ -7,7 +7,7 @@ import collections, gzip, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import prochk
 MET = [('rate', re.compile(r'가 ?동 ?[률율]|조업[률율]|이용[률율]|^Utiliz', re.I)), ('hp', re.compile(r'(?:가동 ?가능|가능|총 ?가동|표준|기준|계획).{0,8}(?:시간|일수)|가동 ?가능 ?(?:분|시간)|생산 ?가능 ?(?:시간|일수)')), ('ha', re.compile(r'(?:실제|실) ?(?:가동|생산|작업|조업|투입)? ?(?:시간|일수)|^생산 ?일수|^가동 ?(?:시간|일수)$')), ('cap', re.compile(r'생산 ?능 ?력|가능 ?생산 ?량|가능 ?수량|최대 ?생산 ?(?:량|수량|능력)|목표 ?생산|생산 ?가능 ?(?:량|수량|대수)|CAPA|생산 ?규모', re.I)), ('out', re.compile(r'생산 ?실 ?적|생산 ?량|생산 ?대수|생산 ?수량|실제 ?생산 ?(?:량|수량)|^실적$|생산 ?금액'))]
-BAD = re.compile(r'장부|상각|취득|소유|투자|자산|면적|단가|매입|인원|재고|시간당|1일|일일|하루|월 ?평균|일 ?평균|스펙|규격|매출|판매|수주')
+BAD = re.compile(r'해당 ?월|장부|상각|취득|소유|투자|자산|면적|단가|매입|인원|재고|시간당|1일|일일|하루|월 ?평균|일 ?평균|스펙|규격|매출|판매|수주')
 FACT = re.compile(r'^구축물|비품$|차량 ?운반구|건설 ?중인|자산$|^대체$|^처분|투입 ?공수|가동 ?월수|월 ?평균|목표 ?시간|^대수$|평균 ?(?:작업|가동|근무|설비|생산)|작업 ?인원|설비 ?대수|부하율|재 ?고|^기초|^기말|작업 ?(?:시간|일수)|가동 ?일수|근무 ?일수|^건 ?물$|^기계 ?장치$|^토 ?지$|년차|수율|효율|불량|증감|시간당|^일 ?생산|^월 ?생산|1일|일일|^판매|판매 ?(?:량|실적|수량|금액|액|현황|대수|단가)$|출하|^주\d?\)|산출|공수|^1대|작업대|제품 ?사양')
 SUM = re.compile(r'^[\[<(]?(?:총|소|합|누|중)? ?계[\])>]?$|^합 ?계|^총 ?합|^총 ?계|^소 ?계|합계$|소계$|^평 ?균$'); YR = re.compile(r'20\d\d|(?:^|\D)\d{2}년|제? ?\d+ ?\(?(?:당|전|전전)?\)? ?기|당 ?기|전 ?기|전전기|당해|당 ?사업|연간|누적')
 UNIT = re.compile(r'단 ?위\s*[:;]?\s*([^)|\]]*)'); n_ = lambda s: re.sub(r'\s+', ' ', s).strip()
@@ -101,9 +101,10 @@ def table(R, pre, unit, last=None):
         if any(FACT.search(c) or re.fullmatch(r'\(?(?:명|인|인원|시간|일|일수|HR|Hr|hr|라인)\)?', c) for c in lab): continue
         name = [c for c in dict.fromkeys(full if not isum else lab) if c and not EMP(c) and not met(c) and val(c) is None and not SUM.search(c.replace(' ', '')) and not re.fullmatch(r'수 ?량|금 ?액|(?:수량|금액)?\(.*\)', c)]
         cells = [(h[i], v) for i, v in zip(cols, vals)] if cols else list(zip(per, vals)); G = collections.defaultdict(list)
+        one = len({met(re.sub(YR, '', hh)) for hh, _ in cells} - {None}) < 2   # 머리가 능력과 실적을 가르지 않으면 줄에 적힌 이름이 먼저
         for hh, v in cells:
             if re.search(r'^일 ?생산|^월 ?생산|\(일\)|\(월\)|일 ?최대', hh): continue
-            m = met(re.sub(YR, '', hh)) or mt or P
+            m = (mt if mt and one else None) or met(re.sub(YR, '', hh)) or mt or P
             if m in ('cap', 'out') and re.search(r'(?:시간|일|%)$', v.strip()): continue
             if not m or re.search(r'증감|비율$', hh) and m != 'rate': continue
             s = '금액' if re.search(r'금 ?액', hh) else ''
@@ -148,7 +149,7 @@ def link(A):
     # 이름을 다르게 적은 표끼리: 가동률과 맞아떨어지는 짝이 하나뿐일 때만
     return A
 def read(text):
-    L = text.split('\n'); out = []; i = 0; pre = []; unit = ''; last = None
+    L = text.split('\n'); out = []; i = 0; pre = []; unit = ''; last = None; ent = ''
     while i < len(L):
         if '|' not in L[i]:
             m = UNIT.search(L[i]); unit = m[1].strip() if m else unit if len(L[i]) < 5 else ''; pre.append(n_(L[i])); i += 1; continue
@@ -158,8 +159,8 @@ def read(text):
         while a < j and re.search(r'기준일|단 ?위\s*[:;]', L[a]) and not any(met(c) and not UNIT.search(c) for c in L[a].split('|')): m = UNIT.search(L[a]); unit = m[1].strip() if m else unit; a += 1
         R = [[c.strip() for c in l.split('|')] for l in L[a:j]]
         if len(R) >= 2:
-            P = title(pre, last)
-            for z in table(R, pre, unit, last): z['l'] += a; z['tb'] = i; out.append(z)
+            P = title(pre, last); e = prochk.caption(L, i, a)[0]; ent = e or ent   # 회사나 사업 이름 제목은 다음 이름이 나올 때까지
+            for z in table(R, pre, unit, last): z['l'] += a; z['tb'] = i; z['ent'] = ent; out.append(z)
             last = P; pre = []
             if re.search(r'단위', L[i]): unit = ''
         i = j

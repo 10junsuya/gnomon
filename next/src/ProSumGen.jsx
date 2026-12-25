@@ -47,7 +47,7 @@ export function GenSum({P, t, D, Q, c, f, ch, item, fmt, toNum, list, news, kpi,
     {c?.one && <section className="sh"><Art c={c} k={c.cats[0].items[0].art} /><div><p className="s1">{c.one}</p></div></section>}
     {kpi.length > 2 && <section className="skpi">{kpi.map(k => <button key={k.k} type="button" aria-pressed={sel === k.k} onClick={() => (k.go ? k.go() : setSel(k.k))}><span>{k.t}</span><b>{k.now}</b><small>{k.was}</small></button>)}</section>}
     <SumNums P={P} t={t} D={D} Q={Q} item={item} fmt={fmt} toNum={toNum} />
-    <JbNews t={t} sel={sel} setSel={setSel} />
+    <JbNews t={t} D={D} sel={sel} setSel={setSel} />
     <SumNews list={[...list, ...add]} go={(w, x) => (w === 'deal' ? setSel(x) : news(w, x))} />
     {f?.r && <On f={f} sel={sel} setSel={setSel} />}
     {(has || rows.length > 0) && <div className={R.length ? 's2' : ''}>{has ? <section className={R.length ? '' : 'sqw'}><h2>투자자가 묻는 것</h2><ol className="sq">{c.inv.sec.filter(s => s.a).map((s, i) => <li key={s.h}><button type="button" aria-pressed={sel === 'q' + i} onClick={() => setSel('q' + i)}><b>{s.h}</b><span>{s.a}</span></button></li>)}</ol></section> : <section className="sf">{L.map(g => <Tab key={g.h + g.r[0].k} g={g} />)}</section>}{R.length > 0 && <section className="sf">{R.map(g => <Tab key={g.h + g.r[0].k} g={g} />)}</section>}</div>}

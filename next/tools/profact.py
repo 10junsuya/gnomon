@@ -20,8 +20,8 @@ def years(z, y):
         if i >= len(W) or not W[i] or not W[0] or W[0] - W[i] != i: break
         out[y - i] = v[i]
     return out
-UN = re.compile(r'(?:수량|금액)?[ :]*((?:천|백만|억|조|만|십억)? ?(?:개|대|원|톤|시트|미터|SQM|㎏|㎡|㎥|매|본|장|벌|켤레|병|캔|식|셋트|SET|EA|PCS|KG|kg|TON|ton|Ton|MT|M/T|M|m2?|㎞|KM|km|MWh|GWh|Wh|시간|HR|배치|정|L|ℓ|㎘|KL|kl))')
-nn = lambda s: re.sub(r'\W|공장|사업장|사업부문?|부문', '', s).lower()
+UN = re.compile(r'(?:수량|금액)?[ :]*((?:천|백만|억|조|만|십억)? ?(?:개|대|원|톤|시트|미터|SQM|K ?ea|㎏|㎡|㎥|매|본|장|벌|켤레|병|캔|식|셋트|SET|EA|PCS|KG|kg|TON|ton|Ton|MT|M/T|M|m2?|㎞|KM|km|MWh|GWh|Wh|시간|HR|배치|정|L|ℓ|㎘|KL|kl))')
+nn = lambda s: re.sub(r'\W|공장|사업장|사업부문?|부문|등|모두|^(?:제조업|전체|평균|총계|전사)$', '', s).lower()
 TK = lambda s: {q for q in re.split(r'[^\w]+|(?<=장)(?=[가-힣])', re.sub(r'공장|사업장|부문|\(ton\)|\(ea\)', ' ', s)) if q}
 un_ = lambda s: re.sub(r'\W|(?<=백만)원$', '', s).lower()
 def same(R, Y):
@@ -33,24 +33,43 @@ def same(R, Y):
         if not A or a['s'] and not T and len(R) == 1: continue
         for j in ks[i + 1:]:
             b = R[j]; B = V(b); U = TK(b['t'])
-            if not (T <= U or nn(a['t']) in nn(b['t']) or a['t'] == '모두'): continue
+            twin = set(A) <= set(B) and len({v for q, v in A.items() if q[0] != 'rate' and B[q] == v}) >= 3 and all(B[q] == v for q, v in A.items())
+            if not (T <= U or nn(a['t']) in nn(b['t']) or nn(b['t']) and nn(b['t']) in nn(a['t']) or a['t'] == '모두' or twin): continue
             if a['u'] and b['u'] and un_(a['u']) != un_(b['u']) and '%' not in a['u'] and sum(q[0] != 'rate' and B.get(q) == v for q, v in A.items()) < 3: continue
             both_ = [q for q in A if q in B]; ok = both_ and all(abs(A[q] - B[q]) <= (.55 if q[0] == 'rate' else 0) for q in both_)
             hard = [q for q in both_ if q[0] != 'rate']; only = all(q[0] == 'rate' for q in A)
             if not ok or not (len(hard) >= 1 and set(A) - set(B) <= {('rate', Y)} or only and len(both_) == len(A)): continue
             for q in set(A) - set(B): b[q[0]][q[1]] = A[q]
+            if len(nn(a['t'])) > len(nn(b['t'])): b['t'] = a['t']
             b['q'] += [q for q in a['q'] if q not in b['q']]; del R[k]; break
+JUNK = re.compile(r'\(?[A-Z]\)?|주 ?\d+|\*\d*|%|내용 ?참조|해당 ?단위|(?:별도|연결) ?기준|.*참[조고]')
 def make(P, y):
     """이름이 같은 능력, 실적, 가동률을 한 줄로"""
-    for z in P: z['t'] = [sp(FOOT.sub('', a).strip()) for a in z['t']]; z['u'] = (z['u'] or '').lstrip(': ')
+    for z in P: z['t'] = [sp(FOOT.sub('', a).strip()) for a in z['t']]; z['u'] = '' if JUNK.fullmatch((z['u'] or '').strip(': ')) and z['m'] != 'rate' else (z['u'] or '').lstrip(': ')
     A = lambda s: re.match(r'^(?:제 ?(\d+) ?기|(20\d\d) ?년도?)(?: ?\(.*\))?$', s.strip()); N = {int(m[1] or m[2]) for z in P for a in z['t'] for m in [A(a)] if m}
     if N:   # 줄 이름에 '제18기, 제17기'가 있는 표: 가장 새 기만
         P = [{**z, 't': [a for a in z['t'] if not A(a)]} for z in P if all(int(A(a)[1] or A(a)[2]) == max(q for q in N if (q > 1900) == bool(A(a)[2])) for a in z['t'] if A(a))]
-    P = [z for z in P if not re.search(r'인원(?:\(명\))?$|면적당 ?매출', ''.join(z['t'][-1:]))]
-    has = {(key(z), z['m']) for z in P if z['s'] != '금액'}; R = collections.OrderedDict(); T = collections.OrderedDict()
+    P = [z for z in P if not re.search(r'인원(?:\(명\))?$|(?:작업|근무|소요) ?(?:기간|일수|시간)|면적당 ?매출', ''.join(z['t'][-1:]))]
+    P = [z for z in P if not (z['m'] in ('cap', 'out') and re.search(r'시간(?:\(.*\))?$', ''.join(z['t'][-1:])))]
+    V = collections.defaultdict(lambda: collections.defaultdict(set))   # 이름과 단위가 같은데 값이 다른 줄: 다른 회사나 다른 표의 것
+    for z in P:
+        if z['v'] and z['v'][0] and z['m'] in ('cap', 'out', 'rate') and key(z): V[key(z), z['m'], un_(z['u'])][z.get('ent') or '', z.get('tb', 0)].add(z['v'][0])
+    clash = {}
+    for (k, m, u), g in V.items():
+        if m == 'rate' or len({v for q in g.values() for v in q}) < 2: continue
+        e = collections.defaultdict(set); [e[a].update(v) for (a, _), v in g.items()]; clash[k] = max(clash.get(k, ''), 'tb' if any(len(v) > 1 for v in e.values()) else 'ent')
+    for z in P:
+        k0 = key(z); key0 = lambda _: k0; w = clash.get(k0)
+        if w and z.get('ent') and z['ent'] not in ' '.join(z['t']): z['t'] = [z['ent']] + z['t']
+        if w == 'tb':   # 회사 이름으로도 못 가르면 첫째 능력 표는 첫째 실적 표와, 둘째는 둘째와. 표 수가 다르면 짝짓지 않음
+            TT = {m: sorted({t for (k, m2, u), g in V.items() if k == key0(z) and m2 == m for _, t in g}) for m in ('cap', 'out', 'rate')}; TT = {m: q for m, q in TT.items() if q}
+            z['split'] = TT[z['m']].index(z['tb']) if z['m'] in TT and z.get('tb') in TT[z['m']] and len({len(q) for q in TT.values()}) == 1 else 1000 + z.get('tb', 0)
+    WT = {}; has = {(key(z), z['m']) for z in P if z['s'] != '금액'}; R = collections.OrderedDict(); T = collections.OrderedDict()
     US = {b.strip() for z in P if ',' in (z['u'] or '') and z['m'] != 'rate' for b in z['u'].split(',') if UN.fullmatch(b.strip()) or re.fullmatch(r'[천백만억]*(?:CNY|USD|HUF|CGT|EUR|JPY|봉)', b.strip())}
     for z in P:
         if z['t'] and UN.fullmatch(z['t'][-1].strip()) and len(z['t']) > 1: z['u'] = z['t'][-1].strip() if z['m'] != 'rate' else z['u']; z['t'] = z['t'][:-1]   # 이름 끝에 붙은 단위 칸
+        if len(z['t']) > 1 and UN.fullmatch(z['t'][0].strip()):   # 이름 앞에 붙은 단위 칸
+            z['u'] = z['t'][0].strip() if z['m'] != 'rate' else z['u']; z['t'] = z['t'][1:]
         z['u'] = re.sub(r'^(?:생산량|수량|단위) ?', '', z['u'] or '')
         z['u'] = re.sub(r'^([천만억백]+) (?=[개대톤매본장]$)', r'\1', z['u'])
         m = next((q for q in (re.search(r'\(([^()]{1,12})\)\s*$', a) for a in z['t']) if q and UN.fullmatch(q[1].strip())), None)
@@ -65,10 +84,14 @@ def make(P, y):
             r = T.setdefault(key(z), {'t': t, 'u': '', 'q': []}); r[z['m']] = z['v'][0]; r['u'] = z['u'] if z['u'] not in ('%',) else ''
             if z['q'] not in r['q']: r['q'].append(z['q'])
             continue
-        r = R.setdefault(key(z), {'t': t, 'u': '', 'cap': {}, 'out': {}, 'rate': {}, 'ok': 0, 'q': [], 's': int(z['sum'])})
+        ky = key(z) + (f"#{z['split']}" if z.get('split') is not None else '')
+        if z['m'] != 'rate' and ky in R and z['u'] and R[ky]['u'] and ',' not in z['u'] + R[ky]['u'] and un_(z['u']) != un_(R[ky]['u']) and (R[ky]['cap'] or R[ky]['out']): ky += '|' + un_(z['u'])   # 이름은 같지만 단위가 다른 표
+        r = R.setdefault(ky, {'t': t, 'u': '', 'cap': {}, 'out': {}, 'rate': {}, 'ok': 0, 'q': [], 's': int(z['sum'])})
         if len(t) > len(r['t']) and key(z): r['t'] = t
         for a, b in years(z, y).items():
-            if b is not None: r[z['m']].setdefault(str(a), b)
+            if b is not None:   # 여러 해를 나란히 적은 표가 산출 방법을 적은 한 해짜리 표보다 먼저
+                k0 = (ky, z['m'], str(a)); w0 = sum(v is not None for v in z['v'])
+                if str(a) not in r[z['m']] or w0 > WT.get(k0, 0) and WT.get(k0, 9) == 1: r[z['m']][str(a)] = b; WT[k0] = w0
         if z['m'] != 'rate' and z['u'] and not r['u']: r['u'] = z['u']
         r['ok'] = max(r['ok'], z['ok'])
         if z['q'] not in r['q']: r['q'].append(z['q'])
@@ -81,18 +104,20 @@ def make(P, y):
         if any(len(q) > 1 for q in v.values()) or len({re.sub(r'\W', '', z['u']).lower() for z in N if z['u']}) > 1: del R['']
     for r in R.values():   # 회사가 따로 적은 가동률과 우리 셈이 어긋나면 우리 셈은 안 보여 줘요
         Y = str(y); a = nn(r['t'])
-        if not a or r['cap'] or r['out'] or r['rate'].get(Y) is None: continue
-        S = [q for k, q in R.items() if q is not r and not q['rate'] and q['cap'].get(Y) and q['out'].get(Y) is not None and (a in nn(q['t']) or nn(q['t']) in a) and nn(q['t'])]
+        if r['cap'] or r['out'] or r['rate'].get(Y) is None: continue
+        S = [q for k, q in R.items() if q is not r and not q['rate'] and q['cap'].get(Y) and q['out'].get(Y) is not None and (a == nn(q['t']) or a and nn(q['t']) and (a in nn(q['t']) or nn(q['t']) in a))]
         for u in {q['u'] for q in S}:
             g = [q for q in S if q['u'] == u]; v = sum(q['out'][Y] for q in g) / sum(q['cap'][Y] for q in g) * 100
             if abs(v - r['rate'][Y]) > 3:
                 for q in g: q['nr'] = 1
     same(R, str(y))
-    L = [r for r in R.values() if any((v or m == 'rate' and v is not None) and int(a) > y - 3 for m in ('cap', 'out', 'rate') for a, v in r[m].items())]
+    L = [r for r in R.values() if any((v or m == 'rate' and v is not None) and int(a) > (y - 1 if m == 'cap' else y - 3) for m in ('cap', 'out', 'rate') for a, v in r[m].items())]
     for r in L:
-        r['u'] = (r['u'] or '').lstrip(': ')
-        if re.fullmatch(r'\(?[A-Z]\)?|주 ?\d+|\*\d*|%|내용 ?참조|.*참[조고]', r['u'] or ''): r['u'] = ''   # 산식 기호(A ÷ B)나 주석 번호는 단위가 아님
+        r['u'] = (r['u'] or '').lstrip(': -')
+        if JUNK.fullmatch(r['u'] or ''): r['u'] = ''   # 산식 기호(A ÷ B)나 주석 번호는 단위가 아님
         elif (r['u'] or '').startswith('(') and ')' not in r['u']: r['u'] = r['u'][1:]
+        c, o = r['cap'].get(str(y)), r['out'].get(str(y))
+        if c and o and o / c > 3 and r['rate'].get(str(y)) is None: r['cap'] = {}   # 하루치 능력이나 단위가 다른 능력: 나란히 두면 오해해서 뺌
     return [r for r in L if not r['s'] or len(L) > 2]
 def part(B, name):
     """합계를 다 못 채운 표: [이름, 읽은 비율 %]. 화면은 '일부만 읽었어요'라고 적어요. 5% 아래는 단위가 섞인 표일 때가 많아 비율은 None"""
@@ -110,7 +135,7 @@ def buy(B):
         seen.add(k)
         if re.search(r'단 ?가|사용 ?량|환율|수량$|원/', z['i']): continue
         won = W1.get(z['un'].replace(' ', '')); a = z['a']
-        r = {'g': ', '.join(sp(q) for q in z['g'].split(', ')) if z['g'] != z['i'] else '', 'k': sp(z['k']) if z['k'] != z['i'] else '', 'i': sp(z['i']) + (f" ({z['o']})" if z.get('o') and z['o'] not in z['i'] else ''), 'use': z['u'], 'p': z['p'], 'ok': z['ok'], 'q': z['q'], 's': [[n, c] for n, c in zip(z['s'], z['c'])]}
+        r = {'g': ', '.join(sp(q) for q in z['g'].split(', ')) if z['g'] != z['i'] else '', 'k': sp(z['k']) if z['k'] != z['i'] and not re.fullmatch(r'국 ?내|수 ?입|해 ?외|내 ?수|외 ?자', z['k']) else '', 'i': sp(z['i']) + (f" ({z['o']})" if z.get('o') and z['o'] not in z['i'] else ''), 'use': z['u'], 'p': z['p'], 'ok': z['ok'], 'q': z['q'], 's': [[n, c] for n, c in zip(z['s'], z['c'])]}
         if z.get('m') and r['s']: r['m'] = 1
         if a is not None:
             if won: r['a'] = round(a * won, 4)

@@ -51,3 +51,18 @@ BASE = {'회사 전체': '전체', '별도': '본사', '일부': '일부', '비�
 def base(L, i, s, rev, name):
     """비중의 분모: 전체(연결이나 개별 매출), 본사(별도), 일부(부문이나 자회사), 모름, x(비중이 아님)"""
     g, why, _ = prodenom.denom(L, i, s, rev, '', name); return BASE[g], why
+CAPNO = re.compile(r'단 ?위|현 ?황|원 ?재 ?료|매 ?입|사 ?항|추 ?이|기 ?준|내 ?역|변 ?동|가 ?격|등$|20\d\d|제? ?\d+ ?기|당 ?기|전 ?기|참조|주 ?\d|습니다|이하|주요|품목|합계|부재료|재료|내용$|분석|생산|능력|수 ?량|금 ?액|가동|연 ?결|별 ?도|개별')
+def caption(L, i, a):
+    """표 바로 위의 짧은 제목에서 (어느 회사나 사업의 표인가, 몇 년 표인가)"""
+    C = [q for l in L[i:a] for q in l.split('|')]; b = i - 1
+    while b >= 0 and i - b <= 4 and '|' not in L[b]: C.append(L[b]); b -= 1
+    ent = yr = ''
+    for c in C:
+        c = c.strip()
+        if not c or len(c) > 40: continue
+        m = re.match(r'^(?:[■□▣◆◇●○▶▷-]\s*|[(<\[【]?[\d가-하①-⑨]{1,2}[)>\].】]?\s*)?[\[<(【〈]?\s*(?:제 ?\d+ ?기\s*\(?)?(20\d\d) ?년도?\s*[)\]>】〉]?.{0,10}$', c)
+        if m and not yr: yr = m[1]
+        m = re.match(r'^(?:[■□▣◆◇●○▶▷]\s*[\[<【〈]?|[\[<【〈])\s*([^|\[\]<>【】〈〉]{2,28}?)\s*[\]>】〉]?$', c)
+        if not m: m = re.match(r'^((?:㈜|\(주\)|주식회사)?\s?[^|(]{2,24}?(?:유한공사|주식회사|㈜|\(주\)|Inc\.?|Ltd\.?|GmbH)|(?:㈜|\(주\)|주식회사 )[^ |(]{2,20}|PT\. [A-Za-z ]{3,30})$', c)
+        if m and not ent and not CAPNO.search(m[1]): ent = re.sub(r'^(?:연결 ?대상 ?)?종속 ?회사 ?: ?|의 내용$|\s*\(\d\).*$', '', re.sub(r'^\(?(?:\d{1,2}|[가-하])[).]\s*', '', m[1].strip())).strip()
+    return ent, yr

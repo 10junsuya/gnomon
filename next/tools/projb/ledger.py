@@ -267,7 +267,7 @@ class B:
             it = sorted(g['it'], key=lambda x: -abs(x[0]))[:4]; d = g['d']
             net = len(g['it']) > 1; name = {'환율': '환율에서 생긴 이익과 손실', '이자': '이자로 받고 낸 돈', '판 자산의 이익과 손실': '자산을 팔아 생긴 이익과 손실', '지분법': '관계회사에서 가져온 이익'}.get(k, re.sub('^.*(?:차감전|순이익|순손익)\\S* 가운데 ', '', k))
             f = lambda v: ('이익 ' if v >= 0 else '손실 ') + W(abs(v)); tail = f"{'순이익을' if k != '영업이익' else '순이익을'} {W(abs(d))} {'늘렸' if d > 0 else '줄였'}어요"
-            say = f"{eun(name)} {W(g['prev'])}에서 {W(g['cur'])}{'이' if True else ''} 되어 {tail}." if k == '영업이익' else f"{eun('법인세')} {W(-g['prev'])}에서 {W(-g['cur'])}이 되어 {tail}." if k == '세금' else (f"{eun(name)} 모두 더하면 1년 전 {f(g['prev'])}에서 이번 {f(g['cur'])}{'으로' if True else ''} 바뀌어 {tail}." if net else f"{eun(name)} {W(shown(it[0][1], 1) or 0)}에서 {W(shown(it[0][1], 0) or 0)}으로 바뀌어 {tail}.")
+            say = f"{eun(name)} {W(g['prev'])}에서 {W(g['cur'])}{'이' if True else ''} 되어 {tail}." if k == '영업이익' else f"{eun('법인세')} {W(-g['prev'])}에서 {W(-g['cur'])}이 되어 {tail}." if k == '세금' else (f"{eun(name)} 모두 더하면 1년 전 {f(g['prev'])}에서 이번 {f(g['cur'])}{'으로' if True else ''} 바뀌어 {tail}." if net else f"{eun(name)} 1년 전 {f(g['prev'])}에서 이번 {f(g['cur'])}으로 바뀌어 {tail}." if k in ('환율', '이자', '지분법') + SUMS else f"{eun(name)} {W(shown(it[0][1], 1) or 0)}에서 {W(shown(it[0][1], 0) or 0)}으로 바뀌어 {tail}.")
             x = s.add('where', of='ni', k=k, cur=round(g['cur'], 2), prev=round(g['prev'], 2), d=round(d, 1), per='석달', chk=['합계 맞음'] if s.bal else ['합계 일부'], say=say, calc=s.calc(g['it']), src=[z for t in it for z in s.leafsrc(t[1], t[2])][:6])
             only = [t for t in g['it'] if t[1] is t[2] and t[1] is not s.op and k not in ('세금',)]
             if only and abs(only[0][0]) >= .15 * base and k != '영업이익': s.add('unk', of='ni', t='split', say=f"{clean(only[0][1].name)} {W(shown(only[0][1], 0) or 0)}의 속을 나눈 표를 분기보고서 주석에서 찾지 못했어요. 1년 전에는 {W(shown(only[0][1], 1) or 0)}이었어요." + s.hint(only[0][1]), need='회사에 물어볼 것', src=[s.src(only[0][1].src[1])])
@@ -356,7 +356,8 @@ class B:
             v = [z for z in x[1] if z is not None]; z = {'n': x[0], 'l': x[2], 'c3': None, 'p3': None, 'c9': v[0], 'p9': v[1]}; h = link([z], u, prs); nd = N(clean(x[0]), V(z, u), 1, ('IS', x[2])); s.bal2[k] = nd
             if h: notes(nd, h)
             if nd.ax and k in s.od and abs(s.od[k]['z'] or 0) >= 1.5 or nd.ax and s.od.get(k + 'd') and abs(s.od[k + 'd']['z'] or 0) >= 2:
-                a = nd.ax[0]; K = sorted((c for c in a.kids if not re.search('충당|취득원가|총장부|손상차손누계', c.name)), key=lambda c: -abs(c.d(2) or 0))[:3]
+                a = nd.ax[0]; K = sorted((c for c in a.kids if clean(c.name) and not re.search('충당|취득원가|총장부|손상차손누계|평가 ?전', c.name) and not (abs((c.v[2] or 0) - nd.v[2]) < .02 * nd.v[2] and abs((c.v[3] or 0) - nd.v[3]) < .02 * nd.v[3])), key=lambda c: -abs(c.d(2) or 0))[:3]
+                K = [c for c in K if abs(c.d(2) or 0) >= .15 * abs(K[0].d(2) or 0)]
                 if K and abs(K[0].d(2)) > max(.02 * nd.v[2], .4 * abs(nd.d(2) or 0)): s.add('where', of=k, k='속', d=round(nd.d(2), 1), per='작년 말보다', chk=['두 숫자 같음', '합계 맞음'], say=f"{eun('매출채권과 기타채권' if k == 'ar' and re.search('기타', x[0]) else NAME[k])} 작년 말 {W(nd.v[3])}에서 {W(nd.v[2])}{'이' if True else ''} 됐어요. 크게 움직인 것은 " + ', '.join(f"{clean(c.name)} {W(c.v[3])} → {W(c.v[2])}" for c in K) + '이에요.', it=[[clean(c.name), round(c.v[2], 1), round(c.v[3], 1)] for c in K], src=[s.src(x[2])] + [s.src(c.src[1]) for c in K if c.src[1]])
     def fincat(s):
         """은행과 보험의 영업이익: 외환과 파생은 여러 줄에 흩어져 있으니 모아서, 나머지는 표의 큰 줄로"""
@@ -543,6 +544,7 @@ class B:
                 for k in ('pro', 'con'):
                     if k in x: x[k] = [z if any(z[-40:] in y['q'] or y['q'][-40:] in z for y in x.get('src', [])) else f(z) for z in x[k]]
     def run(s):
+        if any(re.search(r'\(단위[^)]*(?:USD|달러|EUR|JPY|CNY)', x) for x in s.L[max(0, s.IS[0]['l'] - 14):s.IS[0]['l']]): s.J['fail'] = '원화가 아닌 돈으로 적은 보고서'; return s.J
         if not s.root.kids or s.root.d(0) is None: s.J['fail'] = '손익 등식을 풀지 못했어요'; s.moves(); s.J['log'] = {'sum': False}; return s.J
         s.moves(); s.cats(); s.where(); s.fincat() if s.fin else None; s.bs(); s.pack(); s.ties(); s.cust(); s.why()
         s.words(); sn = set(); s.J['where'] = [{**x, 'say': re.sub(r'^([^.]*?(?:비용|원가|관리비|손실|상각비|기부금|전입액)[은는] )−(\S+ 원에서 )−(?=\S+ 원)', r'\1\2', x['say'])} for x in s.J['where']]; s.J['event'] = [e for e in s.J['event'] if (k_ := (e.get('d'), e.get('k'), e.get('lab'), e.get('amt'), e.get('who'), e.get('t'))) not in sn and not sn.add(k_)]; s.J['log'] = {'tables': len(s.tabs), 'pairs': len(s.prs), 'sum': bool(s.bal), 'sent': len(s.TX), 'ev': len(s.EV)}; return s.J

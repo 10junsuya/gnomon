@@ -4,11 +4,11 @@ globalThis.window=globalThis;globalThis.localStorage={getItem(){return null},set
 const PB=path.join(path.dirname(fileURLToPath(import.meta.url)),'../../public/');(0,eval)(fs.readFileSync(PB+'prokr.js','utf8'));const P=globalThis.PROKR,L=await import(path.resolve(process.argv[2]));
 const ld=(d,g,c)=>{const f=PB+d+'/'+c+'.js';if(!fs.existsSync(f))return null;(0,eval)(fs.readFileSync(f,'utf8'));return globalThis[g][c]},all=Object.keys(P.co).filter(c=>P.co[c][7]);let n=0;const ok=(x,m)=>{n++;assert(x,JSON.stringify(m))},J=JSON.stringify,A5=x=>x.map(z=>z.q).join('|');
 const BAD=/undefined|NaN|null|\[object|Infinity|  |−−/;
-for(const c of all){const D=L.asAgo(L.table(P,c),'2026Q3'),f=ld('fact','PROFACT',c)||{},A=ld('ask','PROASK',c),a=L.ask.asks({P,t:c,D,f,A}),b=L.ask.asks({P,t:c,D,f,A});
+for(const c of all){const D=L.asAgo(L.table(P,c),'2026Q3'),f=ld('fact','PROFACT',c)||{},A=ld('ask','PROASK',c),jb=ld('jb','PROJB',c),a=L.ask.asks({P,t:c,D,f,A,J:jb}),b=L.ask.asks({P,t:c,D,f,A,J:jb});
  ok(J(a)===J(b),['되풀이',c]);ok(new Set(a.map(x=>x.id)).size===a.length,['같은 이름표',c]);
  for(const x of a){ok(!BAD.test(x.q+J(x.ev||[])),[c,x.q]);ok(['floor','gap'].includes(x.sec),[c,x.id]);ok(x.sec!=='gap'||x.src?.length,['어긋난 곳에 원문이 없음',c,x.id]);ok(/\?$/.test(x.q),[c,x.q]);ok(!/매수|매도|목표가|저평가/.test(x.q),[c,x.q])}
  if(A?.r?.length)ok(!a.some(x=>x.k==='rate'),['묵은 가동률',c]);
- const s=L.sc.script({P,t:c,D,f});for(const x of s)ok(!BAD.test(x.s.join(' ')),[c,x.h,x.s.join(' ')])}
+ const s=L.sc.script({P,t:c,D,f,J:jb});for(const x of s)for(const r of x.n)ok(!BAD.test(r.slice(0,4).join('|').replace(/null/g,'')),[c,x.h,r]);for(const x of s)ok(!BAD.test(x.s.join(' ')),[c,x.h,x.s.join(' ')])}
 // 자료 없는 회사, 깨진 자료
 const c0='009150',D0=L.asAgo(L.table(P,c0),'2026Q3');for(const [D,f,A] of [[{},{},null],[D0,{},null],[D0,null,null],[{'2026Q3':{rev:null,op:3}},{},{q:[],r:[],s:[],e:[],d:[]}],[Object.fromEntries(Object.entries(D0).map(([k,v])=>[k,{...v,rev:0}])),{deal:[]},null]]){ok(Array.isArray(L.ask.asks({P,t:c0,D,f,A})),'깨진 자료');L.prev.again({text:'가동률은 언제 오릅니까?\n재고는?\n이익률 전망',P,t:c0,D,f,A})}
 // 지난 질문

@@ -59,6 +59,7 @@ T('한전 영업이익: 이로 인해만 있는 문장과 한수원 이야기는
 _s = '2025년 매출은 LNG 거래 확대 영향 등으로 0.35% 증가하였으며, 영업이익은 0.65% 증가한 1조 1,653억원입니다'; T('매출의 까닭을 영업이익에 붙이지 않음', told(_s, 'rev') and not told(_s, 'op') and told('업황 부진 영향으로 매출은 3% 감소하고 영업이익은 5% 감소하였습니다', 'op') and not told('이로 인해 영업이익은 전년보다 5조원 증가하였습니다', 'op'))
 _z = BK('086280').run(); T('속을 다 못 나눈 환율은 합을 말하지 않음 (현대글로비스)', not any(x.get('k') == '환율' for x in _z['where']) and not any(x['t'] == '환율' for x in _z['why']) and any(x['t'] == 'half' for x in _z['unk']))
 _z = BK('161390').run(); T('줄여 적은 줄의 부호를 지키기 (한국타이어)', any(x['t'] == '잡이익' and '−350억' in x['pro'][0] for x in _z['why']))
+_z = BK('013580').run(); T('손실이 커졌는데 이익이라 부르지 않음 (계룡건설산업)', any(x['k'] == '지분법' and '손실 42억' in x['say'] and '손실 89억' in x['say'] for x in _z['where']))
 _z = BK('010130').run(); T('매출채권과 기타채권이 한 줄이면 매출채권이라 하지 않음 (고려아연)', not any(x['of'] == 'ar' for x in _z['why']))
 _g = [x for x in BK('078930', 2025).run()['near'] if x['of'] == 'op' and x['t'].startswith('회사가 적은')][0]; T('GS 자회사 문장은 다른 기준으로', _g['fit'] == -1)
 T(f'깨진 입력에서 멈추지 않음 {crash[:4]}', not crash)

@@ -59,20 +59,7 @@ def tell(I, skip, lead):
             if best[1] < lead: z['g'] = f"{z['g']}, {q}" if z['g'] else q
             elif len(v) > 1 and ORGN.search(q) and not z['s'] and good(clean(q)) == 1: z['s'] = [clean(q)]
             elif len(v) > 1: z['i'] = f"{z['i']}, {q}"   # 사 온 곳이 A사, B사처럼 가려진 줄
-CAPNO = re.compile(r'단 ?위|현 ?황|원 ?재 ?료|매 ?입|사 ?항|추 ?이|기 ?준|내 ?역|변 ?동|가 ?격|등$|20\d\d|제? ?\d+ ?기|당 ?기|전 ?기|참조|주 ?\d|습니다|이하|주요|품목|합계|부재료|재료')
-def caption(L, i, a):
-    """표 바로 위의 짧은 제목에서 (어느 회사나 사업의 표인가, 몇 년 표인가)"""
-    C = [q for l in L[i:a] for q in l.split('|')]; b = i - 1
-    while b >= 0 and i - b <= 4 and '|' not in L[b]: C.append(L[b]); b -= 1
-    ent = yr = ''
-    for c in C:
-        c = c.strip()
-        if not c or len(c) > 40: continue
-        m = re.match(r'^(?:[■□▣◆◇●○▶▷-]\s*|[(<\[【]?[\d가-하①-⑨]{1,2}[)>\].】]?\s*)?[\[<(【〈]?\s*(?:제 ?\d+ ?기\s*\(?)?(20\d\d) ?년도?\s*[)\]>】〉]?.{0,10}$', c)
-        if m and not yr: yr = m[1]
-        m = re.match(r'^(?:[■□▣◆◇●○▶▷]\s*[\[<【〈]?|[\[<【〈])\s*([^|\[\]<>【】〈〉]{2,28}?)\s*[\]>】〉]?$', c)
-        if m and not ent and not CAPNO.search(m[1]): ent = re.sub(r'^(?:연결 ?대상 ?)?종속 ?회사 ?: ?|의 내용$|\s*\(\d\).*$', '', m[1].strip()).strip()
-    return ent, yr
+caption = prochk.caption
 def table(R, pre, unit):
     h, k = heads(R)
     if not h or len(h) < 2 or k >= len(R): return []
@@ -118,7 +105,7 @@ def table(R, pre, unit):
         if bad: continue
         prev = row; S = []
         if sup and sup[0] >= d and not (d and sup[0] == d and len(r) > 1 and re.search(r'외$|外|\(주\)|㈜', r[1])):
-            for q in pieces(re.sub(r'(?<=[가-힣A-Za-z)])(?:와|과) (?=[가-힣A-Z(㈜])| 및 ', ', ', row[sup[0]])):
+            for q in (e for q0 in pieces(re.sub(r'(?<=[가-힣A-Za-z)])(?:와|과) (?=[가-힣A-Z(㈜])| 및 ', ', ', row[sup[0]])) for e in (q0.split('/') if re.fullmatch(r'[^/]{5,}/[^/]{5,}', q0) else [q0])):
                 q = clean(q)
                 if q and good(q) == 1 and (LAW.search(q) or not NOSUP.search(q)) and not OGEN.search(q):
                     w = q.split(' ')
@@ -135,7 +122,8 @@ def table(R, pre, unit):
         elif d > it[0] and own and own != name and not (sup and own == row[sup[0]]) and not (use and own == row[use[0]] and d <= use[0]): name = f'{name} > {own}' if name else own   # 합쳐진 품목 아래의 세부 이름
         if prochk.LANDROW.search(name + ' ' + ' '.join(r[:max(1, left - d)])): continue   # 땅값, 빚 갚는 표
         if re.search(r'인건비|외주비|판매 ?관리비|매출 ?원가|내 ?부 ?거 ?래|기타 ?매출|연결 ?조정|경비|노무비|감가상각|임차료|수수료$|^원가|연구비|시험비|실험비|임상 ?비용|(?:설비|기기|장비) ?매입', name + ' ' + ' '.join(r[:2])): skip += amt(r) or 0; rest.pop(); continue
-        if '$' in name or re.match(r'[\d,.]+ ?\(', name) or re.fullmatch(r'[A-Z]{1,2}\d{0,2} ?사', name): continue
+        if re.search(r'\S{2} 계$|^(?:국 ?내|수 ?입) ?계$', name) or re.fullmatch(r'건 ?물|토 ?지|구 ?축 ?물|기계 ?장치|수도 ?광열비|광고비 ?등?', name): continue   # 묶음의 합계, 자산, 관리비
+        if '$' in name or re.match(r'[\d,.]+ ?\(', name) or re.fullmatch(r'[A-Z]{1,2}\d{0,2} ?사|\(?(?:주|\*|※) ?\d*\)?', name) or re.match(r'(?:주 ?\d*\)|※|\*\d?\))', n_(r[0])): continue
         if not name or name == '-' or len(name) > 80 or SUM.search(name): continue
         if A is None and P is None and not S: continue
         out.append({'n': len(out), 'row': row, 'yr': row[yc[0]] if yc else '', 'i': name, 'k': row[kd[0]] if kd and kd != it else '', 'g': row[seg[0]] if seg else '', 'u': row[use[0]] if use and not cut and not ORG.match(row[use[0]]) else '', 'o': org, 'a': A, 'p': P, 's': S, 'm': mo, 'l': k + x, 'h': h[a] if a is not None else h[p] if p is not None else ''}); rest.pop()
