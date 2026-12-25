@@ -87,7 +87,7 @@ export function sound(x, now) {
 }
 /* 답할 사람: 돈 이야기는 재무, 공장과 제품과 고객은 사업 책임자. 나머지는 갈래대로 */
 const MAN = x => (/환율|파생|순이익|순손실|현금|차입|빚|부채|전환사채|유상증자|매출채권|평가손실|원가율|이익률|재고자산/.test(x.q) ? '재무 책임자' : /가동|공장|임상|고객|입점|제품|증설|출시|요금제|수주|주문|양산|개발|납품|생산/.test(x.q) ? '사업 책임자' : WHO[x.k]);
-export const ready = (t, now) => { const F = globalThis.PROASKAI?.[t]; if (!F || (F.lq && F.lq !== '2026Q3')) return []; const seen = new Set(); return (F.q || []).map((x, i) => [x, i]).filter(([x]) => sound(x, now) && !seen.has(x.q) && seen.add(x.q)).map(([x, i]) => ({id: `am:${i}`, sec: x.k === GAP ? 'gap' : 'floor', g: x.k, who: MAN(x), q: x.q, why: x.why, ev: x.ev, pg: x.pg, ...(x.txt ? {txt: x.txt, docs: [['분기보고서 (2026.09)', x.txt.n]], src: []} : {})})); };
+export const ready = (t, now) => { const F = globalThis.PROASKAI?.[t]; if (!F || (F.lq && F.lq !== '2026Q3')) return []; const seen = new Set(); return (F.q || []).map((x, i) => [x, i]).filter(([x]) => sound(x, now) && !seen.has(x.q) && seen.add(x.q)).map(([x, i]) => ({id: `am:${i}`, sec: x.k === GAP ? 'gap' : 'floor', g: x.k, who: MAN(x), q: x.q, why: x.why, ev: x.ev, pg: x.pg, chk: !!(x.chk || F.by), ...(x.txt ? {txt: x.txt, docs: [['분기보고서 (2026.09)', x.txt.n]], src: []} : {})})); };
 /* 질문이 무엇을 묻나: 이익, 순이익, 재고, 외상, 현금, 투자, 빚, 가동률, 부문 하나. AI 질문이 물은 것은 규칙이 다시 묻지 않게 견준다 */
 const ONE = l => {
   l = String(l).replace(/\([^)]*\)|,.*$/g, '').trim();

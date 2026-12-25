@@ -238,6 +238,9 @@ def halves(L):
         a['u'] = a['u'] or b['u']; a['q'] += [q for q in b['q'] if q not in a['q']]; a['ok'] = max(a['ok'], b['ok']); a.update({'h': b['h']} if b.get('h') and not a.get('h') else {}); L.remove(b)
     return L
 FIXED = collections.Counter()
+def once(D):
+    """이름, 금액, 날짜가 모두 같은 계약을 두 번 공시한 것은 한 번만"""
+    S = set(); return [d for d in D if not d[1] or not ((d[0], d[1], d[2], d[3]) in S or S.add((d[0], d[1], d[2], d[3])))]
 def byhand(R, E, key):
     """사람이 원문을 읽고 고친 줄(생산-고침.json). 원문 줄(q)이 글자 그대로 있을 때만 걸려서, 새 보고서가 오면 저절로 꺼져요. → 감춘 줄 이름"""
     w = lambda v: re.sub(r'\s+', ' ', v).strip(); out = []
@@ -303,6 +306,9 @@ def buy(B):
                 if q: r['w'] = round(a * {'천': 1e3, '백만': 1e6, '만': 1e4, '억': 1e8}.get(q[1], 1) * (1600 if q[2] else 9 if q[3] else 1400) / 1e8, 1)   # 큰 차례로 세울 때만 쓰는 어림. 화면에는 안 보여요
         if r.get('a') == 0 and not r['p'] and not r['s']: continue
         out.append(r)
+    for r in out:   # '부재료 | 약품 외 | 222,075': 품목 칸 자리에 갈래가 온 줄. 품목은 그 옆 칸
+        m = re.fullmatch(r'(원 ?재 ?료|부 ?재 ?료|부 ?자 ?재|원 ?부 ?재 ?료|원 ?자 ?재|원 ?부 ?자 ?재|상 ?품|제 ?품|반제품|저장품)((?: \((?:국내|수입|내수|해외)\))?)', r['i'])
+        if m and r['use'].strip('- ') and re.sub(r'\s', '', r['k']) != re.sub(r'\s', '', m[1]) and re.search(re.escape(m[1]) + r'\s*\|\s*' + re.escape(r['use']), r['q'].replace('  ', ' ')) and not re.search(r'(?:용|생산|제작|제조|판매|가공|조립|유통|매출|소재|장비|LAY UP|기타)(?: ?등)?$|절단|^매 ?출|부품$', r['use']): r['k'], r['i'], r['use'] = re.sub(r'\s', '', m[1]), sp(r['use']) + m[2], ''
     for r in out:   # 묶음에 이미 있는 회사 이름이 품목 뒤에도 붙은 것
         for q in r['g'].split(', '):
             if q and r['i'].endswith(', ' + q): r['i'] = r['i'][:-len(q) - 2]
@@ -387,7 +393,7 @@ def main(src):
         if c in M: o['make'] = make(M[c]['p'], int(y[:4]), me)
         if c in B: o['buy'] = buy(B[c]['b'])
         if c in C:
-            o['cust'] = [[e['n'], e['c'], known(e['r'])[:3], [[d[0], d[1], d[2], d[3], d[4]] + ([SB[d[4]]] if SB.get(d[4]) else []) for d in sorted(e['d'], key=lambda d: d[2], reverse=True)][:60], [[b[0], b[2]] for b in e['b']][:3]] for e in join(C[c].values())]
+            o['cust'] = [[e['n'], e['c'], known(e['r'])[:3], [[d[0], d[1], d[2], d[3], d[4]] + ([SB[d[4]]] if SB.get(d[4]) else []) for d in sorted(once(e['d']), key=lambda d: d[2], reverse=True)][:60], [[b[0], b[2]] for b in e['b']][:3]] for e in join(C[c].values())]
         if c in V: o['comp'] = comp(V[c]['c'])
         if c in L: o['deal'] = deals(L[c], me)
         if c in Q3 and o.get('make'): k = now9(o['make'], Q3[c], me); n['1~9월 가동률 줄'] += k; o.update({'n9': Q3[c]['no']} if k else {})

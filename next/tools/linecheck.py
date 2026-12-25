@@ -149,7 +149,7 @@ def make(D, r, y):
     T_ = r['t'].split(' > ')
     if any(CORP.search(p) and CORP.search(q) for p, q in zip(T_, T_[1:])): return '회사 이름 아래 다른 회사'
     if re.search(r'목표시간|가동시간|작업시간|Hr/', r['t'] if 't' in r else ''): return '시간을 수량으로 읽음'
-    w = total(D, r, y) or incell(D, r) or twin(D, r, y)
+    w = total(D, r, y) or not r.get("fx") and incell(D, r) or twin(D, r, y)
     if w: return w
     if any(re.search(r'(?:설비|장비|기계) ?(?:대 ?)?수$|(?:가동|작업|조업) ?(?:시간|일수?)$|작업 ?기간', re.sub(r'\s', '', p)) for p in r['t'].split(' > ')): return '설비 대수나 시간을 만드는 양으로'
     a = list(r['cap'].values())

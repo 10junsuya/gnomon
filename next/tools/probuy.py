@@ -173,7 +173,7 @@ def table(R, pre, unit, tp=''):
         if '$' in name or re.match(r'[\d,.]+ ?\(', name) or re.fullmatch(r'[A-Z]{1,2}\d{0,2} ?사|\(?(?:주|\*|※) ?\d*\)?', name) or re.match(r'(?:주 ?\d*\)|※|\*\d?\))', n_(r[0])): continue
         if not name or name == '-' or len(name) > 80 or SUM.search(name) or re.fullmatch(r'등|현금 ?매입|(?:내수|국내)/수입|수입/(?:내수|국내)|별도|연결', name): continue
         if A is None and P is None and not S: continue
-        out.append({'n': len(out), 'row': row, 'yr': row[yc[0]] if yc else '', 'i': name, 'k': row[kd[0]] if kd and kd != it else '', 'g': row[seg[0]] if seg else '', 'fm': next((row[c] for c in range(left if a is not None else it[0]) if FIRMC.search(h[c]) and c not in seg and row[c] and not re.match(r'\d{4}|[-－]?$', row[c]) and row[c] != name), ''), 'u': row[use[0]] if use and not cut and not ORG.match(row[use[0]]) else '', 'o': org, 'a': A, 'p': P, 's': S, 'm': mo, 'l': k + x, 'h': h[a] if a is not None else h[p] if p is not None else ''}); rest.pop()
+        out.append({'n': len(out), 'row': row, 'yr': row[yc[0]] if yc else '', 'i': name, 'k': row[kd[0]] if kd and kd != it else '', 'g': row[seg[0]] if seg else '', 'fs': row[seg[0]] if seg and FIRMC.search(h[seg[0]]) else '', 'fm': next((row[c] for c in range(left if a is not None else it[0]) if FIRMC.search(h[c]) and c not in seg and row[c] and not re.match(r'\d{4}|[-－]?$', row[c]) and row[c] != name), ''), 'u': row[use[0]] if use and not cut and not ORG.match(row[use[0]]) else '', 'o': org, 'a': A, 'p': P, 's': S, 'm': mo, 'l': k + x, 'h': h[a] if a is not None else h[p] if p is not None else ''}); rest.pop()
     T = [z['tot'] for z in out if z.get('tot') and not z['sub']] or [z['tot'] for z in out if z.get('tot')]
     I = [z for z in out if 'tot' not in z]; tell([z for z in I if not z.get('cand')], set(it + kd + use + am + pc + seg + yc) | set(range(left, W)), it[0])
     for z in I: z.pop('row', None)
@@ -287,6 +287,10 @@ def read(text, me=''):
             if not Z and len(R) > 2 and len(R[0]) > 3 and re.match(r'비 ?고$', R[0][-1]) and max(len(r) for r in R[1:]) == len(R[0]) - 1: Z = table([R[0][:-1]] + R[1:], pre, unit, tp)   # 비고 칸이 머리에만 있는 표
             if not Z and tp != 'P': LOST += whole(R, L[i:a], pre, unit)
             fm = {z.get('fm') for z in Z if 'fm' in z}; f1 = lambda v: re.sub(r'\s|㈜|\(주\)|주식회사', '', v or '').lower()
+            fs = {z.get('fs') for z in Z if 'fs' in z}
+            for z in Z:
+                c = z.pop('fs', '')
+                if c and len(c) <= 45 and len(fs) > 1: z['co'] = c
             for z in Z:   # 회사 칸: 표에 회사가 둘 이상이거나 이 회사가 아닐 때만 묶음 이름에 붙여요
                 c = z.pop('fm', '')
                 if c and len(c) <= 45 and (len(fm) > 1 or f1(c) != f1(me)) and f1(c) not in f1(z['g']): z['co'] = c; z['g'] = f"{z['g']}, {c}" if z['g'] else c

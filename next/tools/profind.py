@@ -269,7 +269,8 @@ def main(src, repo):
             q = re.sub(r'\s+', ' ', t[a + 1:b]).strip(' .'); j = q.find(m[0])
             if len(q) > 130: s0 = max(0, j - 50); q = ('… ' if s0 else '') + q[s0:s0 + 125].strip() + ' …'
             IX[i][c] = [3 if top or len(pr) >= 8 else 2 if pr else 1, len(hit), q]
-    s = 'window.PROFINDW=' + json.dumps({'w': W, 'x': IX}, ensure_ascii=False, separators=(',', ':')) + ';'; open(PUB + 'findw.js', 'w', encoding='utf-8').write(s); print('말', len(W), f'{len(s.encode()) / 1e6:.1f}MB'); print([(w[0], sum(v[0] == 3 for v in x.values()), len(x)) for w, x in zip(W, IX)])
+    import protheme; Z = protheme.build(src, {'w': [list(w) for w in W], 'x': IX})   # 주요 테마는 손으로 고른 표로
+    s = 'window.PROFINDW=' + json.dumps(Z, ensure_ascii=False, separators=(',', ':')) + ';'; open(PUB + 'findw.js', 'w', encoding='utf-8').write(s); print('말', len(W), f'{len(s.encode()) / 1e6:.1f}MB'); print([(w[0], sum(v[0] == 3 for v in x.values()), len(x)) for w, x in zip(W, IX)])
 def amounts(E, last):
     """공시마다 회사가 적은 금액(억 원)과 매출이나 자기자본에 견준 비율을 붙인다: [날짜, 번호, 자회사, 금액, 비율]. 읽지 못한 공시는 비워 둔다. 중대재해 발생도 넣는다"""
     n = collections.Counter(); g = collections.Counter()
