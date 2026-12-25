@@ -52,3 +52,4 @@
 .ind .igb { table-layout: fixed; width: 100%; } .ind .igb th:first-child { width: 150px; } .ind .igb td.l { width: 300px; white-space: normal; line-height: 1.45; padding-left: 16px; } @media (max-width: 1360px) { .ind .igb td.l { width: 220px; } }
 /* 수출 */
 .xch { padding-bottom: 0; } .iex tbody tr { cursor: pointer; } .iex thead th { white-space: nowrap; line-height: 1.35; } .iex thead th small { font-weight: 400; color: var(--color-ink-3, var(--color-ink-2)); } .iex tbody tr.on th, .iex tbody tr.on td { background: var(--color-accent-wash, var(--color-paper-3)); }
+.iex thead th:first-child { width: 216px; } .iex tbody th { white-space: nowrap; } .ind .tsrc .mk0.one thead th:first-child { text-align: left; }
