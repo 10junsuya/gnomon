@@ -2,6 +2,8 @@
 """사업보고서에서 고객을 규칙으로 읽어요 (AI 없음). 쓰기: python3 procust.py <보고서 폴더> <deal.json.gz> <나갈 파일.json.gz>
 세 자리만 읽어요. ① '주요 매출처' 제목 아래 표  ② 머리 칸이 매출처인 표  ③ '주요 매출처는 A, B' 문장. 헷갈리면 버려요."""
 import collections, gzip, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import prochk
 WHO = r'(?:매출 ?처|거래 ?처|고객 ?사?|판매 ?처|납품 ?처|수요 ?처)'
 HEAD = re.compile(r'^[\W\d가-하ivx]{0,12}(?:국내외 ?|당사의? ?|연결회사의? ?|회사의? ?)?주요 ?' + WHO)
 COL = re.compile(r'^(?:주요 ?)?(?:국내 ?|해외 ?)?' + WHO + r'(?: ?(?:명|명칭|현황|별))?(?:\([^)]*\))?$')
@@ -71,7 +73,7 @@ def table(rows, i0, need, sec=''):
     if not c and sec.startswith('4.') and re.search(r'수주|도급|잔고|잔액|공사|납기|기성', ' '.join(H)) and not re.search(r'기술|라이선스|차입|임대', ' '.join(H)): c = [j for j in range(W) if any(COL3.match(x) for x in each[j])]
     if len(c) > 1 and len({H[j] for j in c}) == 1 or len(c) > 1 and sum(bool(COL.match(re.sub(r'^.*(?:기|년)\S* ', '', H[j]))) for j in c) == len(c): c = c[:1]   # 해마다 되풀이되는 칸은 가장 최근만
     if not c: return []
-    sh = [j for j in range(W) if SHARE.search(H[j])]; am = [j for j in range(W) if AMT.search(H[j]) and j not in sh]; wh = [j for j in range(W) if WHAT.search(H[j]) and j not in c]
+    sh = [j for j in range(W) if SHARE.search(H[j]) and not prochk.CHG.search(H[j])]; am = [j for j in range(W) if AMT.search(H[j]) and j not in sh]; wh = [j for j in range(W) if WHAT.search(H[j]) and j not in c]
     if any(re.search(r'매입|원재료|구매|지급', h) for h in H): return []
     out = []
     for k, r in enumerate(rows[len(hd):] if len(hd) < len(rows) else []):
@@ -81,11 +83,11 @@ def table(rows, i0, need, sec=''):
             real = [p for p, g in G if g == 1]
             one = len([1 for p, g in G if g]) == 1
             s = next((num(r[x]) for x in sh if num(r[x]) is not None), None) if one and len(c) == 1 else None
-            if s is None and one and len(c) == 1 and need and not sh:
+            if s is None and one and len(c) == 1 and need and not sh and not any(prochk.CHG.search(x) for x in H):
                 v = [num(x) for x in r if x.strip().endswith('%')]; s = v[0] if v else None
             w = next((r[x] for x in wh if r[x] and not re.fullmatch(r'[\d,.\-%\s]*', r[x])), '')
             for p, g in G:
-                if g: out.append({'n': p if g == 1 else '', 'w': w[:60], 's': s if s and 0 < s <= 100 and not wh else None, 'l': i0 + len(hd) + k, 'k': 't'})
+                if g: out.append({'n': p if g == 1 else '', 'w': w[:60], 's': s if s and 0 < s <= 100 and not wh else None, 'l': i0 + len(hd) + k, 'k': 't', 'm': int(prochk.many(r[j]))})
     return out
 SENT = re.compile(r'(?:주요 ?' + WHO + r'(?:에 ?대한 ?정보)?(?:로는|로서는|으로는|는|은|로|으로|에는)|매출액?의 ?(?:약 ?)?10 ?% ?이상을? ?차지하는 ?(?:주요 ?|단일 ?)?(?:외부 ?)?고객(?:사)?(?:은|으로는|는)) ?[:]?(.{2,260}?)(?:등(?:이|의|을|으로|에|과|,| )|이며|입니다|이 있|가 있|있습니다|에 납품|에 공급|을 차지|를 차지|되고|$)')
 VETO = re.compile(r'경쟁|매입|원재료|구매|조달|없습니다|생략|기재하지|해당 ?사항|목표|예정|계획|추진|전망|노력|기대|과거|종료|중단|까지 공급|공급받|납품받|로부터|에서 공급|예를 들|예상|가능성|협의|제안|사례|최종|벤더|1차 ?(?:납품 ?업체|협력)|이관|임차|개발 ?중|연구 ?중|독자|유일|비롯해 ?경쟁')
@@ -93,17 +95,18 @@ GIVE = re.compile(r'(?:에게|에|향으로|向으로)\s(?:[^|]{0,28}?)(?:납품
 GEN = re.compile(r'\b(?:public|enterprise|education|business|cell|storage|set-?top|box|intelligence|solution|service|system|platform|cloud|data|software|hardware|network|mobile|online|vendor|iptv|ip|ott|dvr|pvr|lcd|led|oled|dram|nand|foundry|fabless|superlight|spatial|toxin|antigen|lps|display|panel|module|sensor|pcb|smt|cable|battery|osat|brand|global|retail|wholesale|finance|medical)\b', re.I)
 OK3 = set('BOE GAP SKT LGD SKB TEL UMC NXP TPV TCL AES ITW IBK KCC KGM ING ASE DHL UPS IBM HPE GSK MSD BMW BYD KLA LGE SEC SDI SDC SHI HHI KAI ZTE NEC NTT AMD BAE CATL JCET CNH GE GM HP LG SK KT'.split())
 def list_after(t, i, k):
-    t = re.sub(r'(?:매출 ?)?비중은|입니다|이고|이며', ' ', t); t = re.sub(r'^\s*(?:국내|해외|국내외|국내에서는|현재|글로벌)[의는]?\s+', '', t); out = []
+    t = re.sub(r'(?:매출 ?)?비중은|입니다|이고|이며', ' ', t); t = re.sub(r'^\s*(?:국내|해외|국내외|국내에서는|현재|글로벌)[의는]?\s+', '', t); out = []; tail = []
     for p in pieces(re.sub(r'(?<=[가-힣A-Za-z)])(?:와|과) (?=[가-힣A-Z(㈜])| 및 ', ', ', t)):
         s = re.search(r'(\d{1,2}(?:\.\d+)?) ?%', p); q = clean(re.sub(r'\(?(?:약 ?)?\d{1,3}(?:\.\d+)? ?%.*', '', p)); g = good(q)
-        if g == 1 and len(q) < 40: out.append({'n': q, 'w': '', 's': float(s[1]) if s else None, 'l': i, 'k': k})
+        if g == 1 and len(q) < 40: out.append({'n': q, 'w': '', 's': float(s[1]) if s else None, 'l': i, 'k': k}); tail.append(p[:s.start()] if s else '')
+    if len(out) > 1 and sum(z['s'] is not None for z in out) == 1 and out[-1]['s'] is not None and re.search(r'(?:로|으로|등이?|합계|합산|총|모두|에서|까지|의) ?(?:약 ?|각각 ?)?\(?$', tail[-1].strip()): out[-1]['s'] = None; out[-1]['joint'] = 1   # A, B, C 로 40.88%: 여러 곳을 합친 비중
     return out
 A1 = re.compile(r'(?:주요 ?(?:국내 ?|해외 ?|외부 ?)?' + WHO + r'|고객사)(?:에 ?대한 ?정보)?(?:로는|로서는|으로는|는|은|에는|인)[ :]|매출액?의 ?(?:약 ?)?10 ?% ?이상을? ?차지하는 ?(?:주요 ?|단일 ?)?(?:외부 ?)?고객(?:사)?(?:은|으로는|는) ')
 END = re.compile(r'(?<=[가-힣A-Za-z)%])\s?등(?:이|의|을|으로|에|과|,|\s|$)|이며|입니다|(?:이|가) 있|있습니다|에 납품|에 공급|(?:을|를) 차지|되고|구성|(?:은|는) (?=\d|매|전)|$')
 def sentence(l, i):
     out = []
     for z in re.split(r'(?<=다)\.\s*|(?<=음)\.\s*|\s- |\s?[①-⑳•▶■□○●◆※]\s?', l):
-        if len(z) < 8 or VETO.search(z): continue
+        if len(z) < 8 or VETO.search(z) or prochk.collab(z): continue
         at = l.find(z)
         for m in A1.finditer(z):
             if re.search(r'거래 ?처|수요 ?처', m[0]) and re.search(r'원재료|원료|매입|구입|지급|지불|사용료|수입|펄프|외주|조달', l[max(0, at + m.start() - 260):at + m.end() + 160]): continue
@@ -165,7 +168,10 @@ def buys(text):   # 이 회사가 사 오는 곳 (상대 회사에게는 이 회
         i = j
     return out
 SHORT = set('기아 대상 풍산 농심 오뚜기 효성 포스코 삼양사 세방 대한전선 심텍 이녹스 한화 두산'.split())   # 두세 글자 이름은 다른 회사와 겹칠 수 있어서 아는 것만
+REV = lambda c, y: None
 def main(src, deals, dst):
+    global REV
+    if REV('', '') is None: REV = prochk.revenue(os.path.join(os.path.dirname(os.path.abspath(__file__)), os.environ.get('PROKR', '../public/prokr.js')))
     K = Known(src, deals); O = {}; B = []; DL = json.load(gzip.open(deals)); n = collections.Counter()
     for f in sorted(os.listdir(src)):
         x = json.load(gzip.open(os.path.join(src, f), 'rt', encoding='utf-8')); ys = [k for k, r in x['reports'].items() if r.get('biz')]
@@ -174,7 +180,12 @@ def main(src, deals, dst):
         for t, s in x['reports'][y]['biz'].items():
             if t.startswith('3.'): B += [dict(z, buyer=f[:6], bn=x['name'], sec=t, no=x['reports'][y].get('no')) for z in buys(s)]
             r, L = read(s, t)
-            for z in r: z['sec'] = t; z['q'] = L[z['l']][:260]; z['f'] = L[z['l']]; a.append(z)
+            for z in r:
+                z['sec'] = t; z['q'] = L[z['l']][:260]; z['f'] = L[z['l']]
+                if z['n'] and z['s'] is not None:
+                    z['b'], z['bw'] = prochk.base(L, z['l'], z['s'], REV(f[:6], y[:4]), z['n'])
+                    if z['b'] == 'x': z['s'] = None
+                a.append(z)
         n['회사'] += 1; n['고객 있는 회사'] += any(z['n'] for z in a); n['이름 가린 회사'] += bool(a) and not any(z['n'] for z in a); n['줄'] += sum(bool(z['n']) for z in a); n['비중 있는 줄'] += sum(bool(z['n']) and z['s'] is not None for z in a)
         if a: O[f[:6]] = {'name': x['name'], 'year': y, 'no': x['reports'][y].get('no'), 'c': a}
     for v in O.values():
@@ -206,7 +217,7 @@ def main(src, deals, dst):
         e[src].append(d)
     for c, v in O.items():
         for z in v['c']:
-            if z['why'] not in ('', 'self', 'anon'): put(c, z['n'], K.co.get(norm(z['n']), ''), 'r', [z['w'], z['s'], z['sec'], z['q']])
+            if z['why'] not in ('', 'self', 'anon'): put(c, z['n'], K.co.get(norm(z['n']), ''), 'r', [z['w'], z['s'], z['sec'], z['q'], z.get('b', '') if z['s'] is not None else '', z.get('m', 0) if z['s'] is not None else 0])
     for c, l in DL.items():
         for d in l:
             w = clean(d.get('who') or '')

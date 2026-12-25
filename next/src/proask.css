@@ -8,4 +8,4 @@
 .aks dl.akc { display: block; margin: 0; } .akc > div { padding: 7px 0; border-bottom: 1px solid var(--color-rule); } .tsrc.aks .akc dt { font-size: 13px; font-weight: 600; line-height: 1.5; color: var(--color-ink); } .tsrc.aks .akc dd { font-weight: 400; margin: 0; font-size: 13px; line-height: 1.5; text-align: left; color: var(--color-ink-2); } .tsrc.aks .akc dd.y { color: var(--color-muted); }
 .asr { padding: 7px 0; border-bottom: 1px solid var(--color-rule); } .asr p { margin: 0 0 3px; font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; } .asr a { font-size: 13px; } .asr small { margin-left: 10px; font-size: 13px; color: var(--color-muted); }
 .aks thead + tbody th { word-break: keep-all; } .aks thead + tbody td { padding-left: 6px; }
-.ak .ae { display: flex; flex-wrap: wrap; gap: 0 16px; } .ak .ae > span + span { margin-left: 0; }
+.ak .ae { display: flex; flex-wrap: wrap; gap: 0 16px; } .term .ak .ae > span + span { margin-left: 0; }

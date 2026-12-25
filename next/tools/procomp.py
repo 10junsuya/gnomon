@@ -5,6 +5,7 @@ k: share 회사별 점유율 표, own 우리 점유율만 적은 표, rev 경쟁
 who: org 바깥 기관, own 회사 스스로, calc 공시된 매출로 셈, none 출처를 안 적음"""
 import collections, gzip, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import prochk
 from procust import LAW, Known, clean, good, norm, pieces, list_after, END
 SHR = re.compile(r'점유[율률]|M ?/ ?S\b|시장 ?점유|점유 ?비율'); COMP = re.compile(r'경쟁 ?(?:사|업체|회사|기업|자|관계)|동종 ?업체|동업(?:사|체)|주요 ?업체|업체별|회사별|업계 ?현황|주요 ?(?:상장)?.{0,6}사 ?매출')
 YR = re.compile(r"20\d\d|['’]?\d\d년|제? ?\d+ ?\(?(?:당|전)?\)? ?기|FY ?\d\d|당기|전기|전전기"); SUM = re.compile(r'^(?:총|소|합|누)? ?계$|^합 ?계|^총 ?|^전 ?체|^소 ?계|^시장 ?(?:규모|전체)|^업계 ?(?:전체|계)|Total$|^\\d+개사', re.I)
@@ -129,7 +130,8 @@ def table(R, pre, post, K, me, cust):
         if sh and not SHR.search(' '.join(h[i] for i in sh)) and any(SHR.search(y[0]) for _, y in full) and not SHR.search(' '.join(r[:min(sh)])): continue
         v = [num(r[i]) for i in sh]; lab = [c for c in dict.fromkeys(r[:min(sh)] if sh else []) if c and not EMP(c)]
         if not v or all(a is None for a in v) or any(a is not None and a > 100 for a in v) or not P: continue
-        if any(SUM.match(c.replace(' ', '')) for c in lab) or re.search(r'매출|규모|수량|금액|순위', ' '.join(lab)): continue
+        if any(SUM.match(c.replace(' ', '')) for c in lab) or re.search(r'매출|규모|수량|금액|순위|업체 ?수|회사 ?수|인원|매장 ?수', ' '.join(lab)) or prochk.CHG.search(' '.join(lab)): continue
+        if re.match(r'^\W*(?:출 ?처|자료|주 ?\d+\)|※|\*)', ' '.join(lab)): continue
         tab.append(['me', ' > '.join(lab), '', v[:6], k0 + x])
     sh0 = [i for i in sh if not re.search(r'경쟁사|타사|생산 ?비율|판매 ?비율|Rank|순위', h[i])]
     if len(sh0) < len(sh): tab = [t[:3] + [[a for a, i in zip(t[3], sh) if i in sh0], t[4]] for t in tab]; sh = sh0; tab = [t for t in tab if t[3] and any(a is not None for a in t[3])]
@@ -186,6 +188,10 @@ def says(l, i, K, me):
     return out
 def read(text, K, me, cust):
     L = [re.sub(r'[ \t]+', ' ', x.strip()) for x in text.split('\n')]; out = []; i = 0; pre = []
+    for i, l in enumerate(L):
+        P = [(p, clean(c)) for p, c in prochk.rivals(l)]; P = [(p, c) for p, c in P if prochk.firm(c, K.why(c)) and norm(c) != norm(me)]
+        if P: out.append({'k': 'say', 'l': i, 'z': l[:300], 'n': list(dict.fromkeys(c for _, c in P)), 'pr': [list(x) for x in P]})
+    i = 0
     while i < len(L):
         if '|' not in L[i]:
             pre.append(L[i])
@@ -219,8 +225,9 @@ def main(src, deals, cu, dst):
         if not ys: continue
         y = max(ys); a = []; cust = {norm(e['n']) for e in C.get(f[:6], {}).values()}
         for t, s in x['reports'][y]['biz'].items():
-            if t.startswith(('3.', '5.', '6.')) and '금융' not in t: continue
-            for z in read(s, K, x['name'], cust): z['sec'] = t; a.append(z)
+            only = t.startswith(('3.', '5.', '6.')) and '금융' not in t
+            for z in read(s, K, x['name'], cust):
+                if not only or z.get('pr'): z['sec'] = t; a.append(z)   # 연구개발 장에서는 '경쟁제품' 줄만
         N = {}
         for z in a:
             for c in [t[1] for t in z['r'] if not t[0]] if 'r' in z else z.get('n', []): N.setdefault(norm(c), [c, K.co.get(norm(re.sub(r'\(.*?\)', '', c)), ''), []])[2].append(z['k'])

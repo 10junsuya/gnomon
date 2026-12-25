@@ -25,6 +25,20 @@ L = G.clean(D, two(D0)); ok(all(same(D, D0, k, q) for k in G.IS for q in Q), '�
 D = copy.deepcopy(D0); cum = [sum(D0[f'2024Q{j}']['cfo'] for j in range(1, i + 1)) for i in (1, 2, 3, 4)]; D['2024Q3']['cfo'] = cum[2] * 10 ** 6 - cum[1]; D['2024Q4']['cfo'] = cum[3] - cum[2] * 10 ** 6
 G.clean(D, two(D0)); ok(all(abs(D[q]['cfo'] - D0[q]['cfo']) < 1e4 for q in Q), '현금흐름 단위')
 D = copy.deepcopy(D0); D['2024Q3']['ppe'] = 1e7; G.clean(D); ok(D['2024Q3']['ppe'] is None and D['2024Q2']['ppe'], '유형자산 꺼짐')
+D = copy.deepcopy(D0); D['2024Q4']['capex'] += 2 * sum(D0[f'2024Q{i}']['capex'] for i in (1, 2, 3)); G.clean(D, two(D0)); ok(same(D, D0, 'capex', '2024Q4'), '설비투자 부호')
+# 원문과 견주기: 부호가 분기마다 바뀐 누적, 누적이 줄어든 분기, 다른 줄이 들어온 잔액
+c = [0]; [c.append(c[-1] + D0[f'2025Q{i}']['capex']) for i in (1, 2, 3, 4)]; sg = [1, 1, -1, 1, -1]; D = copy.deepcopy(D0)
+for i in (1, 2, 3, 4): D[f'2025Q{i}']['capex'] = abs(sg[i] * c[i] - sg[i - 1] * c[i - 1]) if i > 1 else c[1]
+A = {'capex': {'2025': c[4]}}; G.source(D, A); ok(all(same(D, D0, 'capex', f'2025Q{i}') for i in (1, 2, 3, 4)), '원문: 부호'); ok(not G.source(D, A), '원문: 두 번째')
+D = copy.deepcopy(D0); L = G.source(D, {'capex': {'2025': c[4] - 2 * D0['2025Q3']['capex']}}); ok([(x[1], x[3]) for x in L] == [('capex', None)] and L[0][0] == '2025Q3', '원문: 줄어든 누적')
+D = copy.deepcopy(D0); D['2025Q4']['ar'] *= 5; G.source(D, {'ar': {'2025Q4': D0['2025Q4']['ar']}}); ok(D == D0, '원문: 매출채권'); ok(not G.source(D, {'ar': {'2025Q4': D0['2025Q4']['ar'] * 4}}), '원문 줄이 다른 줄이면 그대로')
+D = copy.deepcopy(D0)
+for q in ('2024Q1', '2024Q2', '2024Q3'): D[q]['ar'] = 3 * E
+G.clean(D, two(D0)); ok([q for q in Q if D[q]['ar'] is None] == ['2024Q1', '2024Q2', '2024Q3'], '한동안 다른 줄')
+D = copy.deepcopy(D0)   # 진짜로 늘고 준 매출채권: 유동자산과 자산도 함께 움직였다
+for q in ('2024Q1', '2024Q2', '2024Q3'): z = D[q]['ar'] * 4; D[q]['ar'] += z; D[q]['ca'] += z; D[q]['assets'] += z; D[q]['liab'] += z
+B = copy.deepcopy(D); G.clean(D); ok(D == B, '진짜로 는 매출채권')
+D = copy.deepcopy(D0); D['2024Q3']['capex'] = D['2024Q3']['ppe'] * .8; G.clean(D); ok(D['2024Q3']['capex'] is None and D['2024Q2']['capex'], '설비투자만 튐')
 D = copy.deepcopy(D0)   # 석 달 칸에 누적
 for k in G.IS: D['2025Q3'][k] = sum(D0[f'2025Q{i}'][k] for i in (1, 2, 3))
 D1 = copy.deepcopy(D); G.clean(D, two(D0)); ok(all(same(D, D0, k, '2025Q3') for k in G.IS), '누적(다른 갈래)'); G.clean(D1, {}); ok(all(same(D1, D0, k, '2025Q3') for k in G.IS), '누적(혼자)')

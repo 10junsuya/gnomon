@@ -1,0 +1,18 @@
+#!/bin/bash
+# 공시 원문이 새로 왔을 때 명령 하나로: 시험 → 계약 → 회사마다 공시 → 오늘 → (보고서 글) → 문지기 → 바꿔 끼우기. AI 없음, 2분쯤.
+# 쓰기: bash tools/evall.sh <git 폴더 또는 events-kr, events-doc-kr 이 든 폴더> [보고서 글 폴더 corpus/kr]
+#   git 폴더면 origin/data-events-kr, origin/data-events-doc-kr 를 풀어서 써요. git fetch 는 먼저 해 두세요.
+# 걸리면 지금 화면 자료를 그대로 둬요. 끝난 뒤 계약이 바뀌었으니 tools/factall.sh 와 회사 찾기(profind.py)도 돌리세요.
+set -euo pipefail
+SRC=$(realpath "$1"); TX=${2:+$(realpath "$2")}; cd "$(dirname "$0")"; PUB=$(realpath ../public); W=$(mktemp -d "$PUB/.ev.XXXX"); trap 'rm -rf "$W"' EXIT
+if [ ! -d "$SRC/events-kr" ]; then
+  mkdir "$W/raw"; for r in events-kr events-doc-kr; do git -C "$SRC" archive "origin/data-$r" "$r" | tar -x -C "$W/raw"; done; SRC=$W/raw
+fi
+python3 -B test_prodeal.py; python3 -B test_proev.py
+python3 -B prodeal.py "$SRC/events-doc-kr" "$W/deal.json.gz"
+python3 -B proevx.py "$SRC/events-kr" "$SRC/events-doc-kr" "$W/evx"
+python3 -B protoday.py "$SRC" "$W/deal.json.gz" "$W/today.js"
+[ -z "$TX" ] || python3 -B prodiff.py "$TX" - "$W/txd"
+python3 -B proevgate.py "$PUB" "$W" || { echo "지금 자료를 그대로 뒀어요"; exit 1; }
+swap() { [ -e "$W/$1" ] || return 0; rm -rf "$W/old"; [ ! -e "$PUB/$1" ] || mv "$PUB/$1" "$W/old"; mv "$W/$1" "$PUB/$1"; }
+swap evx; swap txd; swap today.js; mv "$W/deal.json.gz" deal.json.gz; echo "바꿔 끼웠어요"

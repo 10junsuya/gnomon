@@ -11,12 +11,15 @@
 쓰는 법: python3 proevx.py <events-kr 폴더> <events-doc-kr 폴더> <나올 폴더 public/evx>
 설계: 이 파일 맨 아래 build() 가 회사마다 {i: 공시, n: 뺀 알림 수} 를 만든다.
 """
-import collections, datetime, glob, gzip, json, os, re, sys
+import collections, datetime, difflib, glob, gzip, json, os, re, sys
 
 FROM = '2021'
 sq = lambda t: re.sub(r'[\sㆍ·,]', '', t or '')
 tidy = lambda s, n=0: (lambda z: z if not n or len(z) <= n else z[:n - 1].rstrip() + '…')(re.sub(r'\s+', ' ', re.sub(r'&cr;?', ' ', s or '')).strip(' -'))
-corp = lambda s, n=40: tidy(re.sub(r'주식회사|\(주\)|㈜|\(유\)', ' ', s or ''), n)
+def corp(s, n=40):
+    s = tidy(re.sub(r'주식회사|\(주\)|㈜|\(유\)', ' ', s or ''))
+    if re.search(r'(참조|참고)', s) and re.search(r'기타|아래|하단|\d\.', s): return ''   # '15. 기타 ... 참조'
+    return tidy(re.sub(r'(?<=[가-힣])\s*\([^가-힣)]*[A-Za-z]{3}[^가-힣)]*(\([^)]*\))?[^가-힣)]*\)?$', '', s) or s, n)                                          # 한글 이름 뒤에 되풀이한 영문 이름은 뺀다
 NIL = {'', '-', '해당사항없음', '해당없음', '미정', '-원', '미해당', '해당사항없슴', '--', '추후확정', '미확정', '해당없슴', '－', '0원'}
 nil = lambda s: sq(s) in NIL
 D8 = lambda y, m, d: f'{y}{int(m):02d}{int(d):02d}' if 1 <= int(m) <= 12 and 1 <= int(d) <= 31 else ''
@@ -38,7 +41,7 @@ def days(a, b):
 
 # ── 종류: (이름, 제목 규칙, 알맹이인가) 위에서부터 첫 번째 ───────────────────────────
 KIND = [('end', r'^단일판매공급계약해지'), ('con', r'^단일판매공급계약체결'), ('buy', r'자기주식취득(결정|신탁계약체결)'), ('unbuy', r'자기주식취득신탁계약해지'), ('give', r'자기주식처분결정'), ('burn', r'주식소각결정'),
-        ('inv', r'신규시설투자|유형자산(취득|양수)결정'), ('merge', r'합병결정|회사분할|분할결정(?!.*주식)|주식교환|포괄적교환|포괄적이전'),
+        ('inv', r'신규시설투자|유형자산(취득|양수)결정'), ('merge', r'합병결정|회사분할|분할합병|주식교환|포괄적교환|포괄적이전'),
         ('sell', r'타법인주식및출자증권(처분|양도)결정|영업양도결정|유형자산(처분|양도)결정'), ('ma', r'타법인주식및출자증권(취득|양수)결정|영업양수결정'),
         ('own', r'^최대주주변경($|\()|최대주주변경을수반하는주식양수도|경영권변경등'), ('pledge', r'최대주주변경을수반하는주식담보'),
         ('coco', r'조건부자본증권|자본으로인정되는채무증권'), ('cbback', r'만기전(사채)?취득|자기전환사채매도'), ('cb', r'(전환사채권|신주인수권부사채권|교환사채권)발행결정'),
@@ -46,19 +49,21 @@ KIND = [('end', r'^단일판매공급계약해지'), ('con', r'^단일판매공�
         ('div', r'현금(현물)?배당결정|주식배당결정|금전배당결정'), ('guar', r'채무보증결정|담보제공결정|금전대여결정|채무인수결정'), ('loan', r'단기차입금증가'),
         ('law', r'소송등의|벌금등의부과'), ('stop', r'영업정지|생산중단|거래처와의거래중단|중대재해발생'), ('fraud', r'횡령|배임'), ('reorg', r'회생절차|파산신청|부도발생|채권은행등의관리|원리금미지급'),
         ('mkt', r'관리종목|상장폐지(?!승인)|상장적격성|불성실공시법인|주권매매거래정지(?!해제|기간)|투자유의안내'), ('ceo', r'대표이사.*변경'), ('loss', r'파생상품거래손실|재해발생|손상차손'),
-        ('etc', r'투자판단관련주요경영|기타주요경영'), ('plan', r'장래사업|기업가치제고계획(?!예고)|영업실적등에대한전망'), ('perf', r'잠정\)?실적|매출액또는손익구조')]
+        ('etc', r'^주식(분할|병합)결정|투자판단관련주요경영|기타주요경영|^기타경영사항|풍문또는보도에대한해명|^조회공시요구.*답변'), ('plan', r'장래사업|기업가치제고계획(?!예고)|영업실적등에대한전망'), ('perf', r'잠정\)?실적|매출액또는손익구조')]
 KIND = [(k, re.compile(r)) for k, r in KIND]
 base = lambda t: re.sub(r'\)$', '', re.sub(r'^주요사항보고서\(', '', re.sub(r'^(\[[^\]]*\])+', '', sq(t))))
 
 
 def kind(title):
     b = base(title)
+    if b.startswith('기타경영사항') and re.search(r'배당기준일|ESG|전자투표|지배구조|아카데미|양해각서|감사보고서|주주총회', b): return None
     if re.search(r'해제|기간변경|배당을위한|발행결과|청약결과|예고\(|지정예고', b) and not b.startswith('단일판매공급계약해지'): return 'mkt' if '불성실공시법인지정예고' in b else None
+    if b.startswith('주권매매거래정지'): return 'mkt'      # '주권매매거래정지(중요한영업정지)'
     return next((k for k, r in KIND if r.search(b)), None)
 
 
 # ── 원문 표 읽기 ────────────────────────────────────────────────
-lab = lambda c: sq(re.sub(r'^[\s\-※]*(\d+(-\d+)?\.)?[\s\-]*', '', c))
+lab = lambda c: sq(re.sub(r'&cr;?', '', re.sub(r'^[\s\-※]*(\d+(-\d+)?\.)?[\s\-]*', '', c)))
 FORM = re.compile(r'(결정|체결|해지|투자등?|신고|중단|변경|공시|보고서|발생|정지|제기.*|부과|조정|사항|답변|해명)(\(.*\))?$')
 
 
@@ -67,7 +72,7 @@ def split(x):
     R = [[c.strip() for c in l.split(' | ')] for l in (x or '').split('\n') if l.strip()]
     h = next((i for i, r in enumerate(R[:60]) if len(r) > 2 and any('정정전' in sq(c) for c in r) and any('정정후' in sq(c) for c in r)), None)
     head = R[:h] if h is not None else R[:14]
-    why = next((r[-1] for r in head if len(r) > 1 and '정정사유' in sq(r[0])), ''); first = [day(c) for r in head if len(r) > 1 and '제출일' in sq(r[0]) for c in r[1:] if day(c)]
+    why = next((r[-1] for r in head if len(r) > 1 and '정정사유' in sq(r[0])), ''); first = [z for r in head if '제출일' in sq(r[0]) for c in (r[1:] if len(r) > 1 else [r[0].split('제출일', 1)[-1]]) for z in [day(c)] if z]
     if h is None: return [], R, tidy(why, 60), first
     e = next((i for i in range(h + 1, len(R)) if len(R[i]) == 1 and (R[i][0] in ('-', '') or R[i][0].startswith('## ') or (FORM.search(sq(R[i][0])) and len(R[i][0]) < 60))), None)
     if e is None or len(R) - e < 5: return R[h + 1:], [], tidy(why, 60), first   # 새 본문을 못 찾으면 읽지 않는다
@@ -76,7 +81,11 @@ def split(x):
 
 class Form:
     """정해진 표. get('4.채무보증내역','자기자본대비(%)') 처럼 줄 이름의 길로 값을 찾는다"""
-    def __init__(s, R): s.r = [([lab(c) for c in r[:-1]], r) for r in R if len(r) > 1]
+    def __init__(s, R):
+        s.r = []
+        for r in R:   # 합쳐진 칸 때문에 값이 오른쪽에 되풀이된 것을 하나로
+            while len(r) > 1 and r[-1] == r[-2]: r = r[:-1]
+            if len(r) > 1: s.r.append(([lab(c) for c in r[:-1]], r))
     def all(s, *path):
         for L, r in s.r:
             if all(any(l == p or l.startswith(p) for l in L) for p in path) and lab(r[-1]) not in L: yield r[-1]
@@ -139,13 +148,13 @@ def from_doc(ty, title, x):
         if num(c) and num(n): d['pct'], d['of'] = round(num(c) / num(n) * 100, 2), '증자 전 주식'
         key = a or num(c)
     elif ty in ('cb', 'coco'):
-        k = '전환' if '전환사채' in s else '교환' if '교환사채' in s else '행사'; d.update(amt=F.n('권면(전자등록)총액(원)', '권면(전자등록)총액', '권면총액'), t={'전환': '전환사채', '교환': '교환사채', '행사': '신주인수권부사채'}[k] if ty == 'cb' else '조건부자본증권', end=day(F.any('사채만기일')))
+        k = '전환' if '전환사채' in s else '교환' if '교환사채' in s else '행사'; d.update(amt=F.n('사채의권면(전자등록)총액(원)', '권면(전자등록)총액(원)', '사채의권면총액', '권면총액'), t={'전환': '전환사채', '교환': '교환사채', '행사': '신주인수권부사채'}[k] if ty == 'cb' else '조건부자본증권', end=day(F.any('사채만기일')))
         put(k + '가액', F.any(k + '가액(원/주)', k + '가액')); q = num(F.any('주식총수대비비율(%)', '주식총수대비비율')); 
         if q: d['pct'], d['of'] = q, '주식 총수'
         put('만기이자율', F.any('만기이자율(%)')); put('발행 방법', F.any('사채발행방법')); put('납입일', F.any('납입일')); key = d['amt']
     elif ty == 'guar':
         w, who = ('채무보증금액(원)', '채무자') if '채무보증' in s else ('담보설정금액(원)', '채무자') if '담보' in s else ('대여금액(원)', '대여상대') if '대여' in s else ('채무인수금액(원)', '채무자'); money([w], (['자기자본(원)'], ['자기자본대비(%)']), '자기자본')
-        d.update(t={'채무보': '채무보증', '담보': '담보 제공', '대여': '금전 대여', '채무인': '채무 인수'}[re.search('채무보|담보|대여|채무인', s)[0]], who=corp(F.any(who)), s=day(F.any('시작일')), end=day(F.any('종료일'))); put('회사와의 관계', F.any('회사와의관계')); put('채권자', F.any('채권자')); t = F.any('채무보증총잔액(원)', '담보제공총잔액(원)', '금전대여총잔액(원)'); put('총잔액', t + '원' if num(t) else ''); put('대여 목적', F.any('금전대여목적')); key = d['amt'] and d['who']
+        d.update(t={'채무보': '채무보증', '담보': '담보 제공', '대여': '금전 대여', '채무인': '채무 인수'}[re.search('채무보|담보|대여|채무인', s)[0]], who=corp(F.side(who) or F.any(who)), s=day(F.any('시작일')), end=day(F.any('종료일'))); put('회사와의 관계', F.any('회사와의관계')); put('채권자', F.any('채권자')); t = F.any('채무보증총잔액(원)', '담보제공총잔액(원)', '금전대여총잔액(원)'); put('총잔액', t + '원' if num(t) else ''); put('대여 목적', F.any('금전대여목적')); key = d['amt'] and d['who']
     elif ty == 'loan':
         money(['차입금액(원)', '단기차입금증가금액(원)', '차입금액'], (['자기자본(원)'], ['자기자본대비(%)']), '자기자본'); d['t'] = '단기차입금 증가'; put('차입 목적', F.any('차입목적')); put('차입 형태', F.any('차입형태')); key = d['amt']
     elif ty == 'law':
@@ -167,7 +176,9 @@ def from_doc(ty, title, x):
     elif ty == 'give': a = sum(num(r[-1]) or 0 for L, r in F.r if L[0].startswith('처분예정금액')); d.update(amt=a or None, t='자기주식 처분', end=day(F.any('종료일'))); put('목적', F.any('처분목적')); key = d['amt']
     else: return None
     if not key: return None
-    if ok is False: d.pop('amt', 0); d['bad'] = 1   # 검산이 틀린 금액은 쓰지 않는다
+    slip = next((v for f, _, b in fixes(fix) if b and d.get('amt') and re.search('금액|총액', f) and not re.search('해지|기준', f) for v in [num(b)] if v and round(d['amt'] / v, 3) in (10, 100, 1000, .1, .01, .001)), None)
+    b0, b1, _ = before(fixes(fix)); slip = slip or (b0 and b1 and d.get('amt') and abs(d['amt'] - b0) < 2 and abs(b0 - b1) > 2)   # 정정표는 고쳤는데 본문은 옛 금액 그대로
+    if ok is False or slip: d.pop('amt', 0); d['bad'] = 1   # 검산이 틀린 금액은 쓰지 않는다
     if sub: d['sub'] = corp(re.sub(r'\(.*?\)', '', sub[1]), 30)
     d.update(raw=raw[:8], ok=ok, src='doc'); return d
 
@@ -223,18 +234,42 @@ ISAMT = lambda f: bool(re.search(r'금액|총액|가액|배당금|자금|잔액|
 SKIPF = re.compile(r'기타투자|관련공시|참석|자기자본|최근매출|발행주식총수|자본금|대규모법인|이사회결의|외부평가|정정사유')
 
 
+PART = re.compile(r'(?:^|(?<=[\s\-]))([가-힣][가-힣()%/·ㆍ ]{1,24}?)\s*:\s*')
+def parts(s):
+    """'투자금액(원) : 28,480,000,000 - 자기자본대비(%) : 5.3' → {이름: 값}. 한 칸에 여럿을 적은 정정표"""
+    p = PART.split(s or ''); return {tidy(k): tidy(v) for k, v in zip(p[1::2], p[2::2]) if tidy(v)} if len(p) > 2 and not tidy(p[0]) else {}
+
+
 def fixes(rs):
     """정정표 줄 → [이름, 앞, 뒤]. 긴 글은 [이름, '', ''] (글이 바뀜)"""
     out, seen, path = [], set(), ''
+    more = []
     for r in rs:
+        p, q = (parts(r[-2]), parts(r[-1])) if len(r) > 2 else ({}, {})
+        more += [[k, p.get(k, '-'), q.get(k, '-')] for k in dict.fromkeys([*p, *q])] if p and q and set(p) & set(q) else [r]
+    for r in more:
         if len(r) < 3: continue
-        L = [tidy(re.sub(r'^\s*[\-※]?\s*\d+(-\d+)?\s*[.)]\s*', '', c)) for c in r[:-2]]; L = [l for l in dict.fromkeys(L) if l]; f = ' '.join(L)[:44]; a, b = tidy(r[-2]), tidy(r[-1])
+        L = [tidy(re.sub(r'^\s*[\-※]?\s*\d+(-\d+)?\s*[.)]\s*', '', c)) for c in r[:-2]]; L = [l for l in dict.fromkeys(L) if l]; f = re.sub(r'\s*[/>]\s*|\s+-\s*(?=[가-힣])|(?<=간)-(?=[종시])', ' ', re.sub(r'^\s*(계약|투자)\s?내역\s*(?:中|중|[-/>:])?\s*(?=[가-힣])', '', ' '.join(L)))[:44].strip(); a, b = [(lambda v, d: f'{d[:4]}-{d[4:6]}-{d[6:]}' if d and re.fullmatch(r'[\d\s년월일.\-/]+', v) and len(v) < 16 else v)(tidy(v), day(v)) for v in r[-2:]]
         if not f or sq(a) == sq(b) or SKIPF.search(sq(f)): continue
         long = max(len(a), len(b)) > 64; row = [f, '', ''] if long else [f, a or '-', b or '-']
-        if (k := json.dumps(row)) in seen: continue
+        if (k := json.dumps(row)) in seen or (row[2] and ISAMT(f) and ('금액', a, b) in seen): continue
+        seen.add(('금액', a, b))
         seen.add(k); out.append(row)
     rank = lambda r: 0 if ISAMT(r[0]) and r[2] else 1 if day(r[1]) or day(r[2]) else 2 if re.search('상대|거래처|채무자', r[0]) else 4 if not r[2] else 3
+    if any(rank(r) == 0 for r in out): out = [r for r in out if not re.search('(매출액|자기자본|자산총액)대비', sq(r[0]))]   # 금액이 있으면 비율은 되풀이
     return sorted(out, key=rank)[:7]
+
+
+pure = lambda s: re.sub(r'[^가-힣a-z0-9]', '', (s or '').lower())
+HIDE = re.compile(r'비공개|기업|회사|업체|제조사|고객|국내|해외|글로벌|유보|발주처|선주')
+def alike(a, b):
+    x, y = pure(a), pure(b); return x == y or x in y or y in x or bool(HIDE.search(a)) or bool(HIDE.search(b)) or difflib.SequenceMatcher(None, x, y).ratio() > .7
+
+
+def before(fx):
+    """정정표가 말하는 고치기 전 금액과 끝나는 날, 고친 뒤 금액. 앞판을 찾는 열쇠"""
+    A = [(num(a), num(b)) for f, a, b in fx if re.search('계약금액|투자금액|취득금액|처분금액|권면|보증금액|대여금액', sq(f)) and not re.search('해지|조건|최초|기존', f)]; A = [z for z in A if z[0] or z[1]]
+    E_ = [day(a) for f, a, _ in fx if re.search('종료일', f)]; return (A[0] if len({z for z in A}) == 1 else (None, None)) + (E_[0] if len(E_) == 1 else '',)
 
 
 # ── 한 회사: 처음 공시와 고친 공시 잇기 ─────────────────────────────────
@@ -244,12 +279,31 @@ isfix = lambda t: bool(re.match(r'^(\[[^\]]*(정정|추가|연장|변경)[^\]]*\
 issub = lambda t: '자회사' in t or '종속회사' in t
 
 
+NICE = {'단일판매공급계약체결': '공급계약 체결', '단일판매공급계약해지': '공급계약 해지', '현금현물배당결정': '현금·현물 배당 결정', '연결재무제표기준영업(잠정)실적': '연결 잠정 실적', '영업(잠정)실적': '별도 잠정 실적', '타인에대한채무보증결정': '타인에 대한 채무보증 결정', '타인에대한담보제공결정': '타인에 대한 담보 제공 결정', '영업정지': '영업정지',
+        '타법인주식및출자증권취득결정': '다른 회사 지분 취득 결정', '타법인주식및출자증권양수결정': '다른 회사 지분 양수 결정', '타법인주식및출자증권처분결정': '다른 회사 지분 처분 결정', '타법인주식및출자증권양도결정': '다른 회사 지분 양도 결정', '투자판단관련주요경영사항': '투자 판단 관련 주요 경영사항', '기타경영사항': '그 밖의 경영사항',
+        '대표이사(대표집행임원)변경': '대표이사 변경', '대표이사변경': '대표이사 변경', '투자판단관련주요경영사항': '투자 판단 관련 주요 경영사항', '기타주요경영사항': '그 밖의 주요 경영사항', '자기주식취득신탁계약해지결정': '자기주식 취득 신탁 해지 결정', '자기주식취득신탁계약체결결정': '자기주식 취득 신탁 체결 결정', '전환사채(해외전환사채포함)발행후만기전사채취득': '전환사채 만기 전 취득', '신주인수권부사채(해외신주인수권부사채포함)발행후만기전사채취득': '신주인수권부사채 만기 전 취득', '교환사채(해외교환사채포함)발행후만기전사채취득': '교환사채 만기 전 취득', '자기전환사채만기전취득결정': '자기 전환사채 만기 전 취득 결정', '자기전환사채매도결정': '자기 전환사채 매도 결정',
+        '최대주주변경을수반하는주식담보제공계약체결': '최대주주 주식 담보 제공 계약', '최대주주변경을수반하는주식양수도계약체결': '최대주주 주식 양수도 계약', '최대주주변경': '최대주주 변경', '경영권변경등에관한계약체결': '경영권 변경 계약', '전환가액·신주인수권행사가액·교환가액의조정': '전환·행사·교환가액 조정', '전환가액신주인수권행사가액교환가액의조정': '전환·행사·교환가액 조정', '전환가액의조정': '전환가액 조정', '신주인수권행사가액의조정': '신주인수권 행사가액 조정',
+        '자본으로인정되는채무증권발행결정': '자본으로 인정되는 채무증권 발행 결정', '풍문또는보도에대한해명': '풍문이나 보도에 대한 해명', '파생상품거래손실발생': '파생상품 거래 손실 발생', '거래처와의거래중단': '거래처와의 거래 중단', '소송등의제기신청': '소송 제기·신청', '소송등의판결결정': '소송 판결·결정', '벌금등의부과': '벌금 등 부과', '장래사업경영계획': '장래 사업·경영 계획', '기업가치제고계획': '기업가치 제고 계획',
+        '부동산투자회사금전배당결정': '리츠 금전 배당 결정', '불성실공시법인지정예고': '불성실공시법인 지정 예고', '불성실공시법인미지정': '불성실공시법인 지정 안 함', '불성실공시법인지정': '불성실공시법인 지정', '횡령배임혐의발생': '횡령·배임 혐의 발생', '횡령배임혐의진행사항': '횡령·배임 혐의 진행 사항', '횡령배임사실확인': '횡령·배임 사실 확인', '주권매매거래정지': '주식 매매거래 정지', '신규시설투자등': '신규 시설투자', '감자결정': '감자 결정'}
+def nice(n):
+    """붙여 쓴 공시 제목을 읽기 쉽게. 뒤에 붙은 괄호 설명은 남긴다"""
+    m = re.match(r'^(조회공시요구)\(([^)]*)\)에대한답변(.*)$', re.sub(r'\s', '', n))
+    if m: return '조회공시 답변, ' + {'풍문또는보도': '풍문이나 보도', '현저한시황변동': '주가 급변'}.get(m[2], m[2]) + re.sub(r'^\((.*)\)$', r' (\1)', m[3]).replace('중요정보없음', '중요 정보 없음').replace('중요공시대상없음', '중요 공시 대상 없음')
+    k = re.sub(r'[\sㆍ·]', '', n)
+    if re.match('매출액또는손익구조', k): return '매출이나 손익 30% (큰 회사 15%) 넘게 변동' if '이상' in k else '매출이나 손익 변동'
+    q = max((q for q in NICE if k.startswith(q)), key=len, default='')
+    if not q: return re.sub(r'(?<=[가-힣])(결정|발생)(?=$|[ (])', r' \1', re.sub(r'^(유상증자|무상증자|유무상증자|전환사채권|교환사채권|신주인수권부사채권|자기주식|주식|회사|유형자산|영업|단기차입금|채무|금전|회생절차)(?=[가-힣])', r'\1 ', n))
+    i = c = 0
+    while c < len(q) and i < len(n): c += not re.match(r'[\sㆍ·]', n[i]); i += 1
+    return NICE[q] + (' ' + n[i:].strip() if n[i:].strip() else '')
+
+
 def plain(title):
-    n = re.sub(r'\s+', ' ', re.sub(r'^(\[[^\]]*\])+', '', title)).strip(); n = re.sub(r'^주요사항보고서\((.+)\)$', r'\1', n)
-    return tidy(re.sub(r'\((자회사|종속회사)[^)]*\)|\((자율공시|안내공시|공정공시)\)|\(일정금액[^)]*\)', '', n).replace('ㆍ', '·'), 70)
+    n = re.sub(r'\s+', ' ', re.sub(r'^(\[[^\]]*\])+', '', title)).strip(); n = re.sub(r'^주요사항보고서\((.+)\)$', r'\1', n); n = re.sub(r'\)\s*\((자회사|종속회사)[^)]*\)?$', '', n); n = re.sub(r'\((자율공시|자회사의|종속회사의)[^)]*\)?$', '', n).strip()
+    return nice(tidy(re.sub(r'\((자회사|종속회사)[^)]*\)|\((자율공시|안내공시|공정공시)\)|\(일정금액[^)]*\)', '', n).replace('ㆍ', '·'), 70))
 
 
-def company(L, doc, det):
+def company(L, doc, det, per=None):
     """L: 목록 줄 [종목, 날, 번호, 제목], doc: 번호 → [날, 제목, 글], det: 번호 → (주소, 칸)"""
     out, drop, st = [], 0, collections.Counter()
     for _, d, no, title, *_ in sorted(L, key=lambda r: (r[1], r[2])):
@@ -261,12 +315,17 @@ def company(L, doc, det):
             if not r and no in det: r = from_det(*det[no])
         except (IndexError, KeyError, TypeError, ValueError): st['깨진 자료'] += 1; r = None
         rs, _, why, first = split(x) if len(x) > 100 else ([], [], '', [])
-        i = dict(d=d, no=no, ty=ty, **(r or {'u': 1})); i['t'] = i.get('t') or plain(title); i['b'] = re.sub(r'\(.*', '', base(title)); fx = isfix(title); i['off'] = bool(re.search('철회|취소', sq(title)))
+        i = dict(d=d, no=no, ty=ty, **(r or {'u': 1})); i['t'] = i.get('t') or plain(title); i['b'] = re.sub(r'\(.*', '', base(title)); fx = isfix(title); i['off'] = bool(re.search('철회|취소', sq(title)) or (fx and (re.search('철회|취소|해제(합의|$)|무산', sq(why)) or any(re.search('(취소|철회)$', q[2]) for q in fixes(rs)))))
         if issub(title): i.setdefault('sub', '자회사')
         if fx:
             first = [z for z in first if z < d or z == d]; bd = i.get('bd'); same = [j for j in out if j['ty'] == ty and j['b'] == i['b'] and bool(j.get('sub')) == bool(i.get('sub'))]
             seen = lambda j: [j['d']] + [h[0] for h in j.get('fix', [])]
             c = [j for j in same if set(first) & set(seen(j))] if first else [j for j in same if bd and -1 <= days(bd, j['d']) <= 5] if bd else []
+            if i.get('who') and not any('상대' in f[0] or '채무자' in f[0] for f in fixes(rs)): c = [j for j in c if not j.get('who') or alike(j['who'], i['who']) or (ty in ('con', 'inv') and pure(j['t']) == pure(i['t']))]   # 정정표에 상대가 바뀌었다는 말이 없으면 상대가 같아야 한다
+            b0, _, e_ = before(fixes(rs)); near = lambda x, y: abs(x - y) <= max(2, abs(y) * 1e-6)
+            if b0:                                                               # 정정표의 '정정 전 금액'이 앞판의 금액과 달라야 할 까닭이 없다: 맞는 것이 있으면 그것만, 다 다르면 잇지 않는다
+                hit = [j for j in c if j.get('amt') and near(j['amt'], b0)]; c = hit or [j for j in c if not j.get('amt')]
+            if e_ and len(c) > 1: c = [j for j in c if j.get('end') == e_] or c
             if len(c) > 1 or (c and ty in ('con', 'inv')):
                 nk = lambda s: re.sub(r'[^가-힣a-z0-9]', '', (s or '').lower()); sc = lambda j: 4 * (nk(j['t']) == nk(i['t'])) + 2 * (j.get('end') == i.get('end')) + 2 * (bool(i.get('amt')) and j.get('amt') == i.get('amt')) + 2 * (nk(j.get('who')) == nk(i.get('who'))) + (j.get('s') == i.get('s'))
                 q = sorted(c, key=sc, reverse=True); c = q[:1] if len(q) == 1 or sc(q[0]) > sc(q[1]) else []
@@ -277,15 +336,20 @@ def company(L, doc, det):
                 val = lambda k: j.get(k + '0', j.get(k)); a0, e0 = val('a'), val('e'); a0 = j.get('a0', j.get('amt')); e0 = j.get('e0', j.get('end'))
                 n = {**({} if r else {k: v for k, v in j.items() if k not in ('no', 'fix')}), **i, **keep, 'no0': j.get('no0', j['no']), 'fix': h}
                 if not r and not j.get('u'): n.pop('u', 0); n['t'] = j['t']; n['late'] = 1   # 고친 판을 못 읽음: 앞판 값이라고 밝힌다
+                if per is not None: per[no] = dict(r=r, off=i['off'], root=n['no0'], a=j.get('amt'), e=j.get('end'), w=j.get('who'), fix=h[-1][2], why=why)
                 if a0 and n.get('amt') and a0 != n['amt']: n['a0'] = a0
                 if e0 and n.get('end') and e0 != n['end']: n['e0'] = e0
                 out.remove(j); out.append(n); continue
+            if per is not None: per[no] = dict(r=r, off=i['off'], root=no, fix=fixes(rs), why=why)
             i['old'] = min(first) if first and min(first) < d else 1; i['fix'] = [[d, no, fixes(rs), why]]
+        elif per is not None: per[no] = dict(r=r, off=i['off'], root=no)
         out.append(i)
     for i in out:
         st['공시'] += 1; st['읽음' if not i.get('u') else '원문 보기'] += 1; st['검산 맞음'] += i.get('ok') is True; st['검산 틀려 버림'] += bool(i.get('bad'))
         i['amt'] = int(i['amt']) if i.get('amt') else 0
         for k in ('ok', 'src', 'bd', 'b', 'bad', 's'): i.pop(k, 0) if k != 's' or i['ty'] not in ('con', 'inv', 'guar') else 0
+        for h in i.get('fix') or []:   # 빈 칸은 싣지 않는다
+            while len(h) > 2 and not h[-1]: h.pop()
         for k in [k for k in i if i[k] in ('', None, [], 0, False)]: i.pop(k)
         i.setdefault('t', NAME[i['ty']])
         if i.get('pct') and not i.get('of'): i.pop('pct')
@@ -314,10 +378,10 @@ def docs(dc, c):
 
 def build(ev, dc, dst, only=None):
     by, det = load(ev, dc); tot = collections.Counter(); size = 0; os.makedirs(dst, exist_ok=True)
-    codes = only or sorted(by)
+    codes = only or sorted(by); asof = max(r[1] for L in by.values() for r in L)
     for c in codes:
         it, drop, st = company(by.get(c, []), docs(dc, c), det.get(c, {})); tot += st
-        s = f'(window.PROEVX=window.PROEVX||{{}})["{c}"]=' + json.dumps({'i': it, 'n': drop}, ensure_ascii=False, separators=(',', ':')); size += len(s.encode())
+        s = f'(window.PROEVX=window.PROEVX||{{}})["{c}"]=' + json.dumps({'d': asof, 'i': it, 'n': drop}, ensure_ascii=False, separators=(',', ':')); size += len(s.encode())
         with open(f'{dst}/{c}.js', 'w') as f: f.write(s)
     print('회사', len(codes), dict(tot), f'{size / 1e6:.1f}MB'); return tot
 

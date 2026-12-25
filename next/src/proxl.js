@@ -1,0 +1,82 @@
+// 엑셀에서 회사 숫자 읽기: 줄 이름(사전, 규칙, 작은 AI)으로 후보를 뽑고, 더하거나 빼서 맞는지로 표 전체를 한꺼번에 고른다. 파일은 이 브라우저 안에서만 읽는다
+// 순서: 단위와 통화 → 이름 다듬기(괄호의 뜻을 가른다) → 후보 → 셈이 맞는 짝 고르기 → 이름이 낯선 빈칸을 셈으로 찾기. 시험: tools/test_xl.mjs
+export const SLOT = {rev: '매출', cogs: '매출원가', gp: '매출총이익', sga: '판매비와관리비', op: '영업이익', ni: '순이익', cfo: '영업현금흐름', capex: 'CAPEX', assets: '자산총계', ca: '유동자산', cash: '현금성자산', ar: '매출채권', inv: '재고자산', ppe: '유형자산', liab: '부채총계', cl: '유동부채', eq: '자본총계'};
+export const SHEET = k => (['rev', 'cogs', 'gp', 'sga', 'op', 'ni'].includes(k) ? 'IS' : k === 'cfo' || k === 'capex' ? 'CF' : 'BS');
+const D = {
+  rev: '수익 매출액 매출 수익합계 영업수익 매출수익 순매출 순매출액 총수익 revenue revenues netrevenue netrevenues sales netsales turnover salestocustomers salestoexternalcustomers revenuefromcontractswithcustomers revenuesfromcontractswithcustomers salesrevenue operatingrevenue operatingrevenues salesandrevenues',
+  cogs: '매출원가 영업원가 원가 cogs costofsales costofrevenue costofrevenues costofgoodssold costsofsales costofproductsandservices costofgoodsandservicessold costofsalesandservices costofproductssold cor',
+  gp: '매출총이익 매출이익 매출총손익 매출총손실 grossprofit grossmargin grossincome gp', sga: '판매비와관리비 판매및일반관리비 판매비와일반관리비 판매비및관리비 판매비및일반관리비 판매관리비 판관비 sga sg&a sellinggeneralandadministrative sellinggeneralandadministrativeexpenses sellinggeneraladministrativeexpenses',
+  op: '영업이익 영업손익 영업손실 operatingincome operatingprofit incomefromoperations operatingearnings profitfromoperations operatingincomeloss op', ni: '당기순이익 분기연결순이익 반기연결순이익 당기연결순이익 분기연결순손익 당기연결순손익 분기순이익 반기순이익 당기순손실 분기순손실 반기순손실 당기순손익 분기순손익 반기순손익 당분기순이익 당반기순이익 연결분기순손익 연결당기순이익 연결분기순이익 순이익 순손익 순손실 세후이익 세후순이익 netincome netprofit netearnings netloss netincomeloss profitfortheyear profitfortheperiod ni pat',
+  cfo: '영업활동현금흐름 영업활동으로인한순현금흐름 영업활동으로인한현금흐름 영업활동순현금흐름 영업활동으로인한순현금흐름 영업현금흐름 영업활동으로부터의현금흐름 영업활동에서창출된현금흐름 영업활동으로인한순현금 operatingcashflow cashflowfromoperations cashflowsfromoperatingactivities netcashprovidedbyoperatingactivities netcashfromoperatingactivities netcashprovidedbyusedinoperatingactivities cfo ocf',
+  capex: '유형자산의취득 유형자산의증가 유형자산취득 설비투자 시설투자 capex capitalexpenditures capitalexpenditure purchaseofpropertyplantandequipment purchasesofpropertyplantandequipment acquisitionofpropertyplantandequipment 유형자산의취득으로인한현금유출',
+  assets: '자산총계 자산합계 총자산 자산계 totalassets assets', ca: '유동자산 유동자산합계 currentassets', cash: '현금및현금성자산 현금성자산 현금과현금성자산 cashandcashequivalents cash&cashequivalents', ar: '매출채권 단기매출채권 유동매출채권 accountsreceivable tradereceivables accountsreceivablenet receivablesnet accountsreceivabletrade 매출채권및기타채권 매출채권및기타유동채권 매출채권및기타수취채권 tradeandotherreceivables',
+  inv: '재고자산 유동재고자산 재고 inventories inventory inventoriesnet', ppe: '유형자산 유형자산순액 propertyplantandequipment propertyplantandequipmentnet pp&e ppe', liab: '부채총계 부채합계 총부채 부채계 부채 totalliabilities liabilities', cl: '유동부채 currentliabilities', eq: '자본총계 자본합계 총자본 자기자본 자본 자본계 순자산 totalequity totalshareholdersequity totalstockholdersequity equity shareholdersequity stockholdersequity 기말자본 분기말자본 반기말자본',
+  nca: '비유동자산 고정자산 noncurrentassets', ncl: '비유동부채 고정부채 noncurrentliabilities', opex: '영업비용 총영업비용 operatingexpenses totaloperatingexpenses', le: '부채와자본총계 부채및자본총계 자본과부채총계 자본및부채총계 부채와자본의총계 totalliabilitiesandequity totalliabilitiesandshareholdersequity totalliabilitiesandstockholdersequity'};
+const MAP = new Map(Object.entries(D).flatMap(([k, v]) => v.split(' ').map(n => [n, k])));
+
+export const num = v => { if (typeof v === 'number') return isFinite(v) ? v : null; const s = String(v ?? '').trim(); if (!s) return null; if (/^[-–—−]$/.test(s)) return 0; const neg = /^[(].*[)]$/.test(s) || /^[-△▲−–]/.test(s), z = s.replace(/^[($₩¥€\s△▲−–-]+|[)\s원]+$/g, '').replace(/[,\s]/g, ''); return /^\d+(\.\d+)?$/.test(z) ? (neg ? -1 : 1) * +z : null; };
+
+/* 단위와 통화. 모르면 null 로 두고 묻는다 (1원으로 넘겨짚지 않는다) */
+export function unitOf(rows) {
+  const h = rows.slice(0, 15).map(r => r.map(x => (typeof x === 'string' ? x : '')).join(' ')).join('\n'), i = h.search(/단위|in (thousands|millions|billions)|unit/i), z = i < 0 ? '' : h.slice(i, i + 48).split('\n')[0], t = z || (h.match(/[(（[]\s*(?:금액\s*)?(?:억|백만|천)?\s*(?:원|달러|엔)\s*[)）\]]/) || [''])[0];
+  const cur = /usd|us\$|미화|미국\s*달러|달러|\bdollars?\b|(^|[^a-z])\$/i.test(t) ? 'USD' : /jpy|엔(화)?\b|엔[,)\s]|yen/i.test(t) ? 'JPY' : /cny|rmb|위안/i.test(t) ? 'CNY' : /eur|유로|€/i.test(t) ? 'EUR' : /원|krw|₩/i.test(t) ? 'KRW' : null;
+  const mul = /십억|billion/i.test(t) ? 1e9 : /억/.test(t) ? 1e8 : /백만|million|\bmm?\b/i.test(t) ? 1e6 : /천|thousand|\bk\b/i.test(t) ? 1e3 : cur ? 1 : null; return {mul, cur, text: t.trim()};
+}
+
+/* 이름 다듬기. 괄호 안이 부호나 주석이면 버리고, 뜻을 바꾸는 말이면 qual 로 남긴다 */
+export function tidy(raw) {
+  let s = String(raw).normalize('NFKC').trim().replace(/^[\sⅠ-ⅻ]*(?:[IVXivx]{1,5}|\d{1,2}|[가-하])\s*[.)]\s*|^\(\s*(?:[IVXivx]{1,5}|\d{1,2}|[가-하]|[-+])\s*\)\s*/, ''), qual = ''; s = s.replace(/^[IVX]{1,4}(?=[가-힣])/, '').replace(/[-–—,]?\s*(?:see\s*)?notes?\s*[a-z]?\d*[a-z]?$/i, '').replace(/[*†‡]+/g, '');
+  s = s.replace(/[([]([^)\]]*)[)\]]/g, (_, x) => { const y = x.replace(/\s/g, '').toLowerCase(); if (!y || /^(주석?|주기|note|see)/.test(y) || /^[\d,.~\-a-z]{1,4}$/.test(y) || /^(-|\+|순?손실|순?이익|결손금?|결손|수익|비용|매출액|매출|loss|losses|income|deficit|profit|expense|benefit|연결|별도|개별|consolidated|단위.*|순액|net|cogs|cor|sg&a)$/.test(y)) return ''; qual += y + ' '; return ''; });
+  return {b: s.toLowerCase().replace(/[\s·ㆍ,.:;'"’`\-–—/_]/g, ''), qual: qual.trim()};
+}
+const PART = /지배|귀속|소수주주|attributable|availableto|applicableto|controlling|minority|특수관계|관계회사|계열사|affiliate|relatedpart|부문|segment|내부거래|예산|목표|계획|전망|budget|forecast|target|증감|차이|비중|[율률]$|%|yoy|qoq|전년|전기대비|주당|pershare|조정|adjusted|nongaap|pro-?forma|중단|discontinued|계속|continuing|누계액|충당금|allowance/;
+const NOT = {
+  rev: /원가|revenuefromsales|비용|제품매출|상품매출|용역|서비스|수출|내수|국내|해외|공사|분양|임대|로열티|수수료|기타|구독|콘텐츠|광고|취급|거래액|gmv|servic|product|subscri|licen[sc]|royalt|commission|export|domestic|rental|advertis|merchandise|support|game|fees?|other|cost|gross|deferred|^총매출|매출할인|채권/,
+  cogs: /expense|operating|제품매출원가|상품매출원가|용역|서비스원가|기타|^costofservices?$|^costofproducts?$|제조원가|depreciation/, sga: /연구|급여|reit|기타|판매비$|관리비용$|및연구|other|research/, op: /외|비영업|본사|관리영업|other|non|사업부|전영업|before/, ni: /포괄|조정|세전|차감전|before|comprehensive|귀속/,
+  cfo: /기타|other|자산.*변동|변동|조정/, capex: /처분|매각|미지급|건설중|disposal|proceeds/, ar: /장기|미수금|notes?receivable|어음|대손|기타유동|금융|리스|대출|계약자산|other|long/, cash: /제한|금융업|단기금융|restricted|short|예치금|장기/, eq: /corporation|company|부채|기타|liabilit|capitalstock|자본금|잉여금|other|신종/, assets: /기타|사용권|rou|무형|금융|계약|순자산|other|intangible|under|net/, liab: /기타|리스|계약|금융|other|lease/,
+  inv: /평가|미착|원재료|제품$|other/, ppe: /처분|손상|취득|vessel|other|software/, ca: /기타|other/, cl: /기타|other/, gp: /률|margin%/};
+const BARE = /^(당?분기|당?반기|당기|전기|총계|합계|소계|계|total|subtotal|기타|\d+)$/;
+const STR = /^(투자활동으로분류된|당사|전사|회사|연결|별도|total|net|consolidated|group)|(합계|총계|총액|소계|전체|계|total|net|합)$/g;
+/* 이름 → {칸, 점수}. 1에 가까울수록 이름만으로 확실하다 */
+export function guess(raw) {
+  const {b, qual} = tidy(raw); if (!b || BARE.test(b)) return null; let k = MAP.get(b), p = .97, z = b;
+  for (let i = 0; !k && i < 3; i++) { const y = z.replace(STR, ''); if (y === z || !y) break; z = y; k = MAP.get(y); p = .9; }
+  if (!k || PART.test(b)) return null; if (NOT[k]?.test(b) && !MAP.has(b)) return null; if (qual) return {k, p: .3, qual}; return {k, p};
+}
+/* 작은 AI 의 답을 쓸 수 있는 이름인가 */
+export const allow = (k, raw) => { const {b, qual} = tidy(raw); return !!b && !BARE.test(b) && !qual && !PART.test(b) && !NOT[k]?.test(b); };
+
+/* 줄 이름 열, 숫자 열, 머리 이름 */
+export function shape(rows) {
+  const W = Math.min(60, Math.max(0, ...rows.map(r => r.length))), text = v => typeof v === 'string' && v.trim() && num(v) == null, cnt = (j, f) => rows.reduce((s, r) => s + (f(r[j]) ? 1 : 0), 0); let lab = 0, best = -1; for (let j = 0; j < Math.min(W, 6); j++) { const n = cnt(j, text); if (n > best) { best = n; lab = j; } }
+  let cols = []; for (let j = 0; j < W; j++) if (j !== lab && cnt(j, v => num(v) != null) >= 3) cols.push(j);
+  const yr = r => { const v = cols.map(j => num(r[j])).filter(x => x != null); return v.length > 0 && v.every(x => Number.isInteger(x) && x > 1990 && x < 2100); }, first = rows.findIndex(r => !yr(r) && text(r[lab]) && cols.filter(j => num(r[j]) != null && String(r[j]).trim() !== '').length > 0), head = j => { const o = []; for (let i = Math.max(0, first - 4); i < first; i++) { const v = rows[i]?.[j]; if (v != null && String(v).trim()) o.push(String(v).trim()); } return o.join(' ').replace(/[(\[（]?\s*단위[^)\]）]*[)\]）]?|\((?:in )?(?:thousands|millions|billions)[^)]*\)/gi, '').trim().slice(0, 40); };
+  const heads = cols.map(head), junk = (j, h) => { if (/증감|비율|구성|비중|%|차이|주석|note|비고|change/i.test(h)) return true; const v = rows.slice(first).map(r => num(r[j])).filter(x => x != null); return v.length > 2 && v.every(x => Number.isInteger(x) && Math.abs(x) < 100) && cols.length > 1; }, keep = cols.map((j, i) => !junk(j, heads[i])); if (keep.some(Boolean)) { cols = cols.filter((_, i) => keep[i]); }
+  const H = cols.map(head), lines = []; rows.forEach((r, i) => { if (i >= first && text(r[lab]) && cols.some(j => num(r[j]) != null)) lines.push({i, name: String(r[lab]).trim().replace(/\s+/g, ' ').slice(0, 80), v: cols.map(j => num(r[j]))}); }); return {lab, cols, heads: cols.map((j, i) => H[i] || `${String.fromCharCode(65 + j % 26)}열`), lines};
+}
+
+/* 유동과 비유동, 위 합계와 아래 설명에 같은 이름이 두 번 나오는 칸: 재무제표는 앞줄이 우리가 찾는 것이다 */
+const FIRST = new Set(['ar', 'cash', 'cfo', 'ni', 'inv', 'ppe', 'capex']);
+const EQ = [['rev', [['cogs', 1], ['gp', 1]], 3, 2.5], ['gp', [['sga', 1], ['op', 1]], 3, .4], ['assets', [['liab', 1], ['eq', 1]], 3, 2.5], ['assets', [['ca', 1], ['nca', 1]], 2, 1], ['liab', [['cl', 1], ['ncl', 1]], 2, 1], ['le', [['assets', 1]], 2, 2], ['rev', [['opex', 1], ['op', 1]], 2.5, .4]], ABS = new Set(['cogs', 'sga', 'capex', 'opex']);
+const fits = (T, L, n) => { let ok = 0, all = 0; for (let c = 0; c < n; c++) { const t = T[c], z = L.map(v => v[c]); if (t == null || z.includes(null)) continue; if (t === 0 && z.every(x => x === 0)) continue; all++; const s = z.reduce((a, b) => a + b, 0); if (Math.abs(t - s) <= Math.max(1.01 * (L.length), 2e-6 * Math.abs(t))) ok++; } return all ? (ok === all ? all : 0) : -1; };
+/* 표 하나를 푼다. ai = Map(이름 → {slot, p}) */
+export function solve(S, ai) {
+  const n = S.cols.length, val = (k, l) => (ABS.has(k) ? l.v.map(x => (x == null ? null : Math.abs(x))) : l.v), C = {}; S.lines.forEach((l, o) => { const g = guess(l.name); if (g) (C[g.k] ??= []).push({l, p: g.p, qual: g.qual, o, how: 'dict'}); else { const a = ai?.get(l.name); if (a?.slot && a.p >= .5 && allow(a.slot, l.name)) (C[a.slot] ??= []).push({l, p: a.p * .85, o, how: 'ai'}); } });
+  for (const k in C) { C[k] = C[k].filter(x => x.l.v.some(v => v != null)).sort((a, b) => b.p - a.p || a.o - b.o).slice(0, 5); if (!C[k].length) delete C[k]; }
+  const G = [['rev', 'cogs', 'gp', 'sga', 'op', 'opex'], ['assets', 'liab', 'eq', 'ca', 'nca', 'cl', 'ncl', 'le']], pick = {}, sure = {};
+  for (const g of G) { const K = g.filter(k => C[k]), E = EQ.filter(([t, a]) => K.includes(t) && a.every(([x]) => K.includes(x))); let best = null;
+    const lists = K.map(k => { const many = C[k].length > 1; return [...C[k].slice(0, many ? (K.length > 6 ? 3 : 4) : 1), ...(C[k][0].p < .5 ? [null] : [])]; }), rec = (i, cur, s) => { if (i === K.length) { let e = 0; const good = []; for (const [t, a, w, l] of E) { if (!cur[t] || a.some(([x]) => !cur[x])) continue; const f = fits(val(t, cur[t].l), a.map(([x]) => val(x, cur[x].l)), n); if (f > 0) { e += w + .3 * Math.min(f, 4); good.push(t, ...a.map(x => x[0])); } else if (f === 0) e -= l; } if (!best || s + e > best.s + 1e-9) best = {s: s + e, cur: {...cur}, good}; return; }
+      for (const x of lists[i]) { if (x && Object.values(cur).some(y => y?.l === x.l)) continue; cur[K[i]] = x; rec(i + 1, cur, s + (x ? Math.log(x.p) - x.o * 1e-6 : Math.log(.2))); } cur[K[i]] = null; }; rec(0, {}, 0);
+    for (const k of K) if (best.cur[k]) pick[k] = best.cur[k]; best.good.forEach(k => { sure[k] = 1; }); }
+  for (const k of ['ni', 'cfo', 'capex', 'cash', 'ar', 'inv', 'ppe']) if (C[k]) pick[k] = C[k][0];
+  /* 하나만 비었으면 셈이 맞는 줄을 찾는다: 두 기간 넘게 맞거나, 한 기간이면 다섯 자리 넘는 수로 */
+  const used = new Set(Object.values(pick).map(x => x.l));
+  for (let turn = 0; turn < 2; turn++) for (const [t, a] of EQ.slice(0, 3)) { const L = [t, ...a.map(x => x[0])], miss = L.filter(k => !pick[k] || pick[k].p < .5 && !sure[k]); if (miss.length !== 1 || L.some(k => !miss.includes(k) && pick[k].p < .5)) continue; const k = miss[0], V = x => val(x, pick[x].l), want = Array.from({length: n}, (_, c) => { if (k === t) { const z = a.map(([x]) => V(x)[c]); return z.includes(null) ? null : z[0] + z[1]; } const T = V(t)[c], z = V(a.find(([x]) => x !== k)[0])[c]; return T == null || z == null ? null : T - z; });
+    const hit = S.lines.filter(l => !used.has(l) && !/차감전|세전|before|누계/.test(tidy(l.name).b) && !(guess(l.name) && guess(l.name).k !== k)).filter(l => { const v = val(k, l); let m = 0, big = false; for (let c = 0; c < n; c++) { if (want[c] == null || v[c] == null) continue; if (Math.abs(want[c] - v[c]) > Math.max(2.01, 2e-6 * Math.abs(want[c])) || want[c] === 0) return false; m++; big ||= Math.abs(want[c]) >= 1e4; } return m >= 2 || m === 1 && big; });
+    if (hit.length && hit.every(l => l.v.every((x, c) => x === hit[0].v[c]))) { pick[k] = {l: hit[0], p: .9, how: 'sum'}; used.add(hit[0]); L.forEach(x => { sure[x] = 1; }); } }
+  const out = {}; for (const k in SLOT) { const x = pick[k]; if (!x) continue; const rival = (C[k] || []).filter(y => y !== x && y.p > x.p - .1 && y.l.v.some((v, c) => v != null && x.l.v[c] != null && v !== x.l.v[c])); const st = sure[k] ? 'sum' : x.p < .5 ? 'ask' : rival.length && !FIRST.has(k) ? 'ask' : x.how === 'ai' ? (x.p >= .68 ? 'ai' : 'ask') : 'name'; out[k] = {i: x.l.i, name: x.l.name, v: val(k, x.l), st, by: x.how, qual: x.qual || '', alt: rival.map(y => y.l.i)}; }
+  return out;
+}
+/* 이름만으로도, 셈으로도 못 고른 줄이 남았나: 남았을 때만 AI 를 부른다 */
+export const need = (S, P) => { const miss = Object.keys(SLOT).filter(k => !P[k] || P[k].st === 'ask'); if (!miss.length) return []; return S.lines.filter(l => !guess(l.name) && !Object.values(P).some(x => x.i === l.i)).slice(0, 400); };
+export const kindOf = (name, S) => { if (/손익|포괄|income|p\s*&\s*l|^is$/i.test(name)) return ['IS']; if (/재무상태|대차|balance|^bs$/i.test(name)) return ['BS']; if (/현금|cash/i.test(name)) return ['CF']; const c = {IS: 0, BS: 0, CF: 0}; S.lines.forEach(l => { const g = guess(l.name); if (g && SLOT[g.k]) c[SHEET(g.k)]++; }); const o = Object.keys(c).filter(k => c[k] > 0); return o.length ? o : ['IS', 'BS']; };

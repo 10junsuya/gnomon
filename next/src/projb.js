@@ -1,0 +1,60 @@
+// 회사 상황 장부(public/jb/<코드>.js, tools/projb/make.py)를 읽는 함수. 개요, 예상 질문, 대본, 오늘이 같이 쓴다.
+// 장부에 있는 줄만 고른다. 새 숫자나 까닭을 만들지 않는다. near(같은 때 난 일)는 까닭이 아니라서 여기서 내보내지 않는다.
+const won = v => { const a = Math.abs(v), s = v < 0 && a >= .05 ? '−' : ''; return s + (a >= 1e4 ? `${(a / 1e4).toFixed(2)}조` : a >= 10 || a < .05 ? `${Math.round(a).toLocaleString('ko-KR')}억` : `${a.toFixed(1)}억`) + ' 원'; };
+const bat = s => { const c = s.replace(/\([^)]*\)$|[^가-힣A-Za-z0-9]+$/g, '').trim().at(-1)?.charCodeAt(0); return c >= 0xac00 && c <= 0xd7a3 ? (c - 0xac00) % 28 : /[lmnr136780]$/i.test(s) ? 1 : 0; }, iga = s => s + (bat(s) ? '이' : '가'), eun = s => s + (bat(s) ? '은' : '는'), eul = s => s + (bat(s) ? '을' : '를');
+const NM = {rev: '매출', op: '영업이익', ni: '순이익', inv: '재고', ar: '매출채권'};
+/* 한 회사의 장부. 다른 분기의 장부면 없는 것으로 친다 */
+export const jbOf = (t, LQ = '2026Q3') => { const J = globalThis.PROJB?.[t]; return J && J.q === LQ && J.head ? J : null; };
+export const lineOf = (J, id) => ['where', 'tie', 'why', 'move', 'unk'].flatMap(b => J[b]).find(x => x.id === id) || null;
+/* 원문 줄마다 문서 이름과 접수번호 */
+export const srcs = (J, x) => (x?.src || []).map(s => ({...s, t: s.doc === 'F' ? '노몬 재무 자료' : J.doc[s.doc]?.t, no: s.doc === 'F' ? null : J.doc[s.doc]?.no}));
+/* 확인된 까닭. 켠 종류만 있고, 회사가 한 말은 금액이 회사 숫자와 맞은 것만 있다. 없으면 null */
+const own = q => q.replace(/^(?:매출액|영업이익) ?: ?[\d,]+(?:백만|천|억)?원(?=제)/, '');
+export function because(J, of) { const x = J?.why.find(z => z.kind === 'cause' && z.of === of && (z.fit == null || z.fit === 1)); if (!x) return null; const said = x.grade === '회사 말'; return {id: x.id, said, span: x.span || (said ? '이번 석 달' : ''), text: said ? own(x.src[0].q) : `${x.t}. ${x.pro.join(' ')}`, miss: x.miss, src: srcs(J, x)}; }
+/* 지난해 사업보고서에서 회사가 적은 까닭. 지난해 이야기라고 꼭 같이 적는다 */
+export const before = (J, of) => { const x = (J?.past || []).find(z => z.of === of); return x ? {year: x.q, text: x.src[0].q, src: srcs(J, x)} : null; };
+
+/* 몇 %인지는 바로 위 핵심 지표에 있어서 되풀이하지 않는다 */
+const turn = ([a, b]) => { const f = `1년 전 ${won(b)}에서 ${won(a)}으로`; if (b > 0 && a > 0) { const g = a / b; return Math.abs(g - 1) < .005 ? `1년 전 ${won(b)}, 이번 ${won(a)}으로 거의 그대로예요` : g >= 3 && b >= 10 ? `${f} ${g.toFixed(1)}배가 됐어요` : `${f} ${g > 1 ? '늘었어요' : '줄었어요'}`; } return b <= 0 && a > 0 ? `${f} 바뀌어 흑자가 됐어요` : b > 0 && a <= 0 ? `${f} 바뀌어 적자가 됐어요` : `${f} 손실이 ${a < b ? '커졌어요' : '줄었어요'}`; };
+/* '매출이 는', '영업손실이 커진' */
+const how = (k, [a, b]) => (a < 0 && b < 0 ? `${NM[k].replace('이익', '손실')}이 ${a < b ? '커진' : '줄어든'}` : `${NM[k]}이 ${a >= b ? '는' : '준'}`);
+/* 개요의 '이번 분기에 달라진 것'. [{h: 묶음, a: [{id, s, big, dim}]}] */
+export function news(J) {
+  const out = [], put = (h, a) => a.length && out.push({h, a}), L = x => ({id: x.id, s: x.say}), at = (b, of) => J[b].filter(x => x.of === of);
+  for (const of of ['rev', 'op', 'ni']) {
+    if (!J.head[of]) continue; const w = at('where', of), a = [{id: `h:${of}`, s: turn(J.head[of]), big: 1}];
+    a.push(...J.move.filter(m => m.k === of && m.t.startsWith('고쳐')).map(m => ({id: m.id, s: `1년 전 숫자는 회사가 이번 보고서에서 ${won(m.prev)}을 ${won(m.cur)}으로 고쳐 적은 값이에요.`})));
+    if (of === 'ni') a.push(...w.filter(x => x.k !== '영업이익').slice(0, 2).map(L), ...(w.length < 3 ? J.unk.filter(x => x.of === 'ni' && x.t === 'half').slice(0, 1).map(x => ({...L(x), dim: 1})) : []));
+    else a.push(...[...w.filter(x => x.k === '부문'), ...w.filter(x => x.k !== '부문')].slice(0, of === 'op' ? 2 : 1).map(L));
+    put(NM[of], a);
+  }
+  const st = ['inv', 'ar'].flatMap(of => [...J.why.filter(x => x.kind === 'cause' && x.of === of).slice(0, 1).map(x => ({id: x.id, s: `${x.t}이 있어요. ${x.pro[0]}`})), ...at('where', of).slice(0, 1).map(L), ...at('tie', of).filter(x => x.k === 'clash').slice(0, 1).map(L)].slice(0, 2)); put('재고와 외상', st);
+  put('어긋난 곳', J.tie.filter(x => x.k === 'clash' && !['inv', 'ar'].includes(x.of)).slice(0, 3).map(L));
+  const Y = ['rev', 'op'].filter(k => J.head[k]).map(k => [k, because(J, k)]), no = Y.filter(([, y]) => !y).map(([k]) => k), up = k => how(k, J.head[k]);
+  if (Y.length) put('까닭', [...Y.filter(([, y]) => y).map(([k, y]) => ({id: y.id, s: y.said ? `${eul(`${up(k)} 까닭`)} 회사가 이렇게 적었어요${y.span === '1~9월' ? ' (1~9월 이야기)' : ''}. “${y.text}”` : `${up(k)} 데 닿은 것이에요. ${y.text}`})), ...(no.length ? [{id: `n:${no.join('.')}`, dim: 1, s: no.length === Y.length ? '보고서에서 까닭을 찾지 못했어요. 어디서 움직였는지까지만 알 수 있어요.' : `${up(no[0])} 까닭은 보고서에서 찾지 못했어요.`}] : [])]);
+  return out;
+}
+
+/* ── 예상 질문 ── */
+const CFO = '재무 책임자', CEO = '대표', BIZ = '사업 책임자', OF = {cross: 'op', opm: 'op', base: 'op', best: 'op', 'v:sub': 'op', 'v:move': 'op', invd: 'inv', ard: 'ar'};
+const WHATIF = [[/손상/, '어느 자산이고, 더 깎을 것이 남아 있습니까?'], [/소송/, '어느 소송이고, 끝나면 돈은 언제 나갑니까?'], [/평가손실/, '어느 투자이고, 지금 값으로는 얼마입니까?'], [/처분손실/, '무엇을 넘겼고, 더 넘길 것이 있습니까?'], [/처분이익|매각이익/, '무엇을 팔았고, 더 팔 것이 남아 있습니까?'], [/환입/, '한 번뿐인 이익입니까?']];
+/* A(증거 파일)와 규칙 질문이 이미 물은 것은 다시 묻지 않는다. 장부에 답이 있으면 told 로 붙인다 */
+export function jbAsks(J, list) {
+  if (!J) return []; const D = [], ix = d => { const x = J.doc[d]; let i = D.findIndex(z => z[1] === x.no); if (i < 0) i = D.push([x.t, x.no, x.d]) - 1; return i; }, S = x => (x.src || []).filter(s => s.doc !== 'F' && J.doc[s.doc]).slice(0, 5).map(s => [ix(s.doc), s.l || 0, s.q]);
+  const has = r => list.some(x => r.test(x.id)), out = [], add = (id, g, who, w, q, ev, x, n = []) => { const src = S(x); if (src.length) out.push({id: `j:${id}`, k: `j:${id}`, sec: 'gap', g, who, w, q, ev, n, src, docs: D}); };
+  const re = J.move.find(m => m.t.startsWith('고쳐') && Math.abs(m.cur / m.prev - 1) > .03 && Math.abs(m.cur - m.prev) >= 10); if (re) add('redo', '이익', CFO, 2.4, `1년 전 ${eul(NM[re.k])} ${won(re.prev)}에서 ${won(re.cur)}으로 고쳐 적었습니다. 무엇이 빠지거나 바뀌었고, 올해 앞 분기도 같은 자로 고쳤습니까?`, [[`1년 전 ${NM[re.k]}, 고친 값`, won(re.cur), won(re.prev)]], re);
+  const lq = J.tie.find(x => x.of === 'liq'); if (lq) add('liq', '현금과 투자', CFO, 2.2, `${lq.say.split('. ')[0].replace(/이에요\.?$/, '입니다').replace(/예요\.?$/, '입니다')}. 새로 빌려 갚습니까, 번 돈으로 갚습니까?`, [], lq, ['만기가 가장 큰 달은 언제입니까?']);
+  const seg = J.where.find(x => x.of === 'op' && x.k === '부문' && x.it?.length > 1); if (seg && !has(/^v:(seg|segb|fs|bank)/)) {
+    const Z = seg.it.filter(([n]) => !/기타|조정|제거|합 ?계|공통|국가|나라/.test(n)), tot = seg.it.reduce((s, r) => s + Math.abs(r[1] - r[2]), 0), z = Z.sort((a, b) => a[1] - a[2] - (b[1] - b[2]))[0], u = Z.at(-1), per = seg.per === '누적' ? '1~9월에' : '3분기에';
+    if (z && z[1] - z[2] < -.2 * tot && z[2] - z[1] > Math.max(10, .1 * Math.abs(z[2]))) add('seg', '이익', BIZ, 2.1, `${/부문$|사업$/.test(z[0]) ? z[0] : `${z[0]} 부문`} 영업이익이 ${per} ${won(z[2])}에서 ${won(z[1])}으로 줄었습니다. ${u && u !== z && u[1] - u[2] > 10 ? `같은 때 ${eun(u[0])} ${won(u[2])}에서 ${won(u[1])}으로 늘었습니다. ` : ''}${z[1] < 0 ? '언제 흑자로 돌아섭니까?' : '무엇이 줄었고, 언제 멈춥니까?'}`, [[`${z[0]} 영업이익`, won(z[1]), won(z[2])]], seg); }
+  const m = J.tie.find(x => x.of === 'op' && x.k === 'clash' && /재료에 든 돈이 매출보다 빨리/.test(x.say)); if (m && !has(/^buy$/)) add('mat', '재료', BIZ, 1.9, `${m.say.split('. ')[0].replace(/어요\.?$/, '습니다')}. 재료값이 오른 것입니까, 많이 쓴 것입니까? 판매가격에는 얼마나 옮겼습니까?`, [], m);
+  const one = J.why.filter(x => x.kind === 'acct' && x.t !== '환율' && !/−|이번에는 거의 없/.test(x.pro[0]) && x.cur > x.prev).map(x => [x, WHATIF.find(([r]) => r.test(x.t))]).find(([x, y]) => y && Math.abs(x.amt) >= 20 && !list.some(z => z.q.includes(x.t.slice(0, 8)))); if (one) { const [x, y] = one; add('one', '순이익', CFO, 1.8, `${eun(x.t)} ${x.pro[0].split('. ')[0].replace('바뀌었어요', '바뀌었습니다')}. ${y[1]}`, [], x); }
+  const got = because(J, 'inv'); if (got && !has(/^v:invq/)) { const x = lineOf(J, got.id); add('acq', '재고와 외상', CFO, 2, `재고 가운데 ${eun(x.t.replace(/재고자산$/, '것').replace(/에서 넘겨받은 것/, '에서 산 날 넘겨받은 것'))} ${won(x.amt)}입니다. 이것을 빼고도 재고가 는 곳은 어디입니까?`, [['넘겨받은 재고', won(x.amt), '']], x); }
+  return out.sort((a, b) => b.w - a.w).slice(0, 4);
+}
+/* 이미 보고서에 적은 답. 인수로 넘겨받은 재고가 있으면 '안 팔려 쌓였나'라는 물음은 뺀다 */
+export function answered(J, list) { if (!J) return list; const inv = because(J, 'inv'), ar = because(J, 'ar'); return list.filter(x => !(x.k === 'invd' && inv) && !(x.k === 'ard' && ar)).map(x => { const y = OF[x.k] && because(J, OF[x.k]); return y ? {...x, told: y} : x; }); }
+
+/* ── 대본 ── 문단마다 보고서에 적은 까닭과 순이익의 속. 까닭 문장을 저절로 넣지 않고 옆에 보여 준다 */
+export function scriptAid(J, L) { if (!J) return L; return L.map(x => { if (x.id === 'rev' || x.id === 'op') { const y = because(J, x.id), b = y ? null : before(J, x.id); return y || b ? {...x, told: y, before: b} : x; } if (x.id === 'ni') { const w = J.where.filter(z => z.of === 'ni' && z.k !== '영업이익' && z.cur != null).slice(0, 4); return w.length ? {...x, n: [...x.n, ...w.map(z => [`${z.k.replace(/^.* 가운데 /, '')}, 순이익에 준 영향`, won(z.cur), '', won(z.prev), null])]} : x; } return x; }); }
+export {won as jbWon};

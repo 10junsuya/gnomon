@@ -12,6 +12,11 @@ WHY = {
     5: '자산이 부채와 자본을 더한 값과 달라, 셈이 맞는 DART 주요 계정 숫자로 바꿨어요.',
     6: '더하거나 빼서 맞아야 하는 숫자가 서로 맞지 않아 비웠어요.',
     7: '부분이 전체보다 크거나 0보다 작아서 비웠어요.',
+    12: '한 해와 앞 세 분기의 부호가 달라 4분기 설비투자에 앞 아홉 달이 두 번 더해져 있어, 다시 뺐어요.',
+    13: '한동안 다른 줄의 숫자가 들어온 것으로 보여 비웠어요. 앞뒤 분기와 세 배 넘게 다른데 자산 합계는 그만큼 움직이지 않았어요.',
+    14: '받은 자료에 다른 줄의 숫자가 들어 있어 보고서 원문의 숫자로 바꿨어요.',
+    15: '받은 자료를 더하면 보고서 원문의 누적 설비투자와 달라, 원문과 맞게 고치거나 비웠어요.',
+    16: '한 분기 설비투자가 유형자산의 절반을 넘는데 유형자산은 늘지 않아서, 다른 숫자가 들어온 것으로 보고 비웠어요.',
     11: '재무상태표가 앞 분기 말과 1원까지 똑같아, 앞 분기 것이 다시 들어온 것으로 보고 비웠어요.',
     10: '앞뒤 분기 말과 견줘 한 번만 20분의 1 아래로 꺼져, 다른 줄이 들어온 것으로 보고 비웠어요.',
     9: '매출총이익 칸에 다른 숫자가 들어 있어 매출에서 원가를 뺀 값으로 바꿨어요.',
@@ -22,6 +27,69 @@ FIN = ('은행', '증권', '보험', '금융', '금융지주', '금융지원', '
 
 def back(q, n):
     i = int(q[:4]) * 4 + int(q[5]) - 1 - n; return f'{i // 4}Q{i % 4 + 1}'
+
+
+def source(rows, src, E8=1e8):
+    """보고서 원문(prosrc.json 의 한 회사, 원 단위)과 견준다. ① 설비투자: 누적의 부호가 분기마다 달라 빼기가 더하기가 된 곳, 다시 적어 누적이 줄어든 곳. 더하면 원문과 1억 안에서 맞는 풀이가 하나일 때만
+    ② 매출채권, 재고, 유형자산: 받은 숫자가 원문의 0.4배 아래나 2.5배 위일 때만 원문으로"""
+    log = []; g = lambda q, k: (rows.get(q) or {}).get(k)
+    def put(q, k, v, w): o = g(q, k); rows[q][k] = v; log.append((q, k, o, v, w))
+    for p, A in (src.get('capex') or {}).items():
+        y = p[:4]; L = [f'{y}Q{i}' for i in ((1, 2, 3) if p[4:] else (1, 2, 3, 4))]; d = [g(q, 'capex') for q in L]
+        if None in d or min(d) < 0 or abs(sum(d) - A) <= max(2 * E8, .01 * A): continue
+        S = {}   # c = 누적, s = 적은 부호. 받은 값 d = |s·c - s'·c'|
+        def go(i, c, s, z):
+            if i == len(d): abs(c - A) <= E8 and S.setdefault(tuple(round(x / E8, 1) for x in z), z); return
+            for s2 in (1, -1):
+                for t in (s * c + d[i], s * c - d[i]):
+                    if t * s2 >= 0: go(i + 1, abs(t), s2, z + [abs(t) - c])
+        go(1, d[0], 1, [d[0]]); up = [z for z in S.values() if min(z) >= 0]; dn = [z for z in S.values() if sum(x < 0 for x in z) == 1 and all(abs(abs(x) - w) < 1 for x, w in zip(z, d))]
+        if len(up) == 1 and A > 0:
+            for q, v, o in zip(L, up[0], d):
+                if abs(v - o) >= 1: put(q, 'capex', round(v), 15)
+        elif len(dn) == 1: put(L[next(i for i, x in enumerate(dn[0]) if x < 0)], 'capex', None, 15)
+        elif y >= '2025' and abs(sum(d) - A) > .1 * A: put(L[-1], 'capex', None, 15)   # 앞 해는 다시 적은 숫자일 수 있다
+    for k in ('ar', 'inv', 'ppe'):
+        for q, v in (src.get(k) or {}).items():
+            x = g(q, k); a = g(q, 'assets')
+            if x is None or v <= 0 or not a or v > a or .4 * v <= x <= 2.5 * v or abs(x - v) < .01 * a: continue
+            z = [abs(g(y, k)) for y in rows if g(y, k)]; m = st.median(z) if z else v; far = lambda y: max(y / m, m / y) if y else 1e9
+            if far(v) >= far(abs(x)): continue   # 원문 줄이 이 회사가 여태 쓰던 줄과 다른 것이다
+            put(q, k, v, 14)
+    return log
+
+
+def switched(rows, E8=1):
+    """한동안 다른 줄이 들어온 칸: 매출채권, 재고, 유형자산이 뚝 바뀌었다가 돌아온다. 유동자산(또는 비유동자산)도 함께 움직였으면 진짜로 보고 둔다. 돌려주는 것: [(분기, 칸)]"""
+    Q = sorted(rows); out = []; g = lambda q, k: (rows.get(q) or {}).get(k)
+    for k, J in (('ar', 3.5), ('ppe', 4), ('inv', 5)):
+        a = [q for q in Q if g(q, k) is not None]
+        if len(a) < 8: continue
+        flat = lambda n, p, x: (lambda u, v: max(u / v, v / u) if u and v and u > 0 and v > 0 else 1)(g(p, n), g(x, n))
+        def box(q): t, c = g(q, 'assets'), g(q, 'ca'); return None if t is None else c if k != 'ppe' else None if c is None else t - c
+        def jump(p, x):
+            u, v = g(p, k), g(x, k); hi, lo = max(u, v), max(min(u, v), .01 * E8)
+            return hi > 50 * E8 and hi >= J * lo and hi - lo > .02 * (g(x, 'assets') or 0) and hi / lo > 1.8 * flat('assets', p, x) * (1 if k == 'ppe' else flat('rev', p, x))
+        def real(p, x):   # 묶음(유동자산, 비유동자산)이 같은 쪽으로 절반 넘게 따라 움직였나
+            u, v = box(p), box(x); d = g(x, k) - g(p, k); return u is None or v is None or (v - u) * d > 0 and abs(v - u) >= .5 * abs(d)
+        S = [[a[0]]]
+        for p, x in zip(a, a[1:]): S.append([x]) if jump(p, x) else S[-1].append(x)
+        if len(S) < 2: continue
+        md = [st.median(max(g(q, k), .01 * E8) for q in s) for s in S]; near = lambda x, y: max(x / y, y / x) < 2.8
+        i = max(range(len(S)), key=lambda i: sum(len(s) for s, m in zip(S, md) if near(m, md[i]))); ref = md[i]; base = [near(m, ref) for m in md]
+        if sum(len(s) for s, b in zip(S, base) if b) < .55 * len(a): continue
+        odd = [j for j, b in enumerate(base) if not b]
+        if len(odd) > 2 and len({q[5] for j in odd for q in S[j]}) == 1: continue   # 해마다 같은 분기면 계절
+        step = [max(g(p, k) / g(x, k), g(x, k) / g(p, k)) for s in S for p, x in zip(s, s[1:]) if g(p, k) > 0 and g(x, k) > 0]; calm = st.median(step) if step else 9
+        if calm > 1.45: continue   # 본디 분기마다 크게 오르내리는 회사
+        hit = []
+        for j in odd:
+            L, R = any(base[:j]), any(base[j + 1:]); ends = [(S[i][-1], S[i + 1][0]) for i in (j - 1, j) if 0 <= i < len(S) - 1]
+            edge = max(md[j] / ref, ref / md[j]) >= 15 and len(S[j]) <= 4 and (R is False or k != 'ppe')
+            if (L and R or edge) and not (all if len(S[j]) >= 3 and calm < 1.3 else any)(real(*e) for e in ends): hit.append(j)
+        hit += [j for j in odd if j not in hit and any(near(md[j], md[i]) for i in hit)]   # 비운 토막과 같은 크기면 같은 줄이다
+        out += [(q, k) for j in hit for q in S[j]]
+    return out
 
 
 def clean(rows, two=None, ind='', step='all', E8=1e8):
@@ -74,6 +142,12 @@ def clean(rows, two=None, ind='', step='all', E8=1e8):
                     v = next((c / u for u in (1, 1e3, 1e6, 1e8) if abs(c / u) < 5 * size), None)
                     if v is None: put(q, k, None, 1); pre = None; continue
                     put(q, k, round(v - new), 1); pre, new = c, v
+        # 12 설비투자의 부호: 앞 세 분기는 양수로, 한 해는 음수로 적은(또는 거꾸로) 회사는 빼기가 더하기가 되어 4분기에 앞 아홉 달이 두 번 들어간다. 유형자산이 그만큼 안 늘었을 때만
+        for q in [x for x in Q if x[5] == '4']:
+            a = [g(back(q, i), 'capex') for i in (1, 2, 3)]; x = g(q, 'capex')
+            if x is None or None in a or min(a) < 0: continue
+            T = sum(a); v = x - 2 * T; p, p0 = g(q, 'ppe'), g(back(q, 1), 'ppe')
+            if x > 3 * max(a) and x > 30 * E8 and .1 * T < v < T and None not in (p, p0) and p - p0 < .45 * x: put(q, 'capex', v, 12)
         # 11 앞 분기 재무상태표가 그대로 다시 들어온 것
         if E8 > 1:
             for a, q in list(zip(Q, Q[1:]))[::-1]:
@@ -150,6 +224,9 @@ def clean(rows, two=None, ind='', step='all', E8=1e8):
                     old = [g(f'{y}Q4', 'rev') / (sum(b) / 3) for y in range(2021, 2027) for b in [[g(f'{y}Q{i}', 'rev') for i in (1, 2, 3)]] if f'{y}Q4' != q and g(f'{y}Q4', 'rev') and None not in b and min(b) > 0]
                     again = sum((g(x, 'sga') or 0) < 0 for x in Q if x[5] == '4') > 1   # 해마다 판관비만 음수면 비용 나누는 법이 다른 회사라 매출은 두고 본다
                     bad = not (.5 if again else .72) < r / m / (min(max(st.median(old), .5), 2) if old else 1) < 1.5
+                if not bad and r is not None and 0 < r < .5 * m and m > 20 * E8 and len(nx) == 3 and max(pr) < 1.3 * min(pr) and max(nx) < 1.3 * min(nx) and min(nx) > 1.5 * r and ind not in FIN:   # 앞뒤 여섯 분기가 고른데 4분기만 절반 아래. 다른 해의 4분기는 멀쩡할 때만
+                    old = [g(f'{y}Q4', 'rev') / (sum(b) / 3) for y in range(2021, 2027) for b in [[g(f'{y}Q{i}', 'rev') for i in (1, 2, 3)]] if f'{y}Q4' != q and g(f'{y}Q4', 'rev') and None not in b and min(b) > 0]
+                    bad = bool(old) and st.median(old) > .8
             if bad:
                 for k in ('rev', 'cogs', 'gp', 'sga', 'op'): put(q, k, None, 4)
                 z = two.get(q, {}).get('ni')
@@ -164,6 +241,11 @@ def clean(rows, two=None, ind='', step='all', E8=1e8):
         for q in Q:
             a, l, e = g(q, 'assets'), g(q, 'liab'), g(q, 'eq')
             if None not in (a, l, e) and not near(l + e, a, .002): [put(q, k, None, 6) for k in ('assets', 'liab', 'eq')]
+
+        for q in Q:   # 16 설비투자가 앞 세 분기의 다섯 배를 넘고 유형자산의 절반을 넘는데 유형자산은 그대로
+            a = [g(back(q, i), 'capex') for i in (1, 2, 3)]; x = g(q, 'capex'); u, w = g(q, 'ppe'), g(back(q, 1), 'ppe')
+            if None not in (x, u, w, *a) and x > 5 * max(a) and x > 30 * E8 and x - (u - w) > .5 * max(u, w) and u - w < .3 * x: put(q, 'capex', None, 16)
+        for q, k in switched(rows, E8): put(q, k, None, 13)   # 13 한동안 다른 줄이 들어온 칸
 
         # 6, 7 남은 모순
         for q in Q:

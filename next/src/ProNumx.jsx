@@ -1,5 +1,7 @@
 // Pro 숫자 화면의 깊은 부분: 무엇이 움직였나, 더한 네 분기, 보고서 링크
-import {useState, useEffect} from 'react';
+import {useState, useEffect, useMemo} from 'react';
+import {drive, season, among, cashOf, round, back} from './prodrive';
+import {agoOf} from './prowas';
 import {loadRc} from './ProVs';
 
 const ql = q => `${q.slice(0, 4)}년 ${q.slice(5)}분기`, dart = no => `https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${no}`, ok = (...a) => a.every(x => x != null);
@@ -7,28 +9,42 @@ const won = v => { const a = Math.round(Math.abs(v)), j = Math.floor(a / 1e4), r
 const sg = (v, u) => { const z = u === 'pct' ? Math.abs(v).toFixed(1) : u === 'day' ? String(Math.round(Math.abs(v))) : won(v); return /^0(\.0)?억?$/.test(z) ? '0' : `${v < 0 ? '−' : '+'}${z}${u === 'pct' ? '%p' : u === 'day' ? '일' : ''}`; };
 /* 사업별 줄이 있는 항목 */
 const SEG = {'009150': {rev: ['cap', 'sub', 'camm'], op: ['capo', 'subo', 'camo']}, '259960': {rev: ['mob', 'pc', 'con', 'ad']}, '196170': {rev: ['tech', 'prodt', 'good']}, '000150': {op: ['dbg', 'dbc', 'dee', 'dfc', 'det']}, '105560': {ni: ['bk', 'sec', 'ins', 'card', 'life']}, '042660': {xbk: ['bks', 'bkn']}};
-/* 두 때를 견줘 무엇이 얼마나 움직였는지. 나눈 것을 더하면 전체와 같다 */
-function split(t, k, a, b, item) {
-  if (!a || !b) return []; const d = x => (ok(a[x], b[x]) ? a[x] - b[x] : null), T = d(k), out = [], put = (h, rows, u, note) => { const r = rows.filter(x => x[1] != null); if (r.length > 1 && r.length === rows.length) out.push({h, r, u, note}); };
-  const s = SEG[t]?.[k]; if (s && T != null) { const r = s.map(x => [item(t, 'x' + x).t, a['x' + x] == null && b['x' + x] == null ? 0 : ok(a['x' + x], b['x' + x]) ? a['x' + x] - b['x' + x] : null, 'x' + x]); if (r.every(x => x[1] != null)) { const rest = T - r.reduce((n, x) => n + x[1], 0); put('사업으로 나누면', Math.abs(rest) > Math.max(2, Math.abs(T) * .001) ? [...r, ['그 밖과 서로 뺀 금액', rest]] : r); } }
-  const neg = v => (v == null ? null : -v);
-  if (k === 'op') put('비용으로 나누면', d('cogs') != null ? [['매출 변동분', d('rev'), 'rev'], ['매출원가', neg(d('cogs')), 'cogs'], ['판매비와관리비', neg(d('sga')), 'sga']] : [['매출 변동분', d('rev'), 'rev'], ['모든 영업비용', ok(d('rev'), T) ? T - d('rev') : null]], '', '비용이 늘면 이익이 줄어서 −로 적어요.');
-  if (k === 'gp') put('나누면', [['매출 변동분', d('rev'), 'rev'], ['매출원가', neg(d('cogs')), 'cogs']], '', '비용이 늘면 이익이 줄어서 −로 적어요.');
-  if (k === 'ni') put('나누면', [['영업이익', d('op'), 'op'], ['영업 밖 손익과 세금', ok(T, d('op')) ? T - d('op') : null]]);
-  if (k === 'opm') put('나누면', [['매출총이익률', d('gpm'), 'gpm'], ['판관비율', neg(d('sgam')), 'sgam']], 'pct');
-  if (k === 'fcf') put('나누면', [['영업현금흐름', d('cfo'), 'cfo'], ['CAPEX', neg(d('capex')), 'capex']], '', '투자가 늘면 남는 현금이 줄어서 −로 적어요.');
-  const two = (n, m, w, f) => { if (!ok(a[n], b[n], a[m], b[m], T)) return; const x = f(a[n], b[m], b) - b[k]; put('나누면', [[w[0], x, n], [w[1], T - x, m]], w[2]); };
-  if (k === 'invd') two('inv', 'cogs', ['재고 변동분', '매출원가 변동분', 'day'], (i, c, r) => i / c * (r.days || 91));
-  if (k === 'ard') two('ar', 'rev', ['매출채권 변동분', '매출 변동분', 'day'], (i, c, r) => i / c * (r.days || 91));
-  if (k === 'debt') two('liab', 'eq', ['부채 변동분', '자본 변동분', 'pct'], (i, c) => i / c * 100);
-  if (k === 'assets') put('나누면', [['부채로 늘거나 준 몫', d('liab'), 'liab'], ['자본으로 늘거나 준 몫', d('eq'), 'eq']]);
-  return out;
+/* 영업이익 아래 줄과 주석의 처분, 손상 같은 줄 (tools/probelow.py) */
+let blw; const loadBelow = () => (blw ??= new Promise(ok => { if (window.BELOW) return ok(window.BELOW); const s = document.createElement('script'); s.src = './below.js'; s.onload = () => ok(window.BELOW); s.onerror = () => { blw = null; ok(null); }; document.head.append(s); }));
+const FIN = /은행|증권|보험|금융|투자/, pc = (v, d = 1) => (+Math.abs(v).toFixed(d) === 0 ? '0' : `${v < 0 ? '−' : '+'}${Math.abs(v) >= 1000 ? Math.round(Math.abs(v)).toLocaleString('ko-KR') : Math.abs(v).toFixed(d)}`), one = v => (v == null ? '–' : `${v < 0 ? '−' : ''}${Math.abs(v) < 100 ? Math.abs(v).toFixed(1) : won(Math.abs(v)).replace(/억$/, '')}`), nth = q => +q[5];
+const dec = (T, u) => (u ? (u === 'day' ? 0 : 1) : Math.abs(T) < 100 ? 1 : 0), put = (v, u, d) => { if (u === 'day' && d) return v === 0 ? '0' : `${v < 0 ? '−' : '+'}${Math.abs(v).toFixed(1)}일`; if (u || !d) return sg(v, u); return v === 0 ? '0' : `${v < 0 ? '−' : '+'}${Math.abs(v).toFixed(1)}억`; }, fit = (g, T) => { const u = g.u, d = u === 'day' && Math.abs(T) < 1 ? 1 : dec(T, u), z = round(g.r.map(x => x[1]), T, d); return [z, d]; };
+const between = (a, b) => (+a.slice(0, 4) - +b.slice(0, 4)) * 4 + +a[5] - +b[5];
+/* 칸 k 의 변동 요인. now, was, prev 는 이번, 1년 전, 바로 앞. q0 은 바로 앞의 분기 */
+export function Why({P, t, k, q, per, now, was, prev, q0, D, m, item, go, labs, tab, dart: no}) {
+  const [B, setB] = useState(window.BELOW || null); useEffect(() => { let on = 1; loadBelow().then(b => on && setB(b)); return () => { on = 0; }; }, []);
+  const bl = B?.q === q && per === 'q' ? B.co[t] : null, flow = (a, b) => kk => { const n = between(a, b); let s = 0; for (let i = 0; i < n; i++) { const v = D[back(a, i)]?.[kk]; if (v == null) return null; s += v; } return n > 0 ? s : null; }, span = per === 'q' ? 1 : 4, y = back(q, 4), at = m?.xk, name = x => item(t, x)?.ft || item(t, x)?.t;
+  const xo = {u: m?.u, seg: SEG[t]?.[k]?.map(x => ['x' + x, item(t, 'x' + x)?.t]), parts: at && m.parts?.map(x => [x, name(x)]), below: null};
+  const run = (b, qb, below) => drive(k, now, b, {...xo, below, a0: D[back(q, span)], b0: D[back(qb, span)], flow: flow(q, qb)});
+  const same = bl?.b && was && Math.abs(bl.p[0] - was.op) <= Math.max(1, Math.abs(was.op) * .002) && Math.abs(bl.p[1] - was.ni) <= Math.max(1, Math.abs(was.ni) * .002), Y = run(was, y, same ? bl.b : null), V = q0 ? run(prev, q0) : [], key = g => g.r.filter(x => x[2]).map(x => x[0]).join(), pair = g => V.find(x => x.h === g.h && key(x) === key(g)), A = [...Y, ...V.filter(x => !Y.some(g => pair(g) === x))];   // 나눈 모양이 다르면 한 표에 섞지 않는다
+  const S = useMemo(() => (per === 'q' && !at && !m?.f ? season(D, q, k) : null), [D, q, k, per]), I = useMemo(() => (per === 'q' && !at && P.co[t][4] === '12' ? peers(P, t, k, q, m, tab, D) : null), [P, t, k, q, per]);
+  const C = ['op', 'ni', 'nir', 'cfo', 'cfom', 'fcf'].includes(k) && !FIN.test(P.co[t][2]) ? [cashOf(D, q), cashOf(D, y)] : null, YT = was && ok(now?.[k], was[k]) ? now[k] - was[k] : null;
+  if (k === 'rev' && I?.g && YT != null && was.rev > 0) A.unshift({h: '업종과 견주면', u: '', T: YT, r: [['업종 가운데 회사만큼', was.rev * I.g.md / 100], ['이 회사만의 몫', YT - was.rev * I.g.md / 100]], only: 1});
+  const q3 = nth(q), up = S?.n >= 3 && (S.up === S.n ? `해마다 늘었어요` : S.up === 0 ? `해마다 줄었어요` : `${S.up}번 늘고 ${S.n - S.up}번 줄었어요`);
+  return <>{A.map(g => { const isY = Y.includes(g) || g.only, o = isY && !g.only ? pair(g) : null, [z, d] = fit(g, g.T), [z2, d2] = o ? fit(o, o.T) : [], mx = Math.max(...g.r.map(x => Math.abs(x[1])), 1e-9), two = !!o, R = [...g.r.map(x => x[0]), ...(o ? o.r.map(x => x[0]).filter(w => !g.r.some(x => x[0] === w)) : [])];
+    return <section key={g.h} className="why"><h3>변동 요인 <small>{g.h}</small></h3><table><thead><tr><th scope="col" /><th scope="col" colSpan="2">{isY ? labs[0] : labs[1]}</th>{two && <th scope="col">{labs[1]}</th>}</tr></thead>
+      <tbody>{R.map(w => { const i = g.r.findIndex(x => x[0] === w), v = i < 0 ? 0 : g.r[i][1], j = o ? o.r.findIndex(x => x[0] === w) : -1, kk = (g.r[i] || o?.r[j])?.[2]; return w === '반올림' && !z[i] && !(o && z2[j]) ? null : <tr key={w}><th scope="row">{kk && item(t, kk) ? <button type="button" onClick={() => go(kk)}>{w}</button> : w}</th><td className="wb"><i className={v < 0 ? 'dn' : ''} style={{width: `${Math.abs(v) / mx * 50}%`, [v < 0 ? 'right' : 'left']: '50%'}} /></td><td><b>{i < 0 ? '0' : put(z[i], g.u, d)}</b></td>{two && <td>{j < 0 ? '0' : put(z2[j], o.u, d2)}</td>}</tr>; })}
+        <tr className="sum"><th scope="row">모두</th><td /><td><b>{put(z.reduce((a, b) => a + b, 0), g.u, d)}</b></td>{two && <td>{put(z2.reduce((a, b) => a + b, 0), o.u, d2)}</td>}</tr></tbody></table>{g.note && <p className="tno">{g.note}</p>}</section>; })}
+    {S && (S.s || S.n >= 4 && (S.up === 0 || S.up === S.n)) && <section className="why"><h3>{S.s ? '계절' : `해마다 ${q3}분기`} <small>전 분기와 견줌</small></h3>{S.s && <table><tbody>{(([z, d]) => S.s.r.map((r, i) => <tr key={r[0]}><th scope="row">{r[0]}</th><td><b>{put(z[i], '', d)}</b></td></tr>))(fit({r: S.s.r}, S.s.T))}<tr className="sum"><th scope="row">전 분기보다 모두</th><td><b>{put(round([S.s.T], S.s.T, dec(S.s.T))[0], '', dec(S.s.T))}</b></td></tr></tbody></table>}<p className="tno">지난 {S.n}년 {q3}분기는 전 분기보다 {up}.{S.raw.every(r => r[1] != null) && ` ${[...S.raw].reverse().map(r => `${r[0].slice(2)}년 ${pc(r[1], 0)}%`).join(', ')}.`}{S.s ? ' 해마다 뚜렷해서 계절 몫을 나눴어요.' : ''}</p></section>}
+    {I?.g && <section className="why"><h3>업종 <small>{P.co[t][2]} {I.g.n}곳, YoY</small></h3><p className="tno">{I.g.up}곳이 늘고 {I.g.n - I.g.up}곳이 줄거나 그대로예요. 가운데 회사는 {pc(I.g.md)}{I.u}, {P.co[t][0]}{josa(P.co[t][0])} {pc(I.g.me)}{I.u}예요. 많이 는 순서로 {I.g.rank}번째예요.{I.lost > 0 && ` 지난해 값이 0보다 작거나 빈 ${I.lost}곳은 뺐어요.`}</p></section>}
+    {bl?.o && ['ni', 'nir', 'roe', 'eq'].includes(k) && <section className="why"><h3>처분과 손상 <small>주석에 적힌 큰 줄, 억 원</small></h3><table><thead><tr><th scope="col" /><th scope="col">이번</th><th scope="col">1년 전</th></tr></thead><tbody>{bl.o.map(r => <tr key={r[0]} title={r[3]}><th scope="row">{r[0]}</th><td><b>{one(r[1])}</b></td><td>{one(r[2])}</td></tr>)}</tbody></table><p className="tno">해마다 되풀이되는지는 원문을 보고 판단해 주세요. <a href={dart(bl.no)} target="_blank" rel="noopener noreferrer">보고서 열기</a></p></section>}
+    {C?.[0] && <section className="why"><h3>이익과 현금 <small>최근 네 분기, 억 원</small></h3><table><thead><tr><th scope="col" /><th scope="col">{q.slice(2, 4)}.{q3}Q까지</th>{C[1] && <th scope="col">1년 전</th>}</tr></thead><tbody>{[['순이익', 'ni'], ['영업현금흐름', 'cfo'], ['차이 (발생액)', 'acc'], ['매출채권이 는 몫', 'ar', 1], ['재고가 는 몫', 'inv', 1], ['그 밖 (감가상각 등)', 'rest', 1]].map(([w, x, s]) => (C[0][x] == null ? null : <tr key={x} className={s ? 'in' : ''}><th scope="row">{w}</th><td><b>{one(C[0][x])}</b></td>{C[1] && <td>{one(C[1][x])}</td>}</tr>))}{C[0].pct != null && <tr><th scope="row">발생액 ÷ 평균 자산</th><td><b>{pc(C[0].pct).replace('+', '')}%</b></td>{C[1] && <td>{C[1].pct == null ? '–' : `${pc(C[1].pct).replace('+', '')}%`}</td>}</tr>}</tbody></table><p className="tno">발생액은 순이익에서 영업현금흐름을 뺀 값이에요. 감가상각이 큰 회사는 보통 0보다 작아요.</p></section>}</>;
 }
-export function Why({t, k, now, was, prev, item, go, labs}) {
-  const Y = split(t, k, now, was, item), Pv = split(t, k, now, prev, item), A = Y.length ? Y : Pv; if (!A.length) return null; const T = was && ok(now[k], was[k]) ? now[k] - was[k] : null, T2 = prev && ok(now[k], prev[k]) ? now[k] - prev[k] : null;
-  return <>{A.map((g, n) => { const p = Pv.find(x => x.h === g.h), main = Y.length ? Y[n] : p, mx = Math.max(...main.r.map(x => Math.abs(x[1])), 1e-9); return <section key={g.h} className="why"><h3>변동 요인 <small>{g.h}</small></h3><table><thead><tr><th scope="col" /><th scope="col" colSpan="2">{Y.length ? labs[0] : labs[1]}</th>{Y.length > 0 && p && <th scope="col">{labs[1]}</th>}</tr></thead>
-    <tbody>{main.r.map(([w, v, kk]) => { const o = p?.r.find(x => x[0] === w); return <tr key={w}><th scope="row">{kk ? <button type="button" onClick={() => go(kk)}>{w}</button> : w}</th><td className="wb"><i className={v < 0 ? 'dn' : ''} style={{width: `${Math.abs(v) / mx * 50}%`, [v < 0 ? 'right' : 'left']: '50%'}} /></td><td><b>{sg(v, g.u)}</b></td>{Y.length > 0 && p && <td>{o ? sg(o[1], g.u) : '–'}</td>}</tr>; })}
-      <tr className="sum"><th scope="row">모두</th><td /><td><b>{sg(Y.length ? T : T2, g.u)}</b></td>{Y.length > 0 && p && <td>{T2 == null ? '–' : sg(T2, g.u)}</td>}</tr></tbody></table>{g.note && <p className="tno">{g.note}</p>}</section>; })}</>;
+const josa = n => { const c = n.charCodeAt(n.length - 1); return c >= 0xac00 && c <= 0xd7a3 ? ((c - 0xac00) % 28 ? '은' : '는') : '는'; };
+/* 같은 업종 12월 결산 회사들의 1년 전 대비 움직임 */
+function peers(P, t, k, q, m, tab, D) {
+  const ind = P.co[t][2], ix = P.cols.indexOf(k), L = []; let lost = 0; if (k === 'revg') return null;
+  for (const c in P.co) { if (P.co[c][2] !== ind || P.co[c][4] !== '12') continue; const d = c === t ? D : tab(P, c), a = d[q]?.[k], b = agoOf(d, q)?.[k]; if (a == null) continue; if (b == null || (!m.u && b <= 0)) { lost++; continue; } L.push([c, m.u ? a - b : (a / b - 1) * 100]); }
+  const g = among(L, t); return g && (ix >= 0 || m.f) ? {g, lost, u: m.u === 'pct' ? '%p' : m.u === 'day' ? '일' : '%'} : null;
+}
+/* 셈이 안 맞아 고치거나 비운 칸의 까닭, 연결 숫자가 따로 있는 개별 회사 */
+export function Mark({P, t, q, k, of}) {
+  const i = P.Q.indexOf(q), L = (P.mark?.[t] || []).filter(x => x[0] === i).flatMap(([, w, fix, cut]) => (of || [k]).map(z => [z, P.cols.indexOf(z)]).filter(([, j]) => fix.includes(j) || cut.includes(j)).map(([z]) => [P.names[z], P.why?.[w]])), S = P.sep?.[t]?.find(x => x[0] === i), W = [...new Map(L.map(x => [x[1], x[0]]))];
+  return <>{W.map(([w, n]) => <p key={w} className="tno"><b>{n}</b> {w}</p>)}{S && ['rev', 'op', 'opm', 'assets', 'revg'].includes(k) && <p className="tno">이 표는 개별 재무제표예요. DART 주요 계정에는 같은 분기 {k === 'assets' ? `자산총계가 ${won(S[3])}` : `매출이 ${won(S[1] ?? 0)}`} 원으로 적혀 있어요(연결이 있으면 연결).</p>}</>;
 }
 
 /* 최근 1년으로 볼 때: 더한 네 분기를 그대로 보여 준다 */

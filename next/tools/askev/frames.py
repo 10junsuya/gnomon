@@ -181,12 +181,12 @@ def f_bank(c):
     I=[e for e in c.k('is') if e.get('three')]; a=next((i for i,e in enumerate(I) if re.search('^영업이익|^영업손익',e['s'])),None)
     if a is None: return
     B=[('순이자(손익|이익)|^이자이익$','빌려준 돈이 는 몫과 금리 차이가 바뀐 몫은 각각 얼마입니까?','빌려준 돈이 준 것입니까, 금리 차이가 좁아진 것입니까?'),('순수수료','어떤 수수료가 늘었고 내년에도 남습니까?','어떤 수수료가 줄었습니까?'),('보험(서비스)? ?(손익|결과)|보험영업','보험금이 덜 나간 덕입니까, 새 계약의 이익이 는 덕입니까?','보험금이 더 나간 것입니까, 전에 쌓은 이익이 준 것입니까?'),('^순?투자(서비스)? ?(손익|결과|이익)','가진 채권과 주식의 값이 바뀐 몫은 얼마입니까?','가진 채권과 주식의 값이 바뀐 몫은 얼마입니까?'),('당기손익.*금융상품.*(손익|이익)|트레이딩','가진 채권과 주식의 값이 바뀐 몫은 얼마입니까?','가진 채권과 주식의 값이 바뀐 몫은 얼마입니까?'),('신용손실|대손','어떤 대출 때문이고 더 쌓아야 합니까?','어떤 대출 때문이고 더 쌓아야 합니까?')]
-    R=[(abs(e['v']-e['p']),e,b) for e in I[:a] for b in B if re.search(b[0],e['s']) and re.search('순|손익|결과|신용손실|대손',e['s']) and not re.search('반영|영업이익|일반관리|환입',e['s'])]
+    R=[(abs(e['v']-e['p']),e,b) for e in I[:a] for b in B if re.search(b[0],e['s']) and re.search('순|손익$|결과|신용손실|대손',e['s']) and not re.search('반영|영업이익|일반관리|환입',e['s'])]
     if not R: return
     d,e,b=max(R,key=lambda x:x[0]); D=c.op-c.y['op']
-    if d<max(30,abs(c.y['op'])*.04): return
+    if d<max(30,abs(c.y['op'])*.04,abs(D)*.35): return # 바뀐 몫의 3분의 1도 못 채우는 줄은 까닭 자리에 두지 않는다
     cost=bool(re.search('신용손실|대손',e['s'])); A=lambda v:abs(v) if cost else v; up=A(e['v'])>A(e['p'])
-    c.add('v:bank','floor','이익',CFO,2.6,moved('회사',c.op,c.y['op'],'3분기에 ')+f" 손익계산서에서 가장 크게 움직인 줄은 {ro(e['s'])}, {mv(A(e['v']),A(e['p']))} {'늘었' if up else '줄었'}습니다. {b[1] if up else b[2]}",[['영업이익',won(c.op),won(c.y['op'])],[e['s'],won(A(e['v'])),won(A(e['p']))]],[('시장이 좋거나 나빴던 덕분','시장이 바뀌면 함께 움직여요',[],[]),('고객이나 상품이 바뀐 것','다음 해에도 남아요',[],[])],[],[e,I[a]])
+    c.add('v:bank','floor','이익',CFO,2.6,moved('회사',c.op,c.y['op'],'3분기에 ')+f" 손익계산서에서 크게 움직인 줄 가운데 하나는 {ro(e['s'])}, {mv(A(e['v']),A(e['p']))} {'늘었' if up else '줄었'}습니다. {b[1] if up else b[2]}",[['영업이익',won(c.op),won(c.y['op'])],[e['s'],won(A(e['v'])),won(A(e['p']))]],[('시장이 좋거나 나빴던 덕분','시장이 바뀌면 함께 움직여요',[],[]),('고객이나 상품이 바뀐 것','다음 해에도 남아요',[],[])],[],[e,I[a]])
 def f_lta(c):
     B={}
     for x in c.k('d_order'):

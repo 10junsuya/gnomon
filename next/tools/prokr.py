@@ -13,6 +13,7 @@ for f in glob.glob('/tmp/bizkr/*.gz'):
     d = json.loads(gzip.open(f).read()); rcp[d['code']] = [d['no'], d['name']]
 co, cols, names, asof = {}, None, None, ''
 import proguard as guard
+src = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'prosrc.json')))   # 보고서 원문에서 읽은 설비투자와 잔액 (prosrc.py)
 two, mend = {}, {}   # two: DART 주요 계정에서 받은 다른 갈래(여섯 칸). mend: 고친 칸
 for f in glob.glob(f'{D}/q-*.json'):
     d = json.load(open(f))
@@ -28,7 +29,7 @@ for g in sorted(glob.glob(f'{D}/detail-*.json')):
         by = {x[0]: x for x in v['q'] if x[0] in Q}
         if not by: continue
         s = Q.index(min(by)); e = Q.index(max(by))
-        raw = {q: dict(zip(cols, r[1:18])) for q, r in by.items()}; mend[c] = guard.clean(raw, two.get(c), ind(i['k'] or ''), 'fix') if c not in USD else []   # 셈이 맞는 값으로 고치기. 까닭은 proguard.py
+        raw = {q: dict(zip(cols, r[1:18])) for q, r in by.items()}; mend[c] = guard.clean(raw, two.get(c), ind(i['k'] or ''), 'fix') + guard.source(raw, src.get(c, {}).get(v.get('fs') or i['f'], {})) if c not in USD else []   # 셈이 맞는 값으로 고치기. 까닭은 proguard.py
         by = {q: [q, *(raw[q][k] for k in cols), *r[18:]] for q, r in by.items()}
         rows = [[r1(x) for x in by[q][1:18]] + [by[q][18] if len(by[q]) > 18 else 0] if q in by else None for q in Q[s:e + 1]]
         co[c] = [i['n'], {'유가증권': '코스피'}.get(i['m'], i['m']), ind(i['k'] or ''), v.get('fs') or i['f'], i['fy'], rcp.get(c), s, rows]

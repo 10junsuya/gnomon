@@ -1,18 +1,18 @@
 // Pro 공시: 2026년 것(손으로 확인한 사실)과 다른 화면에 붙이는 조각. 6년 표는 ProEvh.jsx
 import DATA from './proev.json';
-import {evLive, EvhLeft, EvhTabs, EvhMid, EvhSide, evNow} from './ProEvh';
+import {evLive, evRows, won, useEvx, EvhLeft, EvhTabs, EvhMid, EvhSide, TxtSide, evNow} from './ProEvh';
 
-export const hasEv = t => !!DATA[t], evItems = t => DATA[t]?.items || [];
+export const hasEv = () => true, evItems = t => DATA[t]?.items || [];
 export const firstEv = {v: 'list', k: 'all', y: '2026', w: '', g: '', by: 'd', up: false, fk: 'all', id: null, noise: false};
 const D = d => `${+d.slice(4, 6)}월 ${+d.slice(6)}일`, NOW = '20261223';
 
-export const EvLeft = ({t, sel, setSel}) => <EvhLeft t={t} sel={sel} setSel={setSel} noise={DATA[t].noise.length} />;
+export function EvLeft({t, sel, setSel}) { return useEvx(t) ? <EvhLeft t={t} sel={sel} setSel={setSel} noise={DATA[t]?.noise.length} /> : null; }
 /* 목록 위의 세 칸: 2026년에 가장 큰 것. 누르면 그 건이나 그 갈래 */
 const Sum = ({c, sel, setSel, now}) => { const one = x => /^\d{14}$/.test(x[4]), KY = {mile: 'recv'}, on = x => (one(x) ? now?.no === x[4] : sel.k === (KY[x[4]] || x[4])); return <section className="evs">{c.sum.map(x => <button key={x[1]} type="button" aria-pressed={!!on(x)} onClick={() => setSel(s => (one(x) ? {...s, k: 'all', y: '2026', w: '', id: x[4]} : {...s, k: s.k === (KY[x[4]] || x[4]) ? 'all' : KY[x[4]] || x[4], y: '2026', w: '', id: null}))}><span>{x[1]}</span><b>{x[2]}<small>원</small></b><small>{x[3]}</small></button>)}</section>; };
 export function EvMid({t, sel, setSel}) {
-  const c = DATA[t];
-  return <div className="evm"><EvhTabs t={t} sel={sel} setSel={setSel} />{sel.noise ? <><p className="lead">설명회 안내, 주주총회, 매달 나오는 지분 신고예요. {c.noise.length}건.</p><ol className="evl">{c.noise.map(([d, ti, no]) => <li key={no} className="nz"><a href={`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${no}`} target="_blank" rel="noopener noreferrer"><time>{D(d)}</time><span>{ti}</span></a></li>)}</ol></>
-    : <>{sel.v === 'list' && sel.y === '2026' && !sel.w && <Sum c={c} sel={sel} setSel={setSel} now={evNow(t, sel)} />}<EvhMid t={t} sel={sel} setSel={setSel} /></>}</div>;
+  const c = DATA[t], on = useEvx(t); if (!on) return <p className="tnone">불러오는 중이에요.</p>; if (on < 0) return <p className="tnone">이 회사는 2021년부터 낸 주요 공시가 없어요.</p>;
+  return <div className="evm"><EvhTabs t={t} sel={sel} setSel={setSel} />{sel.noise && c ? <><p className="lead">설명회 안내, 주주총회, 매달 나오는 지분 신고예요. {c.noise.length}건.</p><ol className="evl">{c.noise.map(([d, ti, no]) => <li key={no} className="nz"><a href={`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${no}`} target="_blank" rel="noopener noreferrer"><time>{D(d)}</time><span>{ti}</span></a></li>)}</ol></>
+    : <>{sel.v === 'list' && sel.y === '2026' && !sel.w && c && <Sum c={c} sel={sel} setSel={setSel} now={evNow(t, sel)} />}<EvhMid t={t} sel={sel} setSel={setSel} /></>}</div>;
 }
 
 /* 공시를 그 공시가 바꾸는 자리에 붙인다: 숫자 항목마다 이어지는 갈래 */
@@ -57,12 +57,13 @@ export function EvHidden({t, openCon}) {
 const NUMS = i => (con(i) ? ['rev', '매출'] : inv(i) || i.k === 'ma' ? ['capex', 'CAPEX'] : paid(i) ? ['eq', '자본총계'] : i.k === 'fund' && i.amt ? ['liab', '부채총계'] : null);
 /* 오른쪽 칸: 6년 기록의 그 건에, 2026년 것은 손으로 확인한 사실을 더한다 */
 export function EvSide({t, sel, goProd, goNum}) {
-  const h = evNow(t, sel), i = h && evItems(t).find(x => x.no === h.no), th = i?.thread?.filter(x => x[3] || !x[2]) || [];
+  const on = useEvx(t); if (sel.v === 'txt') return <TxtSide t={t} />; if (!on) return null; const h = evNow(t, sel), i = h && evItems(t).find(x => x.no === h.no), th = i?.thread?.filter(x => x[3] || !x[2]) || [];
   return <EvhSide i={h} more={i && <>{th.length > 0 && <ul className="evn">{th.filter(x => x[3]).map(([d, a, , n]) => <li key={d + a}><b>{D(d)}, {a}</b><p>{n}</p></li>)}</ul>}{i.late && !i.thread && <p className="tno">예정일이 지났어요. 끝났다는 공시는 따로 찾지 못했어요.</p>}{i.facts?.length > 0 && <dl className="psp">{i.facts.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>}</>}
     go={i && <>{i.go && t === '009150' && <p><button type="button" className="open" onClick={() => goProd(...i.go)}>이 제품 보기</button></p>}{NUMS(i) && <p><button type="button" className="open" onClick={() => goNum(NUMS(i)[0], qOf(i.d))}>{NUMS(i)[1]} 숫자와 같이 보기</button></p>}</>} />;
 }
 
 /* 다른 화면의 오른쪽 칸: 알림을 뺀 짧은 목록. 누르면 공시 탭의 그 건으로 */
 export function EvShort({t, open}) {
+  const on = useEvx(t); if (!DATA[t]) { const a = on > 0 ? evRows(t, {k: 'all', y: 'all', w: '', by: 'd'}).filter(i => i.ty !== 'perf').slice(0, 14) : []; return a.length ? <ol className="tev">{a.map(i => <li key={i.no}><time>{i.d.slice(2, 4)}.{i.d.slice(4, 6)}.{i.d.slice(6)}</time><button type="button" onClick={() => open(i.no)}>{i.t}{i.amt > 0 && <small>{won(i.amt)} 원</small>}</button></li>)}</ol> : <p className="tnone">{on ? '2021년부터 낸 주요 공시가 없어요.' : '불러오는 중이에요.'}</p>; }
   return <ol className="tev">{evItems(t).map(i => <li key={i.no}><time>{i.d.slice(4, 6)}.{i.d.slice(6)}</time><button type="button" onClick={() => open(i.no)}>{i.t}{i.won && <small>{i.won} 원</small>}</button></li>)}</ol>;
 }

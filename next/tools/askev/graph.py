@@ -144,9 +144,9 @@ def graph(c,LQ='2026Q3'):
                     pa=clean(r['par']); sd='비용' if re.search('비용|원가|손실',pa) else '수익' if re.search('수익|이익',pa) else ''
                     d.setdefault((clean(r['lab']),sd),r)
             for (n,sd),a in cur.items():
-                if (n,sd) in pre and not GEN.search(n) and (n,sd) not in seen:
+                if (n,sd) in pre and not GEN.search(n) and (n,sd,a['v'][0],pre[(n,sd)]['v'][0]) not in seen: # 금융손익과 기타손익에 같은 이름(외화환산이익)이 따로 있다. 값까지 같을 때만 같은 줄
                     if re.search('^금융부채|^리스부채$|차입금 이자|^현금및현금성|^기타금융|상각후원가 측정|^대여금',n): continue
-                    seen.add((n,sd)); add(k,n,a['v'][0],pre[(n,sd)]['v'][0],'억',a['ln'],a['raw'],par=clean(a['par']),t=t,sd=sd,was=(pre[(n,sd)]['ln'],pre[(n,sd)]['raw']))
+                    seen.add((n,sd,a['v'][0],pre[(n,sd)]['v'][0])); add(k,n,a['v'][0],pre[(n,sd)]['v'][0],'억',a['ln'],a['raw'],par=clean(a['par']),t=t,sd=sd,was=(pre[(n,sd)]['ln'],pre[(n,sd)]['raw']))
     segs(L,add)
     for i,t,ls in sec(L,'주요 제품|주요 서비스|제품 및 서비스',False)[:1]:
         C=[]
@@ -202,6 +202,7 @@ def graph(c,LQ='2026Q3'):
             if re.match('기준일자|취득일$|합병기일|취득일자|취득일 ',z[0]) and len(z)>1 and re.match(r'20\d\d',z[1]): date=date or z[1]
             v=[num(x) for x in z]; w=[x for x in v if x is not None]
             if not w: continue
+            if len(w)>2 and abs(w[-1]-sum(w[:-1]))<=1: w=w[-1:] # 마지막 칸이 합계인 표
             sm=sum(w)*u; key=z[0]+' '+(z[1] if len(z)>1 and v[1] is None else '')
             for a,r in(('inv','재고자산'),('ar','매출채권'),('pay','이전대가'),('gw','영업권')):
                 if re.search(r,key) and a not in D and sm: D[a]=(sm,ln,l.strip()[:200])

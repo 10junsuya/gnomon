@@ -2,13 +2,14 @@
 import {rateOf, won, pc} from './ProFact';
 import {cutn, con, bat, back, evOf} from './proask';
 import {vsNear} from './ProVs';
+import {scriptAid} from './projb';
 const W = v => `${v < 0 ? '−' : ''}${won(Math.abs(v))} 원`, P1 = v => `${v < 0 ? '−' : ''}${Math.abs(v).toFixed(1)}%`, pp = v => `${Math.abs(v).toFixed(1)}%p`, ym = d => `${d.slice(0, 4)}년 ${+d.slice(4, 6)}월`, wa = s => s + (bat(s) ? '과' : '와');
 const grow = (a, b) => { const g = (a / b - 1) * 100; return Math.abs(g) < .5 ? '거의 같습니다' : g > 300 ? `×${(a / b).toFixed(1)}` : `${Math.abs(g).toFixed(1)}% ${g > 0 ? '늘었습니다' : '줄었습니다'}`; };
 const than = (a, b, s) => { const t = grow(a, b); if (t[0] === '×') return `${s}의 ${t.slice(1)}배입니다.`; return t === '거의 같습니다' ? `${s}와 거의 같습니다.` : `${s}보다 ${t}.`; };
 /* 이익: 흑자와 적자가 바뀐 것까지 */
 const prof = (n, a, b) => (b == null ? [`${a < 0 ? n.replace('이익', '손실') : n}은 ${W(Math.abs(a))}입니다.`] : a >= 0 && b > 0 ? [`${n}은 ${W(a)}입니다.`, than(a, b, '1년 전')] : a < 0 && b < 0 ? [`${n.replace('이익', '손실')}은 ${W(-a)}입니다.`, `1년 전 손실 ${W(-b)}보다 ${-a < -b ? '줄었습니다' : '늘었습니다'}.`] : a >= 0 ? [`${n}은 ${W(a)}입니다.`, `1년 전에는 ${W(-b)} 적자였고, 이번에 흑자로 돌아섰습니다.`] : [`${n.replace('이익', '손실')}은 ${W(-a)}입니다.`, `1년 전에는 ${W(b)} 흑자였습니다.`]);
 
-export function script({P, t, D, f, LQ = '2026Q3'}) {
+export function script({P, t, D, f, LQ = '2026Q3', J = null}) {
   const A = evOf(t, LQ), R = (A?.r || []).filter(r => r[1] > 0).slice(0, 3), PQ = back(LQ, 1), YQ = back(LQ, 4), nz = r => r && Object.fromEntries(Object.entries(r).map(([k, v]) => [k, typeof v === 'number' && Math.abs(v) < .05 ? null : v])), c = P.co[t], q = nz(D[LQ]), y = nz(D[YQ]) || {}, p = nz(D[PQ]) || {}, bank = /은행|증권|보험|금융/.test(vsNear(P, t, 1).n), nm = c[0], yy = LQ.slice(0, 4), qq = +LQ.slice(5), when = c[4] === '12' ? `${yy}년 ${qq}분기` : `${yy}년 ${qq * 3 - 2}월부터 ${qq * 3}월까지의`; if (!q || (q.rev == null && q.op == null && q.ni == null)) return [];
   const CEO = '대표', CFO = '재무 책임자', BIZ = '사업 책임자', IR = 'IR 담당자', out = [], add = o => out.push({ask: [], n: [], s: [], ...o}), row = (l, k, F) => q[k] != null && [l, F(q[k]), p[k] != null ? F(p[k]) : '', y[k] != null ? F(y[k]) : '', k], rows = (...a) => a.filter(Boolean);
   add({id: 'open', who: IR, h: '여는 말', s: [`안녕하십니까. ${nm} ${when} 실적 발표를 시작하겠습니다.`, '오늘 말씀드리는 숫자에는 회계법인의 검토가 끝나지 않은 것이 있을 수 있습니다.', '앞으로에 대한 말씀은 지금 판단이며 실제 결과와 다를 수 있습니다.']});
@@ -38,7 +39,7 @@ export function script({P, t, D, f, LQ = '2026Q3'}) {
   add({id: 'biz', who: BIZ, h: '사업별 설명', blank: /바이오|의약품/.test(c[2]) ? '임상과 허가 진행, 기술료가 들어올 조건' : /게임/.test(c[2]) ? '게임별 매출과 다음 게임이 나오는 때' : bank ? '이자이익과 수수료, 쌓아 둔 돈' : '사업마다 매출과 이익이 움직인 까닭', ask: ['share', 'cust', 'v:seg', 'v:segb', 'v:cust', 'v:fs0', 'v:fs1', 'v:fs2'], s: A?.s || []});
   add({id: 'next', who: CEO, h: '앞으로', blank: '다음 분기와 올해 전체를 보는 눈. 숫자를 말하면 공시 대상인지 먼저 확인'});
   add({id: 'close', who: IR, h: '맺는 말', s: ['이상으로 발표를 마치겠습니다.', '이제 질문을 받겠습니다.']});
-  return out;
+  return scriptAid(J, out);
 }
 export const scriptText = (L, m) => L.map(x => `[${x.who}] ${x.h}\n${[m['p:' + x.id] ?? x.s.join(' '), m['b:' + x.id] || (x.blank ? `(쓸 것: ${x.blank})` : '')].filter(Boolean).join('\n')}`).join('\n\n');
 export const talk = (L, m) => L.reduce((n, x) => n + (m['p:' + x.id] ?? x.s.join(' ')).length + (m['b:' + x.id] || '').length, 0);
