@@ -181,4 +181,5 @@ if 'chk' in H:
 D['how']=H
 D['th']=json.load(open('tools/indthing-semi.json'))   # 쓰이는 것: 그게 뭔지, 만드는 회사
 bad=[(x[0],t) for _,L in D['th']['g'] for x in L for t in x[4] if t not in use];assert not bad,bad
+D['util']=json.load(open('tools/indrate-semi.json'));D['util']['no']=[t for t in use if t in D['util']['seen'] and t not in {x[0] for x in D['util']['L']}];D['util']['later']=[t for t in use if t not in D['util']['seen']];D['util'].pop('seen')   # 가동률: 같은 공장의 지난해와 올해 (tools/indrate.py)
 import os;os.makedirs('public/ind',exist_ok=True);open('public/ind/semi.js','w').write('(window.PROIND=window.PROIND||{}).semi='+json.dumps(D,ensure_ascii=False,separators=(',',':'))+';')
