@@ -139,7 +139,7 @@ def say(sec, H, K, me):
             m = re.search(r'(?:주요 ?(?:[가-힣]{2,4} ?){0,2}|당사의|회사의|국내|해외) ?' + H.pattern + r'(?:로는|로서는|는|은|로|:|이며)?\s*[:：]?\s*(.{4,200}?)(?:등(?:이|으로|에|을|의|과|입|임|\s|$)|이 ?있|입니다|이며|이고|이다|$)', s)
             if m and not re.search(r'특수(?:한)? ?관계|독과점|경쟁', s[:m.end() + 30]):
                 Q = [re.sub(r'^(?:와|과|및|또는|이 중|[A-Z]+(?:은|는)) ?(?=\(주\)|㈜)', '', clean(q)) for p in pieces(m[1]) for q in re.split(r'(?<=[가-힣A-Za-z)]) ?(?:와|과|및) (?:연결 ?)?(?:종속 ?회사 ?)?(?=[가-힣A-Z(㈜])', p)]
-                Q = [re.sub(r'(?<=[가-힣]{2})(?:로|이)$', '', q) for q in Q]
+                Q = [re.sub(r'\s*\(?\d{1,3}(?:\.\d+)?\s*%\)?.*$|(?<=[가-힣]{2})(?:이며|이고|입니다)$|(?<=[가-힣]{2})(?<!디스플레)(?:로|이)$', '', q) for q in Q]
                 for q in Q: put(q, s)
                 if any(norm(q) in N for q in Q):   # 아는 회사와 나란히 적힌 이름
                     for q in Q:
@@ -158,7 +158,7 @@ def say(sec, H, K, me):
     return list(N.values())[:12], no
 from probuy import NOSUP, SUPNO, ORG
 MASK = re.compile(r'(?:(?:국내|해외|외주 ?가공처|매입 ?처|거래처|구매처|공급처|업체) ?)?[A-Z가-하]\d? ?(?:사|社|업체|기업)|(?:매입 ?처|거래처|업체) ?[A-Z\d]|.*[*○●]+.*|[가-힣]O+|[A-Z]제약')
-NOTN = re.compile(r'%|^본?국내$|^[A-Z]\d$|류$|^(?:원단|필름|LNG|LPG|암모니아|카타르|Fe-Si|원유|전력|연료|경유|항공유|도시가스|목장|낙농가|OPC|철스크랩)$|연료$|[a-zA-Z]기$|종속 ?회사|자회사|특수 ?관계')
+NOTN = re.compile(r'%|^낙농가|^본?국내$|^[A-Z]\d$|류$|^(?:원단|필름|LNG|LPG|암모니아|카타르|Fe-Si|원유|전력|연료|경유|항공유|도시가스|목장|낙농가|OPC|철스크랩)$|연료$|[a-zA-Z]기$|종속 ?회사|자회사|특수 ?관계')
 def cols(sec, K, me):
     """머리에 '매입처' 칸이 있는 표에서 그 칸만. → (이름들, 이름을 A사, B사로 가려 적은 줄)"""
     L = prochk.join(sec); N = collections.OrderedDict(); mask = None; i = 0; hd = re.compile(r'^(?:주요 ?)?' + HU.pattern + r'(?: ?명)?(?:\([^)]*\))?$|^(?:업체|거래처) ?명$')
@@ -175,6 +175,7 @@ def cols(sec, K, me):
             if len(T_) > 1 and all(x in ('-', '－', '−', '--') for x in T_) and any(re.search(r'20\d\d|제 ?\d+ ?기|매입 ?금?액', x) for x in H[a + 1:]): j += 1; continue   # 해마다의 금액이 모두 '-': 산 것이 없는 곳
             for x in C if ok else []:
                 if not x or num(x) is not None or re.search(r'습니다|\d{3}', x) or SUPNO.search(x): continue
+                x = re.sub(r'\(\*+\d*\)(?=\s*\S)', ', ', x)
                 P = [clean(y) for p in pieces(x) for y in re.split(r'(?<=[가-힣)]) ?(?:및|와|과) (?=[가-힣A-Z(㈜])', p)]
                 if any(MASK.fullmatch(y) for y in P): mask = mask or n_(L[j])[:260]; continue
                 for y in P:

@@ -3,7 +3,8 @@
 import sys
 from kr import *
 H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(1,H+'/..')
-import promake
+import promake, segtab
+MISS=[]   # 부문 표인데 이름과 칸의 짝을 확인하지 못해 읽지 않은 줄 (시험용)
 _s=open(H+'/../../public/prokr.js',encoding='utf8').read(); PK=json.loads(_s[_s.index('{'):_s.rindex('}')+1]); COL=PK['cols']; Q=PK['Q']
 DEAL=json.load(gzip.open(H+'/../deal.json.gz')); NOW='20261224'
 def fin(c,q):
@@ -33,44 +34,64 @@ def per(ls,i):
         if k: A.setdefault(k,[]).append((i+1+j+1,l))
     return A
 RV=re.compile(r'^(총부문수익|외부매출액|순매출액|매출액|영업수익|수익|매출|총 ?매출액|부문수익|총 부문수익|수익\(매출액\)|외부고객으로부터의 (수익|매출액))$'); OP=re.compile(r'^(보고부문)?(계속영업|부문)?(영업)?(이익|손익)(\(손실\))?$')
-def segs(L,add):
+def whole(c,q='2026Q3'):
+    """회사 전체 매출 {c: 올해, p: 작년: [석 달, 1~9월]}. 합계 칸이 없는 부문 표는 이것과 맞을 때만 읽는다"""
+    o={}
+    for k,d in (('c',0),('p',4)):
+        v=[fin(c,back(q,d+i)).get('rev') for i in range(3)]; o[k]=[v[0]]+([sum(v)] if None not in v else [])
+        if d: o[k].append(ago(c,q).get('rev'))
+    m=((PK.get('fy') or {}).get(c) or {}).get('m'); o['t']=None if not m else '지난해 10월~올해 9월' if m==9 else f'{m%12+1}월~9월' if m<9 else f'지난해 {m%12+1}월~올해 9월'   # 12월 결산이 아닌 회사의 누적 기간
+    return o
+def segs(L,add,T=None):
     for i,t,ls in sec(L,'영업부문|부문 ?정보|부문별|^\\d+\\. 부문'):
-        A=per(ls,i); R={}; OFF=set(); z0=False
+        A=per(ls,i); R={}; HIT={}; good=None; OFF=set(); z0=False
         for q,l in enumerate(ls):
             if '|' not in l and len(l)<60 and not PER.match(l.strip()): z0=bool(re.search('지역|고객|제품과 용역|제품 및 용역|외부 ?고객',l))
             if z0: OFF.add(i+1+q+1)
         for k,b in A.items():
-            three=False;u=1e-8;H=[];off=False
+            three=False;u=1e-8;H=[];off=False;bad=None;only=False
             for ln,l in b:
                 u=unit(l) or u; c=[z.strip() for z in l.split('|')]
-                if PER.match(l.strip()): three=False; H=[] # 표가 바뀌면 앞 표의 머리를 쓰지 않는다
+                if PER.match(l.strip()): three=only=False; H=[] # 표가 바뀌면 앞 표의 머리를 쓰지 않는다
                 if len(c)==1 and not unit(l): H=[]
                 if len(c)==1: off=bool(re.search('지역|고객|제품과 용역|제품 및 용역|외부 ?고객',l)) if len(l)<60 else off
-                if off or ln in OFF: continue
+                if c[0]=='' and len(c)==2 and re.search('영업부문|조정사항|내부 ?매출',c[1]) and not any('영업부문' in z for h in H for z in h): only='영업부문' not in c[1]
+                if off or ln in OFF or only: continue   # 조정만 따로 적은 표는 부문 값이 아니다
                 if '3개월' in l: three=True; continue
                 nums=[num(z) for z in c[1:]]
                 if c[0]=='' and len(c)>2:
                     h=[clean(z) for z in c[1:]]; b=next((q for q,z in enumerate(h) if z),0); H.append(h[b:] if b else h) # 이름 칸이 두 칸이면 머리의 앞 빈칸도 이름 칸이다
                 lab=clean(c[0]); typ='rev' if RV.match(lab) else 'op' if OP.match(lab) else 'nii' if re.match('순이자(손익|이익)',lab) else 'fee' if re.match('순수수료',lab) else 'prov' if re.match('신용손실충당금전입|대손',lab) else 'etc' if re.match('기타영업손익',lab) else None
                 if not typ or sum(x is not None for x in nums)<2: continue
-                n=len(nums); best=None
-                if H and any(re.fullmatch('영업부문|보고부문|부문',z) for z in H[-1]) and not any(len(set(h)&set(H[-1]))<len(set(h)) and sum(bool(re.search('[가-힣A-Za-z]',z) and not GEN.search(z)) for z in h)>=4 for h in H[:-1]): continue # 부문을 모두 더한 표
-                for h in reversed(H):
-                    good=[z for z in h if re.search('[가-힣A-Za-z]',z) and not GEN.search(z) and z not in('부문','영업부문','보고부문')]
-                    if len(good)>=2: best=h;break
-                if best is None: continue
-                st=2 if three and n>=2*len(best) else 1
-                w=[x or 0 for x in nums[::st]]; m=next((m for m in range(2,len(w)) if abs(sum(w[:m])-w[m])<=max(2,abs(w[m])*.0005)),None)
-                uq=next((a for a,z in enumerate(best) if z in best[:a]),len(best))
-                if m is None:
-                    if len(w)!=len(best): continue
-                    m=len(best)
-                for a,name in enumerate(best[:min(uq,m)]):
-                    if GEN.search(name) or len(name)<2 or (re.fullmatch('제조|제품|상품|제품 ?제조|용역',name) and typ=='op') or re.search('거래처|고객|회사$|^[A-Z]사|본부$|본사|^외국$',name): continue
-                    v=nums[a*st]
-                    if v is not None: R.setdefault((typ,name),{}).setdefault(k,(v*u,ln,l.strip()[:240],'3분기' if st==2 else '1~9월'))
+                w,l2=segtab.cells(H,c,num); st=1
+                if l2!=c[0]: # 이름 칸이 둘이면 뒤의 것이 이 줄의 이름 ('수익 | 부문간 수익')
+                    l2=clean(l2); typ='rev' if RV.match(l2) else 'op' if OP.match(l2) else None
+                    if not typ: continue
+                if three and len(w)%2==0: st=2; w=w[::2]
+                r=segtab.read(H,w)
+                if not r: MISS.append((ln,typ,lab)); continue   # 이름과 칸의 짝을 확인하지 못한 표는 읽지 않는다
+                S,adj,tot,s_=r
+                hit=typ!='rev' or any(x and abs((s_*u+adj*u if tot is None else tot*u)/x-1)<=.01 for x in (T or {}).get(k,[]))
+                if typ=='rev':
+                    if tot and tot-s_>abs(tot)*.3 and not any(re.match('기타',z) for h in H for z in h): bad=list(H)   # 이름을 붙이지 못한 칸이 합계의 30%를 넘게 더 있으면 부문을 다 읽은 것이 아니다
+                    elif tot and bad==H: bad=None
+                if bad is not None and bad==H: MISS.append((ln,typ,lab)); continue
+                if typ=='rev' and hit: good=list(H)   # 올해 표가 맞으면 머리글이 같은 1년 전 표도 읽는다
+                if tot is None:   # 합계 칸이 없다: 매출 줄이 회사 전체 매출과 맞아야 그 표를 읽는다
+                    if good!=H: MISS.append((ln,typ,lab)); continue
+                lab=clean(segtab.cells(H,c,num)[1])
+                if typ=='rev':   # 한 표에 총매출과 외부매출 줄이 다 있으면 회사 전체 매출과 맞는 줄을 쓴다
+                    old=[y for y in R if y[0]=='rev' and k in R[y]]
+                    if old and hit and not HIT.get(k):
+                        for y in old: del R[y][k]
+                    elif old: continue   # 부문 매출은 한 줄에서만. 이름이 조금 다른 다른 표가 섞이면 같은 부문이 두 번 들어간다 (현대모비스 '사업부문'과 '사업부')
+                    HIT[k]=HIT.get(k) or hit
+                elif any(y[0]==typ and k in R[y] for y in R): continue
+                for name,v,ix in S:
+                    if GEN.search(name) or len(name)<2 and name!='열' or (re.fullmatch('제조|제품|상품|제품 ?제조|용역',name) and typ=='op') or re.search('거래처|고객|회사$|^[A-Z]사|본부$|본사|^외국$|^중단영업',name): continue
+                    if v is not None: R.setdefault((typ,name),{}).setdefault(k,(v*u,ln,l.strip()[:240],'3분기' if st==2 else (T or {}).get('t') or '1~9월',s_*u,adj*u,None if tot is None else tot*u))
         for (typ,name),z in R.items():
-            if 'c' in z and 'p' in z and z['c'][0]!=0 and max(abs(z['c'][0]),abs(z['p'][0]))>1: add('seg_'+typ,name,z['c'][0],z['p'][0],'억',z['c'][1],z['c'][2],per=z['c'][3],was=(z['p'][1],z['p'][2]))
+            if 'c' in z and 'p' in z and z['c'][0]!=0 and max(abs(z['c'][0]),abs(z['p'][0]))>1: add('seg_'+typ,name,z['c'][0],z['p'][0],'억',z['c'][1],z['c'][2],per=z['c'][3],was=(z['p'][1],z['p'][2]),chk=z['c'][4:7])
         if R: return
 def load2(c):
     L=read(c).split('\n'); st=[i for i,l in enumerate(L) if l.startswith('=== ')]
@@ -153,7 +174,7 @@ def graph(c,LQ='2026Q3'):
                 if (n,sd) in pre and not GEN.search(n) and (n,sd,a['v'][0],pre[(n,sd)]['v'][0]) not in seen: # 금융손익과 기타손익에 같은 이름(외화환산이익)이 따로 있다. 값까지 같을 때만 같은 줄
                     if re.search('^금융부채|^리스부채$|차입금 이자|^현금및현금성|^기타금융|상각후원가 측정|^대여금',n): continue
                     seen.add((n,sd,a['v'][0],pre[(n,sd)]['v'][0])); add(k,n,a['v'][0],pre[(n,sd)]['v'][0],'억',a['ln'],a['raw'],par=clean(a['par']),t=t,sd=sd,was=(pre[(n,sd)]['ln'],pre[(n,sd)]['raw']))
-    segs(L,add)
+    segs(L,add,whole(c,LQ))
     for i,t,ls in sec(L,'주요 제품|주요 서비스|제품 및 서비스',False)[:1]:
         C=[]
         for j,l in enumerate(ls):

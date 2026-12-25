@@ -24,6 +24,14 @@ def leaves(H, n):
         if not g: return low if len(low) >= len(h) else h
         if len(low) % len(g): 
             if len(g) > 1: g = g[:1]   # 뒤쪽 무리는 아래가 없는 것
+        ad = re.compile('제거|조정|상계|내부거래'); q = len(low)
+        if len(g) == 2 and '조정' in h[g[1]] and any(ad.search(z) for z in low) and not ad.search(low[0]):   # [보고부문 | 중요한 조정사항] 아래 [벌크 | 컨테이너 | … | 부문간 제거한 금액]: 조정 이름만 조정 쪽 (팬오션)
+            q = next(j for j, z in enumerate(low) if ad.search(z))
+            if all(ad.search(z) for z in low[q:]):
+                out = []
+                for j, c in enumerate(h): out += low[:q] if j == g[0] else low[q:] if j == g[1] else [c]
+                return out
+        if len(g) > 1 and g[-1] - g[0] >= len(g) and len(low) > len(g) and low != low[:len(low) // len(g)] * len(g): return ['칸?'] * 99   # 아래 줄이 되풀이가 아니면 무리 사이에 낀 칸이 어디인지 몰라 이름을 붙이지 않는다
         k = len(low) // len(g); out = []; a = 0
         for j, c in enumerate(h):
             if j in g: out += low[a:a + k]; a += k

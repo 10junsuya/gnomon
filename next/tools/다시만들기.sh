@@ -53,7 +53,7 @@ if step 6 "상황 장부"; then
   cp -r "$PUB/jb" "$W/jb"; JBOUT=$W/jb python3 -B tools/projb/make.py; python3 -B tools/projb/test.py; swap jb; idx "$PUB/jb" src/jbidx.js JBED "tools/projb/make.py 가 만든다. 상황 장부가 있는 회사"
 fi
 if step 7 "질문의 증거"; then
-  mkdir "$W/ask"; ASKOUT=$W/ask python3 -B tools/askev/build.py | tail -1; ASKOUT=$W/ask python3 -B tools/askev/test.py; swap ask; idx "$PUB/ask" src/askidx.js ASKED "tools/askev/build.py 가 만든다. 분기보고서까지 읽은 회사"
+  mkdir "$W/ask"; ASKOUT=$W/ask python3 -B tools/askev/build.py | tail -1; ASKOUT=$W/ask python3 -B tools/askev/test.py; ASKOUT=$W/ask python3 -B tools/askev/test_seg.py; swap ask; idx "$PUB/ask" src/askidx.js ASKED "tools/askev/build.py 가 만든다. 분기보고서까지 읽은 회사"
 fi
 if step 8 "시험"; then node tools/projb/read_t.mjs | tail -2; for t in test_prior test_delta; do node tools/$t.mjs | tail -2; done; fi
 echo "다 됐어요 ($(date +%H:%M:%S)). 화면은 따로 묶어요: flock /tmp/ai30/build.lock bash /tmp/pb.sh"

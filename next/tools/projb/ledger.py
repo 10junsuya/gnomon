@@ -308,8 +308,8 @@ class B:
                 for z in (k for k in s.op.kids): pass
             for nd, lab in ((rev, 'rev'), (op, 'op')):
                 if not nd: continue
-                C_ = [a for a in nd.ax if a.how == '칸'] + [a for k in nd.ax for z in k.kids for a in z.ax if a.how == '칸'] + [a for a in nd.ax if a.how == '줄' and len(a.kids) > 1]
-                C_ = [a for a in C_ if not re.search('이전하는 재화|기간에 걸쳐|고객과의 계약|기타 원천', ' '.join(z.name for z in a.kids)) and not any(re.search(r'^(?:영업비용|영업수익|수익|비용|비이자수익|총매출액|영업손익)$|외부고객|\(비용\)|비용$|관련손익', clean(z.name)) for z in a.kids)]; C1 = [a for a in C_ if not all(re.search('제품|상품|용역', z.name) and '부문' not in z.name for z in a.kids if abs(z.d(0 if a.per == '3' else 2) or 0) > 1)]; C_ = C1 or C_; C_.sort(key=lambda a: (a.per != '3', a.how != '칸'))
+                C_ = [a for a in nd.ax if a.how == '칸'] + [a for k in nd.ax for z in k.kids if lab == 'rev' or re.match('(?:계속)?영업(?:이익|손익|손실)', clean(z.name).replace(' ', '')) for a in z.ax if a.how == '칸'] + [a for a in nd.ax if a.how == '줄' and len(a.kids) > 1]
+                C_ = [a for a in C_ if not re.search('이전하는 재화|기간에 걸쳐|고객과의 계약|기타 원천', ' '.join(z.name for z in a.kids)) and not any(re.search(r'^(?:영업비용|영업수익|수익|비용|매출액|매출원가|비이자수익|총매출액|영업손익)$|외부고객|\(비용\)|비용$|관련손익', clean(z.name)) for z in a.kids)]; C1 = [a for a in C_ if not all(re.search('제품|상품|용역', z.name) and '부문' not in z.name for z in a.kids if abs(z.d(0 if a.per == '3' else 2) or 0) > 1)]; C_ = C1 or C_; C_.sort(key=lambda a: (a.per != '3', a.how != '칸'))
                 if not C_: 
                     if lab == 'rev' and not s.fin: s.add('unk', of='rev', t='seg', say='매출을 부문이나 지역으로 나눠 1년 전과 견줄 수 있는 표를 찾지 못했어요.', src=[s.src(nd.src[1])])
                     continue

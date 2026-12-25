@@ -22,6 +22,7 @@ def clean(s):
     return re.sub(r'\s*(?:등(?: ?다수)?(?: ?(?:의|을|이|에|으로))?|외(?: ?다수)?(?: ?\d+ ?(?:개|곳|사|개사|개처))?|외 ?\d+.*|향|向)$', '', s).strip()
 LAW = re.compile(r'\((?:주|유|재|사|합)\)|㈜|㈔|주식회사|유한회사|유한책임회사|(?:co\.?,? ?\.?)?(?:ltd|inc|corp|llc|gmbh|limited|corporation|company|plc|s\.?a\.?|n\.?v\.?|b\.?v\.?)\b\.?', re.I)
 def norm(n):   # 같은 회사인지 견줄 때 쓰는 꼴
+    n = re.sub(r'^\W*L ?& ?F\b', '엘앤에프', n)   # LF(패션)가 아니라 엘앤에프
     n = re.sub(r'\((?:[^)]*)\)', lambda m: '' if not LAW.fullmatch(m[0]) else ' ', n); n = LAW.sub(' ', n); n = re.sub(r'[\s.,&\'"_\-]', '', n).lower()
     for a, b in (('엘지', 'lg'), ('에스케이', 'sk'), ('케이티', 'kt'), ('씨제이', 'cj'), ('지에스', 'gs'), ('에이치디', 'hd'), ('포스코이앤씨', '포스코건설'), ('기아자동차', '기아'), ('현대차', '현대자동차')): n = re.sub('^' + a, b, n)
     return n
@@ -57,7 +58,7 @@ def good(n):
     if not (2 <= len(n) <= 45) or TOT.search(n) or NOT.search(n): return 0
     if ANON.search(n): return -1
     if re.search(r'^(?:Technology|Co|Ltd|Inc|Corp|Company|Limited|International)\b|원청|^경우|^전량|^통해|[가-힣](?:은|는|에게|에서)$|^각 |장비$|etcher', n, re.I): return 0
-    if n.count('(') != n.count(')') or n.count(',') > 1 or re.search(r'[가-힣](?:\(주\)|㈜)[가-힣(㈜]|(?:\bINC|LTD|LLC)[A-Z]{3}|[\'"“”‘’;:]|수요처|구역|[가-힣]{2,}(?:은|는|의|인|과|와) |^[^\w(㈜㈔]|채널$|순\)|\(주\) [가-힣]{5,}$|(?:도이체|LG에너지솔루션).{4,}', n.replace("KOHL'S", '').replace("LOWE'S", '').replace("L'O", '').replace("De'L", '')) or len(re.findall(r'\(주\)|㈜|주식회사', n)) > 1: return 0
+    if n.count('(') != n.count(')') or n.count(',') > 1 or re.search(r'[가-힣](?:\(주\)|㈜)[가-힣A-Z(㈜]|(?:\bINC|LTD|LLC)[A-Z]{3}|[\'"“”‘’;:]|수요처|구역|[가-힣]{2,}(?:은|는|의|인|과|와) |^[^\w(㈜㈔]|채널$|순\)|\(주\) [가-힣]{5,}$|(?:도이체|LG에너지솔루션).{4,}', n.replace("KOHL'S", '').replace("LOWE'S", '').replace("L'O", '').replace("De'L", '')) or len(re.findall(r'\(주\)|㈜|주식회사', n)) > 1: return 0
     if re.search(r'(?:공사|공단|청)(?=(?:한국|서울|조달|국가)[가-힣]{2,})|^(?:현금|어음|전자결제|직매|일반 ?소비자)', n): return 0
     if re.search(r'습니다|있으며|하는|되는|위한|대한|통해|으로 |에서|로서|따라|및 ', n) or n.count(' ') > 6: return 0
     return 1

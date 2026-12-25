@@ -233,16 +233,19 @@ def rate(L, e, name, v):
     T = sq(' '.join(L[max(0, e[7] - 30):e[7]])); w = [x for x in re.split(r'[\s,]+', name) if len(x) > 1 and x not in ('공장', '등')]
     return '' if not w or sum(sq(x) in T for x in w) >= len(w) * .6 else f'이름이 표에 없음 {name}'
 def seg(L, e):
-    """부문 숫자: 값이 든 칸의 머리가 그 부문 이름인가"""
+    """부문 숫자: 값이 든 칸의 머리가 그 부문 이름인가. 조정을 부문마다 적은 표면 이름 아래 칸 + 뒤쪽의 조정 칸 = 값"""
     if not 0 < e[7] <= len(L): return '원문 줄 없음'
     R = cells(L[e[7] - 1]); V = [num(x) for x in R]; k = [i for i, v in enumerate(V) if v and any(abs(v * f - abs(e[2])) <= max(.06, abs(e[2]) * 1e-3) for f in W1.values())]
-    if not k: return '값이 줄에 없음'
+    fit = lambda x: any(abs(x * f - e[2]) <= max(.06, abs(e[2]) * 1e-3) for f in W1.values()); G = [v and (-v if re.match(r'^[(△▲−-]', x) else v) for x, v in zip(R, V)]; pair = [i for i, v in enumerate(G) if v is not None and any(z and fit(v + z) for z in G[i + 2:])]
+    if not k and not pair: return '값이 줄에 없음'
     f0 = next(i for i, v in enumerate(V) if v is not None); far = False
     for j in range(e[7] - 2, max(-1, e[7] - 60), -1):
         H = cells(L[j]); h = [i for i, x in enumerate(H) if sq(x) and (sq(e[1])[:8] == sq(re.sub(r'\(\*?주.*?\)', '', x))[:8] or sq(e[1]) in sq(x) and len(sq(x)) < 30)]
         if not h or sum(num(x) is not None for x in H) > 1: continue
         b0 = next(i for i, x in enumerate(H) if x and x not in ('구분', '부문', '구 분')); far = True
         if any(a - f0 == b - q or (a - f0) // 2 == b - q for a in k for b in h for q in {b0, b0 + 1, 1, 2} if b - q >= 0): return ''
+        if any((a - f0 + 1) == (b - q + 1) * w for a in k for b in h for q in {b0, b0 + 1} for w in (3, 4) if b - q >= 0): return ''   # 부문마다 [밖에 판 것 | 조정 | 합계]
+        if any(a - f0 in (b - q, 2 * (b - q)) for a in pair for b in h[:1] for q in {b0, b0 + 1} if b - q >= 0): return ''
     return '다른 부문의 칸' if far else '부문 이름이 머리에 없음'
 def deal(q, docs):
     """계약 금액이 바뀌었다는 말: 앞 금액과 새 금액이 같은 계약의 '정정 전 | 정정 후'에 있나"""

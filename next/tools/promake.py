@@ -406,7 +406,7 @@ def owner(t, w, R):
     if k not in ('co', 'lab') or not f(n) or any(f(n) in f(q) or len(f(q)) >= .7 * len(f(n)) and f(q) in f(n) for q in t) or any(COMP.search(q) for q in t): return t
     return t if k == 'lab' and not t else [n] + t
 def read(text, me=''):
-    L = proscope.glue(text).split('\n'); out = []; i = 0; pre = []; unit = ''; last = None; ent = ''; S = proscope.Scope(me, L); T_ = set()
+    L = [re.sub(r'^\(\s*수 ?량 ?[:;] ?(?=[^()|]{1,24}[,)])', '(단위 : ', l) for l in proscope.glue(text).split('\n')]; out = []; i = 0; pre = []; unit = ''; last = None; ent = ''; S = proscope.Scope(me, L); T_ = set()
     while i < len(L):
         if '|' not in L[i]:
             S.feed(L[i]); m = UNIT.search(L[i]); unit = m[1].strip() if m else unit if len(L[i]) < 5 else ''; pre.append(n_(L[i])); i += 1; continue

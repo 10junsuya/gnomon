@@ -74,6 +74,7 @@ def widen(R):
     B = [r for r in R[1:] if len(r) == len(h) + 1]
     if B and sum(num(r[a]) is not None and bool(re.fullmatch(r'\(?[\d.]+ ?%?\)?', r[a + 1].strip())) for r in B) >= max(1, len(B) * .6) and max(len(r) for r in R) == len(h) + 1: return [wide] + R[1:]
     return R
+HCO = re.compile(r'^\W*(?:\d+|[가-하])?\W*(?:주요 ?)?(?:지배|종속|연결 ?종속|자) ?(?:회사|기업)\s*[:：]?\s*\(?((?:\(주\)|㈜|주식회사)? ?[가-힣A-Za-z0-9&. ]{2,30}?(?:\(주\)|㈜)?)\)?$')
 FIRMC = re.compile(r'^(?!.*(?:매입|관계|구매|거래)).*(?:회사|법인)')
 def table(R, pre, unit, tp=''):
     R = widen(R); h, k = heads(R)
@@ -101,8 +102,9 @@ def table(R, pre, unit, tp=''):
     if p is not None and a is not None and when(h[a]) and when(h[p]) and when(h[a]) != when(h[p]): p = None
     use = F(USE); it = [i for i in F(ITEM, USE) if i not in sup and i not in am and i not in pc and not KIND.search(h[i])]; raw = [i for i in it if re.fullmatch(r'(?:주요 ?)?원 ?재 ?료 ?(?:명|품목)?', h[i])]; it = it[-1:] if len(it) == 2 and h[it[0]] == h[it[1]] else raw[:1] if raw and sup and len(it) > 1 and re.search(r'^(?:제 ?품 ?)?품 ?목', h[it[0]]) and raw[0] > sup[0] else it[-1:] if len(it) > 1 and re.search(r'제품|부문', h[it[0]]) else it[:1]
     two = [i for i in F(ITEM, USE) if i not in sup and i not in am and i not in pc]
-    if len(two) > 1 and it == two[:1] and two[1] == two[0] + 1 and re.fullmatch(r'원 ?부? ?재 ?료|부 ?재 ?료|상 ?품|제 ?품', n_(R[k][it[0]]) if len(R[k]) == W else ''): it = two[1:2]   # '품목 | 품명'에서 품목 칸에는 갈래만 적힘
-    kd = F(KIND)[:1]; it = it or kd
+    KD0 = None
+    if len(two) > 1 and it == two[:1] and two[1] == two[0] + 1 and re.fullmatch(r'원 ?부? ?재 ?료|부 ?재 ?료|상 ?품|제 ?품', n_(R[k][it[0]]) if len(R[k]) == W else ''): it, KD0 = two[1:2], two[:1]   # '품목 | 품명'에서 품목 칸에는 갈래만 적힘
+    kd = F(KIND)[:1] or KD0 or []; it = it or kd
     if not it or (a is None and p is None and not sup): return []
     dup = [i for i in F(ITEM, USE) if i < it[0] and h[i] == h[it[0]]]; seg = dup[:1] or [i for i in F(SEG, re.compile(r'년 ?도|기 ?간|연 ?도')) if i < it[0] and i not in kd][:1]; yc = [i for i in F(re.compile(r'년 ?도|기 ?간|연 ?도')) if i < it[0]][:1]; left = min([x for x in am + pc] or [W]); out, prev = [], [''] * W
     YC = [i for i in F(YR) if i not in sup and i not in pc and i not in it]
@@ -143,7 +145,7 @@ def table(R, pre, unit, tp=''):
         if bad: continue
         prev = row; S = []
         if sup and sup[0] >= d and not (d and sup[0] == d and len(r) > 1 and re.search(r'외$|外|\(주\)|㈜', r[1])):
-            for q in (e for q0 in pieces(re.sub(r'(?<=[가-힣A-Za-z)])(?:와|과) (?=[가-힣A-Z(㈜])| 및 ', ', ', row[sup[0]])) for e in (q0.split('/') if re.fullmatch(r'[^/]{5,}/[^/]{5,}', q0) else [q0])):
+            for q in (e for q0 in pieces(re.sub(r'(?<=[가-힣A-Za-z)])(?:와|과) (?=[가-힣A-Z(㈜])| 및 ', ', ', re.sub(r'\(\*+\d*\)(?=\s*\S)', ', ', row[sup[0]]))) for e in (q0.split('/') if re.fullmatch(r'[^/]{5,}/[^/]{5,}', q0) else [q0])):
                 q = clean(q); m = re.match(r'(?:국내|중국|일본|미국|독일|베트남|인도|태국|유럽|대만)(?=[가-힣A-Z(㈜])(.{3,})$', q)
                 if m and KN and KN.why(q)[:2] != 'co' and KN.why(m[1])[:3] == 'co:': q = m[1]   # '중국사조동아원'처럼 나라와 회사가 붙은 것
                 if q and (good(q) == 1 or KN and (KN.why(q)[:3] == 'co:' or KN.why(q) == 'law' and re.fullmatch(r'[가-힣]{2,10}(?:주식회사|㈜|\(주\))|(?:주식회사|㈜|\(주\)) ?[가-힣]{2,10}', q)) or re.fullmatch(r'[가-힣]{2,10}(?:\([가-힣]{2,4}\))? ?[가-힣]{0,12} ?유한(?:책임)?(?:회사|공사)', q)) and (LAW.search(q) or not NOSUP.search(q)) and not OGEN.search(q):
@@ -275,6 +277,7 @@ def whole(R, top, pre, unit):
     return [[n_(pre[-40:]) or n_(R[1][0]), None]] if sum(any((num(c) or 0) >= 100 for c in r) for r in R) >= 2 else []
 def read(text, me=''):
     L = prochk.join(text); SC = proscope.Scope(me, L); out = []; i = 0; pre = ''; unit = ''; tp = ''; LOST = []
+    BS = {}
     while i < len(L):
         if '|' not in L[i]:
             SC.feed(L[i]); tp = prochk.topic(L[i], tp); m = UNIT.search(L[i]); unit = m[1] if m else unit if len(L[i]) < 5 else ''; pre = (pre + ' ' + L[i])[-160:]; i += 1; continue
@@ -285,6 +288,10 @@ def read(text, me=''):
         R = [[c.strip() for c in l.split('|')] for l in L[a:j]]
         if len(R) >= 2:
             tb = i; ent, cy = caption(L, i, a); [SC.feed(q) for q in L[i:i + 3]]; w_ = SC.now(); ent = w_[1] or me if w_[0] in ('co', 'self') and w_[1] != '종속회사' else ent   # 자회사마다 표가 따로 있으면 회사 이름
+            if not ent:   # '(2) 주요 종속회사 DB글로벌칩' 처럼 제목에 회사 이름을 적은 표
+                q = next((HCO.match(l.strip()) for l in L[max(0, i - 2):i][::-1] if HCO.match(l.strip())), None)
+                if q and not re.search(r'현황|관련|사항|기준|부문|이며|매입|원 ?재', q[1]): ent = q[1].strip()
+            near = ' '.join(l[-60:] for l in L[max(0, i - 2):a]); BS[tb] = '별' if re.search(r'별도 ?(?:재무제표)? ?기준', near) else '연' if re.search(r'연결 ?(?:재무제표)? ?기준', near) else ''
             Z = table(R, pre, unit, tp)
             if not Z and len(R) > 2 and len(R[0]) > 3 and re.match(r'비 ?고$', R[0][-1]) and max(len(r) for r in R[1:]) == len(R[0]) - 1: Z = table([R[0][:-1]] + R[1:], pre, unit, tp)   # 비고 칸이 머리에만 있는 표
             if not Z and tp != 'P': LOST += whole(R, L[i:a], pre, unit)
@@ -299,6 +306,7 @@ def read(text, me=''):
             un0 = re.sub(r'(?i)thousand ?(?=USD)|USD ?천 ?(?=달러)|1,000 ?(?=USD|US\$)', '천', re.sub(r'(?i)million ?(?=USD)|USD ?백만 ?(?=달러)', '백만', unit))
             for z in Z: u = re.search(r'조원|억원|백만 ?원|천 ?원|만원|원|(?:천|백만|만|억)?(?:US\$|USD|미?달러|유로|EUR|엔|JPY)', un0.replace(' ', '')); z['l'] += a; z['tb'] = tb; z['ent'], z['cy'] = ent, cy; z['un'] = u[0] if u else ''; out.append(z)
         i = j; pre = ''; 
+    if {'별', '연'} <= {BS.get(z['tb']) for z in out}: out = [z for z in out if BS.get(z['tb']) != '별']   # 같은 것을 연결과 별도로 두 번 적은 표: 연결만
     read.lost = LOST; return out, L
 rank = lambda v: (len({z['i'] for z in v if not re.match(r'기 ?타|원 ?재 ?료|부 ?재 ?료|상 ?품', z['i'])}), sum(len(z['s']) for z in v))   # 품목이 더 자세하고 파는 곳이 더 적힌 표
 def main(src, deals, dst):
