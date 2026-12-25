@@ -1,6 +1,7 @@
 // Desk 산업, 조선. 반도체 화면(ProInd)과 따로 연다: ?s=pro&p=ind&i=ship
 // 조선은 받은 주문을 몇 해에 걸쳐 매출로 바꾸는 산업이라, 분기 실적보다 잔고, 선가, 수주한 해, 받은 돈을 앞에 둔다
 // 숫자는 public/ind/ship.js (tools/proindship.py 가 보고서와 공시에서 셈한 것)와 public/prokr.js
+import Wrong from './ProWrong';
 import {Fragment, useState, useEffect, useMemo, useRef} from 'react';
 import {loadRc} from './ProVs';
 import {agoRaw, noAgo, mix} from './prowas';
@@ -241,5 +242,5 @@ export default function ProIndShip() {
         <h2>기자재·정비 <small>26.3Q 영업이익률</small></h2><ul className="ico">{sup.map(t => <li key={t} aria-current={t === s.c}><button type="button" onClick={() => set({c: t})}><b>{P.co[t][0]}</b><span>{t === '064820' ? '–' : pct(fin(P, t, '2026Q3').opm)}</span></button></li>)}</ul></aside>
       <main className="tmid" ref={mid} tabIndex={0} aria-label="조선 숫자">{{bk: () => <Book D={D} s={s} set={set} />, px: () => <Price key={s.z} D={D} s={s} set={set} />, vt: () => <Vint D={D} P={P} s={s} set={set} />, tm: () => <Cash D={D} s={s} set={set} />, yd: () => <Yard D={D} s={s} set={set} />, cs: () => <Cost D={D} s={s} set={set} />, fn: () => <Fin P={P} D={D} s={s} set={set} />, sp: () => <Parts D={D} P={P} s={s} set={set} />, wd: () => <World D={D} s={s} set={set} />, dl: () => <Deals D={D} s={s} set={set} />}[s.v]?.()}</main>
       <aside className="tright" ref={right}><div className="ttab"><button type="button" aria-selected="true">{RT}</button></div>{one ? <One P={P} t={s.c} q={s.q} rc={rc} D={D} shut={() => set({c: ''})} /> : {bk: () => <BookSide D={D} s={s} />, px: () => <PriceSide D={D} s={s} set={set} />, vt: () => { const k = s.k || 'hhi.q', y = s.u || (vv(D, k, '2022', 0) ? '2022' : '2023'), L = D.prog[k].filter(x => vk(x[0].slice(0, 4)) === y && !x[12] && !x[13] && !/공사$/.test(x[2])).sort((a, b) => b[4] - a[4]); return <Prog key={k + y} D={D} L={L} h={`${YN[k.slice(0, 3)]}, ${VY.find(z => z[0] === y)[1]} 수주`} sub={k.endsWith('q') ? '2026년 9월 말 기준' : '2025년 말 기준'} no={repNo(D, k)} />; }, tm: () => <CashSide D={D} s={s} />, yd: () => <YardSide D={D} s={s} />, cs: () => <CostSide D={D} s={s} />, fn: () => <One P={P} t={s.c && P.co[s.c] ? s.c : '010140'} q={s.q} rc={rc} D={D} />, sp: () => <PartSide D={D} P={P} s={s} rc={rc} set={set} />, wd: () => <WorldSide D={D} s={s} />, dl: () => <DealSide D={D} s={s} set={set} />}[s.v]?.()}</aside></div>
-    <footer className="tfoot"><span>백스페이스로 뒤로</span><span>숫자를 누르면 계약과 원문</span><span className="r">금융감독원 전자공시, 중국 공업정보화부, 일본 국토교통성. 재무 {P.asof.slice(0, 10)}, 수주 공시 {D.asof}까지</span></footer></div>;
+    <footer className="tfoot"><span>백스페이스로 뒤로</span><span>숫자를 누르면 계약과 원문</span><Wrong /><span className="r">금융감독원 전자공시, 중국 공업정보화부, 일본 국토교통성. 재무 {P.asof.slice(0, 10)}, 수주 공시 {D.asof}까지</span></footer></div>;
 }

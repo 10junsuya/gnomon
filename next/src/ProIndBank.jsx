@@ -1,5 +1,6 @@
 // Desk 산업, 은행: 은행이 어디서 벌고(예대금리차, 수수료) 어디서 잃는지(충당금, 판관비)를 분기보고서 표로 견준다
 // 자료는 tools/proindbank.py 가 만든 public/ind/bank.js. 숫자마다 원문 줄이 붙어 있다. 틀과 색은 회사 화면(proco.css)을 그대로 쓴다
+import Wrong from './ProWrong';
 import {useEffect, useMemo, useRef, useState} from 'react';
 import './proco.css';
 import './proind.css';
@@ -238,7 +239,7 @@ export default function ProIndBank() {
         <h2>{grpv ? '상장사' : '은행'} <small>{s.v === 'aq' ? (aqg ? (s.a === 'cov' ? '적립률, %' : '고정이하, %') : {npl: '고정이하여신비율', dq: '연체율', cov: '적립률'}[s.a]) : LK[s.v][0]}</small></h2><ul className="ico">{it.map(t => <li key={t} aria-current={t === sel}><button type="button" onClick={() => set({t})}><b>{grpv ? D.G[t]._ : B.find(b => b.k === t).n}</b><span>{lv(t)}</span></button></li>)}</ul><p className="tno bkl">2026년 숫자가 없는 곳은 2025년 값이에요. iM뱅크, 케이뱅크는 2026년 분기보고서를 아직 열지 못했어요.</p></aside>
       <main className="tmid" ref={mid} tabIndex={0} onKeyDown={key} aria-label="은행 산업 숫자. 화살표로 움직여요">{s.v === 'aq' && <div className="bkb"><Seg l="지표" k="a" a={AQ.filter(x => !aqg || x[0] !== 'dq')} />{!aqg && s.a !== 'cov' && <Seg l="차주" k="c" a={SC} />}</div>}{s.v === 'roa' ? <Roa D={D} P={P} I={I} s={S} set={go} /> : s.v === 'nim' ? <Nim D={D} L={L} s={S} set={go} /> : s.v === 'bal' ? <Bal D={D} L={L} s={S} set={go} /> : s.v === 'loan' ? <Loan L={L} s={S} set={go} /> : aqg ? <><Qtr D={D} s={S} set={go} k={s.a === 'cov' ? 'cov' : 'npl'} u="%" /><p className="tno iun">네 지주가 사업보고서의 정리 계획 부분에 적은 분기 말 값이에요. 은행뿐 아니라 카드, 캐피탈, 증권의 여신이 다 들어가요. 2026년 1·2분기는 가진 보고서에 없어 비웠어요.</p></> : s.v === 'aq' ? <Aq D={D} L={L} s={S} set={go} /> : s.v === 'cap' ? <Cap D={D} P={P} I={I} s={S} set={go} /> : s.v === 'nb' ? <Nb D={D} I={I} s={S} set={go} /> : <Ret D={D} I={I} s={S} set={go} />}</main>
       <aside className="tright" ref={right}><div className="ttab"><button type="button" aria-selected="true">{{ret: '회사가 밝힌 사실', nb: '부문 상세'}[s.v] || '원문 대조'}</button></div>{side}{link(D.G[sel] ? sel : sel === 'jj' ? '006220' : bk?.t) && <div className="bkk">{link(D.G[sel] ? sel : sel === 'jj' ? '006220' : bk?.t)}</div>}</aside></div>
-    <footer className="tfoot"><span>백스페이스로 뒤로</span><span>위아래 화살표로 은행 이동{['nim', 'bal', 'loan'].includes(s.v) && ', 좌우로 기간 이동'}</span><span>숫자를 누르면 원문</span><span className="r">금융감독원 전자공시 2026년 3분기보고서와 2025년 사업보고서</span></footer></div>;
+    <footer className="tfoot"><span>백스페이스로 뒤로</span><span>위아래 화살표로 은행 이동{['nim', 'bal', 'loan'].includes(s.v) && ', 좌우로 기간 이동'}</span><span>숫자를 누르면 원문</span><Wrong /><span className="r">금융감독원 전자공시 2026년 3분기보고서와 2025년 사업보고서</span></footer></div>;
 }
 function QorK({D, t, k, q}) { return D.S[t] ? <QSide D={D} t={t} k={k} q={q} /> : <KSide D={D} m={D.G[t]} n={D.G[t]._} note="그룹 연결 기준이에요." k={k} p="a" />; }
 /* 회사 화면과 같은 자리의 찾기 */

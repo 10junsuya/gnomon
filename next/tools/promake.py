@@ -44,7 +44,7 @@ def heads(R):
 MK = re.compile(r'(?:\(?(?:\d{1,2}|[가-하])\)|[①-⑳]|(?:\d|[가-하A-Z])\.|[\[<【■□◆○●ㆍ▶-]|^)\s*(?:\([^)]{0,14}\)|[^.|()]){0,24}?(?=생산 ?능력|생산 ?실적|가동 ?[률율]|가동 ?시간|생산 ?량)')
 def title(pre, last):
     """이 표가 무엇을 적은 것인지: 바로 앞 제목. 앞 표 뒤에 제목이 없으면 앞 표와 같은 것"""
-    for l in reversed(pre[-8:]):
+    for l in reversed(pre[-30:]):
         if re.search(r'가격 ?변동|원재료|매입|주요 ?자재', l) and not re.search(r'능력|실적|가동', l): return 'x'
         if re.search(r'설비.{0,6}(?:현황|에 ?관한|투자)|유형 ?자산|자산 ?항목|영업용|시설.{0,4}현황', l) and not re.search(r'능력|실적|가동', l[-60:]): return 'x'
         if re.match(r'\W*(?:주 ?\d*\)|\[?주 ?\d|산출 ?근거|작성 ?기준|※|\*)', l):   # 표 아래 각주. '산출근거 : 생산실적/회수율' 은 제목이 아님. 각주 뒤에 붙은 다음 제목만 봐요
@@ -134,6 +134,7 @@ def table(R, pre, unit, last=None):
                 v = next((q for q in r if val(q) and abs(val(q) / val(v) / 12 - 1) < .001), '-')
             if re.search(r'^일 ?생산|^월 ?생산|\(일\)|\(월\)|일 ?최대|/ ?(?:일|월|day)\b', hh): continue   # 하루나 한 달치 능력
             m = (mt if mt and one and clear else None) or met(re.sub(YR, '', hh)) or mt or P
+            if P == 'cap' and not mt and re.fullmatch(r'생산 ?수량 제? ?\d+ ?기', hh): m = 'cap'   # '(1) 생산능력' 표의 머리에 '생산수량' 이라고만 적은 것
             if m in ('cap', 'out') and re.search(r'(?:시간|일|%)$', v.strip()): continue
             if not m or re.search(r'증감|비율$', hh) and m != 'rate': continue
             s = '금액' if re.search(r'금 ?액', hh) else ''

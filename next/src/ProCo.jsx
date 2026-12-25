@@ -1,4 +1,5 @@
 // Pro 회사 작업 화면 (시안). 왼쪽 회사 목록, 가운데 분기 숫자, 오른쪽 셈법과 원문이 한 화면에서 같이 움직인다
+import Wrong from './ProWrong';
 import {useState, useEffect, useMemo, useRef} from 'react';
 import demo from './prodemo.json';
 import {ProdLeft, ProdMid, ProdSide, ProdSupply, first} from './ProProd';
@@ -211,6 +212,6 @@ const spotId = JSON.stringify([t, tab, {num: [k, over, mode, all, per], prod: [s
           </div> : (hasEv(t) ? <EvShort t={t} open={openEv} /> : <p className="tnone">이 회사의 공시를 아직 받지 못했어요.</p>)}
         </aside>
       </div>
-      <footer className="tfoot">{P && !P.co[t0] ? <span role="status">종목 {t0}은 자료에 없어서 삼성전기를 열었어요</span> : isT ? <span>회사와 산업을 원문까지 읽는 자리예요. 주문 기능은 없어요</span> : <><span>백스페이스로 뒤로</span><span>화살표로 칸 이동</span><span>숫자를 누르면 산식과 원문</span></>}<span className="r">금융감독원 전자공시, {String((tab === 'day' && TD?.asof?.replace(/(....)(..)(..)/, '$1-$2-$3')) || P.asof).slice(0, 10)} 기준</span></footer>
+      <footer className="tfoot">{P && !P.co[t0] ? <span role="status">종목 {t0}은 자료에 없어서 삼성전기를 열었어요</span> : isT ? <span>회사와 산업을 원문까지 읽는 자리예요. 주문 기능은 없어요</span> : <><span>백스페이스로 뒤로</span><span>화살표로 칸 이동</span><span>숫자를 누르면 산식과 원문</span></>}<Wrong /><span className="r">금융감독원 전자공시, {String((tab === 'day' && TD?.asof?.replace(/(....)(..)(..)/, '$1-$2-$3')) || P.asof).slice(0, 10)} 기준</span></footer>
     </div>);
 }

@@ -64,10 +64,26 @@ def buy(D, r, y):
         if not w: return ''
         bad.append(w)
     return bad[0]
+def heading(D, i, w):
+    """그 줄이 든 표의 제목이 능력인지 실적인지. 줄이나 머리에 스스로 적었거나 그 값이 없는 줄이면 '' """
+    if not w or not any(num(c) is not None and abs(num(c) - w) <= max(.006, w * 1e-6) for c in cells(D.L[i])): return ''
+    j = i
+    while j >= 0 and '|' in D.L[j]: j -= 1
+    if re.search('능력|실적|생산 ?수?량|CAPA|가능|실제|가동', ' '.join(D.L[j + 1:j + 4] + [D.L[i]]), re.I): return ''
+    while j >= 0:
+        S = []
+        while j >= 0 and '|' not in D.L[j]: S.append(re.sub(r'(?:산출|작성) ?(?:근거|기준|방법).*?(?=\(\d|[가-하]\.|$)', '', D.L[j])); j -= 1
+        K = {'cap' if re.match('능력|CAPA', x, re.I) else 'out' for x in re.findall('능력|CAPA|실적|생산량', ' '.join(S), re.I)}
+        if K: return K.pop() if len(K) == 1 else ''
+        while j >= 0 and '|' in D.L[j]: j -= 1
+    return ''
 def make(D, r, y):
     if any(re.search(r'(?:설비|장비|기계) ?(?:대 ?)?수$|가동 ?시간$|작업 ?기간', p) for p in r['t'].split(' > ')): return '설비 대수나 시간을 만드는 양으로'
     a = list(r['cap'].values())
     if len(a) == 1 and a[0] and any(num(c) and abs(num(c) / a[0] / 12 - 1) < .001 for c in cells(r['q'][0])): return '한 달치를 한 해 능력으로'
+    for m, w in (('cap', r['cap'].get(str(y))), ('out', r['out'].get(str(y)))):
+        H = [heading(D, i, w) for q in r['q'] for i in D.find(q)[:4]]
+        if w and H and all(h and h != m for h in H if h != '') and any(h for h in H): return '생산능력과 생산실적이 바뀜'
     out = []
     V = [('cap', r['cap'].get(str(y))), ('out', r['out'].get(str(y))), ('rate', r['rate'].get(str(y)))]; Q = [(i, D.ctx(i)) for q in r['q'] for i in D.find(q)[:4]]
     if not Q: return '원문 줄 없음'
