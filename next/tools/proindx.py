@@ -178,6 +178,7 @@ if 'chk' in H:
     CN={'기판용 절연 필름':'ABF 필름','위탁 생산':'파운드리','두뇌 칩 시험 장비':'SoC 테스터','설계 프로그램':'EDA','칩 포장 대행':'OSAT','실리콘 원판':'실리콘 웨이퍼'};CD={'ABF 필름':'패키지 기판의 층간 절연 필름','SoC 테스터':'AI 칩과 모바일 AP용 테스트 장비','HBM':'고대역폭 메모리','EDA':'반도체 설계 자동화 소프트웨어','OSAT':'패키징·테스트 외주','실리콘 웨이퍼':'회로를 형성하는 기판','EUV 노광 장비':'선단 공정용 극자외선 노광 장비'}
     H['chk']=[[CN.get(a,a),CD.get(CN.get(a,a),b),c,e] for a,b,c,e in H['chk']]
     for h in H['step']:h['nat']=[[{'설계 도구':'EDA·IP','공장':'웨이퍼 제조','포장과 시험':'패키징·테스트','아날로그 등 설계':'아날로그·디스크리트 설계'}.get(n,n),w,a] for n,w,a in h['nat']]
+V=json.load(open('tools/indval-semi.json'));[H.pop(k,None) for k in('use','sale','chk')];[[h.pop(k,None) for k in('nat','v','vt')] for h in H['step']];H['g']=V   # 나눔, 규모, 과점은 노몬이 회사 실적으로 셈한 값(tools/indval.py)
 D['how']=H
 D['th']=json.load(open('tools/indthing-semi.json'))   # 쓰이는 것: 그게 뭔지, 만드는 회사
 bad=[(x[0],t) for _,L in D['th']['g'] for x in L for t in x[4] if t not in use];assert not bad,bad
