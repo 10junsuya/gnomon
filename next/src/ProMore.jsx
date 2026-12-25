@@ -11,7 +11,7 @@ const NAV = {today: '오늘', grid: '비교', call: '실적 발표 준비', vu: 
 export function ProShell({on, title, lead, acts, children}) {
   return (
     <main className="page pro">
-      <div className="tabs sub" role="tablist" aria-label="Pro 메뉴">{Object.entries(NAV).map(([k, n]) => <a key={k} role="tab" aria-selected={k === on} href={'?s=pro' + (k === 'today' ? '' : '&p=' + k)}>{n}</a>)}</div>
+      <div className="tabs sub" role="tablist" aria-label="Desk 메뉴">{Object.entries(NAV).map(([k, n]) => <a key={k} role="tab" aria-selected={k === on} href={'?s=pro' + (k === 'today' ? '' : '&p=' + k)}>{n}</a>)}</div>
       <header className="chd"><div><h1>{title}</h1><p className="lead">{lead}</p></div>{acts && <div className="acts">{acts}</div>}</header>
       <div className="wide">{children}</div>
     </main>);

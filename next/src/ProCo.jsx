@@ -166,10 +166,10 @@ const spotId = JSON.stringify([t, tab, {num: [k, over, mode, all, per], prod: [s
   return (
     <div className="term">
       <header className="tbar">
-        <a href="?" className="tw">GNOMON <b>Pro</b></a>
+        <a href="?" className="tw">GNOMON <b>Desk</b></a>
         <div className="tcmd"><input ref={inp} value={w} onChange={e => setW(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && find[0]) { go(find[0].c); if (find[0].k) setK(find[0].k); box.current?.focus(); } if (e.key === 'Escape') setW(''); }} placeholder="회사와 항목을 이어서 쓰기 (예: 삼성전기 재고일수)" aria-label="회사와 항목 찾기" />
           {find.length > 0 && <ul>{find.map(f => <li key={f.c}><button type="button" onMouseDown={() => { go(f.c); if (f.k) setK(f.k); }}><b>{f.n}</b><span>{f.w || f.c}</span></button></li>)}</ul>}</div>
-        <nav aria-label="Pro 메뉴">{['오늘', '회사 찾기', '비교', '산업', '실적 발표 준비'].map(n => <a key={n} href="#" onClick={e => { e.preventDefault(); if (n === '실적 발표 준비' && tab !== 'ask') move('ask'); if (n === '회사 찾기') move('find'); if (n === '오늘') move('day'); if (n === '산업') location.href = '?s=pro&p=ind'; }} aria-current={n === (tab === 'ask' ? '실적 발표 준비' : tab === 'find' ? '회사 찾기' : isT ? '오늘' : '') ? 'page' : undefined}>{n}</a>)}</nav><span className="tfold">첫 폴더</span>
+        <nav aria-label="Desk 메뉴">{['오늘', '회사 찾기', '비교', '산업', '실적 발표 준비'].map(n => <a key={n} href="#" onClick={e => { e.preventDefault(); if (n === '실적 발표 준비' && tab !== 'ask') move('ask'); if (n === '회사 찾기') move('find'); if (n === '오늘') move('day'); if (n === '산업') location.href = '?s=pro&p=ind'; }} aria-current={n === (tab === 'ask' ? '실적 발표 준비' : tab === 'find' ? '회사 찾기' : isT ? '오늘' : '') ? 'page' : undefined}>{n}</a>)}</nav><span className="tfold">첫 폴더</span>
       </header>
       <div className="tco"><ProBack t={t} n={hist.i} prev={prevAt || (ind != null ? {t: '', name: '반도체 산업', where: ''} : undefined)} next={nextAt} recent={recent} label={label} step={d => nav.current.step(d)} open={x => { hand.current = 'go'; put(x); }} />{isT ? <><h1>오늘</h1>{TX && <span>{TX.asof.replace(/(\d{4})(\d\d)(\d\d)/, '$1.$2.$3')}까지 나온 공시</span>}<div className="tseg" role="group" aria-label="기간">{PER.filter(x => x[0] !== 'seen' || wl.seen).map(([a, n]) => <button key={a} type="button" aria-pressed={perOf(td, wl) === a} onClick={() => putTd({per: a, no: ''})}>{n}</button>)}</div>{TX && <button type="button" className="tlink" disabled={wl.seen >= TX.r[0][1] + TX.r[0][2].slice(8)} onClick={() => setWl(() => ({seen: TX.r.reduce((m, r) => { const z = r[1] + r[2].slice(8); return z > m ? z : m; }, '')}))}>{wl.seen >= TX.r[0][1] + TX.r[0][2].slice(8) ? '확인함' : '확인 완료'}</button>}</> : isF ? <h1>회사 찾기</h1> : <><h1>{c[0]}</h1><button type="button" className="tlink tdw" aria-pressed={wl.w.includes(t)} onClick={() => setWl(o => ({w: o.w.includes(t) ? o.w.filter(x => x !== t) : [...o.w, t]}))}>{wl.w.includes(t) ? '관심 기업' : '관심 기업에 넣기'}</button><span>{t}</span><span>{c[1]}</span><span>{G ? G.kind : c[2]}</span><span>{c[3]} 기준</span><span>{c[4]}월 결산</span>
         <div className="tnav" role="tablist" aria-label="회사 화면">{[['sum', '개요'], ['prod', G?.kind === '은행' ? '하는 일' : '제품'], ['num', '재무'], ...(G && !G.chain ? [] : [['chain', G ? G.chain.name : '공급망']]), ['ev', '공시'], ['vs', '비교']].map(([a, n]) => <button key={a} type="button" role="tab" aria-selected={tab === a} onClick={() => move(a)}>{n}</button>)}</div>
@@ -203,6 +203,6 @@ const spotId = JSON.stringify([t, tab, {num: [k, over, mode, all, per], prod: [s
           </div> : (hasEv(t) ? <EvShort t={t} open={openEv} /> : <p className="tnone">시안에는 여섯 곳만 넣었어요.</p>)}
         </aside>
       </div>
-      <footer className="tfoot"><span>백스페이스로 뒤로</span><span>화살표로 칸 이동</span><span>숫자를 누르면 산식과 원문</span><span className="r">금융감독원 전자공시, {tab === 'ev' || isT ? '2026-12-23' : P.asof.slice(0, 10)} 기준</span></footer>
+      <footer className="tfoot">{isT ? <span>회사와 산업을 원문까지 읽는 자리예요. 주문 기능은 없어요</span> : <><span>백스페이스로 뒤로</span><span>화살표로 칸 이동</span><span>숫자를 누르면 산식과 원문</span></>}<span className="r">금융감독원 전자공시, {tab === 'ev' || isT ? '2026-12-23' : P.asof.slice(0, 10)} 기준</span></footer>
     </div>);
 }
