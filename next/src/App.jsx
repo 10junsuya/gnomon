@@ -36,7 +36,7 @@ function Top({on}) {
       <a className="wordmark" href="?" aria-label="노몬 처음 화면">GNOMON</a>
       <nav aria-label="주 메뉴">{nav.map(n => <a key={n} href={n === '산업 지도' ? '?s=map' : n === '프로젝트' ? '?s=proj' : n === '회사' ? '?s=home' : n === '관심 회사' ? '?s=watch' : n === '발표 캘린더' ? '?s=cal' : n === '지표' ? '?s=ind' : '#'} aria-current={n === on ? 'page' : undefined}>{n}</a>)}</nav>
       <Find placeholder="회사 이름이나 기호" />
-      <a className="btn sm" href="?s=pro">Pro workspace</a>
+      <a className="btn sm" href="?s=pro&p=co&v=day">Pro workspace</a>
     </header>
   );
 }

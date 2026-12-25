@@ -7,14 +7,14 @@ import DATA from './protwin.json';
 const won = v => Math.round(v).toLocaleString('ko-KR'), pct = v => v.toFixed(1) + '%', sg = v => `${v < 0 ? '−' : '+'}${Math.abs(v).toFixed(1)}%`, whole = v => v + '%';
 /* 제품마다 견줄 항목이 다르다: [열쇠, 이름, 작은 글, 모양, 단위] */
 const TWIN = {
-  sub: {t: '반도체 기판', cat: 1, num: [['rev', '기판 매출', '2025년, 억 원', won, '억 원'], ['g', '1년 전보다', '', sg], ['opm', '영업이익률', '', pct], ['use', '공장 가동률', '23, 24, 25년', whole], ['out', '만든 넓이', '만 ㎡', v => v.toFixed(1), '만 ㎡'], ['per', '1㎡당 매출', '노몬 셈, 만 원', won, '만 원']], buy: [['ccl', '바탕판 재료'], ['abf', '층 사이 절연 필름'], ['chem', '도금 약품과 금']]},
-  cam: {t: '카메라 모듈', cat: 2, num: [['rev', '카메라 매출', '2025년, 억 원', won, '억 원'], ['g', '1년 전보다', '', sg], ['opm', '영업이익률', '', pct], ['use', '공장 가동률', '23, 24, 25년', whole], ['out', '만든 수', '억 개', v => v.toFixed(2), '억 개'], ['per', '하나당 매출', '노몬 셈, 원', v => won(Math.round(v / 100) * 100), '원']], buy: [['cis', '이미지 센서'], ['lens', '렌즈'], ['act', '구동장치']]}};
+  sub: {t: '반도체 기판', cat: 1, num: [['rev', '기판 매출', '2025년, 억 원', won, '억 원'], ['g', 'YoY', '', sg], ['opm', '영업이익률', '', pct], ['use', '공장 가동률', '23, 24, 25년', whole], ['out', '만든 넓이', '만 ㎡', v => v.toFixed(1), '만 ㎡'], ['per', '1㎡당 매출', '노몬 셈, 만 원', won, '만 원']], buy: [['ccl', '바탕판 재료'], ['abf', '층 사이 절연 필름'], ['chem', '도금 약품과 금']]},
+  cam: {t: '카메라 모듈', cat: 2, num: [['rev', '카메라 매출', '2025년, 억 원', won, '억 원'], ['g', 'YoY', '', sg], ['opm', '영업이익률', '', pct], ['use', '공장 가동률', '23, 24, 25년', whole], ['out', '만든 수', '억 개', v => v.toFixed(2), '억 개'], ['per', '하나당 매출', '노몬 셈, 원', v => won(Math.round(v / 100) * 100), '원']], buy: [['cis', '이미지 센서'], ['lens', '렌즈'], ['act', '구동장치']]}};
 export const firstTwin = {p: 'sub', t: '009150', k: 'opm', off: []};
 
 export function TwinLeft({sel, setSel}) {
   const D = DATA[sel.p], flip = t => setSel(v => ({...v, off: v.off.includes(t) ? v.off.filter(x => x !== t) : D.length - v.off.length > 2 ? [...v.off, t] : v.off}));
-  return <><h2>같은 제품끼리</h2><section className="pl"><h3>삼성전기가 만드는 것</h3><ul>{Object.entries(TWIN).map(([p, x]) => <li key={p}><button type="button" aria-pressed={sel.p === p} onClick={() => setSel({...firstTwin, p})}>{x.t}</button></li>)}</ul></section>
-    <section className="pl"><h3>견줄 회사<small>{D.length - sel.off.length}곳</small></h3><ul className="tick">{D.map(c => <li key={c.t}><label><input type="checkbox" checked={!sel.off.includes(c.t)} disabled={c.t === '009150'} onChange={() => flip(c.t)} />{c.n}</label></li>)}</ul></section></>;
+  return <><h2>제품 비교</h2><section className="pl"><h3>삼성전기가 만드는 것</h3><ul>{Object.entries(TWIN).map(([p, x]) => <li key={p}><button type="button" aria-pressed={sel.p === p} onClick={() => setSel({...firstTwin, p})}>{x.t}</button></li>)}</ul></section>
+    <section className="pl"><h3>비교 기업<small>{D.length - sel.off.length}곳</small></h3><ul className="tick">{D.map(c => <li key={c.t}><label><input type="checkbox" checked={!sel.off.includes(c.t)} disabled={c.t === '009150'} onChange={() => flip(c.t)} />{c.n}</label></li>)}</ul></section></>;
 }
 
 export function TwinMid({c, sel, setSel}) {
@@ -32,7 +32,7 @@ export function TwinMid({c, sel, setSel}) {
 export function TwinSide({sel, go}) {
   const r = (DATA[sel.p].find(x => x.t === sel.t)), W = TWIN[sel.p], x = r.m[sel.k], h = [...W.num, ...W.buy].find(a => a[0] === sel.k), f = h[3], u = h[4];
   return <div className="tsrc"><h2>{r.n}, {h[1]}</h2><p className={f ? 'big' : 'big nm'}>{f ? (x.v == null ? '–' : f(x.v)) : x.v.join(', ') || '밝히지 않음'}{f && x.v != null && u && <small>{u}</small>}</p>
-    {x.d && <p className="pone">{x.d}</p>}{x.how && <><h3>셈법</h3><p className="how num">{x.how}</p></>}
+    {x.d && <p className="pone">{x.d}</p>}{x.how && <><h3>산식</h3><p className="how num">{x.how}</p></>}
     {x.raw.length > 0 && <><h3>원문</h3>{x.raw.map((l, i) => <Raw key={i} r={[`2025년 사업보고서${l[3] ? `, ${l[3]}` : ''}`, l[0], l[1], l[2]]} />)}</>}
     <a className="open" href={`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${r.no}`} target="_blank" rel="noopener noreferrer">{r.n} 사업보고서 열기</a>{sel.t !== '009150' && <p><button type="button" className="open" onClick={() => go(r.t)}>{r.n} 분기 숫자 보기</button></p>}</div>;
 }

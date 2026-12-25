@@ -1,11 +1,11 @@
 // 잠깐 보기: 다른 회사로 넘어가지 않고 오른쪽 칸에서 그 회사 숫자를 본다. 지금 회사와 나란히 놓는다
-const ROW = [['rev', '매출'], ['revg', '1년 전보다', 'pct'], ['op', '영업이익'], ['opm', '영업이익률', 'pct'], ['ni', '순이익'], ['invd', '재고 일수', 'day'], ['ard', '외상 일수', 'day'], ['capex', '설비투자'], ['debt', '부채비율', 'pct']], U = {pct: '%', day: '일'};
+const ROW = [['rev', '매출'], ['revg', 'YoY', 'pct'], ['op', '영업이익'], ['opm', '영업이익률', 'pct'], ['ni', '순이익'], ['invd', '재고일수 (DIO)', 'day'], ['ard', '매출채권일수 (DSO)', 'day'], ['capex', 'CAPEX'], ['debt', '부채비율', 'pct']], U = {pct: '%', day: '일'};
 const qn = q => `${q.slice(2, 4)}.${q.slice(5)}Q`;
 
 function Bars({d, Q, k, t, fmt}) {
   const v = Q.map(q => d[q]?.[k] ?? null), n = v.filter(x => x != null); if (!n.length) return null;
   const hi = Math.max(0, ...n), lo = Math.min(0, ...n), Y = x => 4 + (hi - x) / (hi - lo || 1) * 52, last = v.at(-1), ago = v.at(-5), W = 288, w = W / Q.length;
-  return <figure className="pkb"><figcaption>{t}<b>{fmt(last)}<small>억 원</small></b>{last != null && ago > 0 && <span>1년 전보다 {last >= ago ? '+' : '−'}{Math.abs((last / ago - 1) * 100).toFixed(1)}%</span>}</figcaption>
+  return <figure className="pkb"><figcaption>{t}<b>{fmt(last)}<small>억 원</small></b>{last != null && ago > 0 && <span>YoY {last >= ago ? '+' : '−'}{Math.abs((last / ago - 1) * 100).toFixed(1)}%</span>}</figcaption>
     <svg viewBox={`0 0 ${W} 74`} role="img" aria-label={`${t}, ${qn(Q[0])}부터 ${qn(Q.at(-1))}까지`}>
       {v.map((x, i) => x != null && <rect key={i} x={i * w + 4} width={w - 8} y={Math.min(Y(x), Y(0))} height={Math.max(1, Math.abs(Y(x) - Y(0)))} className={(x < 0 ? 'neg' : '') + (i === Q.length - 1 ? ' on' : '')}><title>{`${qn(Q[i])} ${fmt(x)}억 원`}</title></rect>)}
       <line x1="0" x2={W} y1={Math.round(Y(0)) + 0.5} y2={Math.round(Y(0)) + 0.5} />

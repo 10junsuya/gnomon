@@ -33,7 +33,7 @@ export function EvhLeft({t, sel, setSel, noise}) {
 
 export function EvhTabs({t, sel, setSel}) {
   const n = {list: all(t).length, year: null, fix: fixes(t).length, next: next(t).length};
-  return <div className="cxv" role="tablist" aria-label="보기">{[['list', '목록'], ['year', '해마다'], ['fix', '고친 것'], ['next', '다가올 날짜']].filter(([k]) => n[k] !== 0).map(([k, x]) => <button key={k} type="button" role="tab" aria-selected={sel.v === k} onClick={() => setSel(s => ({...s, v: k, noise: false, g: ''}))}>{x}{n[k] != null && <small>{n[k]}</small>}</button>)}</div>;
+  return <div className="cxv" role="tablist" aria-label="보기">{[['list', '목록'], ['year', '연간'], ['fix', '고친 것'], ['next', '다가올 날짜']].filter(([k]) => n[k] !== 0).map(([k, x]) => <button key={k} type="button" role="tab" aria-selected={sel.v === k} onClick={() => setSel(s => ({...s, v: k, noise: false, g: ''}))}>{x}{n[k] != null && <small>{n[k]}</small>}</button>)}</div>;
 }
 
 const Head = ({c, x, sel, setSel, r}) => <th scope="col" className={r ? 'r' : ''} aria-sort={sel.by === c ? (sel.up ? 'ascending' : 'descending') : undefined}><button type="button" onClick={() => setSel(s => ({...s, by: c, up: s.by === c ? !s.up : c === 'end'}))}>{x}</button></th>;

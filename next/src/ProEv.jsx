@@ -54,7 +54,7 @@ export function EvHidden({t, openCon}) {
   return <button type="button" className="evh" onClick={() => openCon(a[0].no)}><b>상대 이름을 숨긴 공급계약 {a.length}건</b><span>{sumWon(a.reduce((s, x) => s + x.amt, 0))}</span><small>2026년에 공시했어요. 계약이 끝난 뒤 이름을 밝혀요.</small></button>;
 }
 
-const NUMS = i => (con(i) ? ['rev', '매출'] : inv(i) || i.k === 'ma' ? ['capex', '설비투자'] : paid(i) ? ['eq', '자본총계'] : i.k === 'fund' && i.amt ? ['liab', '부채총계'] : null);
+const NUMS = i => (con(i) ? ['rev', '매출'] : inv(i) || i.k === 'ma' ? ['capex', 'CAPEX'] : paid(i) ? ['eq', '자본총계'] : i.k === 'fund' && i.amt ? ['liab', '부채총계'] : null);
 /* 오른쪽 칸: 6년 기록의 그 건에, 2026년 것은 손으로 확인한 사실을 더한다 */
 export function EvSide({t, sel, goProd, goNum}) {
   const h = evNow(t, sel), i = h && evItems(t).find(x => x.no === h.no), th = i?.thread?.filter(x => x[3] || !x[2]) || [];

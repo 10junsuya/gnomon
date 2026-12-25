@@ -39,7 +39,7 @@ export function GenSupply({c, sel, setSel, go, chain}) {
 export function GenSide({D, sel}) {
   const s = seg(D, sel), m = s && (s.m.find(x => x.k === sel.k) || s.m[0]);
   if (!m) return <div className="tsrc"><p className="tno">이것만 따로 밝힌 숫자는 보고서에 없어요.</p><File D={D} /></div>;
-  return <div className="tsrc"><h2>{s.k}, {m.t}</h2><p className="big">{m.v}</p>{m.how && <><h3>셈법</h3><p className="how">{m.how[0]}</p><p className="how num">{m.how[1]}</p></>}<h3>{m.how ? '들어간 숫자의 원문' : '원문'}</h3>{m.raw.map((r, i) => <Raw key={i} r={r} />)}{m.u && <p className="tno">{m.u}</p>}<File D={D} /></div>;
+  return <div className="tsrc"><h2>{s.k}, {m.t}</h2><p className="big">{m.v}</p>{m.how && <><h3>산식</h3><p className="how">{m.how[0]}</p><p className="how num">{m.how[1]}</p></>}<h3>{m.how ? '산출에 쓴 원문' : '원문'}</h3>{m.raw.map((r, i) => <Raw key={i} r={r} />)}{m.u && <p className="tno">{m.u}</p>}<File D={D} /></div>;
 }
 
 export const chainRows = C => C.cols.flatMap((q, n) => q.g.flatMap(([, a]) => a.map(r => [`${n}|${r.n}`, {...r, side: n}])));

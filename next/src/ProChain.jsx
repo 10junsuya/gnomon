@@ -15,7 +15,7 @@ export const chainFirst = seg => { const f = s => ALL(s).find(r => r.seg === seg
 export function ChainLeft({sel, setSel}) {
   const rows = [...ALL('buy'), ...ALL('sell')], n = p => rows.filter(r => ok(r, {...sel, ...p})).length;
   const list = (h, a, k) => <section className="pl"><h3>{h}</h3><ul>{a.map(([v, t]) => <li key={v}><button type="button" aria-pressed={sel[k] === v} disabled={!n({[k]: v})} onClick={() => setSel(s => ({...s, [k]: v}))}>{t}<small>{n({[k]: v})}</small></button></li>)}</ul></section>;
-  return <><h2>거래 상대 {new Set(rows.map(r => r.n)).size}곳</h2>{list('어느 사업', SEG, 'seg')}{list('누가 적었나', WHO, 'who')}{sel.seg !== 'all' && <p className="tnx">어느 사업인지 보고서에 없는 곳은 전체에서 보여요.</p>}</>;
+  return <><h2>공급망 {new Set(rows.map(r => r.n)).size}곳</h2>{list('어느 사업', SEG, 'seg')}{list('누가 적었나', WHO, 'who')}{sel.seg !== 'all' && <p className="tnx">어느 사업인지 보고서에 없는 곳은 전체에서 보여요.</p>}</>;
 }
 
 function Side({side, t, sum, sel, setSel, foot, isNew}) {
@@ -25,7 +25,7 @@ function Side({side, t, sum, sel, setSel, foot, isNew}) {
 }
 
 export function ChainMid({foot, ...p}) {
-  return <div className="ch"><Side side="buy" t="사 오는 곳" sum="금액은 2026년 1~9월, 원" {...p} /><Side side="sell" t="파는 곳" sum="금액은 2026년 1~9월, 원" foot={foot} {...p} /></div>;
+  return <div className="ch"><Side side="buy" t="매입처" sum="금액은 2026년 1~9월, 원" {...p} /><Side side="sell" t="고객사" sum="금액은 2026년 1~9월, 원" foot={foot} {...p} /></div>;
 }
 
 const Say = ({who, x}) => <section className="say2"><h3>{who}</h3>{x ? <>{x.cells ? x.cells.map(([a, b, v]) => <div key={a + b} className="oline"><p>특수관계자 거래, 천 원</p><div><b>{a}</b><span>{b}</span><mark>{v}</mark></div></div>) : x.q.map(q => <blockquote key={q}>{q}</blockquote>)}<a href={x.url} target="_blank" rel="noopener noreferrer">{x.src}</a></> : <p>적은 것을 찾지 못했어요.</p>}</section>;

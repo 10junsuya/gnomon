@@ -24,7 +24,7 @@ function Big({x, go}) {
   return <button type="button" className="cxb" onClick={go}><span>{x.t}</span><b>{last[1].toFixed(last[1] % 1 ? 1 : 0)}%</b><small>{lab(first[0])}에는 {first[1].toFixed(first[1] % 1 ? 1 : 0)}%</small>
     <svg width="180" height="40" aria-hidden="true">{Q.map((q, i) => { const a = x.v[q]; return a == null ? <line key={q} x1={i * 12 + 1} x2={i * 12 + 9} y1="39.5" y2="39.5" /> : <rect key={q} x={i * 12} width="10" y={39 - a / hi * 38} height={Math.max(1, a / hi * 38)} className={i === N - 1 ? 'on' : ''} />; })}</svg></button>;
 }
-export function ChTop({t, name = '거래 상대', big, view, setView, toNum}) {
+export function ChTop({t, name = '공급망', big, view, setView, toNum}) {
   const V = [['list', name], ...(hasDiff(t) ? [['diff', '바뀐 것']] : []), ['nums', '상대 회사 숫자']];
   return <header className="cx"><div className="cxs"><p>{SAY[t].map(s => <span key={s}>{s} </span>)}</p><Big x={big} go={toNum} /></div>
     <div className="cxv" role="tablist" aria-label="보기">{V.map(([k, n]) => <button key={k} type="button" role="tab" aria-selected={view === k} onClick={() => setView(k)}>{n}</button>)}</div></header>;
@@ -46,7 +46,7 @@ const Strip = ({f}) => <div className="cst"><div>{f.map((v, i) => <u key={i} cla
 const when = f => { const b = born(f), z = dead(f); return z != null ? `${qs(H.PER[z])} 보고서까지 적혀 있었어요.${f[0] ? '' : ` ${qs(H.PER[b ?? f.findIndex(v => v)])}부터였어요.`}` : b != null ? `${qs(H.PER[b])} 보고서부터 적혔어요.${f.slice(b).some(v => v === 0) ? ' 중간에 빠진 때도 있어요.' : ''}` : f.some(v => v === 0) ? '중간에 빠진 때도 있어요.' : `${qs(H.PER[0])}부터 빠짐없이 적혀 있어요.`; };
 function Spend({r}) {
   if (!r.q.some(v => v != null)) return null; const hi = Math.max(...r.q.filter(v => v != null)), a = r.q[N - 1], b = r.q[N - 5];
-  return <><h3>{/돈$/.test(r.t) ? r.t : `${r.t}에 쓴 돈`}, 분기마다</h3><p className="how num">{won(a)} 원{b > 0 && <small> 1년 전보다 {a >= b ? '+' : '−'}{Math.abs((a / b - 1) * 100).toFixed(1)}%</small>}</p><div className="cst"><div className="b">{r.q.map((v, i) => <i key={i} className={i === N - 1 ? 'on' : ''} style={{height: v == null ? 0 : `${Math.max(2, v / hi * 36)}px`}} title={v == null ? '' : `${qs(H.PER[i])} ${won(v)} 원`} />)}</div><p><span>{qs(H.PER[0])}</span><span>{qs(H.PER[N - 1])}</span></p></div><p className="tno">이 재료를 파는 곳을 모두 합친 금액이에요. 1월부터 쌓인 숫자에서 앞 분기를 뺐어요.</p></>;
+  return <><h3>{/돈$/.test(r.t) ? r.t : `${r.t}에 쓴 돈`}, 분기마다</h3><p className="how num">{won(a)} 원{b > 0 && <small> YoY {a >= b ? '+' : '−'}{Math.abs((a / b - 1) * 100).toFixed(1)}%</small>}</p><div className="cst"><div className="b">{r.q.map((v, i) => <i key={i} className={i === N - 1 ? 'on' : ''} style={{height: v == null ? 0 : `${Math.max(2, v / hi * 36)}px`}} title={v == null ? '' : `${qs(H.PER[i])} ${won(v)} 원`} />)}</div><p><span>{qs(H.PER[0])}</span><span>{qs(H.PER[N - 1])}</span></p></div><p className="tno">이 재료를 고객사을 모두 합친 금액이에요. 1월부터 쌓인 숫자에서 전 분기를 뺐어요.</p></>;
 }
 export function ChDiffSide({t, d}) {
   const x = find(t, d), r = H[t].rows[x.k], mate = groups(t).find(([k]) => k === x.k)[2].filter(y => y !== x && y.side === x.side), spend = H[t].rows[r.of] || r;
@@ -66,14 +66,14 @@ export function ChMore({t, id, openEv, r}) {
 export const Them = ({n, x}) => <section className="say2"><h3>{n} 쪽이 적은 것</h3>{x.q.map(q => <blockquote key={q}>{q}</blockquote>)}<a href={x.url} target="_blank" rel="noopener noreferrer">{x.src}</a></section>;
 
 /* 상대 회사 숫자: 국내 상장사만. 머리줄을 누르면 그 순서로 */
-const COL = [['rev', '매출', ''], ['revg', '1년 전보다', 'pct'], ['opm', '영업이익률', 'pct'], ['invd', '재고 일수', 'day'], ['ard', '외상 일수', 'day'], ['debt', '부채비율', 'pct']];
+const COL = [['rev', '매출', ''], ['revg', 'YoY', 'pct'], ['opm', '영업이익률', 'pct'], ['invd', '재고일수 (DIO)', 'day'], ['ard', '매출채권일수 (DSO)', 'day'], ['debt', '부채비율', 'pct']];
 export function ChNums({list, P, tab, fmt, see, me, by = 'rev', setBy}) {
   const seen = new Set(), rows = list.filter(r => r.t && P.co[r.t] && !seen.has(r.t) && seen.add(r.t)).map(r => ({...r, d: tab(r.t)['2026Q3'] || {}})).sort((a, b) => (b.d[by] ?? -1e12) - (a.d[by] ?? -1e12));
   if (!rows.length) return <p className="tnone">상대 가운데 국내 상장사가 없어요. 해외 회사 숫자는 아직 넣지 않았어요.</p>;
   const cell = (d, k, u) => <td key={k} className={(k === by ? 'by' : '') + (d[k] < 0 ? ' neg' : '')}>{fmt(d[k], u)}{d[k] != null && u ? (u === 'day' ? '일' : '%') : ''}</td>;
   return <div className="cn"><p className="lead">국내 상장사 {rows.length}곳의 2026년 3분기예요. 회사를 누르면 오른쪽에 자세히 나와요. 매출은 억 원.</p>
     <table><thead><tr><th>상대</th><th>어떤 사이</th>{COL.map(([k, n]) => <th key={k} aria-sort={by === k ? 'descending' : undefined}><button type="button" onClick={() => setBy(k)}>{n}</button></th>)}</tr></thead>
-      <tbody><tr className="me"><th scope="row">{me.n}</th><td>이 회사</td>{COL.map(([k, , u]) => cell(me.d['2026Q3'], k, u))}</tr>{rows.map(r => <tr key={r.t}><th scope="row"><button type="button" onClick={() => see(r.t)}>{P.co[r.t][0]}</button></th><td>{r.side ? '사 가는 곳' : '사 오는 곳'}<small>{P.co[r.t][0] !== r.n && /현대스틸/.test(r.n) ? `자회사 ${r.n}, ` : ''}{r.what}</small></td>{COL.map(([k, , u]) => cell(r.d, k, u))}</tr>)}</tbody></table></div>;
+      <tbody><tr className="me"><th scope="row">{me.n}</th><td>이 회사</td>{COL.map(([k, , u]) => cell(me.d['2026Q3'], k, u))}</tr>{rows.map(r => <tr key={r.t}><th scope="row"><button type="button" onClick={() => see(r.t)}>{P.co[r.t][0]}</button></th><td>{r.side ? '고객사' : '매입처'}<small>{P.co[r.t][0] !== r.n && /현대스틸/.test(r.n) ? `자회사 ${r.n}, ` : ''}{r.what}</small></td>{COL.map(([k, , u]) => cell(r.d, k, u))}</tr>)}</tbody></table></div>;
 }
 
 /* 자료에 더한 줄을 다섯 회사 화면에 끼운다 */

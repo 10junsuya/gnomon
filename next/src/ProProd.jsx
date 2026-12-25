@@ -39,7 +39,7 @@ export function ProdMid({c, sel, setSel, on, flow}) {
 /* 부품이든 회사 갈래든 같은 한 줄: 이름과 회사만 보이고, 누르면 설명과 근거 */
 const names = (a, all) => { const y = a.filter(x => x[2]), l = all || !y.length ? a : y; return l.map(x => x[0]).join(', '); };
 export function Row({t, x, on, flip, go, same, me = '삼성전기'}) {
-  const sure = x.c.some(f => f[2]), line = x.c.length ? names(x.c, same) : x.own || '사 오는 곳을 밝히지 않음';
+  const sure = x.c.some(f => f[2]), line = x.c.length ? names(x.c, same) : x.own || '매입처을 밝히지 않음';
   return <li className={on ? 'on' : ''}><button type="button" aria-expanded={on} onClick={flip}><b>{t}</b><span>{line}{!same && x.c.length > 0 && !sure && <small> 거래는 확인 못 함</small>}</span></button>
     {on && <div className="pd">{x.d && <p>{x.d}</p>}{x.m && <p className="won">{x.m}</p>}{x.raw && <Raw r={x.raw} />}
       {x.c.map(([n, tk, ok, d, [sn, su]]) => <dl key={n}><dt>{n}{tk && window.PROKR?.co[tk] && <button type="button" onClick={() => go(tk)}>숫자 보기</button>}</dt><dd>{d}{!same && !ok && '. ' + me + '와 거래하는지는 확인 못 했어요'}{ok === 2 && ' (언론)'}</dd><dd><a href={su} target="_blank" rel="noopener noreferrer">{sn}</a></dd></dl>)}</div>}</li>;
@@ -51,9 +51,9 @@ export function ProdSupply({c, sel, setSel, go, twin, chain}) {
     <div className="pp"><h2>들어가는 부품</h2>{z.none && <p className="no">{z.none}</p>}
       <ul>{z.p.map(k => <Row key={k} t={SUP.P[k].t} x={SUP.P[k]} on={sel.pin === k} flip={() => setSel(v => ({...v, pin: v.pin === k ? null : k}))} go={go} />)}</ul>
       {z.r.length > 0 && <><h2>이어진 회사</h2><ul>{z.r.map(([h, a]) => <Row key={h} t={h} x={{c: a}} same={h === '같은 것을 만드는 곳'} on={rel === h} flip={() => setRel(rel === h ? null : h)} go={go} />)}</ul></>}
-      {twin && z.r.some(([h]) => h === '같은 것을 만드는 곳') && <button type="button" className="vsb tb" onClick={twin}>{SEG[sel.i].k} 만드는 회사끼리 견주기</button>}
-      <button type="button" className="vsb tb" onClick={chain}>{SEG[sel.i].k} 거래 상대와 금액 보기</button>
-      {z.p.length > 0 && <p className="no">사 오는 곳은 {SEG[sel.i].k} 부문 전체로 적혀 있어요. 이 제품에만 쓰인다는 뜻은 아니에요.</p>}
+      {twin && z.r.some(([h]) => h === '같은 것을 만드는 곳') && <button type="button" className="vsb tb" onClick={twin}>{SEG[sel.i].k} 만드는 피어 비교 견주기</button>}
+      <button type="button" className="vsb tb" onClick={chain}>{SEG[sel.i].k} 공급망와 금액 보기</button>
+      {z.p.length > 0 && <p className="no">매입처은 {SEG[sel.i].k} 부문 전체로 적혀 있어요. 이 제품에만 쓰인다는 뜻은 아니에요.</p>}
     </div>);
 }
 
@@ -62,8 +62,8 @@ export function ProdSide({sel}) {
   return (
     <div className="tsrc"><h2>{s.k} 부문, {m.t}</h2><p className="big">{m.bars ? m.bars(sel.i)[2] + '%' : m.v(sel.i)}{['rev', 'inv'].includes(m.k) && <small>억 원</small>}</p>
       {m.bars && <dl><dt>2024년</dt><dd>{m.bars(sel.i)[0]}%</dd><dt>2025년</dt><dd>{m.bars(sel.i)[1]}%</dd></dl>}
-      {h && <><h3>셈법</h3><p className="how">{h[0]}</p><p className="how num">{h[1]}</p></>}
-      <h3>{h ? '들어간 숫자의 원문' : '원문'}</h3>
+      {h && <><h3>산식</h3><p className="how">{h[0]}</p><p className="how num">{h[1]}</p></>}
+      <h3>{h ? '산출에 쓴 원문' : '원문'}</h3>
       {t ? <div className="oline"><p>{t[0]}</p><blockquote>{t[1]}</blockquote></div> : m.raw(sel.i).map((r, i) => <Raw key={i} r={r} />)}
       {m.more && <p className="tno">{m.more}</p>}{open}
     </div>);

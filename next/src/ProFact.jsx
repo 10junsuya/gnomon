@@ -44,11 +44,11 @@ export function FactMid({f, sel, setSel, bare}) {
         <tbody>{group(cut(M, 'm'), r => head(r.t)).map(([g, a]) => [g && <tr key={g} className="g"><th colSpan="9">{g}</th></tr>, ...a.map(([r, i]) => <tr key={i} {...pick('m', i)}><th scope="row"><button type="button" aria-pressed={on('m', i)}>{tail(r.t)}</button></th><td className="u">{/\([^)]*$/.test(r.u || '') ? r.u.replace(/\([^)]*$/, '') : r.u}</td>
           {yCap.map((y, j) => <td key={'c' + y} className={j ? '' : 's'}>{n0(r.cap[y])}</td>)}{yOut.map((y, j) => <td key={'o' + y} className={j ? '' : 's'}>{n0(r.out[y])}</td>)}{yRate.map((y, j) => { const v = rateOf(r, y); return <td key={'r' + y} className={(j ? '' : 's') + (v?.[1] ? ' my' : '')}>{v ? pc(v[0]) : ''}</td>; })}</tr>)])}</tbody></table>
       <Rest a={M} k="m" />{M.some(r => Y.some(y => rateOf(r, y)?.[1])) && <p className="fno">기울인 가동률은 노몬이 실적 ÷ 능력으로 셈한 거예요. 회사가 적은 가동률과 다를 수 있어요.</p>}</section>}
-    {B.length > 0 && <section><h2>사 오는 재료 <small>{f.y}년 사업보고서</small></h2>
-      <table className="ft b"><thead><tr><th>재료</th><th className="t">어디에 쓰나</th>{amt && <th>산 금액</th>}<th>비중</th>{sup && <th className="t">사 오는 곳</th>}</tr></thead>
+    {B.length > 0 && <section><h2>원재료 <small>{f.y}년 사업보고서</small></h2>
+      <table className="ft b"><thead><tr><th>재료</th><th className="t">어디에 쓰나</th>{amt && <th>산 금액</th>}<th>비중</th>{sup && <th className="t">매입처</th>}</tr></thead>
         <tbody>{group(cut(B, 'b'), r => r.g).map(([g, a]) => [g && <tr key={g} className="g"><th colSpan="5">{g}</th></tr>, ...a.map(([r, i]) => <tr key={i} {...pick('b', i)}><th scope="row"><button type="button" aria-pressed={on('b', i)}>{r.i}</button></th><td className="t">{r.use || r.k}</td>
           {amt && <td>{r.a != null ? won(r.a) : r.a0 != null ? `${n0(r.a0)}${r.u ? ' ' + r.u : ''}` : ''}</td>}<td>{r.p != null ? pc(r.p) : ''}</td>{sup && <td className="t">{r.s.map(x => x[0]).join(', ')}</td>}</tr>)])}</tbody></table>
-      <Rest a={B} k="b" />{!sup && <p className="fno">보고서에서 사 오는 곳 이름은 찾지 못했어요.</p>}</section>}
+      <Rest a={B} k="b" />{!sup && <p className="fno">보고서에서 매입처 이름은 찾지 못했어요.</p>}</section>}
   </div>;
 }
 
@@ -59,13 +59,13 @@ export function FactSide({f, sel, go}) {
     const y = Y.find(q => rateOf(m, q) || m.out[q] != null || m.cap[q] != null), v = rateOf(m, y), a = m.out[y], c = m.cap[y], u = m.u ? ' ' + m.u.replace(/\([^)]*$/, '') : '';
     return <div className="tsrc"><h2>{m.t.split(' > ').join(', ')}</h2><p className="big">{v ? pc(v[0]) : n0(a ?? c)}<small>{v ? `${y}년 가동률` : `${u} ${y}년 ${a != null ? '생산실적' : '생산능력'}`}</small></p>
       {(a != null || c != null) && <dl><dt>생산능력</dt><dd>{c != null ? n0(c) + u : '찾지 못함'}</dd><dt>생산실적</dt><dd>{a != null ? n0(a) + u : '찾지 못함'}</dd></dl>}
-      {a != null && c > 0 && v && <><h3>셈법</h3><p className="how">생산실적 ÷ 생산능력</p><p className="how num">{n0(a)} ÷ {n0(c)} = {pc(a / c * 100)}</p>{!v[1] && Math.abs(a / c * 100 - v[0]) > 1 && !m.h && <p className="tno">회사가 적은 {pc(v[0])}와 달라요. 회사는 다른 방법으로 셈했을 수 있어요.</p>}{v[1] ? <p className="tno">이 줄에서는 회사가 적은 가동률을 찾지 못해 노몬이 셈했어요.</p> : null}</>}
-      {m.h && <><h3>회사의 셈법</h3><p className="how">실제 가동 시간 ÷ 가동할 수 있는 시간</p><p className="how num">{n0(m.h[0])} ÷ {n0(m.h[1])} = {pc(m.h[0] / m.h[1] * 100)}</p></>}
+      {a != null && c > 0 && v && <><h3>산식</h3><p className="how">생산실적 ÷ 생산능력</p><p className="how num">{n0(a)} ÷ {n0(c)} = {pc(a / c * 100)}</p>{!v[1] && Math.abs(a / c * 100 - v[0]) > 1 && !m.h && <p className="tno">회사가 적은 {pc(v[0])}와 달라요. 회사는 다른 방법으로 셈했을 수 있어요.</p>}{v[1] ? <p className="tno">이 줄에서는 회사가 적은 가동률을 찾지 못해 노몬이 셈했어요.</p> : null}</>}
+      {m.h && <><h3>회사의 산식</h3><p className="how">실제 가동 시간 ÷ 가동할 수 있는 시간</p><p className="how num">{n0(m.h[0])} ÷ {n0(m.h[1])} = {pc(m.h[0] / m.h[1] * 100)}</p></>}
       <p className="tno">가동률을 재는 법은 회사마다 달라요. 시간으로 재는 곳도, 개수로 재는 곳도 있어요.</p><h3>원문</h3>{m.q.map((q, i) => <Quote key={i} q={q} />)}<File f={f} /></div>;
   }
   return <div className="tsrc"><h2>{b.i}</h2><p className="big">{b.a != null ? won(b.a) + ' 원' : b.p != null ? pc(b.p) : b.a0 != null ? n0(b.a0) : ''}<small>{b.a != null ? `${f.y}년에 산 금액` : b.p != null ? '비중' : ''}</small></p>
     <dl>{b.p != null && <><dt>비중</dt><dd>{pc(b.p)}</dd></>}{b.use && <><dt>쓰는 곳</dt><dd>{b.use}</dd></>}{b.k && <><dt>종류</dt><dd>{b.k}</dd></>}</dl>{b.p != null && <p className="tno">비중은 회사 전체가 아니라 사업부 안의 몫일 수 있어요.</p>}{b.x && <p className="tno">보고서의 단위가 이상해서 금액은 보이지 않게 했어요.</p>}
-    {b.s.length > 0 && <><h3>사 오는 곳</h3><ul className="fs">{b.s.map(([n, c]) => <li key={n}>{c && window.PROKR?.co[c] ? <button type="button" className="open" onClick={() => go(c)}>{n}</button> : n}</li>)}</ul></>}
+    {b.s.length > 0 && <><h3>매입처</h3><ul className="fs">{b.s.map(([n, c]) => <li key={n}>{c && window.PROKR?.co[c] ? <button type="button" className="open" onClick={() => go(c)}>{n}</button> : n}</li>)}</ul></>}
     <h3>원문</h3><Quote q={b.q} /><File f={f} /></div>;
 }
 
@@ -81,7 +81,7 @@ export function chainFact(f) {
 }
 export function FactChain({c, sel, setSel}) {
   const Col = ({n, t, s, g, none}) => <section><h2>{t}<small>{s}</small></h2>{g.length ? g.map(([h, a]) => <div key={h}>{h && <h3>{h}</h3>}<ul>{a.map(r => <li key={r.n}><button type="button" aria-pressed={sel === `${n}|${r.n}`} onClick={() => setSel(`${n}|${r.n}`)}><b>{r.n}{r.two && <em>두 곳에서 확인</em>}</b><span className="amt">{r.amt}</span><span className="wh">{r.what}{r.sub && <i>{r.sub} 계약</i>}</span></button></li>)}</ul></div>) : <p className="tnone">{none}</p>}</section>;
-  return <div className="ch"><Col n={0} t="사 오는 곳" s="금액은 한 해에 산 돈" g={c.up.length ? [['', c.up]] : []} none="보고서에서 사 오는 곳 이름을 찾지 못했어요." /><Col n={1} t="파는 곳" s={`금액은 공시된 계약, %는 매출 비중${c.g.some(q => q[1].some(r => r.sub)) ? '. 자회사 계약도 들어 있어요' : ''}`} g={c.g} none="보고서와 계약 공시에서 파는 곳 이름을 찾지 못했어요." /></div>;
+  return <div className="ch"><Col n={0} t="매입처" s="금액은 한 해에 산 돈" g={c.up.length ? [['', c.up]] : []} none="보고서에서 매입처 이름을 찾지 못했어요." /><Col n={1} t="고객사" s={`금액은 공시된 계약, %는 매출 비중${c.g.some(q => q[1].some(r => r.sub)) ? '. 자회사 계약도 들어 있어요' : ''}`} g={c.g} none="보고서와 계약 공시에서 고객사 이름을 찾지 못했어요." /></div>;
 }
 export const chainPick = (c, sel) => { const [n, ...x] = (sel || '').split('|'); return (n === '1' ? c.g.flatMap(q => q[1]) : c.up).find(r => r.n === x.join('|')); };
 export function FactChainSide({f, c, sel, go, see}) {

@@ -1,5 +1,6 @@
 // 실적 발표 예상 질문. 어느 회사에나 묻는 말이 아니라, 이 회사의 숫자와 공시에서 어긋난 곳을 골라 묻는다.
 // 숫자는 분기 재무(prokr.js), 사업보고서에서 읽은 것(fact), 계약과 투자 공시에서만 온다. 까닭은 지어내지 않고 물어보기만 한다.
+import {USE} from './proseg';
 import {rateOf, won, pc} from './ProFact';
 import {vsPlace} from './ProVs';
 const NOW = '20261224'; export const back = (q, n) => { const k = +q.slice(0, 4) * 4 + +q.slice(5) - 1 - n; return `${Math.floor(k / 4)}Q${k % 4 + 1}`; };
@@ -40,7 +41,9 @@ export function asks({P, t, D, f, LQ = '2026Q3'}) {
   if (f?.r) {
     const Y = String(f.y), big = {}; (f.make || []).forEach(r => { const v = r.cap[Y] || r.out[Y] || 0; big[r.u] = Math.max(big[r.u] || 0, v); }); const small = r => { const v = r.cap[Y] || r.out[Y] || 0; return v > 0 && v < big[r.u] * .15; }, M = (f.make || []).map((r, i) => ({r, i, a: rateOf(r, Y), b: rateOf(r, String(f.y - 1))})).filter(x => x.a && !x.r.s && !small(x.r)), nm = r => r.t.split(' > ').slice(-2).map(s => s.replace(/(?<=[가-힣]) (?=[가-힣]$)|^([가-힣]) ([가-힣])$/g, (m, a, b) => (a ? a + b : m))).join(', ');
     const hi = M.filter(x => x.a[0] >= 98).sort((a, b) => b.a[0] - a.a[0])[0], lo = M.filter(x => x.a[0] <= 60).sort((a, b) => a.a[0] - b.a[0])[0], mv = M.filter(x => x.b && Math.abs(x.a[0] - x.b[0]) >= 12).sort((a, b) => Math.abs(b.a[0] - b.b[0]) - Math.abs(a.a[0] - a.b[0]))[0], pick = mv || lo || hi;
-    if (pick) { const {r, i, a, b} = pick, live = (f.deal || []).some(d => d.live && d.k === 'inv'), T = /^(모두|합계|계|전체|평균)$/.test(nm(r)) ? '공장' : cutn(nm(r), 40);
+    /* 분기보고서의 새 가동률이 있는 회사는 그 숫자로 묻는다 */
+    if (t === '009150') { const u = USE[0], up = u.a > u.b; add({k: 'rate', g: '생산', who: BIZ, w: 3.8, q: `${u.t} 가동률이 2025년 ${pc(u.b)}에서 2026년 1~9월 ${pc(u.a)}로 ${up ? '올랐습니다. 무엇이 더 팔린 것입니까?' : '내렸습니다. 주문이 준 것입니까, 설비를 늘린 것입니까?'}`, ev: [['가동률', `${pc(u.a)} (2026년 1~9월)`, `${pc(u.b)} (2025년)`]], n: ['이번 분기만의 가동률은 얼마입니까?', '가동률이 1%p 움직이면 이익은 얼마나 움직입니까?']}); }
+    else if (pick) { const {r, i, a, b} = pick, live = (f.deal || []).some(d => d.live && d.k === 'inv'), T = /^(모두|합계|계|전체|평균)$/.test(nm(r)) ? '공장' : cutn(nm(r), 40);
       add({k: 'rate', g: '생산', who: BIZ, w: 3.4 + (b ? Math.min(2, Math.abs(a[0] - b[0]) / 12) : .4) + (live && a[0] < 65 ? 1.2 : 0), src: ['m', i], q: a[0] < 65 ? `${T} 가동률이 ${b && Math.abs(a[0] - b[0]) >= 5 ? `${f.y - 1}년 ${pc(b[0])}에서 ` : ''}${f.y}년 ${pc(a[0])}${b && Math.abs(a[0] - b[0]) >= 5 ? (a[0] > b[0] ? '로 올랐지만 아직 낮습니다' : '로 내렸습니다') : '입니다'}. ${live ? '그런데도 새 시설에 투자하는 까닭은 무엇입니까?' : '2026년에는 얼마까지 올라왔고, 남는 설비는 어떻게 합니까?'}` : `${T} 가동률이 ${b && Math.abs(a[0] - b[0]) >= 5 ? `${f.y - 1}년 ${pc(b[0])}에서 ` : ''}${f.y}년 ${pc(a[0])}${b && Math.abs(a[0] - b[0]) >= 5 ? (a[0] > b[0] ? '로 올랐습니다' : '로 내렸습니다') : '입니다'}. ${a[0] >= 95 ? (live ? '지금 짓는 시설이 돌기 전까지 늘어난 주문은 어떻게 받습니까?' : '더 만들 자리가 없는데 증설합니까, 주문을 골라 받습니까?') : a[0] > (b?.[0] || 0) ? '무엇이 더 팔린 것입니까?' : '주문이 준 것입니까, 설비를 늘린 것입니까?'}`, ev: [['가동률', `${pc(a[0])} (${f.y}년)`, b ? `${pc(b[0])} (${f.y - 1}년)` : '']], n: ['이번 분기 가동률은 얼마입니까?', '가동률이 1%p 움직이면 이익은 얼마나 움직입니까?']}); }
     const C = (f.cust || []).map(c => ({n: c[0], p: c[2].find(x => x[1] != null)?.[1], q: c[2].find(x => x[1] != null)?.[2]})).filter(c => c.p >= 15 && c.p <= 100).sort((a, b) => b.p - a.p)[0];
     if (C) add({k: 'cust', g: '고객', who: BIZ, w: 3.3 + C.p / 25, quote: C.q, hit: C.n, q: `매출의 ${pc(C.p)}가 ${C.n} 한 곳에서 나옵니다. ${C.p >= 50 ? '이 고객이 주문을 줄이면 무엇으로 메웁니까?' : '이 비중은 커지고 있습니까, 다른 고객이 늘고 있습니까?'}`, ev: [[`${C.n} 매출 비중`, `${pc(C.p)} (${f.y}년)`, '']], n: ['다음 계약은 언제 다시 맺습니까?', '판매가격은 몇 달마다 정합니까?']});

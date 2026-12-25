@@ -12,21 +12,21 @@ function split(t, k, a, b, item) {
   if (!a || !b) return []; const d = x => (ok(a[x], b[x]) ? a[x] - b[x] : null), T = d(k), out = [], put = (h, rows, u, note) => { const r = rows.filter(x => x[1] != null); if (r.length > 1 && r.length === rows.length) out.push({h, r, u, note}); };
   const s = SEG[t]?.[k]; if (s && T != null) { const r = s.map(x => [item(t, 'x' + x).t, a['x' + x] == null && b['x' + x] == null ? 0 : ok(a['x' + x], b['x' + x]) ? a['x' + x] - b['x' + x] : null, 'x' + x]); if (r.every(x => x[1] != null)) { const rest = T - r.reduce((n, x) => n + x[1], 0); put('사업으로 나누면', Math.abs(rest) > Math.max(2, Math.abs(T) * .001) ? [...r, ['그 밖과 서로 뺀 금액', rest]] : r); } }
   const neg = v => (v == null ? null : -v);
-  if (k === 'op') put('비용으로 나누면', d('cogs') != null ? [['매출이 바뀐 만큼', d('rev'), 'rev'], ['매출원가', neg(d('cogs')), 'cogs'], ['판매비와관리비', neg(d('sga')), 'sga']] : [['매출이 바뀐 만큼', d('rev'), 'rev'], ['모든 영업비용', ok(d('rev'), T) ? T - d('rev') : null]], '', '비용이 늘면 이익이 줄어서 −로 적어요.');
-  if (k === 'gp') put('나누면', [['매출이 바뀐 만큼', d('rev'), 'rev'], ['매출원가', neg(d('cogs')), 'cogs']], '', '비용이 늘면 이익이 줄어서 −로 적어요.');
+  if (k === 'op') put('비용으로 나누면', d('cogs') != null ? [['매출 변동분', d('rev'), 'rev'], ['매출원가', neg(d('cogs')), 'cogs'], ['판매비와관리비', neg(d('sga')), 'sga']] : [['매출 변동분', d('rev'), 'rev'], ['모든 영업비용', ok(d('rev'), T) ? T - d('rev') : null]], '', '비용이 늘면 이익이 줄어서 −로 적어요.');
+  if (k === 'gp') put('나누면', [['매출 변동분', d('rev'), 'rev'], ['매출원가', neg(d('cogs')), 'cogs']], '', '비용이 늘면 이익이 줄어서 −로 적어요.');
   if (k === 'ni') put('나누면', [['영업이익', d('op'), 'op'], ['영업 밖 손익과 세금', ok(T, d('op')) ? T - d('op') : null]]);
-  if (k === 'opm') put('나누면', [['매출총이익률', d('gpm'), 'gpm'], ['판매비와관리비가 매출에서 차지하는 몫', neg(d('sgam')), 'sgam']], 'pct');
-  if (k === 'fcf') put('나누면', [['영업현금흐름', d('cfo'), 'cfo'], ['설비투자', neg(d('capex')), 'capex']], '', '투자가 늘면 남는 현금이 줄어서 −로 적어요.');
+  if (k === 'opm') put('나누면', [['매출총이익률', d('gpm'), 'gpm'], ['판관비율', neg(d('sgam')), 'sgam']], 'pct');
+  if (k === 'fcf') put('나누면', [['영업현금흐름', d('cfo'), 'cfo'], ['CAPEX', neg(d('capex')), 'capex']], '', '투자가 늘면 남는 현금이 줄어서 −로 적어요.');
   const two = (n, m, w, f) => { if (!ok(a[n], b[n], a[m], b[m], T)) return; const x = f(a[n], b[m], b) - b[k]; put('나누면', [[w[0], x, n], [w[1], T - x, m]], w[2]); };
-  if (k === 'invd') two('inv', 'cogs', ['재고가 바뀐 만큼', '파는 속도(매출원가)가 바뀐 만큼', 'day'], (i, c, r) => i / c * (r.days || 91));
-  if (k === 'ard') two('ar', 'rev', ['받을 돈이 바뀐 만큼', '매출이 바뀐 만큼', 'day'], (i, c, r) => i / c * (r.days || 91));
-  if (k === 'debt') two('liab', 'eq', ['부채가 바뀐 만큼', '자본이 바뀐 만큼', 'pct'], (i, c) => i / c * 100);
+  if (k === 'invd') two('inv', 'cogs', ['재고 변동분', '매출원가 변동분', 'day'], (i, c, r) => i / c * (r.days || 91));
+  if (k === 'ard') two('ar', 'rev', ['매출채권 변동분', '매출 변동분', 'day'], (i, c, r) => i / c * (r.days || 91));
+  if (k === 'debt') two('liab', 'eq', ['부채 변동분', '자본 변동분', 'pct'], (i, c) => i / c * 100);
   if (k === 'assets') put('나누면', [['부채로 늘거나 준 몫', d('liab'), 'liab'], ['자본으로 늘거나 준 몫', d('eq'), 'eq']]);
   return out;
 }
 export function Why({t, k, now, was, prev, item, go, labs}) {
   const Y = split(t, k, now, was, item), Pv = split(t, k, now, prev, item), A = Y.length ? Y : Pv; if (!A.length) return null; const T = was && ok(now[k], was[k]) ? now[k] - was[k] : null, T2 = prev && ok(now[k], prev[k]) ? now[k] - prev[k] : null;
-  return <>{A.map((g, n) => { const p = Pv.find(x => x.h === g.h), main = Y.length ? Y[n] : p, mx = Math.max(...main.r.map(x => Math.abs(x[1])), 1e-9); return <section key={g.h} className="why"><h3>무엇이 움직였나 <small>{g.h}</small></h3><table><thead><tr><th scope="col" /><th scope="col" colSpan="2">{Y.length ? labs[0] : labs[1]}</th>{Y.length > 0 && p && <th scope="col">{labs[1]}</th>}</tr></thead>
+  return <>{A.map((g, n) => { const p = Pv.find(x => x.h === g.h), main = Y.length ? Y[n] : p, mx = Math.max(...main.r.map(x => Math.abs(x[1])), 1e-9); return <section key={g.h} className="why"><h3>변동 요인 <small>{g.h}</small></h3><table><thead><tr><th scope="col" /><th scope="col" colSpan="2">{Y.length ? labs[0] : labs[1]}</th>{Y.length > 0 && p && <th scope="col">{labs[1]}</th>}</tr></thead>
     <tbody>{main.r.map(([w, v, kk]) => { const o = p?.r.find(x => x[0] === w); return <tr key={w}><th scope="row">{kk ? <button type="button" onClick={() => go(kk)}>{w}</button> : w}</th><td className="wb"><i className={v < 0 ? 'dn' : ''} style={{width: `${Math.abs(v) / mx * 50}%`, [v < 0 ? 'right' : 'left']: '50%'}} /></td><td><b>{sg(v, g.u)}</b></td>{Y.length > 0 && p && <td>{o ? sg(o[1], g.u) : '–'}</td>}</tr>; })}
       <tr className="sum"><th scope="row">모두</th><td /><td><b>{sg(Y.length ? T : T2, g.u)}</b></td>{Y.length > 0 && p && <td>{T2 == null ? '–' : sg(T2, g.u)}</td>}</tr></tbody></table>{g.note && <p className="tno">{g.note}</p>}</section>; })}</>;
 }
@@ -34,7 +34,7 @@ export function Why({t, k, now, was, prev, item, go, labs}) {
 /* 최근 1년으로 볼 때: 더한 네 분기를 그대로 보여 준다 */
 export function Four({qs, D, m, k, fmt, go}) {
   if (m.bs) return <p className="tno">분기 말 숫자라 더하지 않고 마지막 분기 것을 써요.</p>; if (m.u) return null;
-  return <><h3>셈법</h3><p className="how">네 분기를 더한 값</p><div className="oline erw">{qs.map(q => <div key={q}><span><button type="button" onClick={() => go(k, q)}>{ql(q)}</button></span><b>{D[q]?.[k] == null ? '–' : `${fmt(D[q][k])}억 원`}</b></div>)}</div></>;
+  return <><h3>산식</h3><p className="how">네 분기를 더한 값</p><div className="oline erw">{qs.map(q => <div key={q}><span><button type="button" onClick={() => go(k, q)}>{ql(q)}</button></span><b>{D[q]?.[k] == null ? '–' : `${fmt(D[q][k])}억 원`}</b></div>)}</div></>;
 }
 /* 어느 회사든 그 분기 보고서로 */
 export function Files({t, qs, Q, q4}) {
