@@ -1,1 +1,1 @@
-(window.PRONEAR=window.PRONEAR||{})["065650"]=[["033320",[["p","모니터"]],null]];
+(window.PRONEAR=window.PRONEAR||{})["065650"]=[["033320",[["p","모니터"]],null]];(window.PROSEG=window.PROSEG||{})["065650"]=[["소프트웨어 (서비스수입)",10,[["064800","IT",26]]]];

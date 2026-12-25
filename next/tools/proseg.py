@@ -126,9 +126,11 @@ def proxies(c):   # 부문 번호 → 그 부문을 대표하는 상장 계열�
         if ':' in p or any(p in v for v in o.values()): continue
         z=[(sim((c,i),(p,j)),i) for i in range(len(SG[c])) for j in range(len(SG[p]))]
         if z and max(z)[0]>=.1: i=max(z)[1]; o[i]=[p]+[x for x in o[i] if x!=p][:1]
+    seen=set()   # 한 계열사는 한 부문만 대표한다 (CJ제일제당은 식품이지 BIO 가 아님)
+    for i in sorted(o,key=lambda i:(not any(a==c and w in SG[c][i][0] for a,w in HAND),-SG[c][i][2])): o[i]=[p for p in o[i] if p not in seen]; seen|=set(o[i])
     return o
 TIX={w[0]:i for i,w in enumerate(FW['w'])}
-VAGUE=re.compile(r'^(기타|제품|상품|용역|임가공|사업수익|전산|프로페셔널|서비스|국내|해외|수출|내수|부품|소재|라이선스 매출|제조|판매|유통|도소매|건축|교통|민수|개발|운영)?\s*(매출|수익|부문|사업|사업부|사업부문|서비스|상품|제품| 등| 외)*$')
+VAGUE=re.compile(r'^(기타|종속회사|라이선스|일반제제류|상품제품용역|제품|상품|용역|임가공|사업수익|전산|프로페셔널|서비스|국내|해외|수출|내수|부품|소재|라이선스 매출|제조|판매|유통|도소매|건축|교통|민수|개발|운영)?\s*(매출|수익|부문|사업|사업부|사업부문|서비스|상품|제품| 등| 외)*$')
 def bad(s): return bool(VAGUE.match(s[0].strip())) and (len(s[1])<4 or bool(VAGUE.match(s[1].split(' — ')[0].strip())))
 def rec(c,i,n=3):
     if bad(SG[c][i]) and not proxies(c).get(i): return []
@@ -136,6 +138,7 @@ def rec(c,i,n=3):
     for (b,j),v in L.items():
         if v>best.get(b,(0,0))[0]: best[b]=(v,j)
     f=collections.defaultdict(float); link=collections.Counter(); via=set(); pct=lambda b:SG[b][best[b][1]][2]
+    if c in PP.HOLD: nm=[p for p in nm if any(x.split(':')[-1]==p for x in BIZ.get(c,{}).get('p',[])) or any(n in nz(SG[c][i][0]+SG[c][i][1]) for n,b in LNF(c) if b==p)]   # 지주회사는 손으로 이었거나 이름이 적힌 계열사만
     for p in nm:   # 1) 대표 계열사의 이웃
         z=[b for b in PP.fused(p) if ok(c,b) and PP.score(p,b)>=.5][:12]
         for q,b in enumerate(z): f[b]+=2/(10+q); link[b]+=2; via.add(b)
@@ -146,7 +149,7 @@ def rec(c,i,n=3):
     for r,p in enumerate(pure):
         for q,b in enumerate(PP.fused(p)[:12]):
             if ok(c,b) and PP.score(p,b)>=.5: f[b]+=1/((2+r)*(10+q)); link[b]+=1
-    for t in sorted(themes(SG[c][i][0]+' '+SG[c][i][1])):   # 4) 같은 산업 낱말이 매출이나 제품에 뚜렷이 적힌 곳
+    for t in [] if c in PP.HOLD else sorted(themes(SG[c][i][0]+' '+SG[c][i][1])):   # 4) 같은 산업 낱말이 매출이나 제품에 뚜렷이 적힌 곳
         k=TIX[t[2:]]
         if len(FW['x'][k])<=130:
             for q,b in enumerate([b for b in own if k in PP.THM[b] and ok(c,b)][:6]): f[b]+=1/(10+q); link[b]+=2; via.add(b)
@@ -154,19 +157,23 @@ def rec(c,i,n=3):
         if PP.score(c,b)>=.35 and best.get(b,(0,))[0]>=.1: f[b]+=.03; link[b]+=1
     out=[]
     for b in sorted(f,key=lambda b:(-f[b],b)):
-        v,j=best.get(b,(0,None)); real=j is not None and v>=.2 and SG[b][j][2]>=10 and not bad(SG[b][j])
+        v,j=best.get(b,(0,None)); real=j is not None and v>=(.2 if b in via else .3) and SG[b][j][2]>=(10 if b in via else 25) and not bad(SG[b][j])
         if link[b]>=2 and (real or b in via): out.append([b,label(SG[b][j]) if real else '',round(SG[b][j][2]) if real else 0])
         if len(out)==n: break
     return out
 def label(s):   # 화면에 적을 부문 이름
-    a=re.sub(r'\s*(사업부문|사업부|부문|사업)$','',s[0]).strip() or s[0]; it=s[1].split(' — ')[0].strip(); it=re.sub(r'\s*(등|외)$','',it)
-    if VAGUE.match(a) and it: return it[:26].rstrip(' (,·')
+    s=[re.sub(r'\s*\d+(\.\d+)?%.*$','',s[0]),re.sub(r'\s*\d+(\.\d+)?%.*$','',s[1])]; a=re.sub(r'\s*(사업부문|사업부|부문|사업)(?: 계)?$| 계$','',re.sub(r'㈜|(?<=^SM)\)','',s[0])).strip() or s[0]; it=s[1].split(' — ')[0].strip(); it=re.sub(r'\s*(등|외)$','',it)
+    if VAGUE.match(a) and it: it=it[:26]; return (it[:it.rindex('(')] if it.count('(')>it.count(')') and it.rindex('(')>3 else it).rstrip(' (,·')
     if it and len(a)+len(it)<=24 and it not in a and not re.search('매출|제품|상품|용역',it) and it.count('(')==it.count(')'): a=f'{a} ({it})' if '(' not in it else a
-    return a[:26].rstrip(' (,·')
-def groups(c):   # 화면에 보일 부문: 매출의 10% 넘는 부문이 둘 이상이고, 그 가운데 추천이 있는 것
+    a=a[:26]; a=a[:a.rindex('(')] if a.count('(')>a.count(')') else a; return a.rstrip(' (,·')
+SKIP={('035810','가금'),('006880','식품 (고추장)'),('383800','폴리머'),('005440','푸드서비스'),('046310','레이더 디텍터'),('000390','건축용'),('112040','라이선스'),('376290','테블릿 디스플레이')}   # 읽어 보니 말만 같고 물건이 다른 부문
+def groups(c,cur=None):   # 화면에 보일 부문: 매출의 10% 넘는 부문이 둘 이상이고, 그 가운데 추천이 있는 것
+    # cur(이미 보이는 추천)을 주면, 가장 큰 부문과 이미 보이는 회사가 덮는 부문은 뺀다. 눈 가린 견주기에서 다 보이면 20 대 14 로 비겼고, 이렇게 거르면 33 대 9 로 이겼다
     S=[i for i,s in enumerate(SG[c]) if s[2]>=10]; o=[]
     if len(S)>=2:
         for i in S:
+            if (c,label(SG[c][i])) in SKIP: continue
+            if cur is not None and (SG[c][i][2]>=max(x[2] for x in SG[c]) or any(sim((c,i),(b,j))>=.15 for b in cur for j in range(len(SG[b])))): continue
             r=rec(c,i)
             if r: o.append([label(SG[c][i]),round(SG[c][i][2]),r])
     if not o and c in PP.HOLD:   # 부문 비중이 없는 지주회사: 대표 자회사마다

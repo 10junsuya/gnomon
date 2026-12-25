@@ -1,0 +1,1 @@
+(window.PRONEAR=window.PRONEAR||{})["032940"]=[];(window.PROSEG=window.PROSEG||{})["032940"]=[["전자부품",17,[["032500","RF (FILTER 류및 기타)",80]]]];

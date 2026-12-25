@@ -1,1 +1,1 @@
-(window.PRONEAR=window.PRONEAR||{})["192650"]=[["089010",[["p","카메라모듈"]],null]];
+(window.PRONEAR=window.PRONEAR||{})["192650"]=[["089010",[["p","카메라모듈"]],null]];(window.PROSEG=window.PROSEG||{})["192650"]=[["CCM",37,[["190510","CCM (카메라모듈)",100]]]];

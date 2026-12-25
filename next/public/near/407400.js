@@ -1,1 +1,1 @@
-(window.PRONEAR=window.PRONEAR||{})["407400"]=[["013990",[],["재고일수 (DIO)",194.8,329.4]]];
+(window.PRONEAR=window.PRONEAR||{})["407400"]=[["013990",[],["재고일수 (DIO)",194.8,329.4]]];(window.PROSEG=window.PROSEG||{})["407400"]=[["유아용 의류",17,[["069640","유아동복",63]]]];

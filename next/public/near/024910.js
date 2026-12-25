@@ -1,1 +1,1 @@
-(window.PRONEAR=window.PRONEAR||{})["024910"]=[["023810",[],["유형자산 ÷ 매출",1.0,61.9]],["092200",[["p","DCT"]],["유형자산 ÷ 매출",1.0,54.4]],["122690",[],["유형자산 ÷ 매출",1.0,43.2]]];(window.PROSEG=window.PROSEG||{})["024910"]=[["AUTO T/M부품",62,[["010100","SEOHAN AUTO MEXIC (H/SHAFT",35],["010580","AUTO PART (자동차조립용)",27]]],["ACTUATOR (DCT 미션부품)",12,[["437730","DCT",22]]]];
+(window.PRONEAR=window.PRONEAR||{})["024910"]=[["023810",[],null],["092200",[["p","DCT"]],null],["122690",[],null]];

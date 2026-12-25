@@ -1,1 +1,1 @@
-(window.PRONEAR=window.PRONEAR||{})["024900"]=[["067570",[["p","TRIM","DOOR"]],null],["012330",[],null],["010690",[["p","MODULE"]],null]];
+(window.PRONEAR=window.PRONEAR||{})["024900"]=[["067570",[["p","TRIM","DOOR"]],null],["012330",[],null],["010690",[["p","MODULE"]],null]];(window.PROSEG=window.PROSEG||{})["024900"]=[["DOOR TRIM",13,[["007860","자동차 부품 제조",94]]]];

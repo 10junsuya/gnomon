@@ -1,1 +1,1 @@
-(window.PRONEAR=window.PRONEAR||{})["452430"]=[["418420",[],["영업이익률",2.2,-143.9]],["108320",[],null]];
+(window.PRONEAR=window.PRONEAR||{})["452430"]=[["418420",[],["영업이익률",2.2,-143.9]],["108320",[],null]];(window.PROSEG=window.PROSEG||{})["452430"]=[["Chip set",38,[["320000","Chip 검사장비",58],["037400","SET TV 및 LED PKG",85],["036170","LED (CHIP LED)",56]]]];

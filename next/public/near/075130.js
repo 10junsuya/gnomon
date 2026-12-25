@@ -1,0 +1,1 @@
+(window.PRONEAR=window.PRONEAR||{})["075130"]=[];(window.PROSEG=window.PROSEG||{})["075130"]=[["Plantynet TaiwanPLANTYNET",18,[["403850","콘텐츠",65],["052220","콘텐츠",39],["389140","콘텐츠 제작",57]]]];

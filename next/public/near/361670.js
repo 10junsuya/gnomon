@@ -1,1 +1,1 @@
-(window.PRONEAR=window.PRONEAR||{})["361670"]=[];(window.PROSEG=window.PROSEG||{})["361670"]=[["칩형온습도센서",17,[["396470","THC (초정밀 온습도 제어장비)",73]]],["압력센서",14,[["424980","파운드리",10]]]];
+(window.PRONEAR=window.PRONEAR||{})["361670"]=[];(window.PROSEG=window.PROSEG||{})["361670"]=[["칩형온습도센서",17,[["396470","THC (초정밀 온습도 제어장비)",73]]]];

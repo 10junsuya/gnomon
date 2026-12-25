@@ -30,6 +30,8 @@ def brand(n):
     if m: return m[1][:2] if m[1].startswith('HD') and m[1]!='HDC' else m[1]
     b=n[:2]; return None if b in GEN or not re.match('[가-힣]{2}',b) else b
 SUB={frozenset((a,b)) for a,v in json.load(open(__file__.rsplit('/',1)[0]+'/sub.json')).items() for b in v}   # 보고서와 공시에서 찾은 모회사와 자회사 (prosub.py)
+for _a,_v in json.loads((lambda s:s[s.index('BIZ = {')+6:s.rindex('}')+1])(open(__file__.rsplit('/',1)[0]+'/../src/prohold.js').read())).items():   # 지주회사 표에 적은 자회사
+    for _p in _v.get('p',[]): SUB.add(frozenset((_a,_p.split(':')[-1])))
 def kin(a,b):
     if frozenset((a,b)) in SUB: return True
     m,n=[re.sub(r'\s','',C[x][0]) for x in (a,b)]; x,y=brand(m),brand(n)

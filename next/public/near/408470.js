@@ -1,1 +1,1 @@
-(window.PRONEAR=window.PRONEAR||{})["408470"]=[["094480",[],null],["060250",[],null]];
+(window.PRONEAR=window.PRONEAR||{})["408470"]=[["094480",[],null],["060250",[],null]];(window.PROSEG=window.PROSEG||{})["408470"]=[["모바일 월렛",14,[["036030","모바일상품권",32],["042510","솔루션 (모바일보안)",49]]]];

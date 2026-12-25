@@ -1,1 +1,1 @@
-(window.PRONEAR=window.PRONEAR||{})["078070"]=[];(window.PROSEG=window.PROSEG||{})["078070"]=[["스위치 등 (유무선 인터넷 데이터 전송장비)",53,[["230240","BroadbandAccess",79],["039560","",0],["479960","",0]]],["FTTH (유선 인터넷 데이터 전송장비)",40,[["230240","BroadbandAccess",79],["039560","",0],["479960","",0]]]];
+(window.PRONEAR=window.PRONEAR||{})["078070"]=[];(window.PROSEG=window.PROSEG||{})["078070"]=[["스위치 등 (유무선 인터넷 데이터 전송장비)",53,[["230240","BroadbandAccess",79],["039560","",0],["479960","",0]]],["FTTH (유선 인터넷 데이터 전송장비)",40,[["230240","BroadbandAccess",79]]]];

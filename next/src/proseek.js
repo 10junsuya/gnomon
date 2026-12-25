@@ -6,7 +6,7 @@ const LQ = '2026Q3';
 /* 금융지주로 공시하는 곳 */
 const FH = /금융지주|^신한지주$|^KB금융$/;
 /* 표에 쓰는 업종: 공시 업종이 실제 사업과 다르면 실제 업종을 앞에 */
-export const indOf = (P, c) => { const l = P.co[c][2], b = BIZ[c]?.i; return !b || b.includes(l) ? l : `${b.join(', ')}${l === '지주·투자' ? ' (지주회사)' : ''}`; };
+export const indOf = (P, c) => { const l = P.co[c][2], b = BIZ[c]?.i; return !b || b.includes(l) ? l : `${b.join(', ')}${l === '지주·투자' || BIZ[c].h ? ' (지주회사)' : ''}`; };
 const mixed = (P, code) => !!wasOf(P, code)?.say;
 export const EVT = {cb: '전환사채 발행', bw: '신주인수권부사채 발행', eb: '교환사채 발행', paid: '유상증자', both: '유무상증자', free: '무상증자', buy: '자사주 취득', burn: '주식 소각', sell: '자사주 처분', red: '감자', refix: '전환가액 조정', div: '배당 결정', merge: '합병', split: '분할이나 주식 교환', acq: '다른 회사 지분이나 영업 취득', disp: '다른 회사 지분이나 영업 처분', own: '최대주주 변경', ceo: '대표이사 변경', fac: '시설투자나 부동산 취득', con: '공급계약 체결', end: '공급계약 해지', stop: '영업정지나 생산중단', loan: '단기차입금 증가', guar: '다른 회사 빚보증', law: '소송', fraud: '횡령이나 배임 (혐의 포함)', late: '불성실공시법인 지정', mgmt: '관리종목이나 상장폐지 안내', halt: '주권 매매거래정지', reorg: '회생이나 부도'};
 export const EVG = [['자금 조달', ['cb', 'bw', 'eb', 'paid', 'both', 'loan']], ['자본 변동', ['free', 'buy', 'burn', 'sell', 'red', 'refix', 'div']], ['지배구조·M&A', ['merge', 'split', 'acq', 'disp', 'own', 'ceo']], ['사업', ['con', 'end', 'fac', 'stop', 'guar']], ['다툼과 시장 조치', ['law', 'fraud', 'late', 'mgmt', 'halt', 'reorg']]];
@@ -28,7 +28,7 @@ const odd = (k, v) => (k === 'invd' || k === 'ard') && v > 730;   // 원가나 �
 
 /* 조건 하나를 회사 하나에: null = 자료가 없어 못 셈, false = 아님, 아니면 까닭 */
 function test0(c, code, {P, F, W, table}) {
-  if (c.t === 'i') { /* 공시 업종이 지주이거나 실제 사업과 다르면 실제 업종으로도 본다 */ const l = P.co[code][2], b = BIZ[code]?.i.find(x => c.k.includes(x)); return c.k.includes(l) ? {s: l} : b ? {s: b} : c.k.includes('지주·투자') && /홀딩스|지주$/.test(P.co[code][0]) ? {s: '지주회사'} : c.k.includes('금융지주') && FH.test(P.co[code][0]) ? {s: '금융지주'} : false; }
+  if (c.t === 'i') { /* 공시 업종이 지주이거나 실제 사업과 다르면 실제 업종으로도 본다 */ const l = P.co[code][2], b = BIZ[code]?.i.find(x => c.k.includes(x)); return c.k.includes(l) ? {s: l} : b ? {s: b} : c.k.includes('지주·투자') && (BIZ[code]?.h || /홀딩스|지주$/.test(P.co[code][0])) ? {s: '지주회사'} : c.k.includes('금융지주') && FH.test(P.co[code][0]) ? {s: '금융지주'} : false; }
   if (c.t === 'k') return P.co[code][1] === c.k ? {s: c.k} : false;
   if (c.t === 'e') { /* 자회사가 한 일은 그 회사가 한 일로 세지 않는다. 넣고 싶으면 조건 줄에서 고른다 */ const from = back(F.asof, c.m), a = c.k.flatMap(k => (F.ev[code]?.[k] || []).filter(e => e[0] >= from && (c.sub || !e[2])).map(e => [e[0], e[1], e[2], k])).sort((x, y) => (x[0] < y[0] ? 1 : -1)); return c.no ? (a.length ? false : {s: '없음'}) : a.length ? {s: `${jo(a[0][0])}${a.length > 1 ? `, ${a.length}건` : ''}`, x: a, o: +a[0][0]} : false; }
   if (c.t === 'w') { const i = W.w.findIndex(w => w[0] === c.k), h = W.x[i]?.[code]; return h && h[0] >= (c.any ? 1 : 3) ? {s: h[2], q: 1, o: h[1]} : false; }

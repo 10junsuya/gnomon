@@ -1,0 +1,1 @@
+(window.PRONEAR=window.PRONEAR||{})["0155E0"]=[];(window.PROOVS=window.PROOVS||{})["0155E0"]=[[[["NXPI","NXP"],["TXN","텍사스인스트루먼트"]],"20260828","현재 당사는 온도센서 IC 분야에서 글로벌 경쟁사(유럽 NXP, 미국 Texas Instruments 등)와 동일 응용시장에서 경쟁하고 있으며, 해당 기술 인프라는 지자기센서 IC의 광대역 온도 동작 성능 확보에도 활용되고 있습니다"]];

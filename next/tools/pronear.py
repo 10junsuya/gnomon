@@ -59,12 +59,13 @@ def why(a,b):
         z=[(abs(FI[a][k]-FI[b][k])/WD[k],k) for k in WD if k in FI[a] and k in FI[b]]
         if z and max(z)[0]>=1: k=max(z)[1]; d=[k,round(FI[a][k],1),round(FI[b][k],1)]
     return o,d
-def segs():   # 부문마다 비슷한 회사 (proseg.py): 부문이 둘 넘는 회사와, 부문 비중이 없는 지주회사
-    return {c:g for c in CC if (g:=SEG.groups(c)) and (len(g)>=2 or c in PP.HOLD)}
+def segs():   # 부문마다 비슷한 회사 (proseg.py): 지주회사는 모든 부문, 다른 회사는 위 추천이 덮지 못한 부문만
+    return {c:g for c in CC if (g:=SEG.groups(c,None if c in PP.HOLD else (PEER[c][0]+' '+PEER[c][1]).split()))}
+FOR=json.load(open(os.path.dirname(os.path.abspath(__file__))+'/foreign.json'))   # 사업보고서가 이름 댄 해외 경쟁사 가운데 본 앱에 화면이 있는 곳. 160짝을 읽어 48짝만 남김 (나머지는 고객이거나 이름만 같음)
 def build(): return {c:[[b,*why(c,b)] for b in v[0].split()+v[1].split()] for c,v in sorted(PEER.items()) if c not in PP.HOLD and (v[0] or v[1])}
-def text(c,v,g): return f'(window.PRONEAR=window.PRONEAR||{{}})["{c}"]={json.dumps(v,ensure_ascii=False,separators=(",",":"))};'+(f'(window.PROSEG=window.PROSEG||{{}})["{c}"]={json.dumps(g,ensure_ascii=False,separators=(",",":"))};' if g else '')
+def text(c,v,g,w=None): return f'(window.PRONEAR=window.PRONEAR||{{}})["{c}"]={json.dumps(v,ensure_ascii=False,separators=(",",":"))};'+(f'(window.PROSEG=window.PROSEG||{{}})["{c}"]={json.dumps(g,ensure_ascii=False,separators=(",",":"))};' if g else '')+(f'(window.PROOVS=window.PROOVS||{{}})["{c}"]={json.dumps(w,ensure_ascii=False,separators=(",",":"))};' if w else '')
 if __name__=='__main__':
-    out=build(); G=segs(); D=PUB+'near/'; T={c:text(c,out.get(c,[]),G.get(c)) for c in sorted(set(out)|set(G))}
+    out=build(); G=segs(); D=PUB+'near/'; T={c:text(c,out.get(c,[]),G.get(c),FOR.get(c)) for c in sorted(set(out)|set(G)|set(FOR))}
     if '--check' in sys.argv:
         bad=sum(open(f'{D}{c}.js').read()!=t for c,t in T.items() if os.path.exists(f'{D}{c}.js'))
         for c,v in out.items(): bad+=len({x[0] for x in v})!=len(v) or any(x[0]==c or PP.kin(c,x[0]) for x in v)

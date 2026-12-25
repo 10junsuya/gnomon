@@ -1,1 +1,1 @@
-(window.PRONEAR=window.PRONEAR||{})["274400"]=[["276040",[],null],["431190",[],["유형자산 ÷ 매출",320.7,53.6]]];(window.PROSEG=window.PROSEG||{})["274400"]=[["Virtual Training (가상훈련)",71,[["276040","XR 교육ㆍ훈련",83]]],["Virtual Testing (스마트모빌리티)",29,[["424960","비모빌리티 (산업)",39]]]];
+(window.PRONEAR=window.PRONEAR||{})["274400"]=[["276040",[],null],["431190",[],["유형자산 ÷ 매출",320.7,53.6]]];(window.PROSEG=window.PROSEG||{})["274400"]=[["Virtual Testing (스마트모빌리티)",29,[["424960","비모빌리티 (산업)",39]]]];

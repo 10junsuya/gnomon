@@ -1,1 +1,1 @@
-(window.PRONEAR=window.PRONEAR||{})["052330"]=[["051360",[["p","산업용모니터","송도"],["s","산업용모니터",40]],null]];
+(window.PRONEAR=window.PRONEAR||{})["052330"]=[["051360",[["s","산업용모니터",40]],null]];

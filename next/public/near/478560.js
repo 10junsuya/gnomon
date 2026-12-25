@@ -1,0 +1,1 @@
+(window.PRONEAR=window.PRONEAR||{})["478560"]=[];(window.PROOVS=window.PROOVS||{})["478560"]=[[[["HON","하니웰"]],"20260324","… 연평균 약 4.7%의 성장세를 보이면서 2027년 936억 달러의 규모로 성장할 것으로 전망되며, 3M, Honeywell, Dupont 등 상위 10개 기업의 시장점유율이 높습니다 …"]];

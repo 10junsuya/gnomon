@@ -1,1 +1,1 @@
-(window.PRONEAR=window.PRONEAR||{})["163560"]=[["004840",[["p","DRB","동일고무벨트"],["m","SBR고무","슬리브"]],null]];
+(window.PRONEAR=window.PRONEAR||{})["163560"]=[["004840",[["p","DRB","동일고무벨트"],["m","C/TBOX","CR고무"]],null]];

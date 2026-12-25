@@ -1,1 +1,1 @@
-(window.PRONEAR=window.PRONEAR||{})["066310"]=[["080520",[["p","DIODE"]],["영업이익률",5.1,-11.5]],["017900",[],null],["429270",[["p","SENSOR"]],["영업이익률",5.1,-62.8]]];
+(window.PRONEAR=window.PRONEAR||{})["066310"]=[["080520",[["p","DIODE"]],["영업이익률",5.1,-11.5]],["017900",[],null],["429270",[["p","SENSOR"]],["영업이익률",5.1,-62.8]]];(window.PROSEG=window.PROSEG||{})["066310"]=[["Laser Beam Printer",24,[["110990","LASER Solution",61]]]];

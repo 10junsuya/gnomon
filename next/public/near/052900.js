@@ -1,1 +1,1 @@
-(window.PRONEAR=window.PRONEAR||{})["052900"]=[["067310",[["p","RING","반도체재료"]],null],["064760",[],["영업이익률",15.4,28.0]]];
+(window.PRONEAR=window.PRONEAR||{})["052900"]=[["067310",[["p","RING","반도체재료"]],null],["064760",[],["영업이익률",15.4,28.0]]];(window.PROSEG=window.PROSEG||{})["052900"]=[["Turnkey Box",31,[["078350","SSD (제 조용 역기타)",32]]]];

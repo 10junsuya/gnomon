@@ -1,1 +1,1 @@
-(window.PRONEAR=window.PRONEAR||{})["054940"]=[["069510",[["p","AUDIO","SPEAKER"]],null],["041590",[["p","인테리어"]],null],["317400",[],null],["066620",[["p","인테리어"]],null],["039570",[],null]];
+(window.PRONEAR=window.PRONEAR||{})["054940"]=[["069510",[["p","AUDIO","SPEAKER"]],null],["041590",[["p","인테리어"]],null],["317400",[],null],["066620",[["p","인테리어"]],null],["039570",[],null]];(window.PROSEG=window.PROSEG||{})["054940"]=[["엠소닉 (Speaker, Audio)",22,[["008700","Audio제품",99]]]];

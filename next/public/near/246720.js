@@ -1,0 +1,1 @@
+(window.PRONEAR=window.PRONEAR||{})["246720"]=[];(window.PROSEG=window.PROSEG||{})["246720"]=[["시료 전처리 시스템",16,[["214150","",0],["149980","",0],["219750","",0]]]];(window.PROOVS=window.PROOVS||{})["246720"]=[[[["ABT","애보트"]],"20260331","시장을 주도하는 회사는 bioMerieux, Danaher ,Becton Dickinson 및 Abbott이며, 4개의 회사가 전체 시장의 86.5%를 차지하고 있습니다"]];

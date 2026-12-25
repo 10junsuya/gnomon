@@ -1,1 +1,1 @@
-(window.PRONEAR=window.PRONEAR||{})["002630"]=[["278650",[["p","CRO"]],null],["215380",[],null]];
+(window.PRONEAR=window.PRONEAR||{})["002630"]=[["278650",[["p","CRO"]],null],["215380",[],null]];(window.PROSEG=window.PROSEG||{})["002630"]=[["생물소재등 (실험장비 CRO)",34,[["291650","CRO",44]]]];
