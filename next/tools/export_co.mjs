@@ -100,7 +100,7 @@ for (const t of ticks) {
     money: co.money || '', chain: (co.chain || '').trim(), role: C?.role || '', lab: C?.lab?.length === 2 ? C.lab : ['사 오는 곳', '파는 곳'],
     up: [...(C?.up || []).map(link), ...(BACK.up[t] || [])], down: [...(C?.down || []).map(link), ...(BACK.down[t] || [])], rel: (co.rel || []).filter(isCo).map(r => [name(r), r, '', isKr(r) ? 1 : 0]), peers: suggest(t),
     asof: MORE[t]?.asof || P?.asof || '', src: [...(INTRO[t]?.src || []), ...(MORE[t]?.src || []), ...(P?.src || [])].filter(s => /^https:\/\//.test(s[1] || '') && !WEAK.test(s[1])).filter((s, i, a) => a.findIndex(x => x[1] === s[1]) === i), gen: P?.gen || null, cats, art,
-    q: fresh(t) ? Q.co[t] : null, f: fresh(t) && (F.co[t] || []).length ? ROWS[t] : null, vs: versus(t), inv: INVEST[t] || null, news: (D.news[t] || []).slice(0, 8)});
+    q: fresh(t) ? Q.co[t] : null, f: fresh(t) && (F.co[t] || []).length ? ROWS[t] : null, vs: versus(t), inv: INVEST[t] || null, ...(fs.existsSync(path.join(here, 'figs', t + '.json')) ? {fig: JSON.parse(fs.readFileSync(path.join(here, 'figs', t + '.json'), 'utf8'))} : {}), news: (D.news[t] || []).slice(0, 8)});
 }
 /* 비교와 관심 회사, Pro 회사 찾기가 읽는 표. 회사 화면과 같은 ROWS 에서 셈해요. m = [매출, 본업 이익, 순이익, 최근 네 분기 매출] */
 { const CN = {KRW: '원', USD: '달러', EUR: '유로', JPY: '엔', GBP: '파운드', CAD: '캐나다달러', TWD: '대만달러', CNY: '위안', NOK: '크로네', SEK: '크로나', DKK: '덴마크 크로네'}, NOV = '밝히지 않음', NOQ = '노몬에 아직 없음';
