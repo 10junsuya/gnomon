@@ -29,7 +29,8 @@ import './proco.css';
 
 const PAGE = {'000660': 'SKHY'};   // 미국 기호로 만든 페이지
 const loadCo = t0 => new Promise(ok => { const t = PAGE[t0] || t0; const s = document.createElement('script'); s.src = `./co/${t}.js`; s.onload = () => ok(window.NOMON?.[t]); s.onerror = () => ok(null); document.head.append(s); });
-const load = () => new Promise((ok, no) => { if (window.PROKR) return ok(window.PROKR); const s = document.createElement('script'); s.src = './prokr.js'; s.onload = () => ok(window.PROKR); s.onerror = no; document.head.append(s); });
+const put = f => new Promise((ok, no) => { const s = document.createElement('script'); s.src = f; s.onload = ok; s.onerror = no; document.head.append(s); });
+const load = () => (window.PROKR?.peer ? Promise.resolve(window.PROKR) : Promise.all([window.PROKR ? 0 : put('./prokr.js'), window.PROPEER ? 0 : put('./propeer.js').catch(() => 0)]).then(() => { window.PROKR.peer = window.PROPEER?.co || {}; return window.PROKR; }));
 const div = (a, b) => (a == null || !b ? null : a / b);
 /* k 칸, t 이름, u 단위(won 억 원, pct, day), how 셈법, sub 들여쓰기 */
 const ROWS = [
@@ -92,7 +93,7 @@ function XSrc({t, m, q, D}) {
 const PANES = ['.tmid', '.tright', '.tleft'];
 /* 보던 자리를 주소에 적는다: 새로 고치거나 뒤로 가도 그 자리 */
 const LAST = '2026Q3';
-const AT = () => Object.fromEntries(new URLSearchParams(location.hash.slice(1)));
+const AT = () => { const a = Object.fromEntries(new URLSearchParams(location.hash.slice(1))); return a.t && !a.p ? {q: "2026Q3", ...a, p: "0.0"} : a; };
 /* 왼쪽: 같은 업종에서 자산이 큰 회사 */
 function Near({P, t, go, over = [], flip}) {
   const g = useMemo(() => vsNear(P, t), [P, t]); if (!g.a.length) return null;
