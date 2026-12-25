@@ -171,6 +171,8 @@ def cols(sec, K, me):
         while j < len(L) and '|' in L[j] and j < i + 40:
             c = [n_(x) for x in L[j].split('|')]; W = len(H); C = [c[a]] if len(c) >= W else [c[len(c) - (W - a)]] if len(c) >= W - a and len(c) - (W - a) >= 0 else []
             if len(c) == W + 1: C = [c[a + 1]]
+            T_ = [x for x in c[c.index(C[0]) + 1:] if not re.fullmatch(r'부|여|(?:해당 ?)?(?:없음|무)|국내|수입|국 내|수 입', x)] if C else []
+            if len(T_) > 1 and all(x in ('-', '－', '−', '--') for x in T_) and any(re.search(r'20\d\d|제 ?\d+ ?기|매입 ?금?액', x) for x in H[a + 1:]): j += 1; continue   # 해마다의 금액이 모두 '-': 산 것이 없는 곳
             for x in C if ok else []:
                 if not x or num(x) is not None or re.search(r'습니다|\d{3}', x) or SUPNO.search(x): continue
                 P = [clean(y) for p in pieces(x) for y in re.split(r'(?<=[가-힣)]) ?(?:및|와|과) (?=[가-힣A-Z(㈜])', p)]
