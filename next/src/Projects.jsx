@@ -1,6 +1,6 @@
 // 프로젝트: 목록(산업·나라·종류로 거르기)과 한 프로젝트의 상세. 자료는 지금 노몬 앱의 프로젝트 82건 그대로
 import {CoA} from './find';
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import P from './proj.json';
 import Hairline from './Hairline';
 const FIG = {sgus: ['campus', '건물 여덟 동이 두 줄로 선 데이터센터 단지 그림', '데이터센터 단지. 건물에 마우스를 올리면 솟아올라요']};
@@ -13,7 +13,12 @@ const head = p => p.st.split(' · ')[0];
 
 function List() {
   const [ind, setInd] = useState(Q.get('i') || '');
-  const [r, setR] = useState(''); const [kind, setKind] = useState(''); const [w, setW] = useState(false);
+  const [r, setR] = useState(Q.get('r') || ''), [kind, setKind] = useState(Q.get('kind') || ''), [w, setW] = useState(Q.get('w') === '1');
+  useEffect(() => { /* 고른 것을 주소에 남긴다: 새로 고치거나 보내 줘도 그대로 */
+    const q = new URLSearchParams(location.search);
+    for (const [k, v] of [['i', ind], ['r', r], ['kind', kind], ['w', w ? '1' : '']]) v ? q.set(k, v) : q.delete(k);
+    history.replaceState(null, '', '?' + q + location.hash);
+  }, [ind, r, kind, w]);
   const rows = P.filter(p => (!ind || p.ind === ind) && (!r || p.r === r) && (!kind || p.kind === kind) && (!w || p.w));
   const regions = [...new Set(P.map(p => p.r))];
   return (
