@@ -24,6 +24,31 @@ for g in sorted(glob.glob(f'{D}/detail-*.json')):
         s = Q.index(min(by)); e = Q.index(max(by))
         rows = [[r1(x) for x in by[q][1:18]] + [by[q][18] if len(by[q]) > 18 else 0] if q in by else None for q in Q[s:e + 1]]
         co[c] = [i['n'], {'유가증권': '코스피'}.get(i['m'], i['m']), ind(i['k'] or ''), v.get('fs') or i['f'], i['fy'], rcp.get(c), s, rows]
+# 내보내기 전 검사: 셈으로 모순이 드러난 칸은 비운다. 외화로 적는 회사는 통화를 알기 전까지 넣지 않는다
+USD = {'241560': '2023Q4'}   # 두산밥캣: 2024년부터 천 달러로 적는다. 2023년 4분기는 두 통화를 뺀 값이라 함께 비운다
+C = {k: i for i, k in enumerate(cols)}; bad = []
+def drop(c, q, r, ks, why):
+    for k in ks:
+        if r[C[k]] is not None: bad.append([c, co[c][0], q, k, r[C[k]], why]); r[C[k]] = None
+for c in [c for c in co if c[0] == '9']: bad.append([c, co[c][0], '', '모두', None, '외화 회사']); del co[c]
+for c, v in co.items():
+    R = v[7]; qn = [Q[v[6] + i] for i in range(len(R))]
+    for q, r in zip(qn, R):
+        if not r: continue
+        g = lambda k: r[C[k]]
+        if c in USD and q >= USD[c]: drop(c, q, r, cols, '외화'); continue
+        if g('assets') is not None and g('assets') <= 0: drop(c, q, r, ['assets', 'liab', 'ca', 'cl'], '자산이 0')
+        if None not in (g('assets'), g('liab'), g('eq')) and abs(g('assets') - g('liab') - g('eq')) > max(1, abs(g('assets')) * .01): drop(c, q, r, ['assets', 'liab', 'eq'], '자산≠부채+자본')
+        if None not in (g('rev'), g('cogs'), g('gp')) and abs(g('rev') - g('cogs') - g('gp')) > max(1, abs(g('rev')) * .01) and g('cogs') >= 0: drop(c, q, r, ['cogs', 'gp'], '매출-원가≠총이익')
+        if g('rev') is not None and g('rev') < 0 and v[2] not in ('은행', '증권', '보험', '금융', '금융지주', '금융지원'): drop(c, q, r, ['rev', 'cogs', 'gp', 'sga', 'op', 'ni'], '매출이 음수')
+        if g('cogs') is not None and g('cogs') < 0 and g('gp') is not None and g('rev') is not None and g('gp') > g('rev'): drop(c, q, r, ['cogs', 'gp'], '원가가 음수')
+    for k in ('rev', 'op', 'ni', 'assets'):   # 앞뒤 분기보다 100배 넘게 튀었다 돌아온 것
+        for i in range(1, len(R) - 1):
+            if R[i] and R[i - 1] and R[i + 1]:
+                x, a, b = R[i][C[k]], R[i - 1][C[k]], R[i + 1][C[k]]
+                if k in ('rev', 'assets') and None not in (x, a, b) and a > 5 and abs(x) > 100 * a and (abs(x) > 100 * abs(b) or b < 0): drop(c, qn[i], R[i], cols[:8] if k == 'rev' else ['assets', 'liab', 'eq'], '100배 튐')
+json.dump(bad, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'prokr-비운칸.json'), 'w'), ensure_ascii=False, indent=0)
+print('비운 칸', len(bad), '회사', len({b[0] for b in bad}))
 out = {'asof': asof, 'cols': cols, 'names': names, 'Q': Q, 'co': co}
 s = 'window.PROKR=' + json.dumps(out, ensure_ascii=False, separators=(',', ':'))
 p = os.path.join(os.path.dirname(__file__), '..', 'public', 'prokr.js'); open(p, 'w').write(s)
