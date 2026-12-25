@@ -76,6 +76,8 @@ def table(R, pre, unit):
     a, p = newest(am), newest(pc)
     if p is not None and a is not None and when(h[a]) and when(h[p]) and when(h[a]) != when(h[p]): p = None
     use = F(USE); it = [i for i in F(ITEM, USE) if i not in sup and i not in am and i not in pc and not KIND.search(h[i])]; raw = [i for i in it if re.fullmatch(r'(?:주요 ?)?원 ?재 ?료 ?(?:명|품목)?', h[i])]; it = raw[:1] if raw and sup and len(it) > 1 and re.search(r'^(?:제 ?품 ?)?품 ?목', h[it[0]]) and raw[0] > sup[0] else it[-1:] if len(it) > 1 and re.search(r'제품|부문', h[it[0]]) else it[:1]
+    two = [i for i in F(ITEM, USE) if i not in sup and i not in am and i not in pc]
+    if len(two) > 1 and it == two[:1] and two[1] == two[0] + 1 and re.fullmatch(r'원 ?부? ?재 ?료|부 ?재 ?료|상 ?품|제 ?품', n_(R[k][it[0]]) if len(R[k]) == W else ''): it = two[1:2]   # '품목 | 품명'에서 품목 칸에는 갈래만 적힘
     kd = F(KIND)[:1]; it = it or kd
     if not it or (a is None and p is None and not sup): return []
     seg = [i for i in F(SEG, re.compile(r'년 ?도|기 ?간|연 ?도')) if i < it[0] and i not in kd][:1]; yc = [i for i in F(re.compile(r'년 ?도|기 ?간|연 ?도')) if i < it[0]][:1]; left = min([x for x in am + pc] or [W]); out, prev = [], [''] * W
