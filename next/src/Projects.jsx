@@ -30,7 +30,7 @@ function List() {
           <label className="check"><input type="checkbox" checked={w} onChange={e => setW(e.target.checked)} />계획이 바뀐 것만</label>
           <span className="count" role="status">{rows.length}건</span>
         </div>
-        <div className="tblwrap"><table className="tbl">
+        <div className="tblwrap"><table className="tbl prj">
           <thead><tr><th>프로젝트</th>{!ind && <th>산업</th>}<th>나라</th><th>지금 상태</th><th>시작</th><th>참여 회사</th></tr></thead>
           <tbody>{rows.map(p => { const cs = cos(p); return (
             <tr key={p.id}>
