@@ -183,4 +183,9 @@ D['how']=H
 D['th']=json.load(open('tools/indthing-semi.json'))   # 쓰이는 것: 그게 뭔지, 만드는 회사
 bad=[(x[0],t) for _,L in D['th']['g'] for x in L for t in x[4] if t not in use];assert not bad,bad
 D['util']=json.load(open('tools/indrate-semi.json'));D['util']['no']=[t for t in use if t in D['util']['seen'] and t not in {x[0] for x in D['util']['L']}];D['util']['later']=[t for t in use if t not in D['util']['seen']];D['util'].pop('seen')   # 가동률: 같은 공장의 지난해와 올해 (tools/indrate.py)
+# 수출: 관세청 품목별 국가별 수출입실적 (이용허락범위 제한 없음). 금액은 달러, 무게는 kg
+X=json.load(open('tools/export-kr.json'));NM=[('8542','집적회로 전체',0),('8542321010','D램',1),('8542323000','복합구조칩 (HBM 포함)',1),('8542321030','플래시 메모리',1),('854231','프로세서·컨트롤러',1),('852351','SSD 등 저장장치',0),('8486','반도체·디스플레이 제조장비',0)]
+XM=sorted(X['hs']['8542']['m']);assert all(sorted(X['hs'][h]['m'])==XM for h,_,_ in NM),'달이 안 맞음'
+CM=[m for m in XM if m>='202501'];D['exp']={'m':XM,'cm':CM,'at':X['asof'],'L':[[h,n,sub,[X['hs'][h]['m'][m][0] for m in XM],[X['hs'][h]['m'][m][1] for m in XM],[[c,[v.get(m,[0])[0] for m in CM]] for c,v in X['hs'][h]['c'].items() if len(v)>=len(CM)-1]] for h,n,sub in NM]}
+for i in range(len(XM)):assert sum(r[3][i] for r in D['exp']['L'] if r[2])<=D['exp']['L'][0][3][i],'부분이 전체보다 큼'
 import os;os.makedirs('public/ind',exist_ok=True);open('public/ind/semi.js','w').write('(window.PROIND=window.PROIND||{}).semi='+json.dumps(D,ensure_ascii=False,separators=(',',':'))+';')
