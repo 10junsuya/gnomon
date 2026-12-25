@@ -1,0 +1,1 @@
+(window.PROFACT=window.PROFACT||{})["007980"]={"y":2025,"r":"20260318001472","d":"20260318","make":[{"t":"우모 > DUCK DOWNGOOSE DOWN > 천안공장","u":"ton","cap":{},"out":{"2025":1008.0},"rate":{},"ok":0,"q":["우 모 | DUCK DOWNGOOSE DOWN | 천안공장 | 1,008 | 85,240"],"s":0}]}

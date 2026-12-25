@@ -2,7 +2,7 @@
 import {vsPlace, vsYear} from './ProVs';
 import {evAfter, evFixed, won} from './ProEvh';
 import {chNews} from './ProChx';
-import {agoOf} from './prowas';
+import {agoOf, prevOf, reOf} from './prowas';
 
 const LQ = '2026Q3', QE = '20260930', U = {pct: '%', pct2: '%', day: '일', yr: '년'};
 const ROWS = {'009150': ['rev', 'op', 'opm', 'xcapm', 'xsubm', 'ni', 'fcf', 'invd', 'debt'], '042660': ['rev', 'op', 'opm', 'xbk', 'ni', 'fcf', 'invd', 'debt'], '105560': ['op', 'ni', 'xii', 'xfee', 'xnim', 'xprov', 'xnpl', 'xcet'], '196170': ['rev', 'xtech', 'op', 'opm', 'ni', 'xrd', 'cfo', 'cash'], '259960': ['rev', 'xmob', 'xpc', 'op', 'opm', 'ni', 'fcf', 'cash'], '000150': ['rev', 'op', 'xdbg', 'opm', 'ni', 'fcf', 'invd', 'debt']};
@@ -10,20 +10,22 @@ const prev = (Q, q, n) => Q[Q.indexOf(q) - n], STOCK = ['assets', 'cash', 'inv',
 const gap = (m, a, b) => { if (a == null || b == null) return null; if (m.u) { const d = a - b, r = Math.abs(d).toFixed(m.u === 'day' ? 0 : m.u === 'pct2' ? 2 : 1); return {v: d, s: +r === 0 ? '같음' : `${d > 0 ? '+' : '−'}${r}${U[m.u] === '%' ? '%p' : U[m.u]}`}; } if (b <= 0 || a <= 0) return {v: a - b, s: b <= 0 && a > 0 ? '흑자로' : b > 0 && a <= 0 ? '적자로' : '적자'}; const x = (a / b - 1) * 100; return {v: x, s: `${x >= 0 ? '+' : '−'}${Math.abs(x) >= 1000 ? Math.round(Math.abs(x)).toLocaleString('ko-KR') : Math.abs(x).toFixed(1)}%`}; };
 export function Spark({v, line}) {
   const n = v.filter(x => x != null); if (!n.length) return null; const W = 150, H = 26, w = W / v.length, hi = line ? Math.max(...n) : Math.max(0, ...n), lo = line ? Math.min(...n) : Math.min(0, ...n), Y = z => 3 + (hi - z) / (hi - lo || 1) * (H - 6), X = i => i * w + w / 2;
-  if (!line) return <svg width={W} height={H} aria-hidden="true">{v.map((z, i) => z != null && <rect key={i} x={i * w + 1.5} width={w - 3} y={Math.min(Y(z), Y(0))} height={Math.max(1, Math.abs(Y(z) - Y(0)))} className={(z < 0 ? 'neg' : '') + (i === v.length - 1 ? ' on' : '')} />)}</svg>;
-  let d = '', pen = 0; v.forEach((z, i) => { if (z == null) pen = 0; else { d += `${pen ? 'L' : 'M'}${X(i)} ${Y(z).toFixed(1)}`; pen = 1; } }); return <svg width={W} height={H} aria-hidden="true"><path d={d} />{v.at(-1) != null && <circle cx={X(v.length - 1)} cy={Y(v.at(-1))} r="3" />}</svg>;
+  if (!line) return <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">{v.map((z, i) => z != null && <rect key={i} x={i * w + 1.5} width={w - 3} y={Math.min(Y(z), Y(0))} height={Math.max(1, Math.abs(Y(z) - Y(0)))} className={(z < 0 ? 'neg' : '') + (i === v.length - 1 ? ' on' : '')} />)}</svg>;
+  let d = '', pen = 0; v.forEach((z, i) => { if (z == null) pen = 0; else { d += `${pen ? 'L' : 'M'}${X(i)} ${Y(z).toFixed(1)}`; pen = 1; } }); return <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true"><path d={d} />{v.at(-1) != null && <circle cx={X(v.length - 1)} cy={Y(v.at(-1))} r="3" />}</svg>;
 }
 /* 핵심 숫자. 줄을 누르면 숫자 탭의 그 항목 */
 export function SumNums({P, t, D, Q, item, fmt, toNum}) {
   const q12 = Q.slice(-12), rows = (ROWS[t] || ['rev', 'op', 'opm', 'ni', 'fcf', 'invd', 'debt']).map(k => item(t, k)).filter(m => m && D[LQ]?.[m.k] != null), f = (m, v) => (v == null ? '–' : `${fmt(v, m.u)}${U[m.u] || ''}`);
   return <section className="sn"><h2>핵심 지표 <small>억 원</small></h2><table><colgroup><col className="n0" /><col className="n1" /><col /><col /><col /><col /><col className="n5" /></colgroup><thead><tr><th scope="col">항목</th><th scope="col">{q12[0].slice(2, 4)}.{q12[0].slice(5)}Q부터 12개 분기</th><th scope="col">26.3Q</th><th scope="col">QoQ</th><th scope="col">YoY</th><th scope="col">LTM</th><th scope="col">업종 내 순서</th></tr></thead>
-    <tbody>{rows.map(m => { const v = D[LQ][m.k], a = gap(m, v, D[prev(Q, LQ, 1)]?.[m.k]), b = gap(m, v, agoOf(D, LQ)?.[m.k]), last4 = Q.slice(-4).map(q => D[q]?.[m.k]), y = m.k === 'debt' ? null : m.k[0] !== 'x' && !STOCK.includes(m.k) ? vsYear(P, t, m.k) : !m.u && !STOCK.includes(m.k) && last4.every(z => z != null) ? last4.reduce((s, z) => s + z, 0) : null, r = vsPlace(P, t, m.k);
+    <tbody>{rows.map(m => { const v = D[LQ][m.k], a = gap(m, v, prevOf(P, t, D, LQ, prev(Q, LQ, 1))?.[m.k]), b = gap(m, v, agoOf(D, LQ)?.[m.k]), last4 = Q.slice(-4).map(q => D[q]?.[m.k]), y = m.k === 'debt' ? null : m.k[0] !== 'x' && !STOCK.includes(m.k) ? vsYear(P, t, m.k) : !m.u && !STOCK.includes(m.k) && last4.every(z => z != null) ? last4.reduce((s, z) => s + z, 0) : null, r = vsPlace(P, t, m.k);
       return <tr key={m.k} onClick={() => toNum(m.k)}><th scope="row"><button type="button">{m.ft || m.t}</button></th><td className="sp"><Spark v={q12.map(q => D[q]?.[m.k] ?? null)} line={!!m.u} /></td><td className={`b${v < 0 ? ' neg' : ''}`}>{f(m, v)}</td><td>{a?.s || '–'}</td><td>{b?.s || '–'}</td><td>{y == null ? '' : f(m, y)}</td><td>{r && `${r.n}곳 중 ${r.i}번째`}</td></tr>; })}</tbody></table></section>;
 }
 
 /* 이번에 달라진 것 */
 const jo = v => won(v * 1e8).replace(/^$/, '0억');
 export function sumNews({P, t, D, Q, items}) {
+  /* 앞 해를 다시 적은 칸은 여러 해를 한 줄로 견줄 수 없어 '가장 많아요' 같은 말을 하지 않는다 */
+  const redo = new Set([...Object.values(reOf(P, t)?.b || {}).flat(), ...(reOf(P, t)?.h || []), ...(P.was?.[t]?.say ? ['rev', 'op', 'ni'] : [])]); items = items.filter(m => !redo.has(m.k) && !m.of?.some(x => redo.has(x)));
   const out = [], seen = new Set(), val = (m, q) => D[q]?.[m.k] ?? null, say = (m, v) => (m.u ? `${v < 0 ? '−' : ''}${Math.abs(v).toFixed(m.u === 'day' ? 0 : m.u === 'pct2' ? 2 : 1)}${U[m.u]}` : `${v < 0 ? '−' : ''}${jo(Math.abs(v))} 원`), big = m => (m.u === 'pct' || m.u === 'pct2' ? ['높아요', '낮아요'] : m.u === 'day' || m.u === 'yr' ? ['길어요', '짧아요'] : ['많아요', '적어요']);
   items.filter(m => !['revg', 'cogs', 'sga', 'gp', 'ar', 'inv', 'assets', 'liab', 'eq', 'capex', 'ca', 'cl', 'sgam', 'cfom', 'nir', 'cur'].includes(m.k) && val(m, LQ) != null).forEach(m => {
     const a = Q.map(q => [q, val(m, q)]).filter(x => x[1] != null), n = a.length, v = val(m, LQ), z = a.map(x => x[1]); if (n < 12) return; const nm = m.ft || m.t, w = big(m), from = a[0][0].endsWith('1') ? `${a[0][0].slice(0, 4)}년 이후` : `${a[0][0].slice(0, 4)}년 ${a[0][0].slice(5)}분기 이후`;
@@ -41,5 +43,5 @@ export function sumNews({P, t, D, Q, items}) {
 }
 export function SumNews({list, go}) {
   if (!list.length) return null; let g = '';
-  return <section className="sw"><h2>주요 변동 <small>26년 3분기 보고서와 그 뒤에 나온 공시를 셈으로 골랐어요</small></h2><ul>{list.map((x, i) => { const h = x.g !== g; g = x.g; return <li key={i} className={h ? 'h' : ''}><button type="button" onClick={() => go(...x.go)}><span>{h && x.g}</span><b>{x.s}</b>{x.d && <time>{+x.d.slice(4, 6)}월 {+x.d.slice(6)}일</time>}<em>{x.v}</em></button></li>; })}</ul></section>;
+  return <section className="sw"><h2>주요 변동 <small>2021년부터의 분기와 같은 업종에서 눈에 띄는 자리를 셈으로 골랐어요</small></h2><ul>{list.map((x, i) => { const h = x.g !== g; g = x.g; return <li key={i} className={h ? 'h' : ''}><button type="button" onClick={() => go(...x.go)}><span>{h && x.g}</span><b>{x.s}</b>{x.d && <time>{+x.d.slice(4, 6)}월 {+x.d.slice(6)}일</time>}<em>{x.v}</em></button></li>; })}</ul></section>;
 }

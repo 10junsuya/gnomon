@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["486990"]={"k":"2. 주요 제품 및 서비스","s":[["NetsPresso Solution",92.3],["NetsPresso Platform",7.7]],"q":["NetsPresso Solution | 1,851 | 92.30% | 3,394 | 94.79% | 5,606 | 66.44% | 7,782 | 59.40%","NetsPresso Platform | 154 | 7.70% | 186 | 5.21% | 2,831 | 33.56% | 5,319 | 40.60%"],"r":""}

@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["215360"]={"k":"2. 주요 제품 및 서비스","s":[["HEATER CONTROLASSEMBLY",49.1],["PTC Heater",8.7],["HVACACTUATOR",5.0]],"q":["HEATER CONTROLASSEMBLY | 차량의 히터, 에어컨을운전자가 원하는 환경으로 작동시켜 주는콘트롤러 | 261,458 | 49.14%","PTC Heater | 차량용 히터 제품 | 46,264 | 8.70%","자동차부품 | 제품 | HVACACTUATOR | 차량내의 온도, 바람의방향, 실내-외기를전환하여 주는 장치 | 26,540 | 4.99%"],"r":"20260319000860"}

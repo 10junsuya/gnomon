@@ -20,6 +20,8 @@ export const Quote = ({q, hit}) => <div className="oline"><blockquote>{q.split('
 const BASE = {전체: ['', '회사 전체 매출 가운데'], 본사: ['본사 기준', '본사 매출 가운데'], 일부: ['부문 기준', '한 부문이나 자회사 매출 가운데'], 모름: ['기준 모름', '비중']};
 /* 표에 적힌 합계보다 적게 읽은 표 */
 export const partOf = (f, k) => { const a = f?.part?.[k]; if (!a?.length) return ''; const v = a.map(x => x[1]).filter(x => x != null); return a.length > 1 ? `표 ${a.length}개는 일부만 읽었어요. 전체는 보고서에서 확인하세요.` : v.length ? `이 표는 적힌 합계의 ${Math.round(v[0])}%만 읽었어요. 전체는 보고서에서 확인하세요.` : '이 표는 일부만 읽었어요. 전체는 보고서에서 확인하세요.'; };
+/* 비중을 더해도 100%에 못 미치는 표: 회사가 큰 것만 적은 것. 못 읽은 줄이 있으면 위의 말(partOf)이 먼저 */
+export const shareSum = f => { const B = f?.buy || []; if (!B.length || f.part?.buy || B.some(b => b.p == null)) return ''; const v = B.reduce((s, b) => s + b.p, 0); return v >= 3 && v < 90 ? `보고서에 적힌 비중을 더하면 ${Math.round(v)}%예요. 나머지는 회사가 이름을 적지 않았어요.` : ''; };
 const group = (a, k) => { const m = new Map(); a.forEach((r, i) => { const g = k(r); if (!m.has(g)) m.set(g, []); m.get(g).push([r, i]); }); return [...m].sort((a, b) => !!a[0] - !!b[0]); };   /* 묶음 이름이 없는 줄이 앞 묶음에 붙어 보이지 않게 맨 위로 */
 
 /* 노몬 회사 페이지가 있는 곳의 제품 그림. 누르면 옆에 설명 */
@@ -56,7 +58,7 @@ export function FactMid({f, sel, setSel, bare}) {
       <table className="ft b"><thead><tr><th>재료</th><th className="t">어디에 쓰나</th>{amt && <th>산 금액</th>}<th>비중</th>{sup && <th className="t">매입처</th>}</tr></thead>
         <tbody>{group(cut(B, 'b'), r => r.g).map(([g, a]) => [g && <tr key={g} className="g"><th colSpan="5">{g}</th></tr>, ...a.map(([r, i]) => <tr key={i} {...pick('b', i)}><th scope="row"><button type="button" aria-pressed={on('b', i)}>{r.i}</button></th><td className="t">{r.use || r.k}</td>
           {amt && <td>{r.a != null ? won(r.a) : r.a0 != null ? `${n0(r.a0)}${r.u ? ' ' + r.u : ''}` : ''}</td>}<td>{r.p != null ? pc(r.p) : ''}</td>{sup && <td className="t">{r.s.map(x => x[0]).join(', ')}</td>}</tr>)])}</tbody></table>
-      <Rest a={B} k="b" />{partOf(f, 'buy') && <p className="fno">{partOf(f, 'buy')}</p>}{!sup && <p className="fno">보고서에서 매입처 이름은 찾지 못했어요.</p>}</section>}
+      <Rest a={B} k="b" />{(partOf(f, 'buy') || shareSum(f)) && <p className="fno">{partOf(f, 'buy') || shareSum(f)}</p>}{!sup && <p className="fno">보고서에서 매입처 이름은 찾지 못했어요.</p>}</section>}
   </div>;
 }
 

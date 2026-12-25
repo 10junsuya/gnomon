@@ -191,6 +191,16 @@ def facts():
         if x: F[f[:-3]] = x
     return F
 
+def buyers():
+    """누구에게 파나: 보고서에 고객이나 매출처로 적힌 이름 → 파는 회사들. 이름이 같은 비상장은 두 곳 넘게 적은 것만"""
+    B = collections.defaultdict(set)
+    for f in os.listdir(PUB + 'fact'):
+        t = open(PUB + 'fact/' + f, encoding='utf-8').read(); o = json.loads(t[t.index(']=') + 2:].rstrip().rstrip(';'))
+        for e in o.get('cust') or []:
+            k = e[1] or re.sub(r'\(주\)|㈜|주식회사|\s', '', e[0])
+            if k != f[:-3] and 2 <= len(k) <= 20: B[k].add(f[:-3])
+    return {k: sorted(v) for k, v in sorted(B.items()) if len(v) > 1 or re.fullmatch(r'[0-9A-Z]{6}', k)}
+
 def main(src, repo):
     sq = lambda t: re.sub(r'\(.*?\)|[\s·ㆍ,.]', '', t); G = lambda *a: subprocess.run(['git', '-C', repo, *a], capture_output=True, check=True).stdout
     E = collections.defaultdict(lambda: collections.defaultdict(list)); un = collections.Counter(); last = ''; R = [(k, re.compile(p)) for k, p in EV]; seen = set()
@@ -209,7 +219,7 @@ def main(src, repo):
     for c in E:
         for k in E[c]: E[c][k].sort(reverse=True); E[c][k] = E[c][k][:12]
     F = facts()
-    out = {'asof': last, 'ev': E, 'f': F}; s = 'window.PROFIND=' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';'; open(PUB + 'find.js', 'w', encoding='utf-8').write(s)
+    out = {'asof': last, 'ev': E, 'f': F, 'cu': buyers()}; s = 'window.PROFIND=' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';'; open(PUB + 'find.js', 'w', encoding='utf-8').write(s)
     print('사건', len(E), {k: sum(k in v for v in E.values()) for k, _ in EV}, f'{len(s) / 1e6:.1f}MB', last); print('못 넣은 제목', un.most_common(25)); print('사실', {k: sum(k in v for v in F.values()) for k in ('rate', 'cust', 'ord', 'inv')})
     P = [re.compile('|'.join(ONE.get(p) or rx(p) for p in w)) for w in W]; ALL = re.compile('|'.join(f'(?:{p.pattern})' for p in P)); IX = [{} for _ in W]
     for f in sorted(os.listdir(src)):
@@ -234,7 +244,7 @@ def main(src, repo):
     s = 'window.PROFINDW=' + json.dumps({'w': W, 'x': IX}, ensure_ascii=False, separators=(',', ':')) + ';'; open(PUB + 'findw.js', 'w', encoding='utf-8').write(s); print('말', len(W), f'{len(s.encode()) / 1e6:.1f}MB'); print([(w[0], sum(v[0] == 3 for v in x.values()), len(x)) for w, x in zip(W, IX)])
 def again():
     """공시 목록은 그대로 두고 fact 에서 온 숫자만 새로"""
-    p = PUB + 'find.js'; s = open(p, encoding='utf-8').read(); o = json.loads(s[s.index('=') + 1:].rstrip().rstrip(';')); a = o['f']; o['f'] = b = facts()
+    p = PUB + 'find.js'; s = open(p, encoding='utf-8').read(); o = json.loads(s[s.index('=') + 1:].rstrip().rstrip(';')); a = o['f']; o['f'] = b = facts(); o['cu'] = buyers()
     if len(b) < len(a) * .9: raise SystemExit(f'회사가 너무 줄었어요: {len(a)} -> {len(b)}')
     open(p + '.new', 'w', encoding='utf-8').write('window.PROFIND=' + json.dumps(o, ensure_ascii=False, separators=(',', ':')) + ';'); os.replace(p + '.new', p); print('회사 찾기의 사실', {k: (sum(k in v for v in a.values()), sum(k in v for v in b.values())) for k in ('rate', 'cust', 'ord', 'inv')})
 if __name__ == '__main__': again() if sys.argv[1:] == ['--fact'] else main(sys.argv[1], sys.argv[2])

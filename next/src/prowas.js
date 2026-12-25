@@ -1,21 +1,54 @@
-// 회사가 지난해 값을 다시 적었을 때 무엇과 견줄지. 흐름(옛 칸)은 그대로 두고, 1년 전과 견줄 때만 다시 적은 값을 쓴다.
-// P.was[종목코드] = {q, v, no, say, cut, y} (tools/prokr.py 의 prior)
+// 회사가 지난 값을 다시 적었을 때 무엇과 견줄지. 흐름(옛 칸)은 그대로 두고, 앞 때와 견줄 때만 다시 적은 값을 쓴다. 다시 적은 값을 모르면 비운다.
+// P.was[종목코드] = {q, v, no, say, cut, y} 이번 분기보고서에 다시 적은 1년 전 석 달 (tools/prior.py)
+// P.re[종목코드] = {a: {해: {칸: 앞 해 값}}, y: {해: {칸: 1년 값}}, b: {해: [1년 전과 견줄 수 없는 칸]}, h: [올해 상반기를 다시 적은 칸], l: [최근 1년을 비울 칸], q4: [지난해 4분기를 확인한 칸], t3: [지난해 3분기를 확인한 칸], e: {분기: {칸: 바꾸기 전 잔액}}} (tools/prioryear.py)
 export const y0 = q => `${+q.slice(0, 4) - 1}${q.slice(4)}`;
-const next = q => `${+q.slice(0, 4) + 1}${q.slice(4)}`, IS = ['rev', 'cogs', 'gp', 'sga', 'op', 'ni'];
+const next = q => `${+q.slice(0, 4) + 1}${q.slice(4)}`, IS = ['rev', 'cogs', 'gp', 'sga', 'op', 'ni'], H = '2026Q3', yr = q => q.slice(0, 4);
 export const wasOf = (P, c) => P.was?.[c] || null;
+export const reOf = (P, c) => P.re?.[c] || null;
 /* 새 기준과 옛 기준이 섞이는 분기: cut 다음 분기부터 새 기준이다 */
 export const cutOf = (P, c) => { const w = wasOf(P, c); return w?.say ? w.cut : null; };
-/* 분기 q 와 견줄 1년 전 값(다시 적은 것). 없으면 null */
-export function agoRaw(P, c, q) { const w = wasOf(P, c); if (!w || next(w.q) !== q) return null; const o = {}; P.cols.forEach((k, i) => { if (w.v[i] != null) o[k] = w.v[i]; }); return o; }
-/* 옛 줄 y 에 다시 적은 손익을 얹는다. 매출이나 원가가 5% 넘게 바뀌었으면 옛 재고, 외상과 짝이 안 맞으므로 그 비율은 비운다 */
-export function mix(y, a) { if (!a) return y; const o = {...y, ...a}, far = k => a[k] != null && y?.[k] && Math.abs(a[k] / y[k] - 1) > .05; if (far('rev') || far('cogs')) { o.inv = o.ar = null; } return o; }
+/* 분기 q 와 견줄 1년 전 값. 다시 적은 석 달 값이 있으면 그것, 앞 해를 다시 적었는데 석 달 값을 모르면 null(비움) */
+export function agoRaw(P, c, q) {
+  const w = wasOf(P, c), b = reOf(P, c)?.b?.[yr(q)], o = {}; b?.forEach(k => { if (q !== H || !P.re[c].t3?.includes(k)) o[k] = null; });
+  if (w && next(w.q) === q) P.cols.forEach((k, i) => { if (w.v[i] != null) o[k] = w.v[i]; else if (w.say && IS.includes(k) && b) o[k] = null; });
+  return Object.keys(o).length ? o : null;
+}
+/* 옛 줄 y 에 다시 적은 손익을 얹는다. 매출이나 원가가 5% 넘게 바뀌었거나 모르면 옛 재고, 외상과 짝이 안 맞으므로 그 비율은 비운다 */
+export function mix(y, a) { if (!a) return y; const o = {...y, ...a}, far = k => a[k] === null || a[k] != null && y?.[k] && Math.abs(a[k] / y[k] - 1) > .05; if (far('rev') || far('cogs')) { o.inv = o.ar = null; } return o; }
 /* 새 기준 분기인데 견줄 1년 전 값은 옛 기준뿐인 때: 증감을 비운다 */
 export const noAgo = (P, c, q) => { const w = wasOf(P, c); return !!w?.say && q > w.cut && q !== next(w.q) && y0(q) <= w.cut; };
-/* 네 분기 합. 1년 값을 따로 알면 그것을, 두 기준이 한 해 안에서 섞이면 비운다 */
-export function year4(P, c, q, k, sum) { const w = wasOf(P, c); if (!w?.y || !IS.includes(k)) return sum; const y = w.q.slice(0, 4), Y = +y + 1; if (q === `${y}Q4`) return w.y[P.cols.indexOf(k)] ?? null; return q === `${Y}Q1` || q === `${Y}Q2` ? null : sum; }
-/* 네 분기 합끼리의 증감: 다시 적은 회사는 앞 한 해가 옛 기준이라 견주지 않는다 */
+/* 바로 앞 분기: 올해 상반기를 다시 적었으면 2분기는 옛 기준이라 3분기와 견주지 않는다 */
+export function prevOf(P, c, D, q, p) { const r = D?.[p], h = q === H && p === '2026Q2' && reOf(P, c)?.h; if (!h || !r) return r; const o = {...r}; h.forEach(k => { o[k] = null; }); if (h.includes('rev') || h.includes('op')) ['opm', 'nir', 'gpm', 'sgam', 'cfom', 'revg'].forEach(k => { o[k] = null; }); if (h.includes('ni')) o.nir = o.roe = null; if (h.includes('rev')) o.ard = o.invd = null; return o; }
+/* 네 분기 합. 1년 값을 보고서에서 따로 알면 그것을, 한 해 안에 두 기준이 섞이면 비운다 */
+export function year4(P, c, q, k, sum) {
+  if (!IS.includes(k)) return sum; const w = wasOf(P, c), r = reOf(P, c), Y = yr(q), p = `${+Y - 1}`;
+  if (q.endsWith('Q4')) return r?.y?.[Y]?.[k] ?? (w?.y && q === `${yr(w.q)}Q4` ? w.y[P.cols.indexOf(k)] ?? null : sum);
+  if (q === H && (r?.h?.includes(k) || r?.l?.includes(k))) return null;
+  if (w?.y && +Y === +yr(w.q) + 1 && (q.endsWith('Q1') || q.endsWith('Q2'))) return null;
+  if (r?.y?.[p]?.[k] != null && !(q.endsWith('Q3') && (w?.y || r.q4?.includes(k)))) return null;
+  return sum;
+}
+/* 네 분기 합 줄 z 의 앞 해 줄 y 를 견줄 수 있게 고친다. 한 해끼리는 보고서에 다시 적은 앞 해 값을 쓰고, 분기가 섞인 1년은 다시 적은 칸을 비운다. 다시 적은 것이 없으면 y 그대로 */
+export function ago4(P, c, q, y) {
+  const w = wasOf(P, c), r = reOf(P, c), Y = yr(q), a = r?.a?.[Y], b = r?.b?.[Y], old = mixed4(P, c, q); if (!a && !b && !old) return y;
+  if (q.endsWith('Q4')) { const o = {...y}; if (old) IS.forEach(k => { o[k] = null; }); Object.assign(o, a || {}); if (a?.rev != null && y?.rev && Math.abs(a.rev / y.rev - 1) > .05) o.inv = o.ar = null; if (a && !old) b?.forEach(k => { if (a[k] == null && r.y?.[`${+Y - 1}`]?.[k] == null) o[k] = null; }); return o; }
+  if (old) return undefined; const p = r?.b?.[`${+Y - 1}`], o = {...y}; if (!b) return y; b.forEach(k => { o[k] = null; }); if (b.includes('rev')) o.inv = o.ar = null; return p || b ? o : y;
+}
+/* 네 분기 합끼리의 증감: 이번 분기보고서에서 다시 적은 회사는 앞 한 해가 옛 기준이라 견주지 않는다 */
 export const mixed4 = (P, c, q) => { const w = wasOf(P, c); return !!w?.say && q > w.q; };
 /* 분기 표 D 에서 1년 전 줄 */
 export const agoOf = (D, q) => { const r = D?.[q]; return r && 'ago' in r ? r.ago || undefined : D?.[y0(q)]; };
 /* 1년 전 칸을 다시 적은 값으로 바꾼 표. 질문, 대본, 회사 찾기처럼 D[1년 전] 을 바로 읽는 곳에 준다 */
 export const asAgo = (D, q) => (D?.[q]?.ago ? {...D, [y0(q)]: D[q].ago} : D);
+/* 고른 칸에 붙일 한 줄. per: q 분기, 아니면 네 분기 합. ks 는 그 항목을 만든 칸들 */
+const NM = {rev: '매출', cogs: '매출원가', gp: '매출총이익', sga: '판관비', op: '영업이익', ni: '순이익'}, eok = v => `${v < 0 ? '−' : ''}${Math.abs(v) >= 1e4 ? `${(Math.abs(v) / 1e4).toFixed(2)}조` : `${Math.round(Math.abs(v)).toLocaleString('ko-KR')}억`} 원`;
+export function reSay(P, c, q, ks, per, D) {
+  const r = reOf(P, c), Y = yr(q), out = []; if (!r) return out; const a = r.a?.[Y], k = ks.find(x => a?.[x] != null), old = k && D ? [1, 2, 3, 4].map(i => D[`${+Y - 1}Q${i}`]?.[k]) : [], sum = old.length && old.every(v => v != null) ? old.reduce((s, v) => s + v, 0) : null;
+  if (per !== 'q' && q.endsWith('Q4')) { if (k && (sum == null || Math.abs(sum - a[k]) > Math.max(1, Math.abs(sum) * .003))) out.push(`${Y}년 사업보고서에 적힌 ${+Y - 1}년 ${NM[k]} ${eok(a[k])}과 견줬어요.${sum == null ? '' : ` 처음 낸 숫자는 ${eok(sum)}이었어요.`}`); const z = ks.find(x => r.y?.[Y]?.[x] != null); if (z) out.push(`${Y}년 ${NM[z]}은 사업보고서의 1년 숫자예요. 앞 분기들이 처음 낸 기준 그대로라 네 분기를 더한 값과 달라요.`.replace('판관비은', '판관비는').replace('매출원가은', '매출원가는')); }
+  else if (per !== 'q' && q === H && ks.some(x => r.h?.includes(x))) out.push('회사가 올해 상반기 숫자를 다시 적어 네 분기를 더하면 두 기준이 섞여요. 그래서 비웠어요.');
+  else if (per !== 'q' && q === H && ks.some(x => r.l?.includes(x))) out.push('회사가 지난해 아홉 달 숫자를 다시 적었는데 4분기까지 고쳤는지 알 수 없어요. 그래서 최근 1년 합을 비웠어요.');
+  else if (ks.some(x => r.b?.[Y]?.includes(x) && !(per === 'q' && q === H && r.t3?.includes(x)))) out.push(per === 'q' ? '회사가 앞 해 숫자를 다시 적었는데 이 분기에 견줄 석 달 값은 보고서에 없어요. 그래서 1년 전과 견주지 않아요.' : '회사가 앞 해 숫자를 다시 적어 한 해 안에 두 기준이 섞여요. 그래서 앞 한 해와 견주지 않아요.');
+  if (per === 'q' && q === H && ks.some(x => r.h?.includes(x))) out.push('회사가 올해 상반기 숫자도 다시 적었어요. 2분기 석 달 값을 몰라 전 분기와는 견주지 않아요.');
+  const e = ks.find(x => r.e?.[q]?.[x] != null); if (e) out.push(`회사가 다음 보고서에 다시 적은 값이에요. 처음 낸 숫자는 ${eok(r.e[q][e])}이었어요.`);
+  return out;
+}

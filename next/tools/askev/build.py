@@ -47,14 +47,14 @@ def one(c):
         k=e['kind']; cnt[k]=cnt.get(k,0)+1
         if cnt[k]>lim[k]: continue
         s=src(D,e)
-        if s: E.append([k,seg(e['s'])[:40],r1(e['v']),r1(e['p']),e['u'],e.get('per') or (e.get('date') or ''),s[0],s[1]])
+        if s: E.append([k,seg(e['s'])[:40],r1(e['v']),r1(e['p']),e['u'],e.get('per') or e.get('b') or (e.get('date') or ''),s[0],s[1]])
     S=[]; so={e['s']:e for e in G['E'] if e['kind']=='seg_op'}; fi=isf(x)
     for e in sorted([e for e in G['E'] if e['kind']=='seg_rev' and e['p'] and e['p']>0 and e['v']>0 and not re.search('^기타',e['s'])],key=lambda e:-e['v'])[:4] if not fi else []:
         g=(e['v']/e['p']-1)*100; o=so.get(e['s']); per=e['per'].replace('3분기','3분기').replace('1~9월','1월부터 9월까지')
         S.append(f"{seg(e['s'])} 부문의 {per} 매출은 {won(e['v'])}입니다. 1년 전보다 {abs(g):.1f}% {'늘었' if g>0 else '줄었'}습니다.".replace('사업 부문','사업').replace('부문 부문','부문')+(f" {'영업이익' if o['v']>=0 else '영업손실'}은 {won(abs(o['v']))}입니다." if o else ''))
     if fi:
         for e in sorted(so.values(),key=lambda e:-abs(e['v']))[:4]: S.append(f"{re.sub(' ?부문$','',seg(e['s']))} 부문의 {e['per'].replace('1~9월','1월부터 9월까지')} {'영업이익' if e['v']>=0 else '영업손실'}은 {won(abs(e['v']))}입니다.")
-    for e in [e for e in G['E'] if e['kind']=='asp'][:3]: S.append(f"{e['s']} 평균 판매가격은 {abs(e['v']):g}% {'올랐' if e['v']>0 else '내렸'}습니다.")
+    for e in [e for e in G['E'] if e['kind']=='asp'][:3]: S.append(f"{e['s']} 평균 판매가격은 {e['b']} {abs(e['v']):g}% {'올랐' if e['v']>0 else '내렸'}습니다.")
     RT=[[e['s'],r1(e['v']),r1(e['p'])] for e in G['E'] if e['kind']=='rate' and 0<e['v']<=130 and not re.search('^기 ?타',e['s'])][:6]
     return dict(v=1,d=D,q=Qs,e=E,r=RT,s=S,x=G['cut'])
 def bad(o):

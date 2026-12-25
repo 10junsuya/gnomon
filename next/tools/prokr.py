@@ -69,6 +69,9 @@ def prior(co, path):
     return was, fix
 HERE = os.path.dirname(os.path.abspath(__file__)); was, fix = prior(co, HERE + '/prior.json'); json.dump(fix, open(HERE + '/prior-고친4분기.json', 'w'), ensure_ascii=False, indent=0)
 print('지난해 값을 다시 적은 곳', len(was), '화면에 알릴 곳', sum(w['say'] for w in was.values()), '4분기를 고친 칸', len(fix), sorted({f[1] for f in fix}))
+# 사업보고서와 이번 분기보고서의 앞 해 칸 (prioryear.py): 연간 증감의 바탕, 견줄 수 없는 분기, 다시 적은 지난해 말 잔액
+import prioryear
+redo, rst = prioryear.effects(co, Q, cols, HERE + '/prior-year.json', was); print('앞 해를 다시 적은 곳', len(redo), dict(rst))
 # 끝내 셈이 안 맞는 칸 비우기 (다시 적은 지난해 값으로 4분기를 고친 다음). 고친 것과 비운 것의 까닭을 mark 에 담아 화면이 말해 준다: mark[종목코드] = [[분기 번호, 까닭 번호, 고친 칸들, 비운 칸들]]
 mark = {}
 for c, v in co.items():
@@ -79,6 +82,7 @@ for c, v in co.items():
     for q, k, o, n, w in mend.get(c, []) + L:
         if q in Q: m.setdefault((Q.index(q), w), {})[k] = n is None
     if m: mark[c] = [[q, w, [C[k] for k in x if not x[k]], [C[k] for k in x if x[k]]] for (q, w), x in sorted(m.items())]
+prioryear.fill(co, Q, cols, HERE + '/prior-year.json', redo)
 json.dump(bad, open(HERE + '/prokr-비운칸.json', 'w'), ensure_ascii=False, indent=0)
 # 개별 재무제표로 받은 회사 가운데, 같은 분기의 DART 주요 계정(연결이 있으면 연결)이 5% 넘게 다른 곳. 숫자는 섞지 않고 화면에 알리기만 한다: sep[종목코드] = [[분기 번호, 매출, 영업이익, 자산총계]]
 sep = {}
@@ -90,7 +94,7 @@ for c, v in co.items():
 print('연결 숫자가 따로 있는 개별 회사', len(sep), '최근 분기', sum(x[-1][0] == Q.index('2026Q3') for x in sep.values()))
 json.dump([[c, co[c][0], q, k, None if o is None else round(o / 1e8, 1), None if n is None else round(n / 1e8, 1), guard.WHY[w]] for c, L in mend.items() if c in co for q, k, o, n, w in L], open(HERE + '/prokr-고친칸.json', 'w'), ensure_ascii=False, indent=0)
 print('고친 칸', sum(len(m) for c, m in mend.items() if c in co), '비운 칸', len(bad), '회사', len({b[0] for b in bad}))
-out = {'asof': asof, 'why': guard.WHY, 'mark': mark, 'sep': sep, 'cols': cols, 'names': names, 'Q': Q, 'was': was, 'co': co}
+out = {'asof': asof, 'why': guard.WHY, 'mark': mark, 'sep': sep, 'cols': cols, 'names': names, 'Q': Q, 'was': was, 're': redo, 'co': co}
 s = 'window.PROKR=' + json.dumps(out, ensure_ascii=False, separators=(',', ':'))
 p = os.path.join(os.path.dirname(__file__), '..', 'public', 'prokr.js'); open(p, 'w').write(s)
 print(len(co), '곳', len(s.encode()) // 1000, 'KB', '원문 번호', sum(1 for v in co.values() if v[5]))

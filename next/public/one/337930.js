@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["337930"]={"n":["XEXYMIX JAPAN Co.,Ltd"],"q":["XEXYMIX JAPAN Co.,Ltd | 18,170,289 | 6.63% | 11,471,223 | 4.22% | 7,837,320 | 3.37%"],"r":""}

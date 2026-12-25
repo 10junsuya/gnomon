@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["045340"]={"k":"2. 주요 제품 및 서비스","s":[["CATOS",73.7],["CASP",13.0],["CLOUD CASP",4.2]],"q":["Marine Terminal | 용역 | CATOS | 20,270,839,494 | 73.7%","Shipping | 용역 | CASP | 3,571,534,994 | 13.0%","용역 | CLOUD CASP | 1,152,597,578 | 4.2%"],"r":"20260318001011"}

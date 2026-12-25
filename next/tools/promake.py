@@ -6,13 +6,13 @@ ok: 2 = 실적 ÷ 능력(또는 시간)이 적힌 가동률과 맞음, 1 = 합�
 import collections, gzip, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import prochk
-MET = [('rate', re.compile(r'가 ?동 ?[률율]|조업[률율]|이용[률율]|^Utiliz', re.I)), ('hp', re.compile(r'(?:가동 ?가능|가능|총 ?가동|표준|기준|계획).{0,8}(?:시간|일수)|가동 ?가능 ?(?:분|시간)|생산 ?가능 ?(?:시간|일수)')), ('ha', re.compile(r'(?:실제|실) ?(?:가동|생산|작업|조업|투입)? ?(?:시간|일수)|^생산 ?일수|^가동 ?(?:시간|일수)$')), ('cap', re.compile(r'생산 ?능 ?력|가능 ?생산 ?량|가능 ?수량|최대 ?생산 ?(?:량|수량|능력)|목표 ?생산|생산 ?가능 ?(?:량|수량|대수)|CAPA|생산 ?규모', re.I)), ('out', re.compile(r'생산 ?실 ?적|생산 ?량|생산 ?대수|생산 ?수량|실제 ?생산 ?(?:량|수량)|^실적$|생산 ?금액'))]
+MET = [('rate', re.compile(r'가 ?동 ?[률율]|조업[률율]|이용[률율]|^Utiliz', re.I)), ('hp', re.compile(r'^누적 ?가동 ?시간$|(?:가동 ?가능|가능|총 ?가동|표준|기준|계획).{0,8}(?:시간|일수)|가동 ?가능 ?(?:분|시간)|생산 ?가능 ?(?:시간|일수)')), ('ha', re.compile(r'(?:실제|실) ?(?:가동|생산|작업|조업|투입)? ?(?:시간|일수)|^생산 ?일수|^가동 ?(?:시간|일수)$')), ('cap', re.compile(r'생산 ?능 ?력|가능 ?생산 ?량|가능 ?수량|최대 ?생산 ?(?:량|수량|능력)|(?:생산|가동) ?가능 ?물량|가동 ?가능 ?수량|목표 ?생산|생산 ?가능 ?(?:량|수량|대수)|CAPA|생산 ?규모', re.I)), ('out', re.compile(r'생산 ?실 ?적|생산 ?량|생산 ?대수|생산 ?수량|실제 ?(?:생산|가동) ?(?:량|수량|물량)|^실적$|생산 ?금액'))]
 BAD = re.compile(r'해당 ?월|장부|상각|취득|소유|투자|자산|면적|단가|매입|인원|재고|시간당|1일|일일|하루|월 ?평균|일 ?평균|스펙|규격|매출|판매|수주')
-FACT = re.compile(r'^구축물|비품$|차량 ?운반구|건설 ?중인|자산$|^대체$|^처분|투입 ?공수|가동 ?월수|월 ?평균|목표 ?시간|^대수$|평균 ?(?:작업|가동|근무|설비|생산)|작업 ?인원|설비 ?대수|부하율|재 ?고|^기초|^기말|작업 ?(?:시간|일수)|가동 ?일수|근무 ?일수|^건 ?물$|^기계 ?장치$|^토 ?지$|년차|수율|효율|불량|증감|시간당|^일 ?생산|^월 ?생산|1일|일일|^판매|판매 ?(?:량|실적|수량|금액|액|현황|대수|단가)$|출하|^주\d?\)|산출|공수|^1대|작업대|제품 ?사양')
-SUM = re.compile(r'^[\[<(]?(?:총|소|합|누|중)? ?계[\])>]?$|^합 ?계|^총 ?합|^총 ?계|^소 ?계|합계$|소계$|^평 ?균$'); YR = re.compile(r'20\d\d|(?:^|\D)\d{2}년|제? ?\d+ ?\(?(?:당|전|전전)?\)? ?기|당 ?기|전 ?기|전전기|당해|당 ?사업|연간|누적')
+FACT = re.compile(r'라인 ?수(?:\(.*\))?$|보유 ?대수|(?:가동|조업) ?가능 ?일|실제 ?(?:가동|조업) ?일|^구축물|비품$|차량 ?운반구|건설 ?중인|자산$|^대체$|^처분|투입 ?공수|가동 ?월수|월 ?평균|목표 ?시간|^대수$|평균 ?(?:작업|가동|근무|설비|생산)(?! ?[률율])|작업 ?인원|설비 ?대수|부하율|재 ?고|^기초(?! ?(?:화장|제품|소재|유분|무기|케어|스킨|의약|라인|수액))|^기말|작업 ?(?:시간|일수)|가동 ?일수|근무 ?일수|^건 ?물$|^기계 ?장치$|^토 ?지$|년차|수율|효율|불량|증감|시간당|^일 ?생산|^월 ?생산|1일|일일|^판매|판매 ?(?:량|실적|수량|금액|액|현황|대수|단가)$|출하|^주\d?\)|산출|공수|^1대|작업대|제품 ?사양')
+SUM = re.compile(r'^[\[<(]?(?:총|소|합|누|중)? ?계[\])>]?$|^합 ?계|^총 ?합|^총 ?계|^소 ?계|합계$|소계$|^평 ?균$|.{2}(?:\)|부문|사업장|공장|사업부|주식회사|㈜)계$'); YR = re.compile(r'20\d\d|(?:^|\D)\d{2}년|제? ?\d+ ?\(?(?:당|전|전전)?\)? ?기|당 ?기|전 ?기|전전기|당해|당 ?사업|연간|누적')
 UNIT = re.compile(r'단 ?위\s*[:;]?\s*([^)|\]]*)'); n_ = lambda s: re.sub(r'\s+', ' ', s).strip()
 def val(s):
-    s = s.replace(' ', ''); m = re.fullmatch(r'(?:약)?(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(%|시간|톤|천톤|대|개|천개|백만원|억원|Hr|H|일)?(?:\(.{0,6}\))?', s); return float(m[1].replace(',', '')) if m and re.search(r'\d', s) else None
+    s = s.replace(' ', ''); m = re.fullmatch(r'(?:약)?(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(%|시간|톤|천톤|대|개|천개|백만원|억원|Hrs?|H|일|척|기|(?:천|백만)?M/?H)?(?:\((?:.{0,6}|[\d,.]+(?:시간|H|Hr|hr)?[×xX*][\d,.]+일?(?:[×xX*][\d,.]+.{0,4})?)\))?', s); return float(m[1].replace(',', '')) if m and re.search(r'\d', s) else None
 EMP = lambda s: s.strip() in ('-', '', '－', '–', '―', 'N/A', '해당없음', '해당사항없음', '해당사항 없음')
 def met(s):
     for k, rx in MET:
@@ -34,7 +34,8 @@ def heads(R):
     h = [n_(c) for c in R[0]]
     if k >= 2:
         s = [n_(c) for c in R[1]]
-        if len(s) == len(h): h = [a if a == b else a + ' ' + b for a, b in zip(h, s)]
+        y0 = [i for i, c in enumerate(h) if YR.search(c) or met(c)]; W0 = max(len(r) for r in R[k:]) if R[k:] else 0
+        if len(s) == len(h) and not (y0 and y0[0] > 0 and len(s) % len(y0) == 0 and W0 == y0[0] + len(s) > len(h) and len(set(s)) < len(s)): h = [a if a == b else a + ' ' + b for a, b in zip(h, s)]
         else:
             y = [i for i, c in enumerate(h) if YR.search(c) or met(c)]
             if y and y == list(range(y[0], y[0] + len(y))) and len(s) % len(y) == 0: q = len(s) // len(y); h = h[:y[0]] + [h[y[a // q]] + ' ' + s[a] for a in range(len(s))] + h[y[-1] + 1:]
@@ -57,11 +58,12 @@ def title(pre, last):
 def pick(u, s):   # "천개, 백만원" 가운데 이 값의 단위
     P = [p.strip() for p in re.split(r',(?!\s*\d)|(?<![A-Z(])/(?!\s*(?:일|년|월|年|日|day|month|year|Hr|시간|hr)\b)| 및 ', u) if p.strip()]; won = [p for p in P if re.search(r'원$', p)]
     if s == '금액': return won[0] if won else ''
+    if won and len(P) > 1 and all(re.search(r'원$|RMB|CNY|위안|USD|달러|\$|엔|JPY|EUR|유로|VND|동$|HUF|PLN|INR|루피', p) for p in P): return won[0] + '#' + '|'.join(p for p in P if p not in won)   # 돈 단위가 둘: 어느 공장이 어느 돈인지는 줄 이름으로 가려요
     if won and len(P) == 1 and s == '수량': return ''   # 수량인데 단위는 금액만 적힘
     P = [p for p in P if p not in won and p not in ('%', '시간', '일', '명')] if won and len(P) > 1 or len(P) > 1 else P
     return P[0] if len(P) == 1 else ', '.join(P)
 SITEH = re.compile(r'^(?:사업소|사업장|공 ?장|소 ?재 ?지|생산 ?지|지 ?역|장 ?소|생산 ?공장|생산 ?거점)(?: ?명)?$')
-PLACE = re.compile(r'공장|본사|본점|사업장|사업소|국 ?내|해 ?외|법인|지점|지사|빌딩|본부|센타|공단|공사$|GmbH|Sp\.|연구소|센터|단지|캠퍼스|㈜|\(주\)|Ltd|Inc|LLC|Co\.|소재|[가-힣]{2,}(?:시|군|도|구|읍|면|동)$|서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충북|충남|충청|전북|전남|전라|경북|경남|경상|제주|수원|성남|용인|안산|안양|안성|평택|화성|시흥|군포|부천|파주|김포|이천|여주|오산|의왕|양주|포천|구미|김천|포항|경주|경산|영천|칠곡|왜관|상주|안동|창원|마산|진해|김해|양산|함안|창녕|사천|진주|거제|통영|밀양|천안|아산|당진|서산|예산|공주|논산|보령|홍성|청주|충주|진천|음성|제천|증평|오창|오송|옥천|영동|괴산|전주|군산|익산|완주|김제|정읍|남원|고창|여수|순천|광양|목포|영암|나주|장성|담양|함평|화순|원주|춘천|강릉|동해|횡성|남양|시화|풍세|광혜원|청양|부여|태안|금산|영월|단양|삼척|고성|하동|산청|거창|합천|의령|고령|성주|의성|영주|문경|예천|무안|해남|완도|고흥|보성|곡성|부안|연천|가평|양평|철원|홍천|속초|정선|평창|태백|보은|서천|반월|남동|송도|판교|기흥|동탄|향남|온산|온양|중국|미국|베트남|인도|태국|일본|멕시코|브라질|폴란드|헝가리|체코|슬로바키아|튀르키예|터키|러시아|독일|영국|프랑스|이태리|이탈리아|스페인|말레이시아|필리핀|싱가포르|대만|캄보디아|미얀마|방글라데시|스리랑카|우즈벡|칠레|캐나다|호주|상해|상하이|북경|베이징|천진|톈진|청도|칭다오|연태|옌타이|위해|웨이하이|소주|쑤저우|남경|난징|무석|우시|심양|대련|광저우|동관|둥관|혜주|하노이|호치민|하이퐁|박닌|첸나이|텍사스|조지아|앨라배마|오하이오|테네시|미시간')
+PLACE = re.compile(r'공장|본사|본점|사업장|사업소|국 ?내|해 ?외|법인|지점|지사|빌딩|본부|센타|공단|공사$|GmbH|Sp\.|연구소|센터|단지|캠퍼스|㈜|\(주\)|Ltd|Inc|LLC|Co\.|소재|[가-힣]{2,}(?:시|군|도|구|읍|면|동)$|서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충북|충남|충청|전북|전남|전라|경북|경남|경상|제주|수원|성남|용인|안산|안양|안성|평택|화성|시흥|군포|부천|파주|김포|이천|여주|오산|의왕|양주|포천|구미|김천|포항|경주|경산|영천|칠곡|왜관|상주|안동|창원|마산|진해|김해|양산|함안|창녕|사천|진주|거제|통영|밀양|천안|아산|당진|서산|예산|공주|논산|보령|홍성|청주|충주|진천|음성|제천|증평|오창|오송|옥천|영동|괴산|전주|군산|익산|완주|김제|정읍|남원|고창|여수|순천|광양|목포|영암|나주|장성|담양|함평|화순|원주|춘천|강릉|동해|횡성|남양|시화|풍세|광혜원|청양|부여|태안|금산|영월|단양|삼척|고성|하동|산청|거창|합천|의령|고령|성주|의성|영주|문경|예천|무안|해남|완도|고흥|보성|곡성|부안|연천|가평|양평|철원|홍천|속초|정선|평창|태백|보은|서천|반월|남동|송도|판교|기흥|동탄|향남|온산|온양|중국|미국|베트남|인도|태국|일본|멕시코|브라질|폴란드|헝가리|체코|슬로바키아|튀르키예|터키|러시아|독일|영국|프랑스|이태리|이탈리아|스페인|말레이시아|필리핀|싱가포르|대만|캄보디아|미얀마|방글라데시|스리랑카|우즈벡|칠레|캐나다|호주|상해|상하이|북경|베이징|천진|톈진|청도|칭다오|연태|옌타이|위해|웨이하이|소주|쑤저우|남경|난징|무석|우시|심양|대련|광저우|동관|둥관|혜주|하노이|호치민|하이퐁|박닌|첸나이|텍사스|조지아|앨라배마|오하이오|테네시|미시간|사우디|남아공|남아프리카|이집트|카자흐|파키스탄|네덜란드|벨기에|오스트리아|스위스|스웨덴|노르웨이|포르투갈|아일랜드|덴마크|홍콩|몽골|라오스|뉴질랜드|아르헨티나|콜롬비아|페루|다낭|하이즈엉|빈즈엉|동나이|박장|빈증')
 def table(R, pre, unit, last=None):
     h, k = heads(R)
     if not h or len(h) < 2 or k >= len(R) or BAD.search(' '.join(h)): return []
@@ -77,9 +79,13 @@ def table(R, pre, unit, last=None):
     P = title(pre, last)
     if P == 'x' and not any(met(c) for r in [h] + R[:4] for c in r): return []
     P = None if P == 'x' else P; pm = (None, 0)
-    out, prev, tot = [], [''] * left, []; site = left - 1 if left > 1 and SITEH.match(h[left - 1]) else None; seen = {n_(r[site]) for r in R[k:] if site is not None and len(r) == W}
+    out, prev, tot = [], [''] * left, []; lead = []; site = left - 1 if left > 1 and SITEH.match(h[left - 1]) else None; seen = {n_(r[site]) for r in R[k:] if site is not None and len(r) == W}
     for x, r in enumerate(R[k:]):
         r = [n_(c) for c in r]
+        if len(r) > W and nv + tail < len(r) <= W + 3 and all(val(c) is not None or EMP(c) for c in r[len(r) - nv - tail:len(r) - tail]) and not any(val(c) is not None for c in r[:len(r) - nv - tail]):   # 머리보다 이름 칸이 많은 줄 (기타 | 제약 | 일반제 | 정제 | T)
+            deep = r[:len(r) - nv - tail]; lead = deep[:len(deep) - left]; r = r[len(lead):]
+        elif lead and len(r) == W and re.sub(r'\d+', '#', r[0]) == re.sub(r'\d+', '#', deep[len(lead)]) and re.search(r'\d', r[0]): pass   # 1호기 다음의 2호기
+        elif len(r) >= W: lead = []
         if len(r) > W or len(r) < 2: continue
         mt = next((met(c) for c in r[:left + 1] if met(c) and val(c) is None and len(c) < 25), None)
         # 가동률 줄은 수량/금액이 한 칸으로 합쳐지기도 해요
@@ -91,15 +97,16 @@ def table(R, pre, unit, last=None):
         if mt: pm = (mt, left - nl + next(i for i, c in enumerate(r[:left + 1]) if met(c) and val(c) is None and len(c) < 25))
         elif pm[0] and pm[1] < left - nl: mt = pm[0]   # 위아래로 합쳐진 '가동률' 칸
         elif nl: pm = (None, 0)
-        lab = r[:nl]; vals = r[nl:nl + sp]
+        lab = [prev[left - nl + j] if re.fullmatch(r'[″"〃〞”]+|상동', c) and left - nl + j < len(prev) else c for j, c in enumerate(r[:nl])]; vals = r[nl:nl + sp]
         if any(val(c) is not None for c in lab) and not any(re.search(r'\D', c) for c in lab): continue
-        isum = any(SUM.search(c.replace(' ', '')) for c in lab); full = prev[:left - nl] + lab
-        if site is not None and nl == 1 < left and prev[site] and lab[-1] not in seen and PLACE.search(prev[site].replace(' ', '')) and not PLACE.search(lab[-1].replace(' ', '')) and not met(lab[-1]) and not isum: full = prev[:left - nl - 1] + lab + [prev[site]]   # 공장 칸이 위와 합쳐진 줄: 적힌 것은 공장이 아니라 품목
+        isum = any(SUM.search(c.replace(' ', '')) or re.search(r'\S{2} 계$', c) for c in lab); full = prev[:left - nl] + lab
+        if site is not None and (nl == 1 < left or 1 < nl < left and re.search(r'부문$|사업$|사업부$|부$', lab[0].replace(' ', ''))) and prev[site] and lab[-1] not in seen and PLACE.search(prev[site].replace(' ', '')) and not PLACE.search(lab[-1].replace(' ', '')) and lab[-1][:3] != prev[site][:3] and not met(lab[-1]) and not isum: full = prev[:left - nl - 1] + lab + [prev[site]]   # 공장 칸이 위와 합쳐진 줄: 적힌 것은 공장이 아니라 품목
         full = [prev[j] if j < len(prev) and re.fullmatch(r'[″"〃〞”]+|상동', c) else c for j, c in enumerate(full)]
         if not isum: prev = full
         elif not any(c for c in lab if c): continue
         if any(FACT.search(c) or re.fullmatch(r'\(?(?:명|인|인원|시간|일|일수|HR|Hr|hr|라인)\)?', c) for c in lab): continue
-        name = [c for c in dict.fromkeys(full if not isum else lab) if c and not EMP(c) and not met(c) and val(c) is None and not SUM.search(c.replace(' ', '')) and not re.fullmatch(r'수 ?량|금 ?액|(?:수량|금액)?\(.*\)', c)]
+        name = [c for c in dict.fromkeys(full if not isum else lab) if c and not EMP(c) and not met(c) and val(c) is None and not SUM.search(c.replace(' ', '')) and not re.search(r'\S{2} 계$', c) and not re.fullmatch(r'수 ?량|금 ?액|(?:수량|금액)?\(.*\)', c)]
+        name = [c for c in lead if c and c not in name] + name if lead and not isum else name
         cells = [(h[i], v) for i, v in zip(cols, vals)] if cols else list(zip(per, vals)); G = collections.defaultdict(list)
         clear = not any(met(c) and re.search(r'\d|[×*]', c) for c in r[:left + 1])
         one = len({met(re.sub(YR, '', hh)) for hh, _ in cells} - {None}) < 2   # 머리가 능력과 실적을 가르지 않으면 줄에 적힌 이름이 먼저
@@ -123,6 +130,10 @@ def table(R, pre, unit, last=None):
             w = [v for _, _, v, _ in a if v]
             if len(w) > 1 and m != 'rate' and any(600 < max(p, q) / min(p, q) < 1500 for p, q in zip(w, w[1:])): continue   # 자릿수를 잘못 적은 줄
             out.append({'t': name, 'm': m, 's': s, 'v': [v for _, _, v, _ in a][:4], 'y': [n_(re.sub(r'(?:수 ?량|금 ?액)$', '', hh)) for _, hh, _, _ in a][:4], 'u': '%' if m == 'rate' else pick(uu, s or ('수량' if any('금액' in c.replace(' ', '') for c in h) else '')), 'l': k + x, 'sum': isum})
+    for z in out:   # 돈 단위가 둘인 표: 그 나라 공장은 그 나라 돈, 나머지는 원
+        if '#' in z['u']:
+            a, b = z['u'].split('#'); t = ' '.join(z['t']); b = b.split('|')
+            z['u'] = next((q for q in b if re.search({'R': '중국|상해|북경|청도|천진|소주|China', 'C': '중국|상해|북경|China', '위': '중국', 'U': '미국|USA', '달': '미국', 'V': '베트남', 'H': '헝가리', 'P': '폴란드', 'J': '일본', '엔': '일본', 'I': '인도'}.get(re.sub(r'^(?:천|백만|만|억)', '', q)[:1], '^$'), t)), a) if len(b) == 1 or not re.search('중국|상해|미국|베트남|일본|헝가리|폴란드|인도', t) else ''
     # 합계 줄과 견주기
     for key in {(z['m'], z['s']) for z in out}:
         Z = [z for z in out if (z['m'], z['s']) == key]; run = []; al = []
@@ -157,11 +168,19 @@ def read(text):
         j = i
         while j < len(L) and '|' in L[j]: j += 1
         a = i
+        if j - a >= 3 and L[a].count('|') <= 2 and re.search(r'단 ?위\s*[:;]', L[a]) and L[a + 1].count('|') > L[a].count('|') and any(met(c) for c in L[a].split('|')):   # '(2) 가동률 | (단위 : 천톤)': 제목과 단위가 한 줄에 있는 표
+            m = UNIT.search(L[a]); unit = m[1].strip() if m else unit; pre.append(n_(L[a].split('|')[0])); a += 1
         while a < j and re.search(r'기준일|단 ?위\s*[:;]', L[a]) and not any(met(c) and not UNIT.search(c) for c in L[a].split('|')): m = UNIT.search(L[a]); unit = m[1].strip() if m else unit; a += 1
         R = [[c.strip() for c in l.split('|')] for l in L[a:j]]
         if len(R) >= 2:
-            P = title(pre, last); e = prochk.caption(L, i, a)[0]; ent = e or ent   # 회사나 사업 이름 제목은 다음 이름이 나올 때까지
-            for z in table(R, pre, unit, last): z['l'] += a; z['tb'] = i; z['ent'] = ent; out.append(z)
+            P = title(pre, last); e = prochk.caption(L, i, a)[0]; ent = e or ('' if any(re.match(r'\s*(?:[\[<【■●◆]|[가-하]\. ?.{2,20}(?:부문|사업|공장)$)', q) and len(q) < 45 for q in pre[-6:]) else ent)   # 회사나 사업 이름 제목은 다음 이름이 나올 때까지
+            how = False   # 산출 방법을 보이려고 적은 표: 하루치 생산량이 한 해 실적으로 읽혀요
+            for q in reversed(pre[-6:]):
+                if re.search(r'산출 ?(?:방법|기준|근거)|산식', q) and not re.search(r'실적|가동[률율]', q): how = True
+                if re.search(r'실적|가동[률율]|산출 ?(?:방법|기준|근거)', q): break
+            for z in table(R, pre, unit, last):
+                if how and z['m'] in ('out', 'ha') and not re.search(r'실 ?적', ' '.join(R[0] + R[1])): continue
+                z['l'] += a; z['tb'] = i; z['ent'] = ent; out.append(z)
             last = P; pre = []
             if re.search(r'단위', L[i]): unit = ''
         i = j

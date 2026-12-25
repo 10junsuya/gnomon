@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["051380"]={"n":["스토리지"],"q":["당사는 1998년 11월 스토리지 시장의 선두 업체인 Seagate의 국내 총판권(Authorized Distributor)을 시작으로, Intel의 Desktop CPU, Server, NEX 제품 등의 국내 총판권을 보유하며 IT 하드웨어 유통 시장에서 입지를 다져왔습니다. 2013년에는 글로벌 메인보드 시장에서 빠르게 성장 중인 GIGABYTE와의 제"],"r":""}

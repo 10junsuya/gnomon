@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["468530"]={"n":["PPI PathFinder®","PPI Landscape®"],"q":["당사는 SPID 플랫폼의 확장성을 기반으로 신약 개발 전분야에서 활용하고 있습니다. ▲PPI 빅데이터를 활용한 항체 디자인 및 항체 신약개발 솔루션 PPI Landscape®, 다국적 제약사들의 임상 효율화를 지원하는 ▲PPI 바이오마커 개발 솔루션 PPI PathFinder® 등으로 출시되어 신약 개발 전주기에 걸쳐 사업을 영위하고 있습니다. 이들 제품군"],"r":""}

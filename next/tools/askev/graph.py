@@ -2,7 +2,9 @@
 마디: {id,kind,s(주어),v(지금),p(앞),u(단위),src(문서,줄),raw(원문 줄)}"""
 import sys
 from kr import *
-H=os.path.dirname(os.path.abspath(__file__)); _s=open(H+'/../../public/prokr.js',encoding='utf8').read(); PK=json.loads(_s[_s.index('{'):_s.rindex('}')+1]); COL=PK['cols']; Q=PK['Q']
+H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(1,H+'/..')
+import promake
+_s=open(H+'/../../public/prokr.js',encoding='utf8').read(); PK=json.loads(_s[_s.index('{'):_s.rindex('}')+1]); COL=PK['cols']; Q=PK['Q']
 DEAL=json.load(gzip.open(H+'/../deal.json.gz')); NOW='20261224'
 def fin(c,q):
     z=PK['co'].get(c,['']*6+[0,None]); r=z[7] or []; i=Q.index(q)-(z[6] or 0)
@@ -73,36 +75,38 @@ def segs(L,add):
 def load2(c):
     L=read(c).split('\n'); st=[i for i,l in enumerate(L) if l.startswith('=== ')]
     return L[st[1]:st[2] if len(st)>2 else len(L)] if len(st)>1 else []
+NOTMK=re.compile(r'운송|물류|화랑|갤러리|파운드리서울|호텔|골프|학원|병원|전시|지붕|임대|선박운항|여객')
+def bag(t):
+    """이름을 낱말 묶음으로. '면류 > 원주공장'과 '원주공장(면류)'은 같은 줄이에요"""
+    w=re.split(r'[\s,()\[\]/·ㆍ&-]+|(?<=장)(?=[가-힣])',' '.join(clean(x) for x in t)); return frozenset(x for x in (re.sub(r'공장$|사업장$|사업소$|사업부문$|사업부$|부문$|사업$|생산본부$|[㈜*]|주식회사|주\d$|등$|외$','',z).lower() for z in w) if x)
 def rates(L):
-    R={}
+    """가동률 표를 promake(사업보고서와 같은 읽기)로 읽어요. 가동률 칸이거나 '가동률' 줄인 값만. → {낱말 묶음: (이름 칸들, 가동률, 줄 번호, 원문, 만들 수 있는 양, 합계인가)}"""
+    O={}; gone=set()
     for i,t,ls in sec(L,'원재료 및 생산|생산설비|생산 ?설비',False)[:1]:
-        on=0
-        for j,l in enumerate(ls):
-            z=[x.strip() for x in l.split('|')]
-            if re.search('가동[률율]',l) and len(z)<8: on=j+1 if '|' in l or len(l)<120 else on
-            v=[num(x) for x in z]; nn=[x for x in v if x is not None]; lab=[x for x,w in zip(z,v) if x and w is None]
-            if len(z)>1 and re.fullmatch('(평균)? ?가동[률율].{0,6}',z[0]) and nn: R.setdefault('공장',(nn[0],i+1+j+1,l.strip()[:200]))
-            elif on and j-on<30 and lab and len(nn)>=3:
-                r=nn[2]
-                if 5<r<=200 and nn[0]>0 and nn[1]>0 and abs(nn[1]/nn[0]*100-r)<1.6: R.setdefault(clean(re.split('[(]',lab[1] if len(lab)>1 and re.search('사업|^[A-Z]{2}$|에너빌|밥캣',lab[0]) else lab[0])[0])[:24],(r,i+1+j+1,l.strip()[:200]))
-    if not R: R=rates2(L)
-    return R
-def rates2(L):
-    """숫자에 단위가 붙었거나(45,564천M/H) 칸이 모자란 가동률 표. 만든 양 ÷ 만들 수 있는 양이 맞거나, 가동률 칸에 %가 찍힌 것만"""
-    R={}; q=lambda x:(lambda m:float(m[1].replace(',','')) if m else None)(re.match(r'^([\d,]+(?:\.\d+)?) ?(?:천|백만|만|억)? ?[A-Za-z/가-힣]{0,6}$',x))
-    for i,t,ls in sec(L,'원재료 및 생산|생산설비|생산 ?설비',False)[:1]:
-        on=None
-        for j,l in enumerate(ls):
-            z=[x.strip() for x in l.split('|')]
-            if '|' not in l: on=None if on and j-on[0]>2 and len(l)>30 else on; continue
-            h=[k for k,x in enumerate(z) if re.search('가동 ?[률율]',x) and len(x)<20]
-            if h and not any(re.fullmatch(r'[\d.,]+ ?%',x) for x in z): on=(j,len(z)-h[-1],len(z),sum(bool(re.search('가동 ?[률율]',x)) for x in z)); continue
-            if not on or j-on[0]>25 or on[3]>1: continue
-            v=z[-on[1]] if len(z)>=on[1] else ''; m=re.fullmatch(r'([\d.]+) ?(%?)',v)
-            if not m or not re.search('[가-힣A-Za-z]',z[0]): continue
-            r_=float(m[1]); nb=[x for x in (q(x) for x in z[1:]) if x]; ok=any(abs(b/a*100-r_)<1.6 for a,b in zip(nb,nb[1:]) if a)
-            if 5<r_<=200 and (ok or m[2]): R.setdefault(clean(re.split('[(]',z[0])[0])[:24],(r_,i+1+j+1,l.strip()[:200]))
-    return R
+        Z,_=promake.read('\n'.join(ls)); capa={}
+        for z in Z:
+            if z['m'] in('cap','hp') and z['v'] and z['v'][0]: capa.setdefault((bag(z['t']),z['m']),z['v'][0])
+        for z in Z:
+            if z['m']!='rate' or not z['v'] or not z['v'][0]: continue
+            k=bag(z['t']); t=' '.join(z['t'])
+            if NOTMK.search(t) or re.search('^기 ?타',t): continue
+            if k in O or k in gone:
+                if k in O and abs(O[k][1]-z['v'][0])>.05: O.pop(k); gone.add(k) # 이름이 같은데 값이 다르면 어느 쪽인지 몰라요
+                continue
+            O[k]=(z['t'],z['v'][0],i+2+z['l'],ls[z['l']].strip()[:200],(capa.get((k,'cap')),capa.get((k,'hp'))),z['sum'])
+    if len(O)>1: O={k:v for k,v in O.items() if k and not v[5]}
+    return O
+UNITW=re.compile(r'[\d,.]*\s*(?:천|백만|억|만|십억|백)?\s*(?:개|대|톤|매|장|본|갑|병|포|정|캡슐|미터|시트|박스|배치|시간|척|원|㎡|㎥|ton|Ton|TON|MT|M/T|kg|KG|EA|ea|SET|Set|set|PCS|pcs|Box|box|BOX|m|km|KM|L|kL|KL|T|C|V|M|MW|MWh|GWh|Kpcs|K)(?: 기준)?')
+def rname(k,O):
+    """화면에 쓸 이름. 길면 다른 줄과 갈라 주는 가장 짧은 칸. 못 줄이면 버려요 (잘린 이름은 안 써요)"""
+    t=[re.sub(r'\((?:단위 ?:? ?)?[^()가-힣]{0,8}\)|\((?:천|백만|억)?(?:개|대|톤|매|장|㎡|대수|시간)\)|\(단위[^)]*\)','',clean(x)).strip() for x in O[k][0] if x]; t=[x for x in t if x and not UNITW.fullmatch(x)]
+    if not t and any(O[k][0]): return ''
+    if not t: return '공장'
+    full=' '.join(dict.fromkeys(t))
+    if len(full)<=24: return full
+    for x in sorted(t[::-1],key=len):
+        if 2<=len(x)<=24 and sum(x in [clean(q) for q in v[0]] for v in O.values())==1 and not re.fullmatch(r'(제조|생산|제품|상품|기타|원재료|수입|국내|해외|공장)',x): return x
+    return ''
 def gate(E,f,y,c,LQ):
     """두 자료 맞춤: 주석에서 읽은 값이 따로 받은 재무 숫자와 어긋나면 그 종류를 통째로 버린다"""
     cut=[]; q9=[fin(c,back(LQ,i)) for i in range(3)]; s9=lambda k:sum(x[k] for x in q9) if all(x.get(k) is not None for x in q9) else None
@@ -178,16 +182,16 @@ def graph(c,LQ='2026Q3'):
         for m in re.finditer(r'([가-힣A-Za-z()/ ]{2,24}?)[의은는]* ?평균 ?판매 ?(?:가격|단가)[^|]{0,40}?대비 ?약? ?([\d.]+) ?% ?[^.|]{0,8}(상승|하락|증가|감소)',l):
             if re.search(r'20\d\d년은 20\d\d년',m[0]) : continue
             n=clean(re.sub('^.*(및|그리고|한편|변동추이|분기) ','',m[1])); v=float(m[2])*(1 if m[3] in('상승','증가') else -1)
-            if n and not any(e['kind']=='asp' and e['s']==n for e in E): add('asp',n,v,0,'%',j+1,l[max(0,m.start()):m.end()+10][:200])
+            if n and re.search('연간 ?평균|연평균|전년|동기|동분기|직전|전 ?분기|지난해',m[0]) and not any(e['kind']=='asp' and e['s']==n for e in E): add('asp',n,v,0,'%',j+1,l[max(0,m.start()):m.end()+10][:200],b='지난해 연간 평균보다' if re.search('연간 ?평균|연평균|전년 ?평균',m[0]) else '1년 전 같은 때보다' if re.search('동기|동분기',m[0]) else '앞 분기보다' if re.search('직전|전 ?분기',m[0]) else '지난해보다' if re.search('전년|지난해',m[0]) else '')
     R1,R2=rates(L),rates(L2)
-    if sum(bool(re.match(r'^(평균)? ?가동[률율][^|]{0,8}\|',l.strip())) for i,t,ls in sec(L,'원재료 및 생산|생산설비|생산 ?설비',False)[:1] for l in ls if re.search(r'\d',l))>1: R1.pop('공장',None) # 사업장마다 한 줄씩이면 어느 곳인지 모른다
-    for n,(v,ln,raw) in R1.items():
-        if re.search('^합 ?계$|소 ?계',n) and len(R1)>1: continue
-        if n in R2: add('rate',n,v,R2[n][0],'%',ln,raw,was=(R2[n][1],R2[n][2],1))
-        elif n=='공장': 
-            z=[num(x) for x in raw.split('|')]; z=[x for x in z if x is not None]
-            if len(z)>1: add('rate',n,z[0],z[1],'%',ln,raw)
-            else: add('rate',n,v,None,'%',ln,raw)
+    for k,(t,v,ln,raw,ca,_) in R1.items():
+        n=rname(k,R1); b=R2.get(k)
+        if not n or not 3<v<=150: continue
+        same=b and 3<b[1]<=150
+        if same: # 만들 수 있는 양을 다시 잡았으면 두 가동률은 바탕이 달라 견줄 수 없어요 (아홉 달과 열두 달)
+            for a,z in zip(ca,b[4]):
+                if a and z and not .55<=a/z<=1.45: same=False
+        if same: add('rate',n,v,b[1],'%',ln,raw,was=(b[2],b[3],1))
         else: add('rate',n,v,None,'%',ln,raw)
     for i,t,ls in sec(L,'사업결합|합병')[:1]:
         if re.search('동일지배',t): continue

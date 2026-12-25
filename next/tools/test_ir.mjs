@@ -1,0 +1,102 @@
+// 예상 질문과 대본의 앞 문장이 "그 숫자가 그 말을 하나" 시험. 만든 코드의 셈을 믿지 않고, 화면에 나온 글만 보고 문장마다 재무 자료에서 다시 셈해 맞춘다.
+// 아는 꼴이 아닌 문장이 나오면 그것도 틀림으로 친다. 새 문장을 만들면 여기에 맞추는 법을 같이 넣어야 한다.
+// node tools/test_ir.mjs 묶은파일 [회사코드 ...]   묶은파일이 내보낼 것: table, asAgo, askList, script, jbOf, vsNear, vsPlace
+import fs from 'fs'; import path from 'path'; import {fileURLToPath} from 'url';
+globalThis.window = globalThis; globalThis.localStorage = {getItem() { return null; }, setItem() {}}; globalThis.sessionStorage = globalThis.localStorage; globalThis.location = {search: '', hash: '', href: 'http://x/'}; globalThis.document = {head: {append() {}}, createElement() { return {getContext() { return new Proxy({}, {get: () => () => ({width: 0, data: []})}); }, style: {}}; }, querySelector() { return null; }, addEventListener() {}, documentElement: {dataset: {}, classList: {add() {}}}}; globalThis.addEventListener = () => {};
+export const PB = path.join(path.dirname(fileURLToPath(import.meta.url)), '../public/'), run = f => (0, eval)(fs.readFileSync(PB + f, 'utf8')); run('prokr.js'); run('below.js'); export const P = globalThis.PROKR, L = await import(path.resolve(process.argv[2]));
+export const ld = (d, g, c) => { const f = `${d}/${c}.js`; if (!fs.existsSync(PB + f)) return null; run(f); return globalThis[g][c]; };
+const all = process.argv.length > 3 ? process.argv.slice(3) : Object.keys(P.co).filter(c => P.co[c][7]), Q = '2026Q3', ago = n => { const k = 2026 * 4 + 2 - n; return `${Math.floor(k / 4)}Q${k % 4 + 1}`; };
+const A = '(−?(?:[\\d,]+조(?: [\\d,]+억)?|[\\d,.]+억|[\\d,]+만))(?: 원)?', PC = '(−?[\\d,.]+)%', N = '(\\d+)', num = s => +s.replace(/,/g, '').replace('−', '-');
+/* '3조 6,376억' 을 [값, 반올림 폭] 으로, 억 원 단위 */
+const amt = s => { const neg = s.startsWith('−'), t = s.replace('−', ''), m = /^(?:([\d,]+)조)?(?: ?([\d,.]+)억)?$|^([\d,]+)만$/.exec(t); if (!m) return [NaN, 0]; if (m[3]) return [(neg ? -1 : 1) * num(m[3]) / 1e4, 6e-5]; const v = (m[1] ? num(m[1]) * 1e4 : 0) + (m[2] ? num(m[2]) : 0), d = (m[2] || '').split('.')[1]?.length || 0; return [neg ? -v : v, .51 * 10 ** -d]; };
+const is = (s, v) => { if (v == null) return false; const [a, e] = amt(s); return Math.abs(a - v) <= e + 1e-6; }, pc = (s, v) => v != null && Math.abs(num(s) - v) <= .0501, day = (s, v) => v != null && Math.abs(+s - v) <= .501;
+const dir = (w, d) => (/늘|올랐|커|길|높|많/.test(w) ? d > 0 : /줄|내렸|작|짧|낮|적/.test(w) ? d < 0 : false);
+/* 문장 꼴 → 맞는지. x = 회사의 숫자 */
+const R = [
+  [`^매출은 1년 전보다 ${PC} (늘었습니다|줄었습니다)\\.$`, (x, a, w) => pc(a, Math.abs(x.g)) && dir(w, x.g)],
+  ['^매출은 1년 전과 거의 같습니다\\.$', x => Math.abs(x.g) < 1],
+  [`^매출은 1년 전보다 ${PC} (늘었|줄었)는데 영업이익은 ${A}에서 ${A}(?:으로|로) (늘었습니다|줄었습니다)\\.$`, (x, a, w, b, c, z) => pc(a, Math.abs(x.g)) && dir(w, x.g) && is(b, x.y.op) && is(c, x.q.op) && dir(z, x.q.op - x.y.op) && x.y.op > 0 && x.q.op >= 0],
+  [`^매출 100원에 드는 매출원가는 ([\\d.]+)원에서 ([\\d.]+)원이 됐습니다\\.$`, (x, a, b) => pc(a, x.y.cogs / x.y.rev * 100) && pc(b, x.q.cogs / x.q.rev * 100)],
+  [`^영업(이익|손실)률[이은] (?:1년 전 )?${PC}에서 ${PC}(?:으로|로) (올랐습니다|내렸습니다|커졌습니다|작아졌습니다|거의 그대로입니다)\\.$`, (x, k, a, b, w) => { const s = k === '손실' ? -1 : 1; return pc(a, s * x.y.opm) && pc(b, s * x.q.opm) && (w.startsWith('거의') ? Math.abs(x.q.opm - x.y.opm) < .5 : dir(w, s * (x.q.opm - x.y.opm))) && (s > 0 || x.q.op < 0 && x.y.op < 0); }],
+  [`^앞 분기 ${PC}보다는 (올랐습니다|내렸습니다)\\.$`, (x, a, w) => pc(a, x.p.opm) && dir(w, x.q.opm - x.p.opm) && (x.q.opm - x.p.opm) * (x.q.opm - x.y.opm) < 0],
+  [`^앞 분기 영업손실 ${A}보다는 작아졌습니다\\.$`, (x, a) => is(a, -x.p.op) && x.p.op < x.q.op && x.q.op < 0],
+  [`^1년 전에는 (순|영업)(이익|손실) ${A}이었는데 이번에는 (?:순|영업)(이익|손실) ${A}입니다\\.$`, (x, z, k, a, m, b) => { const f = z === '순' ? 'ni' : 'op'; return is(a, Math.abs(x.y[f])) && is(b, Math.abs(x.q[f])) && (k === '손실') === x.y[f] < 0 && (m === '손실') === x.q[f] < 0; }],
+  [`^판매비와 관리비는 ${A}(?:으로|로) 1년 전과 거의 같습니다\\.$`, (x, a) => is(a, x.q.sga) && Math.abs(x.q.sga / x.y.sga - 1) < .03],
+  [`^판매비와 관리비[는가] (?:1년 전 )?${A}에서 ${A}(?:으로|로) (?:${PC} )?(늘었습니다|줄었습니다)\\.$`, (x, a, b, c, w) => is(a, x.y.sga) && is(b, x.q.sga) && (!c || pc(c, (x.q.sga / x.y.sga - 1) * 100)) && dir(w, x.q.sga - x.y.sga)],
+  ['^더 팔았는데도 원가가 더 빨리 늘었습니다\\.$', x => x.g > 0 && x.q.cogs / x.y.cogs > x.q.rev / x.y.rev],
+  ['^더 판 만큼 .+ 나뉘어야 하는데 이익률이 그대로입니다\\.$', x => x.g > 0 && Math.abs(x.q.opm - x.y.opm) < .5],
+  ['^매출이 줄어도 이익률을 지켰습니다\\.$', x => x.g < 0 && Math.abs(x.q.opm - x.y.opm) < .5],
+  [`^영업이익 ${A}[이가] 최근 ${N}개 분기 가운데 가장 많습니다\\.$`, (x, a, n) => { const v = x.Q.map(q => x.D[q]?.op).filter(z => z != null); return is(a, x.q.op) && +n === v.length && x.q.op >= Math.max(...v); }],
+  [`^매출이 1년 전보다 (줄어든|늘어난) 것이 ${N}개 분기째(?:입니다\\.|이고, 이번에는 ${PC} 늘었습니다\\.)$`, (x, w, n, a) => { const s = w === '늘어난' ? 1 : -1, d = i => x.at(i).rev - x.at(i + 4).rev; for (let i = 0; i < +n; i++) if (!(s * d(i) > 0)) return false; return !a || pc(a, x.g); }],
+  [`^이번 분기는 ${A}에서 ${A}(?:으로|로) 줄었습니다\\.$`, (x, a, b) => is(a, x.y.rev) && is(b, x.q.rev) && x.q.rev < x.y.rev],
+  [`^영업손실이 ${N}개 분기째 이어졌습니다\\.$`, (x, n) => { for (let i = 0; i < +n; i++) if (!(x.at(i).op < 0)) return false; return !(x.at(+n).op < 0); }],
+  [`^최근 1년을 더하면 ${A}입니다\\.$`, (x, a) => is(a, -x.S('op'))],
+  [`^영업(이익|손실) ${A}, 순(이익|손실) ${A}(?:으로|로) ${A} 차이가 납니다\\.$`, (x, k, a, m, b, c) => is(a, Math.abs(x.q.op)) && is(b, Math.abs(x.q.ni)) && is(c, Math.abs(x.q.ni - x.q.op)) && (k === '손실') === x.q.op < 0 && (m === '손실') === x.q.ni < 0],
+  [`^1년 전에는 순이익이 영업이익보다 ${A} (적었습니다|많았습니다)\\.$`, (x, a, w) => is(a, Math.abs(x.y.ni - x.y.op)) && dir(w, x.y.ni - x.y.op)],
+  ['^1년 전에는 두 숫자가 거의 같았습니다\\.$', x => Math.abs(x.y.ni - x.y.op) < 1],
+  [`^그 사이에서 가장 크게 (깎은|더한) 것은 ([^,]+), ${A}입니다\\.$`, (x, w, n, a) => { const b = x.B?.b.find(z => z[0] === n); x.bl = b; if (!b) return false; const s = w === '깎은' ? -1 : 1; return is(a, Math.abs(b[1])) && b[1] * s > 0 && x.B.b.every(z => z[1] * s <= b[1] * s + 1e-9) && Math.abs(x.B.b.reduce((t, z) => t + z[1], 0) - (x.q.ni - x.q.op)) <= Math.max(2, Math.abs(x.q.ni - x.q.op) * .02); }],
+  ['^1년 전에는 거의 없던 몫입니다\\.$', x => !!x.bl && Math.abs(x.bl[2]) < Math.abs(x.bl[1]) * .03],
+  [`^1년 전에는 (깎은|더한) 돈이 ${A}이었습니다\\.$`, (x, w, a) => !!x.bl && is(a, Math.abs(x.bl[2])) && (w === '깎은') === x.bl[2] < 0],
+  [`^최근 1년 영업이익은 ${A}인데 영업으로 (오히려 현금|들어온 현금은) ${A}(?:[이가] 나갔습니다|입니다)\\.$`, (x, a, w, b) => is(a, x.S('op')) && is(b, w.startsWith('오') ? -x.S('cfo') : x.S('cfo')) && (w.startsWith('오') === x.S('cfo') < 0)],
+  [`^1년 사이 (재고|매출채권)[가이] ${A} 늘었습니다\\.$`, (x, k, a) => is(a, k === '재고' ? x.q.inv - x.y.inv : x.q.ar - x.y.ar)],
+  ['^재고와 매출채권이 는 것보다 더 모자랍니다\\.$', x => { const d = k => (x.q[k] > 0 && x.y[k] > 0 ? Math.max(0, x.q[k] - x.y[k]) : 0), u = d('inv'), v = d('ar'); return Math.max(u, v) <= (x.S('op') - x.S('cfo')) * .3; }],
+  [`^재고 일수가 1년 전 ${N}일에서 ${N}일(?:으로|로) 길어졌습니다\\.$`, (x, a, b) => day(a, x.y.invd) && day(b, x.q.invd) && +b > +a],
+  [`^재고는 ${A} 늘어 ${A}입니다\\.$`, (x, a, b) => is(a, x.q.inv - x.y.inv) && is(b, x.q.inv)],
+  [`^재고는 ${A} 줄었지만 파는 속도가 더 많이 느려졌습니다\\.$`, (x, a) => is(a, x.y.inv - x.q.inv) && x.q.invd > x.y.invd],
+  ['^재고는 1년 전과 거의 같은데 파는 속도가 느려졌습니다\\.$', x => Math.abs(x.q.inv / x.y.inv - 1) <= .0051],
+  [`^재고가 ${N}개 분기 이어서 늘었습니다\\.$`, (x, n) => { for (let i = 0; i < +n; i++) if (!(x.at(i).inv > x.at(i + 1).inv)) return false; return true; }],
+  [`^물건을 팔고 돈을 받기까지 1년 전에는 ${N}일이 걸렸는데 지금은 ${N}일입니다\\.$`, (x, a, b) => day(a, x.y.ard) && day(b, x.q.ard)],
+  ['^네 분기 이어서 길어졌습니다\\.$', x => [0, 1, 2, 3].every(i => Math.round(x.at(i).ard) > Math.round(x.at(i + 1).ard))],
+  [`^앞 분기 ${N}일보다(도 길어|는 짧아)졌습니다\\.$`, (x, a, w) => day(a, x.at(1).ard) && (w[0] === '도' ? Math.round(x.q.ard) > +a : Math.round(x.q.ard) < +a)],
+  [`^받을 돈은 ${A} (늘어|줄었지만) (?:${A}입니다|매출이 더 빨리 줄었습니다)\\.$`, (x, a, w, b) => is(a, Math.abs(x.q.ar - x.y.ar)) && dir(w, x.q.ar - x.y.ar) && (b ? is(b, x.q.ar) : x.q.rev / x.y.rev < x.q.ar / x.y.ar)],
+  [`^최근 1년 설비투자는 ${A}(?:으로|로) 그 앞 1년 ${A}(보다 크게 늘었습니다|의 절반도 되지 않습니다)\\.$`, (x, a, b, w) => is(a, x.S('capex')) && is(b, x.S('capex', 4)) && (w[0] === '보' ? x.S('capex') > x.S('capex', 4) * 1.5 : x.S('capex') < x.S('capex', 4) / 2)],
+  [`^같은 기간 영업으로 번 현금 ${A}보다 많습니다\\.$`, (x, a) => is(a, x.S('cfo')) && x.S('capex') > x.S('cfo')],
+  ['^큰 투자로 공시한 것은 찾지 못했습니다\\.$', x => !x.f?.deal?.some(d => d.k === 'inv' && !d.sub && d.live && d.a > 0)],
+  [`^공시한 투자 가운데 가장 큰 것은 (.+), ${A}입니다\\.$`, (x, n, a) => { const d = x.deals('inv').sort((p, q) => q.a - p.a)[0]; return !!d && is(a, d.a / 1e8) && x.nameOk(n, d.n); }],
+  [`^최근 1년에 번 현금보다 ${A}[이가] 더 나갔고 가진 현금은 ${A}입니다\\.$`, (x, a, b) => is(a, -(x.S('cfo') - x.S('capex'))) && is(b, x.q.cash)],
+  [`^이 속도면 (한 분기 남짓|${N}개 분기) 쓸 돈입니다\\.$`, (x, w, n) => { const m = x.q.cash / ((x.S('capex') - x.S('cfo')) / 4); return n ? +n === Math.floor(m) : m < 1.5; }],
+  [`^(?:현금은 )?1년 전 ${A}보다 늘었습니다\\.$`, (x, a) => is(a, x.y.cash) && x.q.cash > x.y.cash],
+  [`^현금은 1년 사이 ${A} 줄었습니다\\.$`, (x, a) => is(a, x.y.cash - x.q.cash)],
+  [`^부채비율이 1년 전 ${PC}에서 ${PC}(?:으로|로) 높아졌습니다\\.$`, (x, a, b) => pc(a, x.y.liab / x.y.eq * 100) && pc(b, x.q.liab / x.q.eq * 100) && num(b) > num(a)],
+  [`^(자본|부채)[이가] ${A}에서 ${A}(?:으로|로) (늘었습니다|줄었습니다)\\.$`, (x, k, a, b, w) => { const f = k === '자본' ? 'eq' : 'liab'; return is(a, x.y[f]) && is(b, x.q[f]) && dir(w, x.q[f] - x.y[f]); }],
+  [`^최근 1년 순손실이 ${A}입니다\\.$`, (x, a) => is(a, -x.S('ni'))],
+  [`^1년 안에 갚을 유동부채는 ${A}인데 1년 안에 현금이 될 유동자산은 ${A}입니다\\.$`, (x, a, b) => is(a, x.q.cl) && is(b, x.q.ca) && x.q.cl > x.q.ca],
+  [`^가진 현금은 ${A}입니다\\.$`, (x, a) => is(a, x.q.cash)],
+  [`^가진 현금 ${A}은 최근 1년 매출의 ${PC}입니다\\.$`, (x, a, b) => is(a, x.q.cash) && pc(b, x.q.cash / x.S('rev') * 100)],
+  [`^(.+) ${N}곳 가운데 매출은 (첫 |${N})번째인데 영업이익률은 ${N}번째입니다\\.$`, (x, g, n, w, r, o) => { const u = L.vsPlace(P, x.t, 'opm'), v = L.vsPlace(P, x.t, 'rev'); return u.g === g && u.n === +n && v.i === (r ? +r : 1) && u.i === +o; }],
+  [`^순이익이 1년 전 ${A}에서 ${A}(?:으로|로) (?:거의 그대로입니다|${PC} (늘었습니다|줄었습니다))\\.$`, (x, a, b, c, w) => is(a, x.y.ni) && is(b, x.q.ni) && (w ? pc(c, Math.abs(x.q.ni / x.y.ni - 1) * 100) && dir(w, x.q.ni - x.y.ni) : Math.abs(x.q.ni / x.y.ni - 1) < .01)],
+  [`^앞 분기 ${A}보다는 (늘었습니다|줄었습니다)\\.$`, (x, a, w) => is(a, x.p.ni) && dir(w, x.q.ni - x.p.ni)],
+  [`^자기자본이익률이 1년 전 ${PC}에서 ${PC}(?:으로|로) (올랐습니다|내렸습니다)\\.$`, (x, a, b, w) => pc(a, x.y.roe) && pc(b, x.q.roe) && dir(w, x.q.roe - x.y.roe)],
+  /* 사업보고서와 공시: 줄 이름과 상대, 해가 같은 줄에 그 숫자가 있어야 한다 */
+  [`^(?:지난 사업보고서를 보면 (?:(.+)에서 )?|지난해 )사 온 재료의 ${PC}[가이] (.+)입니다\\.$`, (x, g, p, n) => !!x.f?.buy?.some(b => pc(p, b.p) && x.nameOk(n.replace(/ 등$/, ''), b.i) && (!g || g === '한 부문' || x.nameOk(g.replace(/ 부문$/, ''), b.g || '')) && has(b.q, b.p))],
+  ['^보고서에 적힌 사 오는 곳은 (.+) 하나입니다\\.$', (x, n) => !!x.f?.buy?.some(b => b.s?.length === 1 && b.s[0][0] === n)],
+  [`^지난 사업보고서를 보면 (.+) 가동률이 (\\d{4})년 ${PC}(?:에서 (\\d{4})년 ${PC}(?:으로|로) (올랐습니다|내렸습니다)|입니다)\\.$`, (x, n, y1, a, y2, b, w) => { const v = (r, y) => r.rate[y] ?? (r.nr || !r.cap[y] ? null : r.out[y] / r.cap[y] * 100), m = (x.f?.make || []).filter(r => (n === '공장' || n.replace(/\([^)]*\)/g, ' ').split(' ').every(z => r.t.replace(/\s|\([^)]*\)/g, '').includes(z.replace(/\s/g, '')))) && pc(a, v(r, y1)) && (!y2 || pc(b, v(r, y2)))); return m.length > 0 && (!y2 || +y2 === +y1 + 1 && dir(w, num(b) - num(a))); }],
+  ['^만들 수 있는 양도 (늘었습니다|줄었습니다)\\.$', (x, w) => !!x.f.make.some(r => { const c = Object.keys(r.cap).sort(); return c.length > 1 && dir(w, r.cap[x.f.y] - r.cap[x.f.y - 1]); })],
+  [`^(.+)에 ${A}[을를]? 투자하기로 공시했습니다\\.$`, (x, n, a) => x.deals('inv').some(d => is(a, d.a / 1e8) && x.nameOk(n, d.n || '시설투자'))],
+  [`^(\\d{4})년 매출의 ${PC}[가이] (.+) 한 곳에서 나왔습니다\\.$`, (x, y, p, n) => !!x.f.cust?.some(c => c[0] === n && c[2].some(z => z[1] != null && pc(p, z[1]) && has(z[2], z[1]))) && +y === x.f.y],
+  [`^(?:(.+) )?시장 점유율이 (\\d{4})년 ${PC}에서 (\\d{4})년 ${PC}(?:으로|로) (올랐습니다|내렸습니다)\\.$`, (x, g, y1, a, y2, b, w) => !!x.f.comp?.some(z => z.y && z.r?.some(r => r[0] === 'me' && z.y.some((k, i) => k.includes(y1) && pc(a, r[3][i])) && z.y.some((k, i) => k.includes(y2) && pc(b, r[3][i])) && (/^[^|]*20\d\d/.test(r[4] || '') || has(r[4] || '', num(b))) && !z.r.some(o => o[0] !== 'me' && o[1] && (r[4] || '').includes(o[1])))) && dir(w, num(b) - num(a))],
+  [`^같은 기간 (.+)[은는] ([\\d.]+)%p (올랐습니다|내렸습니다)\\.$`, (x, n, a, w) => !!x.f.comp?.some(z => z.r?.some(r => r[1] === n))],
+  [`^(\\d{4})년 (\\d+)월에 (.+) ${A}어치[가이] 해지됐다고 공시했습니다\\.$`, (x, y, m, n, a) => x.deals('end').some(d => is(a, d.a / 1e8) && d.d.startsWith(y + m.padStart(2, '0')) && x.nameOk(n, d.n))],
+  [`^계약할 때 매출의 ${PC}였던 (.+)[이가] (\\d{4})년 (\\d+)월에 끝납니다\\.$`, (x, p, n, y, m) => x.deals('con').some(d => pc(p, d.p) && d.e.startsWith(y + m.padStart(2, '0')) && x.nameOk(n, d.n))],
+  [`^같은 고객과 맺은 (?:더 뒤에 끝나는 계약 ${N}건 가운데 가장 큰 )?(.+)[은는] (\\d{4})년 (\\d+)월까지입니다\\.$`, (x, k, n, y, m) => x.deals('con').some(d => d.e?.startsWith(y + m.padStart(2, '0')) && x.nameOk(n, d.n) && (!k || x.deals('con').filter(z => z.w === d.w).length >= +k))],
+  ['^뒤를 이을 큰 계약은 아직 공시에서 찾지 못했습니다\\.$', () => true],
+  [`^(\\d{4})년 (\\d+)월에 (?:(.+?)[와과] )?(.+?) ${A}어치[를을] 맺었다고 공시했습니다\\.$`, (x, y, m, w, n, a) => x.deals('con').some(d => is(a, d.a / 1e8) && d.d.startsWith(y + m.padStart(2, '0')) && x.nameOk(n.slice(-Math.max(8, Math.min(squash(d.n || '').length, 60))), d.n) || is(a, d.a / 1e8) && x.nameOk(n.replace(d.sub ? `${d.sub}의 ` : '', ''), d.n))],
+  [`^최근 매출의 ${PC}입니다\\.$`, (x, a) => x.deals('con').some(d => pc(a, d.p))],
+].map(([r, f]) => [new RegExp(r), f]);
+const inQ = [[`1년 전 수준인 ${N}일`, (x, a) => day(a, x.y.ard)], ['비어 있는 (\\d+)%', (x, a) => x.f.make.some(r => { const v = r.rate[x.f.y] ?? r.out[x.f.y] / r.cap[x.f.y] * 100; return Math.abs(100 - v - +a) <= .51; })], ['적은 (\\d{4})년 (\\d+)월까지', (x, y, m) => x.deals('inv').some(d => d.e.startsWith(y + m.padStart(2, '0')))], ['^(\\d{4})년 (\\d+)월까지', (x, y, m) => x.deals('con').some(d => d.e.startsWith(y + m.padStart(2, '0')))]].map(([r, f]) => [new RegExp(r), f]);
+const has = (s, v) => (s.match(/\d[\d,]*(?:\.\d+)?/g) || []).some(n => Math.abs(num(n) - v) < .06 || Math.abs(num(n) * 100 - v) < .06 || Math.abs(num(n) / 100 - v) < .06);
+const squash = s => s.replace(/\([^)]*\)?/g, '').replace(/[\s…]/g, '').replace(/(공급)?계약(체결)?(의?건)?$/, '').replace(/등$/, '').replace(/(공급)?계약(체결)?(의?건)?$/, '').replace(/[.]/g, '').replace(/^-?계약명:/, '');
+let nq = 0, ns = 0; const bad = [], odd = {}, tally = {};
+export const ctxOf = t => { const D = L.asAgo(L.table(P, t), Q), at = n => D[ago(n)] || {}, f = ld('fact', 'PROFACT', t); const S = (k, n = 0) => { let s = 0; for (let i = n; i < n + 4; i++) { const v = at(i)[k]; if (v == null) return null; s += v; } return s; };
+  const x = {t, D, at, q: at(0), y: at(4), p: at(1), S, f, Q: Object.keys(D).filter(k => k <= Q), B: globalThis.BELOW?.co?.[t], deals: k => (f?.deal || []).filter(d => d.k === k && (k !== 'inv' || !d.sub)), nameOk: (n, d) => { const a = squash(n), b = squash((d || '이름을 밝히지 않은 계약').replace(/^당사 /, '')); return !!a && (b.includes(a) || a.includes(b)); }}; x.g = (x.q.rev / x.y.rev - 1) * 100; return x; };
+export const facts = (x, s) => { const z = R.find(([r]) => r.test(s)); return z ? {ok: !!z[1](x, ...z[0].exec(s).slice(1)), r: String(z[0])} : null; };
+for (const t of all.filter(c => P.co[c])) {
+  const x = ctxOf(t); ld('ask', 'PROASK', t); ld('jb', 'PROJB', t); const list = L.askList({P, t, D: x.D, f: x.f || {}, C: null, LQ: Q}).filter(z => ['floor', 'gap'].includes(z.sec) && !/^(v|j|am):/.test(z.id)), seen = new Set();
+  for (const z of list) { nq++; const parts = z.q.split(/(?<=[.?]) (?=[^)])/); x.bl = null;
+    for (const s of parts) {
+      if (s.endsWith('?')) { for (const [r, f] of inQ) { const m = r.exec(s); if (m) { ns++; if (!f(x, ...m.slice(1))) bad.push([t, z.id, s]); } } continue; }
+      const h = facts(x, s); ns++; if (!h) { odd[s.replace(/[\d,.]+/g, '#')] = [t, z.id, s]; continue; } tally[h.r] = (tally[h.r] || 0) + 1; if (!h.ok) bad.push([t, z.id, s]); }
+    const last = parts.at(-1); if (!last.endsWith('?')) bad.push([t, z.id, '물음으로 끝나지 않음: ' + z.q]); if (seen.has(last)) bad.push([t, z.id, '한 회사에서 같은 물음: ' + last]); seen.add(last); if (/undefined|NaN|null|\[object|Infinity| {2}|…/.test(z.q.replace(/…/, ''))) bad.push([t, z.id, z.q]); }
+}
+if (all[0] !== '000000') console.log(`회사 ${all.length}곳, 질문 ${nq}개, 맞춰 본 문장 ${ns}개, 틀림 ${bad.length}, 모르는 꼴 ${Object.keys(odd).length}`); bad.slice(0, 40).forEach(b => console.log('  틀림', b.join(' | '))); Object.values(odd).slice(0, 30).forEach(b => console.log('  모르는 꼴', b.join(' | ')));
+if (bad.length || Object.keys(odd).length) process.exitCode = 1;

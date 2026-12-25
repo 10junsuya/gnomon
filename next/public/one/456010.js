@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["456010"]={"n":["보안칩","보안모듈/디바이스"],"q":["아이씨티케이㈜(이하, 당사 또는 ICTK)는 글로벌 보안 트렌드에 부합하는 하드웨어 기반 보안 반도체 설계 전문기업으로, 독자적인 VIA PUF™ 보안 IP와 양자내성암호(Post-Quantum Cryptography, PQC)를 결합한 Security System-on-Chip(SoC)를 개발·공급하고 있습니다. ICTK는 보안칩에 국한되지 않고, 보안 ","(3) 보안모듈/디바이스1) qTrustPCI (PCIe Module)"],"r":""}

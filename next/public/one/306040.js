@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["306040"]={"k":"2. 주요 제품 및 서비스","s":[["패션부문",96.7]],"q":["패션부문 | KANGOL, HELENKAMINSKI, KANGOL KIDS,LCDC, PANAM, ECCO, RAINS,ADP | 1,580 | 96.7% | 1,789 | 98.4% | 2,014 | 98.9%"],"r":""}

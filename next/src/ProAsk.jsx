@@ -1,7 +1,7 @@
 // Pro 실적 발표 준비, 예상 질문. 가운데는 질문, 오른쪽은 그 질문이 나온 숫자와 원문, 답 메모
 import {useEffect, useState} from 'react';
-import {asks, usual, evOf} from './proask';
-import {talk} from './proscript';
+import {asks, usual, evOf, words} from './proask';
+import {talk, mark} from './proscript';
 import {Spark} from './ProSumx';
 import {FactSide, Quote, File} from './ProFact';
 import {GenSumSide} from './ProSumGen';
@@ -14,24 +14,30 @@ import {aiUrl, ready} from './proai';
 import {AIQ} from './askaiidx';
 import {jbOf} from './projb';
 import {useJb, Told, Before} from './ProJb';
+import {useStore, save} from './prostore';
+import {SaveWarn, Carry} from './ProKeep';
 import './proask.css';
 
-const KEY = 'gnomon-ask', read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
-let NOTE = read(), PUT = null; const OLD = 'q:old';
+const KEY = 'gnomon-ask', OLD = 'q:old', Q3 = '2026Q3'; let NOTE = {}, PUT = null;
 /* 스크립트 자료 하나를 부르고, 오면 다시 그리게 한다 */
 const pull = (dir, box, t, done) => { if (window[box]?.[t]) return; const s = document.createElement('script'); s.src = `./${dir}/${t}.js`; s.onload = s.onerror = done; document.head.append(s); };
 export function useMemoNote(t) {
-  const [m, set] = useState(() => (NOTE = read())), [, tick] = useState(0), c = t.split('|')[0], old = !!(m[t]?.[OLD] || m[c]?.[OLD]); useJb(c);
-  useEffect(() => { let on = true; const done = () => on && tick(n => n + 1); if (AIQ.has(c)) pull('askai', 'PROASKAI', c, done); if (ASKED.has(c)) { pull('ask', 'PROASK', c, done); if (old) pull('asktxt', 'PROASKT', c, done); } return () => { on = false; }; }, [c, old]);
-  const put = (id, v) => set(o => { const n = {...o, [t]: {...o[t], [id]: v}}; if (v == null || (v === '' && !id.startsWith('p:') && id !== OLD)) delete n[t][id]; NOTE = n; try { localStorage.setItem(KEY, JSON.stringify(n)); } catch { /* 저장을 못 쓰는 곳에서는 이 화면에서만 남는다 */ } return n; });
-  PUT = put; return [m[t] || {}, put];
+  const m = NOTE = useStore(KEY), [, tick] = useState(0), c = t.split('|')[0], k = t.includes('|') ? t : `${t}|${Q3}`, old = !!(m[k]?.[OLD] || m[`${c}|${Q3}`]?.[OLD]); useJb(c);
+  useEffect(() => { let on = true; const done = () => on && tick(n => n + 1); if (!window.BELOW) { const s = document.createElement('script'); s.src = './below.js'; s.onload = done; document.head.append(s); } if (AIQ.has(c)) pull('askai', 'PROASKAI', c, done); if (ASKED.has(c)) { pull('ask', 'PROASK', c, done); if (old) pull('asktxt', 'PROASKT', c, done); } if (old && !window.PROBACK) { const s = document.createElement('script'); s.src = './askback.js'; s.onload = done; document.head.append(s); } return () => { on = false; }; }, [c, old]);
+  const put = (id, v) => save(KEY, o => { const n = {...o, [k]: {...o[k], [id]: v}}; if (v == null || (v === '' && !id.startsWith('p:') && id !== OLD)) delete n[k][id]; if (!Object.keys(n[k]).length) delete n[k]; return n; });
+  PUT = put; return [m[k] || {}, put];
 }
 export function askList({P, t, D, f, C, LQ}) {
-  const A = evOf(t, LQ), text = NOTE[`${t}|${LQ}`]?.[OLD] ?? NOTE[t]?.[OLD] ?? '', p = text ? again({text, P, t, D, f, A: LQ === '2026Q3' ? A : null, X: window.PROASKT?.[t], LQ}) : [], a = asks({P, t, D, f, LQ, A, J: jbOf(t, LQ)}), s = (C?.inv?.sec || []).filter(x => x.a).map((x, i) => ({id: `s${i}`, sec: 'page', q: x.h, a: x.a, i})), u = usual(vsNear(P, t, 1).n).map(x => ({...x, sec: 'usual'}));
-  const ctx = {P, t, D, f, A, LQ}, ai = aiList(ctx, `${t}|${LQ}`), r = LQ === '2026Q3' ? ready(t) : [];
-  return Object.assign([...p, ...ai, ...r, ...a, ...s, ...u], {old: text, read: ASKED.has(t), key: `${t}|${LQ}`, ctx});
+  const A = evOf(t, LQ), text = NOTE[`${t}|${LQ}`]?.[OLD] ?? NOTE[`${t}|${Q3}`]?.[OLD] ?? '', p = text ? again({text, P, t, D, f, A: LQ === '2026Q3' ? A : null, X: window.PROASKT?.[t], LQ}) : [], a = asks({P, t, D, f, LQ, A, J: jbOf(t, LQ)}), s = (C?.inv?.sec || []).filter(x => x.a).map((x, i) => ({id: `s${i}`, sec: 'page', q: x.h, a: x.a, i})), u = usual(vsNear(P, t, 1).n, a, words(vsNear(P, t, 1).n, f, D[LQ])).map(x => ({...x, sec: 'usual'}));
+  const ctx = {P, t, D, f, A, LQ}, ai = aiList(ctx, `${t}|${LQ}`), r = LQ === Q3 ? ready(t, D[LQ]) : [], held = s.map(x => x.q).join('\n'), a1 = a.filter(x => !PAGE.some(([k, re]) => x.k === k && re.test(held))), own = r.length ? less(a1, r) : a1;
+  return Object.assign([...p, ...ai, ...r, ...own, ...s, ...u], {old: text, read: ASKED.has(t), key: `${t}|${LQ}`, ctx});
 }
-const SEC = [['prev', '지난 분기에 받은 질문'], ['ai', 'AI가 새로 쓴 질문'], ['floor', '발표장에서 나올 질문'], ['gap', '보고서에서 어긋난 곳'], ['page', '노몬이 답을 찾아 둔 것'], ['usual', '업종에서 늘 묻는 것']], NOTES = {ai: '숫자와 방향, 이름은 검사했지만 묻는 뜻이 이상할 수 있어요. 읽어 보고 고르세요.', usual: '이 회사 숫자에서 나온 것이 아니에요. 같은 업종이면 어디서나 묻는 말이에요.', gap: '분기보고서와 공시의 원문 줄이 있는 것만 넣었어요.', prev: '이번 숫자와 그 뒤의 공시로 바꿨어요. 바꿀 숫자가 없으면 그대로 뒀어요.'};
+/* 손으로 쓴 답이 이미 있는 일은 규칙 질문으로 다시 묻지 않는다 */
+const PAGE = [['cash', /현금.{0,14}(안|못|왜|적)|왜.{0,14}현금/], ['rate', /가동률|공장이? ?(꽉|다 ?찼|놀)/], ['cust', /고객 ?한 ?곳|큰 고객/], ['invd', /재고.{0,10}(왜|쌓|늘)/], ['ni', /순이익.{0,14}(왜|적|많|다르)/]];
+/* AI가 미리 쓴 질문이 있으면, 같은 숫자를 물은 규칙 질문은 뺀다. 원문 줄이 붙은 질문은 남긴다 */
+const nums = q => new Set(q.match(/\d[\d,.]*(?=조|억|%|일)/g) || []);
+function less(a, r) { const A = r.map(x => nums(x.q)); return a.filter(x => x.sec === 'gap' || ![...A].some(n => { const m = [...nums(x.q)]; return m.length && m.filter(z => n.has(z)).length >= Math.min(2, m.length); })); }
+const SEC = [['prev', '지난 분기에 받은 질문'], ['ai', 'AI가 새로 쓴 질문'], ['floor', '발표장에서 나올 질문'], ['gap', '보고서에서 어긋난 곳'], ['page', '노몬이 답을 찾아 둔 것'], ['usual', '업종에서 늘 묻는 것']], NOTES = {ai: '숫자와 방향, 이름은 검사했지만 묻는 뜻이 이상할 수 있어요. 읽어 보고 고르세요.', usual: '이 회사 숫자에서 나온 것이 아니에요. 같은 업종이면 어디서나 묻는 말이에요.', gap: '분기보고서와 공시의 원문 줄이 있는 것만 넣었어요.', prev: '무엇의 숫자인지 분명한 것만 이번 것으로 바꿨어요. 못 찾은 것은 그대로 두고 그렇다고 적었어요.'};
 
 export const MineBar = ({on, flip}) => <p className="mb">{on ? '내가 넣은 2026년 4분기 숫자로 만들었어요.' : '공시된 2026년 3분기 숫자로 만들었어요.'}<button type="button" onClick={flip}>{on ? '공시된 3분기로 보기' : '내 4분기 숫자로 보기'}</button></p>;
 /* 지난 분기 질문을 붙여 넣는 칸 */
@@ -42,7 +48,7 @@ function OldBox({v, set}) {
 }
 export function AskMid({L, sel, setSel, memo, setMemo = PUT, who, bar}) {
   const on = L.some(x => x.id === sel) ? sel : L[0]?.id, show = L.filter(x => !who || x.who === who); let n = 0;
-  return <div className="ak">{bar}{setMemo && <OldBox key={L.key} v={L.old || ''} set={v => setMemo(OLD, v ?? (L.key.endsWith('2026Q3') ? null : ''))} />}{setMemo && L.ctx && aiUrl() && <AiBox key={`ai${L.key}`} ctx={L.ctx} k={L.key} bump={v => setMemo('q:ai', v)} />}{SEC.map(([k, h]) => { const a = show.filter(x => x.sec === k); if (!a.length) return k === 'gap' && !who && L.read ? <section key={k}><h2>{h}</h2><p className="akx">분기보고서와 공시를 봤는데 따로 걸린 곳이 없어요.</p></section> : null; return <section key={k}><h2>{h} <small>{a.length}개</small></h2>{(NOTES[k] || (k === 'floor' && !L.read)) && <p className="akx">{NOTES[k] || '이 회사는 분기보고서 원문을 아직 읽지 못해 재무 숫자, 지난 사업보고서, 공시로만 만들었어요.'}</p>}<ol>{a.map(x => { n++; return <li key={x.id}><button type="button" aria-pressed={on === x.id} onClick={() => setSel(x.id)}><i>{n}</i><span className="aq">{x.q}</span>{x.sec === 'prev' && <span className="ae">{x.none ? '이번 보고서와 숫자에서 찾은 것이 없어요. 답은 직접 준비해 주세요.' : x.kept ? <span className="wr">{x.txt ? `보고서에 “${x.txt.hit}” 문장이 있어요` : '회사 전체 숫자만 있어요'}</span> : <span className="wr">지난번: {x.old}</span>}</span>}{x.ev?.length > 0 && !(x.sec === 'prev' && x.none) && <span className="ae">{x.ev.slice(0, 3).map(([l, v, w]) => <span key={l}>{l} <b>{v}</b>{w && `, 이전 ${w}`}</span>)}</span>}{x.a && <span className="ae">{x.a}</span>}<span className="aw">{x.who || ''}{memo[x.id] && <em>답 적음</em>}</span></button></li>; })}</ol></section>; })}</div>;
+  return <div className="ak"><SaveWarn />{bar}<Carry k={L.key} />{setMemo && <OldBox key={L.key} v={L.old || ''} set={v => setMemo(OLD, v ?? (L.key.endsWith('2026Q3') ? null : ''))} />}{setMemo && L.ctx && aiUrl() && <AiBox key={`ai${L.key}`} ctx={L.ctx} k={L.key} bump={v => setMemo('q:ai', v)} />}{SEC.map(([k, h]) => { const a = show.filter(x => x.sec === k); if (!a.length) return k === 'gap' && !who && L.read ? <section key={k}><h2>{h}</h2><p className="akx">분기보고서와 공시를 봤는데 따로 걸린 곳이 없어요.</p></section> : null; return <section key={k}><h2>{h} <small>{a.length}개</small></h2>{(NOTES[k] || (k === 'floor' && !L.read)) && <p className="akx">{NOTES[k] || '이 회사는 분기보고서 원문을 아직 읽지 못해 재무 숫자, 지난 사업보고서, 공시로만 만들었어요.'}</p>}<ol>{a.map(x => { n++; return <li key={x.id}><button type="button" aria-pressed={on === x.id} onClick={() => setSel(x.id)}><i>{n}</i><span className="aq">{x.q}</span>{x.sec === 'prev' && <span className="ae"><span className="wr">{x.none ? '이번 숫자를 찾지 못했어요. 질문은 그대로 뒀어요.' : x.turn ? '이번에는 반대로 움직였어요. 이 질문은 그대로는 맞지 않아요.' : x.kept ? `바꿀 숫자는 없지만 보고서에 “${x.txt.hit}” 문장이 있어요.` : `지난번: ${x.old}`}{x.left?.length > 0 && ` ${x.left.join(', ')} 부분은 이번 것을 찾지 못해 그대로예요.`}</span></span>}{x.ev?.length > 0 && !(x.sec === 'prev' && x.none) && <span className="ae">{x.ev.slice(0, 3).map(([l, v, w]) => <span key={l}>{l} <b>{v}</b>{w && `, 이전 ${w}`}</span>)}</span>}{x.a && <span className="ae">{x.a}</span>}<span className="aw">{x.who || ''}{memo[x.id] && <em>답 적음</em>}</span></button></li>; })}</ol></section>; })}</div>;
 }
 
 export function AskLeft({L, who, setWho, memo}) {
@@ -69,9 +75,9 @@ const Area = ({v, on, ...p}) => <textarea value={v} rows={1} ref={e => { if (e &
 export function ScriptMid({S, sel, setSel, memo, setMemo, bar}) {
   if (!S.length) return <p className="tnone">2026년 3분기 숫자가 아직 없어서 대본을 만들지 못했어요.</p>;
   const n = talk(S, memo), left = S.filter(x => x.blank && !memo['b:' + x.id]).length, on = S.some(x => x.id === sel) ? sel : (S[1] || S[0]).id;
-  return <div className="sc">{bar}<header><h2>발표 대본</h2><p>지금 {n.toLocaleString('ko-KR')}자, 읽으면 {Math.max(1, Math.round(n / 300))}분쯤 (1분에 300자).{left > 0 && ` 직접 쓸 곳이 ${left}군데 남았어요.`}</p></header>
-    <ol>{S.map(x => { const o = x.s.join(' '), v = memo['p:' + x.id] ?? o; return <li key={x.id} className={on === x.id ? 'on' : ''} onFocus={() => on !== x.id && setSel(x.id)} onClick={() => on !== x.id && setSel(x.id)}><div className="sh2"><b>{x.h}</b><span>{x.who}</span>{v !== o && <button type="button" onClick={() => setMemo('p:' + x.id, null)}>처음 문장으로</button>}</div>
-      <div>{o && <Area v={v} on={z => setMemo('p:' + x.id, z === o ? null : z)} aria-label={`${x.h} 문장`} />}{x.blank && <Area className="bl" v={memo['b:' + x.id] || ''} on={z => setMemo('b:' + x.id, z)} placeholder={x.blank} aria-label={`${x.h}, 직접 쓸 것`} />}</div></li>; })}</ol></div>;
+  return <div className="sc"><SaveWarn />{bar}<Carry k={S.key} /><header><h2>발표 대본</h2><p>지금 {n.toLocaleString('ko-KR')}자, 읽으면 {Math.max(1, Math.round(n / 300))}분쯤 (1분에 300자).{left > 0 && ` 대괄호로 비워 둔 ${left}군데는 직접 써야 해요. 까닭은 노몬이 지어내지 않아요.`}</p></header>
+    <ol>{S.map(x => { const o = x.s.join(' '), v = memo['p:' + x.id] ?? o; return <li key={x.id} className={on === x.id ? 'on' : ''} onFocus={() => on !== x.id && setSel(x.id)} onClick={() => on !== x.id && setSel(x.id)}><div className="sh2"><b>{x.h}</b><span>{x.who}</span>{v !== o && <button type="button" onClick={() => { setMemo('p:' + x.id, null); setMemo('o:' + x.id, null); }}>처음 문장으로</button>}</div>
+      <div>{o && <Area v={v} on={z => { setMemo('p:' + x.id, z === o ? null : z); setMemo('o:' + x.id, z === o ? null : o); }} aria-label={`${x.h} 문장`} />}{v !== o && memo['o:' + x.id] && memo['o:' + x.id] !== o && <p className="shf">이 문장을 고친 뒤에 자료가 바뀌었어요. 지금 자료로 쓴 문장은 이래요: {o}</p>}{x.blank && <Area className="bl" v={memo['b:' + x.id] || ''} on={z => setMemo('b:' + x.id, z)} placeholder={mark(x.blank)} aria-label={`${x.h}, 직접 쓸 것`} />}</div></li>; })}</ol></div>;
 }
 export function ScriptSide({S, L, sel, D, f, c, ch, toNum, go, see, ask, put = PUT}) {
   const x = S.find(z => z.id === sel) || S[1] || S[0]; if (!x) return null; const Qs = L.filter(z => x.ask.some(a => z.id === a || (a.startsWith('v:') && z.id.startsWith(a) && /^\d+$/.test(z.id.slice(a.length)))) || (z.sec === 'usual' && (x.id === 'next' ? z.who !== '사업 책임자' : x.id === 'biz' && z.who === '사업 책임자'))), q3 = x.n.some(r => r[2] || r[3]);

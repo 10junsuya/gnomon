@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["025560"]={"n":["SMT"],"q":["나. 업계의 현황 (1) ATE제품(Semiconductor Automated Test Equipment : Test Handlers) (가) 산업의 특성 반도체 장비는 반도체 소자 제조의 단위공정에 맞는 설비를 운영하기 위해서 다양한 첨단 구성품을 조합하여 통합(system integration)한 자동식, 전자식 제조장비로써 종합기술의 집합체입니다. 이"],"w":{"rev":"회사 전체적으로 매출액은 508억원으로 전년 동기에 비해 87% 증가하였고 영업손익은 91억원, 당기순이익은 101억원의 발생하였습니다"},"r":""}

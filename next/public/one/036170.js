@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["036170"]={"k":"2. 주요 제품 및 서비스","s":[["CHIP LED",55.5],["LDS",20.8],["Heat Jacket, Heat Bellows",13.9]],"q":["LED 사업부 | 제품 | CHIP LED | 차량용 LED | 17,611 | 55.5%","반도체장비 사업부 | 제품용역 | LDS | 반도체, Display, OLED 장비 | 6,586 | 20.8%","Heat Jacket, Heat Bellows | 반도체, Display, OLED 장비 | 4,403 | 13.9%"],"r":""}

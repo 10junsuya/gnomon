@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["192650"]={"n":["IMC","CCM","BHC"],"q":["(주)드림텍과 그 종속회사의 사업부문은 스마트폰, 웨어러블 기기 등 IT기기와 데이터센터, 서버 등에 사용되는 각종 PBA 모듈을 개발 및 공급하는 IT & Mobile Communications 사업(이하 \"IMC\"), 생체인식 모듈과 전통적 제품에 IT기술을 접목한 컨버전스 제품, 부품, 모듈을 개발 및 공급하는 Biometrics, Healthcare"],"r":"20260318001215"}

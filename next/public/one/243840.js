@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["243840"]={"n":["중대형 각형Cap Ass'y"],"q":["중대형 각형Cap Ass'y | 2012 | 부품 | 302,898,235(74.2%) | Battery cell의 밀폐 및 과전류 발생 시 Membrane, Vent (안전변)가 장착되어 폭발을 방지하는 역할"],"r":""}

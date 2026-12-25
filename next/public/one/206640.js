@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["206640"]={"n":["면역진단카트리지","면역진단기기"],"q":["면역진단카트리지 | CRP, PCT, D-Dimer, Vitamin D, Infliximab,Adalimumab 등 주요질환 진단 카트리지","면역진단기기 | ichroma-II, ichroma-III, AFIAS-6, AFIAS-10 등현장진단 기기"],"r":"20260727000339"}

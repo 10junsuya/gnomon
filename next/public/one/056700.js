@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["056700"]={"n":["광학 Film","Tape"],"q":["당사는 TFT-LCD에 적용되는 광학 Film(일반복합필름, QD필름, DBEF 복합, ND필름)을 제조 및 판매하고 있으며 광학 Film 사업부문에서 축적된 기술력을 바탕으로스마트폰, 태블릿 PC, 노트북 등 모바일 기기에 적용되는 Mobile OLED용 Tape 및 이차전지용 Tape를 제조 및 판매하고 있습니다. 이를 기반으로 LCD용 광학 Film,"],"r":""}

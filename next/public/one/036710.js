@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["036710"]={"k":"4. 매출 및 수주상황","s":[["Module PCB, Package Substrate등 전제품",51.8],["로칼",32.8]],"q":["제품매출 | Module PCB,Package Substrate등 전제품 | 수출 | PO접수-납품-수금(외화입금)-네고 | 731,162 | 51.8","로칼 | Local LC접수-납품-인수증 접수-네고 | 463,079 | 32.8"],"r":"20260318001388"}

@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["024850"]={"n":["리드프레임(LEAD FRAME)","컨택핀(CONTACT PIN)"],"q":["반도체 | HLB이노베이션 | 리드프레임(LEAD FRAME), 컨택핀(CONTACT PIN) 등 제조"],"r":"20260629000350"}

@@ -115,7 +115,7 @@ def make(P, y):
     L = [r for r in R.values() if any((v or m == 'rate' and v is not None) and int(a) > (y - 1 if m == 'cap' else y - 3) for m in ('cap', 'out', 'rate') for a, v in r[m].items())]
     for r in L:
         r['u'] = (r['u'] or '').lstrip(': -')
-        if JUNK.fullmatch(r['u'] or ''): r['u'] = ''   # 산식 기호(A ÷ B)나 주석 번호는 단위가 아님
+        if JUNK.fullmatch(r['u'] or '') or re.search(r'[가-힣]{2,}\s*\([^)]*$', r['u'] or ''): r['u'] = ''   # 산식 기호(A ÷ B)나 주석 번호는 단위가 아님
         elif (r['u'] or '').startswith('(') and ')' not in r['u']: r['u'] = r['u'][1:]
         c, o = r['cap'].get(str(y)), r['out'].get(str(y))
         if c and o and o / c > 3 and r['rate'].get(str(y)) is None: r['cap'] = {}   # 하루치 능력이나 단위가 다른 능력: 나란히 두면 오해해서 뺌
@@ -126,6 +126,16 @@ def part(B, name):
     for z in B:
         if z.get('cs') == 'part': out.setdefault((z['tb'], z.get('m', '')), [name(z), z['cv'] if z['cv'] >= 5 else None])
     return list(out.values())[:8]
+def partbuy(b):
+    """매입 표에서 놓친 것. → (딱지, 가장 큰 재료를 말해도 되나). 못 읽은 줄이 있으면 딱지를 붙이고, 그 줄이 읽은 것보다 클 수 있으면 '가장 큰'이라고 말하지 않아요"""
+    B = b['b']; P = part(B, lambda z: z['g'] or z['i']); T = {}; big = 0; top = max([z['a'] * W1.get(z['un'], 0) for z in B if z['a']] or [0])
+    for z in B:
+        if z.get('lost') and z['tb'] not in T:
+            T[z['tb']] = 1; A = [a * W1.get(z['un'], 0) if a else None for _, a in z['lost']]
+            if not any(q[0] == (z['g'] or z['i']) for q in P): P.append([z['g'] or z['i'], z['cv'] if z.get('cs') == 'part' and z['cv'] >= 5 else None])
+            big |= any(a is None or a > top * .8 for a in A)
+    for l, _ in b.get('lost') or []: P.append([l[-40:], None]); big = 1
+    return P[:8], int(big)
 W1 = {'원': 1e-8, '천원': 1e-5, '만원': 1e-4, '백만원': 1e-2, '억원': 1, '조원': 1e4}
 sp = lambda s: re.sub(r'^[가-힣](?: [가-힣])+$', lambda m: m[0].replace(' ', ''), s or '')   # '기 타' → '기타'
 def buy(B):
@@ -213,7 +223,10 @@ def main(src):
             o['cust'] = [[e['n'], e['c'], known(e['r'])[:3], [[d[0], d[1], d[2], d[3], d[4]] + ([SB[d[4]]] if SB.get(d[4]) else []) for d in sorted(e['d'], key=lambda d: d[2], reverse=True)][:60], [[b[0], b[2]] for b in e['b']][:3]] for e in join(C[c].values())]
         if c in V: o['comp'] = comp(V[c]['c'])
         if c in L: o['deal'] = deals(L[c], me)
-        pt = {'make': part(M[c]['p'], lambda z: {'cap': '생산능력', 'out': '생산실적'}[z['m']]) if c in M else [], 'buy': part(B[c]['b'], lambda z: z['g'] or z['i']) if c in B else []}
+        pt = {'make': part(M[c]['p'], lambda z: {'cap': '생산능력', 'out': '생산실적'}[z['m']]) if c in M else [], 'buy': []}
+        if c in B:
+            pt['buy'], big = partbuy(B[c])
+            if big: o['nobig'] = 1; n['가장 큰 재료를 말하지 않는 곳'] += 1
         if c in SALE and SALE[c]['y'] == o['y']: o['sale'] = SALE[c]['tab']; n['제품별 매출'] += 1
         if any(pt.values()): o['part'] = {k: v for k, v in pt.items() if v}; n['일부만 딱지'] += 1
         for k in ('make', 'buy', 'cust', 'comp', 'deal'): n[k] += bool(o.get(k))

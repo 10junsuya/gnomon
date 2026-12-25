@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["226320"]={"n":["화장품제조 및판매업"],"q":["화장품제조 및판매업 | 원재료 | COCOA BUTTER, IDEALIFT MBAL,Phytosterols, Emalex GM-15 등 | 각종 화장품 원료 | 11,488"],"r":"20260814002486"}

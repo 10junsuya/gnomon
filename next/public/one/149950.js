@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["149950"]={"k":"2. 주요 제품 및 서비스","s":[["Coated GlassSlimming",89.4],["MLCC",10.6]],"q":["제품 | Glass Slimming, ITO코팅 | Coated GlassSlimming | 72,370 | 89.41% | 84,238 | 99.64% | 55,204 | 72.86%","MLCC | MLCC | 8,574 | 10.59% | 307 | 0.36% | 20,567 | 27.14%"],"r":"20260312001140"}

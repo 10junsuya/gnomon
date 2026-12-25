@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["016250"]={"n":["플랜트"],"q":["당사는 석유화학, 정밀화학, 무기화학, 발전, 바이오/제약, 반도체&LCD 등 다양한 산업분야의 플랜트 EPC(Engineering, Procurement, Construction)와 토목 및 건축공사, 주택사업 등을 영위하고 있습니다.- 부문별 주요 사업내용은 다음과 같습니다."],"r":""}

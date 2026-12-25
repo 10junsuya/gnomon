@@ -77,6 +77,15 @@ def read(code, no, date, title, x):
     hold = clean(field(R, '유보기한')); d['hold'] = day(hold) if hold else ''
     first = [day(q) for r in before if '제출일' in sq(' '.join(r[:-1])) for q in re.findall(r'\d{4}\D{1,3}\d{1,2}\D{1,3}\d{1,2}', r[-1])]
     d['first'] = min(first) if first else ''
+    for r in before if d['fix'] else []:   # 정정표가 말하는 고치기 전 금액과 끝나는 날. 어느 공시를 고친 것인지 찾는 열쇠
+        if len(r) < 3: continue
+        l = sq(' '.join(r[:-2]))
+        if re.search('(계약|투자)금액', l + sq(r[-2])[:12]) and not re.search('조건부|해지|선급|최초|기존|공시유보', l) and not re.match('(매출액|자기자본|최근)', l):   # 한 칸에 '계약금액(원) 매출액대비(%) | 1,402,370,333,636 50.2'처럼 둘을 적기도 한다
+            q = re.search(r'\d{1,3}(?:,\d{3}){2,}|\d{7,}', r[-2]); v = int(q[0].replace(',', '')) if q else None if not re.fullmatch(r'\s*-?\s*(?:원)?\s*', r[-2]) else 0
+            if v is not None: d.setdefault('wa', v or '-')
+        if '계약명' in l: d.setdefault('wn', clean(r[-2]))
+        if '계약상대' in l and '관계' not in l: d.setdefault('ww', clean(r[-2]))
+        if '종료일' in l and '유보' not in l: d.setdefault('we', day(r[-2]) or '-')
     if d['amt'] is None: d['bad'] = '금액을 숨김' if (hold or sq(a) in EMPTY or a is None) else '금액 모양이 다름: ' + str(a)[:40]
     elif not d['base'] or d['pct'] is None: d['bad'] = '검산할 값이 없음'
     else:
@@ -105,23 +114,29 @@ def link(L):
     """한 회사의 공시를 날짜순으로. 고친 공시는 원래 줄에 합치고, 해지는 원래 계약에 붙인다"""
     out = []; L = sorted(L, key=lambda d: (d['date'], d['no']))
     for d in L:
-        old = [o for o in out if o['kind'] == ('order' if d['kind'] == 'end' else d['kind']) and o.get('sub') == d.get('sub')]
+        old = [o for o in out if o['kind'] == ('order' if d['kind'] == 'end' else d['kind']) and (o.get('sub') == d.get('sub') or d.get('fix') and bool(o.get('sub')) and bool(d.get('sub')))]
         if d['kind'] == 'end':
             hit = max(((belongs(o, d), i, o) for i, o in enumerate(old) if not o.get('cut')), key=lambda z: z[:2], default=(0, 0, None))
             if hit[0] >= 6: hit[2]['cut'] = [d['date'], d['no'], d.get('amt'), d.get('why', '')]; continue
             out.append(d); continue
         if d.get('fix'):
             seen = lambda o: d.get('first') and (o['date'] == d['first'] or d['first'] in [h[0] for h in o.get('hist', [])] or o.get('first') == d['first'])
-            score = lambda o: 4 * bool(seen(o)) + 2 * (nk(o.get('name')) == nk(d.get('name'))) + (o.get('sign') == d.get('sign') and bool(d.get('sign'))) + (o.get('start') == d.get('start') and bool(d.get('start'))) + (o.get('amt') == d.get('amt') and d.get('amt') is not None) + (o.get('who') == d.get('who') and bool(d.get('who')))
-            c = [(score(o), i, o) for i, o in enumerate(old)]; c = [z for z in c if z[0] >= 5 or (z[0] >= 4 and not seen(z[2]))]
+            score = lambda o: 4 * bool(seen(o)) + 2 * (nk(o.get('name')) == nk(d.get('wn', d.get('name')))) + (o.get('sign') == d.get('sign') and bool(d.get('sign'))) + (o.get('start') == d.get('start') and bool(d.get('start'))) + (o.get('amt') == d.get('amt') and d.get('amt') is not None) + (nk(o.get('who')) == nk(d.get('ww', d.get('who'))) and bool(d.get('who')))
+            def fits(o):
+                """정정표와 앞판이 맞는가. 금액을 고쳤다고 적었으면 앞판의 금액이 '정정 전'과 같고, 안 적었으면 금액이 그대로여야 한다. 끝나는 날도 마찬가지"""
+                near = lambda a, b: (a or 0) == (b or 0) or bool(a and b) and abs(a - b) <= max(2, abs(b) * 1e-6)
+                am = near(o.get('amt'), 0 if d['wa'] == '-' else d['wa']) if 'wa' in d else near(o.get('amt'), d.get('amt')); en = (o.get('end') or '-') == d['we'] if 'we' in d else (o.get('end') or '') == (d.get('end') or '')
+                return 2 * am + en
+            c = [(fits(o), score(o), i, o) for i, o in enumerate(old)]; c = [z[1:] for z in c if z[1] >= 4 and (z[3].get('sub') == d.get('sub') or z[0] == 3 and seen(z[3])) and (z[0] == 3 or z[0] == 2 and seen(z[3]) or z[0] == 1 and seen(z[3]) and nk(z[3].get('name')) == nk(d.get('name')) and same(z[3].get('who'), d.get('who')) and sum(bool(seen(o)) for o in old) == 1)]
             if c:
                 o = max(c, key=lambda z: z[:2])[2]; h = o.get('hist', [[o['date'], o['no'], o.get('amt'), o.get('end', '')]]) + [[d['date'], d['no'], d.get('amt'), d.get('end', '')]]
                 keep = o['date'], o['no'], o.get('first', ''); cut = o.get('cut'); o.clear(); o.update(d); o['hist'] = h; o['date'], o['no'] = keep[0], keep[1]
                 if keep[2]: o['first'] = keep[2]
                 if cut: o['cut'] = cut
-                o.pop('fix', 0); continue
+                [o.pop(k, 0) for k in ('fix', 'wa', 'we', 'wn', 'ww')]; continue
             d['lost'] = 1   # 처음 공시가 받은 자료에 없음(2021년 앞이거나 아직 못 받음)
         out.append(d)
+    for d in out: [d.pop(k, 0) for k in ('wa', 'we', 'wn', 'ww')]
     # 해지와 같은 날이나 뒤에 고친 공시만 받은 계약: 다 묶은 뒤 한 번 더 찾는다
     for d in [x for x in out if x['kind'] == 'end']:
         hit = max(((belongs(o, d), i, o) for i, o in enumerate(out) if o['kind'] == 'order' and not o.get('cut') and o.get('sub') == d.get('sub')), key=lambda z: z[:2], default=(0, 0, None))

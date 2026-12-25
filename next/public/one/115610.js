@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["115610"]={"n":["Touch","Grip"],"q":["□ Touch Controller IC","Grip | 수출 | 1,792,837 | 363,693 | 1,463,151"],"r":"20260707000432"}

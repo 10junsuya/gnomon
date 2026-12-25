@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["298000"]={"k":"2. 주요 제품 및 서비스","s":[["PP, Nylon Film",97.0]],"q":["화학 | 산업용 | TOPILENE,Filmore,POKETONE | PP, Nylon Film,PET Film, TAC Flim 등 | 2,340,718 | 97% | 2,452,220 | 81% | 2,193,606 | 79%"],"r":"20260311004423"}

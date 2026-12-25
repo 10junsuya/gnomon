@@ -75,6 +75,13 @@ export async function askAi(L, opt, WHY, step = () => {}) {
 }
 const KEY = 'gnomon-ask-ai'; let MEM = null; const all = () => { if (!MEM) { try { MEM = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { MEM = {}; } } return MEM; };
 export const aiOf = k => all()[k] || null; export function aiPut(k, v) { const o = all(); if (v) o[k] = v; else delete o[k]; const ks = Object.keys(o); if (ks.length > 30) delete o[ks[0]]; try { localStorage.setItem(KEY, JSON.stringify(o)); } catch { /* 이 화면에서만 남는다 */ } }
-/* 상장사에 미리 만들어 둔 것(public/askai). 다시 한 번 거르지는 않는다: 만들 때 거른 것만 들어 있다 */
-export const ready = t => (globalThis.PROASKAI?.[t]?.q || []).map((x, i) => ({id: `am:${i}`, sec: x.k === GAP ? 'gap' : 'floor', g: x.k, who: WHO[x.k], q: x.q, why: x.why, ev: x.ev}));
+/* 상장사에 미리 만들어 둔 것(public/askai/<코드>.js, 만드는 것은 toapp.py). 없으면 빈 목록이고 규칙 질문이 그대로 나온다.
+   읽을 때 다시 거른다: 자리표가 남았거나, 물음이 아니거나, 쓸 수 있는 값(s)에 없는 숫자가 들었거나, 만든 뒤에 우리 재무 숫자가 바뀐 질문은 버린다 */
+const TOK = /(?:\d[\d,]*조 ?)?\d[\d,]*(?:\.\d+)?(?:억|조|만)? ?(?:원|%p|%|달러)/g, KEYS = {'매출': 'rev', '영업이익': 'op', '순이익': 'ni', '재고자산': 'inv', '매출채권': 'ar'};
+export function sound(x, now) {
+  if (!x || typeof x.q !== 'string' || !/[?？]$/.test(x.q.trim()) || /[{}]|undefined|NaN/.test(x.q) || !Array.isArray(x.ev) || !WHO[x.k]) return false;
+  if (Array.isArray(x.s)) { const s = x.s.join(' ').replace(/\s/g, ''); if ((x.q.match(TOK) || []).some(n => !s.includes(n.replace(/\s/g, '')))) return false; }
+  return !now || x.ev.every(([l, v]) => { const k = KEYS[String(l).trim()]; return !k || now[k] == null || W(now[k]) === v; });
+}
+export const ready = (t, now) => { const F = globalThis.PROASKAI?.[t]; if (!F || (F.lq && F.lq !== '2026Q3')) return []; const seen = new Set(); return (F.q || []).map((x, i) => [x, i]).filter(([x]) => sound(x, now) && !seen.has(x.q) && seen.add(x.q)).map(([x, i]) => ({id: `am:${i}`, sec: x.k === GAP ? 'gap' : 'floor', g: x.k, who: WHO[x.k], q: x.q, why: x.why, ev: x.ev})); };
 export {whyNot, mend};

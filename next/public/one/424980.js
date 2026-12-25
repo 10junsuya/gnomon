@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["424980"]={"k":"2. 주요 제품 및 서비스","s":[["NAND, DRAM용 프로브카드",89.8],["Microneedle, 압력센서",9.8]],"q":["제품 | 프로브카드 | NAND, DRAM용 프로브카드, Rework, 4PIN 등 | 19,969,184 | 89.84","파운드리 | Microneedle, 압력센서, V-Groove 등 | 2,187,640 | 9.84"],"r":"20260319000429"}

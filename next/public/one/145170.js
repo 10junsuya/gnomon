@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["145170"]={"k":"2. 주요 제품 및 서비스","s":[["설립일이후",67.0],["Woven",33.0]],"q":["Knit | 설립일이후 | Old Navy, Kohl's, MLB, Aritzia, Banana Republic, Gap | 320,037 | 67%","Woven | 2002년 | JCPenney, Gap, Old Navy, Target, Kohl's, Aritzia, Banana Republic | 155,920 | 33%"],"r":"20260323001509"}

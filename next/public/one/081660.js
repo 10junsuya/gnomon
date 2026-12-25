@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["081660"]={"k":"4. 매출 및 수주상황","s":[["Titleist Golf Equipment",62.4],["FootJoy Golf Wear",22.3],["Golf Gear",9.6]],"q":["Titleist Golf Equipment | 1,596 | 62.4% | 1,508 | 61.4%","FootJoy Golf Wear | 570 | 22.3% | 575 | 23.4%","Golf Gear | 245 | 9.6% | 232 | 9.4%"],"r":""}

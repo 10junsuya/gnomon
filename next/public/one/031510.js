@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["031510"]={"n":["자동차 부품","DPF 필터"],"q":["자동차 부품 | WHEEL, CHASSIS, SEAT 등 | 81,605 | 63.48% | 89,786 | 70.22%","차량부품및기 타 | (주)오스템(주)오스템이엑스티오스템바이오(주)AUSTEM AMERICA Inc.(주)오스템지티씨 | STEEL WHEELCHASSIS PARTSSEAT MECHANISMSOLAR STRUCTUREDPF 필터 등 | 한국 GM글로벌 GM 등"],"r":""}

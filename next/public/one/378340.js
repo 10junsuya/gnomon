@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["378340"]={"k":"2. 주요 제품 및 서비스","s":[["Stacking 및 Laser Notching 설비",81.9]],"q":["이차전지 공정장비 | Stacking 및 Laser Notching 설비 등 | 27,175 | 81.9 | 263,206 | 92.2 | 177,244 | 90.1"],"r":"20260316001654"}

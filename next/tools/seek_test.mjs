@@ -1,12 +1,14 @@
-// node tools/seek_test.mjs : 말로 찾기 시험. 고정 문제 10장, 저장한 질문, 직접 센 값, 깨진 입력, 되풀이, 속도. 하나라도 어긋나면 1로 끝남
+// node tools/seek_test.mjs : 말로 찾기 시험. 고정 문제 11장, 저장한 질문, 직접 센 값, 깨진 입력, 되풀이, 속도. 하나라도 어긋나면 1로 끝남
 // 문제는 tools/seek_exam.json. 새 문장을 더할 때는 읽는 법을 고치기 전에 첫 값을 적어 둔다 (기록: 첫 값 D 42, E 53, F 53, G 70, H 93, I 68, J 83%)
 import {parse, run, say} from '../src/proseek.js'; import fs from 'fs'; import {createHash} from 'crypto';
 const here = new URL('.', import.meta.url).pathname, rd = f => { const s = fs.readFileSync(`${here}../public/${f}`, 'utf8'); return JSON.parse(s.slice(s.indexOf('{'), s.lastIndexOf('}') + 1)); }, P = rd('prokr.js'), F = rd('find.js'), W = rd('findw.js'), EXAM = JSON.parse(fs.readFileSync(`${here}seek_exam.json`, 'utf8'));
 // 조건 → 정답과 같은 꼴의 글
 const dsl = c => { const g = x => (Array.isArray(x) ? x : [x]).join('+');
+  if (c.t === 'c') return `c:${c.k}`; if (c.t === 'rt') return `rt:${c.k}/${c.b}:${c.op}:${c.v}`; if (c.w) return `m:${c.k}:${c.op}:${c.v}억`; if (c.t === 'vg') return `vg:${c.k}>${c.b}`; if (c.t === 'e' && (c.y || c.n > 1)) return `${c.no ? 'no' : 'e'}:${[...c.k].sort().join('+')}:${c.y ? `y${c.y}` : c.m}${c.n > 1 ? `:x${c.n}` : ''}`; if (c.t === 'top' && c.g) return `${c.d < 0 ? 'botg' : 'topg'}:${c.k}:${c.n}`; if (c.ly || c.yt) return `m:${c.k}:${c.op}:${c.v}:${c.ly ? 'ly' : 'yt'}`;
   if (c.t === 'top') return `${c.d < 0 ? 'bot' : 'top'}:${c.k}:${c.n}`; if (c.t === 'vs') return `vs:${c.k}>${c.b}`;
   if (c.t === 'k' || c.t === 'i' || c.t === 'w') return `${c.no ? 'n' : ''}${c.t}:${g(c.k)}`; if (c.t === 'e') return `${c.no ? 'no' : 'e'}:${[...c.k].sort().join('+')}:${c.m}`;
   if (c.op === 'rge' || c.op === 'rle') return `run:${c.k}:${c.op.slice(1)}:${c.v}:${c.n}`; if (c.op === 'yu' || c.op === 'yd') return `yr:${c.k}:${c.op === 'yu' ? 'up' : 'dn'}:${c.v}`; return `m:${c.k}:${c.op}${c.v == null ? '' : ':' + +c.v.toFixed(1)}`; };
+// 넷째 바퀴에 새로 셈할 수 있게 된 말은 바라는 답을 '못 읽음'에서 새 조건으로 바꿨다. 무차입은 차입금 자료가 없어 부채비율로 바꿔 읽지 않는다
 const FIN = ['은행', '보험', '증권'];
 const srt = x => x.replace(/^(e|no):([^:]+)/, (_, a, b) => `${a}:${b.split('+').sort().join('+')}`);
 const same = (g, h, loose) => { g = srt(g); h = srt(h); if (g === h) return true; const a = g.split(':'), b = h.split(':');
@@ -17,7 +19,7 @@ function grade(q, r) { const G = q.a.filter(x => x !== 'lost' && !x.endsWith('no
   const anyway = q.a.some(x => x.endsWith('none')) || (need && !G.length);
   if (need) return !said ? '조용히 틀림' : ok || anyway ? '맞음' : '말하고 못 함'; return ok && !said ? '맞음' : said ? '말하고 못 함' : '조용히 틀림'; }
 let bad = 0; const ok = (n, c, m = '') => { if (!c) bad++; console.log(c ? '통과' : '실패', n, m); };
-const cut = {A: 60, B: 39, C: 19, D: 58, E: 58, F: 46, G: 42, H: 30, I: 38, J: 37}, o = {}; for (const k in cut) { o[k] = {L: EXAM[k].map(([g, q, a]) => { const r = parse(q, {P, F, W}); return {g, q, a, r, z: grade({g, q, a}, r)}; })}; const n = o[k].L.filter(q => q.z === '맞음').length; ok(`시험지 ${k}`, n >= cut[k], `${n}/${EXAM[k].length} (문 ${cut[k]})`); }
+const cut = {A: 60, B: 39, C: 19, D: 58, E: 58, F: 46, G: 42, H: 30, I: 38, J: 37, K: 195}, o = {}; for (const k in cut) { o[k] = {L: EXAM[k].map(([g, q, a]) => { const r = parse(q, {P, F, W}); return {g, q, a, r, z: grade({g, q, a}, r)}; })}; const n = o[k].L.filter(q => q.z === '맞음').length; ok(`시험지 ${k}`, n >= cut[k], `${n}/${EXAM[k].length} (문 ${cut[k]})`); }
 const quiet = Object.values(o).flatMap(x => x.L).filter(q => q.z === '조용히 틀림').length; ok('조용히 틀림 8개 이하', quiet <= 8, String(quiet));
 // ProCo.jsx 의 table 가운데 여기서 쓰는 것만
 const div = (a, b) => (a == null || !(b > 0) ? null : a / b * 100), table = (P, t) => { const c = P.co[t], out = {}; c[7].forEach((r, i) => { const z = {}; P.cols.forEach((k, j) => { z[k] = r ? r[j] : null; }); z.opm = div(z.op, z.rev); z.gpm = z.gp > z.rev ? null : div(z.gp, z.rev); z.debt = div(z.liab, z.eq); z.roe = z.ni == null || !(z.eq > 0) ? null : z.ni / z.eq * 400; z.invd = z.cogs > 0 && z.inv != null ? z.inv / z.cogs * 91 : null; z.ard = z.rev > 0 && z.ar != null ? z.ar / z.rev * 91 : null; z.fcf = z.cfo != null && z.capex != null ? z.cfo - z.capex : null; out[P.Q[c[6] + i]] = z; }); return out; };

@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["448710"]={"n":["싱글보드컴퓨터","무기체계탑재용 컴퓨터장치","군용 전시기"],"q":["당사는 1999년 설립 이후 27년간 지속적인 연구개발 투자를 통해 축적된 연구, 개발, 제조 역량을 바탕으로 무기체계(Weapon System)에 장착되는 싱글보드컴퓨터(SBC: Single Board Computer), 군용 전시기(Rugged Display), 무기체계 탑재용 컴퓨터 장치(Embedded Computer for Weapon System","(3) 무기체계탑재용 컴퓨터장치"],"r":""}

@@ -1,0 +1,20 @@
+/* '이번 분기에 달라진 것'의 시험. 모든 회사.  node tools/test_delta.mjs [보여줄 종목코드들]
+ 숫자가 그 줄의 말(칸, 때, 방향)과 맞는지 재무 자료로 다시 셈하고, 공시 줄은 번호의 금액과 갈래가 맞는지, 옛 계약의 정정을 새 공시처럼 적지 않았는지 본다 */
+import fs from 'fs'; import {delta, intro, LQ, moveSay} from '../src/prodelta.js'; import {agoRaw, noAgo, mix, y0} from '../src/prowas.js';
+const PB = new URL('../public/', import.meta.url), rd = f => { try { const s = fs.readFileSync(new URL(f, PB), 'utf8'); return s; } catch { return null; } }, js = (f, k) => { const s = rd(f); return s && JSON.parse(s.slice(s.indexOf(k) + k.length).replace(/;?\s*$/, '')); };
+const P = js('prokr.js', 'window.PROKR='); let P0 = P; const show = process.argv.slice(2);
+export const table = t => { const c = P.co[t], out = {}; c[7].forEach((r, i) => { const o = {}; P.cols.forEach((k, j) => { o[k] = r ? r[j] : null; }); out[P.Q[c[6] + i]] = o; }); for (const q in out) { const a = agoRaw(P, t, q), z = out[y0(q)]; if (a) Object.defineProperty(out[q], 'ago', {value: mix(z, a), enumerable: false}); else if (noAgo(P, t, q)) Object.defineProperty(out[q], 'ago', {value: null, enumerable: false}); } return out; };
+let n = 0, bad = [], st = {}, len = 0; const BAD = /undefined|NaN|null|\[object|Infinity|  |−−|\.\.|,,/, NO = /매수|매도|목표가|저평가|전망|예상/;
+for (const t of show.length ? show : Object.keys(P.co)) {
+  const D = table(t), X = js(`evx/${t}.js`, '"]='), one = js(`one/${t}.js`, '"]='), G = delta({P, t, D, X: X?.i, one}), I = intro(P, t, one), L = G.flatMap(g => g.a);
+  if (show.length) { console.log('\n##', t, P.co[t][0], '\n ', I?.s); G.forEach(g => { console.log(' [' + g.h + ']'); g.a.forEach(a => console.log('   ', a.s)); }); continue; }
+  const T = (w, c) => { n++; if (!c) bad.push([t, P.co[t][0], w]); };
+  if (!D[LQ]) { st.noq = (st.noq || 0) + 1; continue; }
+  T('묶음이 없음', G.length > 1); T('소개 없음', !!I); L.forEach(a => { len++; if (!/^w/.test(a.id)) T('이상한 글자: ' + a.s, !BAD.test(a.s)); if (!/^[we]/.test(a.id)) T('권유, 전망: ' + a.s, !NO.test(a.s)); }); T('되풀이', new Set(L.map(a => a.id)).size === L.length);
+  if (I) T('소개 ' + I.s, !BAD.test(I.s) && I.s.length < 190);
+  for (const g of G) st[g.h] = (st[g.h] || 0) + (g.a.some(a => !a.dim) ? 1 : 0);
+  /* 방향: '늘었어요'면 이번이 크고, 문장의 두 금액이 그 칸의 값 */
+  for (const a of L.filter(a => a.k && !['sea'].includes(a.id))) { const w = D[LQ][a.k], b = (['inv', 'ar', 'cash', 'liab', 'capex', 'cfo'].includes(a.k) ? D[y0(LQ)] : 'ago' in D[LQ] ? D[LQ].ago : D[y0(LQ)])[a.k], s = moveSay(a.k, w, b); T(`${a.k} 말과 숫자 ${a.s}`, a.s.startsWith(s) && (!/늘었어요\.$|흑자가 됐어요\.$/.test(s) || w > b) && (!/줄었어요\.$/.test(s) || (/손실/.test(s) ? w > b : w < b))); }
+  for (const a of L.filter(a => a.no)) { const i = X.i.find(z => z.no === a.no || z.fix?.some(f => f[1] === a.no)); T('공시 번호', !!i); T('자회사의 일을 회사 일처럼 ' + a.s, !i.sub || /자회사/.test(a.s)); if (i.d < '20260701') T('옛 공시를 새것처럼 ' + a.s, /고쳤어요/.test(a.s)); }
+}
+if (!show.length) { console.log('시험', n, '떨어짐', bad.length, '줄', len, st); bad.slice(0, 40).forEach(b => console.log(...b)); process.exit(bad.length ? 1 : 0); }

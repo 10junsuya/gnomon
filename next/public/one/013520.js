@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["013520"]={"n":["Auto PartsBusiness","GeneralTradeBusiness"],"q":["Auto PartsBusiness | 제품/상품 | 1,174,261 | 71.6% | Sealing Products/ Fluid Products | HS R&A | 현대자동차기아자동차 등 | 생산계획에 따른 제작 후 직납","GeneralTradeBusiness | 상품 | 172,230 | 10.5% | 원부자재/ 철강식육 등 | - | 환영철강공업금호폴리켐 등 | 발주받은 후 직납"],"r":""}

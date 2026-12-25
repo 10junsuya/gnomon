@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["134060"]={"k":"2. 주요 제품 및 서비스","s":[["Phonics",36.0],["Course Book",25.5],["Reading",14.0]],"q":["Phonics | 2003.10 | Smart Phonics | 3,753,714 | 36.0% | 초등학생용 파닉스교재","Course Book | 2012.09 | SmartEnglish | 2,664,421 | 25.5% | 초등학생용 영어교재코스북","Reading | 2022.09 | Smart Reading | 1,458,823 | 14.0% | 초등학생용 읽기교재"],"r":"20260318000488"}

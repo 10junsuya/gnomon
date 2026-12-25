@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["054450"]={"n":["DMP"],"q":["제품매출 | DMP | 스마트 기기(IVI 등)에 적용되는 Application Processor 및 오디오/카메라/비디오 등 멀티미디어 기능을 지원하는 Digital Media Processor | TCC79XX, TCC80XX, TCC88XX, TCC89XX 외 다수 | 154,928(80.36%)"],"r":""}

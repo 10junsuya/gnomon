@@ -51,7 +51,7 @@ BASE = {'회사 전체': '전체', '별도': '본사', '일부': '일부', '비�
 def base(L, i, s, rev, name):
     """비중의 분모: 전체(연결이나 개별 매출), 본사(별도), 일부(부문이나 자회사), 모름, x(비중이 아님)"""
     g, why, _ = prodenom.denom(L, i, s, rev, '', name); return BASE[g], why
-CAPNO = re.compile(r'단 ?위|현 ?황|원 ?재 ?료|매 ?입|사 ?항|추 ?이|기 ?준|내 ?역|변 ?동|가 ?격|등$|20\d\d|제? ?\d+ ?기|당 ?기|전 ?기|참조|주 ?\d|습니다|이하|주요|품목|합계|부재료|재료|내용$|분석|생산|능력|수 ?량|금 ?액|가동|^(?:연 ?결|별 ?도|개 ?별)$')
+CAPNO = re.compile(r'단 ?위|현 ?황|원 ?재 ?료|매 ?입|사 ?항|추 ?이|기 ?준|내 ?역|변 ?동|가 ?격|등$|20\d\d|제? ?\d+ ?기|(?<![가-힣])당 ?기|(?<![가-힣])전 ?기|참조|주 ?\d|습니다|이하|주요|품목|합계|부재료|재료|내용$|분석|생산|능력|자산 ?항목|유형 ?자산|토지|수 ?량|금 ?액|가동|^(?:연 ?결|별 ?도|개 ?별)$')
 def caption(L, i, a):
     """표 바로 위의 짧은 제목에서 (어느 회사나 사업의 표인가, 몇 년 표인가)"""
     C = [q for l in L[i:a] for q in l.split('|')]; b = i - 1
@@ -66,3 +66,27 @@ def caption(L, i, a):
         if not m: m = re.match(r'^((?:㈜|\(주\)|주식회사)?\s?[^|(]{2,24}?(?:유한공사|주식회사|㈜|\(주\)|Inc\.?|Ltd\.?|GmbH)|(?:㈜|\(주\)|주식회사 )[^ |(]{2,20}|PT\. [A-Za-z ]{3,30})$', c)
         if m and not ent and not CAPNO.search(m[1]): ent = re.sub(r'^(?:연결 ?대상 ?)?종속 ?회사 ?: ?|의 내용$|\s*\(\d\).*$', '', re.sub(r'^\(?(?:\d{1,2}|[가-하])[).]\s*', '', m[1].strip())).strip()
     return ent, yr
+
+def join(text):
+    """칸 안에서 줄이 바뀌어 두 줄로 쪼개진 표 줄을 다시 이어요"""
+    HD = re.compile(r'^\s*(?!\(주\))(?:[(<\[【]?(?:\d{1,2}|[가-하])[).\]]|[①-⑳■□◆◇●○▶▷※▲*\[【<(ㅇ-]|주 ?\d*\)|단 ?위|합 ?계|소 ?계|총 ?계)|단 ?위\s*[:;]|현황|내역|추이|기준')
+    T = text.split('\n'); L = []; i = 0
+    while i < len(T):
+        b = T[i]; a = L[-1] if L else ''; c = T[i + 1] if i + 1 < len(T) else ''; i += 1
+        if '|' in a and b.strip() and re.search(r'[^|\s]\s*,\s*$', a) and not HD.search(b): L[-1] = a.rstrip() + ' ' + b.strip(); continue   # 쉼표로 끝난 칸은 다음 줄로 이어져요
+        if '|' in a and '|' in c and b.strip() and '|' not in b and len(b) <= 12 and not re.search(r'\d,\d{3}|\d ?%', a) and re.search(r'\d,\d{3}|\d ?%', c) and re.search(r'20\d\d|기\b|매입|금액', a) and re.search(r'조건|비 ?고|매입 ?처|비 ?율|여부|금액|용도|관계', b) and not HD.search(b): L[-1] = a.rstrip() + ' ' + b.strip(); continue   # 머리 칸이 두 줄로 쪼개진 것
+        if '|' in a and '|' in c and b.strip() and '|' not in b and len(b) <= 40 and not HD.search(b) and re.search(r'\d', c) and re.search(r'\d', a) and abs(a.count('|') - c.count('|')) <= 3:
+            if re.search(r'(?:[/·&(]|및)\s*$', a) or re.search(r'(?:등|외)\s*$', b): L[-1] = a.rstrip() + ' ' + b.strip()
+            else: L.append(b.strip() + ' ' + c.lstrip()); i += 1
+            continue
+        L.append(b)
+    return L
+PRICE = re.compile(r'가격 ?변동|가격 ?추이|가격의? ?변화|단가 ?(?:변동|추이|현황)|변동 ?추이|평균 ?(?:단가|가격)'); BOUGHT = re.compile(r'매입 ?(?:현황|실적|내역|금액|액|비중|처)|구입 ?(?:현황|내역|금액)|구매 ?(?:현황|내역|금액)|원 ?재 ?료 ?(?:등)?(?:의|에)? ?(?:관한)? ?(?:현황|사항|내역)')
+FACIL = re.compile(r'생산 ?능력|생산 ?실적|가동[률율]|설비(?:에 ?관한|의|현황| ?현황)|유형 ?자산')
+def topic(line, last):
+    """제목 줄이 산 금액 이야기인가 한 개 값 이야기인가. 'P' 값, 'A' 금액, 'F' 생산과 설비, 못 가리면 앞의 것"""
+    if '|' in line and not re.search(r'단 ?위', line): return last
+    P = [m.start() for m in PRICE.finditer(line)]; A = [m.start() for m in BOUGHT.finditer(line)] if len(line) <= 60 else [m.start(1) for m in re.finditer(r'(?:^|[.다)\s])(?:\(?\d{1,2}\)|\d{1,2}\.|[가-하]\.|[①-⑳■□])\s*[^.|]{0,30}?(' + BOUGHT.pattern + ')', line)] + [m.start() for m in re.finditer(r'(?:매입|구입|구매) ?(?:현황|내역|금액|실적)[은는이가]?[^.|]{0,14}(?:다음|아래)', line)]
+    if not P and not A: return 'F' if len(line) <= 60 and FACIL.search(line) else '' if len(line) <= 40 and re.match(r'\s*(?:[가-하]\.|\(?\d{1,2}\)|\d{1,2}\.)\s*\S', line) else last
+    if P and A and len(line) <= 60 and max(P) - min(A) < 25: return 'P' if '매입' not in line and '구입' not in line and '구매' not in line else ''   # '매입 현황 및 가격 변동'처럼 둘 다인 제목은 머리 칸을 봐요
+    return 'P' if not A or P and max(P) > max(A) else 'A'

@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["365270"]={"n":["Rivasterat"],"q":["당사가 개발 중인 파이프라인은 모두 First-in-Class 또는 Best-in-Class 신약이며 Rivasterat(CU06), CU71, CU72, CU01, CP01-R01, MT-101, MT-103, MT-105, MT-201, MT-202, MT-40X 등 핵심 파이프라인을 비롯한 다수 파이프라인의 연구/개발을 활발히 진행 중입니다."],"r":""}

@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["096250"]={"k":"2. 주요 제품 및 서비스","s":[["Search Formula-1 V7, WISE iDesk",30.2],["제품유지보수",18.3],["WISE iChat",17.0]],"q":["검색(Search) | Search Formula-1 V7, WISE iDesk, WISE TEA | 10,478,807,699 | 30.17%","유지보수 | 제품유지보수 | 6,346,410,895 | 18.27%","인공지능(AI) | 챗봇 | WISE iChat | 5,905,982,674 | 17.01%"],"r":""}

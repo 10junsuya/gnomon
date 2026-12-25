@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["082850"]={"k":"2. 주요 제품 및 서비스","s":[["SET TV 및 LED PKG",87.0],["LED Light Bar 및 PKG",6.9],["건강기능식품",6.1]],"q":["제품 등 | SET TV 및 LED PKG | LED부품 | 908,062 | 86.98%","LED | 제품 상품 등 | LED Light Bar 및 PKG | LED부품 | 72,436 | 6.94%","바이오 (건강기능식품) | 제품 | 건강기능식품 등 | 건강기능식품 | 63,464 | 6.08%"],"r":""}

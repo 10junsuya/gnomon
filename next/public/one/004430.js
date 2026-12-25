@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["004430"]={"k":"2. 주요 제품 및 서비스","s":[["Industrial Chemicals산업용 화학제품",72.5],["Performance Chemicals기능성 화학제품",27.5]],"q":["Industrial Chemicals산업용 화학제품 | 752,925 | 72.46 | 798,719 | 74.63","Performance Chemicals기능성 화학제품 | 286,237 | 27.54 | 271,481 | 25.37"],"r":""}

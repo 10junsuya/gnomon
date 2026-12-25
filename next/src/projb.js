@@ -24,19 +24,21 @@ const how = (k, [a, b]) => (a < 0 && b < 0 ? `${NM[k].replace('이익', '손실'
 /* 화면 위 표(D)와 기준이 다른가: 표는 별도, 장부는 연결인 회사가 몇 곳 있다 */
 export const apart = (J, r) => ['rev', 'op', 'ni'].some(k => J.head[k] && r?.[k] != null && Math.abs(J.head[k][0] - r[k]) > Math.max(5, Math.abs(r[k]) * .01));
 /* 개요의 '이번 분기에 달라진 것'. [{h: 묶음, a: [{id, s, big, dim}]}] */
-export function news(J) {
+export function news(J, page) {
   const out = [], put = (h, a) => a.length && out.push({h, a}), L = x => ({id: x.id, s: x.say}), at = (b, of) => J[b].filter(x => x.of === of);
+  /* 부문 숫자의 방향이 회사 전체의 석 달과 다르면 까닭처럼 읽히므로 적지 않는다 */
+  const turnAway = x => x.k === '부문' && J.head[x.of] && (h => x.d * h < 0 || /늘어난 곳/.test(x.say) !== /줄어든 곳/.test(x.say) && /늘어난 곳/.test(x.say) !== h > 0)(J.head[x.of][0] - J.head[x.of][1]);
   for (const of of ['rev', 'op', 'ni']) {
-    if (!J.head[of]) continue; const w = at('where', of), a = [{id: `h:${of}`, s: turn(J.head[of]), big: 1}];
+    if (!J.head[of]) continue; const w0 = at('where', of), w = w0.filter(x => !turnAway(x)), a = [{id: `h:${of}`, s: turn(J.head[of]), big: 1}];
     a.push(...J.move.filter(m => m.k === of && m.t.startsWith('고쳐')).map(m => ({id: m.id, s: `1년 전 숫자는 회사가 이번 보고서에서 ${won(m.prev)}을 ${won(m.cur)}으로 고쳐 적은 값이에요.`})));
     if (of === 'ni') a.push(...w.filter(x => x.k !== '영업이익').slice(0, 2).map(L), ...(w.length < 3 ? J.unk.filter(x => x.of === 'ni' && x.t === 'half').slice(0, 1).map(x => ({...L(x), dim: 1})) : []));
-    else a.push(...[...w.filter(x => x.k === '부문'), ...w.filter(x => x.k !== '부문')].slice(0, of === 'op' ? 2 : 1).map(L));
+    else a.push(...[...w.filter(x => x.k === '부문'), ...w.filter(x => x.k !== '부문')].slice(0, of === 'op' ? 2 : 1).map(L), ...(w.length < w0.length ? [{id: `p:${of}`, dim: 1, s: w0.find(turnAway).per === '누적' ? '석 달 부문 숫자는 보고서에 없어요. 1~9월 부문 숫자는 석 달과 방향이 달라 여기에 적지 않았어요.' : '보고서의 부문 숫자는 회사 전체와 방향이 달라 여기에 적지 않았어요. 부문끼리 뺀 금액이나 본사 비용이 따로 있어요.'}] : []));
     put(NM[of], a);
   }
   const st = ['inv', 'ar'].flatMap(of => [...J.why.filter(x => x.kind === 'cause' && x.of === of).slice(0, 1).map(x => ({id: x.id, s: `${x.t}이 있어요. ${x.pro[0]}`})), ...at('where', of).slice(0, 1).map(L), ...at('tie', of).filter(x => x.k === 'clash').slice(0, 1).map(L)].slice(0, 2)); put('재고와 외상', st);
   put('어긋난 곳', J.tie.filter(x => x.k === 'clash' && !['inv', 'ar'].includes(x.of)).slice(0, 3).map(L));
   const Y = ['rev', 'op'].filter(k => J.head[k]).flatMap(k => { const a = reasons(J, k); return a.length ? a.map(y => [k, y]) : [[k, null]]; }), no = Y.filter(([, y]) => !y).map(([k]) => k), up = k => how(k, J.head[k]);
-  if (Y.length) put('까닭', [...Y.filter(([, y]) => y).map(([k, y]) => ({id: y.id, s: y.said ? `${eul(`${up(k)} 까닭`)} 회사가 이렇게 적었어요${y.span === '1~9월' ? ' (1~9월 이야기)' : ''}. “${y.text}”` : `${up(k)} 데 닿은 것이에요. ${y.text}`})), ...(no.length ? [{id: `n:${no.join('.')}`, dim: 1, s: no.length === Y.length ? '보고서에서 까닭을 찾지 못했어요. 어디서 움직였는지까지만 알 수 있어요.' : `${up(no[0])} 까닭은 보고서에서 찾지 못했어요.`}] : [])]);
+  if (Y.length) put('까닭', [...Y.filter(([, y]) => y).map(([k, y]) => ({id: y.id, s: y.said ? `${eul(`${up(k)} 까닭`)} 회사가 이렇게 적었어요${y.span === '1~9월' ? ' (1~9월 이야기)' : ''}. “${y.text}”` : `${up(k)} 데 닿은 것이에요. ${y.text}`})), ...(no.length ? [{id: `n:${no.join('.')}`, dim: 1, s: page ? `${no.map(k => NM[k]).join('과 ')}이 움직인 까닭은 금액까지 맞는 문장을 보고서에서 찾지 못했어요. 회사가 말한 배경은 아래 ‘투자자가 묻는 것’에 있어요.` : no.length === Y.length ? '금액까지 맞는 까닭 문장을 보고서에서 찾지 못했어요. 어디서 움직였는지까지만 알 수 있어요.' : `${up(no[0])} 까닭은 보고서에서 찾지 못했어요.`}] : [])]);
   return out;
 }
 

@@ -1,6 +1,7 @@
 """증거 파일과 틀의 시험.  python3 test.py"""
 import copy,tempfile
 from build import *
+from kr import F as kr_F
 n=0
 def ok(x,m):
     global n; n+=1; assert x,m
@@ -25,6 +26,9 @@ for p in fs:
             if l and l>0:
                 L=L or read(c).split('\n'); ok(r[:40].strip() in re.sub(r'\s+',' ',L[l-1]) or r[:40].strip() in L[l-1] or any(r[:30].strip() in z for z in L[l-2:l+1]),('원문 줄',c,q['id'],l,r[:60]))
 ok(big<60000,('크기',big))
+# 그 줄이 그 말을 하나: 가동률 칸, 부문 이름과 칸, 정정 전과 후 (tools/linecheck.py)
+import linecheck
+if fs: ok(linecheck.main('/없음',H+'/../../public/fact',OUT,os.path.dirname(kr_F),os.environ.get('EVDOC','/tmp/ai30/t/raw/events-doc-kr'))<=3,'그 줄이 그 말을 하지 않는 것이 3%를 넘음')
 # 깨진 글, 빈 글, 표만 있는 글
 import kr
 with tempfile.TemporaryDirectory() as T:

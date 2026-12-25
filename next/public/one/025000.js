@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["025000"]={"k":"2. 주요 제품 및 서비스","s":[["PPGPU RESINCHEMICAL",90.0],["기초화합물제조",9.8]],"q":["기초화합물제조 | 제품 | PPGPU RESINCHEMICAL등 | 727,246 | 89.97","상품 | 상품 | 79,116 | 9.79"],"r":""}

@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["318060"]={"k":"2. 주요 제품 및 서비스","s":[["Tera Harz Clear",41.4],["NBEE, UBEE",20.4],["Tera Harz Cure",13.5]],"q":["제품매출 | 형상기억소재 | Tera Harz Clear | 8,280,499,199 | 41.36","상품매출 | 3D 프린터 | NBEE, UBEE | 4,082,755,103 | 20.39","질소경화기 | Tera Harz Cure | 2,699,612,374 | 13.48"],"r":"20260323001740"}

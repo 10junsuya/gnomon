@@ -128,4 +128,4 @@ export const evAfter = (t, d) => own6(t).filter(i => i.d > d && i.amt && !['div'
 export const evFixed = (t, d) => { const o = {}; fixes(t, own6).filter(x => x.d > d && x.kd === 'amt' && NUM(x.a) && NUM(x.b) && Math.abs(NUM(x.b) / NUM(x.a) - 1) >= .01).forEach(x => { const g = Math.abs(NUM(x.b) / NUM(x.a) - 1); if (!o[x.no] || g > o[x.no].g) o[x.no] = {...x, g}; }); return Object.values(o); };
 export const evLive = t => { const g = {}; own6(t).filter(i => ['con', 'inv', 'ma'].includes(i.ty) && i.end > NOW && (i.amt || i.ty === 'ma') && !(i.ty === 'ma' && i.sub)).forEach(i => { const k = i.ty === 'con' ? i.t.replace(/ ?\d+(척|기)$/, '').replace(/^초대형 원유운반선$/, '초대형 유조선').replace(/^초대형 LPG.*/, 'LPG 운반선') : i.no; (g[k] ??= {k, ty: i.ty, a: []}).a.push(i); }); return Object.values(g).map(x => ({...x, amt: x.a.reduce((s, i) => s + (i.amt || 0), 0), s: x.a.map(i => i.s || i.d).sort()[0], e: x.a.map(i => i.end).sort().at(-1), next: x.a.map(i => i.end).sort()[0]})).sort((a, b) => b.amt - a.amt); };
 
-export const evAll = own6;
+export const evAll = own6, evEvery = all;

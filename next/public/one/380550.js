@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["380550"]={"k":"2. 주요 제품 및 서비스","s":[["Neurophet SCALE PET",30.8],["Imaging CRO 서비스",26.7],["Neurophet AQUA",21.3]],"q":["Neurophet SCALE PET | 805,027 | 30.8% | 922,208 | 41.6% | 336,061 | 21.5%","Imaging CRO 서비스 | 699,353 | 26.7% | 516,311 | 23.3% | 522,018 | 33.4%","Neurophet AQUA | 557,044 | 21.3% | 583,058 | 26.3% | 662,644 | 42.4%"],"r":""}

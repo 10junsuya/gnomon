@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["355390"]={"n":["LLM Data","AI Data","Enterprise AI Solution"],"q":["Data 사업 | LLM Data | 3,727 | 35.5 | 3,318 | 27.6 | 944 | 3.9","AI Data | 3,564 | 34.0 | 4,523 | 37.7 | 10,766 | 44.9","AI사업 | Enterprise AI Solution | 1,541 | 14.7 | 1,050 | 8.7 | 211 | 0.9"],"r":""}

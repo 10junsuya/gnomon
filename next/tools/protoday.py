@@ -47,12 +47,13 @@ rate = {}
 for (c, k), L in hist.items(): rate[k] = rate.get(k, 0) + sum(d >= Y0 for d in L)
 rate = {k: v / sum(yrs.values()) for k, v in rate.items()}
 MORE = {'own': 'ownc', 'pledge': 'pledge', 'cbback': 'cbback', 'unbuy': 'unbuy', 'etc': 'etc', 'plan': 'plan', 'loss': 'loss', 'coco': 'coco', 'guar': 'lend', 'sell': 'disp', 'mkt': 'late0', 'perf': 'perf', 'stop': 'stop', 'law': 'law', 'reorg': 'reorg', 'div': 'div', 'refix': 'refix', 'inv': 'fac', 'cb': 'cb', 'buy': 'buy'}
+TY = {'own': 'own', 'red': 'red', 'reorg': 'reorg', 'fraud': 'fraud', 'mgmt': 'mkt', 'halt': 'mkt', 'late': 'mkt', 'merge': 'merge', 'split': 'merge', 'stop': 'stop', 'law': 'law', 'paid': 'paid', 'cb': 'cb', 'bw': 'cb', 'eb': 'cb', 'con': 'con', 'end': 'end', 'fac': 'inv', 'acq': 'ma', 'disp': 'sell', 'div': 'div', 'free': 'free', 'buy': 'buy', 'burn': 'burn', 'sell': 'give', 'ceo': 'ceo', 'loan': 'loan', 'guar': 'guar', 'refix': 'refix', 'tech': 'con'}
 T, TI, out = [], {}, []
 for c, d, no, t in R.values():
     z = re.sub(r'\s|ㆍ|·', '', t); fix = bool(re.match(r'\[(기재|첨부)?(정정|추가|연장|변경)', z)); att = z.startswith(('[첨부정정]', '[첨부추가]'))
     b = re.sub(r'\)$', '', re.sub(r'^주요사항보고서\(', '', re.sub(r'^(\[[^\]]*\])+', '', z))); off = '철회' in z or '취소' in z
     k = next((k for k, r in EV if re.search(r, b)), 'x') if not re.search('해제|기간변경', b) or b.startswith('단일판매공급계약해지') else 'x'
-    ty = V.kind(t)
+    ty = V.kind(t) or TY.get(k)   # 제목 꼴이 달라 갈래를 못 읽어도 사건 종류는 안다 (최대주주등소유주식변동신고서(최대주주변경시) 등). 차례 값이 비면 맨 끝으로 가 버린다
     if k == 'x' and ty in MORE: k = MORE[ty]
     n = V.plain(t)
     if n not in TI: TI[n] = len(T); T.append(n)
@@ -68,7 +69,7 @@ for c, d, no, t in R.values():
     if k not in ('x', 'rep') and ty:
         a0 = q.get('a'); a = e[0] if e else None; H_ = [x for x in hist.get((c, ty), []) if Y0 <= x < d]; B = [x for x in big.get((c, ty), [])]; top = len(B) if a and not fix and B and a >= max(x[0] for x in B) and no in (max(B)[1], max(B)[2]) else 0
         note = ('proc', -2.6) if re.search('병합|변경상장|무상증자|주식배당|액면', b) and ty == 'mkt' else ('delist', 1.2) if re.search('상장폐지|실질심사|개선기간', b) else ('fight', 1.2) if '경영권분쟁' in b else ('spare', -1.8) if '미지정' in b else ('worry', .2) if re.search('우려|예고', b) else ('ownc', .2) if k == 'ownc' and '양수도' in b else ''
-        sc, why = S.score(ty, sub, fix, off, len(H_), yrs[c], rate.get(ty, .1), e[1] if e else None, a / a0 if a and a0 else None, 1, top, note)
+        sc, why = S.score(ty, sub, fix, off, len(H_), yrs[c], rate.get(ty, .1), e[1] if e else None, a / a0 if a and a0 else None, 1, top, note, a)
         if '미만의청구' in b: sc = round(sc - 1, 2)
         m = [sc, why or 0, q.get('root', no) if q.get('root', no) != no else 0]
     row = [c, d, no, k, (1 if sub else 0) | (2 if fix else 0) | (4 if off else 0) | (8 if att else 0), TI[n]]
@@ -77,6 +78,8 @@ for c, d, no, t in R.values():
     out.append(row)
 out.sort(key=lambda r: (r[1], r[2]), reverse=True); UP.sort(key=lambda r: r[1])
 day = collections.Counter(r[1] for r in out)
+lack = [r for r in out if r[3] not in ('x', 'rep') and len(r) < 8]
+if lack: raise SystemExit(f'차례 값이 없는 줄 {len(lack)}: {lack[:3]}')
 json_ = json.dumps({'asof': asof, 'days': sorted(d for d, n in day.items() if n > 5), 'T': T, 'r': out, 'up': UP}, ensure_ascii=False, separators=(',', ':'))
 open(OUT, 'w').write('window.PROTODAY=' + json_)
 n = collections.Counter(r[3] for r in out); h = collections.Counter(r[3] for r in out if len(r) > 6 and r[6] and r[6][2]); print('공시', len(out), '회사', len({r[0] for r in out}), '다가오는 날', len(UP), 'KB', len(json_.encode()) // 1024); print({k: f'{h[k]}/{v}' for k, v in n.most_common()}); print(sorted(day.items())[-3:])

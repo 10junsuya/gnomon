@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["011810"]={"k":"4. 매출 및 수주상황","s":[["ADM Investor Services",14.5],["스테인레스 스틸",11.5],["니켈",7.9]],"q":["ADM Investor Services | 금속기타 외 | 73,787 | 14.46%","STX JAPAN CORPORATION | 스테인레스 스틸 외 | 58,853 | 11.54%","주식회사 세아엠앤에스 | 니켈 | 22,153 | 4.34%","STX MIDDLE EAST FZE | 니켈 | 18,436 | 3.61%"],"r":"20260323001638"}

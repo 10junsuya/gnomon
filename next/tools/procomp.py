@@ -186,6 +186,27 @@ def says(l, i, K, me):
             if m and re.search(r'\(점유[율률]|업종은|전체 시장의', m[0]): m = None
             if m and not re.search(r'업체|대기업|상위|경쟁사|타사|합계|고객사|기업들', m[0]) and float(m[1]) <= 100: out.append((float(m[1]), z))
     return out
+def repair(z, R):
+    """해마다 1위, 2위, 3위의 회사 이름이 따로 적힌 순위표. 줄이 아니라 이름으로 해를 이어요 (대한조선: 2025년 15.7%의 앞은 10.3%가 아니라 12.8%)"""
+    if z['k'] not in ('share', 'own', 'rev') or len(z['y']) < 2: return
+    P = {}
+    for t in z['r']:
+        c = R[t[4]]; q = []
+        while c:   # 이름 | (금액) | 점유율 | (순위) 가 해마다 되풀이
+            k = len(c) - 1
+            while k >= 0 and (num(c[k]) is not None or EMP(c[k])): k -= 1
+            if k < 0 or k == len(c) - 1 or not c[k]: break
+            v = c[k + 1:]; pc = next((x for x in v if '%' in x), v[0] if len(v) == 1 else None)
+            if pc is None or num(pc) is None: break
+            q.insert(0, (clean(c[k]), num(pc))); c = c[:k]
+        P[t[4]] = q
+    m = min(map(len, P.values())) if P else 0
+    if m < 2 or m > len(z['y']) + 2: return
+    if all(len({norm(c) for c, _ in q[-m:]}) == 1 for q in P.values()): return   # 한 줄의 이름이 해마다 같으면 그대로가 맞아요
+    Y = collections.defaultdict(dict)
+    for t in z['r']:
+        for k, (c, v) in enumerate(P[t[4]][-m:]): Y[t[2], k].setdefault(norm(c), v)
+    for t in z['r']: t[3] = [Y[t[2], k].get(norm(t[1])) for k in range(min(m, len(z['y'])))]
 def read(text, K, me, cust):
     L = [re.sub(r'[ \t]+', ' ', x.strip()) for x in text.split('\n')]; out = []; i = 0; pre = []
     for i, l in enumerate(L):
@@ -212,7 +233,12 @@ def read(text, K, me, cust):
         R = [[c.strip() for c in l.split('|')] for l in L[a:j]]
         if len(R) >= 2:
             for z in table(R, pre + un, post, K, me, cust):
-                newest(z)
+                repair(z, R)
+                newest(z); FU = [k for k, h in enumerate(z['y']) if re.search(r'\(E\)|예상|전망|목표|추정', h)]
+                if FU:   # 앞날의 값은 안 써요
+                    z['y'] = [h for k, h in enumerate(z['y']) if k not in FU]
+                    for t in z['r']: t[3] = [v for k, v in enumerate(t[3]) if k not in FU]
+                if not z['y'] or z['k'] in ('share', 'own') and not SHR.search(' '.join([z['t']] + z['y'] + [c for t in z['r'] for c in R[t[4]]])): continue   # 점유율이라는 말이 없는 표 (매출 비중 따위)
                 if z['k'] == 'rev': m = re.search(r'단 ?위\s*[:;]?\s*([^)|\]/,]*)', ' '.join(un + pre[-2:]) + ' ' + ' '.join(z['y'])); z['u'] = m[1].strip() if m else ''
                 for t in z['r']: t[4] = L[a + t[4]][:200]
                 z['l'] = a; out.append(z)

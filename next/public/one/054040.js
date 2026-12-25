@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["054040"]={"n":["OLED-PBA 제품","산업용 INVERTER"],"q":["OLED-PBA 제품 | Smart Phone, Tablet-PC 등의 화면을 구동시키는 기능 | BH Flex vinaYoung Poong Electronics vinaSamsung Display Vietnam 등 | 247,266(59.2%)","산업용 INVERTER | 수 출 | - | - | -"],"r":"20260731000387"}

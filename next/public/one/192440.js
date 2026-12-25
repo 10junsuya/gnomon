@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["192440"]={"k":"2. 주요 제품 및 서비스","s":[["Spigen, FESTIVER",53.8],["EZ-Fit, NeoFlex",28.2]],"q":["제품 | 케이스 | Spigen, FESTIVER 등 | 249,362,326 | 53.8 | 스마트폰 패션 및 보호 케이스","보호필름 | EZ-Fit, NeoFlex, GLAS.tR 등 | 130,809,611 | 28.2 | 스마트폰 및 차량용 디스플레이 보호필름"],"r":""}

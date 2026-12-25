@@ -23,7 +23,7 @@ def compare(a, b, ok=None):
         if A[k] and abs(B[k] / A[k] - 1) > .03 and (ok or {}).get(k, {}).get('to') != B[k]: why.append(f'{k} {A[k]} → {B[k]}')
     if B['분모'] and B['분모 모름'] / B['분모'] > max(.45, 1.3 * A['분모 모름'] / max(1, A['분모'])): why.append(f"분모 모름 {B['분모 모름']}/{B['분모']}")
     jump = [c for c in a if c in b and (lambda x, y: x and y and not .1 < y / x < 10)(*[sum(z.get('a') or 0 for z in o.get('buy') or []) for o in (a[c], b[c])])]
-    if len(jump) > 5: why.append(f'매입이 10배 넘게 달라진 회사 {len(jump)}곳: {jump[:5]}')
+    if len(jump) > 5 and (ok or {}).get('매입 10배', {}).get('to') != len(jump): why.append(f'매입이 10배 넘게 달라진 회사 {len(jump)}곳: {jump[:5]}')
     return why
 if __name__ == '__main__':
     ok = json.load(open(sys.argv[3], encoding='utf-8')) if len(sys.argv) > 3 and os.path.exists(sys.argv[3]) else {}

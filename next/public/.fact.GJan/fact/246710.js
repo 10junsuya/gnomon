@@ -1,0 +1,1 @@
+(window.PROFACT=window.PROFACT||{})["246710"]={"y":2025,"r":"20260825000373","d":"20260825","cust":[["전남대학교","",[["",null,"전남대학교 | 1 Polymer+3 Hydrogel / 3-Axis / Stack stage / Housing Type | 장기/조직 모델 개발 | 2020"]],[],[]]]}

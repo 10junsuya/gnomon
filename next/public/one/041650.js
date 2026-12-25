@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["041650"]={"n":["PAD","AXLE ASSEMBLY"],"q":["당사의 사업부문은 제동제품(PAD외)를 제조하여 OE(주문자생산방식) 시장 및 RE(국내외 보수용) 시장에 납품/판매하는 제동부문과 제동제품 제조 전용설비 및 시험장비를 제작하여 국내외에 판매하는 설비부문으로 구성되어 있습니다.제동부문은 세부적으로 PAD, LINING, SHOE ASSEMBLY, BRAKE ASSEMBLY, AXLE ASSEMBLY등의 제"],"r":"20260318001187"}

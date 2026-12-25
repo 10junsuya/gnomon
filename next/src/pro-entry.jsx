@@ -1,4 +1,11 @@
-// Pro 화면만 따로 묶은 파일(pro.js)의 입구. main.jsx 가 ?s=pro&p=co 일 때만 불러온다
+// Pro 화면만 따로 묶은 파일(pro.js)의 입구. public/boot.js 가 ?s=pro&p=co, ind 일 때만 불러온다
+// 본 앱 묶음 없이 혼자 열리므로 글꼴과 바탕 모양(app.css)을 여기서도 부른다. 차례는 main.jsx 와 같게
+import '@fontsource/familjen-grotesk/500.css';
+import '@fontsource/familjen-grotesk/600.css';
+import '@fontsource/ibm-plex-sans-kr/400.css';
+import '@fontsource/ibm-plex-sans-kr/500.css';
+import '@fontsource/ibm-plex-sans-kr/600.css';
+import './app.css';
 import {createRoot} from 'react-dom/client';
 import ProCo from './ProCo';
 import ProInd from './ProInd';

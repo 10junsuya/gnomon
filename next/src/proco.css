@@ -278,3 +278,9 @@
 
 /* 회사가 지난해 값을 다시 적은 자리: 차트에 끊김선, 표 아래 한 줄 */
 .pch .wcut line { stroke: var(--color-ink-2); stroke-dasharray: 3 3; } .pch .wcut text { fill: var(--color-ink-2); paint-order: stroke; stroke: var(--color-paper); stroke-width: 3px; } .term .was { margin: 0; padding: 10px 16px 14px; } .was a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
+
+/* 1200 폭: 핵심 지표 칸이 겹치지 않게 앞뒤 칸을 줄이고 그림을 칸에 맞춘다 */
+.sn td { overflow: hidden; text-overflow: ellipsis; } .sn svg { max-width: 100%; }
+@media (max-width: 1360px) { .sn .n0 { width: 138px; } .sn .n1 { width: 104px; } .sn .n5 { width: 116px; } .sn th, .sn td { padding-inline: 5px; } .sn td.sp svg { width: 94px; } .sn thead th { white-space: normal; line-height: 1.25; } .sn td { letter-spacing: -0.02em; } }
+@media (max-width: 1150px) { .sn .n1, .sn .sp, .sn thead th:nth-child(2) { display: none; } .sn .n5 { width: 114px; } .sn .n0 { width: 128px; } }
+@media (max-width: 1360px) { .skpi { grid-template-columns: repeat(5, minmax(0, 1fr)); } .skpi span, .skpi small { white-space: normal; word-break: keep-all; line-height: 1.3; } .skpi b { font-size: 15px; white-space: normal; word-break: keep-all; line-height: 1.3; margin-block: 2px; } }

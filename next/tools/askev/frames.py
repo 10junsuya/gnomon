@@ -43,6 +43,14 @@ class C:
     def k(s,*a): return [e for e in s.E if e['kind'] in a]
     def add(s,id,sec,g,who,w,q,ev,cand=(),n=(),src=()): s.out.append(dict(id=id,sec=sec,g=g,who=who,w=round(w,3),q=re.sub(r'\s+',' ',q).strip(),ev=[x for x in ev if x],cand=[[a,b,[z for z in p if z],[z for z in q_ if z]] for a,b,p,q_ in cand],n=list(n),src=[e for e in src if e]))
 own=lambda c,w: bool(w) and re.sub(r'[^가-힣A-Za-z]','',c.G['n'])[:3].lower() in re.sub(r'[^가-힣A-Za-z]','',w).lower() or bool(re.search('자회사|종속|계열',w or ''))
+YEAR='20250930' # 이날 뒤에 바뀐 것만 '바뀌었다'고 묻는다
+def amt_move(x):
+    """같은 계약의 정정 사슬에서 지난 한 해에 금액이 바뀐 것. → (앞 금액 억 원, 앞 금액이 적힌 공시 줄) 숨겼던 금액을 처음 밝힌 것은 바뀐 것이 아니다"""
+    h=[z for z in x['hist'] if z[2]]
+    for a,b in zip(h,h[1:]):
+        if a[2]!=b[2] and b[0]>YEAR: return a[2]/1e8,a
+    return None
+def past(x,h): return dict(kind='first',s=x['s'],v=(h[2] or 0)/1e8,who=x['who'],e=h[3] or '',src='공시 '+h[1],no=h[1])
 def old(x):
     """처음 공시. 고치기 전 금액과 끝나는 날의 근거"""
     h=x['hist'][0] if x['hist'] else None
@@ -53,8 +61,10 @@ def f_cut(c):
     done=set()
     for x in c.k('d_order'):
         if x['e']<NOW or not x['v'] or x['sub'] or own(c,x['who']) or re.search('자회사|종속',x['rel']): continue
-        e=next((p for p in c.k('prog') if p['e']==x['e'] and p['who'] and x['who'] and (p['who'] in x['who'] or x['who'] in p['who'])),None)
-        h=[z for z in x['hist'] if z[2]]; a=e['p'] if e and x['d']>e['asof'] else h[0][2]/1e8 if len(h)>1 else None
+        m=amt_move(x)
+        if not m: continue
+        a,h0=m; A_=[z[2]/1e8 for z in x['hist'] if z[2]]
+        e=next((p for p in c.k('prog') if p['e']==x['e'] and p['who'] and x['who'] and (p['who'] in x['who'] or x['who'] in p['who']) and any(abs(p['p']/z-1)<.02 for z in A_)),None) # 진행표는 금액까지 맞는 것만 같은 계약
         if not a or abs(x['v']/a-1)<.1 or abs(x['v']-a)<c.ry*.02: continue
         dn=x['v']<a; W=f"{wa(cap(x['who']))} 맺은 " if x['who'] else ''; left=max(mon('20261001',x['e'])/12,.25); q=f"{W}{nm(x['s'])}{'' if re.search('계약|공사|사업|건설|용역$',x['s'][-8:]) else ' 계약'} 금액이 {mv(x['v'],a)} {'줄었' if dn else '늘었'}습니다."
         ev=[['계약 금액',won(x['v']),won(a)]]
@@ -63,7 +73,7 @@ def f_cut(c):
         o=max([p for p in c.k('prog') if p is not e and p['e']>NOW and p['p']>a*.1 and p['who'] and nn(p['who'])!=nn(x['who'])],key=lambda p:p['p'],default=None)
         cons=re.search('공사|건설|신축',x['s']) or re.search('건설|토목',c.ind)
         q+=" 공사가 늘어난 것입니까, 물가를 셈에 넣어 값만 오른 것입니까?" if not dn and cons else f" {'줄어든' if dn else '늘어난'} 것은 넘길 양입니까, 양은 그대로 두고 값만 다시 셈한 것입니까?"+(f" {wa(cap(o['who']))} 맺은 {won(o['p'])}도 다시 셈해야 합니까?" if o and not cons else '')
-        c.add('v:amt'+x['no'][-6:],'gap','계약',BIZ,abs(x['v']-a)/c.ry+1,q,ev,[('값만 다시 셈한 것','파는 양은 그대로고 매출만 달라져요',[],['바뀐 폭이 커서 값만으로 설명하기 어려울 수 있어요'] if x['v']<a*.7 else []),('양을 바꾼 것',f"공장을 채울 {'다른 고객이 필요해요' if dn else '자리가 더 필요해요'}",[e and e['el']>.2 and e['v']/a<e['el']*.5 and f"기간은 {e['el']*100:.0f}% 지났는데 넘긴 것은 처음 금액의 {e['v']/a*100:.1f}%예요"],[])],['고객이 최소로 사야 하는 양이 있습니까?'],[x,old(x),e]); done.add(x['e']+x['who'][:4])
+        c.add('v:amt'+x['no'][-6:],'gap','계약',BIZ,abs(x['v']-a)/c.ry+1,q,ev,[('값만 다시 셈한 것','파는 양은 그대로고 매출만 달라져요',[],['바뀐 폭이 커서 값만으로 설명하기 어려울 수 있어요'] if x['v']<a*.7 else []),('양을 바꾼 것',f"공장을 채울 {'다른 고객이 필요해요' if dn else '자리가 더 필요해요'}",[e and e['el']>.2 and e['v']/a<e['el']*.5 and f"기간은 {e['el']*100:.0f}% 지났는데 넘긴 것은 처음 금액의 {e['v']/a*100:.1f}%예요"],[])],['고객이 최소로 사야 하는 양이 있습니까?'],[x,past(x,h0),e]); done.add(x['e']+x['who'][:4])
         if len(done)>1: break
     c.cutd=done
 def f_slow(c):
@@ -83,10 +93,10 @@ def f_late(c):
         z=[h for h in x['hist'] if h[3]]
         if len(z)<2 or x['e']<=NOW or not x['v'] or x['sub'] or own(c,x['who']): continue
         a,b=z[0][3],z[-1][3]; last=next((h for h,p in zip(z[::-1],z[-2::-1]) if h[3]!=p[3]),None)
-        if b>a and mon(a,b)>=9 and last and last[0]>'20260101' and x['v']>c.ry*.01: H.append((x['v'],x,a,b,len({h[3] for h in z})-1,last))
+        if b>a and mon(a,b)>=9 and last and last[0]>'20260101' and x['v']>c.ry*.01: H.append((x['v'],x,a,b,0 if x['lost'] else sum(p[3]!=h[3] for p,h in zip(z,z[1:])),last))
     H.sort(key=lambda h:-h[0])
     for v,x,a,b,n,last in H[:2]:
-        k=len(H); c.add('v:late'+x['no'][-6:],'gap','계약',BIZ,.7+min(v/c.ry,1.5),f"{wa(cap(x['who']))+' 맺은 ' if x['who'] else ''}{nm(x['s'])} {won(v)}의 끝나는 때가 {['','한','두','세','네','다섯','여섯'][n] if n<7 else n} 번 바뀌어 {ym(a)}에서 {ro(ym(b))} 밀렸습니다."+(f" 이 회사에서 아홉 달 넘게 밀린 계약은 모두 {k}건입니다." if k>1 else '')+(f" 금액도 {mv(v,x['hist'][0][2]/1e8)} 늘었습니다. 일이 늘어 길어진 것입니까, 늦어진 것입니까?" if x['hist'][0][2] and v>x['hist'][0][2]/1e8*1.1 else " 공사가 길어져 더 든 돈은 발주처가 냅니까?" if re.search('건설',c.ind) else " 고객이 미룬 것입니까, 만드는 일이 늦은 것입니까?"),
+        k=len(H); c.add('v:late'+x['no'][-6:],'gap','계약',BIZ,.7+min(v/c.ry,1.5),f"{wa(cap(x['who']))+' 맺은 ' if x['who'] else ''}{nm(x['s'])} {won(v)}의 끝나는 때가 {f'''{['','한','두','세','네','다섯','여섯'][n] if n<7 else n} 번 바뀌어 ''' if n else ''}{ym(a)}에서 {ro(ym(b))} 밀렸습니다."+(f" 이 회사에서 아홉 달 넘게 밀린 계약은 모두 {k}건입니다." if k>1 else '')+(f" 금액도 {mv(v,x['hist'][0][2]/1e8)} 늘었습니다. 일이 늘어 길어진 것입니까, 늦어진 것입니까?" if x['hist'][0][2] and v>x['hist'][0][2]/1e8*1.1 else " 공사가 길어져 더 든 돈은 발주처가 냅니까?" if re.search('건설',c.ind) else " 고객이 미룬 것입니까, 만드는 일이 늦은 것입니까?"),
           [['끝나는 때',ym(b),ym(a)],['계약 금액',won(v),'']],[('고객이 뒤로 미룬 것','매출이 늦어질 뿐 사라지지 않아요',[],[]),('우리 쪽 일이 늦은 것','늦은 값을 물거나 원가가 더 들 수 있어요',[],[])],['늦은 데 따라 무는 돈이 있습니까?'],[x,old(x)])
 def f_end(c):
     E=[x for x in c.k('d_end') if x['v']>0 and x['d']>'20251001' and x['v']>c.ry*.02]; E.sort(key=lambda e:-e['v'])
@@ -204,7 +214,7 @@ def f_lta(c):
     ap=next((e for e in c.k('asp') if k[:4] in e['s'] or e['s'][:4] in k),None)
     t=f"올해 공시한 {j(k,'이','가') if k.endswith('계약') else k+' 공급계약이'} {len(X)}건, {won(S)}입니다."
     if r and s1>r['v']*.05: t+=f" {'모두 2027년에 끝나고' if abs(s1/S-1)<.01 else f'2027년에 끝나는 것만 {won(s1)}으로'}, {r['s']}의 1~9월 매출 {won(r['v'])}과 견주면 {s1/(r['v']/.75)*100:.0f}%쯤입니다."
-    if ap: t+=f" 올해 {k} 평균 판매가격은 {abs(ap['v']):g}% {'올랐' if ap['v']>0 else '내렸'}습니다. 이 계약들의 값은 {'오른' if ap['v']>0 else '내린'} 값으로 묶었습니까, 그때그때 정합니까?"
+    if ap: t+=f" 올해 {k} 평균 판매가격은 {ap['b']} {abs(ap['v']):g}% {'올랐' if ap['v']>0 else '내렸'}습니다. 이 계약들의 값은 {'오른' if ap['v']>0 else '내린'} 값으로 묶었습니까, 그때그때 정합니까?"
     elif re.search('해운',c.ind): t+=' 이 계약에 쓸 배는 모두 마련돼 있습니까, 새로 지어야 합니까?'
     elif re.search('조선|기계|방산|전선|전동기|장비',c.ind): t+=f' 가장 늦은 것은 {y}년에 끝납니다. 이 가운데 지금보다 비싸게 받은 몫은 얼마이고, 새 주문을 받을 자리는 언제 나옵니까?'
     else: t+=' 값까지 정한 계약입니까, 양만 정한 계약입니까?'
@@ -221,7 +231,7 @@ def f_seg(c):
         if r: ev.append([f"{a['s']} 매출",won(r['v']),won(r['p'])])
         cand=[('파는 값이나 제품 구성이 바뀐 것','값이 돌아서면 이익도 바로 돌아서요',[],[]),('판 양이나 비용이 바뀐 것','더 오래가요',[],[])]
         if ap and r:
-            g=r['v']/r['p']-1; t+=f" 매출은 {g*100:.0f}% 움직였고 {ap['s']} 평균 판매가격은 {abs(ap['v']):g}% {'올랐' if ap['v']>0 else '내렸'}습니다. 같은 제품의 값이 {'오른' if ap['v']>0 else '내린'} 몫과 비싼 제품을 더 판 몫은 각각 얼마입니까?"; ev.append([f"{ap['s']} 평균 판매가격",f"{ap['v']:+g}%",''])
+            g=r['v']/r['p']-1; t+=f" 매출은 {g*100:.0f}% 움직였고 {ap['s']} 평균 판매가격은 {ap['b']} {abs(ap['v']):g}% {'올랐' if ap['v']>0 else '내렸'}습니다. 같은 제품의 값이 {'오른' if ap['v']>0 else '내린'} 몫과 비싼 제품을 더 판 몫은 각각 얼마입니까?"; ev.append([f"{ap['s']} 평균 판매가격",f"{ap['v']:+g}%",''])
         elif r and r['p']>0 and r['v']>0:
             m0,m1=a['p']/r['p']*100,a['v']/r['v']*100
             if abs(r['v']/r['p']-1)<.06: t+=f" 매출은 {mv(r['v'],r['p'])} 거의 그대로인데 100원 팔아 {'남긴' if m1>0 else '잃은'} 돈이 {m0:.1f}원에서 {m1:.1f}원이 됐습니다. 파는 값입니까, 줄인 비용입니까?" if d>0 and m0>0 else f" 매출은 {mv(r['v'],r['p'])} 거의 그대로입니다. 무슨 비용이 늘었고 언제까지 이어집니까?" if d<0 else f" 매출은 거의 그대로인데 이익이 돌아왔습니다. 지난해에 한 번 든 비용이 빠진 몫은 얼마입니까?"
@@ -235,6 +245,9 @@ def f_seg(c):
         t+=(f" 매출은 {mv(r['v'],r['p'])} 오히려 늘었습니다. 팔수록 손해가 나는 계약이 섞여 있습니까?" if r and r['v']>r['p']*1.03 and loss else f" 매출은 {mv(r['v'],r['p'])} 늘었는데 이익이 준 까닭은 무엇입니까?" if r and r['v']>r['p']*1.03 else f" 매출도 {mv(r['v'],r['p'])} 줄었습니다. 고정비를 줄일 계획이 있습니까?" if r and r['v']<r['p']*.97 else ' 무엇이 이익을 깎았고 언제까지 이어집니까?')
         c.add('v:segb','gap','사업',BIZ,1.9,t,[[f"{b['s']} 영업이익",won(b['v']),won(b['p'])]]+([[f"{b['s']} 매출",won(r['v']),won(r['p'])]] if r else []),[('시장이 나빠진 것','시장이 돌아서면 함께 나아져요',[r and r['v']<r['p']*.97 and '매출도 줄었어요'],[r and r['v']>r['p']*1.03 and '매출은 줄지 않았어요']),('이 사업의 비용이 늘었거나 계약 값이 낮은 것','매출이 늘어도 나아지지 않아요',[r and r['v']>r['p']*1.03 and '매출은 늘었어요'],[])],[],[b,r])
 def f_rate(c):
+    def tie(e): # 그 공장이나 그 제품의 투자만 이어요. 데이터센터 투자와 양극재 가동률은 남남이에요
+        W={w for w in re.split(r'[\s,()·/]+',e['s']+' '+e['raw'].split('|')[0]) if len(w)>=2 and not re.fullmatch('제조|생산|제품|공장|사업|부문|국내|해외|기타|본사|투자|신규|시설|설비|증설|등',w)}
+        return max([x for x in c.k('d_invest') if x['e']>NOW and x['v']>c.ry*.02 and not x['sub'] and any(re.sub('(공장|사업장|사업부?|부문)$','',w) in x['s'] for w in W if len(re.sub('(공장|사업장|사업부?|부문)$','',w))>=2)],key=lambda x:x['v'],default=None)
     def size(e):
         z=[num(x) for x in e['raw'].split('|')]; z=[x for x in z if x is not None]; return z[0] if len(z)>2 else None
     for e in c.k('rate'):
@@ -246,10 +259,10 @@ def f_rate(c):
     if not A: # 견줄 지난해 값이 없거나 거의 그대로면 높이로 묻는다
         Z=[e for e in c.k('rate') if ok(e) and (e['v']>=97 or e['v']<=55) and e['v']<=130]
         if not Z: return
-        e=max(Z,key=lambda e:abs(e['v']-76)); hi=e['v']>=97; s='공장' if e['s']=='공장' else e['s']; iv=max([x for x in c.k('d_invest') if x['e']>NOW and x['v']>c.ry*.02],key=lambda x:x['v'],default=None)
+        e=max(Z,key=lambda e:abs(e['v']-76)); hi=e['v']>=97; s='공장' if e['s']=='공장' else e['s']; iv=tie(e)
         same=f" 지난해 {e['p']:g}%와 거의 같습니다." if e['p'] else ''
         c.add('v:rate','floor','생산',BIZ,1.9,f"{s} 가동률이 올해 1~9월 {e['v']:g}%입니다.{same} "+((f"{nm(iv['s'],34)}에 {j(won(iv['v']),'을','를')} 쓰는 공사는 {ym(iv['e'])}에야 끝납니다. 그때까지 늘어난 주문은 어떻게 받습니까?" if iv else '더 만들 자리가 없는데 증설합니까, 주문을 골라 받습니까?') if hi else (f"그런데도 {nm(iv['s'],34)}에 {j(won(iv['v']),'을','를')} 쓰는 까닭은 무엇입니까?" if iv else f"남은 {100-e['v']:.0f}%는 언제 어떤 주문으로 채웁니까?")),[[f'{s} 가동률',f"{e['v']:g}%",f"{e['p']:g}%" if e['p'] else '']],[],['이번 분기만 보면 몇 %입니까?'],[e,iv]); return
-    e=max(A,key=lambda x:abs(x['v']-x['p'])); up=e['v']>e['p']; s='공장' if e['s']=='공장' else e['s']; iv=max([x for x in c.k('d_invest') if x['e']>NOW and x['v']>c.ry*.02],key=lambda x:x['v'],default=None)
+    e=max(A,key=lambda x:abs(x['v']-x['p'])); up=e['v']>e['p']; s='공장' if e['s']=='공장' else e['s']; iv=tie(e)
     oth=[x for x in c.k('rate') if ok(x) and x['p'] and x is not e and (x['v']-x['p'])*(e['v']-e['p'])<0 and abs(x['v']-x['p'])>=4]; o=max(oth,key=lambda x:abs(x['v']-x['p']),default=None)
     t=f"{s} 가동률이 지난해 {e['p']:g}%에서 올해 1~9월 {ro(f'''{e['v']:g}%''')} {'올랐' if up else '내렸'}습니다."+(f" {j(o['s'],'은','는')} {o['p']:g}%에서 {ro(f'''{o['v']:g}%''')} {'내렸' if up else '올랐'}습니다." if o else '')
     if up and e['v']>=85: t+=(f" {nm(iv['s'],34)}에 {j(won(iv['v']),'을','를')} 쓰는 공사는 {ym(iv['e'])}에야 끝납니다. 그때까지 늘어난 주문은 어떻게 받습니까?" if iv else ' 더 받을 자리가 얼마나 남았고, 증설을 정했습니까?')

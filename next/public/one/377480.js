@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["377480"]={"n":["Agent AI","Physical AI"],"q":["당사는 인공지능 기술을 기반으로 Agent AI 사업과 Physical AI 사업을 영위하고 있습니다. Agent AI 사업은 AICC, LLM 챗봇 및 sLLM 기반 기업용 AI 플랫폼 구축을 중심으로, 기업과 공공기관의 상담·업무 자동화 및 데이터 활용 고도화를 지원하는 사업입니다. Physical AI 사업은 WoRV 기반 자율주행 기술을 활용한 자율"],"r":""}

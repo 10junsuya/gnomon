@@ -2,7 +2,7 @@
 import {Art} from './CoParts';
 import {SumNums, SumNews} from './ProSumx';
 import {SumSide} from './ProSum';
-import {JbNews} from './ProJb';
+import {JbNews, One} from './ProJb';
 import {partOf, FactSide, FactChainSide, File, Quote, rateOf, n0, won, pc, chainPick} from './ProFact';
 
 const NOW = '20261224', ms = d => Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6)), day = d => `${d.slice(0, 4)}.${d.slice(4, 6)}.${d.slice(6)}`;
@@ -21,7 +21,7 @@ export function factRows(f, ch) {
   const say = T.find(z => z.k === 'say' && !z.pr), pr = say ? [] : T.filter(z => z.pr).flatMap(z => z.pr.map(([a, b]) => ({k: `c${z.i}.${z.n.indexOf(b)}`, t: b, v: [a]}))).filter((x, i, a) => a.findIndex(y => y.t === x.t) === i).slice(0, 5); if (pr.length) out.push({h: '회사가 적은 경쟁 제품', cols: ['제품'], r: pr}); if (say) out.push({h: '회사가 밝힌 경쟁사', cols: [''], r: say.n.slice(0, 5).map((n, j) => ({k: `c${say.i}.${j}`, t: n, v: ['']}))});
   const rev = T.find(z => z.k === 'rev'); if (rev && !say) { const lab = rev.y.map(yl); out.push({h: '회사가 견준 곳의 매출', s: rev.u, cols: [lab[0] || ''], r: rev.r.map((r, j) => [r, j]).sort((a, b) => (b[0][3][0] || 0) - (a[0][3][0] || 0)).slice(0, 5).map(([r, j]) => ({k: `c${rev.i}.${j}`, t: r[1], me: r[0] === 'me', v: [n0(r[3][0])]}))}); }
   const M = (f.make || []).map((r, i) => [r, i]).filter(([r]) => rateOf(r, Y[2]) && !r.s).slice(0, 5); if (M.length) out.push({h: '공장 가동률', s: partOf(f, 'make') && '일부만 읽음', cols: Y.map(y => `${y.slice(2)}년`), more: ['prod', '제품 탭에서 모두 보기'], r: M.map(([r, i]) => ({k: `m${i}`, t: r.t.split(' > ').slice(-2).join(', '), v: Y.map(y => { const v = rateOf(r, y); return v ? pc(v[0]) : ''; })}))});
-  const B = (f.buy || []).map((r, i) => [r, i]).filter(([r]) => r.a > 0 && !/^기 ?타/.test(r.i)).sort((a, b) => b[0].a - a[0].a).slice(0, 5); if (B.length) out.push({h: '매입액이 큰 원재료', s: partOf(f, 'buy') && '일부만 읽음', cols: [`${f.y}년`], more: ['prod', '제품 탭에서 모두 보기'], r: B.map(([r, i]) => ({k: `b${i}`, t: r.i, v: [won(r.a)]}))});
+  const B = (f.nobig ? [] : f.buy || []).map((r, i) => [r, i]).filter(([r]) => r.a > 0 && !/^기 ?타/.test(r.i)).sort((a, b) => b[0].a - a[0].a).slice(0, 5); if (B.length) out.push({h: '매입액이 큰 품목', s: partOf(f, 'buy') && '일부만 읽음', cols: [`${f.y}년`], more: ['prod', '제품 탭에서 모두 보기'], r: B.map(([r, i]) => ({k: `b${i}`, t: r.i, v: [won(r.a)]}))});
   if (ch) { const up = ch.up.slice(0, 5), dn = ch.g.flatMap(q => q[1]).slice(0, 5); if (dn.length) out.push({h: '고객사', s: '금액은 공시된 계약, %는 매출에서 차지하는 비중', cols: [''], more: ['chain', '공급망 탭에서 모두 보기'], r: dn.map(r => ({k: `1|${r.n}`, t: r.n, v: [r.tag ? `${r.amt}, ${r.tag}` : r.amt]}))}); if (up.length) out.push({h: '매입처', cols: [''], more: ['chain', '공급망 탭에서 모두 보기'], r: up.map(r => ({k: `0|${r.n}`, t: r.n, v: [r.many ? `${r.amt}, 여러 곳 합` : r.amt]}))}); }
   out.forEach(g => { if (g.cols.length > 1) { const keep = g.cols.map((_, i) => g.r.some(r => r.v[i])); g.cols = g.cols.filter((_, i) => keep[i]); g.r.forEach(r => { r.v = r.v.filter((_, i) => keep[i]); }); } if (g.s?.startsWith('금액은') && !g.r.some(r => r.v[0])) g.s = ''; });
   return out;
@@ -41,14 +41,13 @@ function On({f, sel, setSel}) {
 export function GenSum({P, t, D, Q, c, f, ch, item, fmt, toNum, list, news, kpi, sel, setSel, tab}) {
   const has = c?.inv?.sec?.some(s => s.a), rows = f?.r ? factRows(f, ch) : [], half = Math.ceil(rows.reduce((n, g) => n + g.r.length + 2, 0) / 2), L = [], R = [];
   if (has) R.push(...rows); else { let n = 0; rows.forEach(g => { (n < half ? L : R).push(g); n += g.r.length + 2; }); }
-  const add = (f?.deal || []).map((d, i) => ({...d, i})).filter(d => d.d > '20260930' && d.a).slice(0, 4).map((d, _, a) => ({g: '공시', s: `${d.k === 'end' ? '계약 해지, ' : d.k === 'inv' ? '투자, ' : ''}${nameOf(d, a)}`, v: `${won(d.a / 1e8)} 원`, d: d.d, go: ['deal', 'd' + d.i]}));
   const Tab = ({g}) => <table><thead><tr><th colSpan={g.cols.some(Boolean) ? 1 : 4}>{g.h}{g.s && <small>{g.s}</small>}</th>{g.cols.some(Boolean) && g.cols.map((x, i) => <th key={i}>{x}</th>)}</tr></thead><tbody>{g.r.map(r => <tr key={r.k} className={(sel === r.k ? 'on' : '') + (r.me ? ' me' : '')} onClick={() => setSel(r.k)}><th scope="row" colSpan={g.cols.some(Boolean) ? 1 : 3}><button type="button">{r.t}</button></th>{r.v.map((v, i) => <td key={i} className={i === r.v.length - 1 ? 'now' : ''}>{v}</td>)}</tr>)}{g.more && <tr className="mr"><td colSpan="4"><button type="button" onClick={e => { e.stopPropagation(); tab(g.more[0]); }}>{g.more[1]}</button></td></tr>}</tbody></table>;
   return <>
-    {c?.one && <section className="sh"><Art c={c} k={c.cats[0].items[0].art} /><div><p className="s1">{c.one}</p></div></section>}
+    {c?.one && <section className="sh"><Art c={c} k={c.cats[0].items[0].art} /><div><p className="s1">{c.one}</p></div></section>}{!c?.one && <One t={t} P={P} sel={sel} setSel={setSel} />}
     {kpi.length > 2 && <section className="skpi">{kpi.map(k => <button key={k.k} type="button" aria-pressed={sel === k.k} onClick={() => (k.go ? k.go() : setSel(k.k))}><span>{k.t}</span><b>{k.now}</b><small>{k.was}</small></button>)}</section>}
     <SumNums P={P} t={t} D={D} Q={Q} item={item} fmt={fmt} toNum={toNum} />
-    <JbNews t={t} D={D} sel={sel} setSel={setSel} />
-    <SumNews list={[...list, ...add]} go={(w, x) => (w === 'deal' ? setSel(x) : news(w, x))} />
+    <JbNews t={t} P={P} D={D} c={c} sel={sel} setSel={setSel} />
+    <SumNews list={list} go={news} />
     {f?.r && <On f={f} sel={sel} setSel={setSel} />}
     {(has || rows.length > 0) && <div className={R.length ? 's2' : ''}>{has ? <section className={R.length ? '' : 'sqw'}><h2>투자자가 묻는 것</h2><ol className="sq">{c.inv.sec.filter(s => s.a).map((s, i) => <li key={s.h}><button type="button" aria-pressed={sel === 'q' + i} onClick={() => setSel('q' + i)}><b>{s.h}</b><span>{s.a}</span></button></li>)}</ol></section> : <section className="sf">{L.map(g => <Tab key={g.h + g.r[0].k} g={g} />)}</section>}{R.length > 0 && <section className="sf">{R.map(g => <Tab key={g.h + g.r[0].k} g={g} />)}</section>}</div>}
     {has && c.inv.rail?.length > 0 && <section className="srail">{c.inv.rail.map(([h, a]) => <div key={h}><h2>{h}</h2>{a.map(([n, , d]) => <p key={n}><b>{n}</b> {d}</p>)}</div>)}</section>}

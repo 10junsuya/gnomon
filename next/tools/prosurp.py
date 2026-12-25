@@ -23,9 +23,9 @@ def surprise(n, years, rate, m=1.0):
     a, b = max(rate, .002) * m + n, m + years; return kl(a + 1, b, a, b)
 
 
-def score(ty, sub, fix, off, n, years, rate, pct, chg, reads, big, note=''):
+def score(ty, sub, fix, off, n, years, rate, pct, chg, reads, big, note='', amt=None):
     """줄 하나의 차례 값과, 가장 크게 보탠 까닭 [이름, 수]"""
-    s = min(surprise(n, years, rate), 4) * .5; z = min(pct or 0, 100); size = 1.25 * math.log1p(z / 10)   # 분모가 아주 작은 회사의 340% 같은 값은 100에서 자른다
+    s = min(surprise(n, years, rate), 4) * .5; z = min(pct or 0, 100); size = 1.25 * math.log1p(z / 10) * (min(1, amt / 2e9) if amt else 1) + (.6 * max(0, math.log10(amt / 5e10)) if amt else 0)   # 분모가 아주 작은 회사의 340% 같은 값은 100에서 자른다. 20억이 안 되는 금액은 비율이 커도 덜 치고, 500억부터는 금액 자체도 친다
     v = W.get(ty, .5) + s + size; why = []
     if note: v += note[1]; why.append((3, note[0], 0))
     if fix:
