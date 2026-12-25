@@ -31,7 +31,10 @@ def source(near):
     return 'none', q
 def grid(R):
     k = 0
-    while k < min(3, len(R)) and not any(num(c) is not None and not re.fullmatch(r'(?:20)?\d\d', c.strip()) for c in R[k]): k += 1
+    def yrow(r):   # 숫자만 있는 칸이 모두 연도인 줄. 두 자리 숫자는 잇따른 해일 때만 (44 | 43 | 43 은 점유율)
+        q = [c.strip() for c in r if num(c) is not None]; t = [int(c) for c in q if re.fullmatch(r'\d\d', c)]
+        return all(re.fullmatch(r'(?:20)?\d\d', c) for c in q) and (not t or len(t) > 1 and all(15 <= v <= 30 for v in t) and all(abs(u - v) == 1 for u, v in zip(t, t[1:])))
+    while k < min(3, len(R)) and yrow(R[k]): k += 1
     if not k or k >= len(R): return None
     W = max(len(r) for r in R[k:]); h = [n_(c) for c in R[0]]
     if k >= 2:
@@ -71,7 +74,7 @@ def table(R, pre, post, K, me, cust):
     # A. 줄마다 회사
     full, prev = [], [''] * W
     for x, r in enumerate(B):
-        if len(r) > W: continue
+        if len(r) > W or re.match(r'^\W*(?:출 ?처|자 ?료 ?[:：]|주 ?\d*\)|※)', r[0]): continue   # 표 안에 적힌 출처 줄
         r = prev[:W - len(r)] + r if W - len(r) <= 2 else None
         if not r: continue
         prev = r; full.append((x, r))
@@ -98,7 +101,7 @@ def table(R, pre, post, K, me, cust):
                 if len(c) > 40 or num(c) is not None or YR.match(c): continue
                 v = [num(r[i]) for i in use]
                 if all(a is None for a in v): continue
-                tab.append([('me' if y == 'me' else 'etc' if ETC.match(c) else ''), c, ' '.join(dict.fromkeys(z for z in r[:j] if z and z != c)), v[:6], k0 + x])
+                tab.append([('me' if y == 'me' else 'etc' if ETC.match(c) else ''), c, ' '.join(dict.fromkeys(z for z in r[:j] if z and z != c and not re.fullmatch(r'\d{1,3} ?위?', z))), v[:6], k0 + x])
             seg = collections.defaultdict(float)
             for m, c, s, v, _ in tab: seg[s] += v[0] or 0
             ok = 0
@@ -238,6 +241,7 @@ def read(text, K, me, cust):
                 if FU:   # 앞날의 값은 안 써요
                     z['y'] = [h for k, h in enumerate(z['y']) if k not in FU]
                     for t in z['r']: t[3] = [v for k, v in enumerate(t[3]) if k not in FU]
+                if sum(bool(re.fullmatch(r'(?:미국|중국|일본|홍콩|대만|베트남|태국|러시아(?: ?연방)?|인도(?:네시아)?|독일|프랑스|영국|싱가포르|말레이시아|필리핀|캐나다|호주|이탈리아|스페인|폴란드|멕시코|브라질|한국|유럽|미얀마|카자흐스탄|우크라이나|네덜란드|스위스)', t[1].strip())) for t in z['r']) >= 3: continue   # 나라별 수출 비중은 회사 점유율이 아님
                 if not z['y'] or z['k'] in ('share', 'own') and not SHR.search(' '.join([z['t']] + z['y'] + [c for t in z['r'] for c in R[t[4]]])): continue   # 점유율이라는 말이 없는 표 (매출 비중 따위)
                 if z['k'] == 'rev': m = re.search(r'단 ?위\s*[:;]?\s*([^)|\]/,]*)', ' '.join(un + pre[-2:]) + ' ' + ' '.join(z['y'])); z['u'] = m[1].strip() if m else ''
                 for t in z['r']: t[4] = L[a + t[4]][:200]

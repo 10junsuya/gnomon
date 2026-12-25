@@ -6,7 +6,7 @@ import collections, gzip, json, os, re, statistics, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import prochk, protbl
 from procust import LAW, Known, clean, good, norm, pieces
-SUP = re.compile(r'매입 ?처|구입 ?처|구매 ?처|조달 ?처|공급 ?처|공급 ?업체|공급 ?사|공급 ?선|매입 ?거래처|구입 ?업체'); SUPNO = re.compile(r'관계|여부|특이|안정|현황|비중|비율|금액')
+SUP = re.compile(r'매입 ?처|구입 ?처|구매 ?처|조달 ?처|공급 ?처|공급 ?업체|공급 ?사|공급 ?선|매입 ?거래처|구입 ?업체|^거래 ?처 ?명?$'); SUPNO = re.compile(r'관계|여부|특이|안정|현황|비중|비율|금액')
 ITEM = re.compile(r'품 ?목|원 ?재 ?료|원 ?부 ?재 ?료|품 ?명|자재|재료명|상품명|매입 ?품'); KIND = re.compile(r'매입 ?유형|^유 ?형|^구 ?분'); SEG = re.compile(r'부 ?문|부 ?분|사 ?업|회 ?사|법 ?인|제 ?품'); USE = re.compile(r'용 ?도|생산 ?(?:품 ?목|제 ?품)|적용 ?제 ?품'); PCT = re.compile(r'비 ?중|비 ?율|구성비|점유|\(%\)|^%$'); AMT = re.compile(r'매입 ?액|금 ?액|매입 ?금액|구입 ?액|투입 ?액|사용 ?액'); YR = re.compile(r'20\d\d|제? ?\d+ ?\(?당?\)? ?기|당 ?기|당기')
 SUM = re.compile(r'^총 ?(?:매입|구입|구매)|^[\[<(]?(?:합|총|소) ?[계計]|^(?:合|總|小)?計$|^(?:총|소|합|누|중|부문)? ?계$|^합 ?계|^총 ?합|^총 ?계|^소 ?계|^계 ?\(|합계$|소계$|총 ?계$|(?:품|재료|자재|비|외|타|문|사업|공장|법인|팀) ?계$')
 NOSUP = re.compile(r'^(?:국내외?|해외|수입|다수|업체|기타|자체|내부|직접|특수|관계|없음|해당|당사|협력|외주|대리점|상사|현지|국내 ?업체|농가|산지|시장|일반|개인|제조사|공개|비공개|미공개|거래처|주요|중국|일본|미국|독일|베트남|유럽|한국|대만|인도|호주|브라질|태국|영국|프랑스|스위스|이탈리아|인도네시아|말레이시아)(?:$|[\s,(/·]|산$|등|업체|외|현지|회사)|업체$|농가$|회사$|^주 ?\d|^\(?\*|^[-\d.,% ]+$|생산|제조$|원재료|부재료|상품|\d{4}')
@@ -108,7 +108,7 @@ def table(R, pre, unit, tp=''):
         if d and d > min(it[0] + 1, 3):
             nl = len(r) - (W - left); lab = [c for c in r[:max(nl, 0)] if c and c != '-']; v = amt(r); q = pct(r[p - W]) if p is not None and len(r) >= W - p else None
             if v and q and lab and nl <= 3 and not any(NUMY(c) or ORG.match(c) for c in lab) and not NOSUP.match(lab[0]) and not LAND.match(lab[0]) and not ORGN.search(lab[0]) and not re.match(r'기 ?타', lab[0]) and len(lab[0]) <= 60:   # 가운데 칸들이 위와 합쳐진 줄: 금액과 비중이 서로 맞을 때만 살려요
-                out.append({'n': len(out), 'row': prev[:W], 'yr': '', 'i': lab[0], 'k': '', 'g': prev[seg[0]] if seg else '', 'u': '', 'o': '', 'a': v, 'p': q, 's': [], 'm': 0, 'l': k + x, 'h': h[a], 'cand': 1})
+                out.append({'n': len(out), 'row': prev[:W], 'yr': '', 'i': lab[0], 'k': '', 'g': ', '.join(dict.fromkeys(q for q in ([prev[seg[0]]] if seg else []) + [prev[c] for c in range(left) if re.search(r'회사|법인', h[c]) and not re.search(r'매입|관계', h[c]) and c not in seg and good(clean(prev[c]))] if q)), 'u': '', 'o': '', 'a': v, 'p': q, 's': [], 'm': 0, 'l': k + x, 'h': h[a], 'cand': 1})
             continue
         if d > it[0] and len(set(R[k + y][0] for y in range(min(3, len(R) - k)))) and row[it[0]] == '': continue
         A = P = None; bad = False
@@ -152,7 +152,7 @@ def table(R, pre, unit, tp=''):
         if A is None and P is None and not S: continue
         out.append({'n': len(out), 'row': row, 'yr': row[yc[0]] if yc else '', 'i': name, 'k': row[kd[0]] if kd and kd != it else '', 'g': row[seg[0]] if seg else '', 'u': row[use[0]] if use and not cut and not ORG.match(row[use[0]]) else '', 'o': org, 'a': A, 'p': P, 's': S, 'm': mo, 'l': k + x, 'h': h[a] if a is not None else h[p] if p is not None else ''}); rest.pop()
     T = [z['tot'] for z in out if z.get('tot') and not z['sub']] or [z['tot'] for z in out if z.get('tot')]
-    I = [z for z in out if 'tot' not in z]; tell(I, set(it + kd + use + am + pc + seg + yc) | set(range(left, W)), it[0])
+    I = [z for z in out if 'tot' not in z]; tell([z for z in I if not z.get('cand')], set(it + kd + use + am + pc + seg + yc) | set(range(left, W)), it[0])
     for z in I: z.pop('row', None)
     rest = [(x, r) for x, r in rest if k + x not in {z['l'] for z in I if z.get('cand')}]
     if T and rest:   # 못 읽은 줄을 모두 더했을 때 표의 합계와 딱 맞으면 그 줄들도 제대로 가리킨 것이에요
@@ -274,7 +274,7 @@ def main(src, deals, dst):
                     if old and max(old) < int(y[:4]): n['지난해 줄'] += 1; continue
                     if re.fullmatch(r'아시아|미주|유럽|중국|북미|미국|내수|수출|한국|인도|일본|베트남|멕시코|브라질|동남아|중동', z['i']): n['지역 이름뿐인 줄'] += 1; continue
                     if not z['un']: u = re.search(r'(백만|천|억)? ?원(?=\)|,|$)', z['h'] + ' ' + L[z['l']]); z['un'] = u[0].replace(' ', '') if u and (u[1] or '(원)' in z['h']) else '?'   # 표 위에 단위가 없으면 머리 칸에서
-                    z['s'] = [q for q in z['s'] if norm(q) != norm(x['name']) and K.co.get(norm(q)) != f[:6]]; z['q'] = L[z['l']][:300]; z['c'] = [K.co.get(norm(q), '') for q in z['s']]; a.append(z)
+                    z['s'] = [q for q in z['s'] if not ORG.match(q) and norm(q) != norm(x['name']) and K.co.get(norm(q)) != f[:6]]; z['q'] = L[z['l']][:300]; z['c'] = [K.co.get(norm(q), '') for q in z['s']]; a.append(z)
         W1 = {'원': 1, '천원': 1e3, '만원': 1e4, '백만원': 1e6, '억원': 1e8, '조원': 1e12}; rev = REV(f[:6], y[:4]) or max([d.get('base') or 0 for d in DL.get(f[:6], [])] or [0]); m = {}
         for z in a:
             if z['a'] and z['un'] in W1: m[z['un']] = m.get(z['un'], 0) + z['a'] * W1[z['un']]

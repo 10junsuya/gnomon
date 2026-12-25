@@ -111,7 +111,7 @@ def table(R, pre, unit, last=None):
         clear = not any(met(c) and re.search(r'\d|[×*]', c) for c in r[:left + 1])
         one = len({met(re.sub(YR, '', hh)) for hh, _ in cells} - {None}) < 2   # 머리가 능력과 실적을 가르지 않으면 줄에 적힌 이름이 먼저
         for hh, v in cells:
-            if re.search(r'^일 ?생산|^월 ?생산|\(일\)|\(월\)|일 ?최대', hh): continue
+            if re.search(r'^일 ?생산|^월 ?생산|\(일\)|\(월\)|일 ?최대|/ ?(?:일|월|day)\b', hh): continue   # 하루나 한 달치 능력
             m = (mt if mt and one and clear else None) or met(re.sub(YR, '', hh)) or mt or P
             if m in ('cap', 'out') and re.search(r'(?:시간|일|%)$', v.strip()): continue
             if not m or re.search(r'증감|비율$', hh) and m != 'rate': continue

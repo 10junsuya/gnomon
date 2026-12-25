@@ -100,7 +100,10 @@ def cust(n, r, raw):
     return ''
 def share(z, t):
     """해마다 회사 이름이 따로 적힌 순위표면 그 해의 값이 그 회사 이름 옆에 있나"""
-    P = [];
+    P = []; f = cells(t[4])[0]
+    if re.match(r'^\W*(?:출 ?처|자 ?료 ?[:：]|※)', f): return '출처를 적은 줄'
+    if re.fullmatch(r'\d{1,3} ?위?', t[2] or ''): return '순위 번호가 이름에 붙음'
+    if any(re.search(r'(?:기|년|\)) \d{1,3}(?:\.\d+)? ?%?$', h) for h in z['y']): return '첫 줄의 값이 머리글에 붙음'
     for u in z['r']:
         c = cells(u[4]); S = [k for k, x in enumerate(c) if num(x) is None and re.search('[가-힣A-Za-z]{2}', x)]; P.append([(sq(c[a]), [num(x) for x in c[a + 1:b] if num(x) is not None]) for a, b in zip(S, S[1:] + [len(c)])])
     if not any(len({a for a, b in q if b}) > 1 and len([1 for a, b in q if b]) > 1 for q in P): return ''

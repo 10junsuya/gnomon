@@ -21,6 +21,7 @@ const MV = '(?:크게|소폭|다소|모두|함께|오히려|꽤|급격히)?\\s*(
 /* '매출 {e1.v}은 늘었으나' → '매출은 {e1.v}으로 늘었으나'. 값이 늘고 준 것처럼 읽히는 것을 막고, 석 달 숫자가 아니면 기간을 적는다 */
 function neat(q, L) {
   q = q.replace(/(\{e\d+\.\w+\})(이\(가\)|가\(이\)|은\(는\)|는\(은\)|을\(를\)|를\(을\)|와\(과\)|과\(와\)|\(으\)로|\(이\)가)/g, (m, a, b) => a + b.replace(/[()]/g, '').slice(0, 1).replace('으', '으로')).replace(/([가-힣A-Za-z)])(\{e\d+\.)/g, '$1 $2').replace(/ ?\((늘어남|줄어듦|손실에서 이익으로|이익에서 손실로)\)/g, '');
+  q = q.replace(/\{(e\d+)\.(\w+)\}(개국|개월|억 원|만 톤|만 대|%|배)/g, (m, e, s, u) => ((L.slots[e]?.[s] || '').endsWith(u) ? m.slice(0, -u.length) : m));
   q = q.replace(/\{(e\d+)\.(\w+)\}(년|월|일|톤|건|척|주)(?![가-힣]*[단기간])/g, (m, e, s, u) => ((L.slots[e]?.[s] || '').endsWith(u) ? m.slice(0, -1) : m)).replace(new RegExp(`([가-힣]+)인 (\\{e\\d+\\.v\\})(이|가|은|는) (?=${MV})`, 'g'), '$1 $2$3 ');
   const P = (w, j) => ('은는'.includes(j) ? (bt(w) ? '은' : '는') : bt(w) ? '이' : '가');
   q = q.replace(new RegExp(`([가-힣A-Za-z)]+) (\\{e\\d+\\.v\\})(?:과|와|, ?) ?([^{}.,?]{1,24}?[가-힣A-Za-z)]) (\\{e\\d+\\.v\\})(은|는|이|가) (?=${MV})`, 'g'), (m, a, b, c, d, j) => `${a}${P(a, j)} ${b}으로, ${c}${P(c, j)} ${d}으로 `).replace(new RegExp(`([가-힣A-Za-z)]+) (\\{e\\d+\\.v\\})(은|는|이|가|도) (?=${MV})`, 'g'), (m, a, b, j) => `${a}${j === '도' ? '도' : P(a, j)} ${b}으로 `).replace(new RegExp(`([가-힣A-Za-z)]+) (\\{e\\d+\\.v\\}) ((?:매출 )?비중)(이|은|도) (?=${MV})`, 'g'), '$1의 $3$4 $2으로 ');
@@ -100,6 +101,7 @@ function sense(q, L, evs) {
     if (vp && /^의 ?(증가|감소|하락|상승|급증|급감|개선|악화)/.test(aft)) return '값을 바뀐 크기로 씀';
     if (run && s === 'v' && !/넘긴|넘어|진행된|이행|반영|인식|소화|완료|납품된/.test(pre.slice(-24) + aft.slice(0, 18))) return '다른 뜻의 숫자';
     if (/^(공급계약|시설투자|해지)/.test(h) && s === 's' && /^(부터|에 ?(시작|착공|착수|개시))/.test(aft)) return '다른 뜻의 숫자';
+    if ('vpd'.includes(s) && /^(사업부|지역 매출|큰 고객)/.test(h)) { const c = core(R[e]), nz = t => t.replace(/[\s·ㆍ,/&()-]/g, '').toLowerCase(), T = c.match(/[가-힣A-Za-z0-9]{2,}/g) || []; if (T.length && !T.some(x => nz(q).includes(nz(x))) && !nz(q).includes(nz(c).slice(0, 2))) return '무엇의 숫자인지 안 적음'; }
     for (const [k, w] of NEEDW) if (h.startsWith(k) && 'vpdr'.includes(s) && !w.test(bare)) return '다른 뜻의 숫자';
     if (h.startsWith('사 오는 재료') && /매출/.test(pre.slice(-30) + aft.slice(0, 14))) return '다른 뜻의 숫자';
     if (run && (s === 'v' || s === 'r') && (!/진행|넘긴|넘어|이행|반영|인식|소화|완료|납품/.test(p) || /이번 분기/.test(p))) return '다른 뜻의 숫자';
@@ -119,13 +121,14 @@ function sense(q, L, evs) {
   const con = /으나|지만|반면|불구|는데도/.test(q); if (con && ks.length === 2 && cs.size === 1 && cs.has('COST')) return '셈으로 당연함';
   const mx = ids.filter(e => hd(e).startsWith('매출에서')); if (con && mx.length === 2 && ids.length === 2 && /이유|배경|원인|까닭/.test(q)) return '셈으로 당연함'; if (con && mx.length && cs.has('REV') && ids.length === 2) return '셈으로 당연함';
   if (/(하락|상승|증가|감소|부진)(을|를)? ?(외에|말고|이외에)/.test(q)) return '근거 없는 전제';
+  if (q.includes('매매계약') && /기여|유입|매각|매입|들어오/.test(q) && !evs.some(e => /매각|매도|처분|취득|매입|양수|양도/.test(R[e].split(' | ')[2]))) return '근거 없는 전제';
   if (/\{(e\d+\.\w+)\}[^{}]{0,12}\{\1\}/.test(q)) return '같은 값을 두 번';
   if (evs.some(e => L.grp[e] === 'ㄷ') && /(영업이익률|매출원가율)[^?]{0,24}(어떤 영향|얼마나 기여|기여할|기여하)/.test(q)) return '거짓 이음';
   if (M.some(m => m[2] === 'r' && hd(m[1]).startsWith('공급계약')) && /매출에서[^?]{0,16}(비중|차지)/.test(q)) return '이미 답이 있음';
   const sg = ids.filter(e => hd(e).startsWith('사업부')); if (sg.length === 2 && new Set(sg.map(e => core(R[e]))).size === 2 && new Set(sg.map(e => hd(e).slice(0, 8))).size === 2) return '거짓 이음';
   const ev = ids.filter(e => L.grp[e] === 'ㄷ' || R[e].includes('분기가 끝난')).map(e => R[e].split(' | ')[2]).join(' ');
   for (const w of DONE) if (new RegExp(`${w}(?:을|를)? ?(?:하였|했|됐|되었|완료)`).test(ev) && !new RegExp(`${w}[^.]{0,12}(예정|계획|추진|준비)`).test(ev) && new RegExp(`${w}(?:이|가)? ?(되는|될|되면|하면|할 예정|예정|시점)`).test(q)) return '이미 끝난 일을 앞날로 씀';
-  if (evs.some(e => hd(e) === '인수') && /인수(가|를)? ?(완료되면|완료 ?후|하면|될|하기로|할 예정)/.test(q)) return '이미 끝난 일을 앞날로 씀';
+  if (evs.some(e => hd(e) === '인수') && /인수(가|를)? ?(완료되면|완료 ?후|하면|하는|될|하기로|할)/.test(q)) return '이미 끝난 일을 앞날로 씀';
   const F = /빠르|가파|가팔|앞질|웃도|훨씬 (크|높)|더 크게/, k = q.search(F);
   if (k >= 0) { const X = M.filter(m => ['d', 'n1', 'n2'].includes(m[2]) && /%$/.test(V[m[1]]?.[m[2]] || '')).map(m => [m[1], parseFloat(V[m[1]][m[2]].replace(/[^0-9.]/g, ''))]); if (X.length === 2) { const t = q.slice(0, k), pos = X.map(([e, d]) => { const c = hd(e).startsWith('숫자끼리') ? '' : core(R[e]).slice(0, 2), i = c ? t.lastIndexOf(c) : -1; return [i, d, c ? t.slice(i < 0 ? -1 : i, (i < 0 ? -1 : i) + 30) : '']; }).sort((a, b) => a[0] - b[0] || a[1] - b[1]); if (pos[0][0] >= 0) { const [lo, hi] = pos; if (!/에 비해|보다|비하면|대비/.test(hi[2]) && hi[1] < lo[1]) return '빠르기가 거꾸로'; if (/보다|에 비해/.test(hi[2]) && hi[1] > lo[1]) return '빠르기가 거꾸로'; } } }
   const prof = /영업이익|순이익|이익률/, cost = /원가율|판매비와 관리비의 몫/; for (let i = 0; i < M.length - 1; i++) { const a = M[i], b = M[i + 1], ca = core(R[a[1]]), cb = core(R[b[1]]), da = dirw(D[a[1]] || ''), db = dirw(D[b[1]] || ''); if (da && db && da !== db && ((prof.test(ca) && cost.test(cb)) || (cost.test(ca) && prof.test(cb))) && /으나|지만|반면|불구|는데도/.test(q.slice(a.index + a[0].length, b.index))) return '어긋나지 않음'; }

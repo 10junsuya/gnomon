@@ -26,6 +26,14 @@ TK = lambda s: {q for q in re.split(r'[^\w]+|(?<=장)(?=[가-힣])', re.sub(r'�
 un_ = lambda s: re.sub(r'\W|(?<=백만)원$', '', s).lower()
 def same(R, Y):
     """능력 표와 가동률 표에 똑같은 줄이 두 번 나오면 (이름만 짧게 적음) 더 자세한 줄 하나로"""
+    Y_ = lambda r: any(r[m].get(Y) is not None for m in ('cap', 'out')); M = {}
+    for k, a in R.items():   # 가동률만 따로 적은 표('원주공장(면류)')를 능력과 실적 줄('면류 > 원주공장')에 이어요. 낱말이 모두 들어 있는 줄이 딱 하나일 때만
+        T = TK(a['t']) - {'모두'}
+        if a['s'] or Y_(a) or a['rate'].get(Y) is None or not T: continue
+        c = [j for j, b in R.items() if j != k and not b['s'] and Y_(b) and b['rate'].get(Y) is None and T <= TK(b['t'])]
+        if len(c) == 1: M.setdefault(c[0], []).append(k)
+    for j, ks in M.items():
+        if len(ks) == 1: a = R.pop(ks[0]); R[j]['rate'].update({y: v for y, v in a['rate'].items() if y not in R[j]['rate']}); R[j]['q'] += [q for q in a['q'] if q not in R[j]['q']]; R[j]['ok'] = max(R[j]['ok'], a['ok']); R[j].update({'h': a['h']} if a.get('h') else {}); R[j].pop('nr', 0)
     V = lambda r: {(m, a): v for m in ('cap', 'out', 'rate') for a, v in r[m].items() if v}
     ks = sorted(R, key=lambda k: len(V(R[k])))
     for i, k in enumerate(ks):
@@ -135,6 +143,7 @@ def partbuy(b):
             T[z['tb']] = 1; A = [a * W1.get(z['un'], 0) if a else None for _, a in z['lost']]
             if not any(q[0] == (z['g'] or z['i']) for q in P): P.append([z['g'] or z['i'], z['cv'] if z.get('cs') == 'part' and z['cv'] >= 5 else None])
             big |= any(a is None or a > top * .8 for a in A)
+    big |= any(q[1] is not None and q[1] < 60 for q in P)   # 적힌 합계의 절반 남짓만 읽은 표
     for l, _ in b.get('lost') or []: P.append([l[-40:], None]); big = 1
     return P[:8], int(big)
 W1 = {'원': 1e-8, '천원': 1e-5, '만원': 1e-4, '백만원': 1e-2, '억원': 1, '조원': 1e4}
