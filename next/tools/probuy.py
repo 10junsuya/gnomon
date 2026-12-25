@@ -43,6 +43,7 @@ def table(R, pre, unit):
     if o: h = h[:o] + ['국내수입'] + h[o:]   # 머리에 없는 국내/수입 칸
     H = ' '.join(h)
     if re.search(r'단 ?가|가격|시세|예상|미결제|약정|파생|집행|계약 ?금액|생산 ?능력|가동|취득|투자|면적|장부|인원|판매|매출(?!원)|재고|기초|기말|수량|톤\)|kg|KG|제조 ?원가 ?대비', H + ' ' + pre[-60:]) and not (any(SUP.search(c) for c in h) and AMT.search(H)): return []
+    if re.search(r'생산 ?실적|생산 ?능력|수송 ?실적|매출 ?실적|판매 ?실적|공급 ?실적|여객|화물', pre[-60:] + ' ' + ' '.join(c for q in R[k:k + 6] for c in q[:3])) and not re.search(r'매입|구입|구매|원 ?재 ?료', H + ' ' + pre[-60:]): return []   # 생산실적이나 수송 표
     W = len(h); F = lambda rx, no=None: [i for i, c in enumerate(h) if rx.search(c) and not (no and no.search(c))]
     sup = F(SUP, SUPNO)[:1]; am = [i for i in F(AMT) if i not in sup and not (PCT.search(h[i]) and not AMT.search(re.sub(r'\(.*?\)', '', h[i])))]; pc = [i for i in F(PCT) if i not in am and i not in sup]
     if not am: am = [i for i in F(YR) if i not in pc] if re.search(r'매입|구입|구매', pre[-80:] + H) and unit else []
@@ -91,7 +92,7 @@ def table(R, pre, unit):
 def check(out):
     """금액과 비중이 서로 맞는지. 합계가 표에 있으면 그것으로, 없으면 줄끼리 (금액 ÷ 비중)이 같은지로 봐요"""
     I = [z for z in out if 'tot' not in z]; T = [z['tot'] for z in out if z.get('tot')]
-    near = lambda z, t: abs(z['a'] / t * 100 - z['p']) <= max(.06, z['p'] * .012) if t else False
+    near = lambda z, t: abs(z['a'] / t * 100 - z['p']) <= max(.51 if float(z['p']).is_integer() else .06, z['p'] * .012) if t else False
     imp = [z['a'] / z['p'] * 100 for z in I if z['a'] and z['p'] and z['p'] >= 1]
     cand = T + ([statistics.median(imp)] if len(imp) >= 3 else []) + [sum(z['a'] or 0 for z in I)]
     by = collections.defaultdict(float)
@@ -120,7 +121,7 @@ def read(text):
         while a < j and re.search(r'기준일|단 ?위\s*[:;]|현재\]', L[a]): m = UNIT.search(L[a]); unit = m[1] if m else unit; a += 1
         R = [[c.strip() for c in l.split('|')] for l in L[a:j]]
         if len(R) >= 2:
-            for z in table(R, pre, unit): u = re.search(r'조원|억원|백만 ?원|천 ?원|만원|원|USD|달러|유로|EUR|엔|JPY', unit.replace(' ', '')); z['l'] += a; z['un'] = u[0] if u else ''; out.append(z)
+            for z in table(R, pre, unit): u = re.search(r'조원|억원|백만 ?원|천 ?원|만원|원|(?:천|백만|만|억)?(?:US\$|USD|미?달러|유로|EUR|엔|JPY)', unit.replace(' ', '')); z['l'] += a; z['un'] = u[0] if u else ''; out.append(z)
         i = j; pre = ''; 
     return out, L
 def main(src, deals, dst):
