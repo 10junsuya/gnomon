@@ -78,6 +78,9 @@ for c, v in co.items():
     rows = {Q[v[6] + i]: dict(zip(cols, r)) for i, r in enumerate(v[7]) if r}
     L = guard.clean(rows, {q: {k: None if x is None else x / 1e8 for k, x in r.items()} for q, r in two.get(c, {}).items()}, v[2], 'cut', 1)
     for q, k, o, n, w in L: v[7][Q.index(q) - v[6]][C[k]] = n; bad.append([c, v[0], q, k, o, guard.WHY[w]])
+    if redo.get(c, {}).get('m'):   # 비운 4분기로 되살린 최근 1년도 못 믿는다
+        [redo[c]['m'].pop(k, 0) for q, k, o, n, w in L if q == '2025Q4' and n is None]
+        if not redo[c]['m']: del redo[c]['m']
     m = {}
     for q, k, o, n, w in mend.get(c, []) + L:
         if q in Q: m.setdefault((Q.index(q), w), {})[k] = n is None

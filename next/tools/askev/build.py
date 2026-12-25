@@ -10,6 +10,8 @@ def docs(c):
     for l in read(c).split('\n'):
         m=l.startswith('=== ') and re.match(r'=== (.+?) \| 접수 (\d{8}).*?rcpNo=(\d{14})',l)
         if m: R.append([m[1],m[3],m[2]])
+    y=year(c) if len(R)==1 else None
+    if y: R.append(['사업보고서 (2025.12)',y[1],y[2]])
     return R
 def src(D,e,L=None):
     """증거 하나를 [문서 번호, 줄, 원문]으로. 투자나 계약 공시는 그 공시를 문서로 넣는다"""

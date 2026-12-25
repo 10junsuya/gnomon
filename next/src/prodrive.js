@@ -22,15 +22,16 @@ export function drive(k, a, b, x = {}) {
   const some = L => { const z = L.filter(x => x[1] != null); return z.length > 1 ? z : null; };   // 이 회사에 없는 줄은 빼고, 나머지는 '그 밖'에 든다
   /* 요인 이름과 값 뽑는 법으로 */
   const sh = (h, f, L, o) => { const A = L.map(l => l[2](a)), B = L.map(l => l[2](b)); if (!ok(...A, ...B) || Math.abs(f(A) - a[k]) > 1e-6 * Math.max(1, Math.abs(a[k])) || Math.abs(f(B) - b[k]) > 1e-6 * Math.max(1, Math.abs(b[k]))) return; const s = shapley(f, A, B); put(h, s && L.map((l, i) => [l[0], s[i], l[1]]), o); };
-  const dv = (n, m) => r => (ok(r[n], r[m]) && r[m] ? r[n] / r[m] : null), per = r => (r.days === 365 ? 1 : 4), days = r => r.days || 91, neg = n => (d(n) == null ? null : -d(n)), SG = '비용이 늘면 이익이 줄어서 −로 적어요.';
+  const dv = (n, m) => r => (ok(r[n], r[m]) && r[m] ? r[n] / r[m] : null), per = r => (r.days === 365 ? 1 : 4), days = r => r.days || 91, neg = n => (d(n) == null ? null : -d(n)), upside = () => { const g = out.at(-1); if (g?.h === G.rate && g.r[0][1] * d('rev') < 0) out.pop(); },   // 적자가 끼면 매출이 준 몫이 +로 나와 거꾸로 읽힌다
+    SG = '비용이 늘면 이익이 줄어서 −로 적어요.';
   if (x.seg?.length && !x.u) { const s = x.seg.map(([n, w]) => [w, a[n] == null && b[n] == null ? 0 : d(n), n]); put('사업으로 나누면', s, {rest: '그 밖과 서로 뺀 금액'}); }
   const oth = r => (ok(r.rev, r.cogs, r.sga, r.op) ? (r.rev - r.cogs - r.sga - r.op) / r.rev : null), other = ok(oth(a), oth(b)) && Math.max(Math.abs(oth(a) * a.rev), Math.abs(oth(b) * b.rev)) > 1.5;
   if (k === 'op') {
     if (ok(d('cogs'), d('sga'), d('rev'))) { put(G.cost, [['매출', d('rev'), 'rev'], ['매출원가', neg('cogs'), 'cogs'], ['판매비와관리비', neg('sga'), 'sga']], {rest: '따로 적은 비용(연구개발비 등)', note: SG});
-      if (a.rev > 0 && b.rev > 0) sh(G.rate, ([r, c, s, o]) => r * (1 - c - s - o), [['매출 규모', 'rev', r => r.rev], ['원가율', 'gpm', dv('cogs', 'rev')], ['판관비율', 'sgam', dv('sga', 'rev')], ['그 밖의 비용률', null, oth]], {note: '매출 규모는 이익률이 그대로였다면 매출만으로 바뀌었을 금액이에요.'}); }
+      if (a.rev > 0 && b.rev > 0 && a.op > 0 && b.op > 0) sh(G.rate, ([r, c, s, o]) => r * (1 - c - s - o), [['매출 규모', 'rev', r => r.rev], ['원가율', 'gpm', dv('cogs', 'rev')], ['판관비율', 'sgam', dv('sga', 'rev')], ['그 밖의 비용률', null, oth]], {note: '매출 규모는 이익률이 그대로였다면 매출만으로 바뀌었을 금액이에요.'}); upside(); }
     else put(G.cost, [['매출', d('rev'), 'rev'], ['모든 영업비용', ok(d('rev')) ? T - d('rev') : null]], {note: SG});
   }
-  if (k === 'gp') { put(G.cost, [['매출', d('rev'), 'rev'], ['매출원가', neg('cogs'), 'cogs']], {note: SG}); if (a.rev > 0 && b.rev > 0) sh(G.rate, ([r, m]) => r * m, [['매출 규모', 'rev', r => r.rev], ['매출총이익률', 'gpm', dv('gp', 'rev')]]); }
+  if (k === 'gp') { put(G.cost, [['매출', d('rev'), 'rev'], ['매출원가', neg('cogs'), 'cogs']], {note: SG}); if (a.rev > 0 && b.rev > 0) sh(G.rate, ([r, m]) => r * m, [['매출 규모', 'rev', r => r.rev], ['매출총이익률', 'gpm', dv('gp', 'rev')]]); upside(); }
   if ((k === 'cogs' || k === 'sga') && a.rev > 0 && b.rev > 0) sh('매출과 비율로 나누면', ([r, m]) => r * m, [['매출 규모', 'rev', r => r.rev], [k === 'cogs' ? '원가율' : '판관비율', k === 'cogs' ? 'gpm' : 'sgam', dv(k, 'rev')]], {note: '매출 규모는 비율이 그대로였다면 매출만으로 바뀌었을 금액이에요.'});
   if (k === 'ni') { const bl = x.below, far = bl?.length && ok(d('op')) ? T - d('op') - bl.reduce((s, r) => s + r[1] - r[2], 0) : null; if (far != null && Math.abs(far) <= Math.max(2, Math.abs(a.ni) * .002)) put('영업이익 아래까지 나누면', [['영업이익', d('op'), 'op'], ...bl.map(([w, p, q]) => [w, p - q])], {rest: '반올림'}); else put(G.part, [['영업이익', d('op'), 'op'], ['영업 밖 손익과 세금', ok(d('op')) ? T - d('op') : null]]); }
   if (k === 'gpm' && a.rev > 0 && b.rev > 0) sh(G.part, ([r, c]) => (r - c) / r * 100, [['매출', 'rev', r => r.rev], ['매출원가', 'cogs', r => (ok(r.rev, r.gp) ? r.rev - r.gp : null)]], {u: 'pct'});
@@ -75,7 +76,7 @@ export function season(D, q, k) {
 export function among(L, me) { const a = L.filter(x => isFinite(x[1])).sort((x, y) => y[1] - x[1]), i = a.findIndex(x => x[0] === me); if (a.length < 8 || i < 0) return null; const n = a.length, md = n % 2 ? a[n >> 1][1] : (a[n / 2 - 1][1] + a[n / 2][1]) / 2; return {n, up: a.filter(x => x[1] > 0).length, md, rank: a.filter(x => x[1] > a[i][1]).length + 1, me: a[i][1]}; }
 
 /* 이익과 현금: 최근 네 분기 순이익과 영업현금흐름, 그 차이(발생액)가 어디에 묶였나. 뜻을 매기지 않고 셈만 한다 */
-export function cashOf(D, q) {
-  const Q = [0, 1, 2, 3].map(n => back(q, n)), g = k => sum(x => D[x]?.[k], Q), e = D[q], s = D[back(q, 4)], ni = g('ni'), cfo = g('cfo'); if (!ok(ni, cfo)) return null;
+export function cashOf(D, q, y4) {
+  const Q = [0, 1, 2, 3].map(n => back(q, n)), g = k => sum(x => D[x]?.[k], Q), e = D[q], s = D[back(q, 4)], ni = y4 ? y4(q, 'ni') : g('ni'), cfo = g('cfo'); if (!ok(ni, cfo)) return null;
   const mv = k => (ok(e?.[k], s?.[k]) ? e[k] - s[k] : null), as = ok(e?.assets, s?.assets) ? (e.assets + s.assets) / 2 : null, ar = mv('ar'), inv = mv('inv'), acc = ni - cfo; return {ni, cfo, acc, as, pct: as > 0 ? acc / as * 100 : null, ar, inv, rest: acc - (ar || 0) - (inv || 0)};
 }

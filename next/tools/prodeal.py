@@ -129,10 +129,13 @@ def link(L):
                 return 2 * am + en
             c = [(fits(o), score(o), i, o) for i, o in enumerate(old)]; c = [z[1:] for z in c if z[1] >= 4 and (z[3].get('sub') == d.get('sub') or z[0] == 3 and seen(z[3])) and (z[0] == 3 or z[0] == 2 and seen(z[3]) or z[0] == 1 and seen(z[3]) and nk(z[3].get('name')) == nk(d.get('name')) and same(z[3].get('who'), d.get('who')) and sum(bool(seen(o)) for o in old) == 1)]
             if c:
-                o = max(c, key=lambda z: z[:2])[2]; h = o.get('hist', [[o['date'], o['no'], o.get('amt'), o.get('end', '')]]) + [[d['date'], d['no'], d.get('amt'), d.get('end', '')]]
+                o = max(c, key=lambda z: z[:2])[2]; cont = o.get('cont') or o.get('lost'); gap = o.get('gap') or int(bool(o.get('end')) and 'we' in d and d['we'] not in ('-', o['end']))   # 정정표의 '정정 전' 끝나는 날이 앞판과 다르면 그 사이의 공시를 못 받은 것
+                h = o.get('hist', [[o['date'], o['no'], o.get('amt'), o.get('end', '')]]) + [[d['date'], d['no'], d.get('amt'), d.get('end', '')]]
                 keep = o['date'], o['no'], o.get('first', ''); cut = o.get('cut'); o.clear(); o.update(d); o['hist'] = h; o['date'], o['no'] = keep[0], keep[1]
                 if keep[2]: o['first'] = keep[2]
                 if cut: o['cut'] = cut
+                if gap: o['gap'] = 1
+                if cont: o['cont'] = 1   # 묶음이 정정 공시에서 시작함: 처음 공시를 못 받아 몇 번 바뀌었는지 셀 수 없음
                 [o.pop(k, 0) for k in ('fix', 'wa', 'we', 'wn', 'ww')]; continue
             d['lost'] = 1   # 처음 공시가 받은 자료에 없음(2021년 앞이거나 아직 못 받음)
         out.append(d)

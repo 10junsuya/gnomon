@@ -97,11 +97,24 @@ def main(BK, FL):
         f = f'{FL}/{c}.txt.gz'
         if os.path.exists(f):
             R, no = filing(gzip.open(f, 'rt', errors='replace').read(), x[3] == '연결'); w = {k: v for k, v in R.get('Q3', {}).items() if (len(v) >= 4 if k in IS else len(v) >= 2) and None not in v[:4 if k in IS else 2]}
+            r3 = at('2026Q3')
+            for k in ('cogs', 'sga'):   # 비용을 괄호로 적은 회사: 우리 값과 부호를 맞춰요
+                if k in w and r3 and (r3[C[k]] or 0) > 0 > w[k][0]: w[k] = [-z_ for z_ in w[k]]
             for k, v in R.get('FY', {}).items():
                 if len(v) >= 2 and v[0] is not None and v[1] is not None: z.setdefault('2025', {})[k] = v[:2]
             if w: z['q3'] = {k: v[:4 if k in IS else 2] for k, v in w.items()}; z['no'] = no['Q3']; st['q3'] += 1
         if z: out[c] = z
     json.dump(out, open(H + '/prior-year.json', 'w'), ensure_ascii=False, separators=(',', ':')); print('회사', len(out), dict(st), '칸', {y: collections.Counter(k for z in out.values() for k in z.get(y, {}) if y in z).most_common(6) for y in ('2023', '2024', '2025')})
+def sure4(z, g):
+    """최근 1년 = 올해 아홉 달(새로 적은 누계) + 지난해 4분기. 지난해 1년에서 이번 보고서의 지난해 아홉 달을 뺀 것이 우리 4분기와 같을 때만: 두 기준이 섞이지 않은 것이 확인된 곳. re 의 m"""
+    o = {}
+    for k, v in z.get('q3', {}).items():
+        if k not in IS or len(v) < 4: continue
+        q4, Y = g('2025Q4', k), z.get('2025', {}).get(k); a3, a9, b3, b9 = v[:4]; n5 = [g(f'2025Q{i}', k) for i in (1, 2, 3)]; m3 = g('2026Q3', k)
+        if q4 is None or m3 is None or abs(a3 - m3) > max(1, abs(m3) * .005): continue
+        full5 = Y[0] if Y else None if None in n5 else sum(n5) + q4
+        if full5 is not None and abs(full5 - b9 - q4) <= max(1, abs(q4) * .01): o[k] = round(a9 + q4, 1)
+    return o
 def effects(co, Q, cols, path, was):
     """읽은 값을 화면이 쓸 모양으로. co 를 고친다(깨진 4분기를 비우고, 지난해 말 잔액을 다시 적은 값으로). 돌려주는 것 re[종목코드] =
     a: {해: {칸: 앞 해 값}} 연간 증감이 견줄 값, y: {해: {칸: 1년 값}} 분기를 더한 값과 다른 해의 보고서 값, b: {해: [칸]} 그해 분기를 1년 전과 견줄 수 없는 칸,
@@ -156,9 +169,14 @@ def effects(co, Q, cols, path, was):
             if k not in IS or len(v) < 4: continue
             a3, a9, b3, b9 = v[:4]; h5, h6 = [[g(f'{y}Q{i}', k) for i in (1, 2)] for y in ('2025', '2026')]; m3 = g('2026Q3', k)
             if m3 is not None and not far(a3, m3, .005) and g('2025Q3', k) is not None and not far(b3, g('2025Q3', k), .01): o['t3'].append(k)
-            if m3 is None or far(a3, m3, .005) or None in h5 + h6: continue   # 다른 표를 읽은 것
-            if far(a9 - a3, sum(h6), .01): o['h'].append(k)
-            if far(b9 - b3, sum(h5), .01): o['b'].setdefault('2026', []).append(k)
+            if m3 is None or far(a3, m3, .005): continue   # 다른 표를 읽은 것
+            same = W and W['q'] == '2025Q3'; o3 = g('2025Q3', k); off = o3 is not None and abs(b3 - o3) > max(3, abs(b3) * .012)
+            if same and W['v'][C[k]] is None and (W['say'] or o3 is None or abs(b3 - o3) > 1): W['v'][C[k]] = r1(b3); st['다시 적은 석 달 채움'] += 1   # prior.json 이 못 읽은 칸
+            elif off and not (same and W['v'][C[k]] is not None): o['b'].setdefault('2026', []).append(k)
+            if None not in h5 and abs(sum(h5) - (b9 - b3)) > max(5, abs(b9 - b3) * .012): o['b'].setdefault('2026', []).append(k)
+            if None not in h6 and far(a9 - a3, sum(h6), .01): o['h'].append(k)
+            if None in h5 + h6: continue
+            if far(b9 - b3, sum(h5), .01) and k not in o['b'].get('2026', []): o['b'].setdefault('2026', []).append(k)
             Y = z.get('2025', {}).get(k); S = full('2025', k); n5 = [*h5, g('2025Q3', k)]
             # 최근 1년 = 올해 누적 + 지난해 4분기. 지난해 4분기가 (1년 - 다시 적은 누적) 과 같으면 믿고, 누적을 다시 적었는데 4분기는 그대로라 기준을 알 수 없으면 비운다
             q4 = g('2025Q4', k)
@@ -174,6 +192,8 @@ def effects(co, Q, cols, path, was):
         if '2026' not in o['b']: o['t3'] = []
         elif {'rev', 'op'} <= set(o['t3']) and {'cogs', 'gp'} & set(o['t3']): o['t3'] = [k for k in IS if k != 'ni' or k in o['t3']]
         if o['h']: o['h'] = sorted(set(o['h'] + (['cogs', 'gp', 'sga'] if 'rev' in o['h'] else [])), key=IS.index)
+        m = sure4(z, g); m = {k: v for k, v in m.items() if k in o['h'] and k not in o['l'] or k in o['y'].get('2025', {})}
+        if m: o['m'] = m; st['최근 1년 되살림'] += len(m)
         o = {k: v for k, v in o.items() if v}
         if o: re_[c] = o; [st.__setitem__(k, st[k] + 1) for k in o]
     return re_, st

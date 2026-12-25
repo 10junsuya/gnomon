@@ -70,11 +70,12 @@ def segs(L,add):
                     v=nums[a*st]
                     if v is not None: R.setdefault((typ,name),{}).setdefault(k,(v*u,ln,l.strip()[:240],'3분기' if st==2 else '1~9월'))
         for (typ,name),z in R.items():
-            if 'c' in z and 'p' in z and max(abs(z['c'][0]),abs(z['p'][0]))>1: add('seg_'+typ,name,z['c'][0],z['p'][0],'억',z['c'][1],z['c'][2],per=z['c'][3],was=(z['p'][1],z['p'][2]))
+            if 'c' in z and 'p' in z and z['c'][0]!=0 and max(abs(z['c'][0]),abs(z['p'][0]))>1: add('seg_'+typ,name,z['c'][0],z['p'][0],'억',z['c'][1],z['c'][2],per=z['c'][3],was=(z['p'][1],z['p'][2]))
         if R: return
 def load2(c):
     L=read(c).split('\n'); st=[i for i,l in enumerate(L) if l.startswith('=== ')]
-    return L[st[1]:st[2] if len(st)>2 else len(L)] if len(st)>1 else []
+    if len(st)>1: return L[st[1]:st[2] if len(st)>2 else len(L)]
+    y=year(c); return y[0].split('\n') if y else []
 NOTMK=re.compile(r'운송|물류|화랑|갤러리|파운드리서울|호텔|골프|학원|병원|전시|지붕|임대|선박운항|여객')
 def bag(t):
     """이름을 낱말 묶음으로. '면류 > 원주공장'과 '원주공장(면류)'은 같은 줄이에요"""
@@ -99,9 +100,10 @@ def rates(L):
 UNITW=re.compile(r'[\d,.]*\s*(?:천|백만|억|만|십억|백)?\s*(?:개|대|톤|매|장|본|갑|병|포|정|캡슐|미터|시트|박스|배치|시간|척|원|㎡|㎥|ton|Ton|TON|MT|M/T|kg|KG|EA|ea|SET|Set|set|PCS|pcs|Box|box|BOX|m|km|KM|L|kL|KL|T|C|V|M|MW|MWh|GWh|Kpcs|K)(?: 기준)?')
 def rname(k,O):
     """화면에 쓸 이름. 길면 다른 줄과 갈라 주는 가장 짧은 칸. 못 줄이면 버려요 (잘린 이름은 안 써요)"""
-    t=[re.sub(r'\((?:단위 ?:? ?)?[^()가-힣]{0,8}\)|\((?:천|백만|억)?(?:개|대|톤|매|장|㎡|대수|시간)\)|\(단위[^)]*\)','',clean(re.sub(r'\(?주 ?\d+\)|\*+\)?$','',x))).strip() for x in O[k][0] if x]; t=[x for x in t if x and not UNITW.fullmatch(x)]
+    t=[re.sub(r'\((?:단위 ?:? ?)?[^()가-힣]{0,8}\)|\((?:천|백만|억)?(?:개|대|톤|매|장|㎡|대수|시간)\)|\(단위[^)]*\)','',clean(re.sub(r'\(?주 ?\d+\)|\*+\)?$','',x))).strip() for x in O[k][0] if x]; t=[re.sub(r'[\s(*]+$','',x) for x in t if x and not UNITW.fullmatch(x)]
     if not t and any(O[k][0]): return ''
     if not t: return '공장'
+    t=[re.sub(r'\s+',' ',x) for x in t]
     full=' '.join(dict.fromkeys(t))
     if len(full)<=24: return full
     for x in sorted(t[::-1],key=len):
@@ -187,6 +189,7 @@ def graph(c,LQ='2026Q3'):
     for k,(t,v,ln,raw,ca,_) in R1.items():
         n=rname(k,R1); b=R2.get(k)
         if not n or not 3<v<=150: continue
+        if b and re.findall(r'\d[\d,.]*',raw)==re.findall(r'\d[\d,.]*',b[3]): continue # 지난해 사업보고서의 줄을 그대로 옮겨 적은 표: 새 값이 아니에요
         same=b and 3<b[1]<=150
         if same: # 만들 수 있는 양을 다시 잡았으면 두 가동률은 바탕이 달라 견줄 수 없어요 (아홉 달과 열두 달)
             for a,z in zip(ca,b[4]):
@@ -211,7 +214,7 @@ def graph(c,LQ='2026Q3'):
             for a,r in(('inv','재고자산'),('ar','매출채권'),('pay','이전대가'),('gw','영업권')):
                 if re.search(r,key) and a not in D and sm: D[a]=(sm,ln,l.strip()[:200])
         yr=re.search(r'(20\d\d)[-.년 ]+(\d+)',date)
-        if nm and yr and f'{yr[1]}{int(yr[2]):02d}'>='202510': add('acq',nm[0],D.get('pay',(None,))[0],None,'억',ln0,' / '.join(nm)+' '+date,date=yr and f'{yr[1]}{int(yr[2]):02d}' or '',D=D,all=nm,self=any('100%를 보유' in l or '흡수합병' in l for _,l in blk))
+        if nm and yr and f'{yr[1]}{int(yr[2]):02d}'>='202510': add('acq',nm[0],D.get('pay',(None,))[0],None,'억',ln0,' / '.join(nm)+' '+date,date=yr and f'{yr[1]}{int(yr[2]):02d}' or '',D=D,all=nm,self=any('100%를 보유' in l or '흡수합병' in l for _,l in blk),biz=promake.prochk.bizbuy(nm[0],[l for _,l in blk],0,len(nm)==1))
     for i,t,ls in sec(L,'보고기간 ?후')[:1]:
         for j,l in enumerate(ls):
             for z in l.split('|'):
@@ -282,7 +285,7 @@ def graph(c,LQ='2026Q3'):
                 el=(dy(asof)-dy(s_))/max(dy(e_)-dy(s_),1)
                 E.append(dict(id=f'e{len(E)}',kind='prog',s=x['n'][:60],v=x['v'][2]*u,p=x['v'][0]*u,u='억',src=f'{doc2} {x["ln"]}줄',raw=raw[x['ln']-1].strip(),who=clean(w[1])[:40] if w else '',st=s_,e=e_,el=max(0,min(1,el)),asof=asof,fix=len(re.findall('정정',x['raw']))))
     for x in DEAL.get(c,[]):
-        E.append(dict(id=f'e{len(E)}',kind='d_'+x['kind'],s=clean(x.get('name') or ''),v=(x.get('amt') or 0)/1e8,p=None,u='억',src=f"공시 {x['no']}",no=(x.get('hist') or [[0,x['no']]])[-1][1],sub=x.get('sub') or '',rel=x.get('rel') or '',raw=(x.get('why') or '')[:200],who=clean(x.get('who') or ''),d=x['date'],sign=x.get('sign') or '',e=x.get('end') or '',pct=x.get('pct'),lost=x.get('lost'),hist=x.get('hist') or [],where=x.get('where') or '',cut=x.get('cut')))
+        E.append(dict(id=f'e{len(E)}',kind='d_'+x['kind'],s=clean(x.get('name') or ''),v=(x.get('amt') or 0)/1e8,p=None,u='억',src=f"공시 {x['no']}",no=(x.get('hist') or [[0,x['no']]])[-1][1],sub=x.get('sub') or '',rel=x.get('rel') or '',raw=(x.get('why') or '')[:200],who=clean(x.get('who') or ''),d=x['date'],sign=x.get('sign') or '',e=x.get('end') or '',pct=x.get('pct'),lost=x.get('lost'),hist=x.get('hist') or [],where=x.get('where') or '',cut=x.get('cut'),full=int(not x.get('lost') and not x.get('gap') and not x.get('cont'))))
     for x in DEAL.get(c,[]):
         if x.get('cut') and x['cut'][2]:
             d_,no,am,why=(x['cut']+[''])[:4]; E.append(dict(id=f'e{len(E)}',kind='d_end',s=clean(x.get('name') or ''),v=am/1e8,p=(x.get('amt') or am)/1e8,u='억',src=f'공시 {no}',raw=why or '',who=clean(x.get('who') or ''),d=d_,sign=d_,e=x.get('end') or '',pct=None,lost=None,hist=[],where='',cut=None,no=no))

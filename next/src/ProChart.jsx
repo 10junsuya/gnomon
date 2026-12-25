@@ -7,13 +7,13 @@ const ticks = (lo, hi, n) => { const raw = (hi - lo || Math.abs(hi) || 1) / n, p
 const short = (v, u) => (u ? `${+v.toFixed(u === 'pct2' ? 2 : 1)}${U[u]}` : v.toLocaleString('ko-KR'));
 const ql = q => `${q.slice(0, 4)}년 ${q.slice(5)}분기`;
 
-export default function ProChart({ctl, Q, sets, m, sub, at, onAt, fmt, tableRef, marks = {}, all, setAll, lab, pn, fix, cut}) {
+export default function ProChart({ctl, Q, sets, m, sub, at, onAt, fmt, tableRef, marks = {}, all, setAll, lab, pn, fix, cut, n = 12}) {
   const [hov, setHov] = useState(null), [g, setG] = useState(null), box = useRef(null);
   useLayoutEffect(() => {
     const read = () => { const o = box.current?.getBoundingClientRect(), th = [...(tableRef.current?.querySelectorAll('thead th') || [])].slice(1); if (o && th.length) setG({w: o.width, c: th.map(e => { const r = e.getBoundingClientRect(); return [r.left - o.left, r.width]; })}); };
     read(); const ro = new ResizeObserver(read); ro.observe(box.current); document.fonts?.ready.then(read); return () => ro.disconnect();
-  }, [tableRef, m.k]);
-  const qs = all ? Q : Q.slice(-12), cur = hov && qs.includes(hov) ? hov : qs.includes(at) ? at : qs.at(-1), ci = qs.indexOf(cur), u = m.u, one = sets.length === 1;
+  }, [tableRef, m.k, n]);
+  const qs = all ? Q : Q.slice(-n), cur = hov && qs.includes(hov) ? hov : qs.includes(at) ? at : qs.at(-1), ci = qs.indexOf(cur), u = m.u, one = sets.length === 1;
   const get = (s, q) => s.d[q]?.[m.k] ?? null, vals = sets.flatMap(s => qs.map(q => get(s, q))).filter(v => v != null);
   const y0 = q => `${+q.slice(0, 4) - 1}${q.slice(4)}`, d0 = sets[0].d, pq = Q[Q.indexOf(cur) - 1], v = get(sets[0], cur);
   const gap = (o, w = d0[o]) => { const b = w?.[m.k]; if (v == null || b == null) return '–'; if (u) { const x = v - b, r = Math.abs(x).toFixed(u === 'day' ? 0 : u === 'pct2' ? 2 : 1); return `${+r === 0 ? '' : x > 0 ? '+' : '−'}${r}${U[u] === '%' ? '%p' : U[u]}`; } if (b <= 0) return '–'; const x = (v / b - 1) * 100; return `${x >= 0 ? '+' : '−'}${Math.abs(x).toFixed(1)}%`; };
@@ -23,7 +23,7 @@ export default function ProChart({ctl, Q, sets, m, sub, at, onAt, fmt, tableRef,
       {one && <><span className="cs">{pn || 'QoQ'} <b>{cut && pq === cut ? '–' : gap(pq)}</b></span><span className="cs">YoY <b>{gap(y0(cur), agoOf(d0, cur) || null)}</b></span></>}
       {!fix && !ctl && <span className="crange" role="group" aria-label="기간">{[[false, '3년'], [true, `${Q[0].slice(0, 4)}년부터`]].map(([a, n]) => <button key={n} type="button" aria-pressed={all === a} onClick={() => setAll(a)}>{n}</button>)}</span>}</div>);
   let svg = null;
-  if (g && vals.length) {
+  if (g && vals.length && (all || g.c.length >= qs.length)) {
     const L = g.c[0][0], R = g.w, bw = all ? (R - L) / qs.length : 0, X = i => Math.round(all ? L + bw * (i + 0.5) : g.c[i][0] + g.c[i][1] / 2) + 0.5, cw = all ? bw : g.c[0][1], col = one && !u && !m.bs;
     let lo = Math.min(...vals), hi = Math.max(...vals); if (col || lo < 0) { lo = Math.min(0, lo); hi = Math.max(0, hi); }
     const tk = ticks(lo, hi, 3), a = tk[0], b = tk.at(-1), Y = z => T + (b - z) / (b - a) * MH, bar = Math.min(26, Math.round(cw * 0.42));

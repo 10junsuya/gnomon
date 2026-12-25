@@ -28,7 +28,7 @@ class Doc:
         while j >= 0 and '|' not in s.L[j] and len(t) < 5:
             if s.L[j].strip(): t.insert(0, s.L[j].strip()[-160:])
             j -= 1
-        un = next((m[1] for l in s.L[k - 1 if k > a else a:a - 1 if a else None:-1] + [s.L[x] for x in range(a, min(k + 1, len(s.L)))][::-1] + t[::-1] for m in [re.search(r'단 ?위\s*[:;]?\s*([^)|\]]*)', l)] if m), '')
+        un = next((m[1] for l in s.L[k - 1 if k > a else a:a - 1 if a else None:-1] + [s.L[x] for x in range(a, min(k + 1, len(s.L)))][::-1] + t[::-1] for m in [re.search(r'단 ?위\s*[:;]?\s*((?:[^()|\]]|\([^()|]*\))*)', l)] if m), '')
         return dict(a=k, b=b, head=[cells(l) for l in s.L[k:h]], title=t, unit=un)
     def col(s, c, i, right):
         """줄 끝에서 센 칸이 어느 머리 칸 아래인가"""
@@ -37,8 +37,9 @@ class Doc:
             if len(h) == W == len(cells(s.L[i])) and -right <= len(h): out.append(h[right])
             elif len(h) < W and h: out.append('…' + ' '.join(h))
         return ' '.join(out)
-def above(D, c, i, words):
-    T = sq(' '.join(D.L[c['a']:i + 1]) + ' '.join(c['title'])); return [w for w in words if sq(w) and sq(w) not in T]
+def above(D, c, i, words, far=0):
+    T = sq(' '.join(D.L[c['a']:i + 1]) + ' '.join(c['title']) + ' '.join(l for l in D.L[max(0, c['a'] - far):c['a']] if '|' not in l and len(l) < 60))   # far: 회사나 부문 제목은 표보다 한참 위에 있기도 해요
+    return [w for w in words if sq(w) and sq(w) not in T]
 def newest(h, c):
     """머리에 해가 여럿이면 가장 새 해의 칸인가"""
     ys = [int(m[1] or m[2]) for q in c['head'] for x in q for m in [YR.search(x)] if m]; m = YR.search(h)
@@ -77,19 +78,91 @@ def heading(D, i, w):
         if K: return K.pop() if len(K) == 1 else ''
         while j >= 0 and '|' in D.L[j]: j -= 1
     return ''
+def period(x):
+    """머리 칸의 때: (숫자, 숫자로 적었나). '당기'는 0, '전기'는 -1, '전전기'는 -2"""
+    x = re.sub(r'\s', '', x); m = re.search(r'(20\d\d)', x) or re.search(r'(\d+)\(?(?:당|전|전전)?\)?기', x)
+    if m: return int(m[1]), True
+    m = re.search(r'(전전|전|당)(?:기|기말|년도|해)', x); return ({'당': 0, '전': -1, '전전': -2}[m[1]], False) if m else None
+def order(D, c, i, k):
+    """줄 i 의 k 째 칸이 머리글로 보아 몇 해 전 것인가 (가장 새 때가 0). 못 가리면 None. promake 와 따로, 오른쪽 끝에서부터 세요"""
+    n = len(cells(D.L[i])); H = [h for h in c['head'] if sum(period(x) is not None for x in h) > 1]
+    if not H: return None
+    h = H[0]; P = [q for q, x in enumerate(h) if period(x) is not None]
+    if P != list(range(P[0], P[-1] + 1)): return None
+    T = [period(h[q]) for q in P]; N = [t for t, w in T if w]; top = max(N) + (any(t == 0 and not w for t, w in T)) if N else 0; Y = [t if w else top + t for t, w in T] if N else [t for t, _ in T]
+    if len(set(Y)) != len(Y): return None
+    m = 1; g = c['head'].index(h); sub_ = c['head'][g + 1] if g + 1 < len(c['head']) else None; W = max(len(cells(l)) for l in D.L[c['a'] + g:c['b'] + 1])
+    if len(h) != W or n != W and n < len(P):
+        if not sub_ or len(sub_) % len(P) or W != P[0] + len(sub_) + len(h) - 1 - P[-1]: return None
+        m = len(sub_) // len(P)
+    tail = len(h) - 1 - P[-1]; tail -= tail > 0 and n == len(h) - 1 and bool(re.search(r'비 ?고', h[-1])); R = cells(D.L[i]); e = len(R) - tail; b = e
+    while b > 0 and (num(R[b - 1]) is not None or R[b - 1] in ('-', '', '–')) and not (R[b - 1] == '-' and e - b == m * len(P)): b -= 1
+    if m > 1 and e - b == len(P): m = 1   # 수량과 금액이 한 칸으로 합쳐진 가동률 줄
+    j = n - 1 - k - tail
+    return max(Y) - Y[len(P) - 1 - j // m] if 0 <= j < m * len(P) else None
+CORP = re.compile(r'(?:\bCo\.?,? ?Ltd|\bLtd|\bInc|S\.A|C\.V|LLC|GmbH|S\.p\.A|Corp)\.?\)?$|㈜|\(주\)|유한공사$', re.I)
+TOT = re.compile(r'^[\[<(]?(?:총|합|총합|소|누)?계[\])>]?$|^(?:합계|총계|소계|총합계|전체합계)(?:\(.*\))?$|^평균$|^평균가동[률율]$')
+def total(D, r, y):
+    """'모두'라고 적은 줄이 정말 전체의 합인가"""
+    if r['t'] != '모두': return ''
+    for m in ('cap', 'out', 'rate'):
+        v = r[m].get(str(y))
+        if not v: continue
+        why = []
+        for i in [i for q in r['q'] for i in D.find(q)[:4]]:
+            R = cells(D.L[i])
+            if not any(num(x) is not None and abs(num(x) - v) <= max(.006, v * 1e-6) for x in R): continue
+            c = D.ctx(i); A = [re.sub(r'\s', '', x) for x in R if num(x) is None and re.search('[가-힣A-Za-z]', x)]; t = [x for x in A if TOT.search(x)]; B = [cells(l) for l in D.L[max(c['a'], i - 60):c['b'] + 1]]; after = [cells(l) for l in D.L[i + 1:c['b'] + 1]]
+            if t: why.append('' if not any(any(TOT.search(re.sub(r'\s', '', x)) for x in z[:3]) and sum(num(x) is not None for x in z) > 1 for z in after) else '일부의 소계를 모두로')
+            elif any(re.search(r'\S계$', x) and not TOT.search(x) for x in A[:2]): why.append('한 갈래의 계를 모두로')
+            else:   # 합계라는 말이 없는 줄: 같은 갈래(능력, 실적, 가동률)의 줄이 표에 또 있으면 모두가 아님
+                w = {'cap': '능력|CAPA|가능수량|규모', 'out': '실적|생산량|생산대수|생산수량|실생산', 'rate': '가동[률율]|조업[률율]|이용[률율]'}[m]; K = [z for z in B if any(re.search(w, re.sub(r'\s', '', x)) for x in z[:4] if num(x) is None) and any(num(x) is not None for x in z)]
+                why.append('' if len(K) <= 1 else '여러 줄 가운데 하나를 모두로')
+        if why and all(why): return why[0]
+    return ''
+def incell(D, r):
+    """칸 안이나 표 위에 물건마다 따로 적은 단위와 화면의 단위가 같은가"""
+    u = re.sub(r'\s', '', r['u'] or '').lower()
+    if not u: return ''
+    for m in ('cap', 'out'):
+        for v in list(r[m].values())[:1]:
+            for q in r['q']:
+                for x in cells(q):
+                    if v and num(x) is not None and abs(num(x) - v) <= max(.006, v * 1e-6):
+                        w = re.sub(r'^\(?[\d,.\s]+', '', x); w = re.sub(r'\(.*', '', w).strip().lower().replace(' ', '')
+                        if re.fullmatch(r'천?톤|천?대|(?:천|백만|만)?개|(?:백만|억|천)?원|척|kg|ea|kl|㎘|mt', w) and w not in u and u not in w: return f'칸 안의 단위 {w} 와 다름'
+            for q in r['q'][:1]:
+                for i in D.find(q)[:1]:
+                    c = D.ctx(i)
+                    if re.search(r'\S+ ?외 ?단위 ?[:;]', c['unit'] + ' '.join(c['title'][-1:])): return '물건마다 단위가 다른 표'
+    return ''
+def twin(D, r, y):
+    """글자 하나만 다른 이웃 물건(HiCardi, HiCardi+)의 값을 가져왔나. 이름이 똑같은 줄이 둘인데 값이 다른가"""
+    w = r['t'].split(' > ')[-1]; f = lambda z: re.sub(r'\s', '', z); b = lambda z: re.sub(r'\W', '', z)
+    if r['t'] == '모두' or '+' not in ' '.join(D.L) or not b(w): return ''
+    for q in r['q']:
+        for i in D.find(q)[:2]:
+            c = D.ctx(i); near = [x for l in reversed(D.L[c['a']:i + 1]) for x in cells(l)[:3] if num(x) is None and b(x) == b(w) and ('+' in x or '+' in w)]
+            if near and f(near[0]) != f(w): return '이름이 비슷한 다른 물건의 값'
+    return ''
 def make(D, r, y):
+    T_ = r['t'].split(' > ')
+    if any(CORP.search(p) and CORP.search(q) for p, q in zip(T_, T_[1:])): return '회사 이름 아래 다른 회사'
+    if re.search(r'목표시간|가동시간|작업시간|Hr/', r['t'] if 't' in r else ''): return '시간을 수량으로 읽음'
+    w = total(D, r, y) or incell(D, r) or twin(D, r, y)
+    if w: return w
     if any(re.search(r'(?:설비|장비|기계) ?(?:대 ?)?수$|(?:가동|작업|조업) ?(?:시간|일수?)$|작업 ?기간', re.sub(r'\s', '', p)) for p in r['t'].split(' > ')): return '설비 대수나 시간을 만드는 양으로'
     a = list(r['cap'].values())
     if len(a) == 1 and a[0] and any(num(c) and abs(num(c) / a[0] / 12 - 1) < .001 for c in cells(r['q'][0])): return '한 달치를 한 해 능력으로'
     for m, w in (('cap', r['cap'].get(str(y))), ('out', r['out'].get(str(y)))):
         H = [heading(D, i, w) for q in r['q'] for i in D.find(q)[:4]]
         if w and not (r['cap'].get(str(y)) and r['out'].get(str(y))) and H and all(h and h != m for h in H if h != '') and any(h for h in H): return '생산능력과 생산실적이 바뀜'
-    out = []
+    out = []; late = 0
     V = [('cap', r['cap'].get(str(y))), ('out', r['out'].get(str(y))), ('rate', r['rate'].get(str(y)))]; Q = [(i, D.ctx(i)) for q in r['q'] for i in D.find(q)[:4]]
     if not Q: return '원문 줄 없음'
     for m, v in V:
         if not v: continue
-        ok = None; got = False
+        ok = None; got = False; late = 0
         for i, c in Q:
             R = cells(D.L[i])
             for k, x in enumerate(R):
@@ -97,15 +170,29 @@ def make(D, r, y):
                 got = True; hd = D.col(c, i, k - len(R)); near = ' '.join(l[-90:] for l in D.L[max(0, c['a'] - 14):c['a']] if '|' not in l) + ' ' + hd + ' ' + ' '.join(q for q in R if num(q) is None) + ' ' + ' '.join(cells(D.L[i - 1])[:3] if i else [])
                 word = {'cap': r'능력|가능|CAPA|Capa|규모|목표|최대', 'out': r'실적|생산|수량|금액', 'rate': r'가동|조업|이용'}[m]
                 if m == 'rate' and '%' in x or re.search(word, near + ' '.join(x for h in c['head'] for x in h)):
-                    if newest(hd, c): ok = True
+                    o = order(D, c, i, k)
+                    late += bool(o)
+                    if o is None and newest(hd, c) or o == 0: ok = True
         if not got: return f'{m} 값이 줄에 없음'
-        if not ok: out.append(f'{m} 지난해 칸이거나 다른 뜻')
-    i, c = Q[0]; miss = [w for w in re.split(r' > |, ', r['t']) if w != '모두' and all(above(D, cc, ii, [w]) for ii, cc in Q)]
+        if not ok: out.append(f'{m} 지난해 칸' if late else f'{m} 제목에 그 말이 없음')
+    i, c = Q[0]; miss = [w for w in re.split(r' > |, ', r['t']) if w != '모두' and all(above(D, cc, ii, [w], 80) for ii, cc in Q)]
     if miss: out.append(f'이름이 표에 없음 {miss[:2]}')
     u = r['u'] or ''
     if u and not any(sq(u) in sq(c['unit'] + ' '.join(D.L[max(0, c['a'] - 1):c['b'] + 1]) + ' '.join(c['title'])) for _, c in Q): out.append('단위가 표에 없음')
     if u and any(len({x for x in re.split(r'[,/]', re.sub(r'\s', '', c['unit'])) if re.search(r'원$|RMB|USD|위안|엔$', x)}) > 1 for _, c in Q) and re.search(r'RMB|USD|위안|엔$', u) and not re.search('중국|상해|미국|일본|베트남|해외', r['t']): out.append('돈 단위가 둘인데 외화로')
     return out[0] if out else ''
+def hide(src, fact):
+    """생산: 시험에 걸린 줄은 화면 자료에서 빼요. 걸린 비율이 3%를 넘으면 읽는 프로그램이 망가진 것이라 멈춰요"""
+    n = k = 0; why = collections.Counter()
+    for f in sorted(os.listdir(fact)):
+        s = open(f'{fact}/{f}', encoding='utf-8').read(); a, b = s.split(']=', 1); o = json.loads(b.rstrip().rstrip(';')); p = f'{src}/{f[:6]}.json.gz'
+        if not o.get('make') or not os.path.exists(p): continue
+        x = json.load(gzip.open(p, 'rt', encoding='utf-8')); y = max(q for q, r in x['reports'].items() if r.get('biz')); D = Doc('\n'.join(s for t, s in x['reports'][y]['biz'].items() if t.startswith('3.')), False); keep = []
+        for r in o['make']:
+            w = make(D, r, o['y']); n += 1; k += bool(w); why[re.sub(r' \[.*', '', w)] += bool(w)
+            if not w: keep.append(r)
+        if len(keep) < len(o['make']): o['make'] = keep; open(f'{fact}/{f}', 'w', encoding='utf-8').write(a + ']=' + json.dumps(o, ensure_ascii=False, separators=(',', ':')))
+    print(f'생산 {n}줄 가운데 {k}줄을 감췄어요 ({k / max(1, n) * 100:.1f}%)', dict(why.most_common())); return k / max(1, n) * 100
 def cust(n, r, raw):
     if r[1] is None: return None
     q = r[2]; p = f'{r[1]:g}'
@@ -174,6 +261,36 @@ def deal(q, docs):
         if nx is None: break
         v = nx
     return '정정 전에서 정정 후로 이어지지 않음'
+NUMW = ['', '한', '두', '세', '네', '다섯', '여섯']; DAY = re.compile(r'(20\d\d)\D{1,3}(\d{1,2})\D{1,3}(\d{1,2})'); day = lambda s: (lambda m: f'{m[1]}{int(m[2]):02d}{int(m[3]):02d}' if m else '')(DAY.search(s or ''))
+def late(q, docs, nos):
+    """'끝나는 때가 N 번 바뀌어': 처음 공시부터 정정 공시를 하나하나 세어 봐요. 정정표의 '정정 전 | 정정 후' 끝나는 날이 다른 것이 N 번이고, 처음 공시가 받은 자료에 있어야 해요"""
+    m = re.search(r'끝나는 때가 (?:(\S+) 번 바뀌어 )?(\d{4})년 (\d+)월에서 (\d{4})년 (\d+)월', q['q'])
+    if not m or not m[1]: return None
+    n = NUMW.index(m[1]) if m[1] in NUMW else int(m[1]); last = max((x for x in nos if x in docs), default=None)
+    if not last: return '공시를 찾지 못함'
+    def read_(d):   # → (시작일들, 끝나는 날, 정정표에 끝나는 날이 있으면 정정 전 것(없음은 '-'), 정정 공시인가, 이름과 상대)
+        L = [l.split(' | ') for l in d[2].split('\n')]; end = ''; start = set(); was = None; who = set()
+        for c in L:
+            if len(c[0]) > 60: continue   # 풀어 쓴 글
+            t = ' '.join(c[:-1]); al = ' '.join(c)
+            if '계약기간' in c[0] and '종료일' in t and '시작일' not in t and '유보' not in t and len(c) <= 4: end = day(c[-1])
+            if '시작일' in al and '종료일' not in al: start |= {day(x) for x in c} - {''}
+            if '종료일' in al and len(c) >= 3 and '유보' not in al and was is None and '사유' not in c[0] and not ('계약기간' in c[0] and sq(c[1]) == '종료일'):
+                a, b = ([day(x.split('종료일')[-1]) for x in c[-2:]] if '종료일' in c[-1] else [day(c[-2]), day(c[-1])])
+                if a != b: was = a or '-'
+            if len(c) >= 2 and re.match(r'1\. ?판매|3\. ?계약상대|- ?체결계약명', c[0]): who.add(sq(c[-1]))
+        return start, end, was, '정정' in d[1][:8], who - {'', '-'}
+    R = {k: read_(d) for k, d in docs.items() if '공급계약' in sq(d[1]) and '거래정지' not in d[1]}; seen = set()
+    todo, been = [(last, 0, '')] if last in R else [], set()
+    while todo:   # 정정 공시에서 그 앞판으로. 길이 여럿이면(같은 날 맺은 다른 계약) 모두 가 봐요. (공시, 바뀐 횟수, 바로 뒤 판의 끝나는 날)
+        k = todo.pop(); cur, ch, nx = k
+        if k in been: continue
+        been.add(k); s_, e_, w_, fix, who = R[cur]; ch += bool(e_ and nx and e_ != nx); nx = e_ or nx
+        if not fix: seen.add(ch); continue
+        need = None if w_ in (None, '-') else w_   # 정정표에 앞의 날이 없으면 같은 날 같은 상대와 맺은 것만
+        todo += [(x, ch, nx) for x, r in R.items() if x < cur and r[0] & s_ and (need is None or r[1] == need) and r[4] & who]
+    if not seen: return '처음 공시를 못 받았는데 횟수를 말함'
+    return '' if n in seen else f'바뀐 횟수가 다름 셈 {sorted(seen)}'
 def main(src, fact, ask, fil, ev=None, read=0, seed=1):
     J = lambda p: json.loads(open(p, encoding='utf-8').read().split(']=', 1)[1].rstrip().rstrip(';')); n = collections.Counter(); B = collections.defaultdict(list); S = collections.defaultdict(list)
     def put(k, w, c, what, q, near=''):
@@ -202,8 +319,10 @@ def main(src, fact, ask, fil, ev=None, read=0, seed=1):
             if e[0] == 'rate': put('새 분기 가동률', rate(L, e, e[1], e[2]), c, f'{e[1]} 올해 {e[2]} 지난해 {e[3]}', L[e[7] - 1], '\n'.join('   ' + l[:170] for l in L[max(0, e[7] - 7):e[7]]))
             if e[0] in ('seg_rev', 'seg_op'): put('부문', seg(L, e), c, f'{e[0]} {e[1]} {e[2]} 앞 {e[3]} {e[5]}', L[e[7] - 1], '\n'.join('   ' + l[:210] for l in L[max(0, e[7] - 8):e[7]]))
         d = f'{ev}/{c}.json.gz' if ev else ''; A = [q for q in o['q'] if q['id'].startswith('v:amt')]
-        if A and d and os.path.exists(d):
+        A2 = [q for q in o['q'] if q['id'].startswith('v:late')]
+        if (A or A2) and d and os.path.exists(d):
             X = json.load(gzip.open(d))
+            for q in A2: put('계약 때', late(q, X, [o['d'][z[0]][1] for z in q['src']]), c, q['q'][:150], str(q['src'][0][2]))
             for q in A: put('계약 금액', deal(q, X), c, q['q'][:150], str(q['src'][0][2]))
     print(f"{'종류':<12} 본 것  걸린 것   비율"); worst = 0
     for k in n: r = len(B[k]) / n[k] * 100; worst = max(worst, r if n[k] >= 20 else 0); print(f'{k:<12} {n[k]:>6} {len(B[k]):>6} {r:6.2f}%', dict(collections.Counter(re.sub(r' \[.*| [가-힣A-Z].{0,60}$', '', b[1]) if '이름이 표' in b[1] else b[1] for b in B[k]).most_common(5)))
@@ -217,5 +336,6 @@ def main(src, fact, ask, fil, ev=None, read=0, seed=1):
     return worst
 if __name__ == '__main__':
     a = sys.argv[1:]; rd, sd = 0, 1
+    if '--hide' in a: sys.exit(hide(*a[:2]) > 3)
     if '--read' in a: i = a.index('--read'); rd = int(a[i + 1]); sd = int(a[i + 2]) if len(a) > i + 2 else 1; a = a[:i]
     w = main(*a, read=rd, seed=sd); print('통과' if w <= 3 else '막음: 3%를 넘는 종류가 있어요'); sys.exit(w > 3)

@@ -1,16 +1,16 @@
 """회사 상황 장부를 만들어 public/jb/ 에 넣어요.
 python3 tools/projb/make.py            모든 회사 (3분기 장부 + 앞선 사업보고서에서 회사가 한 말)
 python3 tools/projb/make.py 010130     몇 곳만 (index.js 는 있던 것에 고쳐 넣어요)
-원문은 git 가지 data-filings-kr, 공시는 data-events-doc-kr, 1년 전 숫자는 public/prokr.js 에서 읽어요. 바깥으로 나가는 요청은 없어요.
+원문은 FILINGS 폴더(<종목코드>.txt.gz), 공시는 data-events-doc-kr, 1년 전 숫자는 public/prokr.js 에서 읽어요. 바깥으로 나가는 요청은 없어요.
 쓰기 전에 모든 금액을 원문 줄과 다시 맞추고, 하나라도 안 맞는 줄은 빼요. 회사 수가 앞보다 5% 넘게 줄면 아무것도 바꾸지 않아요.
 분기가 바뀌면 ledger.py 의 period() 를 고쳐요."""
-import sys, os, json, subprocess, gzip, time, tempfile, shutil, collections
+import sys, os, json, subprocess, gzip, time, tempfile, shutil, collections, re, multiprocessing
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); import ledger, ev; from ledger import B; from check import run
-OUT = os.path.join(H, '../../public/jb'); git = lambda *a: subprocess.run(['git', '-C', ev.G, *a], capture_output=True).stdout
+OUT = os.environ.get('JBOUT') or os.path.join(H, '../../public/jb'); FIL = os.environ.get('FILINGS', '/tmp/filings-kr'); git = lambda *a: subprocess.run(['git', '-C', ev.G, *a], capture_output=True).stdout
 BOX = ('move', 'where', 'tie', 'why', 'near')
-def codes(): return sorted(x.split('/')[-1][:6] for x in git('ls-tree', '-r', '--name-only', 'origin/data-filings-kr').decode().split() if x.endswith('.gz'))
+def codes(): return sorted(f[:6] for f in os.listdir(FIL) if f.endswith('.txt.gz'))
 def filing(c, p, k=0):
-    s = gzip.decompress(git('show', f'origin/data-filings-kr:filings-kr/{c}.txt.gz')).decode(); i = s.find('\n=== ', 10)
+    s = gzip.open(f'{FIL}/{c}.txt.gz', 'rt', encoding='utf-8', errors='replace').read(); i = s.find('\n=== ', 10)
     if k and i < 0: raise ValueError('사업보고서 원문이 없어요')
     open(p, 'w').write(s[i + 1:] if k else s[:i] if i > 0 else s)
 def one(c, p, year=None):
@@ -27,7 +27,7 @@ def flags(J):
     if any('고쳐' in m['t'] for m in J['move']): f['redo'] = 1
     for x in J['tie']:
         if x['k'] == 'clash': f['opni' if x['of'] == 'ni' else x['of']] = 1
-    if any('산 ' in x['t'] and ('글로' in x['grade'] or '넘겨받은' in x['t']) for x in J['why']): f['acq'] = 1
+    if any(re.search(r'월에 산 |넘겨받은', x['t']) and ('글로' in x['grade'] or re.search(r'넘겨받은 (?:재고|매출채권)', x['t'])) for x in J['why']): f['acq'] = 1
     w = sorted({x['of'] for x in J['why'] if x['kind'] == 'cause'})
     if w: f['why'] = w
     for k, n in (('halt', 'halt'), ('cancel', 'cut')):
@@ -39,18 +39,25 @@ def past(J, A):
     """앞선 사업보고서에서 회사가 적은 까닭. 금액이 그 해 숫자와 맞은 말만"""
     no = A['doc']['R']['no']; X = [{'q': A['q'][:4], 'of': x['of'], 't': x['t'], 'pro': x['pro'][:2], 'src': [{**z, 'doc': no} for z in x['src'][:2]]} for x in A['why'] if x['grade'] == '회사 말' and x.get('fit') == 1][:3]
     if X: J['past'] = X; J['doc'][no] = A['doc']['R']
+def work(a):
+    """한 회사. → (코드, 글, 찾기 표지, 금액 수, 뺀 줄, 사업보고서 없이, 못 만든 까닭)"""
+    c, tmp = a; p = f'{tmp}/{c}.txt'; no = 0
+    try:
+        if c not in ledger.P['co']: return c, '', {}, 0, 0, 0, '재무 자료 없음'
+        J, n, b = one(c, p)
+        if not J: return c, '', {}, 0, 0, 0, '손익계산서 등식이 안 풀림'
+        try: A, *_ = one(c, p, int(ledger.LQ[:4]) - 1); A and past(J, A)
+        except Exception: no = 1
+        return c, json.dumps(J, ensure_ascii=False, separators=(',', ':')), flags(J), n, b, no, ''
+    except Exception as e: return c, '', {}, 0, 0, 0, type(e).__name__ + ' ' + str(e)[:60]
+    finally:
+        if os.path.exists(p): os.remove(p)
 def main(sel):
-    C = sel or codes(); tmp = tempfile.mkdtemp(dir='/dev/shm' if os.path.isdir('/dev/shm') else None); p = tmp + '/f.txt'; W = {}; IDX = {}; st = collections.Counter(); skip = []; t0 = time.time()
-    for c in C:
-        try:
-            if c not in ledger.P['co']: skip.append((c, '재무 자료 없음')); continue
-            J, n, b = one(c, p)
-            if not J: skip.append((c, '손익계산서 등식이 안 풀림')); continue
-            st['금액'] += n; st['뺀 줄'] += b
-            try: A, *_ = one(c, p, int(ledger.LQ[:4]) - 1 if ledger.LQ[5] != '4' else int(ledger.LQ[:4]) - 1); A and past(J, A)
-            except Exception as e: st['사업보고서 없이'] += 1
-            W[c] = json.dumps(J, ensure_ascii=False, separators=(',', ':')); IDX[c] = flags(J)
-        except Exception as e: skip.append((c, type(e).__name__ + ' ' + str(e)[:60]))
+    C = sel or codes(); tmp = tempfile.mkdtemp(dir='/dev/shm' if os.path.isdir('/dev/shm') else None); W = {}; IDX = {}; st = collections.Counter(); skip = []; t0 = time.time()
+    with multiprocessing.Pool(min(2, len(C))) as pool:
+        for c, s, f, n, b, no, why in pool.imap(work, [(c, tmp) for c in C], 8):
+            if why: skip.append((c, why)); continue
+            st['금액'] += n; st['뺀 줄'] += b; st['사업보고서 없이'] += no; W[c] = s; IDX[c] = f
     shutil.rmtree(tmp); os.makedirs(OUT, exist_ok=True); old = [f[:-3] for f in os.listdir(OUT) if f[0].isdigit()]
     if not sel and len(W) < .95 * len(old): sys.exit(f'멈춤: 앞에는 {len(old)}곳인데 이번에는 {len(W)}곳이에요. 바꾸지 않았어요. {skip[:8]}')
     ip = OUT + '/index.js'
@@ -59,6 +66,6 @@ def main(sel):
     if not sel:
         for c in set(old) - set(W): os.remove(f'{OUT}/{c}.js')
     open(ip, 'w').write('window.PROJBI=' + json.dumps(IDX, ensure_ascii=False, separators=(',', ':')))
-    open(H + '/../../src/jbidx.js', 'w').write('// tools/projb/make.py 가 만든다. 상황 장부가 있는 회사\nexport const JBED = new Set((\'' + ' '.join(sorted(IDX)) + '\').split(\' \'));\n')
-    print(f"{len(W)}곳, 한 곳 {sum(len(s.encode()) for s in W.values()) / max(1, len(W)) / 1024:.1f}KB, {time.time() - t0:.0f}초", dict(st)); print('못 만든 곳', skip)
+    if not os.environ.get('JBOUT'): open(H + '/../../src/jbidx.js', 'w').write('// tools/projb/make.py 가 만든다. 상황 장부가 있는 회사\nexport const JBED = new Set((\'' + ' '.join(sorted(IDX)) + '\').split(\' \'));\n')
+    print(f"{len(W)}곳, 한 곳 {sum(len(s.encode()) for s in W.values()) / max(1, len(W)) / 1024:.1f}KB, {time.time() - t0:.0f}초", dict(st)); print('못 만든 곳', len(skip), dict(collections.Counter(w for _, w in skip).most_common(6)), skip[:20])
 if __name__ == '__main__': main(sys.argv[1:])

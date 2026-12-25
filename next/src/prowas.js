@@ -23,7 +23,8 @@ export function prevOf(P, c, D, q, p) { const r = D?.[p], h = q === H && p === '
 export function year4(P, c, q, k, sum) {
   if (!IS.includes(k)) return sum; const w = wasOf(P, c), r = reOf(P, c), Y = yr(q), p = `${+Y - 1}`;
   if (q.endsWith('Q4')) return r?.y?.[Y]?.[k] ?? (w?.y && q === `${yr(w.q)}Q4` ? w.y[P.cols.indexOf(k)] ?? null : sum);
-  if (q === H && (r?.h?.includes(k) || r?.l?.includes(k))) return null;
+  if (q === H && r?.m?.[k] != null) return r.m[k];   // 두 기준이 섞이지 않은 것을 확인한 곳 (prioryear.py 의 sure4)
+  if (q === H && (r?.h?.includes(k) || r?.l?.includes(k))) return null; if (q > H && Y === yr(H) && r?.h?.includes(k)) return null;
   if (w?.y && +Y === +yr(w.q) + 1 && (q.endsWith('Q1') || q.endsWith('Q2'))) return null;
   if (r?.y?.[p]?.[k] != null && !(q.endsWith('Q3') && (w?.y || r.q4?.includes(k)))) return null;
   return sum;
@@ -45,10 +46,24 @@ const NM = {rev: '매출', cogs: '매출원가', gp: '매출총이익', sga: '�
 export function reSay(P, c, q, ks, per, D) {
   const r = reOf(P, c), Y = yr(q), out = []; if (!r) return out; const a = r.a?.[Y], k = ks.find(x => a?.[x] != null), old = k && D ? [1, 2, 3, 4].map(i => D[`${+Y - 1}Q${i}`]?.[k]) : [], sum = old.length && old.every(v => v != null) ? old.reduce((s, v) => s + v, 0) : null;
   if (per !== 'q' && q.endsWith('Q4')) { if (k && (sum == null || Math.abs(sum - a[k]) > Math.max(1, Math.abs(sum) * .003))) out.push(`${Y}년 사업보고서에 적힌 ${+Y - 1}년 ${NM[k]} ${eok(a[k])}과 견줬어요.${sum == null ? '' : ` 처음 낸 숫자는 ${eok(sum)}이었어요.`}`); const z = ks.find(x => r.y?.[Y]?.[x] != null); if (z) out.push(`${Y}년 ${NM[z]}은 사업보고서의 1년 숫자예요. 앞 분기들이 처음 낸 기준 그대로라 네 분기를 더한 값과 달라요.`.replace('판관비은', '판관비는').replace('매출원가은', '매출원가는')); }
-  else if (per !== 'q' && q === H && ks.some(x => r.h?.includes(x))) out.push('회사가 올해 상반기 숫자를 다시 적어 네 분기를 더하면 두 기준이 섞여요. 그래서 비웠어요.');
+  else if (per !== 'q' && q === H && ks.some(x => r.h?.includes(x) && r.m?.[x] == null)) out.push('회사가 올해 상반기 숫자를 다시 적어 네 분기를 더하면 두 기준이 섞여요. 그래서 비웠어요.');
   else if (per !== 'q' && q === H && ks.some(x => r.l?.includes(x))) out.push('회사가 지난해 아홉 달 숫자를 다시 적었는데 4분기까지 고쳤는지 알 수 없어요. 그래서 최근 1년 합을 비웠어요.');
   else if (ks.some(x => r.b?.[Y]?.includes(x) && !(per === 'q' && q === H && r.t3?.includes(x)))) out.push(per === 'q' ? '회사가 앞 해 숫자를 다시 적었는데 이 분기에 견줄 석 달 값은 보고서에 없어요. 그래서 1년 전과 견주지 않아요.' : '회사가 앞 해 숫자를 다시 적어 한 해 안에 두 기준이 섞여요. 그래서 앞 한 해와 견주지 않아요.');
   if (per === 'q' && q === H && ks.some(x => r.h?.includes(x))) out.push('회사가 올해 상반기 숫자도 다시 적었어요. 2분기 석 달 값을 몰라 전 분기와는 견주지 않아요.');
   const e = ks.find(x => r.e?.[q]?.[x] != null); if (e) out.push(`회사가 다음 보고서에 다시 적은 값이에요. 처음 낸 숫자는 ${eok(r.e[q][e])}이었어요.`);
   return out;
 }
+/* 자본이 마이너스이거나 0에 아주 가까우면(자산의 1%가 안 되면) 자본으로 나눈 비율은 뜻이 없다. 부채비율, ROE 를 셈하는 곳은 모두 여기를 거친다. '−' 마이너스, '0' 0에 가까움, '' 괜찮음. 시험: tools/test_eq.mjs */
+export const thin = r => (!r || r.eq == null ? '' : r.eq <= 0 ? '−' : r.assets > 0 && r.eq < r.assets * .01 ? '0' : '');
+export const perEq = (r, v, m = 100) => (v == null || r?.eq == null || thin(r) ? null : v / r.eq * m);
+export const EQK = ['debt', 'roe'];
+export const eqSay = (r, more) => { const z = thin(r); return !z ? '' : `${z === '−' ? '자본이 마이너스라 셈하지 않아요' : '자본이 0에 아주 가까워 셈하지 않아요'}${more ? ` (자본총계 ${eok(r.eq)})` : ''}`; };
+/* 네 분기 합은 어디서 말하든 이것 하나로 셈한다(표, 질문, 대본, 개요, 회사 찾기, 오늘). 표가 비운 값은 글도 말하지 않는다. 시험: tools/test_ltm.mjs */
+const bk = (q, n) => { const i = +q.slice(0, 4) * 4 + +q[5] - 1 - n; return `${Math.floor(i / 4)}Q${i % 4 + 1}`; };
+export function ltm(P, c, D, q, k) {
+  if (k === 'fcf') { const a = ltm(P, c, D, q, 'cfo'), b = ltm(P, c, D, q, 'capex'); return a == null || b == null ? null : a - b; }
+  let s = 0; for (let i = 0; i < 4; i++) { const v = D?.[bk(q, i)]?.[k]; if (v == null) return null; s += v; } return year4(P, c, q, k, s);
+}
+/* 미리 만들어 둔 글(장부, AI 질문, 비교 까닭)에 비운 최근 1년 값이 적혀 있나 */
+const SAY4 = [['rev', /매출(?!채권|원가)|이익률/], ['op', /영업 ?(?:이익|손실)/], ['ni', /순(?:이익|손실)/], ['cogs', /재고일수|원가/]];
+export const stale4 = (P, c, s) => /최근 1년|최근 네 분기|최근 4분기/.test(s || '') && SAY4.some(([k, re]) => re.test(s) && year4(P, c, H, k, 1) == null);

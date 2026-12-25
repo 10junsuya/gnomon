@@ -88,12 +88,13 @@ def f_slow(c):
           f"{wa(cap(e['who']))+' 맺은 ' if e['who'] else ''}{nm(e['s'])} {won(e['p'])} 가운데 {ym(e['asof'])}까지 넘긴 것은 {won(e['v'])}입니다. 지금까지 한 해에 {won(past)}꼴이었는데, 남은 {ye:.1f}년에는 해마다 {won(need)}을 넘겨야 합니다. "+('뒤로 갈수록 많이 넘기기로 한 계약입니까, 기한을 미루거나 금액을 줄여야 합니까?' if t>=8 else f"{t:.0f}배로 늘리는 일정이 고객과 정해져 있습니까, 계약 기한을 미뤄야 합니까?" if t>=2.5 else '남은 물량의 일정이 고객과 정해져 있습니까?'),
           [['계약 금액',won(e['p']),''],['넘긴 것',won(e['v']),''],['지난 기간',f"{e['el']*100:.0f}%",'']],[('뒤로 갈수록 많이 넘기기로 한 계약','남은 해의 매출이 커져요',[],[]),('고객이 덜 가져가는 것','남은 금액을 그대로 믿기 어려워요',[e['v']/e['p']<e['el']*.3 and '지난 기간의 3분의 1에도 못 미쳐요'],[])],['고객이 덜 가져가면 받는 돈이 있습니까?'],[e])
 def f_late(c):
+    # 몇 번 바뀌었는지는 처음 공시부터 정정 공시를 모두 받은 계약에만 말한다 (full). 앞의 것을 못 받았으면 '적어도'도 말하지 않는다
     H=[]
     for x in c.k('d_order'):
         z=[h for h in x['hist'] if h[3]]
         if len(z)<2 or x['e']<=NOW or not x['v'] or x['sub'] or own(c,x['who']): continue
         a,b=z[0][3],z[-1][3]; last=next((h for h,p in zip(z[::-1],z[-2::-1]) if h[3]!=p[3]),None)
-        if b>a and mon(a,b)>=9 and last and last[0]>'20260101' and x['v']>c.ry*.01: H.append((x['v'],x,a,b,0 if x['lost'] else sum(p[3]!=h[3] for p,h in zip(z,z[1:])),last))
+        if b>a and mon(a,b)>=9 and last and last[0]>'20260101' and x['v']>c.ry*.01: H.append((x['v'],x,a,b,sum(p[3]!=h[3] for p,h in zip(z,z[1:])) if x['full'] else 0,last))
     H.sort(key=lambda h:-h[0])
     for v,x,a,b,n,last in H[:2]:
         k=len(H); c.add('v:late'+x['no'][-6:],'gap','계약',BIZ,.7+min(v/c.ry,1.5),f"{wa(cap(x['who']))+' 맺은 ' if x['who'] else ''}{nm(x['s'])} {won(v)}의 끝나는 때가 {f'''{['','한','두','세','네','다섯','여섯'][n] if n<7 else n} 번 바뀌어 ''' if n else ''}{ym(a)}에서 {ro(ym(b))} 밀렸습니다."+(f" 이 회사에서 아홉 달 넘게 밀린 계약은 모두 {k}건입니다." if k>1 else '')+(f" 금액도 {mv(v,x['hist'][0][2]/1e8)} 늘었습니다. 일이 늘어 길어진 것입니까, 늦어진 것입니까?" if x['hist'][0][2] and v>x['hist'][0][2]/1e8*1.1 else " 공사가 길어져 더 든 돈은 발주처가 냅니까?" if re.search('건설',c.ind) else " 고객이 미룬 것입니까, 만드는 일이 늦은 것입니까?"),
@@ -112,20 +113,20 @@ def f_inv(c):
     if not parts: return
     if q and q['D'].get('inv') and q['date']>='202601' and d>0 and q['D']['inv'][0]>d*.25 and q['D']['inv'][0]>10:
         a=q['D']['inv'][0]; rs=max(parts,key=lambda e:e['res'][1]-e['res'][0]); dr=rs['res'][1]-rs['res'][0]; rest=d-a
-        who=q['s']+(f" 등 {len(q['all'])}곳" if len(q['all'])>1 else ''); t=f"재고가 아홉 달 사이 {mv(T['v'],T['p'])} 늘었는데, 그 가운데 {j(won(a),'은','는')} {ym(q['date']+'01')}에 사들인 {who}에서 넘겨받은 것입니다. "
-        t+=f"{rs['s']}에서 값을 깎아 적은 돈도 {mv(-rs['res'][0],-rs['res'][1])} 늘었습니다. 사들인 회사에서 따라온 것입니까, 사들인 뒤에 새로 깎은 것입니까?" if dr>max(5,d*.05) else f"나머지 {j(won(rest),'은','는')} 원래 사업에서 늘어난 것입니까?" if rest>d*.15 else f"넘겨받은 재고를 다 파는 데 몇 달이 걸립니까?"
+        who=q['s']+(f" 등 {len(q['all'])}곳" if len(q['all'])>1 else ''); t=f"재고가 아홉 달 사이 {mv(T['v'],T['p'])} 늘었는데, 그 가운데 {j(won(a),'은','는')} {ym(q['date']+'01')}에 {who+'에서 사업을 사들이며' if q['biz'] else '사들인 '+who+'에서'} 넘겨받은 것입니다. "
+        t+=f"{rs['s']}에서 값을 깎아 적은 돈도 {mv(-rs['res'][0],-rs['res'][1])} 늘었습니다. {'사들인 사업에' if q['biz'] else '사들인 회사에서'} 따라온 것입니까, 사들인 뒤에 새로 깎은 것입니까?" if dr>max(5,d*.05) else f"나머지 {j(won(rest),'은','는')} 원래 사업에서 늘어난 것입니까?" if rest>d*.15 else f"넘겨받은 재고를 다 파는 데 몇 달이 걸립니까?"
         c.add('v:invq','gap','재고와 외상',CFO,2+d/c.ry*4,t,[['재고',won(T['v']),won(T['p'])],['넘겨받은 재고',won(a),'']]+([[f"{rs['s']} 깎아 적은 돈",won(-rs['res'][0]),won(-rs['res'][1])]] if dr>5 else []),[('사들이며 합쳐진 것','회사가 새로 쌓은 재고가 아니에요',[f'넘겨받은 재고가 {won(a)}이에요'],[]),('사들인 뒤 덜 팔린 것','값을 깎아 적는 손실이 더 나올 수 있어요',[dr>5 and '깎아 적은 돈이 늘었어요'],[])],['사들인 재고는 언제까지 팝니까?'],[T,(q['D']['inv'][1],q['D']['inv'][2]),rs if dr>5 else None]); return
-    dr=[(e['res'][1]-e['res'][0],e) for e in parts]; w,e=max(dr,key=lambda x:x[0]); q0=-e['res'][0]/max(e['gross'][0],1); q1=-e['res'][1]/max(e['gross'][1],1)
+    dr=[(e['res'][1]-e['res'][0],e) for e in parts]; w,e=max(dr,key=lambda x:x[0]); q0=-e['res'][0]/max(e['gross'][0],1); q1=-e['res'][1]/max(e['gross'][1],1)+0.0
     if w>max(10,T['v']*.02) and q0>q1+.03 and e['v']>T['v']*.1:
         c.add('v:res','gap','재고와 외상',CFO,1.3+w/c.ry*8,f"{e['s']} 재고에서 값을 깎아 적은 몫이 지난해 말 {q1*100:.0f}%에서 {q0*100:.0f}%로 커졌습니다. 돈으로는 {mv(-e['res'][0],-e['res'][1])+' 늘었습니다' if -e['res'][1]>=.5 else won(-e['res'][0])+'입니다'}. 어느 제품이 얼마나 오래 남아 있고, 더 깎아야 합니까?",[[f"{e['s']} 깎아 적은 몫",f'{q0*100:.0f}%',f'{q1*100:.0f}%'],[f"{e['s']} 재고",won(e['v']),won(e['p'])]],[('파는 값이 내린 것','값이 돌아오면 되돌려 적을 수 있어요',[],[]),('오래 안 팔린 것','결국 버리거나 싸게 팔아야 해요',[e['v']>e['p'] and '재고 자체도 늘었어요'],[e['v']<e['p'] and '재고 자체는 줄었어요'])],['이번 분기 이익에서 빠진 돈은 얼마입니까?'],[e])
     w,e=min(dr,key=lambda x:x[0])
     if -w>max(50,T['v']*.03) and -e['res'][0]<-e['res'][1]*.5:
-        c.add('v:resx','gap','재고와 외상',CFO,1.3-w/c.ry*6,f"{e['s']} 재고가 아홉 달 사이 {mv(e['v'],e['p'])} {'줄면서' if e['v']<e['p']*.97 else '거의 그대로인데'}, 값을 깎아 적어 둔 {won(-e['res'][1])}도 {j(won(-e['res'][0]),'이','가')} 됐습니다. 무엇을 넘겼고, 깎아 두었던 돈이 올해 이익으로 얼마나 돌아왔습니까?",[[f"{e['s']} 재고",won(e['v']),won(e['p'])],['깎아 적어 둔 돈',won(-e['res'][0]),won(-e['res'][1])]],[('묵은 재고를 팔아 넘긴 것','올해 이익에 한 번뿐인 몫이 있어요',['깎아 둔 돈이 절반 넘게 사라졌어요'],[]),('버리고 장부에서 지운 것','이익에는 거의 영향이 없어요',[],[])],['내년에도 돌아올 돈이 남아 있습니까?'],[e])
+        c.add('v:resx','gap','재고와 외상',CFO,1.3-w/c.ry*6,f"{e['s']} 재고가 아홉 달 사이 {mv(e['v'],e['p'])} {'줄면서' if e['v']<e['p']*.97 else '거의 그대로인데'}, 값을 깎아 적어 둔 {won(-e['res'][1])}{'도 없어졌습니다' if -e['res'][0]<.5 else '도 '+j(won(-e['res'][0]),'이','가')+' 됐습니다'}. 무엇을 넘겼고, 깎아 두었던 돈이 올해 이익으로 얼마나 돌아왔습니까?",[[f"{e['s']} 재고",won(e['v']),won(e['p'])],['깎아 적어 둔 돈',won(-e['res'][0]),won(-e['res'][1])]],[('묵은 재고를 팔아 넘긴 것','올해 이익에 한 번뿐인 몫이 있어요',['깎아 둔 돈이 절반 넘게 사라졌어요'],[]),('버리고 장부에서 지운 것','이익에는 거의 영향이 없어요',[],[])],['내년에도 돌아올 돈이 남아 있습니까?'],[e])
 def f_ar(c):
     a,b=c.f.get('ar'),c.y.get('ar'); q=next((e for e in c.k('acq') if not e['self'] and e['D'].get('ar') and e['date']>='202510'),None)
     if not(a and b and q) or a-b<c.rev*.08 or a<b*1.2: return
     v=q['D']['ar'][0]
-    if v>(a-b)*.25 and v>20: c.add('v:arq','gap','재고와 외상',CFO,1.8,f"받을 돈이 1년 전 {mv(a,b)} 늘었는데, {ym(q['date']+'01')}에 사들인 {q['s']}에서 넘겨받은 것이 {won(v)}입니다. 그 가운데 지금까지 받은 돈은 얼마이고, 못 받을 것으로 본 돈은 얼마입니까?",[['받을 돈',won(a),won(b)],['넘겨받은 것',won(v),'']],[('인수로 넘겨받은 것','회사가 외상을 늘려 판 것이 아니에요',[f'넘겨받은 것이 {won(v)}이에요'],[]),('외상을 늘려 판 것','못 받는 돈이 생길 수 있어요',[],[])],[],[(q['D']['ar'][1],q['D']['ar'][2])])
+    if v>(a-b)*.25 and v>20: c.add('v:arq','gap','재고와 외상',CFO,1.8,f"받을 돈이 1년 전 {mv(a,b)} 늘었는데, {ym(q['date']+'01')}에 {q['s']+'에서 사업을 사들이며' if q['biz'] else '사들인 '+q['s']+'에서'} 넘겨받은 것이 {won(v)}입니다. 그 가운데 지금까지 받은 돈은 얼마이고, 못 받을 것으로 본 돈은 얼마입니까?",[['받을 돈',won(a),won(b)],['넘겨받은 것',won(v),'']],[('인수로 넘겨받은 것','회사가 외상을 늘려 판 것이 아니에요',[f'넘겨받은 것이 {won(v)}이에요'],[]),('외상을 늘려 판 것','못 받는 돈이 생길 수 있어요',[],[])],[],[(q['D']['ar'][1],q['D']['ar'][2])])
 def f_sub(c):
     e=(c.k('sub') or [None])[0]
     if not e or not c.op or c.y.get('op') is None or e['v']<abs(c.op)*.15 or e['v']<10: return
@@ -282,7 +283,7 @@ def f_cust(c):
     c.add('v:cust','floor' if d>0 else 'gap','고객',BIZ,2+abs(d)/T,t,[[f'{n} 매출, 1~9월',won(e['v']),won(e['p'])]],[('쌓아 둔 물량을 먼저 쓰는 것','다 쓰면 주문이 돌아와요',[],[]),('다른 회사로 옮긴 것','돌아오지 않아요',[D>0 and '다른 고객 매출은 늘었어요'],[])] if d<0 else [('한 번에 받은 큰 주문','다음 해에는 없을 수 있어요',[],[]),('해마다 이어질 거래','다음 해의 바닥이 올라가요',[],[])],[],[e])
 def f_invest(c):
     I=[x for x in c.k('d_invest') if x['v']>max(c.ry*.05,50) and x['e']>'20270101' and x['d']>'20250901' and not x['sub']]
-    if not I: return
+    if not I or c.ry<=0: return
     x=max(I,key=lambda e:e['v']); KW=[w for w in re.split(r'[\s,()·]+',x['s']) if len(w)>=3 and not re.fullmatch('공급|생산시설|시설투자|신규시설투자|신규시설|공장신설|공장증설|제조시설|제조공장|신축|증설|신설|확장|구축|설비투자|생산설비|기계장치|부대시설|제4|제5',w)]
     od=[o for o in c.k('d_order') if o['v']>0 and o['d']>'20251001' and not o['sub'] and any(w[:4] in o['s'] for w in KW)]; so=sum(o['v'] for o in od); cash=c.f.get('cash') or 0
     aft=[(m[0],e) for e in c.k('after') for m in [re.search(r'([\d,]+)억 ?원의? ?(상환전환우선주|전환우선주|전환사채|신주인수권부사채|무보증사채|회사채|유상증자)',e['s'])] if m]

@@ -90,3 +90,17 @@ def topic(line, last):
     if not P and not A: return 'F' if len(line) <= 60 and FACIL.search(line) else '' if len(line) <= 40 and re.match(r'\s*(?:[가-하]\.|\(?\d{1,2}\)|\d{1,2}\.)\s*\S', line) else last
     if P and A and len(line) <= 60 and max(P) - min(A) < 25: return 'P' if '매입' not in line and '구입' not in line and '구매' not in line else ''   # '매입 현황 및 가격 변동'처럼 둘 다인 제목은 머리 칸을 봐요
     return 'P' if not A or P and max(P) > max(A) else 'A'
+
+BIZN = re.compile(r'사업$|사업부$|사업부문$|영업부문$|사업장$|농장$'); BIZT = re.compile(r'(?:영업|사업(?!결합)(?:부문|부)?|자산)(?:을|를|의)?\s?(?:일체를?\s?)?(?:관련 자산\s?)?(?:일괄|포괄적?으?로?)?\s?(?:양수(?!인)|양도양수|양수도)|(?:수송|영업|제조|양돈|화장품|개발)\s?사업(?:부문|부)?(?:을|를|의)?\s?(?:인수|취득|양수)|수송사업')
+SHARE = re.compile(r'(?:지분|주식|의결권)[^|.]{0,30}(?:취득|인수|매수|보유|\d ?%)|지분율|주식매매계약|자산운용')
+def bizbuy(name, lines, col=0, alone=True):
+    """사업결합 주석에서 산 것이 회사(지분)인가 사업(영업양수)인가. 사업이면 True. 여러 곳을 함께 적은 주석은 그 회사의 칸이나 그 이름이 든 문장만 봐요"""
+    if BIZN.search(re.sub(r'\(.*?\)|\s', '', name or '')): return True
+    key = max(re.findall(r'[A-Za-z가-힣]{2,}', re.sub(r'주식회사|유한회사|㈜|\(주\)', ' ', name or '')) or [''], key=len); T = []
+    for l in lines:
+        c = [x.strip() for x in l.split('|')]
+        if alone: T.append(l)
+        else:
+            T += [s for x in c for s in re.split(r'(?<=다)\.', x) if len(key) > 2 and key in s and len(s) > len(name or '') + 8]
+            if len(c) > col + 1 and re.search('이유|방법|기술', c[0]): T.append(c[col + 1])
+    t = ' | '.join(T); return bool(BIZT.search(t)) and not SHARE.search(t)

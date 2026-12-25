@@ -75,6 +75,7 @@ def notes(node, K):
             Q = {}
             for a, vv, l in g2[2]: Q.setdefault(a, (cell(vv, j), l))
             names = {a for a, _, _ in ch}
+            if any(re.match(r'(외부|내부)(거래|고객|매출)', a) for a in names): continue   # 나눈 것이 아니라 바깥과 안
             kids = [(a, cell(vv, j), l, *(Q.get(a) or (0, None))) for a, vv, l in ch] + [(a, 0, None, v2, l2) for a, (v2, l2) in Q.items() if a not in names]
             opt.append((per, '줄', kids, t, q, un, ln))
         if S and len(S) > 2:

@@ -4,7 +4,7 @@ import {JBED} from './jbidx';
 import {jbOf, lineOf, srcs, news, apart, reasons, before, jbWon as won} from './projb';
 import {useEvx, useFile, evEvery as evAll} from './ProEvh';
 import {delta, ev, top4, intro, LQ} from './prodelta';
-import {agoOf} from './prowas';
+import {agoOf, stale4} from './prowas';
 import {pullAi, addWhy, whyAt} from './proai9';
 import './projb.css';
 
@@ -13,7 +13,7 @@ const ASK = {}, pull = t => (ASK[t] ||= new Promise(ok => { const s = document.c
 /* 그린 뒤와 effect 사이에 자료가 와 버리는 때가 있어서, 이미 와 있어도 한 번 다시 그린다 */
 export function useJb(t) { const [, tick] = useState(0); useEffect(() => { const ai = pullAi(t); if (!JBED.has(t) && !ai) return; let on = true; Promise.all([JBED.has(t) && !window.PROJB?.[t] && pull(t), ai]).then(() => on && tick(n => n + 1)); return () => { on = false; }; }, [t]); return jbOf(t); }
 
-const Groups = ({G, sel, setSel}) => G.map(g => <div key={g.h}><h3>{g.h}</h3><ul>{g.a.map(x => <li key={x.id}><button type="button" className={x.big ? 'b' : x.dim ? 'd' : ''} aria-pressed={sel === `j:${x.id}`} onClick={() => setSel(`j:${x.id}`)}>{x.s}</button></li>)}</ul></div>);
+const Groups = ({G, sel, setSel}) => G.map(g => <div key={g.h}><h3>{g.h}</h3><ul>{g.a.map(x => <li key={x.id}><button type="button" className={x.big ? 'b' : x.dim ? 'd' : ''} aria-pressed={sel === `j:${x.id}`} onClick={() => setSel(`j:${x.id}`)}>{x.s}{x.at && <small> {x.at}</small>}</button></li>)}</ul></div>);
 const T9 = '2026년 7월부터 나온 공시예요. 큰 것부터 네 갈래까지 적었어요.';
 /* 손으로 쓴 글이 이익이나 매출의 까닭을 말하는가 */
 const tells = c => !!c?.inv?.sec?.some(s => s.a && /이익|매출/.test(s.a) && /때문|덕분|영향|늘면서|줄면서|올라서|내려서|회사는/.test(s.a));
@@ -21,7 +21,7 @@ const tells = c => !!c?.inv?.sec?.some(s => s.a && /이익|매출/.test(s.a) && 
 export function JbNews({t, P, D, c, sel, setSel}) {
   const J = useJb(t), on = useEvx(t), one = useFile('one', 'PROONE', t), wait = JBED.has(t) && !J && !window.PROJB?.[t]; if (!on || !one || wait) return <section className="jb"><h2>이번 분기에 달라진 것</h2><p>불러오는 중이에요.</p></section>;
   const X = on === 1 ? evAll(t) : null;
-  if (J) { const G = addWhy(t, news(J, tells(c)), J.q), E = top4(ev(P, t, D, X)).map(x => ({...x, id: `y:${x.id}`})); if (!G.length) return null; if (E.length) G.splice(-1, 0, {h: '큰 공시', a: E}); return <section className="jb"><h2>이번 분기에 달라진 것 <small>2026년 3분기와 1년 전 3분기, {J.fs} 기준. 줄을 누르면 원문이 나와요</small></h2>{apart(J, D?.[LQ]) && <p>위 표는 회사만의 별도 숫자이고, 여기는 자회사를 더한 {J.fs} 숫자라 값이 달라요.</p>}<Groups G={G} sel={sel} setSel={setSel} /></section>; }
+  if (J) { const G = addWhy(t, news(J, tells(c)), J.q).map(g => ({...g, a: g.a.filter(x => !stale4(P, t, x.s))})).filter(g => g.a.length), E = top4(ev(P, t, D, X)).map(x => ({...x, id: `y:${x.id}`})); if (!G.length) return null; if (E.length) G.splice(-1, 0, {h: '큰 공시', a: E}); return <section className="jb"><h2>이번 분기에 달라진 것 <small>2026년 3분기와 1년 전 3분기, {J.fs} 기준. 줄을 누르면 원문이 나와요</small></h2>{apart(J, D?.[LQ]) && <p>위 표는 회사만의 별도 숫자이고, 여기는 자회사를 더한 {J.fs} 숫자라 값이 달라요.</p>}<Groups G={G} sel={sel} setSel={setSel} /></section>; }
   const G0 = delta({P, t, D, X, one: window.PROONE?.[t]}).map(g => ({...g, a: g.a.map(x => ({...x, id: `y:${x.id}`}))})), G = G0.length ? addWhy(t, G0, LQ) : G0;
   if (!G.length) { const E = top4(ev(P, t, D, X)).map(x => ({...x, id: `y:${x.id}`})); return <section className="jb"><h2>이번 분기에 달라진 것</h2><p>이 회사의 2026년 3분기 숫자를 아직 받지 못했어요. 그래서 1년 전과 견주지 않았어요.</p>{E.length > 0 && <Groups G={[{h: '큰 공시', a: E}]} sel={sel} setSel={setSel} />}</section>; }
   return <section className="jb"><h2>이번 분기에 달라진 것 <small>2026년 3분기와 1년 전 3분기, {P.co[t][3]} 기준. 재무와 공시를 셈한 사실이에요</small></h2><Groups G={G} sel={sel} setSel={setSel} /></section>;

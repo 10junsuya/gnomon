@@ -1,7 +1,7 @@
 // Pro 숫자 화면의 깊은 부분: 무엇이 움직였나, 더한 네 분기, 보고서 링크
 import {useState, useEffect, useMemo} from 'react';
 import {drive, season, among, cashOf, round, back} from './prodrive';
-import {agoOf, reOf} from './prowas';
+import {agoOf, reOf, ltm} from './prowas';
 import {loadRc} from './ProVs';
 
 const ql = q => `${q.slice(0, 4)}년 ${q.slice(5)}분기`, dart = no => `https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${no}`, ok = (...a) => a.every(x => x != null);
@@ -22,7 +22,7 @@ export function Why({P, t, k, q, per, now, was, prev, q0, D, m, item, go, labs, 
   const run = (b, qb, below) => drive(k, now, b, {...xo, below, a0: D[back(q, span)], b0: D[back(qb, span)], flow: flow(q, qb)});
   const same = bl?.b && was && Math.abs(bl.p[0] - was.op) <= Math.max(1, Math.abs(was.op) * .002) && Math.abs(bl.p[1] - was.ni) <= Math.max(1, Math.abs(was.ni) * .002), Y = run(was, y, same ? bl.b : null), V = q0 ? run(prev, q0) : [], key = g => g.r.filter(x => x[2]).map(x => x[0]).join(), pair = g => V.find(x => x.h === g.h && key(x) === key(g)), A = [...Y, ...V.filter(x => !Y.some(g => pair(g) === x))];   // 나눈 모양이 다르면 한 표에 섞지 않는다
   const S = useMemo(() => (per === 'q' && !at && !m?.f && !Object.values(reOf(P, t)?.b || {}).some(b => b.includes(k)) ? season(D, q, k) : null), [D, q, k, per]), I = useMemo(() => (per === 'q' && !at && P.co[t][4] === '12' ? peers(P, t, k, q, m, tab, D) : null), [P, t, k, q, per]);
-  const C = ['op', 'ni', 'nir', 'cfo', 'cfom', 'fcf'].includes(k) && !FIN.test(P.co[t][2]) ? [cashOf(D, q), cashOf(D, y)] : null, YT = was && ok(now?.[k], was[k]) ? now[k] - was[k] : null;
+  const y4 = (x, k2) => ltm(P, t, D, x, k2), C = ['op', 'ni', 'nir', 'cfo', 'cfom', 'fcf'].includes(k) && !FIN.test(P.co[t][2]) ? [cashOf(D, q, y4), cashOf(D, y, y4)] : null, YT = was && ok(now?.[k], was[k]) ? now[k] - was[k] : null;
   if (k === 'rev' && I?.g && YT != null && was.rev > 0) A.unshift({h: '업종과 견주면', u: '', T: YT, r: [['업종 가운데 회사만큼', was.rev * I.g.md / 100], ['이 회사만의 몫', YT - was.rev * I.g.md / 100]], only: 1});
   const q3 = nth(q), up = S?.n >= 3 && (S.up === S.n ? `해마다 늘었어요` : S.up === 0 ? `해마다 줄었어요` : `${S.up}번 늘고 ${S.n - S.up}번 줄었어요`);
   return <>{A.map(g => { const isY = Y.includes(g) || g.only, o = isY && !g.only ? pair(g) : null, [z, d] = fit(g, g.T), [z2, d2] = o ? fit(o, o.T) : [], mx = Math.max(...g.r.map(x => Math.abs(x[1])), 1e-9), two = !!o, R = [...g.r.map(x => x[0]), ...(o ? o.r.map(x => x[0]).filter(w => !g.r.some(x => x[0] === w)) : [])];

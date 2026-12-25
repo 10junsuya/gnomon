@@ -1,0 +1,58 @@
+#!/bin/bash
+# 데스크 자료를 차례대로 다시 만들어요. AI 없음, 바깥 요청 없음, 15분쯤.
+# 쓰기: bash tools/다시만들기.sh <사업보고서 글 폴더(corpus/kr)> <보고서 원문 폴더[:폴더…]> [공시 폴더(events-kr, events-doc-kr 이 든 곳) 또는 git 폴더]
+#   보고서 원문은 <종목코드>.txt.gz. 폴더가 여럿이면 앞에 적은 것이 먼저예요. 글을 복사하지 않고 이름만 이어요(링크).
+#   예: bash tools/다시만들기.sh /tmp/ai-j13/corpus/kr /tmp/filings-kr:/tmp/qkr/quarter-kr /tmp/ai30/t/raw
+# 차례 (앞의 것이 뒤의 바탕이라 바꾸면 안 돼요)
+#   ① evall   공시 → 계약(deal.json.gz), 회사마다 공시(evx), 오늘(today.js)
+#   ② prior   분기보고서에 다시 적은 1년 전 손익 → prior.json
+#   ③ prokr ↔ prioryear   재무 → 앞 해 칸 → 재무. 둘이 서로의 답을 쓰므로 더 바뀌지 않을 때까지(많아야 여섯 번)
+#   ④ prosga  판관비를 견줄 수 없는 때, prointro 회사 소개
+#   ⑤ factall 생산, 매입, 고객, 점유율 (줄마다 원문과 맞추고, 걸린 줄은 감추고, 3%를 넘으면 멈춤)
+#   ⑥ projb   상황 장부
+#   ⑦ askev   질문의 증거 (새 분기 가동률과 부문 포함)
+#   ⑧ 시험
+# 어느 하나가 떨어지면 거기서 멈추고, 그 단계의 앞 판을 그대로 둬요. 중간부터 하려면: FROM=5 bash tools/다시만들기.sh …
+set -euo pipefail
+[ $# -ge 2 ] || { sed -n 3,6p "$0"; exit 1; }
+BK=$(realpath "$1"); T=$(cd "$(dirname "$0")" && pwd); N=$(dirname "$T"); PUB=$N/public; FROM=${FROM:-1}
+W=$(mktemp -d "$PUB/.re.XXXX"); trap 'rm -rf "$W"' EXIT; mkdir "$W/in"; cd "$W/in"
+[ "$(df -Pm "$PUB" | awk 'NR==2{print $4}')" -gt 400 ] || { echo "디스크가 400MB도 안 남았어요"; exit 1; }
+IFS=: read -ra D <<< "$2"; for ((i=${#D[@]}-1; i>=0; i--)); do d=$(realpath "${D[i]}"); find "$d" -maxdepth 1 -name '*.txt.gz' -print0 | xargs -0 ln -sf -t .; done
+export FILINGS=$W/in CORPUS=$BK; cd "$N"; echo "보고서 원문 $(ls "$W/in" | wc -l)곳"
+step() { [ "$FROM" -le "$1" ] && echo "── $1. $2 ($(date +%H:%M:%S))"; }
+swap() { rm -rf "$PUB/.old"; [ ! -e "$PUB/$1" ] || mv "$PUB/$1" "$PUB/.old"; mv "$W/$1" "$PUB/$1"; rm -rf "$PUB/.old"; }
+idx() { python3 - "$1" "$2" "$3" "$4" <<'P'
+import os, sys
+d, f, n, s = sys.argv[1:]; C = sorted(x[:-3] for x in os.listdir(d) if x.endswith('.js') and x[0].isdigit())
+open(f, 'w', encoding='utf-8').write(f"// {s}\nexport const {n} = new Set(('{' '.join(C)}').split(' '));\n")
+P
+}
+if step 1 "공시와 계약" && [ $# -ge 3 ]; then bash tools/evall.sh "$3"; fi
+if step 2 "다시 적은 1년 전 손익"; then cp tools/prior.json "$W/prior0"; python3 -B tools/prior.py "$FILINGS"; python3 - "$W/prior0" tools/prior.json <<'P' || { cp "$W/prior0" tools/prior.json; exit 1; }
+import json, sys
+a, b = (len(json.load(open(p))) for p in sys.argv[1:]); print('읽힌 회사', a, '→', b); sys.exit(b < .95 * a and '줄어서 멈춤')
+P
+fi
+if step 3 "재무와 앞 해"; then
+  cp "$PUB/prokr.js" "$W/prokr0"; cp tools/prior-year.json "$W/py0"; back() { cp "$W/prokr0" "$PUB/prokr.js"; cp "$W/py0" tools/prior-year.json; echo "재무를 앞 판으로 되돌렸어요"; exit 1; }
+  python3 -B tools/prokr.py > "$W/log" || back; ok=
+  for i in 1 2 3 4 5 6; do
+    h=$(md5sum < "$PUB/prokr.js"); echo "$h" >> "$W/seen"; cp tools/prior-year.json "$W/py1"
+    python3 -B tools/prioryear.py "$BK" "$FILINGS" > "$W/log" || back; python3 -B tools/prokr.py > "$W/log2" || back; n=$(md5sum < "$PUB/prokr.js")
+    [ "$h" != "$n" ] || { ok=1; break; }
+    # 두 답 사이를 오가면(한두 회사의 칸 하나가 서로를 기다릴 때) 원문 칸을 더 많이 찾은 쪽으로 정해요
+    if grep -qF "$n" "$W/seen"; then [ "$(stat -c %s "$W/py1")" -le "$(stat -c %s tools/prior-year.json)" ] || { cp "$W/py1" tools/prior-year.json; python3 -B tools/prokr.py > "$W/log2" || back; }; echo "두 답을 오가서 더 많이 찾은 쪽으로 정했어요"; ok=1; break; fi
+  done
+  if [ -n "$ok" ]; then echo "$i번 돌려 정해졌어요"; else echo "여섯 번을 돌려도 아직 바뀌어요"; back; fi; head -5 "$W/log2" | cut -c1-200; python3 -B tools/prokr_check.py | tail -3 || back
+fi
+if step 4 "판관비, 소개"; then python3 -B tools/prosga.py; python3 -B tools/prointro.py "$BK"; fi
+if step 5 "사업보고서의 표"; then bash tools/factall.sh "$BK"; fi
+if step 6 "상황 장부"; then
+  cp -r "$PUB/jb" "$W/jb"; JBOUT=$W/jb python3 -B tools/projb/make.py; python3 -B tools/projb/test.py; swap jb; idx "$PUB/jb" src/jbidx.js JBED "tools/projb/make.py 가 만든다. 상황 장부가 있는 회사"
+fi
+if step 7 "질문의 증거"; then
+  mkdir "$W/ask"; ASKOUT=$W/ask python3 -B tools/askev/build.py | tail -1; ASKOUT=$W/ask python3 -B tools/askev/test.py; swap ask; idx "$PUB/ask" src/askidx.js ASKED "tools/askev/build.py 가 만든다. 분기보고서까지 읽은 회사"
+fi
+if step 8 "시험"; then node tools/projb/read_t.mjs | tail -2; for t in test_prior test_delta; do node tools/$t.mjs | tail -2; done; fi
+echo "다 됐어요 ($(date +%H:%M:%S)). 화면은 따로 묶어요: flock /tmp/ai30/build.lock bash /tmp/pb.sh"

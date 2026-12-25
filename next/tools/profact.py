@@ -6,14 +6,15 @@ import collections, gzip, json, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 from procust import norm
 import prorev
-from promake import when
-key = lambda z: re.sub(r'\W|공장|사업장|사업소|사업부문?|부문', '', re.sub(r'\((?:\*+\d*|주 ?\d*\)?|대수|수량|금액|단위[^)]*|천?톤|천?개|백만개|억개|천?대|EA|㎡|천㎡)\)', '', ''.join(re.sub(r'(?<=\S) ?등$', '', a) for a in z['t']))).lower()
+from promake import when, whens
+PL = lambda s: s.replace('+', '플러스')
+key = lambda z: re.sub(r'\W|공장|사업장|사업소|사업부문?|부문', '', re.sub(r'\((?:\*+\d*|주 ?\d*\)?|대수|수량|금액|단위[^)]*|천?톤|천?개|백만개|억개|천?대|EA|㎡|천㎡)\)', '', ''.join(re.sub(r'(?<=\S) ?등$', '', PL(a)) for a in z['t']))).lower()
 FOOT = re.compile(r'\s?\((?:\*+\d*|주 ?\d*|대수)\)|\*+$')
 G = lambda n: json.load(gzip.open(os.path.join(H, n + '.json.gz'), 'rt', encoding='utf-8'))
 OUT = os.environ.get('FACT') or os.path.join(H, '..', 'public', 'fact')
 def years(z, y):
     """칸 이름이 해마다 하나씩 줄어드는지 보고 해로 바꿔요. 아니면 첫 칸만"""
-    W = [when(re.sub(r'\d{1,2}\.\d.*|~.*', '', h)) or when(h) for h in z['y']]; v = z['v']
+    H_ = [re.sub(r'\d{1,2}\.\d.*|~.*', '', h) for h in z['y']]; W = whens([a if when(a) else h for a, h in zip(H_, z['y'])]); v = z['v']
     if len(v) == 1: return {y: v[0]}
     out = {y: v[0]}
     for i in range(1, len(v)):
@@ -21,8 +22,8 @@ def years(z, y):
         out[y - i] = v[i]
     return out
 UN = re.compile(r'(?:수량|금액)?[ :]*((?:천|백만|억|조|만|십억)? ?(?:개|대|원|톤|시트|미터|SQM|K ?ea|㎏|㎡|㎥|매|본|장|벌|켤레|병|캔|식|셋트|SET|EA|PCS|KG|kg|TON|ton|Ton|MT|M/T|M|m2?|㎞|KM|km|MWh|GWh|Wh|시간|HR|배치|정|L|ℓ|㎘|KL|kl))')
-nn = lambda s: re.sub(r'\W|공장|사업장|사업부문?|부문|등|모두|^(?:제조업|전체|평균|총계|전사)$', '', s).lower()
-TK = lambda s: {q for q in re.split(r'[^\w]+|(?<=장)(?=[가-힣])', re.sub(r'공장|사업장|부문|\(ton\)|\(ea\)', ' ', s)) if q}
+nn = lambda s: re.sub(r'\W|공장|사업장|사업부문?|부문|등|모두|^(?:제조업|전체|평균|총계|전사)$', '', PL(s)).lower()
+TK = lambda s: {q for q in re.split(r'[^\w]+|(?<=장)(?=[가-힣])', re.sub(r'공장|사업장|부문|\(ton\)|\(ea\)', ' ', PL(s))) if q}
 un_ = lambda s: re.sub(r'\W|(?<=백만)원$', '', s).lower()
 def same(R, Y):
     """능력 표와 가동률 표에 똑같은 줄이 두 번 나오면 (이름만 짧게 적음) 더 자세한 줄 하나로"""
@@ -51,14 +52,34 @@ def same(R, Y):
             if len(nn(a['t'])) > len(nn(b['t'])): b['t'] = a['t']
             b['q'] += [q for q in a['q'] if q not in b['q']]; del R[k]; break
 JUNK = re.compile(r'\*[\d,]*|\(?[A-Z]\)?|주 ?\d+|\*\d*|%|내용 ?참조|일 ?생산량|해당 ?단위|(?:별도|연결) ?기준|.*참[조고]')
+TG = re.compile(r'\s*([^,()/]+?)\s*\(([^()]+)\)\s*')
+def tagged(u, t):
+    """'천CGRT(조선), 천TON(해양)'이나 '튜브 (meter), 피팅 (EA)'처럼 물건마다 적은 단위에서 이 줄의 것"""
+    u = re.sub(r',?\s*금액\s*\([^()]*\)', '', u or '').strip(); u = re.sub(r'^(?:생산)?\s*수량\s*:?\s*', '', u); m = re.fullmatch(r'\(([^()]{1,14})\)', u); u = m[1] if m else u
+    P = [p for p in re.split(r',(?![^()]*\))', u) if p.strip()]; M = [TG.fullmatch(p) for p in P]
+    if len(P) < 2 or not all(M): return u
+    f = lambda s: re.sub(r'\W', '', s).lower(); n = {f(w) for w in re.split(r'[\s,/·()>]+', ' '.join(t))} | {f(w) for w in t}
+    for a, b in ((1, 2), (2, 1)):   # 단위(물건) 또는 물건(단위)
+        H = [q[a].strip() for q in M if f(q[b]) and any(f(w) in n for w in re.split(r'[,/·]', q[b]) if len(f(w)) > 1)]
+        if len(set(H)) == 1: return H[0]
+    return u
 def make(P, y):
     """이름이 같은 능력, 실적, 가동률을 한 줄로"""
-    for z in P: z['t'] = [sp(FOOT.sub('', a).strip()) for a in z['t']]; z['u'] = '' if JUNK.fullmatch((z['u'] or '').strip(': ')) and z['m'] != 'rate' else (z['u'] or '').lstrip(': ')
+    for z in P: z['t'] = [sp(FOOT.sub('', a).strip()) for a in z['t']]; z['u'] = tagged(z['u'], z['t'] + [z.get('ent') or '']) if '(' in (z['u'] or '') else z['u']; z['u'] = '' if JUNK.fullmatch((z['u'] or '').strip(': ')) and z['m'] != 'rate' else (z['u'] or '').lstrip(': ')
     A = lambda s: re.match(r'^(?:제 ?(\d+) ?기|(20\d\d) ?년도?)(?: ?\(.*\))?$', s.strip()); N = {int(m[1] or m[2]) for z in P for a in z['t'] for m in [A(a)] if m}
     if N:   # 줄 이름에 '제18기, 제17기'가 있는 표: 가장 새 기만
         P = [{**z, 't': [a for a in z['t'] if not A(a)]} for z in P if all(int(A(a)[1] or A(a)[2]) == max(q for q in N if (q > 1900) == bool(A(a)[2])) for a in z['t'] if A(a))]
     P = [z for z in P if not re.search(r'인원(?:\(명\))?$|(?:설비|기계) ?(?:수량|대수)$|(?:작업|근무|소요) ?(?:기간|일수|시간)|면적당 ?매출|[Rr]evenue|^매출액', ''.join(z['t'][-1:]))]
     P = [z for z in P if not (z['m'] in ('cap', 'out') and re.search(r'시간(?:\(.*\))?$', ''.join(z['t'][-1:])))]
+    P = [z for z in P if z['t'] or z['m'] in ('hp', 'ha') or z.get('all') or z.get('ent')]   # 이름 없는 줄은 정말 전체의 합계일 때만 '모두'
+    for z in P:
+        if not z['t'] and not z.get('all') and z['m'] not in ('hp', 'ha'): z['t'] = [re.sub(r'^[-\s]+', '', z['ent'])]
+    P = [z for z in P if not (len(z['t']) == 1 and re.fullmatch(r'.*(?:×|\d ?(?:시간|개월|일) ?[xX*]).*|산출 ?근거|(?:주요 ?)?(?:종속|자|연결) ?회사|공장|본사|사업장|제품|상품|품목|기타', z['t'][0]) and z['t'][0] == re.sub(r'^[-\s]+', '', z.get('ent') or ''))]
+    TW = collections.defaultdict(set)   # 한 표에 이름이 같고 값이 다른 줄이 둘: 어느 것인지 몰라 둘 다 빼요
+    for z in P:
+        if z['m'] in ('cap', 'out', 'rate') and z['v'] and z['v'][0] and not z['sum']: TW[z.get('tb', 0), z['s'], z['m'], z['u'], key(z)].add(z['v'][0])
+    TT_ = {k[4] for k, v in TW.items() if len(v) > 1}
+    P = [z for z in P if key(z) not in TT_]
     V = collections.defaultdict(lambda: collections.defaultdict(set))   # 이름과 단위가 같은데 값이 다른 줄: 다른 회사나 다른 표의 것
     for z in P:
         if z['v'] and z['v'][0] and z['m'] in ('cap', 'out', 'rate') and key(z): V[key(z), z['m'], un_(z['u'])][z.get('ent') or '', z.get('tb', 0)].add(z['v'][0])
@@ -126,7 +147,8 @@ def make(P, y):
         if JUNK.fullmatch(r['u'] or '') or re.search(r'[가-힣]{2,}\s*\([^)]*$', r['u'] or ''): r['u'] = ''   # 산식 기호(A ÷ B)나 주석 번호는 단위가 아님
         elif (r['u'] or '').startswith('(') and ')' not in r['u']: r['u'] = r['u'][1:]
         c, o = r['cap'].get(str(y)), r['out'].get(str(y))
-        if c and o and o / c > 3 and r['rate'].get(str(y)) is None: r['cap'] = {}   # 하루치 능력이나 단위가 다른 능력: 나란히 두면 오해해서 뺌
+        rt = r['rate'].get(str(y))
+        if c and o and (o / c > 3 and rt is None or rt and not 1 / 20 < o / c * 100 / rt < 3): r['cap'] = {}   # 하루치 능력이나 단위가 다른 능력: 나란히 두면 오해해서 뺌
     L = [r for r in L if not re.fullmatch(r'(?:.* > )?(?:소|합|총) ?계', r['t']) and not any(len(q) > 70 for q in r['t'].split(' > '))]
     return [r for r in L if not r['s'] or len(L) > 2]
 def part(B, name):

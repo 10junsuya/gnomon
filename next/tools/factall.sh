@@ -10,6 +10,7 @@ python3 -B test_prochk.py
 python3 -B promake.py "$SRC" make.json.gz; python3 -B probuy.py "$SRC" deal.json.gz buy.json.gz
 python3 -B procust.py "$SRC" deal.json.gz cust.json.gz buy.json.gz; python3 -B procomp.py "$SRC" deal.json.gz cust.json.gz comp.json.gz
 FACT=$W/fact python3 -B profact.py "$SRC"
+python3 -B linecheck.py "$SRC" "$W/fact" --hide || { echo "걸린 줄이 3%를 넘어 지금 자료를 그대로 뒀어요"; exit 1; }
 python3 -B progate.py "$PUB/fact" "$W/fact" "$NOW/fact-넘김.json" || { echo "지금 자료를 그대로 뒀어요"; exit 1; }
 python3 -B linecheck.py "$SRC" "$W/fact" "$PUB/ask" "${FILINGS:-/tmp/filings-kr}" || { echo "그 줄이 그 말을 하는지 보는 시험에 걸려 지금 자료를 그대로 뒀어요"; exit 1; }
 cp make.json.gz buy.json.gz cust.json.gz comp.json.gz "$NOW/"; rm -rf "$PUB/.fact.old"; mv "$PUB/fact" "$PUB/.fact.old"; mv "$W/fact" "$PUB/fact"

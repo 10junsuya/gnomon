@@ -3,6 +3,7 @@
 import sys, os, json, re, statistics as st
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 from tree import *
+sys.path.insert(1, os.path.join(H, '..')); import prochk
 import ev
 LQ, PQ, YQ = '2026Q3', '2026Q2', '2025Q3'
 _p = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../public/prokr.js')).read(); P = json.loads(_p[_p.index('{'):_p.rindex('}') + 1]); QS = P['Q']; C = P['cols']
@@ -126,6 +127,10 @@ def combos(L, tabs, secs):
                         for key, p in (('ar', '^매출채권'), ('inv', '^재고자산'), ('gw', '영업권$'), ('pay', '^총 ?이전대가')):
                             if re.search(p, c[0]) and key not in o['it']: o['it'][key] = [v * 1e-5, k + 1]
                 out.append(o) if not any(z['d'] == o['d'] for z in out) else 0
+    for z in out: z['n'] = '' if re.search(r'사업결합.{0,4}합계', z['n']) else z['n']   # 표의 합계 칸은 회사 이름이 아니에요
+    N = [z for z in out if not z.get('same')]
+    for j, z in enumerate(N):
+        a = next((a for a, s in reversed(S) if a <= z['l']), 0); b = next((x for x, _ in secs if x > a), len(L)); z['biz'] = prochk.bizbuy(z['n'], L[a:b], j, len({y['n'] for y in N}) == 1)   # 회사를 산 것과 사업만 넘겨받은 것
     seen = set(); return [z for z in out if not ((z['n'], z['d']) in seen or seen.add((z['n'], z['d'])))]
 def told(x, k):
     """그 숫자의 까닭이 문장 안에 있는가. '이로 인해'만 있거나, 매출의 까닭 뒤에 영업이익 숫자만 붙은 문장은 받지 않아요"""
@@ -409,7 +414,7 @@ class B:
                 x1, x0 = a_[0][-1] * t.unit, b_[0][-1] * t.unit
                 if abs(x1 - x0) >= .25 * abs(q['rev'] or 1): s.add('tie', k='note', of='rev', say=f"매출로 잡았지만 아직 돈을 청구하지 않은 몫(계약자산)이 작년 말 {W(x0)}에서 {W(x1)}으로 {mv(x1 - x0)}어요. 이번 석 달 매출은 {W(q['rev'])}이에요.", src=[s.src(a_[1]), s.src(b_[1])] + F('rev'))
                 break
-        S4 = lambda k: (lambda v: None if None in v else sum(v))([s.T.get(BACK(LQ, i), {}).get(k) for i in range(4)]); o4, c4 = (q.get('op'), q.get('cfo')) if s.yr else (S4('op'), S4('cfo'))
+        S4 = lambda k: (lambda v: None if None in v else sum(v))([s.T.get(BACK(LQ, i), {}).get(k) for i in range(4)]); o4, c4 = (q.get('op'), q.get('cfo')) if s.yr else (None if 'op' in (P.get('re', {}).get(s.c, {}).get('h', []) + P.get('re', {}).get(s.c, {}).get('l', [])) else S4('op'), S4('cfo'))
         if o4 and c4 is not None and o4 > 50 and c4 < o4 * .4: s.add('tie', k='clash', of='cfo', say=f"{'한 해' if s.yr else '최근 1년'} 영업이익은 {W(o4)}인데 영업으로 들어온 현금은 {W(c4)}이에요.", src=[{'doc': 'F', 'q': f'{BACK(LQ, 3)}~{LQ} 합: 영업이익 {W(o4)}, 영업현금흐름 {W(c4)}'}])
     def pack(s):
         s.EV = ev.events(s.c, '20210101', ev.QE if s.yr else '20261231'); a = next((x for x, n in s.secs if n.startswith('II.')), 0); b = next((x for x, n in s.secs if n.startswith('III.')), len(s.L)); s.TX = sent(s.L, s.secs, a, b) + [x for z, n in s.secs if re.match(r'IV\. .*경영진단|IV\. 이사', n) and s.yr for x in sent(s.L, s.secs, z, next((y for y, m in s.secs if y > z and re.match(r'(?:V|VI)\. ', m)), len(s.L)))][:60]; s.CB = combos(s.L, s.tabs, s.secs); s.ab = (a, b)
@@ -439,13 +444,13 @@ class B:
         # 1) 인수: 주석의 취득일과 넘겨받은 것
         for z in s.CB:
             if z.get('same'): s.add('no', t='같은 지배 아래 계열사끼리의 합병', say='연결 숫자에는 처음부터 들어 있던 회사들이라 늘거나 줄지 않아요.', src=[s.src(z['l'], q=z['q'])]); continue
-            nz = re.sub(r'(?:,? ?\b(?:Inc|LLC|Ltd|Co)\b\.?)+', '', z['n'].split(' 및 ')[0].split(', N')[0]).strip(' ,.') or z['n'][:30] or '이름을 적지 않은 회사'; day = f"{z['d'][:4]}년 {int(z['d'][4:6])}월"
+            nz = re.sub(r'(?:,? ?\b(?:Inc|LLC|Ltd|Co)\b\.?)+', '', z['n'].split(' 및 ')[0].split(', N')[0]).strip(' ,.') or z['n'][:30] or '이름을 적지 않은 회사'; day = f"{z['d'][:4]}년 {int(z['d'][4:6])}월"; bz = z.get('biz'); got_ = (f'{day}에 넘겨받은 {nz}' if prochk.BIZN.search(nz) else f'{day}에 {nz}에서 넘겨받은 사업') if bz else f'{day}에 산 {nz}'; when_ = '넘겨받은 때가' if bz else '산 때가'; it_ = '이 사업이' if bz else '이 회사가'
             if not re.search(r'㈜|\(주\)|주식회사|[A-Za-z]{3}|유한|법인|홀딩스|그룹|사업|공사|투자|시스템|테크', z['n']): continue
             part = ev.days(ev.YS, z['d']) / (ev.days(ev.YS, ev.YE) + 1) if ev.YS < z['d'] <= ev.YE else 0
             if part >= .25 and dr is not None and dr > 0:
-                s.cand('rev', f'{day}에 산 {nz}', '크기와 때가 맞음' if part > .5 else '때만 맞음', [f"1년 전에는 산 날부터 끝까지 {ev.days(z['d'], ev.YE) + 1}일치만 들어 있었고, 이번에는 처음부터 끝까지 들어 있어요."], None, miss='이 회사가 보탠 매출이 얼마인지 나눈 숫자는 찾지 못했어요.', src=[s.src(z['l'], q=z['q'])]); continue
+                s.cand('rev', got_, '크기와 때가 맞음' if part > .5 else '때만 맞음', [f"1년 전에는 {'넘겨받은' if bz else '산'} 날부터 끝까지 {ev.days(z['d'], ev.YE) + 1}일치만 들어 있었고, 이번에는 처음부터 끝까지 들어 있어요."], None, miss=f'{it_} 보탠 매출이 얼마인지 나눈 숫자는 찾지 못했어요.', src=[s.src(z['l'], q=z['q'])]); continue
             if z['d'] > ev.QE or z['d'] <= ev.YE:
-                s.add('no', t=f'{nz} 인수', say=f"{day}에 샀어요. {'이번 석 달 뒤의 일이에요.' if z['d'] > ev.QE else '1년 전 석 달에도 이미 들어 있었어요.' if z['d'] <= ev.YS else '1년 전 석 달의 일부에도 들어 있었어요.'}", src=[s.src(z['l'], q=z['q'])]); continue
+                s.add('no', t=f'{nz} 인수', say=f"{day}에 {'사업을 넘겨받았어요' if bz else '샀어요'}. {'이번 석 달 뒤의 일이에요.' if z['d'] > ev.QE else '1년 전 석 달에도 이미 들어 있었어요.' if z['d'] <= ev.YS else '1년 전 석 달의 일부에도 들어 있었어요.'}", src=[s.src(z['l'], q=z['q'])]); continue
             key = max(re.findall(r'[A-Za-z가-힣]{3,}', nz) or [''], key=len); a, b = s.ab; men = [i + 1 for i in range(a, b) if key.lower() in s.L[i].lower()] if len(key) >= 4 else []
             many = len({y['d'] + y['n'] for y in s.CB if not y.get('same') and ev.YE < y['d'] <= ev.QE}) > 1
             sgm = [w for lab, i, use, x in s.S if lab == 'rev' for w in use if w.v[i + 1] is not None and w.v[i] > 0 and w.v[i + 1] < .2 * w.v[i]]
@@ -455,23 +460,23 @@ class B:
                 if sgm and (both or not many):
                     i = 0 if w.per == '3' else 2; rest = dr - w.d(0) if i == 0 else None; ln = both[0] if both else None; snip = None
                     if ln: L_ = s.L[ln - 1]; p = L_.lower().find(key.lower()); snip = L_[max(0, p - 90):p + 170]
-                    cand('rev', f'{day}에 산 {nz}', '글로 확인' if both else '크기와 때가 맞음', ['산 때가 견주는 1년 사이예요.', f"{re.sub(' ?매출(?:액)?$', '', clean(w.name))} 매출이 {W(w.v[i + 1])}에서 {W(w.v[i])}으로 새로 생기다시피 했어요."] + (['사업 설명이 이 회사를 그 부문과 함께 적었어요.'] if both else []), [f"{clean(w.name)} 몫을 빼면 나머지 매출은 {W(-rest)} 줄었어요."] if rest is not None and rest < 0 else None, w.d(i), abs(dr) if i == 0 else None, src=[s.src(z['l'], q=z['q']), s.src(w.src[1])] + ([s.src(ln, q=snip)] if ln else []))
-                else: cand('rev', f'{day}에 산 {nz}', '때만 맞음', ['산 때가 견주는 1년 사이예요.'], None, miss='이 회사가 보탠 매출이 얼마인지 보고서에 없어요.', src=[s.src(z['l'], q=z['q'])])
+                    cand('rev', got_, '글로 확인' if both else '크기와 때가 맞음', [f'{when_} 견주는 1년 사이예요.', f"{re.sub(' ?매출(?:액)?$', '', clean(w.name))} 매출이 {W(w.v[i + 1])}에서 {W(w.v[i])}으로 새로 생기다시피 했어요."] + (['사업 설명이 이 회사를 그 부문과 함께 적었어요.'] if both else []), [f"{clean(w.name)} 몫을 빼면 나머지 매출은 {W(-rest)} 줄었어요."] if rest is not None and rest < 0 else None, w.d(i), abs(dr) if i == 0 else None, src=[s.src(z['l'], q=z['q']), s.src(w.src[1])] + ([s.src(ln, q=snip)] if ln else []))
+                else: cand('rev', got_, '때만 맞음', [f'{when_} 견주는 1년 사이예요.'], None, miss=f'{it_} 보탠 매출이 얼마인지 보고서에 없어요.', src=[s.src(z['l'], q=z['q'])])
             for k in ('inv', 'ar'):
                 it = z.get('it', {}).get(k)
                 if not (it and q.get(k) and y.get(k) and it[0] > 0): continue
                 d = q[k] - y[k]; t = NAME[k]
                 if d <= .03 * q[k] or it[0] < .08 * d: continue
                 if k == 'ar' and re.search('기타 ?채권|기타 ?수취|미수', s.L[it[1] - 1].split(' | ')[0]): s.add('no', t=f'{nz}에서 넘겨받은 매출채권', say='주석이 매출채권과 기타채권을 한 줄에 적어서, 매출채권만 얼마인지 몰라요.', src=[s.src(it[1])]); continue
-                cand(k, f'{day}에 산 {nz}에서 넘겨받은 {t}', '숫자로 확인', [f"산 날 넘겨받은 {iga(t)} {W(it[0])}이에요. 1년 사이 늘어난 {W(d)}과 견주면 {it[0] / d * 100:.0f}% 크기예요." if it[0] <= d else f"산 날 넘겨받은 {iga(t)} {W(it[0])}으로, 1년 사이 늘어난 {W(d)}보다 커요."], None, it[0], d, miss='산 뒤에 얼마나 팔리거나 받았는지는 몰라요.', src=[s.src(z['l'], q=z['q']), s.src(it[1])] + [{'doc': 'F', 'q': f"{NAME[k]} {LQ} {q[k]:,.1f}억 원, {YQ} {y[k]:,.1f}억 원"}])
+                cand(k, (f'{day}에 {nz}의 사업과 함께 넘겨받은 {t}' if bz else f'{day}에 산 {nz}에서 넘겨받은 {t}'), '숫자로 확인', [f"{'' if bz else '산 날 '}넘겨받은 {iga(t)} {W(it[0])}이에요. 1년 사이 늘어난 {W(d)}과 견주면 {it[0] / d * 100:.0f}% 크기예요." if it[0] <= d else f"{'' if bz else '산 날 '}넘겨받은 {iga(t)} {W(it[0])}으로, 1년 사이 늘어난 {W(d)}보다 커요."], None, it[0], d, miss=f"{'넘겨받은' if bz else '산'} 뒤에 얼마나 팔리거나 받았는지는 몰라요.", src=[s.src(z['l'], q=z['q']), s.src(it[1])] + [{'doc': 'F', 'q': f"{NAME[k]} {LQ} {q[k]:,.1f}억 원, {YQ} {y[k]:,.1f}억 원"}])
         # 2) 공시 사건: 닿는 때, 방향, 크기
         T = []; LB = {'order': '공급계약', 'cancel': '계약 해지', 'fac': '시설투자', 'halt': '생산이나 거래 중단', 'acq': '지분 인수', 'disp': '지분이나 자산 매각', 'note': '주요 경영사항', 'acc': '중대재해', 'fine': '벌금', 'merge': '합병이나 분할', 'debt': '돈 빌림', 'cap': '유상증자', 'law': '소송'}
         for e in s.EV:
             if e['d'] < ev.OLD: continue
             if e.get('sub') and not s.owns(e['sub']): e['k0'] = e['k']; e['skip'] = 1
-            st_, r, m = ev.reach(e) if not e.get('skip') else ('아님', '연결에 들어가는 회사인지 주석에서 확인되지 않은 자회사의 일', None); n = (e.get('n') or '').strip(' -') or '이름을 밝히지 않은 ' + LB[e['k']]; e['nn'] = n; amt = e.get('amt')
-            x = s.add('event', d=e['d'], k=e['k'], t=n[:90], lab=LB[e['k']], amt=round(amt / 1e8, 1) if amt else None, who=e.get('who'), a=e.get('a'), b=e.get('b'), sub=e.get('sub'), hit={'닿음': 1, '가능': 1, '모름': 0, '아님': -1}[st_], how=r, fix=[{'no': h[0], 'd': h[1], 'amt': round(h[2] / 1e8, 1) if h[2] else None, 'end': h[3]} for h in e['hist']], chg=e.get('chg'), src=s.evsrc(e, [k for k in ('n', 'amt', 'a', 'b', 'own', 'why') if k in e['src']][:4])); T.append((e, st_, r, m, x))
-            if st_ == '아님' and ev.YE < e['d'] <= ev.QE: s.add('no', t=f"{LB[e['k']]} {n[:60]}", say=r + '.', ev=x['id'], src=x['src'][:2])
+            st_, r, m = ev.reach(e) if not e.get('skip') else ('아님', '연결에 들어가는 회사인지 주석에서 확인되지 않은 자회사의 일', None); n = (e.get('n') or '').strip(' -') or '이름을 밝히지 않은 ' + LB[e['k']]; e['nn'] = n; lb_ = '영업 양수' if e['k'] == 'acq' and '영업양수' in e['title'].replace(' ', '') else LB[e['k']]; amt = e.get('amt')
+            x = s.add('event', d=e['d'], k=e['k'], t=n[:90], lab=lb_, amt=round(amt / 1e8, 1) if amt else None, who=e.get('who'), a=e.get('a'), b=e.get('b'), sub=e.get('sub'), hit={'닿음': 1, '가능': 1, '모름': 0, '아님': -1}[st_], how=r, fix=[{'no': h[0], 'd': h[1], 'amt': round(h[2] / 1e8, 1) if h[2] else None, 'end': h[3]} for h in e['hist']], chg=e.get('chg'), src=s.evsrc(e, [k for k in ('n', 'amt', 'a', 'b', 'own', 'why') if k in e['src']][:4])); T.append((e, st_, r, m, x))
+            if st_ == '아님' and ev.YE < e['d'] <= ev.QE: s.add('no', t=f"{lb_} {n[:60]}", say=r + '.', ev=x['id'], src=x['src'][:2])
         od = [(e, m, x) for e, a, r, m, x in T if e['k'] == 'order' and a == '가능' and m and m > 0]; ship = [z for z in od if re.search(r'(?:운반|컨테이너|탱커|여객|원유|벌크)\S*선|LNGC|VLAC|VLCC|LPGC|선박(?!엔진)|DWT|해양생산|FPSO|시추|FSRU|척(?:\W|$)|PCTC|FLNG', z[0]['nn'])]; od = [z for z in od if z not in ship]
         if ship: s.add('no', t=f'1년 사이 시작한 배 계약 {len(ship)}건', say='배는 짓는 만큼 매출이 잡혀서, 계약한 지 1년이 안 된 배를 기간에 고르게 나눠 셈할 수 없어요.', src=[x['src'][0] for _, _, x in ship[:3]])
         if od and dr is not None:
@@ -492,7 +497,7 @@ class B:
                 else: s.add('no', t=f'{n} 해지', say='매출이 줄지 않았어요. 방향이 반대예요.' if dr else '이 회사 숫자에 닿는 줄을 찾지 못했어요.', src=x['src'][:2])
             elif e['k'] == 'fac': s.add('no', t=f'{n} 완공', say='다 지었지만 여기서 나온 매출이 얼마인지 보고서에 없어요.', src=x['src'][:2])
             elif e['k'] == 'acq' and re.search('가칭|신설', n): s.add('no', t=n, say='새로 세우는 회사라 이번 석 달 매출에 보탠 것이 거의 없어요.', src=x['src'][:2])
-            elif e['k'] == 'acq' and not s.CB and dr and dr > 0: cand('rev', f'{day}에 산 {n}', '때만 맞음', ['산 때가 견주는 1년 사이예요.'], None, miss='이 회사가 보탠 매출이 보고서에 없어요.', src=x['src'])
+            elif e['k'] == 'acq' and not s.CB and dr and dr > 0: bz = '영업양수' in e['title'].replace(' ', ''); cand('rev', f'{day}에 {n}에서 넘겨받은 사업' if bz else f'{day}에 산 {n}', '때만 맞음', [('넘겨받은' if bz else '산') + ' 때가 견주는 1년 사이예요.'], None, miss=('이 사업이' if bz else '이 회사가') + ' 보탠 매출이 보고서에 없어요.', src=x['src'])
             if e['k'] == 'halt' and a == '닿음' and not e.get('b'): s.add('unk', of='rev', t='halt', say=f"{n[:50]}을 언제 다시 돌렸는지 공시에 없어요.", src=x['src'][:1])
         # 3) 회사가 스스로 적은 말
         cap = lambda x: (x['h'] + ': ' if x['h'] else '') + x['t'][:170] + ('…' if len(x['t']) > 170 else '')

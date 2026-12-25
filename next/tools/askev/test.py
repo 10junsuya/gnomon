@@ -24,7 +24,7 @@ for p in fs:
         ok(not re.search('사세요|파세요|추천|오를 것|내릴 것|전망됩',q['q']),'권유 '+c)
         for d,l,r in q['src']:
             if l and l>0:
-                L=L or read(c).split('\n'); ok(r[:40].strip() in re.sub(r'\s+',' ',L[l-1]) or r[:40].strip() in L[l-1] or any(r[:30].strip() in z for z in L[l-2:l+1]),('원문 줄',c,q['id'],l,r[:60]))
+                L=L or read(c).split('\n')+(lambda y:y[0].split('\n') if y else [])(year(c)); ok(r[:40].strip() in re.sub(r'\s+',' ',L[l-1]) or r[:40].strip() in L[l-1] or any(r[:30].strip() in z for z in L[l-2:l+1]),('원문 줄',c,q['id'],l,r[:60]))
 ok(big<60000,('크기',big))
 # 그 줄이 그 말을 하나: 가동률 칸, 부문 이름과 칸, 정정 전과 후 (tools/linecheck.py)
 import linecheck

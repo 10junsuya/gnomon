@@ -1,6 +1,7 @@
 // 개요의 '이번 분기에 달라진 것'과 회사 소개 한 줄. 상황 장부(projb)가 없는 회사도 우리 자료만으로 만든다: 재무, 공시 제목과 금액, 업종 견주기, 계절.
 // 셈으로 나온 사실만 적고 까닭은 적지 않는다. 회사가 적은 까닭은 원문 줄이 있을 때만(지난해 사업보고서) 따로 붙인다. 시험: node tools/test_delta.mjs
 import {drive, season, among, back} from './prodrive.js';
+import {BIZ} from './prohold.js';
 import {agoOf, agoRaw, noAgo, mix, prevOf, reOf, y0} from './prowas.js';
 
 export const LQ = '2026Q3';
@@ -12,9 +13,13 @@ const sg = v => (Math.abs(v) < .05 ? '0원' : `${v > 0 ? '+' : '−'}${won(Math.
 
 /* ── 소개 ── o = {s: [[이름, 비중]], n: [이름], q: 원문 줄, r: 접수번호} */
 const same = (a, b) => { const f = s => s.replace(/[\s·,()/]/g, ''); return f(a).includes(f(b)) || f(b).includes(f(a)); };
-export function intro(P, t, o) {
-  const ind = P.co[t]?.[2], a = ind && ind !== '기타' ? `${ind} 업종이에요.` : '', L = (o?.s || []).filter(x => x[1] >= 1);
-  if (L.length) { const top = L[0], w = L.length === 1 || top[1] >= 90 ? `2025년 매출의 ${top[1]}%가 ${ro(top[0]).slice(0, top[0].length)}에서 나왔어요.` : `2025년 매출 비중은 ${L.map(x => `${x[0]} ${x[1]}%`).join(', ')}예요.`; return {s: `${a} ${w}`.trim(), q: o.q, r: o.r, k: 's'}; }
+/* 공장 자리나 나라 이름은 물건이 아니다. 물건과 섞여 있으면 뺀다 */
+const SPOT = /(?:캠퍼스|공장|사업장|본사|법인)$|^(?:서울|부산|대구|인천|대전|울산|세종|경기|강원|제주|수원|용인|안산|안양|시흥|시화|반월|평택|화성|이천|안성|김포|파주|오산|군포|광양|여수|포항|구미|경주|경산|김해|창원|마산|진주|양산|거제|천안|아산|당진|서산|청주|진천|음성|충주|군산|익산|전주|완주|김천|칠곡|온산|오창|오송|향남|발안|남동|송도|부평)(?:시|군|구|읍)?\d*$/, LAND = /^(?:국내|해외|내수|수출|한국|대한민국|미국|중국|일본|베트남|인도|인도네시아|유럽|북미|미주|아메리카|아시아|동남아|남미|중남미|중동|러시아|독일|영국|프랑스|태국|대만|멕시코|브라질|폴란드|체코|슬로바키아|헝가리|터키|튀르키예|말레이시아|싱가포르|필리핀|호주|캐나다|아프리카|오세아니아|홍콩)(?: ?(?:지역|등|외))?$/;
+export const spot = x => SPOT.test(x.trim()) || LAND.test(x.trim());
+export function intro(P, t, o0) {
+  const ind = BIZ[t]?.x ? BIZ[t].i[0] : P.co[t]?.[2], a = ind && ind !== '기타' ? `${ind} 업종이에요.` : '', S0 = (o0?.s || []).filter(x => x[1] >= 1), land = S0.length > 0 && S0.every(x => LAND.test(x[0].trim())), o = o0 && {...o0, s: S0.length && !land && spot(S0[0][0]) ? [] : S0.filter(x => land || !spot(x[0])), n: (o0.n || []).filter(x => !spot(x)), m: (o0.m || []).filter(x => !spot(x))}, L = o?.s || [];
+  if (land) return {s: `${a} 2025년 매출은 지역별로 ${L.map(x => `${x[0]} ${x[1]}%`).join(', ')}예요. 제품별 매출은 찾지 못했어요.`.trim(), q: o.q, r: o.r, k: 's'};
+  if (L.length) { L.forEach((x, i) => { L[i] = [x[0].replace(/\s*,\s*/g, '·'), x[1]]; }); const top = L[0], w = L.length === 1 || top[1] >= 90 ? `2025년 매출의 ${top[1]}%가 ${ro(top[0]).slice(0, top[0].length)}에서 나왔어요.` : `2025년 매출 비중은 ${L.map(x => `${x[0]} ${x[1]}%`).join(', ')}예요.`; return {s: `${a} ${w}`.trim(), q: o.q, r: o.r, k: 's'}; }
   if (o?.n?.length && !(o.n.length === 1 && ind && same(o.n[0], ind))) return {s: `${a} 사업보고서에 적힌 주요 제품과 사업은 ${o.n.join(', ')}${bat(o.n.at(-1)) ? '이에요' : '예요'}.`.trim(), q: o.q, r: o.r, k: 'n'};
   if (o?.m?.length) return {s: `${a} 공장에서 만드는 것으로 적힌 품목은 ${o.m.join(', ')}${bat(o.m.at(-1)) ? '이에요' : '예요'}.`.trim(), q: o.q, r: o.r, k: 'm'};
   if (FIN.test(ind || '')) return {s: a, q: [], k: ''}; return a ? {s: `${a} 제품별 매출은 사업보고서에서 찾지 못했어요.`, q: [], r: o?.r, k: ''} : null;
@@ -58,6 +63,12 @@ export function indRev(P, t) {
 /* 두 값의 말. 앞 숫자가 아주 작으면 %를 쓰지 않는다 */
 const move = (k, a, b, when = '1년 전') => { const n = NM[k], up = a > b; if (b > 0 && a > 0) { const g = (a / b - 1) * 100; return Math.abs(g) < .5 ? `${eun(n)} ${won(a)}으로 ${when}과 거의 같아요.` : `${iga(n)} ${when} ${won(b)}에서 ${won(a)}으로 ${b < 5 || g > 900 ? '' : `${pc(g)} `}${up ? '늘었어요' : '줄었어요'}.`; } if (k === 'cfo') return `${iga(n)} ${when} ${won(b)}에서 ${won(a)}으로 바뀌었어요.`; if (b <= 0 && a > 0) return `${iga(n)} ${when} ${won(b)}에서 ${won(a)}으로 흑자가 됐어요.`; if (b > 0) return `${iga(n)} ${when} ${won(b)}에서 ${won(a)}으로 적자가 됐어요.`; const L = n.replace('이익', '손실'); return Math.abs(a - b) < Math.max(.5, Math.abs(b) * .005) ? `${iga(L)} ${won(-a)}으로 ${when}과 거의 같아요.` : `${iga(L)} ${when} ${won(-b)}에서 ${won(-a)}으로 ${a < b ? '커졌어요' : '줄었어요'}.`; };
 export {move as moveSay};
+/* 적자가 낀 때: 이익률로 나누면 '매출이 준 몫이 +'처럼 거꾸로 읽힌다. 매출과 비용이 얼마씩 늘고 줄었는지 금액으로만 말한다 */
+function costs(r, y, T) {
+  const ok = (...a) => a.every(v => v != null && isFinite(v)); if (Math.abs(T) < 1 || !ok(r.rev, y.rev)) return ''; const L = [['매출', r.rev - y.rev]], c = ok(r.cogs, y.cogs) ? r.cogs - y.cogs : null, g = ok(r.sga, y.sga) ? r.sga - y.sga : null;
+  if (c != null && g != null) { const o = L[0][1] - c - g - T; L.push(['매출원가', c], ['판관비', g]); if (Math.abs(o) >= Math.max(1, Math.abs(T) * .1)) L.push(['그 밖의 영업비용', o]); } else L.push(['영업비용', L[0][1] - T]);
+  const Z = L.filter(x => Math.abs(x[1]) >= Math.max(.5, Math.abs(T) * .05)), w = d => Z.filter(x => x[1] * d > 0).map(x => `${iga(x[0])} ${won(Math.abs(x[1]))}`).join(', '), u = w(1), n = w(-1); return u && n ? ` ${u} 늘었고, ${n} 줄었어요.` : u || n ? ` ${u || n} ${u ? '늘었어요' : '줄었어요'}.` : '';
+}
 
 /* 모두 모으기. D 분기 표(ProCo table), X evx 줄, o 소개 재료. → [{h, a: [{id, s, big, dim, k: 재무 칸, no: 공시 번호, drv, it}]}] */
 export function delta({P, t, D, X, one}) {
@@ -65,7 +76,7 @@ export function delta({P, t, D, X, one}) {
   const A = [], main = ['rev', 'op', 'ni'].filter(k => ok(r[k])), lone = main.filter(k => !ok(y?.[k]));
   for (const k of main) {
     if (!ok(y?.[k])) continue; const a = r[k], b = y[k]; let s = move(k, a, b);
-    if (k === 'op' && ok(r.rev, y.rev) && r.rev > 0 && y.rev > 0) { const g = drive('op', r, y).find(x => x.h === '매출과 이익률로 나누면'); if (g) { const z = g.r.filter(x => Math.abs(x[1]) >= Math.max(.5, Math.abs(g.T) * .1)).sort((p, q) => Math.sign(g.T) * (q[1] - p[1])), f = z.filter(x => x[1] * g.T > 0), rv = z.filter(x => x[1] * g.T < 0), W = x => { const d = x[0] === '매출 규모' ? `매출이 ${r.rev > y.rev ? '는' : '준'} 몫` : x[0] === '원가율' ? `원가율이 ${x[1] < 0 ? '오른' : '내린'} 몫` : x[0] === '판관비율' ? `판관비율이 ${x[1] < 0 ? '오른' : '내린'} 몫` : '그 밖의 비용 몫'; return `${d}이 ${sg(x[1])}`; }; if (f.length && Math.abs(g.T) >= 1) s += ` ${g.T > 0 ? '늘린' : '줄인'} 쪽은 ${f.slice(0, 2).map(W).join(', ')}이에요.${rv.length ? ` 거꾸로 ${W(rv.at(-1))}이에요.` : ''}`.replace(/원이에요/g, '원이에요'); } }
+    if (k === 'op' && ok(r.rev, y.rev) && r.rev > 0 && y.rev > 0) { const g = drive('op', r, y).find(x => x.h === '매출과 이익률로 나누면'); if (g) { const z = g.r.filter(x => Math.abs(x[1]) >= Math.max(.5, Math.abs(g.T) * .1)).sort((p, q) => Math.sign(g.T) * (q[1] - p[1])), f = z.filter(x => x[1] * g.T > 0), rv = z.filter(x => x[1] * g.T < 0), W = x => { const d = x[0] === '매출 규모' ? `매출이 ${r.rev > y.rev ? '는' : '준'} 몫` : x[0] === '원가율' ? `원가율이 ${x[1] < 0 ? '오른' : '내린'} 몫` : x[0] === '판관비율' ? `판관비율이 ${x[1] < 0 ? '오른' : '내린'} 몫` : '그 밖의 비용 몫'; return `${d}이 ${sg(x[1])}`; }; if (f.length && Math.abs(g.T) >= 1) s += ` ${g.T > 0 ? '늘린' : '줄인'} 쪽은 ${f.slice(0, 2).map(W).join(', ')}이에요.${rv.length ? ` 거꾸로 ${W(rv.at(-1))}이에요.` : ''}`.replace(/원이에요/g, '원이에요'); } else s += costs(r, y, a - b); }
     if (k === 'ni' && ok(r.op, y.op)) { const d = a - b, o = r.op - y.op, e = d - o; if (Math.abs(e) >= Math.max(1, Math.abs(d) * .5) && Math.abs(e) >= Math.abs(o)) s += ` 영업이익보다 영업 밖 손익과 세금이 더 크게 움직였어요(${sg(e)}).`; }
     A.push({id: k, k, s, big: 1});
   }
@@ -80,7 +91,7 @@ export function delta({P, t, D, X, one}) {
   const I = indRev(P, t); if (I) B.push({id: 'ind', s: `같은 업종(${P.co[t][2]}) ${I.n}곳 가운데 매출이 늘어난 곳은 ${I.up}곳이에요. 중앙값은 ${I.md >= 0 ? '+' : '−'}${pc(I.md)}, 이 회사는 ${I.me >= 0 ? '+' : '−'}${pc(I.me)}로 증가율이 높은 순서로 ${I.rank}번째예요.`});
   put('계절과 업종', B);
   const T = ev(P, t, D, X); if (T.length) put('큰 공시', top4(T)); else if (X) out.push({h: '큰 공시', a: [{id: 'noev', dim: 1, s: '7월 뒤에 난 큰 계약, 증자, 최대주주 변경, 거래소 조치 공시는 없어요.'}]});
-  const C = Object.entries(one?.w || {}).map(([k, s]) => ({id: 'w' + k, dim: 1, s: `지난해 ${NM[k]}을 두고 회사가 사업보고서에 적은 말: “${s}”`, q: s})); put('까닭', C.length ? [...C, {id: 'nw', dim: 1, s: '지난해 이야기예요. 이번 분기 보고서의 글은 아직 받지 못했어요.'}] : [{id: 'nw', dim: 1, s: '이번 분기 보고서의 글을 아직 받지 못해서 까닭은 적지 않았어요. 어디서 움직였는지까지만 셈했어요.'}]);
+  const C = Object.entries(one?.w || {}).map(([k, s]) => ({id: 'w' + k, dim: 1, s: `지난해 ${NM[k]}을 두고 회사가 사업보고서에 적은 말: “${s}”`, q: s})); put('까닭', C.length ? [...C, {id: 'nw', dim: 1, s: '지난해 이야기예요. 이번 분기 보고서의 글은 아직 읽지 못했어요.'}] : [{id: 'nw', dim: 1, s: '이번 분기 보고서의 글을 아직 읽지 못해서 까닭은 적지 않았어요. 어디서 움직였는지까지만 셈했어요.'}]);
   return out;
 }
 /* 네 갈래까지 적고, 남은 갈래는 이름만 알려 준다 */

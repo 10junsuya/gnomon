@@ -87,7 +87,7 @@ const inQ = [[`1년 전 수준인 ${N}일`, (x, a) => day(a, x.y.ard)], ['비어
 const has = (s, v) => (s.match(/\d[\d,]*(?:\.\d+)?/g) || []).some(n => Math.abs(num(n) - v) < .06 || Math.abs(num(n) * 100 - v) < .06 || Math.abs(num(n) / 100 - v) < .06);
 const squash = s => s.replace(/\([^)]*\)?/g, '').replace(/[\s…]/g, '').replace(/(공급)?계약(체결)?(의?건)?$/, '').replace(/등$/, '').replace(/(공급)?계약(체결)?(의?건)?$/, '').replace(/[.]/g, '').replace(/^-?계약명:/, '');
 let nq = 0, ns = 0; const bad = [], odd = {}, tally = {};
-export const ctxOf = t => { const D = L.asAgo(L.table(P, t), Q), at = n => D[ago(n)] || {}, f = ld('fact', 'PROFACT', t); const S = (k, n = 0) => { let s = 0; for (let i = n; i < n + 4; i++) { const v = at(i)[k]; if (v == null) return null; s += v; } return s; };
+export const ctxOf = t => { const D = L.asAgo(L.table(P, t), Q), at = n => D[ago(n)] || {}, f = ld('fact', 'PROFACT', t); const S = (k, n = 0) => { const m = n ? null : P.re?.[t]?.m?.[k]; if (m != null) return m; /* 앞 분기가 고쳐진 회사는 보고서로 확인한 최근 1년 */ let s = 0; for (let i = n; i < n + 4; i++) { const v = at(i)[k]; if (v == null) return null; s += v; } return s; };
   const x = {t, D, at, q: at(0), y: at(4), p: at(1), S, f, Q: Object.keys(D).filter(k => k <= Q), B: globalThis.BELOW?.co?.[t], deals: k => (f?.deal || []).filter(d => d.k === k && (k !== 'inv' || !d.sub)), nameOk: (n, d) => { const a = squash(n), b = squash((d || '이름을 밝히지 않은 계약').replace(/^당사 /, '')); return !!a && (b.includes(a) || a.includes(b)); }}; x.g = (x.q.rev / x.y.rev - 1) * 100; return x; };
 export const facts = (x, s) => { const z = R.find(([r]) => r.test(s)); return z ? {ok: !!z[1](x, ...z[0].exec(s).slice(1)), r: String(z[0])} : null; };
 for (const t of all.filter(c => P.co[c])) {

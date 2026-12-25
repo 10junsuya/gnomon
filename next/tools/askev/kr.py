@@ -1,6 +1,13 @@
 """분기보고서 글에서 증거를 뽑는 연장통. 언어 모델 없음."""
 import gzip,re,json,os
 F=os.environ.get('FILINGS','/tmp/filings-kr')+'/%s.txt.gz'
+BK=os.environ.get('CORPUS','/tmp/ai-j13/corpus/kr')+'/%s.json.gz'
+def year(c):
+    """분기보고서만 받은 회사: 사업보고서의 '3. 원재료 및 생산설비' 장을 보고서 글 모음에서. → (글, 접수번호, 접수한 날) 또는 None"""
+    if not os.path.exists(BK%c): return None
+    R=json.load(gzip.open(BK%c,'rt',encoding='utf8'))['reports']; r=R.get('2025') or {}
+    if not r.get('biz') or not r.get('r'): return None
+    return '\n'.join(['=== 사업보고서 (2025.12) ===']+[l for t,s in r['biz'].items() if t.startswith('3.') for l in ['## '+t]+s.split('\n')]),r['r'],r.get('d') or r['r'][:8]
 def read(c):
     with gzip.open(F%c,'rt',encoding='utf8') as f: return f.read()
 def load(c):

@@ -1,5 +1,5 @@
 // 잠깐 보기: 다른 회사로 넘어가지 않고 오른쪽 칸에서 그 회사 숫자를 본다. 지금 회사와 나란히 놓는다
-import {agoOf} from './prowas';
+import {agoOf, eqSay} from './prowas';
 const ROW = [['rev', '매출'], ['revg', 'YoY', 'pct'], ['op', '영업이익'], ['opm', '영업이익률', 'pct'], ['ni', '순이익'], ['invd', '재고일수 (DIO)', 'day'], ['ard', '매출채권일수 (DSO)', 'day'], ['capex', 'CAPEX'], ['debt', '부채비율', 'pct']], U = {pct: '%', day: '일'};
 const qn = q => `${q.slice(2, 4)}.${q.slice(5)}Q`;
 
@@ -16,12 +16,12 @@ function Bars({d, Q, k, t, fmt}) {
 }
 
 export default function ProPeek({me, it, Q, q, hide = [], fmt, close, over, go}) {
-  const rows = ROW.filter(([k]) => !hide.includes(k) && it.d[q]?.[k] != null);
+  const rows = ROW.filter(([k]) => !hide.includes(k) && (it.d[q]?.[k] != null || k === 'debt' && eqSay(it.d[q])));
   return <div className="tsrc pk"><button type="button" className="pkx" onClick={close}><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4" /></svg>보던 내용으로</button>
     <h2>{it.n}<small>{it.g}</small></h2>
     <Bars d={it.d} Q={Q.slice(-12)} k="rev" t="매출" fmt={fmt} /><Bars d={it.d} Q={Q.slice(-12)} k="op" t="영업이익" fmt={fmt} />
     <table className="pkt"><thead><tr><th>{`${q.slice(0, 4)}년 ${q.slice(5)}분기`}<small>억 원</small></th><th>{it.n}</th><th>{me.n}</th></tr></thead>
       <tbody>{rows.map(([k, t, u]) => <tr key={k}><th scope="row">{t}</th>{[it, me].map((s, i) => { const v = s.d[q]?.[k]; return <td key={i} className={v < 0 ? 'neg' : ''}>{fmt(v, u)}{v != null && U[u]}</td>; })}</tr>)}</tbody></table>
-    <p className="tno">{fsLine(it.n, me.n)}</p>
+    {[it, me].filter(s => eqSay(s.d[q])).map(s => <p key={s.n} className="tno">{s.n}: {eqSay(s.d[q], 1).replace('셈하지', '부채비율을 셈하지')}.</p>)}<p className="tno">{fsLine(it.n, me.n)}</p>
     <div className="pkg"><button type="button" onClick={over}>{me.n} 그래프에 겹치기</button><button type="button" onClick={go}>{it.n} 화면으로 가기</button></div></div>;
 }
