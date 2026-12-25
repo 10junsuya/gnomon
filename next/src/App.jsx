@@ -39,9 +39,9 @@ function Top({on}) {
       <a className="skip" href="#main" onClick={e => { e.preventDefault(); const m = document.querySelector('main'); if (m) { m.tabIndex = -1; m.focus(); m.scrollIntoView(); } }}>본문으로</a>
       <nav className="wide-nav" aria-label="주 메뉴">{links}</nav>
       <Find placeholder="회사 이름이나 기호" />
-      <a className="btn sm prow" href="?s=pro">Pro workspace</a>
+      <a className="btn sm prow" href="?s=pro">GNOMON Desk</a>
       <button type="button" className="btn sm menub" aria-expanded={open} aria-controls="mnav" onClick={() => setOpen(!open)}>{open ? '닫기' : '메뉴'}</button>
-      <nav className="mnav" id="mnav" aria-label="주 메뉴" hidden={!open}>{links}<a href="?s=pro">Pro workspace</a></nav>
+      <nav className="mnav" id="mnav" aria-label="주 메뉴" hidden={!open}>{links}<a href="?s=pro">GNOMON Desk</a></nav>
     </header>
   );
 }
@@ -86,7 +86,7 @@ function Pro() {
   return (
     <main className="page pro">
       {save && <Suspense fallback={null}><ProSave onClose={() => setSave(false)} companies={pro.rows.map(r => r[0])} today={pro.date} /></Suspense>}
-      <div className="tabs sub" role="tablist" aria-label="Pro 메뉴">{[['today', '오늘'], ['grid', '비교'], ['call', '실적 발표 준비'], ['vu', '밸류업 진단'], ['cal', '달력'], ['find', '회사'], ['map', '산업'], ['out', '내려받기']].map(([k, n]) => <a key={k} role="tab" aria-selected={k === 'today'} href={'?s=pro' + (k === 'today' ? '' : '&p=' + k)}>{n}</a>)}</div>
+      <div className="tabs sub" role="tablist" aria-label="Desk 메뉴">{[['today', '오늘'], ['grid', '비교'], ['call', '실적 발표 준비'], ['vu', '밸류업 진단'], ['cal', '달력'], ['find', '회사'], ['map', '산업'], ['out', '내려받기']].map(([k, n]) => <a key={k} role="tab" aria-selected={k === 'today'} href={'?s=pro' + (k === 'today' ? '' : '&p=' + k)}>{n}</a>)}</div>
       <header className="chd">
         <div><h1>오늘</h1><p className="lead">{pro.folder}, {pro.date}. 내 회사 {pro.me}</p></div>
         <div className="acts"><a className="btn" href="?s=pro&p=folder">폴더 설정</a><button type="button" className="btn pri" onClick={() => setSave(true)}>자료 담기</button></div>
@@ -121,7 +121,7 @@ function Pro() {
   );
 }
 
-const TITLE = {map: '산업 지도', proj: '프로젝트', watch: '관심 회사', cal: '발표 캘린더', ind: '지표', vs: '회사 비교', pro: 'Pro'};
+const TITLE = {map: '산업 지도', proj: '프로젝트', watch: '관심 회사', cal: '발표 캘린더', ind: '지표', vs: '회사 비교', pro: 'GNOMON Desk'};
 export default function App() {
   useState(() => { if (TITLE[S]) document.title = `${TITLE[S]}: 노몬`; });
   return (

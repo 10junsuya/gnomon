@@ -147,7 +147,7 @@ function DealMap({first}) {
             <h3>가장 최근 관계</h3>
             <ul className="rels">{recent.map((r, i) => <Rel key={i} r={r} />)}</ul>
           </>}
-          <p className="note">공정 흐름, 국가, 이익 풀처럼 다른 기준으로 보려면 <a href="?s=pro">Pro workspace</a>의 지형도를 여세요.</p>
+          <p className="note">공정 흐름, 국가, 이익 풀처럼 다른 기준으로 보려면 <a href="?s=pro">GNOMON Desk</a>의 지형도를 여세요.</p>
         </aside>
       </div>}
     </main>
