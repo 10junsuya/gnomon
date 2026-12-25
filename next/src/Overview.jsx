@@ -110,6 +110,7 @@ function Block({c, b, go}) {
   if (b.k === 'nums') return <Nums c={c} ks={b.r} />;
   if (b.k === 'chart') return <Chart c={c} b={b} />;
   if (b.k === 'bars' || b.k === 'steps') return <HBars b={b} steps={b.k === 'steps'} />;
+  if (b.k === '그림') return c.fig?.[b.f] ? <div className="cofig" dangerouslySetInnerHTML={{__html: c.fig[b.f]}} /> : null;   // 우리가 미리 그려 둔 그림 (tools/figs)
   if (b.k === 'note') return <p className="note">{b.t}</p>;
   if (b.k === 'intro') { const s = sec.find(x => x.h === b.h); return s ? <IntroSec s={s} /> : null; }
   if (b.k === '제품') return <Goods c={c} go={go} />;
@@ -151,7 +152,7 @@ export default function Overview({c, go}) {
   return (
     <Ctx.Provider value={{open, cur: f?.k}}>
       {top.length > 0 && <div className="kpis" style={{'--n': top.length}}>{top.map(x => <button type="button" key={x.k} className="kp" aria-expanded={f?.k === x.k} aria-controls="numpanel" onClick={e => open(x, e.currentTarget)}><span>{x.t}</span><b>{x.now}</b><small>{was(x) || x.nq || '1년 전 숫자 없음'}</small></button>)}</div>}
-      {top.length > 0 && <p className="note kn">{qs.length ? `${quarter(qs.sort().at(-1))} 숫자예요. 분기는 달력 기준으로 맞췄어요. ` : ''}{c.q?.rs ? `1년 전 값은 회사가 올해 기준으로 다시 적은 값이에요. ` : ''}숫자를 누르면 지난 분기와 겨루는 회사, 원문이 열려요.</p>}
+      {top.length > 0 && <p className="note kn">{c.priv ? '비상장 회사라 매출과 이익을 공개하지 않아요. 정부 기록과 거래하는 회사의 자료에서 확인한 숫자예요. 숫자를 누르면 뜻과 원문이 열려요.' : <>{qs.length ? `${quarter(qs.sort().at(-1))} 숫자예요. 분기는 달력 기준으로 맞췄어요. ` : ''}{c.q?.rs ? `1년 전 값은 회사가 올해 기준으로 다시 적은 값이에요. ` : ''}숫자를 누르면 지난 분기와 겨루는 회사, 원문이 열려요.</>}</p>}
       <div className="cols">
         <div className="mainc ov">
           {!c.inv && c.intro && <p className="colead">{c.intro.sum}</p>}

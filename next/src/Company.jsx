@@ -61,7 +61,7 @@ function Earn({c}) {
   const [n, setN] = useState(12); const E = c.q;
   if (c.priv) return (
     <div className="wide"><section className="band"><h2>회사가 밝혔거나 보도된 숫자</h2>
-      {c.stated.length ? <div className="tblwrap"><table className="tbl"><thead><tr><th>항목</th><th>내용</th><th>누가 밝혔나</th><th>언제</th></tr></thead><tbody>{c.stated.map((r, i) => <tr key={i}><th scope="row">{r[0]}</th><td className="wrap">{r[1]}</td><td className="wrap">{r[2]}</td><td>{r[3]}</td></tr>)}</tbody></table></div> : <p>아직 정리한 숫자가 없어요.</p>}
+      {c.stated.length ? <div className="tblwrap"><table className="tbl wraps"><thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">누가 밝혔나</th><th scope="col">언제</th></tr></thead><tbody>{c.stated.map((r, i) => <tr key={i}><th scope="row">{r[0]}</th><td data-h="내용">{r[1]}</td><td data-h="누가 밝혔나">{r[2]}</td><td data-h="언제">{r[3]}</td></tr>)}</tbody></table></div> : <p>아직 정리한 숫자가 없어요.</p>}
       <p className="note">비상장 회사라 분기 재무제표를 공시하지 않아요. 공시값이 아니어서 다른 회사와 비교하는 표에는 넣지 않아요.</p></section></div>);
   if (!E?.q?.length) return <div className="wide"><section className="band"><h2>분기별 실적</h2><p>분기마다 실적을 내지 않거나 아직 모으지 못한 회사예요. 최근 숫자는 개요에 있어요.</p></section></div>;
   const all = E.q, rows = (n ? all.slice(-n) : all).slice().reverse(), max = Math.max(1, ...rows.map(r => r[1] || 0));
@@ -136,7 +136,7 @@ export default function Company() {
         {t === 'NVDA' ? <figure className="fig-hero"><Hairline name="rack" label="서버를 층층이 쌓은 AI 서버 랙 그림" /><figcaption>AI 서버 랙. 서버에 마우스를 올리면 빠져나와요</figcaption></figure>
           : hero && <figure className="fig-hero flat"><Art c={c} k={hero.art} /><figcaption>{hero.name}</figcaption></figure>}
       </header>
-      <div className="tabs" role="tablist" aria-label="회사 정보">{TABS.map(n => <button type="button" key={n} role="tab" aria-selected={tab === n} onClick={() => go(n)}>{n}{cnt[n] ? <span>{cnt[n]}</span> : null}</button>)}</div>
+      <div className="tabs" role="tablist" aria-label="회사 정보">{TABS.map(n => <button type="button" key={n} role="tab" aria-selected={tab === n} onClick={() => go(n)}>{c.priv && n === '실적' ? '밝힌 숫자' : n}{cnt[n] ? <span>{cnt[n]}</span> : null}</button>)}</div>
       {tab === '개요' ? <Overview c={c} go={go} /> : tab === '제품' ? <Products c={c} cat={cat} setCat={setCat} /> : tab === '실적' ? <Earn c={c} /> : tab === '거래 상대' ? <Chain c={c} /> : <Compare c={c} />}
     </main>);
 }

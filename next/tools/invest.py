@@ -14,7 +14,7 @@ c 이름 [분기 수] | 차트 제목      한 숫자의 지난 분기 막대
 b 단위 | 차트 제목            가로 막대,  그 아래  * 이름 | 숫자 | 보일 값 | 덧말
 s 단위 | 차트 제목            빼 나가는 막대(매출에서 이익까지),  그 아래  * 이름 | 숫자 | 보일 값 | 덧말   (뺄 것은 음수, 중간 합은 = 을 앞에)
 d 날짜나 때 | 종류 | 내용       최근 일과 회사 예상
-@동전 @제품 @세대 @연혁 @경쟁 @소식 @개요:제목조각       이미 있는 자료를 그 자리에
+@동전 @제품 @세대 @연혁 @경쟁 @소식 @개요:제목조각 @그림:이름(tools/figs)       이미 있는 자료를 그 자리에
 ~ 덧말
 r 제목 ,  그 아래  + 이름 | 기호 | 한 줄        오른쪽 옆 칸 묶음. 없으면 사 오는 곳 · 파는 곳 · 겨루는 곳
 """
@@ -59,6 +59,7 @@ for f in sorted((H/'invest').glob('*.txt')):
             elif k == 'd': (sec['b'][-1]['r'] if sec['b'] and sec['b'][-1]['k'] == 'days' else sec['b'].append({'k': 'days', 'r': []}) or sec['b'][-1]['r']).append(cols(r))
             elif k == '@':
                 if r.startswith('개요:'): h = [s['h'] for s in INTRO[t]['sec'] if r[3:] in s['h']]; sec['b'].append({'k': 'intro', 'h': h[0]}) if len(h) == 1 else bad.append((at, '개요 제목을 못 찾음 ' + r))
+                elif r.startswith('그림:'): g = json.loads((H/'figs'/f'{t}.json').read_text()); sec['b'].append({'k': '그림', 'f': r[3:]}) if r[3:] in g else bad.append((at, '없는 그림 ' + r))
                 elif r in EMB: sec['b'].append({'k': r})
                 else: bad.append((at, '모르는 칸 ' + r))
             elif k == '~': sec['b'].append({'k': 'note', 't': r})
