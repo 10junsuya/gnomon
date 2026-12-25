@@ -801,3 +801,5 @@ select.field { appearance: none; padding-right: 34px; background-image: url("dat
 .earnc{margin-block-end:36px}.ehd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-block-end:14px}.ehd h2{margin:0}.ehd .unit{display:none}
 @media (min-width:761px){.ech .k0{min-inline-size:172px}.ech .k1{min-inline-size:120px}}
 @media (max-width:760px){.ehd .rng{inline-size:100%}.ehd .rng button{flex:1;min-block-size:40px}}
+/* 제품이 많을 때: 왼쪽 목록을 내려도 고른 제품이 보이게 */
+@media (min-width:1024px){.pick2 .pcard{position:sticky;top:12px;align-self:start;max-block-size:calc(100vh - 24px);overflow-y:auto;scrollbar-width:thin}}
