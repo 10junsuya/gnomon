@@ -787,3 +787,14 @@ select.field { appearance: none; padding-right: 34px; background-image: url("dat
 .dvv{grid-template-columns:1fr}.dvv li{display:grid;grid-template-columns:104px 1fr;column-gap:14px;align-items:center;padding-block:10px;border-block-end:1px solid var(--color-rule)}.dvv .pic{grid-row:1/4}.dvv h3{margin:0;grid-column:2;grid-row:1}.dvv p{grid-column:2;grid-row:2}.dv{grid-column:2;grid-row:3;block-size:24px;margin:6px 0 0}.dv::before{inset:0 auto 0 0;border:0;border-inline-start:1px solid var(--color-ink-2)}.dv i,.dv i.up,.dv i.do{inset:5px auto auto 0;block-size:14px;inline-size:calc(var(--v)*1.5px)}.dv b,.dv b.up,.dv b.do{inset:2px auto auto calc(var(--v)*1.5px + 8px)}.two{grid-template-columns:1fr;gap:20px}.six{grid-template-columns:1fr 1fr;gap:26px 18px}.sp span{white-space:normal;line-height:1.3}.bodyw{grid-template-columns:1fr;gap:12px}.bodyf{max-inline-size:280px;margin-inline:auto}
 }
 }
+
+/* 실적 그래프 */
+.ech{margin:4px 0 28px}
+.ech figcaption{display:flex;flex-wrap:wrap;gap:12px 44px;align-items:end;padding-block:4px 14px;color:var(--color-ink)}.ech figcaption p{margin:0}
+.ech .q{font:600 16px/1.4 var(--font-display);min-inline-size:112px}.ech span{display:block;font-size:14px;color:var(--color-ink-2)}.ech b{display:block;font:600 24px/1.3 var(--font-display);font-variant-numeric:tabular-nums}.ech b small{font:400 14px/1 var(--font-body);margin-inline-start:4px}.ech em{display:block;font:400 14px/1.4 var(--font-body);color:var(--color-muted);font-variant-numeric:tabular-nums}
+.ech span::before{content:"";display:inline-block;inline-size:10px;block-size:10px;margin-inline-end:7px;background:var(--color-glyph-3)}.ech .k1 span::before{background:var(--color-accent)}.ech .k2 span::before{block-size:2px;vertical-align:4px;background:var(--color-accent)}
+.ecb{inline-size:100%}.ecb:focus-visible{outline:2px solid var(--color-focus);outline-offset:4px}
+@media (max-width:760px){.ech figcaption{gap:10px 24px}.ech .q{inline-size:100%}.ech b{font-size:20px}}
+.earnc{margin-block-end:36px}.ehd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-block-end:14px}.ehd h2{margin:0}.ehd .unit{display:none}
+@media (min-width:761px){.ech .k0{min-inline-size:172px}.ech .k1{min-inline-size:120px}}
+@media (max-width:760px){.ehd .rng{inline-size:100%}.ehd .rng button{flex:1;min-block-size:40px}}

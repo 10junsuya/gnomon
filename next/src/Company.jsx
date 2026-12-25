@@ -1,9 +1,10 @@
 // 회사 페이지: 회사마다 파일 하나(public/co/<기호>.js)를 불러와 같은 틀에 담는다
-import {useEffect, useState} from 'react';
+import {useEffect, useMemo, useState} from 'react';
 import Hairline from './Hairline';
 import {useWatch} from './watch';
 import {coHref} from './find';
 import {Art, Gens, Plate} from './CoParts';
+import EarnChart from './EarnChart';
 import Overview from './Overview';
 import {prevYear} from './metrics';
 
@@ -58,7 +59,7 @@ const Sources = ({c}) => c.src.length > 0 && (
     <ul>{c.src.map(([n, u], i) => <li key={i}><a href={u} target="_blank" rel="noopener noreferrer">{n}</a></li>)}</ul></details>);
 
 function Earn({c}) {
-  const [n, setN] = useState(12); const E = c.q;
+  const [n, setN] = useState(12); const E = c.q, up = useMemo(() => (n ? (E?.q || []).slice(-n) : E?.q || []), [E, n]);
   if (c.priv) return (
     <div className="wide"><section className="band"><h2>회사가 밝혔거나 보도된 숫자</h2>
       {c.stated.length ? <div className="tblwrap"><table className="tbl wraps"><thead><tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">누가 밝혔나</th><th scope="col">언제</th></tr></thead><tbody>{c.stated.map((r, i) => <tr key={i}><th scope="row">{r[0]}</th><td data-h="내용">{r[1]}</td><td data-h="누가 밝혔나">{r[2]}</td><td data-h="언제">{r[3]}</td></tr>)}</tbody></table></div> : <p>아직 정리한 숫자가 없어요.</p>}
@@ -71,8 +72,12 @@ function Earn({c}) {
   const src = E.src === 'DART' ? `금융감독원 전자공시(DART) 공시 숫자예요. ${E.fs || '연결'} 재무제표 기준이에요.` : / 발표$/.test(E.src || '') ? `${E.src} 숫자예요. 회사가 낸 실적 자료에서 옮겼고, 분기는 달력 기준으로 맞췄어요.` : '미국 증권거래위원회(SEC) 공시 숫자예요. 분기는 달력 기준으로 맞췄어요.';
   return (
     <div className="wide">
+      {rows.length > 3 && <section className="earnc">
+        <div className="ehd"><h2>분기별 실적</h2><span className="unit">단위 {unit} {CUR[E.cur] || E.cur}</span><div className="rng" role="group" aria-label="기간">{[[4, '1년'], [12, '3년'], [0, `전체, ${all[0][0].slice(0, 4)}년부터`]].map(([v, l]) => <button type="button" key={v} aria-pressed={n === v} onClick={() => setN(v)}>{l}</button>)}</div></div>
+        <EarnChart rows={up} div={big ? 1e12 : small ? 1e4 : 1e8} unit={unit} cur={CUR[E.cur] || E.cur} name={c.n} />
+      </section>}
       <section className="band">
-        <div className="bhd in rngh"><h2>분기별 실적</h2><span className="unit">단위 {unit} {CUR[E.cur] || E.cur}</span><div className="rng" role="group" aria-label="기간">{[[4, '1년'], [12, '3년'], [0, `전체, ${all[0][0].slice(0, 4)}년부터`]].map(([v, l]) => <button type="button" key={v} aria-pressed={n === v} onClick={() => setN(v)}>{l}</button>)}</div></div>
+        {rows.length > 3 ? <div className="bhd in rngh"><h2>분기마다 숫자로</h2><span className="unit">단위 {unit} {CUR[E.cur] || E.cur}</span></div> : <div className="bhd in rngh"><h2>분기별 실적</h2><span className="unit">단위 {unit} {CUR[E.cur] || E.cur}</span><div className="rng" role="group" aria-label="기간">{[[4, '1년'], [12, '3년'], [0, `전체, ${all[0][0].slice(0, 4)}년부터`]].map(([v, l]) => <button type="button" key={v} aria-pressed={n === v} onClick={() => setN(v)}>{l}</button>)}</div></div>}
         <div className="tblwrap"><table className="tbl earn">
           <thead><tr><th>분기</th><th><span className="sr">매출 크기</span></th><th className="num">매출</th><th className="num">1년 새 변화</th><th className="num">영업이익</th><th className="num">영업이익률</th><th className="num ni">순이익</th></tr></thead>
           <tbody>{rows.map(r => (
