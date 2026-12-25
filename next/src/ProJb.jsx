@@ -5,12 +5,13 @@ import {jbOf, lineOf, srcs, news, apart, reasons, before, jbWon as won} from './
 import {useEvx, useFile, evEvery as evAll} from './ProEvh';
 import {delta, ev, top4, intro, LQ} from './prodelta';
 import {agoOf} from './prowas';
+import {pullAi, addWhy, whyAt} from './proai9';
 import './projb.css';
 
 /* 장부를 부르고, 오면 다시 그린다 */
 const ASK = {}, pull = t => (ASK[t] ||= new Promise(ok => { const s = document.createElement('script'); s.src = `./jb/${t}.js`; s.onload = s.onerror = ok; document.head.append(s); }));
 /* 그린 뒤와 effect 사이에 자료가 와 버리는 때가 있어서, 이미 와 있어도 한 번 다시 그린다 */
-export function useJb(t) { const [, tick] = useState(0); useEffect(() => { if (!JBED.has(t)) return; let on = true; (window.PROJB?.[t] ? Promise.resolve() : pull(t)).then(() => on && tick(n => n + 1)); return () => { on = false; }; }, [t]); return jbOf(t); }
+export function useJb(t) { const [, tick] = useState(0); useEffect(() => { const ai = pullAi(t); if (!JBED.has(t) && !ai) return; let on = true; Promise.all([JBED.has(t) && !window.PROJB?.[t] && pull(t), ai]).then(() => on && tick(n => n + 1)); return () => { on = false; }; }, [t]); return jbOf(t); }
 
 const Groups = ({G, sel, setSel}) => G.map(g => <div key={g.h}><h3>{g.h}</h3><ul>{g.a.map(x => <li key={x.id}><button type="button" className={x.big ? 'b' : x.dim ? 'd' : ''} aria-pressed={sel === `j:${x.id}`} onClick={() => setSel(`j:${x.id}`)}>{x.s}</button></li>)}</ul></div>);
 const T9 = '2026년 7월부터 나온 공시예요. 큰 것부터 네 갈래까지 적었어요.';
@@ -20,8 +21,8 @@ const tells = c => !!c?.inv?.sec?.some(s => s.a && /이익|매출/.test(s.a) && 
 export function JbNews({t, P, D, c, sel, setSel}) {
   const J = useJb(t), on = useEvx(t), one = useFile('one', 'PROONE', t), wait = JBED.has(t) && !J && !window.PROJB?.[t]; if (!on || !one || wait) return <section className="jb"><h2>이번 분기에 달라진 것</h2><p>불러오는 중이에요.</p></section>;
   const X = on === 1 ? evAll(t) : null;
-  if (J) { const G = news(J, tells(c)), E = top4(ev(P, t, D, X)).map(x => ({...x, id: `y:${x.id}`})); if (!G.length) return null; if (E.length) G.splice(-1, 0, {h: '큰 공시', a: E}); return <section className="jb"><h2>이번 분기에 달라진 것 <small>2026년 3분기와 1년 전 3분기, {J.fs} 기준. 줄을 누르면 원문이 나와요</small></h2>{apart(J, D?.[LQ]) && <p>위 표는 회사만의 별도 숫자이고, 여기는 자회사를 더한 {J.fs} 숫자라 값이 달라요.</p>}<Groups G={G} sel={sel} setSel={setSel} /></section>; }
-  const G = delta({P, t, D, X, one: window.PROONE?.[t]}).map(g => ({...g, a: g.a.map(x => ({...x, id: `y:${x.id}`}))}));
+  if (J) { const G = addWhy(t, news(J, tells(c)), J.q), E = top4(ev(P, t, D, X)).map(x => ({...x, id: `y:${x.id}`})); if (!G.length) return null; if (E.length) G.splice(-1, 0, {h: '큰 공시', a: E}); return <section className="jb"><h2>이번 분기에 달라진 것 <small>2026년 3분기와 1년 전 3분기, {J.fs} 기준. 줄을 누르면 원문이 나와요</small></h2>{apart(J, D?.[LQ]) && <p>위 표는 회사만의 별도 숫자이고, 여기는 자회사를 더한 {J.fs} 숫자라 값이 달라요.</p>}<Groups G={G} sel={sel} setSel={setSel} /></section>; }
+  const G0 = delta({P, t, D, X, one: window.PROONE?.[t]}).map(g => ({...g, a: g.a.map(x => ({...x, id: `y:${x.id}`}))})), G = G0.length ? addWhy(t, G0, LQ) : G0;
   if (!G.length) { const E = top4(ev(P, t, D, X)).map(x => ({...x, id: `y:${x.id}`})); return <section className="jb"><h2>이번 분기에 달라진 것</h2><p>이 회사의 2026년 3분기 숫자를 아직 받지 못했어요. 그래서 1년 전과 견주지 않았어요.</p>{E.length > 0 && <Groups G={[{h: '큰 공시', a: E}]} sel={sel} setSel={setSel} />}</section>; }
   return <section className="jb"><h2>이번 분기에 달라진 것 <small>2026년 3분기와 1년 전 3분기, {P.co[t][3]} 기준. 재무와 공시를 셈한 사실이에요</small></h2><Groups G={G} sel={sel} setSel={setSel} /></section>;
 }
@@ -43,7 +44,7 @@ export const Lines = ({a}) => a.map((s, i) => <div className="asr" key={i}><p>{b
 const Past = ({J, of}) => { const b = before(J, of); return b && <><h3>{b.year}년 사업보고서에 적은 까닭<small>지난해 이야기예요</small></h3><Lines a={b.src.slice(0, 1)} /></>; };
 const n0 = v => v.toLocaleString('ko-KR', {maximumFractionDigits: Math.abs(v) < 10 ? 1 : 0}).replace(/^-/, '−').replace(/^−0$/, '0'), NM = {rev: '매출', op: '영업이익', ni: '순이익'};
 export function JbSide({t, sel, toNum, P, D, openEv}) {
-  const J = useJb(t), id = sel.slice(2); if (id.startsWith('y:')) return <YSide t={t} P={P} D={D} id={id.slice(2)} toNum={toNum} openEv={openEv} />; if (!J) return null;
+  const J = useJb(t), id = sel.slice(2); if (id.startsWith('a:')) { const r = whyAt(t, +id.slice(2)); return r && <div className="tsrc aks"><h2>{r.head}</h2>{r.when && <p className="pone">{r.when}</p>}<h3>원문</h3><Lines a={r.src} /><p className="tno">회사가 보고서에 스스로 적은 말이에요. AI가 문장을 고르고, 원문 글자와 숫자는 프로그램이 맞춰 봤어요.</p></div>; } if (id.startsWith('y:')) return <YSide t={t} P={P} D={D} id={id.slice(2)} toNum={toNum} openEv={openEv} />; if (!J) return null;
   if (id.startsWith('p:')) return <div className="tsrc aks"><h2>방향이 다른 부문 숫자</h2><p className="pone">아래 부문 숫자는 회사 전체의 석 달 방향과 달라서 이번 분기가 움직인 곳으로 적지 않았어요.</p>{J.where.filter(x => x.of === id.slice(2) && x.k === '부문').map(x => <div key={x.id}><p className="tno">{x.say}</p><Lines a={srcs(J, x)} /></div>)}</div>;
   if (id.startsWith('h:')) { const k = id.slice(2), m = J.move.find(x => x.k === k && !x.t.startsWith('고쳐')), [a, b] = J.head[k] || []; if (a == null) return null; return <div className="tsrc aks"><h2>{NM[k]}</h2><p className="big">{won(a)}</p><dl className="psp"><div><dt>1년 전 3분기</dt><dd>{won(b)}</dd></div></dl>{m && <p className="pone">{m.say}</p>}<button type="button" className="open" onClick={() => toNum(k)}>숫자 탭에서 분기마다 보기</button>{m && <><h3>원문</h3><Lines a={srcs(J, m)} /></>}</div>; }
   if (id.startsWith('n:')) { const K = id.slice(2).split('.'); return <div className="tsrc aks"><h2>금액까지 맞는 까닭을 찾지 못했어요</h2><p className="pone">{K.map(k => NM[k]).join('과 ')}이 움직인 까닭을 분기보고서의 글과 공시에서 찾아봤어요. 회사가 적은 말 가운데 금액이 회사 전체 숫자와 맞는 것이 없었어요. 까닭이 없다는 뜻은 아니에요.</p>{K.map(k => <Past key={k} J={J} of={k} />)}</div>; }

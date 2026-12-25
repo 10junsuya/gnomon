@@ -47,6 +47,10 @@ def title(pre, last):
     for l in reversed(pre[-8:]):
         if re.search(r'가격 ?변동|원재료|매입|주요 ?자재', l) and not re.search(r'능력|실적|가동', l): return 'x'
         if re.search(r'설비.{0,6}(?:현황|에 ?관한|투자)|유형 ?자산|자산 ?항목|영업용|시설.{0,4}현황', l) and not re.search(r'능력|실적|가동', l[-60:]): return 'x'
+        if re.match(r'\W*(?:주 ?\d*\)|\[?주 ?\d|산출 ?근거|작성 ?기준|※|\*)', l):   # 표 아래 각주. '산출근거 : 생산실적/회수율' 은 제목이 아님. 각주 뒤에 붙은 다음 제목만 봐요
+            q = list(re.finditer(r'(?:\(\d{1,2}\)|(?<![주\d])\d{1,2}[).]|(?<![가-힣])[가-하][.)]|[①-⑩]) ?(?=[^)]{0,20}(?:생산|가동|능력|설비))', l[3:]))
+            if not q: continue
+            l = l[3 + q[-1].start():]
         c = None
         for m in MK.finditer(l): c = m
         if not c: continue
@@ -68,6 +72,8 @@ UCELL = re.compile(r'(?:천|백만|십만|만|억|k|K|M)? ?(?:개|대|톤|EA|PCS
 def table(R, pre, unit, last=None):
     h, k = heads(R)
     if not h or len(h) < 2 or k >= len(R) or BAD.search(' '.join(h)): return []
+    if re.match(r'원 ?재 ?료|매 ?입', h[0]) or re.match(r'\s*원 ?/ ?(?:kg|㎏|톤|ton)', unit, re.I): return []   # 원재료 단가표
+    if len(h) > 3 and re.search(r'^비 ?고', h[-1]) and max(map(len, R[k:])) == len(h) - 1 and all(val(r[-1]) is not None or EMP(r[-1]) for r in R[k:] if len(r) == len(h) - 1): h = h[:-1]   # 비고 칸이 머리에만 있는 표
     if any(len(set(re.findall(r'제? ?(\d+) ?기', c))) > 1 or len(set(re.findall(r'20\d\d', re.sub(r'\(.*?\)', '', c)))) > 1 and not re.search('~|-', c) for c in h): return []   # 해가 겹친 머리
     if prochk.SITE.search(' '.join(h) + ' ' + ' '.join(pre[-2:])[-60:]): return []   # 공사 실적은 생산이 아님
     W = len(h); vc = [i for i, c in enumerate(h) if YR.search(c) or met(c) and not re.search(r'부문|사업소', c) or re.fullmatch(r'수 ?량|금 ?액', c)]

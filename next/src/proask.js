@@ -68,7 +68,7 @@ function numbers(ctx, add) {
   const h = Object.keys(D).filter(z => z <= LQ);
   const mat = topMat(f), M = soft ? null : mat;
   if (!bank && q.rev > 0 && y.rev > 0 && q.op != null && y.op != null && q.opm != null && y.opm != null) {
-    const g = (q.rev / y.rev - 1) * 100, dm = q.opm - y.opm, ok = q.cogs > 0 && y.cogs > 0 && q.sga > 0 && y.sga > 0, cr = ok ? [q.cogs / q.rev * 100, y.cogs / y.rev * 100] : null, sr = ok ? [q.sga / q.rev * 100, y.sga / y.rev * 100] : null, dc = ok ? cr[1] - cr[0] : 0, ds = ok ? sr[1] - sr[0] : 0, main = !ok ? null : Math.abs(ds) > Math.abs(dc) ? 's' : 'c', top = main === 's' ? ds : dc, fits = main && top * dm > 0 && Math.abs(top) >= Math.abs(dm) * .4;
+    const g = (q.rev / y.rev - 1) * 100, dm = q.opm - y.opm, ok = q.cogs > 0 && y.cogs > 0 && q.sga > 0 && y.sga > 0 && Math.abs((q.rev - q.cogs - q.sga - q.op) / q.rev - (y.rev - y.cogs - y.sga - y.op) / y.rev) <= .006, cr = ok ? [q.cogs / q.rev * 100, y.cogs / y.rev * 100] : null, sr = ok ? [q.sga / q.rev * 100, y.sga / y.rev * 100] : null, dc = ok ? cr[1] - cr[0] : 0, ds = ok ? sr[1] - sr[0] : 0, main = !ok ? null : Math.abs(ds) > Math.abs(dc) ? 's' : 'c', top = main === 's' ? ds : dc, fits = main && top * dm > 0 && Math.abs(top) >= Math.abs(dm) * .4;
     const rev = Math.abs(g) < 1 ? '매출은 1년 전과 거의 같습니다.' : `매출은 1년 전보다 ${P1(Math.abs(g))} ${g > 0 ? '늘었습니다' : '줄었습니다'}.`;
     const EV = [['매출', W(q.rev), W(y.rev), 'rev'], ['영업이익', W(q.op), W(y.op), 'op'], ['영업이익률', P1(q.opm), P1(y.opm), 'opm'], ...(main === 's' ? [['판매비와 관리비', W(q.sga), W(y.sga), 'sga']] : main === 'c' ? [['매출원가율', P1(cr[0]), P1(cr[1]), 'cogs']] : [])];
     /* 무엇 때문인지 묻는 말. 그 업종의 물건 이름으로 */
@@ -197,7 +197,9 @@ const badRate = x => /^v:segb?$/.test(x.id) && /^(대한민국|한국|국내|해
 /* 업종 말이 이 회사 자료와 맞나. 업종 번호만으로는 화장품 묶음에 반도체 소재 회사가 들어온다. 보고서에서 읽은 줄이 여럿인데 그 업종의 물건이 하나도 없으면 업종 말을 쓰지 않는다 */
 const FITS = {'화장품': /화장|스킨|크림|마스크|뷰티|cosme|헤어|샴푸|향|색조|기초|로션|에센스|용기/i, '게임': /게임|game/i, '의류': /의류|의복|원단|셔츠|자켓|브랜드|신발|패션|봉제|니트|내의|사\b/i, '로봇': /로봇|robot|감속기|모터|구동/i, '이차전지': /전지|배터리|battery|양극|음극|분리막|리튬|전해|동박|ESS/i, '조선': /선|ship|블록|후판|엔진/i, '식품': /식|음료|육|유|면|곡|당|어|김|소스|사료|과자|빵|쌀|원료/i, '의료기기': /의료|진단|초음파|임플란트|레이저|기기|센서|치과|피부|검사/i, '합성수지·고무': /수지|고무|ABS|PP|PE|PVC|SBR|라텍스|폴리|나프타|모노머|부타/i, '태양광·풍력': /태양|solar|모듈|풍력|타워|셀|발전/i};
 export function words(near, f, q) {
-  if (near === '신약 연구와 바이오' && q?.op > 0) return lexOf('의약품'); const re = FITS[near]; if (!re || !f) return lexOf(near);
+  const ways = [...(f?.make || []).map(r => r.t), ...(f?.deal || []).map(d => d.n)].filter(z => /위탁 ?생산|CDMO|CMO/.test(z || '')).length;
+  if (/의약품|바이오/.test(near) && ways >= 3) return lexOf('제약 원료·바이오');   // 남의 약을 만들어 주는 회사에 약값을 묻지 않는다
+  if (near === '신약 연구와 바이오' && q?.op > 0) return lexOf(f?.make?.length ? '의약품' : near); const re = FITS[near]; if (!re || !f) return lexOf(near);
   const T = [...(f.make || []).map(r => r.t), ...(f.buy || []).map(b => `${b.i} ${b.use} ${b.g}`), ...(f.deal || []).map(d => d.n)].filter(Boolean); return T.length >= 3 && !T.some(z => re.test(z)) ? lexOf('') : lexOf(near);
 }
 
@@ -209,7 +211,7 @@ export function asks({P, t, D, f, LQ = '2026Q3', A = null, J = null, below = glo
   const V = (A?.q || []).filter(x => !badRate(x)).map(bundle), gone = new Set(V.flatMap(x => OVER[kindOf(x.id)] || [])); if (A?.r?.length) gone.add('rate');
   const add = o => gone.has(o.k) || out.push({id: o.k, sec: o.k === 'cut' ? 'gap' : 'floor', ...o, q: o.q.replace(/\s+/g, ' ').trim()});
   if (D[LQ]) numbers(ctx, add); filings(ctx, add);
-  V.forEach(x => out.push({...x, k: x.id, tp: VTP[kindOf(x.id)], docs: A.d})); jbAsks(J, out).forEach(x => out.push({...x, tp: JTP[x.id]}));
+  V.forEach(x => out.push({...x, k: x.id, tp: /^v:(amt|late)\d+$/.test(x.id) ? [`no${x.id.replace(/\D/g, '')}`] : VTP[kindOf(x.id)], docs: A.d})); jbAsks(J, out).forEach(x => out.push({...x, tp: JTP[x.id]}));
   /* 한 회사 안에서 같은 일을 두 번 묻지 않는다: 무거운 질문부터 넣고, 이미 물은 일이면 뺀다. 원문이 있는 것이 먼저 */
   const seen = new Set(), last = new Set(), uniq = answered(J, out).sort((a, b) => (b.src && b.docs?.length ? 1.5 : 0) + b.w - (a.src && a.docs?.length ? 1.5 : 0) - a.w || (a.id < b.id ? -1 : 1)).filter(x => { const l = x.q.split(/(?<=[.?]) /).at(-1).replace(/[\d,.]+/g, '#'); if (x.tp?.some(z => seen.has(z)) || last.has(l)) return false; x.tp?.forEach(z => seen.add(z)); last.add(l); return true; });
   /* 같은 갈래가 줄지어 나오지 않게, 이미 고른 갈래는 무게를 낮추며 하나씩 고른다 */
@@ -219,4 +221,4 @@ export function asks({P, t, D, f, LQ = '2026Q3', A = null, J = null, below = glo
 
 /* 업종에서 늘 묻는 것: 질문만 둔다. 위에서 이미 물은 것과 겹치면 빼고, 회사 질문이 많은 곳은 두 개만 */
 const COMMON = {q: '올해 전체 실적을 지난해와 견주면 어디쯤으로 봅니까?', who: CEO}, PAY = {q: '배당과 자사주 계획에 바뀐 것이 있습니까?', who: CFO};
-export function usual(ind, L = [], X = lexOf(ind)) { const u = X.u.map(q => ({q, who: BIZ})), T = L.map(x => x.q).join(' '), dup = q => (/가동률|주문|일감/.test(q) && /일감|주문/.test(T) && /일감|주문/.test(q)) || (/재고/.test(q) && /재고/.test(T)) || (/관세/.test(q) && /관세/.test(T)) || (/임상/.test(q) && /임상/.test(T)), a = u.filter(x => !dup(x.q)), n = L.length >= 5 ? 1 : 2, r = a.slice(0, n); if (r.length < n) r.push(COMMON); if (r.length < n) r.push(PAY); return r.map((x, i) => ({...x, id: `u${u.indexOf(x) < 0 ? `c${i}` : u.indexOf(x)}`})); }
+export function usual(ind, L = [], X = lexOf(ind)) { const u = X.u.map(q => ({q, who: BIZ})), T = L.map(x => x.q).join(' '), dup = q => (/가동률|주문|일감/.test(q) && /일감|주문/.test(T) && /일감|주문/.test(q)) || (/재고/.test(q) && /재고/.test(T)) || (/관세/.test(q) && /관세/.test(T)) || (/임상/.test(q) && /임상/.test(T)) || [[/원가율/, /원가율이? ?높/], [/구리 값/, /구리 값/], [/서버에 쓰는/, /AI 사업|인프라 투자/], [/계열사 밖/, /삼성전자가 아닌|그룹 밖/], [/월 요금/, /월 요금|요금제/], [/가동률이 바뀌면/, /고객사가 생산을/], [/자회사가 있습니까/, /자회사를 팔/], [/가장 큰 고객/, /고객.{0,12}매출/]].some(([x, y]) => x.test(q) && y.test(T)), a = u.filter(x => !dup(x.q)), n = L.length >= 5 ? 1 : 2, r = a.slice(0, n); if (r.length < n) r.push(COMMON); if (r.length < n) r.push(PAY); return r.map((x, i) => ({...x, id: `u${u.indexOf(x) < 0 ? `c${i}` : u.indexOf(x)}`})); }

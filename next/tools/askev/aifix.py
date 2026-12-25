@@ -2,6 +2,8 @@
  ① 말: '29%만큼' → '29%', '영업손실이 −1.2억 원' → '1.2억 원', 비율은 높아지고 낮아짐, '것인지 아니면 … 것입니까' → 두 물음
  ② 증거 줄: 잘린 문장을 지우고, 두 숫자를 한 문장에 넣은 줄은 '이름 값' 두 줄로. 보고서 문장은 온전하게 원문 칸(txt)으로
  ③ 견줌: 가동률과 부문 숫자의 앞 값을 지금 증거 파일(public/ask)과 다시 맞춘다
+ ⑥ 왜 묻나(why)는 물은 일에 맞춘 정해진 문장
+ ⑤ 노몬이 이미 답을 써 둔 일(pg: 답의 제목)은 화면에서 질문 하나로 합친다
  ④ 한 회사 안 되풀이: 사람이 아니라 Claude 가 61곳을 읽고 정한 표(aifix.json: 지울 번호, 고친 글). 표에 없는 회사는 증거가 앞 질문에 모두 든 것만 뺀다
 새 숫자는 넣지 않는다. 고친 글의 숫자는 모두 그 질문의 값(s)이나 증거에 있어야 하고, 아니면 멈춘다."""
 import sys,os,re,json,glob,gzip
@@ -22,6 +24,14 @@ def word(t):
     t=re.sub(r'것인지,? 아니면 (.+?)입니까',r'것입니까, 아니면 \1입니까',t); t=re.sub(r'(?<=것입니까) 아니면',', 아니면',t).replace('것입니까, , ','것입니까, ')
     t=t.replace('영업 외적인','영업 밖').replace('영업외','영업 밖').replace('영업 외','영업 밖')
     return re.sub(r'\s+',' ',t).strip()
+WHY=[(r'해지','끊긴 계약은 이미 들인 돈을 잃게 할 수 있어요.'),(r'인수하기로|인수했|넘겨받|지분투자|투자할 법인|사들이는','산 값만큼 이익이 따라오는지 투자자가 가장 먼저 셈해요.'),(r'팔기로|팔았|팔아|팔고','판 돈을 어디에 쓰는지에 따라 앞으로의 이익과 빚이 달라져요.'),
+(r'증설|짓|공장에 .*투자|시설투자|시설이|유형자산|공장은 언제|완공','돈은 지금 나가고 매출은 나중에 와요. 그 사이를 어떻게 버티는지 물어요.'),(r'갚을 빚|부채비율|전환사채|유상증자','새로 빌릴 때의 이자와 주식 수가 달라질 수 있어요.'),
+(r'순이익|순손실|환율|파생|지분법|금융자산|중단한|영업 밖|평가손실|실현손실|투자에서|외환','영업 밖에서 난 손익은 다음 분기에 되풀이되지 않을 수 있어서, 무엇인지 가려 보려고 해요.'),(r'매출채권','팔고도 돈을 못 받으면 이익이 현금이 되지 않아요.'),(r'재고|재공품|저장품|미착품|원재료 재고','미리 만들어 둔 재고면 다음 매출이 되고, 덜 팔린 재고면 값을 깎아야 해요.'),
+(r'현금','이익과 현금이 다르게 움직이면 돈이 어디에 묶였는지 물어요.'),(r'가동률','가동률은 고정비를 나누는 양이라 이익률을 바로 움직여요.'),(r'공급계약|계약|수주','계약 금액이 언제 매출이 되는지 알아야 다음 실적을 셈할 수 있어요.'),
+(r'이익률|원가율|비율|영업이익|영업손실|적자|흑자|비용|광고|급여|연구개발비|판매가격|사용액','이번에 바뀐 이익이 다음 분기에도 이어지는지 가려 보려고 해요.'),(r'고객|에서 나온 매출|갑사','한 고객의 주문이 줄면 매출이 함께 흔들려요.'),(r'비중|매출','어느 사업이 매출을 움직였는지 알아야 다음 분기를 읽을 수 있어요.')]
+def reason(q):
+    """왜 묻나: Gemma 의 말은 고친 질문과 어긋날 수 있어, 물은 일에 맞춘 한 문장으로 바꾼다"""
+    f=''.join(re.split(r'(?<=다\.) ',q)[:-1]) or q; return next((w for r,w in WHY if re.search(r,f)),next((w for r,w in WHY if re.search(r,q)),'보고서에 적은 계획이 언제 숫자로 나타나는지 물어요.'))
 def rows(ev,q):
     """증거 줄을 짧고 온전하게. (줄들, 보고서 문장의 머리)"""
     out=[];line=''
@@ -110,11 +120,12 @@ if __name__=='__main__':
             if str(i) in fx.get('notx',{}): line=''
             cnt['앞값고침']+=audit(c,ev); k={e[0] for e in ev}
             if c not in T and k and any(k<=z for z in seen) and len(o['q'])-cut>5: cnt['뺌']+=1; cut+=1; continue
-            seen.append(k); y=dict(k=x['k'],q=t,why=re.sub(r'(하|묻)기 위함(입니다\.?)?$',lambda m:m[1]+'려고 물어요',x['why']).replace('위함입니다.','').strip(),ev=ev,s=sorted(set(x.get('s',[]))|set(TOK.findall(t))))
+            seen.append(k); y=dict(k=x['k'],q=t,why=reason(t),ev=ev,s=sorted(set(x.get('s',[]))|set(TOK.findall(t))))
             bad.extend(f'{c} {i}: 방향이 다름 {z}' for z in ways(t)+ways1(t,ev)); cnt['방향']=cnt.get('방향',0)+len(re.findall(V+r'(?:으로|로),? ?(?:늘|줄|높|낮|올|내|커|작)',t))
             tx=sentence(c,fx.get('src',{}).get(str(i)) or line)
             if not ev and not tx: bare.append(f'{c} {i}: {t}')
             if tx: y['txt']=tx; cnt['문장원문']+=1
+            if str(i) in fx.get('pg',{}): y['pg']=fx['pg'][str(i)]
             q.append(y)
         o['q']=q; cnt['회사']+=1; cnt['질문']+=len(q); open(f'{out}/{c}.js','w',encoding='utf8').write(f'(window.PROASKAI=window.PROASKAI||{{}})["{c}"]='+json.dumps(o,ensure_ascii=False,separators=(',',':'))+';')
     print(cnt); print('증거 줄도 원문도 없는 질문',len(bare),*bare,sep='\n  ')

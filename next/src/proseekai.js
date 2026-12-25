@@ -1,0 +1,70 @@
+// 말로 찾기의 둘째 읽기. 브라우저 규칙이 못 읽은 말이 남은 문장만 AI 가 옮긴 조건 글자로 읽는다. 옮긴 것은 여기서 다시 검사하고, 우리말로 되읽어 사용자가 고르게 한다.
+// 자료(public/seekai.js 의 window.SEEKAI, 문장 → 답)가 없으면 아무것도 바뀌지 않는다. 시험: node tools/test_seekai.mjs
+import {MT, EVT, say, OPS} from './proseek.js';
+const F = new Set(['rate', 'cust', 'ord']), S = s => String(s || '').replace(/\s+/g, ''), num = s => (/^-?\d+(\.\d+)?$/.test(s) ? +s : NaN), money = k => ['won', 'end'].includes(MT[k]?.u);
+/* 조건 글자 → 화면이 쓰는 꼴. 꼴이 틀리거나 모르는 말이면 null */
+export function und(s, {P, W, F: D}) {
+  s = String(s || '').trim(); const IN = und.IN?.P === P ? und.IN.s : (und.IN = {P, s: new Set(Object.values(P.co).map(c => c[2]))}).s; let m;
+  if ((m = s.match(/^(vs|vg):(\w+)>(\w+)$/))) return MT[m[2]] && MT[m[3]] && m[2] !== m[3] && !F.has(m[2]) && !F.has(m[3]) && (m[1] === 'vg' || MT[m[2]].u === MT[m[3]].u || money(m[2]) && money(m[3])) ? {t: m[1], k: m[2], b: m[3]} : null;
+  if ((m = s.match(/^rt:(\w+)\/(\w+):(ge|le):(\d+(?:\.\d+)?)$/))) return money(m[1]) && money(m[2]) && m[1] !== m[2] ? {t: 'rt', k: m[1], b: m[2], op: m[3], v: +m[4]} : null;
+  const a = s.split(':'), t = a[0], k = a[1]; if (!k) return null;
+  if ((m = t.match(/^(top|bot)(g?)$/))) return MT[k] && num(a[2]) > 0 && !(m[2] && F.has(k)) ? {t: 'top', k, n: num(a[2]), d: m[1] === 'bot' ? -1 : 1, ...(m[2] ? {g: 1} : {})} : null;
+  if (t === 'k' || t === 'nk') return ['코스피', '코스닥', '코넥스'].includes(k) ? {t: 'k', k, ...(t === 'nk' ? {no: 1} : {})} : null;
+  if (t === 'i' || t === 'ni') { const v = k.split('+'); return v.every(x => IN.has(x) || x === '금융지주') ? {t: 'i', k: v, ...(t === 'ni' ? {no: 1} : {})} : null; }
+  if (t === 'w' || t === 'nw') return W.w.some(w => w[0] === k) ? {t: 'w', k, ...(t === 'nw' ? {no: 1} : {})} : null;
+  if (t === 'c') { const c = P.co[k] ? k : Object.keys(P.co).find(z => S(P.co[z][0]) === S(k)) || k; return D?.cu?.[c] ? {t: 'c', k: c, n: P.co[c]?.[0] || c} : null; }
+  if (t === 'e' || t === 'no') { const v = k.split('+'), y = /^y(202[56])$/.exec(a[2] || ''), n = /^x(\d+)$/.exec(a[3] || ''); return v.every(x => EVT[x]) && (y || num(a[2]) > 0 && num(a[2]) <= 24) ? {t: 'e', k: v, ...(y ? {y: +y[1]} : {m: num(a[2])}), ...(n && +n[1] > 1 ? {n: +n[1]} : {}), ...(t === 'no' ? {no: 1} : {})} : null; }
+  if (!MT[k]) return null;
+  if (t === 'run') return ['ge', 'le'].includes(a[2]) && !isNaN(num(a[3])) && num(a[4]) > 1 && !F.has(k) ? {t: 'm', k, op: 'r' + a[2], v: num(a[3]), n: num(a[4])} : null;
+  if (t === 'yr') return ['up', 'dn'].includes(a[2]) && num(a[3]) > 0 && !F.has(k) ? {t: 'm', k, op: a[2] === 'up' ? 'yu' : 'yd', v: num(a[3])} : null;
+  if (t !== 'm') return null; const op = a[2], O = new Set(OPS(k).map(o => o[0])); if (!O.has(op) || ['rge', 'rle', 'yu', 'yd', 'nq'].includes(op)) return null;
+  if (['hi', 'lo', 'tb', 'tl', 'ih', 'il', 'nar', 'wid'].includes(op)) return a.length === 3 ? {t: 'm', k, op, v: null} : null;
+  const w = /^(-?\d+(?:\.\d+)?)억$/.exec(a[3] || ''), v = w ? +w[1] : num(a[3]); if (isNaN(v) || w && !(money(k) && ['yup', 'ydn'].includes(op))) return null; const f = a[4]; if (f && !(MT[k].u === 'won' && ['ge', 'le'].includes(op) && ['ly', 'yt'].includes(f))) return null;
+  return {t: 'm', k, op, v, ...(w ? {w: 1} : {}), ...(f ? {[f]: 1} : {})};
+}
+/* 문장에 있는 수. 두 배, 절반, 두 자릿수 같은 말도 수로 */
+const KN = {한: 1, 두: 2, 세: 3, 네: 4, 석: 3, 넉: 4, 다섯: 5, 여섯: 6, 일곱: 7, 여덟: 8, 아홉: 9, 열: 10, 스무: 20, 서른: 30, 이: 2, 삼: 3};
+export function nums(t) {
+  const N = new Set(), T = t.replace(/,/g, ''), add = (...a) => a.forEach(v => N.add(+(+v).toFixed(2))); let m;
+  for (const r = /(\d+(?:\.\d+)?) ?조 ?(?:(\d+) ?(천)? ?억)?/g; (m = r.exec(T));) add(m[1] * 1e4 + (m[2] ? m[2] * (m[3] ? 1000 : 1) : 0));
+  for (const r = /(\d+(?:\.\d+)?) ?(천|백)? ?억/g; (m = r.exec(T));) add(m[1] * ({천: 1000, 백: 100}[m[2]] || 1));
+  for (const r = /(\d+(?:\.\d+)?|한|두|세|네|다섯|여섯|일곱|여덟|아홉|열) ?배/g; (m = r.exec(T));) { const v = KN[m[1]] || +m[1]; add(v, v * 100, (v - 1) * 100); }
+  for (const r = /(\d+(?:\.\d+)?|한|두|석|세|넉|네|다섯|여섯|일곱|여덟|아홉|열|스무|서른) ?(년|해|개월|달|분기|개 ?분기|번|차례|건|곳|개|군데|위|회|%|일|등)?/g; (m = r.exec(T));) { const v = KN[m[1]] || +m[1]; add(v); if (/년|해/.test(m[2] || '')) add(v * 12); }
+  if (/절반|반토막|반으로|갑절|곱절|따블|배로/.test(T)) add(50, 100, 200); if (/반년/.test(T)) add(6); if ((m = /(\d|한|두) ?년 ?반/.exec(T))) add((KN[m[1]] || +m[1]) * 12 + 6); if (/보다 ?(?:더 ?)?(?:큰|많|크|높)/.test(T)) add(100); if (/3분의 ?1/.test(T)) add(66.7, 33.3); if (/두 ?자릿수/.test(T)) add(10, 100); if (/한 ?자릿수/.test(T)) add(10, 0); if (/천억/.test(T)) add(1000); if (/백억/.test(T)) add(100);
+  return N;
+}
+/* 셀 자료가 없는 말. AI 가 무엇이라 하든 못 읽은 말로 남긴다 */
+const NOPE = /시가 ?총액|시총|(?<!주)주가|목표 ?주?가|PER|PBR|PSR|EBITDA|EPS|배당 ?(?:수익률|성향|률)|배당금|외국인|기관|지분율|내부자|거래량|직원|임직원|연봉|1인당|전망|좋아질|나빠질|유망|수혜|추천|저평가|고평가|연구 ?개발비|점유율|수출|해외 ?매출|(?:중국|미국|일본|국내|내수|유럽) ?매출|무차입|(?<!단기 ?)차입금|빚 ?없는|이자(?=[도를는]| ?보상| ?비용)|신용 ?등급|본사|소재지|설립|상장한 ?지|임상|회사채|감사 ?의견|환원율|신제품|꾸준|제자리|비슷한|처음으로|역대급|자본 ?잠식|평균 ?보다|경쟁사|내년|앞으로|향후|하반기|상반기|오너|총수|공장이 ?있는|1인 ?당/;
+const LEAD = /^(?:요즘|최근|올해|작년|지난해|그리고|하지만|매우|아주|정말|꽤|좀|여전히|아직|들어|안에|사이|중|중에|중에서|가운데|관련|관련주|회사|기업|곳|데|업체|상장사|종목|주식|순서|순서로|순서대로|순위|순으로|순|하는|만드는|있는|찾아줘|보여줘|알려줘|모두|둘|다|인|인데|이면서|이고|한|또|및|이상|넘는|넘게|이하|밑|아래|새|만에|동안|공시|공시한|낸|난|난데|들|개|가장|제일|큰|많은|높은|낮은|좋은|나쁜|작은|적은|된|되는|나온|기준|현재|지금|이번|분기|년|개월|달|대비|보다|전|같은|이상인|이하인|사업|사업을|하고|나서|뒤|뒤에|함께|동시에|까지|에서|부터|씩|정도|약|쯤|한번도|번도|적|적이|것|수)$/, JO = /(?:에서는|에게서|이면서|이지만|에서|에게|한테|으로|까지|부터|보다|이나|인데|이고|이며|들은|들이|들을|은|는|이|가|을|를|의|도|에|로|만|과|와|랑|인|나|들|주|사)$/;
+const names = P => (names.P === P ? names.a : ((names.P = P), (names.a = [...new Set(Object.values(P.co).map(v => S(v[0].replace(/^\(주\)/, ''))))].filter(n => n.length > 3 && !Object.values(P.co).some(c => c[2] === n)))));
+/* 답 하나를 검사한다. out = {c: [{s: 조건, q: 문장 속 말}], lost: [못 옮긴 말]}. 돌려줌: {c, lost, why} */
+export function check(text, out, X) {
+  const T = S(text), N = nums(text), C = [], lost = new Set(), why = [], left = new Set(); let rest = T; const lose = (q, w) => { why.push(w); const z = S(q); if (z && T.includes(z)) lost.add(String(q).trim()); else lost.add(text.trim()); };
+  if (!out || !Array.isArray(out.c)) return {c: [], lost: [text], why: ['답의 꼴이 틀림']};
+  for (const o of out.c) {
+    const c = und(o?.s, X), q = S(o?.q); if (!c) { lose(o?.q, `모르는 조건 ${o?.s}`); continue; } if (q.length < 1 || !T.includes(q)) { lose('', `문장에 없는 말 ${o?.q}`); continue; }
+    if (NOPE.test(o.q) && !(c.t === 'e' && c.k.includes('loan'))) { lose(o.q, '셀 자료가 없는 말'); continue; }
+    /* 숫자는 문장에 있던 수여야 한다. 정해 둔 기본값만 예외 */
+    const V = []; if (typeof c.v === 'number' && c.v !== 0) V.push([Math.abs(c.v), ['up', 'dn'].includes(c.op) && c.v === 1]); if (c.t === 'e' && !c.y) V.push([c.m, c.m === 12]); if (c.n && typeof c.n === 'number') V.push([c.n, c.t === 'top' && c.n === 10]);
+    const badv = V.find(([v, ok]) => !ok && !N.has(+v.toFixed(2)) && !N.has(+(v / 100).toFixed(2))); if (badv) { lose(o.q, `문장에 없는 수 ${badv[0]}`); continue; }
+    if (c.y && !(c.y === 2026 ? /올해|2026|26년/ : /작년|지난해|2025|25년|전년/).test(text)) { lose(o.q, '문장에 없는 해'); continue; } if (c.ly && !/작년|지난해|2025|25년/.test(text) || c.yt && !/올해|2026|들어/.test(text)) { lose(o.q, '문장에 없는 해'); continue; }
+    if (!C.some(z => JSON.stringify(z) === JSON.stringify(c))) C.push(c); if (out.c.length === 1 || q.length <= Math.max(14, T.length * .6)) left.add(q);
+  }
+  for (const l of out.lost || []) { const z = S(l); if (z && T.includes(z)) lost.add(String(l).trim()); }
+  const no = text.match(new RegExp(NOPE.source, 'g')); if (no) no.forEach(w => { if (![...lost].some(z => S(z).includes(S(w)))) lost.add(w); });
+  /* 문장에 적힌 수가 어느 조건에도 안 쓰였으면 말해 준다 */
+  const VS = C.flatMap(c => [c.v, c.n, c.m, c.op === 'yup' || c.op === 'ydn' ? c.v / 100 + 1 : null, c.v / 100].filter(v => v != null).map(Math.abs)); for (const m of text.matchAll(/\d[\d,.]*(?: ?조(?: ?\d[\d,]*천? ?억)?| ?[천백]? ?억| ?(?:%p?|배|일|곳|개(?! ?분기)|위|번|건|명|주|원|살))/g)) { if ([...nums(m[0])].some(v => VS.some(z => Math.abs(z - v) < .02)) || [...lost].some(z => S(z).includes(S(m[0])))) continue; lost.add(m[0]); why.push(`쓰지 않은 수 ${m[0]}`); }
+  /* 납품처로 쓰이지 않은 회사 이름 */
+  const WS = text.split(/\s+/); for (const n of names(X.P)) if (WS.some((w, i) => w.startsWith(n) || (w + (WS[i + 1] || '')).startsWith(n) && w.length > 1 && n.startsWith(w)) && !C.some(c => c.t === 'c' && S(c.n) === n) && ![...lost].some(z => S(z).includes(n))) { lost.add(n); why.push(`쓰지 않은 회사 이름 ${n}`); }
+  /* 쓰지도 않고 못 읽었다고도 안 한 낱말이 남으면 말해 준다 */
+  const used = [...left, ...[...lost].map(S)]; for (const w0 of text.split(/[\s,.?!·]+/).filter(Boolean)) { const w = S(w0); if (LEAD.test(w) || used.some(u => u.includes(w) || w.includes(u) && u.length >= 2)) continue; const b = w.replace(JO, ''); if (!b || LEAD.test(b) || used.some(u => u.includes(b))) continue; lost.add(w0); why.push(`쓰지 않은 말 ${w0}`); }
+  return {c: C, lost: [...lost], why};
+}
+export const key = t => String(t || '').replace(/[\s,.?!]+/g, '').slice(0, 200);
+/* 규칙이 다 읽었으면 그대로, 남은 말이 있을 때만 AI 가 읽어 둔 답을 본다. 더 많이 읽은 때만 내놓는다 */
+export function second(text, r, X, book = globalThis.SEEKAI) {
+  if (!r?.lost?.length || !book) return null; const o = book[key(text)]; if (!o) return null; const z = check(text, o, X); if (!z.c.length || z.lost.length > r.lost.length || JSON.stringify(z.c) === JSON.stringify(r.c) && z.lost.length === r.lost.length) return null;
+  return {...z, say: back(z.c)};
+}
+/* 되읽어 주기: 읽은 조건을 우리말 한 줄씩 */
+export const back = C => C.map(say);

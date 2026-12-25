@@ -3,6 +3,8 @@ import {useState, useEffect, useMemo, useRef} from 'react';
 import {EVT, EVG, MET, MT, OPS, START, unitOf, money, fact, run, say, topName, parse, show, tab as tabOf, test, indOf} from './proseek';
 import {Spark} from './ProSumx';
 import {Quote} from './ProFact';
+import {second} from './proseekai';
+import {pullSeek} from './proai9';
 import './prosk.css';
 
 const get = (g, f) => new Promise((ok, no) => { if (window[g]) return ok(window[g]); const s = document.createElement('script'); s.src = `./${f}`; s.onload = () => ok(window[g]); s.onerror = no; document.head.append(s); });
@@ -46,13 +48,13 @@ export const useHits = (C, X) => useMemo(() => (X && C.length ? run(clean(C), X)
 const rev4 = (X, c) => { const D = tabOf(X.P, c, X.table), a = ['2025Q4', '2026Q1', '2026Q2', '2026Q3'].map(q => D[q]?.rev); return a.some(v => v == null) ? null : a.reduce((x, y) => x + y, 0); };
 
 export function SeekMid({X, st, put, R, go}) {
-  const [w, setW] = useState(st.w || ''), [n, setN] = useState(60), C = st.c, ask = t => { const r = parse(t, X); setW(t); setN(60); put({w: t, c: r.c, lost: r.lost, note: r.note, s: '', o: null}); };
+  const [w, setW] = useState(st.w || ''), [n, setN] = useState(60), C = st.c, ask = t => { const r = parse(t, X), go2 = () => put({w: t, c: r.c, lost: r.lost, note: r.note, s: '', o: null, ai: second(t, r, X)}); setW(t); setN(60); const p = r.lost.length > 0 && !window.SEEKAI && pullSeek(); if (p) p.then(go2); else go2(); };
   useEffect(() => { setW(st.w || ''); }, [st.w]);
   const CC = clean(C), ti = CC.findLastIndex(c => c.t === 'top'), o = st.o || (ti >= 0 ? [ti, -CC[ti].d] : ['rev', -1]), rows = useMemo(() => { if (!R) return []; const v = h => (o[0] === 'rev' ? rev4(X, h.code) : o[0] === 'n' ? null : h.r[o[0]]?.o); return o[0] === 'n' ? [...R.hit].sort((a, b) => X.P.co[a.code][0].localeCompare(X.P.co[b.code][0], 'ko') * o[1]) : [...R.hit].sort((a, b) => { const x = v(a), y = v(b); return x == null ? 1 : y == null ? -1 : (x - y) * o[1]; }); }, [R, o[0], o[1]]);
   const cols = CC.map((c, i) => [c, i]).filter(([c]) => !['k', 'c'].includes(c.t) && !(c.t === 'i' && c.k.length === 1) && !(c.t === 'e' && c.no) && !(c.no && c.t !== 'e')), Th = ({k, t, l}) => <th scope="col" className={l ? 'l' : ''} aria-sort={o[0] === k ? (o[1] < 0 ? 'descending' : 'ascending') : undefined}><button type="button" onClick={() => put({o: [k, o[0] === k ? -o[1] : k === 'n' ? 1 : -1]})}>{t}{o[0] === k && <i>{o[1] < 0 ? '큰 순' : k === 'n' ? '가나다' : '작은 순'}</i>}</button></th>;
   const best = R && !R.hit.length && CC.length > 1 ? R.less.map((x, i) => [x, i]).sort((a, b) => b[0] - a[0]).filter(x => x[0]).slice(0, 3) : [];
   return <div className="sk"><form onSubmit={e => { e.preventDefault(); ask(w); }}><input value={w} onChange={e => setW(e.target.value)} placeholder="찾고 싶은 회사를 말로 쓰기" aria-label="찾고 싶은 회사를 말로 쓰기" /><button type="submit">찾기</button></form>
-    {st.lost?.length > 0 && <p className="slost"><b>조건에 넣지 못한 말</b>{st.lost.map(x => <span key={x}>{x}</span>)}</p>}{st.note?.length > 0 && <p className="snote">쓰지 않은 말: {st.note.join(', ')}</p>}
+    {st.lost?.length > 0 && <p className="slost"><b>조건에 넣지 못한 말</b>{st.lost.map(x => <span key={x}>{x}</span>)}</p>}{st.note?.length > 0 && <p className="snote">쓰지 않은 말: {st.note.join(', ')}</p>}{st.ai && st.lost?.length > 0 && st.w === w && <p className="snote">AI는 이렇게 읽었어요: {st.ai.say.join(' / ')}{st.ai.lost.length > 0 && `. 못 읽은 말: ${st.ai.lost.join(', ')}`} <button type="button" className="tlink" onClick={() => put({c: st.ai.c, lost: st.ai.lost, note: null, ai: null, s: '', o: null})}>이렇게 찾기</button></p>}
     <ul className="sc1">{C.map((c, i) => { const j = CC.findIndex(z => z === c || (z.t === c.t && z.k === c.k && z.op === c.op && z.b === c.b && z.no === c.no)); const wi = c.t === 'w' && !c.any && !c.no ? X.W.x[X.W.w.findIndex(z => z[0] === c.k)] : null; return <Cond key={i} c={c} X={X} n={R && j >= 0 ? R.each[j] : null} more={wi && ` / 어디든 ${Object.keys(wi).filter(k => X.P.co[k]).length}곳`} set={z => put({c: C.map((q, k) => (k === i ? z : q)), w: '', lost: null, note: null})} drop={() => put({c: C.filter((_, k) => k !== i), w: '', lost: null, note: null, o: null})} />; })}</ul><Add X={X} add={c => put({c: [...C, c], w: '', lost: null, note: null})} />
     {!C.length ? <section className="stry"><h2>이렇게 물어볼 수 있어요</h2><ul>{TRY.map(t => <li key={t}><button type="button" onClick={() => ask(t)}>{t}</button></li>)}</ul></section> : R && <>
       <div className="sres"><h2>{st.lost?.length > 0 && '읽은 조건에만 맞는 곳 '}{R.hit.length.toLocaleString('ko-KR')}곳</h2><p>한국 상장사 {R.all.toLocaleString('ko-KR')}곳 가운데{R.miss > 0 && `. 자료가 없어 세지 못한 곳 ${R.miss.toLocaleString('ko-KR')}곳`}. 숫자는 2026년 3분기, 공시는 {day(X.F.asof)}까지</p></div>
