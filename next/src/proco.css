@@ -269,3 +269,8 @@
 .tsrc table :is(th, td):first-child { padding-left: 0; } .tsrc .tno { margin-bottom: 12px; } .skpi { grid-template-columns: 1fr 1fr 1fr 1.4fr 1fr; } .mbar > span { padding-inline: 6px; } .say2 blockquote { background: var(--color-key-face); border: 1px solid var(--color-rule-2); }
 .iwd .md > * { color: var(--color-ink) !important; font-weight: 600; } .tsrc .big.nm small { margin-left: 4px; } @media (prefers-reduced-motion: reduce) { .term button:active { scale: 1 !important; } }
 .tbar :focus-visible { outline-color: var(--color-accent-2); } .term textarea { border: 1px solid var(--color-rule-2); border-radius: var(--rc); padding: 8px 10px; resize: none; field-sizing: content; min-height: 76px; } .term .ov { color: var(--color-ink-2); font-weight: 500; }
+
+/* 비교 > 차트 */
+.lb { padding: var(--space-sm) 20px 0; } .lb header { display: flex; align-items: center; gap: var(--space-sm); min-height: 32px; } .lb h2 { margin: 0; font-size: 16px; font-variant-numeric: tabular-nums; } .lb header .ehk { padding: 0; } .lbc { width: 100%; cursor: crosshair; }
+.lbt { border-top: 1px solid var(--color-ink); } .lbp fieldset { margin: 0; padding: var(--space-2xs) var(--space-sm); border: 0; } .lbp legend { padding: var(--space-2xs) 0; color: var(--color-muted); font-size: 13px; } .lbp label { display: flex; align-items: center; gap: var(--space-xs); min-height: 26px; font-size: 13px; cursor: pointer; } .lbp input { flex: none; width: 15px; height: 15px; margin: 0; accent-color: var(--color-accent); } .lbp label:has(:disabled) { color: var(--color-muted); cursor: default; } .lbp h3 small { margin-left: auto; }
+.lb header .open { align-self: center; margin: 0; padding: 0; white-space: nowrap; } .lb .vo2 { align-items: center; }
