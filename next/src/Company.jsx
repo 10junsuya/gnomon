@@ -16,7 +16,7 @@ const load = t => new Promise((ok, no) => {
 });
 
 /* 1억 단위. 통화는 공시에 적힌 그대로. 음수는 괄호 */
-const CUR = {USD: '달러', CAD: '캐나다달러', EUR: '유로', JPY: '엔', TWD: '대만달러', CNY: '위안', KRW: '원', GBP: '파운드'};
+const CUR = {USD: '달러', CAD: '캐나다달러', EUR: '유로', JPY: '엔', TWD: '대만달러', CNY: '위안', KRW: '원', GBP: '파운드', NOK: '크로네', SEK: '크로나', DKK: '크로네', CHF: '프랑'};
 const paren = (v, s) => (v < 0 ? `−${s}` : s);
 const eok = v => { if (v == null) return '—'; const a = Math.abs(v / 1e8); return paren(v, a >= 100 ? Math.round(a).toLocaleString('ko-KR') : a >= 1 ? a.toFixed(1) : a.toFixed(2)); };
 /* 석 달 매출이 1억이 안 되는 회사(원화 아님)는 1만 단위로 */
