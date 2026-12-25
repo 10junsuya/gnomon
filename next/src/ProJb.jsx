@@ -6,7 +6,8 @@ import './projb.css';
 
 /* 장부를 부르고, 오면 다시 그린다 */
 const ASK = {}, pull = t => (ASK[t] ||= new Promise(ok => { const s = document.createElement('script'); s.src = `./jb/${t}.js`; s.onload = s.onerror = ok; document.head.append(s); }));
-export function useJb(t) { const [, tick] = useState(0); useEffect(() => { if (!JBED.has(t) || window.PROJB?.[t]) return; let on = true; pull(t).then(() => on && tick(n => n + 1)); return () => { on = false; }; }, [t]); return jbOf(t); }
+/* 그린 뒤와 effect 사이에 자료가 와 버리는 때가 있어서, 이미 와 있어도 한 번 다시 그린다 */
+export function useJb(t) { const [, tick] = useState(0); useEffect(() => { if (!JBED.has(t)) return; let on = true; (window.PROJB?.[t] ? Promise.resolve() : pull(t)).then(() => on && tick(n => n + 1)); return () => { on = false; }; }, [t]); return jbOf(t); }
 
 export function JbNews({t, D, sel, setSel}) {
   const J = useJb(t); if (!J) return null; const G = news(J); if (!G.length) return null;

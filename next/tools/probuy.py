@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import prochk, protbl
 from procust import LAW, Known, clean, good, norm, pieces
 SUP = re.compile(r'매입 ?처|구입 ?처|구매 ?처|조달 ?처|공급 ?처|공급 ?업체|공급 ?사|공급 ?선|매입 ?거래처|구입 ?업체'); SUPNO = re.compile(r'관계|여부|특이|안정|현황|비중|비율|금액')
-ITEM = re.compile(r'품 ?목|원 ?재 ?료|원 ?부 ?재 ?료|품 ?명|자재|재료명|상품명|매입 ?품'); KIND = re.compile(r'매입 ?유형|^유 ?형|^구 ?분'); SEG = re.compile(r'부문|부분|사업|회사|법인|제품'); USE = re.compile(r'용 ?도'); PCT = re.compile(r'비 ?중|비 ?율|구성비|점유|\(%\)|^%$'); AMT = re.compile(r'매입 ?액|금 ?액|매입 ?금액|구입 ?액|투입 ?액|사용 ?액'); YR = re.compile(r'20\d\d|제? ?\d+ ?\(?당?\)? ?기|당 ?기|당기')
+ITEM = re.compile(r'품 ?목|원 ?재 ?료|원 ?부 ?재 ?료|품 ?명|자재|재료명|상품명|매입 ?품'); KIND = re.compile(r'매입 ?유형|^유 ?형|^구 ?분'); SEG = re.compile(r'부문|부분|사업|회사|법인|제품'); USE = re.compile(r'용 ?도|생산 ?(?:품 ?목|제 ?품)|적용 ?제 ?품'); PCT = re.compile(r'비 ?중|비 ?율|구성비|점유|\(%\)|^%$'); AMT = re.compile(r'매입 ?액|금 ?액|매입 ?금액|구입 ?액|투입 ?액|사용 ?액'); YR = re.compile(r'20\d\d|제? ?\d+ ?\(?당?\)? ?기|당 ?기|당기')
 SUM = re.compile(r'^[\[<(]?(?:합|총|소) ?계|^(?:총|소|합|누|중|부문)? ?계$|^합 ?계|^총 ?합|^총 ?계|^소 ?계|^계 ?\(|합계$|소계$|총 ?계$|(?:품|재료|자재|비|외|타) ?계$')
 NOSUP = re.compile(r'^(?:국내외?|해외|수입|다수|업체|기타|자체|내부|직접|특수|관계|없음|해당|당사|협력|외주|대리점|상사|현지|국내 ?업체|농가|산지|시장|일반|개인|제조사|공개|비공개|미공개|거래처|주요|중국|일본|미국|독일|베트남|유럽|한국|대만|인도|호주|브라질|태국|영국|프랑스|스위스|이탈리아|인도네시아|말레이시아)(?:$|[\s,(/·]|산$|등|업체|외|현지|회사)|업체$|농가$|회사$|^주 ?\d|^\(?\*|^[-\d.,% ]+$|생산|제조$|원재료|부재료|상품|\d{4}')
 n_ = lambda s: re.sub(r'\s+', ' ', s).strip()
@@ -110,7 +110,10 @@ def table(R, pre, unit):
                 if q and good(q) == 1 and (LAW.search(q) or not NOSUP.search(q)) and not OGEN.search(q):
                     w = q.split(' ')
                     if len(w) == 1 and KN and KN.why(q)[:2] != 'co': w = next(([q[:j], q[j:]] for j in range(3, len(q) - 2) if KN.why(q[:j])[:3] == KN.why(q[j:])[:3] == 'co:'), w)   # 줄바꿈이 사라져 붙은 두 이름
-                    S += w if len(w) == 2 and KN and all(KN.why(v)[:2] in ('co', 'de') for v in w) else [q]
+                    m = re.fullmatch(r'(.*[a-z]{3})([가-힣]{2,}(?:정밀|산업|상사|전자|화학|금속|물산|공업))', q)
+                    if m: w = [m[1], m[2]]; S += w; continue
+                    kn = [KN and KN.why(v)[:2] in ('co', 'de') for v in w]
+                    S += w if len(w) == 2 and (all(kn) or any(kn) and all(k or re.search(r'..(?:화학|산업|전자|정밀|상사|금속|물산|제지|공업)$', v) for k, v in zip(kn, w))) else [q]
         mo = int(bool(S) and (len(pieces(row[sup[0]])) > len(S) or bool(re.search(r'(?:^|[,\s])[A-Z]{1,2} ?사(?![가-힣])|[*○●]{2}', row[sup[0]])) or any(prochk.many(q) for q in re.split(r'[,/·]', row[sup[0]]))))   # 이름 말고도 산 곳이 더 있음
         name = row[it[0]]; org = next((c.replace(' ', '') for c in row[:left] if ORG.match(c)), '')
         if ORG.match(name): name = next((c for c in row[:it[0]][::-1] + [row[q] for q in range(it[0] + 1, min(left, W))] if c and not ORG.match(c) and num(c) is None and not re.fullmatch(r'원재료|부재료|상품|저장품|기타|외주가공비|재료비', c.replace(' ', ''))), '')

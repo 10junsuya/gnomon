@@ -15,7 +15,9 @@ def stat(D):
     return n
 def compare(a, b, ok=None):
     """→ 막는 까닭들"""
-    A, B, why = stat(a), stat(b), []; gone = sorted(set(a) - set(b))
+    both = set(a) & set(b); gone, new = sorted(set(a) - set(b)), len(set(b) - set(a)); why = []
+    A, B = stat({c: a[c] for c in both}), stat({c: b[c] for c in both})   # 줄 수는 두 판에 다 있는 회사끼리. 원문이 새로 온 회사 때문에 막히지 않게
+    if new: print(f'새로 온 회사 {new}곳')
     if len(gone) > max(3, .005 * len(a)): why.append(f'사라진 회사 {len(gone)}곳: {gone[:5]}')
     for k in ('회사',) + KEY + ('매입 금액',):
         if A[k] and abs(B[k] / A[k] - 1) > .03 and (ok or {}).get(k, {}).get('to') != B[k]: why.append(f'{k} {A[k]} → {B[k]}')

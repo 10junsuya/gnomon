@@ -42,14 +42,14 @@ def same(R, Y):
             for q in set(A) - set(B): b[q[0]][q[1]] = A[q]
             if len(nn(a['t'])) > len(nn(b['t'])): b['t'] = a['t']
             b['q'] += [q for q in a['q'] if q not in b['q']]; del R[k]; break
-JUNK = re.compile(r'\(?[A-Z]\)?|주 ?\d+|\*\d*|%|내용 ?참조|해당 ?단위|(?:별도|연결) ?기준|.*참[조고]')
+JUNK = re.compile(r'\*[\d,]*|\(?[A-Z]\)?|주 ?\d+|\*\d*|%|내용 ?참조|일 ?생산량|해당 ?단위|(?:별도|연결) ?기준|.*참[조고]')
 def make(P, y):
     """이름이 같은 능력, 실적, 가동률을 한 줄로"""
     for z in P: z['t'] = [sp(FOOT.sub('', a).strip()) for a in z['t']]; z['u'] = '' if JUNK.fullmatch((z['u'] or '').strip(': ')) and z['m'] != 'rate' else (z['u'] or '').lstrip(': ')
     A = lambda s: re.match(r'^(?:제 ?(\d+) ?기|(20\d\d) ?년도?)(?: ?\(.*\))?$', s.strip()); N = {int(m[1] or m[2]) for z in P for a in z['t'] for m in [A(a)] if m}
     if N:   # 줄 이름에 '제18기, 제17기'가 있는 표: 가장 새 기만
         P = [{**z, 't': [a for a in z['t'] if not A(a)]} for z in P if all(int(A(a)[1] or A(a)[2]) == max(q for q in N if (q > 1900) == bool(A(a)[2])) for a in z['t'] if A(a))]
-    P = [z for z in P if not re.search(r'인원(?:\(명\))?$|(?:작업|근무|소요) ?(?:기간|일수|시간)|면적당 ?매출', ''.join(z['t'][-1:]))]
+    P = [z for z in P if not re.search(r'인원(?:\(명\))?$|(?:설비|기계) ?(?:수량|대수)$|(?:작업|근무|소요) ?(?:기간|일수|시간)|면적당 ?매출|[Rr]evenue|^매출액', ''.join(z['t'][-1:]))]
     P = [z for z in P if not (z['m'] in ('cap', 'out') and re.search(r'시간(?:\(.*\))?$', ''.join(z['t'][-1:])))]
     V = collections.defaultdict(lambda: collections.defaultdict(set))   # 이름과 단위가 같은데 값이 다른 줄: 다른 회사나 다른 표의 것
     for z in P:
@@ -70,6 +70,7 @@ def make(P, y):
         if z['t'] and UN.fullmatch(z['t'][-1].strip()) and len(z['t']) > 1: z['u'] = z['t'][-1].strip() if z['m'] != 'rate' else z['u']; z['t'] = z['t'][:-1]   # 이름 끝에 붙은 단위 칸
         if len(z['t']) > 1 and UN.fullmatch(z['t'][0].strip()):   # 이름 앞에 붙은 단위 칸
             z['u'] = z['t'][0].strip() if z['m'] != 'rate' else z['u']; z['t'] = z['t'][1:]
+        if len(z['t']) > 1 and re.fullmatch(r'[A-Zg]', z['t'][-1]) and (not z['u'] or z['m'] == 'rate'): z['u'] = z['t'][-1] if z['m'] != 'rate' else z['u']; z['t'] = z['t'][:-1]   # 정(T), 캡슐(C), 그램
         z['u'] = re.sub(r'^(?:생산량|수량|단위) ?', '', z['u'] or '')
         z['u'] = re.sub(r'^([천만억백]+) (?=[개대톤매본장]$)', r'\1', z['u'])
         m = next((q for q in (re.search(r'\(([^()]{1,12})\)\s*$', a) for a in z['t']) if q and UN.fullmatch(q[1].strip())), None)
@@ -143,6 +144,14 @@ def buy(B):
             else: r['a0'], r['u'] = a, z['un']
         if r.get('a') == 0 and not r['p'] and not r['s']: continue
         out.append(r)
+    N = {(r['g'], r['i']) for r in out}
+    for r in out:   # 'IC > 기구물'인데 IC 줄이 따로 있으면 나란한 품목, '원재료 > 강판'의 앞은 갈래, '센서 > 수입(원)'의 뒤는 산 곳
+        a, _, b = r['i'].partition(' > ')
+        if not b: continue
+        m = re.match(r'(국 ?내|수 ?입|해 ?외)\s*\(', b)
+        if m: r['i'] = f"{a} ({m[1].replace(' ', '')})"
+        elif re.fullmatch(r'원 ?재 ?료|부 ?재 ?료|원 ?부 ?재 ?료|상 ?품|제 ?품|반제품|저장품|외주 ?가공비?|원자재|부자재', a): r['k'], r['i'] = a, b
+        elif (r['g'], a) in N: r['i'] = b
     D = collections.defaultdict(list); [D[(r['g'], r['i'], r['use'])].append(r) for r in out]
     for v in D.values():   # 이름과 용도가 같고 갈래(원재료, 부재료)만 다르면 갈래를 붙여요
         if len({r['k'] for r in v}) > 1 and v[0]['use']:

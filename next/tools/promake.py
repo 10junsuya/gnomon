@@ -101,10 +101,11 @@ def table(R, pre, unit, last=None):
         if any(FACT.search(c) or re.fullmatch(r'\(?(?:명|인|인원|시간|일|일수|HR|Hr|hr|라인)\)?', c) for c in lab): continue
         name = [c for c in dict.fromkeys(full if not isum else lab) if c and not EMP(c) and not met(c) and val(c) is None and not SUM.search(c.replace(' ', '')) and not re.fullmatch(r'수 ?량|금 ?액|(?:수량|금액)?\(.*\)', c)]
         cells = [(h[i], v) for i, v in zip(cols, vals)] if cols else list(zip(per, vals)); G = collections.defaultdict(list)
+        clear = not any(met(c) and re.search(r'\d|[×*]', c) for c in r[:left + 1])
         one = len({met(re.sub(YR, '', hh)) for hh, _ in cells} - {None}) < 2   # 머리가 능력과 실적을 가르지 않으면 줄에 적힌 이름이 먼저
         for hh, v in cells:
             if re.search(r'^일 ?생산|^월 ?생산|\(일\)|\(월\)|일 ?최대', hh): continue
-            m = (mt if mt and one else None) or met(re.sub(YR, '', hh)) or mt or P
+            m = (mt if mt and one and clear else None) or met(re.sub(YR, '', hh)) or mt or P
             if m in ('cap', 'out') and re.search(r'(?:시간|일|%)$', v.strip()): continue
             if not m or re.search(r'증감|비율$', hh) and m != 'rate': continue
             s = '금액' if re.search(r'금 ?액', hh) else ''

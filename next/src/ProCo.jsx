@@ -209,6 +209,6 @@ const spotId = JSON.stringify([t, tab, {num: [k, over, mode, all, per], prod: [s
           </div> : (hasEv(t) ? <EvShort t={t} open={openEv} /> : <p className="tnone">시안에는 여섯 곳만 넣었어요.</p>)}
         </aside>
       </div>
-      <footer className="tfoot">{isT ? <span>회사와 산업을 원문까지 읽는 자리예요. 주문 기능은 없어요</span> : <><span>백스페이스로 뒤로</span><span>화살표로 칸 이동</span><span>숫자를 누르면 산식과 원문</span></>}<span className="r">금융감독원 전자공시, {tab === 'ev' || isT ? '2026-12-23' : P.asof.slice(0, 10)} 기준</span></footer>
+      <footer className="tfoot">{isT ? <span>회사와 산업을 원문까지 읽는 자리예요. 주문 기능은 없어요</span> : <><span>백스페이스로 뒤로</span><span>화살표로 칸 이동</span><span>숫자를 누르면 산식과 원문</span></>}<span className="r">금융감독원 전자공시, {String((tab === 'day' && TD?.asof?.replace(/(....)(..)(..)/, '$1-$2-$3')) || P.asof).slice(0, 10)} 기준</span></footer>
     </div>);
 }

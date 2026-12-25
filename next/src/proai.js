@@ -51,7 +51,7 @@ export function book({P, t, D, f, A, LQ, X, flat = false}) {
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /* 밖으로 나가는 것 전부. 화면이 이것을 그대로 보여 주고, 누르면 이것만 나간다. hide: 회사 이름 빼기, blind: 방향과 크기도 빼기 */
 export function parcel(L, {hide = true, blind = false, wish = ''} = {}) {
-  const head = {'ㄱ': '[ㄱ 이번 분기에 크게 움직인 것]', 'ㄴ': '[ㄴ 부문, 제품, 고객, 가동률, 계약과 공시]', 'ㄷ': '[ㄷ 보고서 글에서 앞날과 닿은 문장]'}, ev = [], nm = L.name.replace(/\(주\)|㈜|주식회사/g, '').trim(), re = new RegExp(`${/^[A-Za-z0-9]{1,3}$/.test(nm) ? `(?<![A-Za-z0-9])${esc(nm)}(?![A-Za-z0-9])` : esc(nm)}(?:㈜|\\(주\\))?`, nm.length > 3 ? 'gi' : 'g');
+  const head = {'ㄱ': blind ? '[ㄱ 이번 분기 숫자, 크기로 고르지 않음]' : '[ㄱ 이번 분기에 크게 움직인 것]', 'ㄴ': '[ㄴ 부문, 제품, 고객, 가동률, 계약과 공시]', 'ㄷ': '[ㄷ 보고서 글에서 앞날과 닿은 문장]'}, ev = [], nm = L.name.replace(/\(주\)|㈜|주식회사/g, '').trim(), re = new RegExp(`${/^[A-Za-z0-9]{1,3}$/.test(nm) ? `(?<![A-Za-z0-9])${esc(nm)}(?![A-Za-z0-9])` : esc(nm)}(?:㈜|\\(주\\))?`, nm.length > 3 ? 'gi' : 'g');
   const mask = s => (hide && nm.length > 1 ? s.split(/(^e\d+ \| |\{[^}]*\})/).map((z, i) => (i % 2 ? z : z.replace(re, '이 회사').replace(/이 회사(은|이(?= )|을|과|으로)/g, (m, j) => `이 회사${{'은': '는', '이': '가', '을': '를', '과': '와', '으로': '로'}[j]}`))).join('') : s);
   for (const g of 'ㄱㄴㄷ') { const x = Object.keys(L.grp).filter(e => L.grp[e] === g); if (x.length) ev.push(head[g], ...x.map(e => mask((blind ? L.bare : L.low)[e]))); }
   if (L.tp.length) ev.push('[ㄹ 이 업종 발표장에서 늘 나오는 주제와 이 회사에 있는 증거]', ...L.tp.map(([s, k, e]) => `- ${k}: ${s} → ${e.join(', ')}`));
