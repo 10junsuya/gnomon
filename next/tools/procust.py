@@ -227,7 +227,8 @@ def main(src, deals, dst):
             w = clean(d.get('who') or '')
             if d['kind'] != 'order' or d.get('cut') or not w or good(w) != 1 or not K.why(w): continue
             if not ((d.get('end') or '') >= '20250101' or (not d.get('end') and d['date'] >= '20240101')): continue
-            put(c, w, K.co.get(norm(w), ''), 'd', [d['name'][:60], d['amt'], d['date'], d.get('end') or '', d['no']])
+            g_ = re.match(r'조달청 ?\((.{2,30})\)$', w); w = '조달청' if g_ else w   # '조달청(한국토지주택공사)': 상대는 조달청, 실제 기관은 계약마다
+            put(c, w, K.co.get(norm(w), ''), 'd', [d['name'][:60] + (f' ({g_[1]})' if g_ else ''), d['amt'], d['date'], d.get('end') or '', d['no']])
     if len(sys.argv) > 4:   # probuy.py가 읽은 사 오는 곳
         P = json.load(gzip.open(sys.argv[4])); B = [{'n': q, 'buyer': c, 'bn': v['name'], 'w': z['i'], 'sec': '3. 원재료 및 생산설비', 'q': z['q'], 'no': v['no']} for c, v in P.items() for z in v['b'] for q in z['s']]
     for z in B:

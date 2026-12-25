@@ -22,6 +22,7 @@ def one(c, p, year=None):
     if 'fail' in J: return None, 0, 0
     n, bad = run(J, p); ids = {b[0] for b in bad}
     for k in BOX: J[k] = [x for x in J[k] if x['id'] not in ids]
+    if c in ledger.P.get('bas', {}): J['bas'] = ledger.P['bas'][c]   # 별도에서 연결로 바뀐 곳
     if c in ledger.P.get('own', []): J['own'] = 1   # 연결을 더 안 내는 곳: 앞 숫자와 다른 것은 고쳐 적은 것이 아니에요
     if z:   # 쌓인 숫자가 1월부터가 아니라 사업연도 첫 달부터예요
         w = f"{z['m'] % 12 + 1}~9월"; q = lambda x: {k: (v if k in ('src', 'q') else q(v)) for k, v in x.items()} if isinstance(x, dict) else [q(v) for v in x] if isinstance(x, list) else x.replace('1~9월', w) if isinstance(x, str) else x

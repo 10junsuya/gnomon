@@ -30,7 +30,7 @@ export function news(J, page) {
   const turnAway = x => x.k === '부문' && J.head[x.of] && (h => x.d * h < 0 || /늘어난 곳/.test(x.say) !== /줄어든 곳/.test(x.say) && /늘어난 곳/.test(x.say) !== h > 0)(J.head[x.of][0] - J.head[x.of][1]);
   for (const of of ['rev', 'op', 'ni']) {
     if (!J.head[of]) continue; const w0 = at('where', of), w = w0.filter(x => !turnAway(x)), a = [{id: `h:${of}`, s: turn(J.head[of]), big: 1}];
-    a.push(...J.move.filter(m => m.k === of && m.t.startsWith('고쳐')).map(m => ({id: m.id, s: J.own ? `이번 보고서에는 자회사를 뺀 회사 숫자만 있어요. 1년 전 숫자도 그 보고서의 ${won(m.cur)}이고, 그때 연결로 낸 ${won(m.prev)}과 달라요.` : `1년 전 숫자는 회사가 이번 보고서에서 ${won(m.prev)}을 ${won(m.cur)}으로 고쳐 적은 값이에요.`})));
+    a.push(...J.move.filter(m => m.k === of && m.t.startsWith('고쳐')).map(m => ({id: m.id, s: J.own ? `이번 보고서에는 자회사를 뺀 회사 숫자만 있어요. 1년 전 숫자도 그 보고서의 ${won(m.cur)}이고, 그때 연결로 낸 ${won(m.prev)}과 달라요.` : J.bas ? `1년 전 숫자는 이번 보고서에 적힌 연결 숫자 ${won(m.cur)}이에요. 그때 자회사를 빼고 낸 숫자는 ${won(m.prev)}이었어요.` : `1년 전 숫자는 회사가 이번 보고서에서 ${won(m.prev)}을 ${won(m.cur)}으로 고쳐 적은 값이에요.`})));
     if (of === 'ni') a.push(...w.filter(x => x.k !== '영업이익').slice(0, 2).map(L), ...(w.length < 3 ? J.unk.filter(x => x.of === 'ni' && x.t === 'half').slice(0, 1).map(x => ({...L(x), dim: 1})) : []));
     else a.push(...[...w.filter(x => x.k === '부문'), ...w.filter(x => x.k !== '부문')].slice(0, of === 'op' ? 2 : 1).map(L), ...(w.length < w0.length ? [{id: `p:${of}`, dim: 1, s: w0.find(turnAway).per === '누적' ? '석 달 부문 숫자는 보고서에 없어요. 1~9월 부문 숫자는 석 달과 방향이 달라 여기에 적지 않았어요.' : '보고서의 부문 숫자는 회사 전체와 방향이 달라 여기에 적지 않았어요. 부문끼리 뺀 금액이나 본사 비용이 따로 있어요.'}] : []));
     put(NM[of], a);
@@ -49,7 +49,7 @@ const WHATIF = [[/손상/, '어느 자산이고, 더 깎을 것이 남아 있습
 export function jbAsks(J, list) {
   if (!J) return []; const D = [], ix = d => { const x = J.doc[d]; let i = D.findIndex(z => z[1] === x.no); if (i < 0) i = D.push([x.t, x.no, x.d]) - 1; return i; }, S = x => (x.src || []).filter(s => s.doc !== 'F' && J.doc[s.doc]).slice(0, 5).map(s => [ix(s.doc), s.l || 0, s.q]);
   const has = r => list.some(x => r.test(x.id)), out = [], add = (id, g, who, w, q, ev, x, n = []) => { const src = S(x); if (src.length) out.push({id: `j:${id}`, k: `j:${id}`, sec: 'gap', g, who, w, q, ev, n, src, docs: D}); };
-  const re = !J.own && J.move.find(m => m.t.startsWith('고쳐') && Math.abs(m.cur / m.prev - 1) > .03 && Math.abs(m.cur - m.prev) >= 10); if (re) add('redo', '이익', CFO, 2.4, `1년 전 ${eul(NM[re.k])} ${won(re.prev)}에서 ${won(re.cur)}으로 고쳐 적었습니다. 무엇이 빠지거나 바뀌었고, 올해 앞 분기도 같은 자로 고쳤습니까?`, [[`1년 전 ${NM[re.k]}, 고친 값`, won(re.cur), won(re.prev)]], re);
+  const re = !J.own && !J.bas && J.move.find(m => m.t.startsWith('고쳐') && Math.abs(m.cur / m.prev - 1) > .03 && Math.abs(m.cur - m.prev) >= 10); if (re) add('redo', '이익', CFO, 2.4, `1년 전 ${eul(NM[re.k])} ${won(re.prev)}에서 ${won(re.cur)}으로 고쳐 적었습니다. 무엇이 빠지거나 바뀌었고, 올해 앞 분기도 같은 자로 고쳤습니까?`, [[`1년 전 ${NM[re.k]}, 고친 값`, won(re.cur), won(re.prev)]], re);
   const lq = J.tie.find(x => x.of === 'liq'); if (lq) add('liq', '현금과 투자', CFO, 2.2, `${lq.say.split('. ')[0].replace(/이에요\.?$/, '입니다').replace(/예요\.?$/, '입니다')}. 새로 빌려 갚습니까, 번 돈으로 갚습니까?`, [], lq, ['만기가 가장 큰 달은 언제입니까?']);
   const seg = J.where.find(x => x.of === 'op' && x.k === '부문' && x.it?.length > 1); if (seg && !has(/^v:(seg|segb|fs|bank)/)) {
     const Z = seg.it.filter(([n]) => !/기타|조정|제거|합 ?계|공통|국가|나라/.test(n)), tot = seg.it.reduce((s, r) => s + Math.abs(r[1] - r[2]), 0), z = Z.sort((a, b) => a[1] - a[2] - (b[1] - b[2]))[0], u = Z.at(-1), per = seg.per === '누적' ? '1~9월에' : '3분기에';

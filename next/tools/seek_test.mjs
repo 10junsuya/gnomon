@@ -1,4 +1,4 @@
-// node tools/seek_test.mjs : 말로 찾기 시험. 고정 문제 13장, 저장한 질문, 직접 센 값, 깨진 입력, 되풀이, 속도. 하나라도 어긋나면 1로 끝남
+// node tools/seek_test.mjs : 말로 찾기 시험. 고정 문제 14장, 저장한 질문, 직접 센 값, 깨진 입력, 되풀이, 속도. 하나라도 어긋나면 1로 끝남
 // 문제는 tools/seek_exam.json. 새 문장을 더할 때는 읽는 법을 고치기 전에 첫 값을 적어 둔다 (기록: 첫 값 D 42, E 53, F 53, G 70, H 93, I 68, J 83%)
 import {parse, run, say} from '../src/proseek.js'; import fs from 'fs'; import {createHash} from 'crypto';
 const here = new URL('.', import.meta.url).pathname, rd = f => { const s = fs.readFileSync(`${here}../public/${f}`, 'utf8'); return JSON.parse(s.slice(s.indexOf('{'), s.lastIndexOf('}') + 1)); }, P = rd('prokr.js'), F = rd('find.js'), W = rd('findw.js'), EXAM = JSON.parse(fs.readFileSync(`${here}seek_exam.json`, 'utf8'));
@@ -19,7 +19,7 @@ function grade(q, r) { const G = q.a.filter(x => x !== 'lost' && !x.endsWith('no
   const anyway = q.a.some(x => x.endsWith('none')) || (need && !G.length);
   if (need) return !said ? '조용히 틀림' : ok || anyway ? '맞음' : '말하고 못 함'; return ok && !said ? '맞음' : said ? '말하고 못 함' : '조용히 틀림'; }
 let bad = 0; const ok = (n, c, m = '') => { if (!c) bad++; console.log(c ? '통과' : '실패', n, m); };
-const cut = {A: 60, B: 39, C: 19, D: 58, E: 58, F: 46, G: 42, H: 30, I: 38, J: 37, K: 198, L: 158, M: 297}, o = {}; for (const k in cut) { o[k] = {L: EXAM[k].map(([g, q, a]) => { const r = parse(q, {P, F, W}); return {g, q, a, r, z: grade({g, q, a}, r)}; })}; const n = o[k].L.filter(q => q.z === '맞음').length; ok(`시험지 ${k}`, n >= cut[k], `${n}/${EXAM[k].length} (문 ${cut[k]})`); }
+const cut = {A: 60, B: 39, C: 19, D: 58, E: 58, F: 46, G: 42, H: 30, I: 38, J: 37, K: 198, L: 158, M: 297, N: 305}, o = {}; for (const k in cut) { o[k] = {L: EXAM[k].map(([g, q, a]) => { const r = parse(q, {P, F, W}); return {g, q, a, r, z: grade({g, q, a}, r)}; })}; const n = o[k].L.filter(q => q.z === '맞음').length; ok(`시험지 ${k}`, n >= cut[k], `${n}/${EXAM[k].length} (문 ${cut[k]})`); }
 const quiet = Object.values(o).flatMap(x => x.L).filter(q => q.z === '조용히 틀림').length; ok('조용히 틀림 3개 이하', quiet <= 3, String(quiet));
 // ProCo.jsx 의 table 가운데 여기서 쓰는 것만
 const div = (a, b) => (a == null || !(b > 0) ? null : a / b * 100), table = (P, t) => { const c = P.co[t], out = {}; c[7].forEach((r, i) => { const z = {}; P.cols.forEach((k, j) => { z[k] = r ? r[j] : null; }); z.opm = div(z.op, z.rev); z.gpm = z.gp > z.rev || z.gp === z.rev && !(z.cogs > 0) ? null : div(z.gp, z.rev); z.debt = div(z.liab, z.eq); z.roe = z.ni == null || !(z.eq > 0) || Math.abs(z.ni - z.op * (z.op > 0 ? .78 : 1)) > .1 * z.eq && z.op != null ? null : z.ni / z.eq * 400; z.invd = z.cogs > 0 && z.inv != null ? z.inv / z.cogs * 91 : null; z.ard = z.rev > 0 && z.ar != null ? z.ar / z.rev * 91 : null; z.fcf = z.cfo != null && z.capex != null ? z.cfo - z.capex : null; out[P.Q[c[6] + i]] = z; }); return out; };

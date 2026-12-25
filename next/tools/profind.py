@@ -278,10 +278,10 @@ def amounts(E, last):
         for e in o['i']:
             if e.get('amt') or e.get('pct') is not None:
                 for no in [e['no'], *[x[1] for x in e.get('fix') or []]]: A[no] = (round(e['amt'] / 1e8, 1) if e.get('amt') else None, e.get('pct'), e.get('of'))
-            t = e.get('t') or ''; kk = 'acci' if t == '중대재해 발생' else 'ctrl' if '경영권분쟁' in t and '제기' in t else 'pat' if re.search(r'특허권? ?취득', t) else None   # 제목 묶음에 없는 사건
+            t = e.get('t') or ''; kk = 'acci' if t == '중대재해 발생' else 'ctrl' if '경영권분쟁' in t and '제기' in t else 'pat' if re.search(r'특허권? ?취득', t) else 'join' if t == '주식 병합 결정' else 'spl' if t == '주식 분할 결정' else None   # 제목 묶음에 없는 사건
             if kk and FROM <= e['d'] <= last and not any(z[1] == e['no'] for z in E.get(c, {}).get(kk, [])): E.setdefault(c, {}).setdefault(kk, []).append([e['d'], e['no']] + ([1] if e.get('sub') else []))
         for k, L in E.get(c, {}).items():
-            if k in ('acci', 'ctrl', 'pat'): L.sort(reverse=True); continue
+            if k in ('acci', 'ctrl', 'pat', 'join', 'spl'): L.sort(reverse=True); continue
             for i, z in enumerate(L):
                 n[k] += 1; a = A.get(z[1])
                 if a and k in AMTS: g[k] += 1; L[i] = [z[0], z[1], z[2] if len(z) > 2 else 0, a[0], a[1] if k in PCTS and (k not in ('con', 'end') or '매출' in (a[2] or '매출')) else None]

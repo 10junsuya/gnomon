@@ -298,3 +298,7 @@
 @media (max-width: 1300px) { .eh .c5 { width: 111px; } .eh .c1 { width: 78px; } .eh .c4 { width: 90px; } }
 .jcell { font-size: 13px; } .jcell b { display: block; padding-bottom: 4px; } .jcell > div { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border-top: 1px solid var(--color-rule); } .jcell span:first-child { color: var(--color-ink-2); } .jcell span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .tcmd .tnf { margin: 0; padding: 10px 12px; font-size: 13px; line-height: 1.5; color: #aab4c5; }
+.tt :is(th, td).bas { box-shadow: inset 1px 0 0 var(--color-ink); }
+.eh tbody :is(td:not(.r), th button) { white-space: normal; line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; } .eh tbody td:not(.r), .eh tbody th { padding-block: 4px; }
+.srail p { white-space: normal; line-height: 1.4; overflow: visible; } .term .evo > button b { white-space: normal; line-height: 1.35; padding-block: 3px; }
+.sn > .tno { margin: 0; padding: 8px 16px; } .sn > .tno + .tno { padding-top: 0; }

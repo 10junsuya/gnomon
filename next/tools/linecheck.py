@@ -175,6 +175,7 @@ def make(D, r, y):
                     if o is None and newest(hd, c) or o == 0: ok = True
         if not got: return f'{m} 값이 줄에 없음'
         if not ok: out.append(f'{m} 지난해 칸' if late else f'{m} 제목에 그 말이 없음')
+    if r.get('fx'): return out[0] if out else ''   # 이름과 단위를 사람이 원문과 맞춰 고친 줄(생산-고침.json): 값만 봐요
     i, c = Q[0]; miss = [w for w in re.split(r' > |, ', r['t']) if w != '모두' and all(above(D, cc, ii, [w], 80) for ii, cc in Q)]
     if miss: out.append(f'이름이 표에 없음 {miss[:2]}')
     u = r['u'] or ''

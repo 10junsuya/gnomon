@@ -20,7 +20,7 @@ def read(c, text):
     for k, p in PAT.items():
         v = now[ix[k]]
         if v is None or abs(v) < .5: continue
-        cum = None if c in FY or any(r is None or r[ix[k]] is None for r in r3) else sum(r[ix[k]] for r in r3)
+        cum = None if c in FY or c in J.get('bas', {}) or any(r is None or r[ix[k]] is None for r in r3) else sum(r[ix[k]] for r in r3)
         for m in re.finditer(PRE + p + END + r'.*$', text, re.M):
             a = [num(z) for z in m.group(0).split('|')[1:]]; a = [z for z in a if z is not None]
             if len(a) != 4 or a[0] == 0: continue

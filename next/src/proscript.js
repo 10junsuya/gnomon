@@ -54,7 +54,7 @@ export function script({P, t, D, f, LQ = '2026Q3', J = null, below = globalThis.
   const A0 = [], all = Object.keys(D).filter(k => k <= LQ), top = k => { const a = all.map(z => D[z]?.[k]).filter(v => v != null); return !shifted(P, t) && a.length >= 12 && q[k] > 0 && q[k] >= Math.max(...a) ? a.length : 0; };
   const mainP = q.op != null ? ['영업이익', q.op] : q.ni != null ? ['순이익', q.ni] : null, nameP = mainP && (mainP[1] < 0 ? mainP[0].replace('이익', '손실') : mainP[0]);
   if (q.rev > 0 && mainP) A0.push(`${term} 매출은 ${loud(q.rev)}, ${eun(nameP)} ${loud(mainP[1])}입니다.`); else if (q.rev > 0) A0.push(`${term} 매출은 ${loud(q.rev)}입니다.`); else if (mainP) A0.push(`${term} ${eun(nameP)} ${loud(mainP[1])}입니다.`);
-  const best = top('op') && top('rev') ? ['매출과 영업이익 모두', top('op')] : top('op') ? ['영업이익은', top('op')] : top('rev') ? ['매출은', top('rev')] : null; if (best) A0.push(`${best[0]} 최근 ${best[1]}개 분기 가운데 가장 많습니다.`);
+  const best = top('op') && top('op') === top('rev') ? ['매출과 영업이익 모두', top('op')] : top('op') ? ['영업이익은', top('op')] : top('rev') ? ['매출은', top('rev')] : null; if (best) A0.push(`${best[0]} 최근 ${best[1]}개 분기 가운데 가장 많습니다.`);
   add({id: 'sum', who: CEO, h: '이번 분기 한눈에', s: A0, n: rows(row('매출', 'rev', W), row('영업이익', 'op', W)), ask: ['best', 'peer', 'grow', 'fall']});
 
   if (q.rev > 0 && !bank) {

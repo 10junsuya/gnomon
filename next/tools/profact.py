@@ -131,7 +131,7 @@ def make(P, y, me=''):
         z['u'] = re.sub(r'^(?:생산량|수량|단위|금액|공급) ?-? ?', '', z['u'] or '')
         z['u'] = re.sub(r'^([천만억백]+) (?=[개대톤매본장]$)', r'\1', z['u'])
         m = next((q for q in (re.search(r'\(([^()]{1,12})\)\s*$', a) for a in z['t']) if q and UN.fullmatch(q[1].strip())), None)
-        if m and z['m'] != 'rate': z['u'] = m[1].strip()
+        if m and z['m'] != 'rate': z['u'] = promake.thousand(m[1].strip(), z['u'] or '')
         q = [a for a in z['t'] if a.strip() in US]   # 단위를 여럿 적은 표: 이름에 붙은 단위가 이 줄의 단위
         if q and len(z['t']) > 1:
             z['t'] = [a for a in z['t'] if a not in q]
@@ -173,7 +173,7 @@ def make(P, y, me=''):
     same(R, str(y))
     L = [r for r in R.values() if any((v or m == 'rate' and v is not None) and int(a) > (y - 1 if m == 'cap' else y - 3) for m in ('cap', 'out', 'rate') for a, v in r[m].items())]
     for r in L:
-        r['u'] = (r['u'] or '').lstrip(': -')
+        r['u'] = re.sub(r'\s*[,/]\s*금액\s*$', '', (r['u'] or '').lstrip(':;=,/ -'))
         if JUNK.fullmatch(r['u'] or '') or re.search(r'[가-힣]{2,}\s*\([^)]*$', r['u'] or ''): r['u'] = ''   # 산식 기호(A ÷ B)나 주석 번호는 단위가 아님
         elif (r['u'] or '').startswith('(') and ')' not in r['u']: r['u'] = r['u'][1:]
         c, o = r['cap'].get(str(y)), r['out'].get(str(y))
@@ -181,12 +181,28 @@ def make(P, y, me=''):
         if c and o and (o / c > 3 and rt is None or rt and not 1 / 20 < o / c * 100 / rt < 3): r['cap'] = {}   # 하루치 능력이나 단위가 다른 능력: 나란히 두면 오해해서 뺌
     for r in L:   # 항공사의 '실적 ÷ 공급'은 가동률이 아니라 탑승률이에요
         if re.search(r'[석톤] ?(?:km|㎞)|인 ?(?:km|㎞)|항공 ?운송', (r['u'] or '') + r['t']): r['nr'] = 1
-    L = same2(L, str(y))
+    L = same2(tidy(L), str(y))
     L = whose(L, str(y), me)
     L = halves(L)
     L = [r for r in L if not re.fullmatch(r'(?:.* > )?(?:소|합|총) ?계', r['t']) and not any(len(q) > 70 for q in r['t'].split(' > '))]
     for r in L: r.pop('sc', 0); r.pop('own', 0)
     return [r for r in L if not r['s'] or len(L) != 2 or all(q['s'] for q in L)]   # 줄이 하나뿐이고 합계도 같은 값이면 그 줄
+BULLET = re.compile(r'^(?:[-·ㆍ○●◦□■*]+\s*|\(?\d{1,2}[.,)]\s*(?=[가-힣A-Za-z])|[①-⑳]\s*)')
+def tidy(L):
+    """줄 이름의 '1. 여객', '- 국내선' 의 번호와 줄표를 떼고, 나란한 품목인데 윗줄 품목이 부모로 붙은 이름을 풀어요"""
+    for r in L: r['t'] = ' > '.join(BULLET.sub('', p.strip()) or p for p in r['t'].split(' > '))
+    z = lambda v: BULLET.sub('', re.sub(r'\s+', ' ', v).strip()); far = lambda q, w: (lambda c: [len(c) - i for i, v in enumerate(c) if z(v) == w])([v for v in q.split('|')])
+    N = {r['t']: r for r in L}
+    for r in L:
+        p = r['t'].split(' > ')
+        if len(p) < 2: continue
+        A = N.get(' > '.join(p[:-1]))
+        if not A or A is r or A['s'] or p[-2] == '기타' or re.search(r'공장|국내|해외|한국|중국|베트남|미국|인도|본사|캠퍼스', p[-1]): continue
+        # 원문 줄에서 두 이름이 오른쪽 끝에서 같은 거리에 있으면 같은 칸의 나란한 품목이에요. 부문 이름이 품목 이름과 같은 줄(임플란트 | 임플란트)은 빼요
+        if any(len(x) == 1 and x == y for qa in A['q'] for qr in r['q'] for x, y in [(far(qa, p[-2]), far(qr, p[-1]))]) and not any(len(far(q, p[-2])) for q in r['q']): r['t0'] = ' > '.join(p[:-2] + p[-1:])
+    for r in L:
+        if r.get('t0'): r['t'] = r.pop('t0')
+    return L
 def same2(L, Y):
     """이름과 단위가 같은데 값이 다른 줄: 보는 사람이 가를 수 없어요. 가동률 검산이 맞는 줄이 하나면 그것만, 아니면 어긋나는 값을 모두 빼요"""
     g = collections.defaultdict(list); [g[re.sub(r'\s', '', r['t'].lower()), un_(r['u'] or '')].append(r) for r in L]
@@ -221,6 +237,17 @@ def halves(L):
         for m in has(b): a[m] = b[m]
         a['u'] = a['u'] or b['u']; a['q'] += [q for q in b['q'] if q not in a['q']]; a['ok'] = max(a['ok'], b['ok']); a.update({'h': b['h']} if b.get('h') and not a.get('h') else {}); L.remove(b)
     return L
+FIXED = collections.Counter()
+def byhand(R, E, key):
+    """사람이 원문을 읽고 고친 줄(생산-고침.json). 원문 줄(q)이 글자 그대로 있을 때만 걸려서, 새 보고서가 오면 저절로 꺼져요. → 감춘 줄 이름"""
+    w = lambda v: re.sub(r'\s+', ' ', v).strip(); out = []
+    for i, e in enumerate(E):
+        for r in [r for r in R if r[key] == e.get('t', r[key]) and any(w(q) == w(e['q']) for q in (r['q'] if isinstance(r['q'], list) else [r['q']])) and e.get('u', r.get('u')) == r.get('u')]:
+            FIXED[id(e)] += 1
+            if e.get('hide'): R.remove(r); out.append(r[key]); continue
+            for m in e.get('del', []): r[m] = {} if isinstance(r.get(m), dict) else None
+            r.update(e.get('to', {})); r['fx'] = 1
+    return out
 def part(B, name):
     """합계를 다 못 채운 표: [이름, 읽은 비율 %]. 화면은 '일부만 읽었어요'라고 적어요. 5% 아래는 단위가 섞인 표일 때가 많아 비율은 None"""
     out = {}
@@ -240,6 +267,23 @@ def partbuy(b):
     return P[:8], int(big)
 W1 = {'원': 1e-8, '천원': 1e-5, '만원': 1e-4, '백만원': 1e-2, '억원': 1, '조원': 1e4}
 sp = lambda s: re.sub(r'^[가-힣](?: [가-힣])+$', lambda m: m[0].replace(' ', ''), s or '')   # '기 타' → '기타'
+def within(R):
+    """비중이 어디 안의 몫인가. 표를 다 더해 100%면 '전체', 100%를 넘으면 묶음(g)이나 갈래(k)마다 100%가 되는 쪽. 못 가리면 안 적어요"""
+    T = collections.defaultdict(list); [T[r['tb']].append(r) for r in R if r['p'] is not None]
+    for v in T.values():
+        s = sum(r['p'] for r in v); ok = lambda q: sum(r['p'] for r in q) <= 101.6
+        if s <= 101.6:
+            if s >= 98.4:
+                g = {r['g'] for r in v}; one = len(T) == 1 and all(r['p'] is not None for r in R)
+                for r in v: r['pb'] = '전체' if one else r['g'] if len(g) == 1 and r['g'] else r.get('co', '') if len({q.get('co', '') for q in v}) == 1 else ''
+            continue
+        for key, name in ((lambda r: r['g'], lambda r: r['g']), (lambda r: (r['g'], r['k']), lambda r: r['k']), (lambda r: r['k'], lambda r: r['k']), (lambda r: r.get('co', ''), lambda r: r.get('co', ''))):
+            G = collections.defaultdict(list); [G[key(r)].append(r) for r in v]
+            if len(G) > 1 and all(ok(q) for q in G.values()) and all(name(r) for r in v) and sum(sum(r['p'] for r in q) >= 98.4 for q in G.values()) * 2 >= len(G):
+                for r in v: r['pb'] = name(r)
+                break
+    for r in R:
+        if not r.get('pb'): r.pop('pb', 0)
 def buy(B):
     out = []; seen = set()
     for z in B:
@@ -249,7 +293,7 @@ def buy(B):
         if re.search(r'단 ?가|사용 ?량|환율|수량$|원/', z['i']) or z['i'].strip() == '등': continue
         z['i'] = re.sub(r'^제 ?\d+ ?기 ?(?:\(\d{4}년?\))?, ?(?=\S)', '', z['i']); z['g'] = re.sub(r'^\d{4}년 ?\(제? ?\d+ ?기\),? ?', '', z['g'])
         won = W1.get(z['un'].replace(' ', '')); a = z['a']
-        r = {'g': ', '.join(sp(q) for q in z['g'].split(', ')) if z['g'] != z['i'] else '', 'k': sp(z['k']) if z['k'] != z['i'] and not re.fullmatch(r'국 ?내|수 ?입|해 ?외|내 ?수|외 ?자', z['k']) else '', 'i': sp(z['i']) + (f" ({z['o']})" if z.get('o') and z['o'] not in z['i'] else ''), 'use': z['u'], 'p': z['p'], 'ok': z['ok'], 'q': z['q'], 's': [[n, c] for n, c in zip(z['s'], z['c'])]}
+        r = {'g': ', '.join(sp(q) for q in z['g'].split(', ')) if z['g'] != z['i'] else '', 'k': sp(z['k']) if z['k'] != z['i'] and not re.fullmatch(r'국 ?내|수 ?입|해 ?외|내 ?수|외 ?자', z['k']) else '', 'i': sp(z['i']) + (f" ({z['o']})" if z.get('o') and z['o'] not in z['i'] else ''), 'use': z['u'], 'p': z['p'], 'ok': z['ok'], 'q': z['q'], 's': [[n, c] for n, c in zip(z['s'], z['c'])], 'tb': z['tb'], **({'co': z['co']} if z.get('co') else {})}
         if z.get('m') and r['s']: r['m'] = 1
         if a is not None:
             if won: r['a'] = round(a * won, 4)
@@ -259,6 +303,9 @@ def buy(B):
                 if q: r['w'] = round(a * {'천': 1e3, '백만': 1e6, '만': 1e4, '억': 1e8}.get(q[1], 1) * (1600 if q[2] else 9 if q[3] else 1400) / 1e8, 1)   # 큰 차례로 세울 때만 쓰는 어림. 화면에는 안 보여요
         if r.get('a') == 0 and not r['p'] and not r['s']: continue
         out.append(r)
+    for r in out:   # 묶음에 이미 있는 회사 이름이 품목 뒤에도 붙은 것
+        for q in r['g'].split(', '):
+            if q and r['i'].endswith(', ' + q): r['i'] = r['i'][:-len(q) - 2]
     N = {(r['g'], r['i']) for r in out}
     for r in out:   # 'IC > 기구물'인데 IC 줄이 따로 있으면 나란한 품목, '원재료 > 강판'의 앞은 갈래, '센서 > 수입(원)'의 뒤는 산 곳
         a, _, b = r['i'].partition(' > ')
@@ -267,6 +314,8 @@ def buy(B):
         if m: r['i'] = f"{a} ({m[1].replace(' ', '')})"
         elif re.fullmatch(r'원 ?재 ?료|부 ?재 ?료|원 ?부 ?재 ?료|상 ?품|제 ?품|반제품|저장품|외주 ?가공비?|원자재|부자재', a): r['k'], r['i'] = a, b
         elif (r['g'], a) in N: r['i'] = b
+    within(out)
+    for r in out: r.pop('tb')
     D = collections.defaultdict(list); [D[(r['g'], r['i'], r['use'])].append(r) for r in out]
     for v in D.values():   # 이름과 용도가 같고 갈래(원재료, 부재료)만 다르면 갈래를 붙여요
         if len({r['k'] for r in v}) > 1 and v[0]['use']:
@@ -324,6 +373,7 @@ def now9(M, Z, me):
     return k
 def main(src):
     global NOW
+    fx = os.path.join(H, '생산-고침.json'); FX = json.load(open(fx, encoding='utf-8')) if os.path.exists(fx) else {}
     LOG = {}; M, B, C, V, L = G('make'), G('buy'), (CU_ := G('cust'))['cust'], G('comp'), G('deal'); NOW = max([d['date'] for l in L.values() for d in l if d.get('date')] + [NOW]); os.makedirs(OUT, exist_ok=True); n = collections.Counter(); size = 0
     CH, Q3 = ((G(k) if os.path.exists(os.path.join(H, k + '.json.gz')) else {}) for k in ('chsay', 'q3')); CR = CU_['raw']; SALE = prorev.load()   # 꺼 두면 빈 것
     for f in os.listdir(OUT): os.remove(os.path.join(OUT, f))
@@ -341,6 +391,9 @@ def main(src):
         if c in V: o['comp'] = comp(V[c]['c'])
         if c in L: o['deal'] = deals(L[c], me)
         if c in Q3 and o.get('make'): k = now9(o['make'], Q3[c], me); n['1~9월 가동률 줄'] += k; o.update({'n9': Q3[c]['no']} if k else {})
+        for k, key in (('make', 't'), ('buy', 'i')):
+            for t in byhand(o.get(k) or [], [e for e in FX.get(c, []) if e['k'] == k], key):
+                if k == 'make': HID.append((t, '원문과 맞춰 보고 감춘 줄'))
         ch = CH.get(c, {})
         if ch.get('top'): o['top'] = ch['top']
         if ch.get('c'):   # 표로는 못 읽고 '주요 매출처' 글에서 찾은 고객
@@ -363,6 +416,8 @@ def main(src):
         if any(pt.values()): o['part'] = {k: v for k, v in pt.items() if v}; n['일부만 딱지'] += 1
         for k in ('make', 'buy', 'cust', 'comp', 'deal'): n[k] += bool(o.get(k))
         s = f'(window.PROFACT=window.PROFACT||{{}})["{c}"]=' + json.dumps(o, ensure_ascii=False, separators=(',', ':')); size += len(s.encode()); open(os.path.join(OUT, c + '.js'), 'w', encoding='utf-8').write(s); n['회사'] += 1
+    dead = [(c, e['q'][:50]) for c, v in FX.items() if c != '_' for e in v if not FIXED[id(e)]]; n['손으로 고친 줄'] = sum(FIXED.values())
+    if dead: print('쓰이지 않은 고침', len(dead), dead[:200])   # 원문이 바뀌었거나 규칙이 이미 고친 줄
     json.dump(LOG, open(OUT.rstrip('/') + '-감춘줄.json', 'w'), ensure_ascii=False, indent=0)
     print(dict(n), f'{size / 1e6:.1f}MB')
 if __name__ == '__main__': main(sys.argv[1])

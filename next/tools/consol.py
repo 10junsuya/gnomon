@@ -11,15 +11,15 @@ SIX = ('rev', 'op', 'ni', 'assets', 'liab', 'eq'); IS = fiscal.IS; E = 1e8
 
 def merge(raw, two, z, m, cols):
     """raw {달력 분기: {칸: 원}} 를 연결로 바꾼 새 표와, 기준이 바뀐 첫 분기. two 는 같은 꼴의 주요 계정"""
-    near = lambda a, b: a is None or b is None or abs(a - b) <= max(.06 * E, abs(b) * .002); out, bas = {}, None; LQ = '2026Q3'
-    for q in sorted(set(raw) | {q for q in two if q <= LQ and any(two[q].get(k) is not None for k in SIX)}):
+    near = lambda a, b: a is None or b is None or abs(a - b) <= max(.06 * E, abs(b) * .002); out = {}; LQ = '2026Q3'
+    has = lambda q: any((two.get(q) or {}).get(k) is not None for k in SIX); L = sorted(q for q in set(raw) | {q for q in two if has(q)} if q <= LQ)
+    same = {q: bool(raw.get(q)) and (all(near(raw[q].get(k), two[q].get(k)) for k in SIX) if has(q) else None) for q in L}
+    last = max((q for q in L if q != LQ and same[q]), default=''); bas = next((q for q in L if q > last and has(q) and not same[q]), LQ)   # 별도와 연결이 같던 마지막 분기의 다음부터
+    for q in L:
         r, T = raw.get(q), two.get(q)
-        if T and any(T.get(k) is not None for k in SIX):
-            if r and q != LQ and all(near(r.get(k), T.get(k)) for k in SIX): out[q] = r; continue   # 자회사가 없던 때: 별도가 곧 회사 전체
-            out[q] = {k: T.get(k) if k in SIX else None for k in cols}; bas = bas or q
-        elif bas: out[q] = {k: None for k in cols}
-        elif r: out[q] = r
-    o = out[LQ] = {k: None for k in cols}; bas = bas or LQ
+        if q < bas and r and (same[q] is not False or all(T.get(k) is None or r.get(k) is None or abs(T[k] - r[k]) <= .02 * abs(T[k]) for k in ('rev', 'assets'))): out[q] = r   # 자회사가 없던 때: 별도가 곧 회사 전체
+        else: out[q] = {k: T.get(k) if T and k in SIX else None for k in cols}
+    o = out[LQ] = {k: None for k in cols}
     for k, v in z['now'].items(): o[k] = v * E
     Y = [q for q in out if fiscal.fis(q, m)[:4] == fiscal.fis(LQ, m)[:4] and q < LQ]
     for k in ('rev', 'op', 'ni'):   # 올해 앞 분기를 더한 것이 보고서의 누적과 다르면 다시 적은 것이다. 최근 1년을 잘못 더하지 않게 비운다
