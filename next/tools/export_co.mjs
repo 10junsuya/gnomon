@@ -103,7 +103,7 @@ for (const t of ticks) {
     q: fresh(t) ? Q.co[t] : null, f: fresh(t) && (F.co[t] || []).length ? ROWS[t] : null, vs: versus(t), inv: INVEST[t] || null, ...(fs.existsSync(path.join(here, 'figs', t + '.json')) ? {fig: JSON.parse(fs.readFileSync(path.join(here, 'figs', t + '.json'), 'utf8'))} : {}), news: (D.news[t] || []).slice(0, 8)});
 }
 /* 비교와 관심 회사, Pro 회사 찾기가 읽는 표. 회사 화면과 같은 ROWS 에서 셈해요. m = [매출, 본업 이익, 순이익, 최근 네 분기 매출] */
-{ const CN = {KRW: '원', USD: '달러', EUR: '유로', JPY: '엔', GBP: '파운드', CAD: '캐나다달러', TWD: '대만달러', CNY: '위안', NOK: '크로네', SEK: '크로나', DKK: '덴마크 크로네'}, NOV = '밝히지 않음', NOQ = '노몬에 아직 없음';
+{ const CN = {KRW: '원', USD: '달러', EUR: '유로', JPY: '엔', GBP: '파운드', CAD: '캐나다달러', TWD: '대만달러', CNY: '위안', NOK: '크로네', SEK: '크로나', DKK: '덴마크 크로네', CHF: '프랑'}, NOV = '밝히지 않음', NOQ = '노몬에 아직 없음';
   const labels = ['분야', '하는 일', '돈은 어디서 버나', '최근 분기', '매출', '영업이익', '영업이익률 계산값', '순이익', '매출, 1년 전 같은 분기 대비 계산값', '최근 4개 분기 매출 합 계산값', '사 오는 곳', '파는 곳', '정리된 제품'], co = {};
   const names = L => { const s = [...new Set((L || []).map(r => r[0]))]; return s.length ? s.slice(0, 8).join(', ') + (s.length > 8 ? ` 외 ${s.length - 8}곳` : '') : '아직 적지 않았어요'; };
   for (const t of ticks) { const c = D.co[t], cur = CN[Q.co[t]?.cur] || Q.co[t]?.cur || '', R = fresh(t) ? ROWS[t] : [], i = R.length - 1, r = R[i];
