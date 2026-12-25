@@ -190,6 +190,50 @@ def business(code, corp, year):
     return "보고서 없음"
 
 
+def quarter(code, corp, name):
+    """이번 분기 보고서 하나만 (KR_QUARTER 예: 2026.09). 글 전체, 합쳐진 칸은 그대로"""
+    path = os.path.join(OUT, code + ".txt.gz")
+    if os.path.exists(path):
+        return "그대로"
+    if time.time() - T0 > LIMIT:
+        return "시간"
+    y, m = name.split(".")
+    a = datetime.date(int(y), int(m), 28)
+    doc = json.loads(call("list.json", corp_code=corp, bgn_de=a.strftime("%Y%m%d"), end_de=(a + datetime.timedelta(days=170)).strftime("%Y%m%d"), pblntf_ty="A", last_reprt_at="N", page_count="100"))
+    if doc.get("status") == "020":
+        raise OverflowError("하루 한도")
+    rows = [r for r in doc.get("list") or [] if "(%s)" % name in (r.get("report_nm") or "") and "보고서" in r["report_nm"]]
+    for r in sorted(rows, key=lambda r: r["rcept_dt"], reverse=True):
+        try:
+            t = body(r["rcept_no"])
+        except LookupError:
+            continue
+        with gzip.open(path, "wt", encoding="utf-8") as f:
+            f.write("=== %s | 접수 %s | https://dart.fss.or.kr/dsaf001/main.do?rcpNo=%s ===\n%s\n" % (r["report_nm"].strip(), r["rcept_dt"], r["rcept_no"], t))
+        return "받음"
+    return "보고서 없음"
+
+
+def main_quarter(codes, name):
+    table, count, full = corp_codes(), {}, []
+
+    def go(c):
+        if full:
+            return "한도라서 안 부름"
+        try:
+            return quarter(c, table[c][0], name)
+        except OverflowError:
+            full.append(1)
+            return "하루 한도"
+        except Exception as e:                           # 주소에 키가 들어 있을 수 있어서 종류만 적어요
+            return "실패 " + type(e).__name__
+    with cf.ThreadPoolExecutor(5) as ex:
+        for how in ex.map(go, [c for c in codes if c in table]):
+            count[how] = count.get(how, 0) + 1
+    print("회사", len(codes), count, "%.0f분" % ((time.time() - T0) / 60))
+    return 0 if count.get("받음") or count.get("그대로") else 1
+
+
 def main_business(codes, year):
     table = corp_codes()
     count = {}
@@ -224,6 +268,8 @@ def main():
         print("DART_API_KEY 가 없어요. GitHub 비밀값을 확인해 주세요.")
         return 1
     os.makedirs(OUT, exist_ok=True)
+    if os.environ.get("KR_QUARTER"):                     # 종목코드 목록의 그 분기 보고서 글만
+        return main_quarter(open(os.environ["KR_CODES"], encoding="utf-8").read().split(), os.environ["KR_QUARTER"])
     if os.environ.get("KR_BUSINESS"):                    # 종목코드 목록 파일의 '사업의 내용' 만
         return main_business(open(os.environ["KR_BUSINESS"], encoding="utf-8").read().split(), int(os.environ.get("KR_YEAR", "2025")))
     idx = os.path.join(OUT, "index.json")

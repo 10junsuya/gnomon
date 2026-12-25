@@ -1,0 +1,46 @@
+name: 한국 이번 분기 보고서 글 모으기 (OpenDART)
+
+# 회사마다 가장 새 분기보고서 글을 data-quarter-kr 가지에 둬요. 회사가 적은 까닭을 찾을 때만 읽고 앱에는 싣지 않아요. AI 를 쓰지 않아요.
+on:
+  workflow_dispatch:
+  push:
+    branches: [kr-filings]
+    paths: [data/kr_quarter_go.txt]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kr-quarter
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/kr_filings.py --selftest
+      - name: 받기
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          KR_OUT: /tmp/out/quarter-kr
+          KR_QUARTER: "2026.09"
+          KR_CODES: data/kr_quarter_codes.txt
+        run: |
+          mkdir -p /tmp/out/quarter-kr
+          if git fetch -q --depth 1 origin data-quarter-kr; then git archive FETCH_HEAD quarter-kr | tar -x -C /tmp/out; fi
+          python -u scripts/kr_filings.py
+      - name: data-quarter-kr 가지에 저장
+        run: |
+          cd /tmp/out
+          git init -q -b data-quarter-kr
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          du -sh quarter-kr
+          git add quarter-kr
+          git commit -q -m "분기보고서 글 ($(date -u +%F))"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data-quarter-kr
