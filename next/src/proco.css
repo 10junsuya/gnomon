@@ -297,4 +297,4 @@
 @media (max-width: 1300px) { .term .vb thead button { white-space: normal; line-height: 1.35; } .vb thead th { vertical-align: bottom; padding-block: 4px; } }
 @media (max-width: 1300px) { .eh .c5 { width: 111px; } .eh .c1 { width: 78px; } .eh .c4 { width: 90px; } }
 .jcell { font-size: 13px; } .jcell b { display: block; padding-bottom: 4px; } .jcell > div { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border-top: 1px solid var(--color-rule); } .jcell span:first-child { color: var(--color-ink-2); } .jcell span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.tcmd .tnf { margin: 0; padding: 10px 12px; font-size: 13px; line-height: 1.5; color: var(--color-ink-2); }
+.tcmd .tnf { margin: 0; padding: 10px 12px; font-size: 13px; line-height: 1.5; color: #aab4c5; }

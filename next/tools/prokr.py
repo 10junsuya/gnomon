@@ -12,7 +12,8 @@ rcp = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'b
 for f in glob.glob('/tmp/bizkr/*.gz'):
     d = json.loads(gzip.open(f).read()); rcp[d['code']] = [d['no'], d['name']]
 co, cols, names, asof = {}, None, None, ''
-import proguard as guard, fiscal
+import proguard as guard, fiscal, consol
+CS, BAS = consol.load(), {}   # 별도로 받았지만 이번 보고서에는 연결이 있는 곳 (consol.py). BAS: 연결로 바뀐 첫 분기
 L3 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'last3.json')))   # 원문에서 채운 2026년 3분기, 원이 아닌 돈으로 적는 회사 (last3.py)
 FY = fiscal.load()   # 결산 달이 12월이 아닌 곳. 분기를 달력에 맞춘다 (fiscal.py)
 src = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'prosrc.json')))   # 보고서 원문에서 읽은 설비투자와 잔액 (prosrc.py)
@@ -44,9 +45,12 @@ for g in sorted(glob.glob(f'{D}/detail-*.json')):
         x3 = [('2026Q3', k, raw['2026Q3'][k], x * 1e8, 2) for k, x in L3['fx'].get(c, {}).items()]
         for q3, k, o3, n3, _ in x3: raw[q3][k] = n3
         if not z: mend[c] = x3 + guard.clean(raw, two.get(c), ind(i['k'] or ''), 'fix') + guard.source(raw, src.get(c, {}).get(v.get('fs') or i['f'], {})) if c not in USD else []   # 셈이 맞는 값으로 고치기. 까닭은 proguard.py
+        if c in CS:
+            raw, BAS[c] = consol.merge(raw, two.get(c, {}), CS[c], z['m'] if z else 12, cols); by = {q: [q, *(None,) * 17, 0] for q in raw if q in Q}; s, e = Q.index(min(by)), Q.index(max(by))
+            mend[c] = [x for x in mend.get(c, []) if x[0] < BAS[c]]; mend[c] += [] if z else guard.clean(raw, two.get(c), ind(i['k'] or ''), 'fix')
         by = {q: [q, *(raw[q][k] for k in cols), *r[18:]] for q, r in by.items()}
         rows = [[r1(x) for x in by[q][1:18]] + [by[q][18] if len(by[q]) > 18 else 0] if q in by else None for q in Q[s:e + 1]]
-        co[c] = [i['n'], {'유가증권': '코스피'}.get(i['m'], i['m']), ind(i['k'] or ''), v.get('fs') or i['f'], f"{z['m']:02d}" if z else i['fy'], rcp.get(c), s, rows]
+        co[c] = [i['n'], {'유가증권': '코스피'}.get(i['m'], i['m']), ind(i['k'] or ''), '연결' if c in CS else v.get('fs') or i['f'], f"{z['m']:02d}" if z else i['fy'], rcp.get(c), s, rows]
 # 내보내기 전 검사: 셈으로 모순이 드러난 칸은 비운다. 외화로 적는 회사는 통화를 알기 전까지 넣지 않는다
 C = {k: i for i, k in enumerate(cols)}; bad = []
 def drop(c, q, r, ks, why):
@@ -113,7 +117,7 @@ for c, v in co.items():
 print('연결 숫자가 따로 있는 개별 회사', len(sep), '최근 분기', sum(x[-1][0] == Q.index('2026Q3') for x in sep.values()))
 json.dump([[c, co[c][0], q, k, None if o is None else round(o / 1e8, 1), None if n is None else round(n / 1e8, 1), guard.WHY[w]] for c, L in mend.items() if c in co for q, k, o, n, w in L], open(HERE + '/prokr-고친칸.json', 'w'), ensure_ascii=False, indent=0)
 print('고친 칸', sum(len(m) for c, m in mend.items() if c in co), '비운 칸', len(bad), '회사', len({b[0] for b in bad}))
-out = {'asof': asof, 'why': guard.WHY, 'mark': mark, 'sep': sep, 'cols': cols, 'names': names, 'Q': Q, 'was': was, 're': redo, 'cur': {c: x for c, x in L3['cur'].items() if c in co}, 'own': [c for c, z in L3['co'].items() if c in co and z['fs'] != z['was']], 'fy': {c: {'m': z['m'], **({'off': z['off']} if 'off' in z else {})} for c, z in FY.items() if c in co}, 'co': co}
+out = {'asof': asof, 'why': guard.WHY, 'mark': mark, 'sep': sep, 'cols': cols, 'names': names, 'Q': Q, 'was': was, 're': redo, 'cur': {c: x for c, x in L3['cur'].items() if c in co}, 'bas': {c: q for c, q in BAS.items() if c in co}, 'own': [c for c, z in L3['co'].items() if c in co and z['fs'] != z['was']], 'fy': {c: {'m': z['m'], **({'off': z['off']} if 'off' in z else {})} for c, z in FY.items() if c in co}, 'co': co}
 s = 'window.PROKR=' + json.dumps(out, ensure_ascii=False, separators=(',', ':'))
 p = os.path.join(os.path.dirname(__file__), '..', 'public', 'prokr.js'); open(p, 'w').write(s)
 print(len(co), '곳', len(s.encode()) // 1000, 'KB', '원문 번호', sum(1 for v in co.values() if v[5]))
