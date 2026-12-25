@@ -53,7 +53,7 @@ export function check(text, out, X) {
   for (const l of out.lost || []) { const z = S(l); if (z && T.includes(z)) lost.add(String(l).trim()); }
   const no = text.match(new RegExp(NOPE.source, 'g')); if (no) no.forEach(w => { if (![...lost].some(z => S(z).includes(S(w)))) lost.add(w); });
   /* 문장에 적힌 수가 어느 조건에도 안 쓰였으면 말해 준다 */
-  const VS = C.flatMap(c => [c.v, c.n, c.m, c.op === 'yup' || c.op === 'ydn' ? c.v / 100 + 1 : null, c.v / 100].filter(v => v != null).map(Math.abs)); for (const m of text.matchAll(/\d[\d,.]*(?: ?조(?: ?\d[\d,]*천? ?억)?| ?[천백]? ?억| ?(?:%p?|배|일|곳|개(?! ?분기)|위|번|건|명|주|원|살))/g)) { if ([...nums(m[0])].some(v => VS.some(z => Math.abs(z - v) < .02)) || [...lost].some(z => S(z).includes(S(m[0])))) continue; lost.add(m[0]); why.push(`쓰지 않은 수 ${m[0]}`); }
+  const VS = C.flatMap(c => [c.v, c.n, c.m, c.op === 'yup' || c.op === 'ydn' ? c.v / 100 + 1 : null, c.v / 100].filter(v => v != null).map(Math.abs)); for (const m of text.matchAll(/\d[\d,.]*(?: ?조(?: ?\d[\d,]*천? ?억)?| ?[천백]? ?억| ?(?:%p?|배|일|곳|개(?! ?분기)|위|번|건|명|주|원|살))/g)) { if ([...nums(m[0])].some(v => VS.some(z => Math.abs(z - v) < .02)) && left.add(S(m[0])) || [...lost].some(z => S(z).includes(S(m[0])))) continue; lost.add(m[0]); why.push(`쓰지 않은 수 ${m[0]}`); }
   /* 납품처로 쓰이지 않은 회사 이름 */
   const WS = text.split(/\s+/); for (const n of names(X.P)) if (WS.some((w, i) => w.startsWith(n) || (w + (WS[i + 1] || '')).startsWith(n) && w.length > 1 && n.startsWith(w)) && !C.some(c => c.t === 'c' && S(c.n) === n) && ![...lost].some(z => S(z).includes(n))) { lost.add(n); why.push(`쓰지 않은 회사 이름 ${n}`); }
   /* 쓰지도 않고 못 읽었다고도 안 한 낱말이 남으면 말해 준다 */

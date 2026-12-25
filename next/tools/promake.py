@@ -45,6 +45,7 @@ MK = re.compile(r'(?:\(?(?:\d{1,2}|[가-하])\)|[①-⑳]|(?:\d|[가-하A-Z])\.|
 def title(pre, last):
     """이 표가 무엇을 적은 것인지: 바로 앞 제목. 앞 표 뒤에 제목이 없으면 앞 표와 같은 것"""
     for l in reversed(pre[-30:]):
+        l = re.sub(r'^\W*[(\[<]\s*(생산 ?능력|생산 ?실적)\s*[)\]>]\s*$', r'\1', l)
         if re.search(r'가격 ?변동|원재료|매입|주요 ?자재', l) and not re.search(r'능력|실적|가동', l): return 'x'
         if re.search(r'설비.{0,6}(?:현황|에 ?관한|투자)|유형 ?자산|자산 ?항목|영업용|시설.{0,4}현황', l) and not re.search(r'능력|실적|가동', l[-60:]): return 'x'
         if re.match(r'\W*(?:주 ?\d*\)|\[?주 ?\d|산출 ?근거|작성 ?기준|※|\*)', l):   # 표 아래 각주. '산출근거 : 생산실적/회수율' 은 제목이 아님. 각주 뒤에 붙은 다음 제목만 봐요
@@ -55,6 +56,7 @@ def title(pre, last):
         for m in MK.finditer(l): c = m
         if not c: continue
         t = l[c.end():c.end() + 24]; t = re.split(r'산출 ?근거|\. |:|습니다|은 |는 ', t)[0]; F = [k for k, rx in MET if rx.search(t)]
+        if not F and re.match(r'\W*(?:[\d가-하]{1,2}[).]|[①-⑩])?\s*(?:월|연|일)? ?평균 ?가동 ?시간(?! ?기준)', l) and len(l) < 60: return 'x'   # '(2) 평균가동시간' 표의 숫자는 능력이 아님
         if len(F) == 1: return F[0]
         if set(F) == {'out', 'rate'}: return 'out'
         if F: return None
@@ -152,7 +154,7 @@ def table(R, pre, unit, last=None):
             if m == 'cap' and len(a) == 1 and a[0][2] and not YR.search(a[0][1]):   # 하루 | 한 달 | 한 해 능력이 나란한 표에서 한 달치를 읽은 것
                 q = next((q for q in map(val, r[left + 1:]) if q and abs(q / a[0][2] / 12 - 1) < .001), None)
                 if q: a = [(a[0][0], a[0][1], q, '')]
-            if m in ('cap', 'out') and any(re.search(r'(?:설비|장비|기계|보유) ?(?:대 ?)?수$|가동 ?시간$|작업 ?기간', re.sub(r'\(.*?\)', '', c).strip()) for c in name): continue   # 설비 대수와 시간은 만드는 양이 아님
+            if m in ('cap', 'out') and any(re.search(r'(?:설비|장비|기계|보유) ?(?:대 ?)?수$|(?:가동|작업|조업) ?(?:시간|일수?)$|작업 ?기간', re.sub(r'\(.*?\)|\s', '', c)) for c in name): continue   # 설비 대수와 시간은 만드는 양이 아님
             w = [v for _, _, v, _ in a if v]
             if len(w) > 1 and m != 'rate' and any(600 < max(p, q) / min(p, q) < 1500 for p, q in zip(w, w[1:])): continue   # 자릿수를 잘못 적은 줄
             out.append({'t': name, 'm': m, 's': s, 'v': [v for _, _, v, _ in a][:4], 'y': [n_(re.sub(r'(?:수 ?량|금 ?액)$', '', hh)) for _, hh, _, _ in a][:4], 'u': '%' if m == 'rate' else uc if uc and uc != '%' and not s else pick(uu, s or ('수량' if any('금액' in c.replace(' ', '') for c in h) else '')), 'l': k + x, 'sum': isum})

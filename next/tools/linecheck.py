@@ -78,12 +78,12 @@ def heading(D, i, w):
         while j >= 0 and '|' in D.L[j]: j -= 1
     return ''
 def make(D, r, y):
-    if any(re.search(r'(?:설비|장비|기계) ?(?:대 ?)?수$|가동 ?시간$|작업 ?기간', p) for p in r['t'].split(' > ')): return '설비 대수나 시간을 만드는 양으로'
+    if any(re.search(r'(?:설비|장비|기계) ?(?:대 ?)?수$|(?:가동|작업|조업) ?(?:시간|일수?)$|작업 ?기간', re.sub(r'\s', '', p)) for p in r['t'].split(' > ')): return '설비 대수나 시간을 만드는 양으로'
     a = list(r['cap'].values())
     if len(a) == 1 and a[0] and any(num(c) and abs(num(c) / a[0] / 12 - 1) < .001 for c in cells(r['q'][0])): return '한 달치를 한 해 능력으로'
     for m, w in (('cap', r['cap'].get(str(y))), ('out', r['out'].get(str(y)))):
         H = [heading(D, i, w) for q in r['q'] for i in D.find(q)[:4]]
-        if w and H and all(h and h != m for h in H if h != '') and any(h for h in H): return '생산능력과 생산실적이 바뀜'
+        if w and not (r['cap'].get(str(y)) and r['out'].get(str(y))) and H and all(h and h != m for h in H if h != '') and any(h for h in H): return '생산능력과 생산실적이 바뀜'
     out = []
     V = [('cap', r['cap'].get(str(y))), ('out', r['out'].get(str(y))), ('rate', r['rate'].get(str(y)))]; Q = [(i, D.ctx(i)) for q in r['q'] for i in D.find(q)[:4]]
     if not Q: return '원문 줄 없음'
