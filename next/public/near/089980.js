@@ -1,0 +1,1 @@
+(window.PRONEAR=window.PRONEAR||{})["089980"]=[["054090",[["p","이차전지"]],["유형자산 ÷ 매출",94.0,35.5]],["041930",[["p","GASKET"]],["유형자산 ÷ 매출",94.0,19.9]]];(window.PROSEG=window.PROSEG||{})["089980"]=[["GASKET, INSULATORROLLER, S",51,[["243840","중대형 각형Cap Ass'y",74]]],["OA BELTRELEASE FILMLX SHEE",36,[["025320","",0]]]];

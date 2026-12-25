@@ -1,0 +1,1 @@
+(window.PRONEAR=window.PRONEAR||{})["154030"]=[["054050",[["p","종자"]],null]];

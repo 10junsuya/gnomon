@@ -1,0 +1,11 @@
+/* 예상 질문: 묶음 설명, 지난 질문을 붙여 넣는 칸, 까닭 후보, 원문 줄 */
+.ak .akx { margin: 0; padding: 0 16px 9px; font-size: 13px; line-height: 1.5; color: var(--color-muted); } .ak .ae > span.wr { white-space: normal; }
+.ak .obx { padding: 12px 16px 13px; border-bottom: 1px solid var(--color-rule-2); } .ak .obx label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; }
+.ak .obx textarea { display: block; box-sizing: border-box; width: 100%; padding: 8px 10px; border: 1px solid var(--color-rule-2); background: var(--color-paper); color: var(--color-ink); font: inherit; font-size: 14px; line-height: 1.6; resize: vertical; } .ak .obx textarea:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -1px; }
+.ak .obx div { display: flex; align-items: center; gap: 14px; margin-top: 8px; font-size: 13px; color: var(--color-muted); } .ak .obx span { margin-left: auto; }
+.term .ak .mb button, .term .ak .obx button { display: inline; width: auto; padding: 0; border: 0; font-size: 13px; color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; } @media (hover: hover) { .term .ak .mb button:hover, .term .ak .obx button:hover { background: none; } } .term .ak .obx button[type=submit] { font-weight: 600; }
+.aks .akx0 { margin: 0 0 4px; font-size: 13px; line-height: 1.5; color: var(--color-ink-2); }
+.aks dl.akc { display: block; margin: 0; } .akc > div { padding: 7px 0; border-bottom: 1px solid var(--color-rule); } .tsrc.aks .akc dt { font-size: 13px; font-weight: 600; line-height: 1.5; color: var(--color-ink); } .tsrc.aks .akc dd { font-weight: 400; margin: 0; font-size: 13px; line-height: 1.5; text-align: left; color: var(--color-ink-2); } .tsrc.aks .akc dd.y { color: var(--color-muted); }
+.asr { padding: 7px 0; border-bottom: 1px solid var(--color-rule); } .asr p { margin: 0 0 3px; font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; } .asr a { font-size: 13px; } .asr small { margin-left: 10px; font-size: 13px; color: var(--color-muted); }
+.aks thead + tbody th { word-break: keep-all; } .aks thead + tbody td { padding-left: 6px; }
+.ak .ae { display: flex; flex-wrap: wrap; gap: 0 16px; } .ak .ae > span + span { margin-left: 0; }

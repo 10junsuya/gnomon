@@ -2,6 +2,7 @@
 import {vsPlace, vsYear} from './ProVs';
 import {evAfter, evFixed, won} from './ProEvh';
 import {chNews} from './ProChx';
+import {agoOf} from './prowas';
 
 const LQ = '2026Q3', QE = '20260930', U = {pct: '%', pct2: '%', day: '일', yr: '년'};
 const ROWS = {'009150': ['rev', 'op', 'opm', 'xcapm', 'xsubm', 'ni', 'fcf', 'invd', 'debt'], '042660': ['rev', 'op', 'opm', 'xbk', 'ni', 'fcf', 'invd', 'debt'], '105560': ['op', 'ni', 'xii', 'xfee', 'xnim', 'xprov', 'xnpl', 'xcet'], '196170': ['rev', 'xtech', 'op', 'opm', 'ni', 'xrd', 'cfo', 'cash'], '259960': ['rev', 'xmob', 'xpc', 'op', 'opm', 'ni', 'fcf', 'cash'], '000150': ['rev', 'op', 'xdbg', 'opm', 'ni', 'fcf', 'invd', 'debt']};
@@ -16,7 +17,7 @@ export function Spark({v, line}) {
 export function SumNums({P, t, D, Q, item, fmt, toNum}) {
   const q12 = Q.slice(-12), rows = (ROWS[t] || ['rev', 'op', 'opm', 'ni', 'fcf', 'invd', 'debt']).map(k => item(t, k)).filter(m => m && D[LQ]?.[m.k] != null), f = (m, v) => (v == null ? '–' : `${fmt(v, m.u)}${U[m.u] || ''}`);
   return <section className="sn"><h2>핵심 지표 <small>억 원</small></h2><table><colgroup><col className="n0" /><col className="n1" /><col /><col /><col /><col /><col className="n5" /></colgroup><thead><tr><th scope="col">항목</th><th scope="col">{q12[0].slice(2, 4)}.{q12[0].slice(5)}Q부터 12개 분기</th><th scope="col">26.3Q</th><th scope="col">QoQ</th><th scope="col">YoY</th><th scope="col">LTM</th><th scope="col">업종 내 순서</th></tr></thead>
-    <tbody>{rows.map(m => { const v = D[LQ][m.k], a = gap(m, v, D[prev(Q, LQ, 1)]?.[m.k]), b = gap(m, v, D[prev(Q, LQ, 4)]?.[m.k]), last4 = Q.slice(-4).map(q => D[q]?.[m.k]), y = m.k === 'debt' ? null : m.k[0] !== 'x' && !STOCK.includes(m.k) ? vsYear(P, t, m.k) : !m.u && !STOCK.includes(m.k) && last4.every(z => z != null) ? last4.reduce((s, z) => s + z, 0) : null, r = vsPlace(P, t, m.k);
+    <tbody>{rows.map(m => { const v = D[LQ][m.k], a = gap(m, v, D[prev(Q, LQ, 1)]?.[m.k]), b = gap(m, v, agoOf(D, LQ)?.[m.k]), last4 = Q.slice(-4).map(q => D[q]?.[m.k]), y = m.k === 'debt' ? null : m.k[0] !== 'x' && !STOCK.includes(m.k) ? vsYear(P, t, m.k) : !m.u && !STOCK.includes(m.k) && last4.every(z => z != null) ? last4.reduce((s, z) => s + z, 0) : null, r = vsPlace(P, t, m.k);
       return <tr key={m.k} onClick={() => toNum(m.k)}><th scope="row"><button type="button">{m.ft || m.t}</button></th><td className="sp"><Spark v={q12.map(q => D[q]?.[m.k] ?? null)} line={!!m.u} /></td><td className={`b${v < 0 ? ' neg' : ''}`}>{f(m, v)}</td><td>{a?.s || '–'}</td><td>{b?.s || '–'}</td><td>{y == null ? '' : f(m, y)}</td><td>{r && `${r.n}곳 중 ${r.i}번째`}</td></tr>; })}</tbody></table></section>;
 }
 

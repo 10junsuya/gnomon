@@ -1,0 +1,326 @@
+#!/usr/bin/env python3
+"""모든 한국 회사의 공시를 종류마다 정해진 칸으로 읽는다 (규칙만, 바깥 모델 없음).
+
+읽는 곳 셋, 위에서부터:
+  1. 원문 표      events-doc-kr  (공급계약과 시설투자는 모든 회사, 나머지 종류는 받은 회사만)
+  2. 구조화 자료   events-kr/detail (주요사항보고서. 전자공시가 칸으로 주는 것, 고친 공시는 마지막 판만 있음)
+  3. 목록         events-kr/list  (제목과 날짜뿐)
+열쇠 칸이 비거나 검산이 틀리면 값을 버리고 u=1 (화면은 '원문 보기'). 추정해서 채우지 않는다.
+고친 공시는 원문에 적힌 '정정관련 공시서류제출일'이나 구조화 자료의 이사회 날로만 처음 것에 잇는다.
+
+쓰는 법: python3 proevx.py <events-kr 폴더> <events-doc-kr 폴더> <나올 폴더 public/evx>
+설계: 이 파일 맨 아래 build() 가 회사마다 {i: 공시, n: 뺀 알림 수} 를 만든다.
+"""
+import collections, datetime, glob, gzip, json, os, re, sys
+
+FROM = '2021'
+sq = lambda t: re.sub(r'[\sㆍ·,]', '', t or '')
+tidy = lambda s, n=0: (lambda z: z if not n or len(z) <= n else z[:n - 1].rstrip() + '…')(re.sub(r'\s+', ' ', re.sub(r'&cr;?', ' ', s or '')).strip(' -'))
+corp = lambda s, n=40: tidy(re.sub(r'주식회사|\(주\)|㈜|\(유\)', ' ', s or ''), n)
+NIL = {'', '-', '해당사항없음', '해당없음', '미정', '-원', '미해당', '해당사항없슴', '--', '추후확정', '미확정', '해당없슴', '－', '0원'}
+nil = lambda s: sq(s) in NIL
+D8 = lambda y, m, d: f'{y}{int(m):02d}{int(d):02d}' if 1 <= int(m) <= 12 and 1 <= int(d) <= 31 else ''
+
+
+def day(s):
+    m = re.search(r'((?:19|20)\d{2})\s*[년.\-/]\s*(\d{1,2})\s*[월.\-/]\s*(\d{1,2})', s or '')
+    return D8(*m.groups()) if m else ''
+
+
+def num(s):
+    m = re.fullmatch(r'[₩\\]?\s*(-?[\d,]+(?:\.\d+)?)\s*(?:원|주|%)?', (s or '').strip())
+    return float(m[1].replace(',', '')) if m and re.search(r'\d', m[1]) else None
+
+
+def days(a, b):
+    f = lambda z: datetime.date(int(z[:4]), int(z[4:6]), int(z[6:8])); return (f(b) - f(a)).days
+
+
+# ── 종류: (이름, 제목 규칙, 알맹이인가) 위에서부터 첫 번째 ───────────────────────────
+KIND = [('end', r'^단일판매공급계약해지'), ('con', r'^단일판매공급계약체결'), ('buy', r'자기주식취득(결정|신탁계약체결)'), ('unbuy', r'자기주식취득신탁계약해지'), ('give', r'자기주식처분결정'), ('burn', r'주식소각결정'),
+        ('inv', r'신규시설투자|유형자산(취득|양수)결정'), ('merge', r'합병결정|회사분할|분할결정(?!.*주식)|주식교환|포괄적교환|포괄적이전'),
+        ('sell', r'타법인주식및출자증권(처분|양도)결정|영업양도결정|유형자산(처분|양도)결정'), ('ma', r'타법인주식및출자증권(취득|양수)결정|영업양수결정'),
+        ('own', r'^최대주주변경($|\()|최대주주변경을수반하는주식양수도|경영권변경등'), ('pledge', r'최대주주변경을수반하는주식담보'),
+        ('coco', r'조건부자본증권|자본으로인정되는채무증권'), ('cbback', r'만기전(사채)?취득|자기전환사채매도'), ('cb', r'(전환사채권|신주인수권부사채권|교환사채권)발행결정'),
+        ('free', r'^무상증자결정'), ('paid', r'유상증자결정|유무상증자결정'), ('red', r'^감자결정'), ('refix', r'(전환가액|행사가액|교환가액).*조정'),
+        ('div', r'현금(현물)?배당결정|주식배당결정|금전배당결정'), ('guar', r'채무보증결정|담보제공결정|금전대여결정|채무인수결정'), ('loan', r'단기차입금증가'),
+        ('law', r'소송등의|벌금등의부과'), ('stop', r'영업정지|생산중단|거래처와의거래중단|중대재해발생'), ('fraud', r'횡령|배임'), ('reorg', r'회생절차|파산신청|부도발생|채권은행등의관리|원리금미지급'),
+        ('mkt', r'관리종목|상장폐지(?!승인)|상장적격성|불성실공시법인|주권매매거래정지(?!해제|기간)|투자유의안내'), ('ceo', r'대표이사.*변경'), ('loss', r'파생상품거래손실|재해발생|손상차손'),
+        ('etc', r'투자판단관련주요경영|기타주요경영'), ('plan', r'장래사업|기업가치제고계획(?!예고)|영업실적등에대한전망'), ('perf', r'잠정\)?실적|매출액또는손익구조')]
+KIND = [(k, re.compile(r)) for k, r in KIND]
+base = lambda t: re.sub(r'\)$', '', re.sub(r'^주요사항보고서\(', '', re.sub(r'^(\[[^\]]*\])+', '', sq(t))))
+
+
+def kind(title):
+    b = base(title)
+    if re.search(r'해제|기간변경|배당을위한|발행결과|청약결과|예고\(|지정예고', b) and not b.startswith('단일판매공급계약해지'): return 'mkt' if '불성실공시법인지정예고' in b else None
+    return next((k for k, r in KIND if r.search(b)), None)
+
+
+# ── 원문 표 읽기 ────────────────────────────────────────────────
+lab = lambda c: sq(re.sub(r'^[\s\-※]*(\d+(-\d+)?\.)?[\s\-]*', '', c))
+FORM = re.compile(r'(결정|체결|해지|투자등?|신고|중단|변경|공시|보고서|발생|정지|제기.*|부과|조정|사항|답변|해명)(\(.*\))?$')
+
+
+def split(x):
+    """원문 → (정정표 줄, 새 본문 줄, 정정 사유, 처음 낸 날들). 고친 공시가 아니면 정정표는 빈다"""
+    R = [[c.strip() for c in l.split(' | ')] for l in (x or '').split('\n') if l.strip()]
+    h = next((i for i, r in enumerate(R[:60]) if len(r) > 2 and any('정정전' in sq(c) for c in r) and any('정정후' in sq(c) for c in r)), None)
+    head = R[:h] if h is not None else R[:14]
+    why = next((r[-1] for r in head if len(r) > 1 and '정정사유' in sq(r[0])), ''); first = [day(c) for r in head if len(r) > 1 and '제출일' in sq(r[0]) for c in r[1:] if day(c)]
+    if h is None: return [], R, tidy(why, 60), first
+    e = next((i for i in range(h + 1, len(R)) if len(R[i]) == 1 and (R[i][0] in ('-', '') or R[i][0].startswith('## ') or (FORM.search(sq(R[i][0])) and len(R[i][0]) < 60))), None)
+    if e is None or len(R) - e < 5: return R[h + 1:], [], tidy(why, 60), first   # 새 본문을 못 찾으면 읽지 않는다
+    return R[h + 1:e], R[e:], tidy(why, 60), first
+
+
+class Form:
+    """정해진 표. get('4.채무보증내역','자기자본대비(%)') 처럼 줄 이름의 길로 값을 찾는다"""
+    def __init__(s, R): s.r = [([lab(c) for c in r[:-1]], r) for r in R if len(r) > 1]
+    def all(s, *path):
+        for L, r in s.r:
+            if all(any(l == p or l.startswith(p) for l in L) for p in path) and lab(r[-1]) not in L: yield r[-1]
+    def get(s, *path): return next((v for v in s.all(*path) if not nil(v)), '')
+    def any(s, *names): return next((v for n in names for v in [s.get(*(n if isinstance(n, tuple) else (n,)))] if v), '')
+    def n(s, *names): return next((v for n in names for q in [s.any(n)] for v in [num(q)] if v), None)
+    def side(s, name):   # '1. 발행회사 | 자본금 | 값 | 회사와 관계 | 값' 처럼 한 줄에 둘이 든 것
+        for L, r in s.r:
+            for i, c in enumerate(r[:-1]):
+                if lab(c) == name and lab(r[i + 1]) != name and not nil(r[i + 1]): return r[i + 1]
+        return ''
+
+
+def check(a, b, p):
+    """검산: 금액 ÷ 분모가 공시에 적힌 비율과 맞나. 셈할 수 없으면 None"""
+    if not a or not b or p is None: return None
+    q = a / b * 100; return abs(q - p) <= max(.06, abs(p) * .012)
+
+
+won = lambda v: '' if v is None else f'{int(v):,}원'
+PURP = [('시설자금', 'fclt'), ('영업양수자금', 'bsninh'), ('운영자금', 'op'), ('채무상환자금', 'dtrp'), ('타법인 증권 취득자금', 'ocsa'), ('기타자금', 'etc')]
+
+
+def from_doc(ty, title, x):
+    """원문 하나 → 칸. 돌려주는 것: dict, 열쇠 칸이 비면 None"""
+    fix, R, why, first = split(x); F = Form(R); s = base(title); d = {}; raw = []; ok = None
+    sub = re.search(r'(?:자회사|종속회사)인 \| ([^|\n]+)', x or '')
+    def put(k, v, n=80):
+        v = tidy(v, n)
+        if v and not nil(v): raw.append([k, v])
+    def money(names, basis, of):
+        nonlocal ok
+        d['amt'] = F.n(*names); b, p = F.n(*basis[0]), num(F.any(*basis[1])); ok = check(d['amt'], b, p)
+        if p and ok is not False: d['pct'], d['of'] = p, of
+    if ty in ('con', 'end'):
+        money([('계약금액총액(원)',), '계약금액(원)', '확정계약금액', '해지금액(원)', '해지금액', '계약금액'], ([('최근매출액(원)',), '최근매출액'], ['매출액대비(%)', '매출액대비']), '최근 매출')
+        d.update(t=tidy(F.any('체결계약명', '해지계약명', '세부내용') or F.any('판매공급계약내용', '판매공급계약구분', '판매공급계약해지내용'), 70), who=corp(F.any('계약상대방', '계약상대')), s=day(F.any(('계약기간', '시작일'), '시작일')), end=day(F.any(('계약기간', '종료일'), '종료일')))
+        put('판매·공급지역', F.any('판매공급지역')); put('회사와의 관계', F.any('회사와의관계')); put('해지 사유', F.any('해지주요사유', '해지사유'), 120); put('공개를 미룬 날', F.any('유보기한')); put('조건', F.any('계약조건')) 
+        key = d['t']
+        if ty == 'end': d['end'] = ''
+    elif ty == 'inv' and '시설투자' in s:
+        money(['투자금액(원)', '투자금액'], (['자기자본(원)', '자기자본'], ['자기자본대비(%)', '자기자본대비']), '자기자본'); d.update(t=tidy(F.any('투자대상') or F.any('투자구분'), 70), s=day(F.any(('투자기간', '시작일'))), end=day(F.any(('투자기간', '종료일')))); put('투자 구분', F.any('투자구분')); put('투자 목적', F.any('투자목적'), 120); key = d['t']
+    elif ty == 'inv' or (ty == 'sell' and '유형자산' in s):
+        w = '취득' if ty == 'inv' else '처분'; money([w + '금액(원)', w + '가액(원)', w + '금액'], (['자산총액(원)', '자산총액'], ['자산총액대비(%)', '자산총액대비']), '자산'); d.update(t=tidy(F.any(w + '물건명', '물건명', '취득대상', '자산명'), 60), who=corp(F.any('거래상대방', '거래상대', '거래상대방명')), end=day(F.any(w + '예정일자', '등기예정일자'))); put(w + ' 목적', F.any(w + '목적'), 120); key = d['t']
+    elif ty in ('ma', 'sell'):
+        w = '취득' if ty == 'ma' else '처분'; nm = F.side('회사명') or F.any(('발행회사', '회사명')); money([w + '금액(원)', '양수금액(원)', '양도금액(원)'], (['자기자본(원)'], ['자기자본대비(%)']), '자기자본'); d.update(t=corp(nm, 50) + f' 지분 {w}', end=day(F.any(w + '예정일자', '양수예정일자', '양도예정일자')))
+        p = F.any((w + '후소유주식수및지분비율', '지분비율(%)')); put('거래 뒤 지분율', p + '%' if num(p) is not None else ''); put(w + ' 방법', F.any(w + '방법')); put(w + ' 목적', F.any(w + '목적'), 120); put('하는 일', F.side('주요사업')); put('회사와의 관계', F.side('회사와관계')); key = nm
+    elif ty == 'div':
+        p = next((v for L, r in F.r for v in [r[-1]] if L and L[0].startswith('1주당배당금') and any('보통' in l for l in L)), ''); y = next((v for L, r in F.r for v in [r[-1]] if L and L[0].startswith('시가배당') and any('보통' in l for l in L)), '')
+        d.update(amt=F.n('배당금총액(원)', '배당금총액'), t=f"{F.any('배당구분') or '배당'}, 보통주 한 주에 {p}원" if num(p) else F.any('배당구분') or '배당', end=day(F.any('배당금지급예정일자'))); put('한 주에 (보통주)', p + '원' if num(p) else ''); put('시가배당률', y + '%' if num(y) else ''); put('배당 기준일', F.any('배당기준일')); key = d['amt'] or num(p)
+    elif ty == 'burn':
+        c = next((r[-1] for L, r in F.r if L[0].startswith('소각할주식의종류와수') and any('보통' in l for l in L)), ''); n = next((r[-1] for L, r in F.r if L[0].startswith('발행주식총수') and any('보통' in l for l in L)), ''); a, b = num(c), num(n)
+        d.update(amt=F.n('소각예정금액(원)', '소각예정금액'), t='자기주식 소각', end=day(F.any('소각예정일'))); put('소각할 보통주', c + '주' if a else '')
+        if a and b and a < b: d['pct'], d['of'] = round(a / b * 100, 2), '발행주식'
+        put('취득 방법', F.any('소각할주식의취득방법')); key = a or d['amt']
+    elif ty == 'paid':
+        P = {k: sum(num(v) or 0 for L, r in F.r for v in [r[-1]] if L[0].startswith('자금조달의목적') and any(l.startswith(sq(k)) for l in L)) for k, _ in PURP}; a = sum(P.values()); c = next((r[-1] for L, r in F.r if L[0].startswith('신주의종류와수') and any('보통' in l for l in L)), ''); n = next((r[-1] for L, r in F.r if L[0].startswith('증자전발행주식총수') and any('보통' in l for l in L)), '')
+        d.update(amt=a or None, t='유상증자' + (f", {F.any('증자방식')}" if F.any('증자방식') else ''), end=day(F.any('납입일')))
+        put('새 보통주', c + '주' if num(c) else ''); put('자금 용도', ', '.join(f'{k} {won(v)}' for k, v in P.items() if v), 140); pr = F.any(('신주발행가액', '보통주식(원)'), '신주발행가액'); put('발행가', pr + '원' if num(pr) else '')
+        if num(c) and num(n): d['pct'], d['of'] = round(num(c) / num(n) * 100, 2), '증자 전 주식'
+        key = a or num(c)
+    elif ty in ('cb', 'coco'):
+        k = '전환' if '전환사채' in s else '교환' if '교환사채' in s else '행사'; d.update(amt=F.n('권면(전자등록)총액(원)', '권면(전자등록)총액', '권면총액'), t={'전환': '전환사채', '교환': '교환사채', '행사': '신주인수권부사채'}[k] if ty == 'cb' else '조건부자본증권', end=day(F.any('사채만기일')))
+        put(k + '가액', F.any(k + '가액(원/주)', k + '가액')); q = num(F.any('주식총수대비비율(%)', '주식총수대비비율')); 
+        if q: d['pct'], d['of'] = q, '주식 총수'
+        put('만기이자율', F.any('만기이자율(%)')); put('발행 방법', F.any('사채발행방법')); put('납입일', F.any('납입일')); key = d['amt']
+    elif ty == 'guar':
+        w, who = ('채무보증금액(원)', '채무자') if '채무보증' in s else ('담보설정금액(원)', '채무자') if '담보' in s else ('대여금액(원)', '대여상대') if '대여' in s else ('채무인수금액(원)', '채무자'); money([w], (['자기자본(원)'], ['자기자본대비(%)']), '자기자본')
+        d.update(t={'채무보': '채무보증', '담보': '담보 제공', '대여': '금전 대여', '채무인': '채무 인수'}[re.search('채무보|담보|대여|채무인', s)[0]], who=corp(F.any(who)), s=day(F.any('시작일')), end=day(F.any('종료일'))); put('회사와의 관계', F.any('회사와의관계')); put('채권자', F.any('채권자')); t = F.any('채무보증총잔액(원)', '담보제공총잔액(원)', '금전대여총잔액(원)'); put('총잔액', t + '원' if num(t) else ''); put('대여 목적', F.any('금전대여목적')); key = d['amt'] and d['who']
+    elif ty == 'loan':
+        money(['차입금액(원)', '단기차입금증가금액(원)', '차입금액'], (['자기자본(원)'], ['자기자본대비(%)']), '자기자본'); d['t'] = '단기차입금 증가'; put('차입 목적', F.any('차입목적')); put('차입 형태', F.any('차입형태')); key = d['amt']
+    elif ty == 'law':
+        nm = next((c for L, r in F.r if '사건의명칭' in L[0] for c in r[1:] if lab(c) != '사건의명칭'), ''); money(['청구금액(원)', '판결결정금액(원)', '부과금액(원)', '청구금액'], (['자기자본(원)'], ['자기자본대비(%)']), '자기자본')
+        d.update(t=('벌금·과징금' if '벌금' in s else '판결' if '판결' in s else '소송 제기') + (', ' + tidy(nm, 50) if nm else ''), who=corp(F.any('원고(신청인)', '원고', '부과기관', '처벌부과기관'))); put('판결 내용', F.any('판결결정내용'), 160); put('청구 내용', F.any('청구내용'), 160); put('관할 법원', F.any('관할법원')); put('확인한 날', F.any('확인일자')); key = nm or d['amt']
+    elif ty == 'stop' and '중대재해' in s: d.update(t='중대재해 발생'); put('무슨 일', F.any('재해발생내용', '중대재해개요', '재해내용'), 140); put('일어난 날', F.any('재해발생일자', '발생일자')); key = raw
+    elif ty == 'stop':
+        money(['생산중단분야의매출액(원)', '영업정지금액(원)', '영업정지분야의매출액(원)', '거래중단금액(원)', '거래중단금액'], (['최근매출액(원)', '최근매출총액(원)', '최근매출총액'], ['매출액대비(%)', '매출액대비']), '최근 매출')
+        w = '생산중단' if '생산' in s else '영업정지' if '영업정지' in s else '거래중단'; d.update(t=w + (f", {tidy(F.any(w + '분야', '거래상대방', '거래상대'), 40)}" if F.any(w + '분야', '거래상대방', '거래상대') else ''), end=day(F.any('생산재개예정일자', '영업재개예정일자'))); put('사유', F.any(w + '사유', '중단사유'), 140); put('중단한 날', F.any(w + '일자', '중단일자')); key = F.any(w + '사유', '중단사유') or d['amt']
+    elif ty == 'own':
+        g = lambda a, b: next((r[-1] for L, r in F.r if a in L and any(l.startswith(b) for l in L) and not nil(r[-1])), ''); a, b = g('변경전', '최대주주등') or g('변경전', '최대주주'), g('변경후', '최대주주등') or g('변경후', '최대주주')
+        q = [num(g(z, '소유비율')) for z in ('변경전', '변경후')]; d.update(t='최대주주 변경', who=corp(b)); put('바뀌기 전', corp(a) + (f' {q[0]:g}%' if q[0] is not None else '')); put('바뀐 뒤', corp(b) + (f' {q[1]:g}%' if q[1] is not None else '')); put('사유', F.any('변경사유'), 120); put('인수 목적', F.any('지분인수목적')); put('바뀐 날', F.any('변경일자'))
+        key = a and b and all(v is None or 0 <= v <= 100 for v in q)
+    elif ty == 'etc': d['t'] = tidy(F.any('제목'), 90); put('확인한 날', F.any('이사회결의일(결정일)또는사실확인일')); key = d['t']
+    elif ty == 'ceo':
+        g = lambda a: next((r[-1] for L, r in F.r if a in L and not nil(r[-1])), ''); d.update(t='대표이사 변경', who=tidy(g('변경후'), 40)); put('바뀌기 전', g('변경전')); put('바뀐 뒤', g('변경후')); put('사유', F.any('변경사유')); put('바뀐 날', F.any('변경일자')); key = g('변경후')
+    elif ty == 'buy':
+        a = sum(num(r[-1]) or 0 for L, r in F.r if L[0].startswith('취득예정금액')); d.update(amt=F.n('계약금액(원)', '계약금액') if '신탁' in s else a or None, t='자기주식 취득 신탁' if '신탁' in s else '자기주식 취득', s=day(F.any('시작일')), end=day(F.any('종료일'))); put('목적', F.any('취득목적', '계약목적')); key = d['amt']
+    elif ty == 'give': a = sum(num(r[-1]) or 0 for L, r in F.r if L[0].startswith('처분예정금액')); d.update(amt=a or None, t='자기주식 처분', end=day(F.any('종료일'))); put('목적', F.any('처분목적')); key = d['amt']
+    else: return None
+    if not key: return None
+    if ok is False: d.pop('amt', 0); d['bad'] = 1   # 검산이 틀린 금액은 쓰지 않는다
+    if sub: d['sub'] = corp(re.sub(r'\(.*?\)', '', sub[1]), 30)
+    d.update(raw=raw[:8], ok=ok, src='doc'); return d
+
+
+def from_det(api, x):
+    """전자공시가 칸으로 주는 자료 하나 → 칸"""
+    g = lambda k: x.get(k) or ''; n = lambda *k: next((v for q in k for v in [num(x.get(q))] if v), None); d = {}; raw = []; ok = None
+    def put(k, v, m=80):
+        v = tidy(v, m)
+        if v and not nil(v): raw.append([k, v])
+    dot = lambda k: (lambda z: f'{z[:4]}-{z[4:6]}-{z[6:]}' if z else '')(day(g(k)))
+    purp = lambda pre='fdpp_': (sum(n(pre + k) or 0 for _, k in PURP) or None, ', '.join(f'{a} {won(n(pre + k))}' for a, k in PURP if n(pre + k)))
+    if api in ('cvbdIsDecsn', 'bdwtIsDecsn', 'exbdIsDecsn'):
+        nm, pr, sh, vs, lo, b0, b1 = {'cvbdIsDecsn': ('전환사채', 'cv_prc', 'cvisstk_cnt', 'cvisstk_tisstk_vs', 'act_mktprcfl_cvprc_lwtrsprc', 'cvrqpd_bgd', 'cvrqpd_edd'), 'bdwtIsDecsn': ('신주인수권부사채', 'ex_prc', 'nstk_isstk_cnt', 'nstk_isstk_tisstk_vs', 'act_mktprcfl_cvprc_lwtrsprc', 'expd_bgd', 'expd_edd'), 'exbdIsDecsn': ('교환사채', 'ex_prc', 'extg_stkcnt', 'extg_tisstk_vs', '', 'exrqpd_bgd', 'exrqpd_edd')}[api]
+        d.update(amt=n('bd_fta'), t=f"{nm}{' 제' + g('bd_tm') + '회' if g('bd_tm').isdigit() else ''}, {g('bdis_mthn')}".strip(', '), pct=n(vs), of='주식 총수', end=day(g('bd_mtd'))); w = nm[:2] if nm != '신주인수권부사채' else '행사'
+        put(w + '가액', won(n(pr))); put('최저 조정가액', won(n(lo)) if lo else ''); put('표면·만기이자율', f"{g('bd_intr_ex') or '-'}% · {g('bd_intr_sf') or '-'}%" if g('bd_intr_ex') or g('bd_intr_sf') else ''); put('사채 만기일', dot('bd_mtd')); put('납입일', dot('pymd')); put(w + ' 청구 기간', f"{dot(b0)} ~ {dot(b1)}" if day(g(b0)) else ''); put('자금 용도', purp()[1], 140); key = d['amt']
+    elif api == 'wdCocobdIsDecsn': d.update(amt=n('bd_fta'), t='상각형 조건부자본증권', end=''); put('자금 용도', purp()[1]); put('납입일', dot('pymd')); key = d['amt']
+    elif api in ('piicDecsn', 'pifricDecsn'):
+        p = 'piic_' if api[1] == 'i' and api.startswith('pif') else ''; a, u = purp(p + 'fdpp_'); c, b = n(p + 'nstk_ostk_cnt'), n(p + 'bfic_tisstk_ostk'); e = n(p + 'nstk_estk_cnt')
+        d.update(amt=a, t='유무상증자' if p else '유상증자', ); d['t'] += f", {g(p + 'ic_mthn')}" if g(p + 'ic_mthn') else ''; put('새 보통주', f'{int(c):,}주' if c else ''); put('새 기타주식', f'{int(e):,}주' if e else '')
+        if c and b: d['pct'], d['of'] = round(c / b * 100, 2), '증자 전 주식'
+        put('자금 용도', u, 140); put('무상 배정 (한 주에)', g('fric_nstk_ascnt_ps_ostk') + '주' if p and g('fric_nstk_ascnt_ps_ostk') else ''); key = a or c or e
+    elif api == 'fricDecsn': c = n('nstk_ostk_cnt'); b = n('bfic_tisstk_ostk'); d.update(t='무상증자', end=day(g('nstk_lstprd'))); put('새 보통주', f'{int(c):,}주' if c else ''); put('배정 (한 주에)', g('nstk_ascnt_ps_ostk') + '주' if g('nstk_ascnt_ps_ostk') else ''); put('배정 기준일', dot('nstk_asstd')); put('상장 예정일', dot('nstk_lstprd')); d.update(pct=round(c / b * 100, 2), of='증자 전 주식') if c and b else 0; key = c
+    elif api == 'crDecsn': d.update(t='감자', pct=n('cr_rt_ostk'), of='보통주'); put('방법', g('cr_mth')); put('사유', g('cr_rs'), 120); put('자본금', f"{won(n('bfcr_cpt'))}에서 {won(n('atcr_cpt'))}" if n('bfcr_cpt') and n('atcr_cpt') else ''); put('감자 기준일', dot('cr_std')); d['end'] = day(g('crsc_nstklstprd')); key = g('cr_mth') or d['pct']
+    elif api == 'tsstkAqDecsn': d.update(amt=(n('aqpln_prc_ostk') or 0) + (n('aqpln_prc_estk') or 0) or None, t='자기주식 취득', s=day(g('aqexpd_bgd')), end=day(g('aqexpd_edd'))); put('살 보통주', f"{int(n('aqpln_stk_ostk')):,}주" if n('aqpln_stk_ostk') else ''); put('목적', g('aq_pp'), 120); put('방법', g('aq_mth')); key = d['amt']
+    elif api == 'tsstkAqTrctrCnsDecsn': d.update(amt=n('ctr_prc'), t='자기주식 취득 신탁', s=day(g('ctr_pd_bgd')), end=day(g('ctr_pd_edd')), who=corp(g('ctr_cns_int'))); put('목적', g('ctr_pp'), 120); key = d['amt']
+    elif api == 'tsstkAqTrctrCcDecsn': d.update(amt=n('ctr_prc_bfcc'), t='자기주식 신탁 해지', who=corp(g('cc_int'))); put('사유', g('cc_pp'), 120); put('해지한 날', dot('cc_prd')); put('돌려받는 것', g('tp_rm_atcc')); key = d['amt']
+    elif api == 'tsstkDpDecsn': d.update(amt=(n('dppln_prc_ostk') or 0) + (n('dppln_prc_estk') or 0) or None, t='자기주식 처분', s=day(g('dpprpd_bgd')), end=day(g('dpprpd_edd'))); put('팔거나 줄 보통주', f"{int(n('dppln_stk_ostk')):,}주" if n('dppln_stk_ostk') else ''); put('목적', g('dp_pp'), 120); key = d['amt']
+    elif api in ('otcprStkInvscrInhDecsn', 'otcprStkInvscrTrfDecsn'):
+        a = 'inhdtl_' if 'Inh' in api else 'trfdtl_'; w = '취득' if 'Inh' in api else '처분'; am, eq, q = n(a + ('inhprc' if w == '취득' else 'trfprc')), n(a + 'ecpt'), n(a + 'ecpt_vs'); ok = check(am, eq, q)
+        d.update(amt=am, t=corp(g('iscmp_cmpnm'), 50) + f' 지분 {w}', who=corp(g('dlptn_cmpnm')), end=day(g('inh_prd') or g('trf_prd')), **({'pct': q, 'of': '자기자본'} if q and ok is not False else {})); put('거래 뒤 지분율', (g('atinh_eqrt') or g('attrf_eqrt')) and (g('atinh_eqrt') or g('attrf_eqrt')) + '%'); put('목적', g('inh_pp') or g('trf_pp'), 120); put('대상 회사가 하는 일', g('iscmp_mbsn')); put('거래 상대와의 관계', g('dlptn_rl_cmpn')); key = g('iscmp_cmpnm') and am
+    elif api in ('tgastInhDecsn', 'tgastTrfDecsn'):
+        i = 'Inh' in api; a = 'inhdtl_' if i else 'trfdtl_'; am, b, q = n(a + ('inhprc' if i else 'trfprc')), n(a + 'tast'), n(a + 'tast_vs'); ok = check(am, b, q)
+        d.update(amt=am, t=f"{tidy(g('ast_sen'), 30)} {'취득' if i else '처분'}", who=corp(g('dlptn_cmpnm')), end=day(g('inh_prd_inh_std') or g('trf_prd_trf_std')), **({'pct': q, 'of': '자산'} if q and ok is not False else {})); put('무엇을', g('ast_nm')); put('목적', g('inh_pp') or g('trf_pp'), 120); put('거래 상대와의 관계', g('dlptn_rl_cmpn')); key = am
+    elif api in ('bsnInhDecsn', 'bsnTrfDecsn'): i = 'Inh' in api; d.update(amt=n('inh_prc', 'trf_prc'), t=f"{tidy(g('inh_bsn') or g('trf_bsn'), 50)} {'양수' if i else '양도'}", who=corp(g('dlptn_cmpnm')), end=day(g('inh_prd_inh_std') or g('trf_prd_trf_std')), pct=n('sl_rt'), of='매출'); put('목적', g('inh_pp') or g('trf_pp'), 120); key = d['amt']
+    elif api == 'cmpMgDecsn': d.update(t='합병, ' + corp(g('mgptncmp_cmpnm'), 40), who=corp(g('mgptncmp_cmpnm')), end=day(g('mgsc_mgdt'))); put('방식', g('mg_mth'), 120); put('합병 비율', g('mg_rt'), 100); put('목적', g('mg_pp'), 120); put('상대와의 관계', g('mgptncmp_rl_cmpn')); put('상대 회사 매출', won(n('rbsnfdtl_sl'))); put('합병 기일', dot('mgsc_mgdt')); key = g('mgptncmp_cmpnm') and g('mg_mth')
+    elif api == 'cmpDvDecsn': d.update(t='회사 분할, ' + corp(g('dvfcmp_cmpnm'), 40), end=day(g('dvdt'))); put('새 회사가 할 일', g('dvfcmp_mbsn')); put('나뉘는 부문 매출', won(n('dvfcmp_nbsn_rsl'))); put('분할 비율', g('dv_rt'), 100); put('새 회사 재상장', g('dvfcmp_rlst_atn')); put('분할 기일', dot('dvdt')); key = g('dvfcmp_cmpnm')
+    elif api == 'cmpDvmgDecsn': d.update(t='분할합병, ' + corp(g('mgptncmp_cmpnm'), 40), who=corp(g('mgptncmp_cmpnm')), end=day(g('dvmgsc_dvmgdt'))); put('비율', g('dvmg_rt'), 100); key = g('mgptncmp_cmpnm')
+    elif api == 'stkExtrDecsn': d.update(t=f"{g('extr_sen') or '주식교환'}, " + corp(g('extr_tgcmp_cmpnm'), 40), who=corp(g('extr_tgcmp_cmpnm')), end=day(g('extrsc_extrdt'))); put('비율', g('extr_rt'), 100); put('목적', g('extr_pp'), 120); put('교환하는 날', dot('extrsc_extrdt')); key = g('extr_tgcmp_cmpnm')
+    elif api == 'bsnSp': am, b, q = n('bsnsp_amt'), n('rsl'), n('sl_vs'); ok = check(am, b, q); d.update(amt=am, t='영업정지, ' + tidy(g('bsnsp_rm'), 50), **({'pct': q, 'of': '최근 매출'} if q and ok is not False else {})); put('무슨 정지', g('bsnsp_cn'), 120); put('사유', g('bsnsp_rs'), 140); put('영향', g('bsnsp_af'), 120); put('정지한 날', dot('bsnspd')); key = g('bsnsp_rm') or g('bsnsp_cn')
+    elif api == 'lwstLg': d.update(t='소송, ' + tidy(re.sub(r'^\d{4}\s*[가-힣]{1,3}\s*\d+\s*', '', g('icnm')), 50), who=corp(g('ac_ap'))); put('청구 내용', g('rq_cn'), 160); put('관할 법원', g('cpct')); put('제기한 날', dot('lgd')); put('회사 대응', g('ft_ctp'), 120); key = g('icnm')
+    elif api == 'dfOcr': d.update(amt=n('df_amt'), t='부도 발생'); put('내용', g('df_cn'), 120); put('사유', g('df_rs'), 120); key = g('df_cn')
+    elif api == 'ctrcvsBgrq': d.update(t='회생절차 개시 신청', who=corp(g('apcnt'))); put('사유', g('rq_rs'), 120); put('법원', g('cpct')); key = g('rq_rs') or g('apcnt')
+    elif api in ('bnkMngtPcbg', 'bnkMngtPcsp'): d.update(t='채권은행 관리 ' + ('시작' if api.endswith('bg') else '중단')); put('기관', g('mngt_int')); put('사유', g('mngt_rs') or g('sp_rs'), 120); put('기간', g('mngt_pd')); key = raw
+    else: return None
+    if not key: return None
+    if ok is False: d.pop('amt', 0); d['bad'] = 1
+    d.update(raw=raw[:8], ok=ok, src='det', bd=day(g('bddd') or g('fric_bddd') or g('aq_dd') or g('dp_dd'))); return d
+
+
+# ── 정정표 ─────────────────────────────────────────────────────
+ISAMT = lambda f: bool(re.search(r'금액|총액|가액|배당금|자금|잔액|단가|발행가', f)) and not re.search(r'%|비율|대비|주식수|자기자본|최근매출|자본금', f)
+SKIPF = re.compile(r'기타투자|관련공시|참석|자기자본|최근매출|발행주식총수|자본금|대규모법인|이사회결의|외부평가|정정사유')
+
+
+def fixes(rs):
+    """정정표 줄 → [이름, 앞, 뒤]. 긴 글은 [이름, '', ''] (글이 바뀜)"""
+    out, seen, path = [], set(), ''
+    for r in rs:
+        if len(r) < 3: continue
+        L = [tidy(re.sub(r'^\s*[\-※]?\s*\d+(-\d+)?\s*[.)]\s*', '', c)) for c in r[:-2]]; L = [l for l in dict.fromkeys(L) if l]; f = ' '.join(L)[:44]; a, b = tidy(r[-2]), tidy(r[-1])
+        if not f or sq(a) == sq(b) or SKIPF.search(sq(f)): continue
+        long = max(len(a), len(b)) > 64; row = [f, '', ''] if long else [f, a or '-', b or '-']
+        if (k := json.dumps(row)) in seen: continue
+        seen.add(k); out.append(row)
+    rank = lambda r: 0 if ISAMT(r[0]) and r[2] else 1 if day(r[1]) or day(r[2]) else 2 if re.search('상대|거래처|채무자', r[0]) else 4 if not r[2] else 3
+    return sorted(out, key=rank)[:7]
+
+
+# ── 한 회사: 처음 공시와 고친 공시 잇기 ─────────────────────────────────
+APIS = {'con': (), 'cb': ('cvbdIsDecsn', 'bdwtIsDecsn', 'exbdIsDecsn'), 'paid': ('piicDecsn', 'pifricDecsn'), 'free': ('fricDecsn',), 'red': ('crDecsn',), 'buy': ('tsstkAqDecsn', 'tsstkAqTrctrCnsDecsn'), 'unbuy': ('tsstkAqTrctrCcDecsn',), 'give': ('tsstkDpDecsn',)}
+NAME = {'con': '공급계약', 'end': '공급계약 해지', 'inv': '시설투자나 유형자산 취득', 'ma': '지분이나 영업 취득', 'sell': '지분이나 자산 처분', 'merge': '합병·분할', 'own': '최대주주 변경', 'pledge': '최대주주 주식 담보', 'coco': '조건부자본증권', 'cbback': '사채 만기 전 취득이나 매도', 'cb': '사채 발행', 'free': '무상증자', 'paid': '유상증자', 'red': '감자', 'refix': '전환가액 조정', 'div': '배당', 'guar': '보증·담보·대여', 'loan': '단기차입금 증가', 'law': '소송', 'stop': '영업정지·생산중단', 'fraud': '횡령·배임', 'reorg': '회생·부도', 'mkt': '시장 조치', 'ceo': '대표이사 변경', 'loss': '손실 발생', 'etc': '그 밖의 경영사항', 'plan': '회사가 밝힌 계획', 'perf': '실적', 'buy': '자기주식 취득', 'unbuy': '자기주식 신탁 해지', 'give': '자기주식 처분', 'burn': '자기주식 소각'}
+isfix = lambda t: bool(re.match(r'^(\[[^\]]*(정정|추가|연장|변경)[^\]]*\])', sq(t)))
+issub = lambda t: '자회사' in t or '종속회사' in t
+
+
+def plain(title):
+    n = re.sub(r'\s+', ' ', re.sub(r'^(\[[^\]]*\])+', '', title)).strip(); n = re.sub(r'^주요사항보고서\((.+)\)$', r'\1', n)
+    return tidy(re.sub(r'\((자회사|종속회사)[^)]*\)|\((자율공시|안내공시|공정공시)\)|\(일정금액[^)]*\)', '', n).replace('ㆍ', '·'), 70)
+
+
+def company(L, doc, det):
+    """L: 목록 줄 [종목, 날, 번호, 제목], doc: 번호 → [날, 제목, 글], det: 번호 → (주소, 칸)"""
+    out, drop, st = [], 0, collections.Counter()
+    for _, d, no, title, *_ in sorted(L, key=lambda r: (r[1], r[2])):
+        ty = kind(title)
+        if not ty: drop += 1; continue
+        x = doc.get(no, ['', '', ''])[2]; r = None
+        try:
+            if len(x) > 100: r = from_doc(ty, title, x)
+            if not r and no in det: r = from_det(*det[no])
+        except (IndexError, KeyError, TypeError, ValueError): st['깨진 자료'] += 1; r = None
+        rs, _, why, first = split(x) if len(x) > 100 else ([], [], '', [])
+        i = dict(d=d, no=no, ty=ty, **(r or {'u': 1})); i['t'] = i.get('t') or plain(title); i['b'] = re.sub(r'\(.*', '', base(title)); fx = isfix(title); i['off'] = bool(re.search('철회|취소', sq(title)))
+        if issub(title): i.setdefault('sub', '자회사')
+        if fx:
+            first = [z for z in first if z < d or z == d]; bd = i.get('bd'); same = [j for j in out if j['ty'] == ty and j['b'] == i['b'] and bool(j.get('sub')) == bool(i.get('sub'))]
+            seen = lambda j: [j['d']] + [h[0] for h in j.get('fix', [])]
+            c = [j for j in same if set(first) & set(seen(j))] if first else [j for j in same if bd and -1 <= days(bd, j['d']) <= 5] if bd else []
+            if len(c) > 1 or (c and ty in ('con', 'inv')):
+                nk = lambda s: re.sub(r'[^가-힣a-z0-9]', '', (s or '').lower()); sc = lambda j: 4 * (nk(j['t']) == nk(i['t'])) + 2 * (j.get('end') == i.get('end')) + 2 * (bool(i.get('amt')) and j.get('amt') == i.get('amt')) + 2 * (nk(j.get('who')) == nk(i.get('who'))) + (j.get('s') == i.get('s'))
+                q = sorted(c, key=sc, reverse=True); c = q[:1] if len(q) == 1 or sc(q[0]) > sc(q[1]) else []
+            st['고친 공시'] += 1
+            if c:
+                j = c[0]; st['이음'] += 1; keep = {k: j[k] for k in ('d', 'old') if k in j}; h = j.get('fix', []) + [[d, no, fixes(rs), why]]
+                if not h[-1][2] and r and r['src'] == 'doc': h[-1][2] = []
+                val = lambda k: j.get(k + '0', j.get(k)); a0, e0 = val('a'), val('e'); a0 = j.get('a0', j.get('amt')); e0 = j.get('e0', j.get('end'))
+                n = {**({} if r else {k: v for k, v in j.items() if k not in ('no', 'fix')}), **i, **keep, 'no0': j.get('no0', j['no']), 'fix': h}
+                if not r and not j.get('u'): n.pop('u', 0); n['t'] = j['t']; n['late'] = 1   # 고친 판을 못 읽음: 앞판 값이라고 밝힌다
+                if a0 and n.get('amt') and a0 != n['amt']: n['a0'] = a0
+                if e0 and n.get('end') and e0 != n['end']: n['e0'] = e0
+                out.remove(j); out.append(n); continue
+            i['old'] = min(first) if first and min(first) < d else 1; i['fix'] = [[d, no, fixes(rs), why]]
+        out.append(i)
+    for i in out:
+        st['공시'] += 1; st['읽음' if not i.get('u') else '원문 보기'] += 1; st['검산 맞음'] += i.get('ok') is True; st['검산 틀려 버림'] += bool(i.get('bad'))
+        i['amt'] = int(i['amt']) if i.get('amt') else 0
+        for k in ('ok', 'src', 'bd', 'b', 'bad', 's'): i.pop(k, 0) if k != 's' or i['ty'] not in ('con', 'inv', 'guar') else 0
+        for k in [k for k in i if i[k] in ('', None, [], 0, False)]: i.pop(k)
+        i.setdefault('t', NAME[i['ty']])
+        if i.get('pct') and not i.get('of'): i.pop('pct')
+    out.sort(key=lambda i: (i['d'], i['no']), reverse=True); return out, drop, st
+
+
+def load(ev, dc):
+    by = collections.defaultdict(list); seen = set()
+    for f in sorted(glob.glob(ev + '/list/[BI]-*.json.gz')):
+        if re.search(r'-(\d{4})', os.path.basename(f))[1] < FROM: continue
+        for r in json.load(gzip.open(f)):
+            if r[0] and (r[0], r[2]) not in seen: seen.add((r[0], r[2])); by[r[0]].append(r)
+    det = collections.defaultdict(dict)
+    for f in glob.glob(ev + '/detail/*.json.gz'):
+        a = os.path.basename(f)[:-8]
+        for c, v in json.load(gzip.open(f)).items():
+            for x in v.get('list') or []: det[c][x['rcept_no']] = (a, x)
+    return by, det
+
+
+def docs(dc, c):
+    p = f'{dc}/{c}.json.gz'
+    try: return json.load(gzip.open(p)) if os.path.exists(p) else {}
+    except (OSError, ValueError, EOFError): return {}
+
+
+def build(ev, dc, dst, only=None):
+    by, det = load(ev, dc); tot = collections.Counter(); size = 0; os.makedirs(dst, exist_ok=True)
+    codes = only or sorted(by)
+    for c in codes:
+        it, drop, st = company(by.get(c, []), docs(dc, c), det.get(c, {})); tot += st
+        s = f'(window.PROEVX=window.PROEVX||{{}})["{c}"]=' + json.dumps({'i': it, 'n': drop}, ensure_ascii=False, separators=(',', ':')); size += len(s.encode())
+        with open(f'{dst}/{c}.js', 'w') as f: f.write(s)
+    print('회사', len(codes), dict(tot), f'{size / 1e6:.1f}MB'); return tot
+
+
+if __name__ == '__main__':
+    build(*sys.argv[1:4], only=sys.argv[4].split(',') if len(sys.argv) > 4 else None)

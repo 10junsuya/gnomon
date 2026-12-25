@@ -1,0 +1,1 @@
+(window.PRONEAR=window.PRONEAR||{})["098120"]=[["080580",[["p","BURN-IN","SOCKET"]],null],["095340",[["p","SOCKET"]],null],["425420",[["p","SOCKET"]],null],["058470",[["p","SOCKET"]],["영업이익률",25.1,48.9]],["131290",[["p","BURN-IN","SOCKET"]],null]];

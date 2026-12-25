@@ -274,3 +274,6 @@
 .lb { padding: var(--space-sm) 20px 0; } .lb header { display: flex; align-items: center; gap: var(--space-sm); min-height: 32px; } .lb h2 { margin: 0; font-size: 16px; font-variant-numeric: tabular-nums; } .lb header .ehk { padding: 0; } .lbc { width: 100%; cursor: crosshair; }
 .lbt { border-top: 1px solid var(--color-ink); } .lbp fieldset { margin: 0; padding: var(--space-2xs) var(--space-sm); border: 0; } .lbp legend { padding: var(--space-2xs) 0; color: var(--color-muted); font-size: 13px; } .lbp label { display: flex; align-items: center; gap: var(--space-xs); min-height: 26px; font-size: 13px; cursor: pointer; } .lbp input { flex: none; width: 15px; height: 15px; margin: 0; accent-color: var(--color-accent); } .lbp label:has(:disabled) { color: var(--color-muted); cursor: default; } .lbp h3 small { margin-left: auto; }
 .lb header .open { align-self: center; margin: 0; padding: 0; white-space: nowrap; } .lb .vo2 { align-items: center; }
+
+/* 회사가 지난해 값을 다시 적은 자리: 차트에 끊김선, 표 아래 한 줄 */
+.pch .wcut line { stroke: var(--color-ink-2); stroke-dasharray: 3 3; } .pch .wcut text { fill: var(--color-ink-2); paint-order: stroke; stroke: var(--color-paper); stroke-width: 3px; } .term .was { margin: 0; padding: 10px 16px 14px; } .was a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }

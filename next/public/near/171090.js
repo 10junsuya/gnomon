@@ -1,0 +1,1 @@
+(window.PRONEAR=window.PRONEAR||{})["171090"]=[["255440",[],["재고일수 (DIO)",258.8,57.5]],["040910",[["p","OLED"],["c","Chengdu BOE Display Technology Co. Ltd"]],["영업이익률",16.6,3.3]]];

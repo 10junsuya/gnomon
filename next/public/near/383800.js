@@ -1,0 +1,1 @@
+(window.PRONEAR=window.PRONEAR||{})["383800"]=[];(window.PROSEG=window.PROSEG||{})["383800"]=[["폴리머",50,[["014190","폴리머 (PET, PC, PE)",41]]]];

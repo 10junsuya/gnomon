@@ -1,0 +1,1 @@
+(window.PRONEAR=window.PRONEAR||{})["039200"]=[["0082N0",[["p","기술이전"]],null]];

@@ -1,0 +1,1 @@
+(window.PRONEAR=window.PRONEAR||{})["360350"]=[["081180",[["p","SEM","TABLETOP"]],null]];

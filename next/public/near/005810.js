@@ -1,0 +1,1 @@
+(window.PRONEAR=window.PRONEAR||{})["005810"]=[];(window.PROSEG=window.PROSEG||{})["005810"]=[["풍산",0,[["060480","",0]]]];

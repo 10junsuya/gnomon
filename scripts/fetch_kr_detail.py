@@ -199,6 +199,16 @@ def due_quarter(today):
     return due
 
 
+def now_div(corp, due, fs):
+    """(그 회사가 due 분기에 낸 구분, 쓴 요청 수). 연결이 있으면 연결, 없고 개별만 있으면 개별, 둘 다 없으면 받아 둔 구분 그대로.
+    전에는 한 번 정한 구분을 끝까지 써서, 자회사가 생기거나 없어진 회사의 최근 분기가 비거나 개별 숫자로 남았어요."""
+    rcode = next(r for r, n in REPORTS if n == int(due[5]))
+    ask = lambda div: A.api("fnlttSinglAcntAll.json", corp_code=corp, bsns_year=due[:4], reprt_code=rcode, fs_div=div)
+    if ask("CFS"):
+        return "CFS", 1
+    return ("OFS", 2) if fs == "CFS" and ask("OFS") else (fs, 2 if fs == "CFS" else 1)
+
+
 def plan(todo, co, state, today):
     """[(순서, 종목코드, 고유번호, 이름, [받을 해])] — 1 새 분기, 2 처음, 3 거슬러 받기"""
     due = due_quarter(today)
@@ -277,6 +287,11 @@ def main():
         have = {r[0]: r[1:] for r in co.get(code, {}).get("q", [])}
         fs = {"연결": "CFS", "개별": "OFS"}.get(co.get(code, {}).get("fs"))
         try:
+            if fs and kind == 1:   # 새 분기: 그 회사가 지금 내는 구분(연결이 있으면 연결)이 받아 둔 것과 다르면 섞지 않고 처음부터 다시 받아요
+                new, used = now_div(corp, due_quarter(today), fs)
+                calls += used
+                if new != fs:
+                    fs, have, years = new, {}, list(range(FIRST_YEAR, today.year + 1))
             for year in years:
                 got = {}
                 for rcode, n in REPORTS:

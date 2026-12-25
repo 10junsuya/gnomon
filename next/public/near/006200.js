@@ -1,0 +1,1 @@
+(window.PRONEAR=window.PRONEAR||{})["006200"]=[];(window.PROSEG=window.PROSEG||{})["006200"]=[["반도체 (TR)",94,[["092220","반도체 (TR)",100],["142210","반도체",72]]]];

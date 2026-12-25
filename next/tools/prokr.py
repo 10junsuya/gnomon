@@ -12,6 +12,12 @@ rcp = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'b
 for f in glob.glob('/tmp/bizkr/*.gz'):
     d = json.loads(gzip.open(f).read()); rcp[d['code']] = [d['no'], d['name']]
 co, cols, names, asof = {}, None, None, ''
+import proguard as guard
+two, mend = {}, {}   # two: DART 주요 계정에서 받은 다른 갈래(여섯 칸). mend: 고친 칸
+for f in glob.glob(f'{D}/q-*.json'):
+    d = json.load(open(f))
+    for c, r in d['co'].items(): two[c] = {x[0]: dict(zip(d['cols'], x[1:])) for x in r}
+USD = {'241560': '2023Q4'}   # 두산밥캣: 2024년부터 천 달러로 적는다. 2023년 4분기는 두 통화를 뺀 값이라 함께 비운다
 r1 = lambda v: None if v is None else (round(v / 1e8, 1) if abs(v) < 1e11 else round(v / 1e8))
 for g in sorted(glob.glob(f'{D}/detail-*.json')):
     d = json.load(open(g)); asof = max(asof, d.get('asof', ''))
@@ -22,34 +28,68 @@ for g in sorted(glob.glob(f'{D}/detail-*.json')):
         by = {x[0]: x for x in v['q'] if x[0] in Q}
         if not by: continue
         s = Q.index(min(by)); e = Q.index(max(by))
+        raw = {q: dict(zip(cols, r[1:18])) for q, r in by.items()}; mend[c] = guard.clean(raw, two.get(c), ind(i['k'] or ''), 'fix') if c not in USD else []   # 셈이 맞는 값으로 고치기. 까닭은 proguard.py
+        by = {q: [q, *(raw[q][k] for k in cols), *r[18:]] for q, r in by.items()}
         rows = [[r1(x) for x in by[q][1:18]] + [by[q][18] if len(by[q]) > 18 else 0] if q in by else None for q in Q[s:e + 1]]
         co[c] = [i['n'], {'유가증권': '코스피'}.get(i['m'], i['m']), ind(i['k'] or ''), v.get('fs') or i['f'], i['fy'], rcp.get(c), s, rows]
 # 내보내기 전 검사: 셈으로 모순이 드러난 칸은 비운다. 외화로 적는 회사는 통화를 알기 전까지 넣지 않는다
-USD = {'241560': '2023Q4'}   # 두산밥캣: 2024년부터 천 달러로 적는다. 2023년 4분기는 두 통화를 뺀 값이라 함께 비운다
 C = {k: i for i, k in enumerate(cols)}; bad = []
 def drop(c, q, r, ks, why):
     for k in ks:
         if r[C[k]] is not None: bad.append([c, co[c][0], q, k, r[C[k]], why]); r[C[k]] = None
 for c in [c for c in co if c[0] == '9']: bad.append([c, co[c][0], '', '모두', None, '외화 회사']); del co[c]
 for c, v in co.items():
-    R = v[7]; qn = [Q[v[6] + i] for i in range(len(R))]
-    for q, r in zip(qn, R):
-        if not r: continue
-        g = lambda k: r[C[k]]
-        if c in USD and q >= USD[c]: drop(c, q, r, cols, '외화'); continue
-        if g('assets') is not None and g('assets') <= 0: drop(c, q, r, ['assets', 'liab', 'ca', 'cl'], '자산이 0')
-        if None not in (g('assets'), g('liab'), g('eq')) and abs(g('assets') - g('liab') - g('eq')) > max(1, abs(g('assets')) * .01): drop(c, q, r, ['assets', 'liab', 'eq'], '자산≠부채+자본')
-        if None not in (g('rev'), g('cogs'), g('gp')) and abs(g('rev') - g('cogs') - g('gp')) > max(1, abs(g('rev')) * .01) and g('cogs') >= 0: drop(c, q, r, ['cogs', 'gp'], '매출-원가≠총이익')
-        if g('rev') is not None and g('rev') < 0 and v[2] not in ('은행', '증권', '보험', '금융', '금융지주', '금융지원'): drop(c, q, r, ['rev', 'cogs', 'gp', 'sga', 'op', 'ni'], '매출이 음수')
-        if g('cogs') is not None and g('cogs') < 0 and g('gp') is not None and g('rev') is not None and g('gp') > g('rev'): drop(c, q, r, ['cogs', 'gp'], '원가가 음수')
-    for k in ('rev', 'op', 'ni', 'assets'):   # 앞뒤 분기보다 100배 넘게 튀었다 돌아온 것
-        for i in range(1, len(R) - 1):
-            if R[i] and R[i - 1] and R[i + 1]:
-                x, a, b = R[i][C[k]], R[i - 1][C[k]], R[i + 1][C[k]]
-                if k in ('rev', 'assets') and None not in (x, a, b) and a > 5 and abs(x) > 100 * a and (abs(x) > 100 * abs(b) or b < 0): drop(c, qn[i], R[i], cols[:8] if k == 'rev' else ['assets', 'liab', 'eq'], '100배 튐')
-json.dump(bad, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'prokr-비운칸.json'), 'w'), ensure_ascii=False, indent=0)
-print('비운 칸', len(bad), '회사', len({b[0] for b in bad}))
-out = {'asof': asof, 'cols': cols, 'names': names, 'Q': Q, 'co': co}
+    for i, r in enumerate(v[7]):
+        if r and c in USD and Q[v[6] + i] >= USD[c]: drop(c, Q[v[6] + i], r, cols, '외화')
+# 회사가 다시 적은 지난해 값 (prior.py 가 읽은 것). 흐름의 옛 칸은 두고 견줄 값만 was 에 따로 담는다
+# was[종목코드] = {q: 다시 적은 분기, v: 석 달 값(cols 차례, 손익 여섯만), no: 그 숫자가 적힌 보고서, say: 화면에 알릴 만큼 다른가, cut: 이 분기 다음부터 새 기준, y: 새 기준 1년 값}
+def prior(co, path):
+    was, fix = {}, []; IS = ['rev', 'cogs', 'gp', 'sga', 'op', 'ni']
+    if not os.path.exists(path): return was, fix
+    for c, r in json.load(open(path)).items():
+        if c not in co: continue
+        R = co[c][7]; at = lambda q: (lambda i: R[i] if 0 <= i < len(R) else None)(Q.index(q) - co[c][6]); y = r['q'][:4]; o3, o4 = at(r['q']), at(y + 'Q4'); n1 = at(f'{int(y) + 1}Q1')
+        if not o3: continue
+        dif = {k: (v[0], o3[C[k]]) for k, v in r['v'].items() if o3[C[k]] is not None and abs(v[0] - o3[C[k]]) > max(.3, abs(o3[C[k]]) * .002)}
+        if not dif: continue
+        w = {'q': r['q'], 'v': [r['v'][k][0] if k in r['v'] and k in IS else None for k in cols], 'no': r['no']}; w['v'] = [None if x is None else round(x, 1) if abs(x) < 1000 else round(x) for x in w['v']]
+        w['say'] = int(any(k in ('rev', 'op', 'ni') and abs(a - b) >= max(1, abs(b) * .01) for k, (a, b) in dif.items())); w['cut'] = y + 'Q4'
+        # 4분기 = 1년 - 9개월. 1년 보고서가 이미 새 기준이면 옛 9개월을 빼서 틀린 값이 된다 (삼성바이오로직스 3,086억). 새 9개월을 빼면 앞뒤 분기와 훨씬 잘 이어질 때만 고친다
+        nine = [at(f'{y}Q{i}') for i in (1, 2, 3)]; k = 'rev'
+        if o4 and n1 and all(nine) and k in r['v'] and None not in [x[C[k]] for x in nine + [o4, n1]]:
+            old9, new9 = sum(x[C[k]] for x in nine), r['v'][k][1]; ref = (r['v'][k][0] + n1[C[k]]) / 2; e0, e1 = abs(o4[C[k]] / ref - 1), abs((old9 + o4[C[k]] - new9) / ref - 1)
+            if ref > 0 and abs(new9 / old9 - 1) > .005 and e1 < e0 / 2:
+                w['cut'] = r['q']; w['y'] = [None] * len(cols)
+                for k in IS:
+                    if k in r['v'] and None not in [x[C[k]] for x in nine + [o4]]:
+                        year = sum(x[C[k]] for x in nine) + o4[C[k]]; v = year - r['v'][k][1]; w['y'][C[k]] = round(year, 1); fix.append([c, co[c][0], y + 'Q4', k, o4[C[k]], round(v, 1)]); o4[C[k]] = round(v, 1) if abs(v) < 1000 else round(v)
+                    elif k != 'ni' and o4[C[k]] is not None: fix.append([c, co[c][0], y + 'Q4', k, o4[C[k]], None]); o4[C[k]] = None   # 9개월 값을 못 읽은 칸은 비운다
+        was[c] = w
+    return was, fix
+HERE = os.path.dirname(os.path.abspath(__file__)); was, fix = prior(co, HERE + '/prior.json'); json.dump(fix, open(HERE + '/prior-고친4분기.json', 'w'), ensure_ascii=False, indent=0)
+print('지난해 값을 다시 적은 곳', len(was), '화면에 알릴 곳', sum(w['say'] for w in was.values()), '4분기를 고친 칸', len(fix), sorted({f[1] for f in fix}))
+# 끝내 셈이 안 맞는 칸 비우기 (다시 적은 지난해 값으로 4분기를 고친 다음). 고친 것과 비운 것의 까닭을 mark 에 담아 화면이 말해 준다: mark[종목코드] = [[분기 번호, 까닭 번호, 고친 칸들, 비운 칸들]]
+mark = {}
+for c, v in co.items():
+    rows = {Q[v[6] + i]: dict(zip(cols, r)) for i, r in enumerate(v[7]) if r}
+    L = guard.clean(rows, {q: {k: None if x is None else x / 1e8 for k, x in r.items()} for q, r in two.get(c, {}).items()}, v[2], 'cut', 1)
+    for q, k, o, n, w in L: v[7][Q.index(q) - v[6]][C[k]] = n; bad.append([c, v[0], q, k, o, guard.WHY[w]])
+    m = {}
+    for q, k, o, n, w in mend.get(c, []) + L:
+        if q in Q: m.setdefault((Q.index(q), w), {})[k] = n is None
+    if m: mark[c] = [[q, w, [C[k] for k in x if not x[k]], [C[k] for k in x if x[k]]] for (q, w), x in sorted(m.items())]
+json.dump(bad, open(HERE + '/prokr-비운칸.json', 'w'), ensure_ascii=False, indent=0)
+# 개별 재무제표로 받은 회사 가운데, 같은 분기의 DART 주요 계정(연결이 있으면 연결)이 5% 넘게 다른 곳. 숫자는 섞지 않고 화면에 알리기만 한다: sep[종목코드] = [[분기 번호, 매출, 영업이익, 자산총계]]
+sep = {}
+for c, v in co.items():
+    if v[3] != '개별': continue
+    for i, r in enumerate(v[7]):
+        z = two.get(c, {}).get(Q[v[6] + i]) if r else None
+        if z and any(z[k] is not None and r[C[k]] and z[k] / 1e8 > r[C[k]] * 1.05 for k in ('rev', 'assets')) and (z['assets'] or 0) / 1e8 >= (r[C['assets']] or 0) * .98: sep.setdefault(c, []).append([v[6] + i, *[r1(z[k]) for k in ('rev', 'op', 'assets')]])
+print('연결 숫자가 따로 있는 개별 회사', len(sep), '최근 분기', sum(x[-1][0] == Q.index('2026Q3') for x in sep.values()))
+json.dump([[c, co[c][0], q, k, None if o is None else round(o / 1e8, 1), None if n is None else round(n / 1e8, 1), guard.WHY[w]] for c, L in mend.items() if c in co for q, k, o, n, w in L], open(HERE + '/prokr-고친칸.json', 'w'), ensure_ascii=False, indent=0)
+print('고친 칸', sum(len(m) for c, m in mend.items() if c in co), '비운 칸', len(bad), '회사', len({b[0] for b in bad}))
+out = {'asof': asof, 'why': guard.WHY, 'mark': mark, 'sep': sep, 'cols': cols, 'names': names, 'Q': Q, 'was': was, 'co': co}
 s = 'window.PROKR=' + json.dumps(out, ensure_ascii=False, separators=(',', ':'))
 p = os.path.join(os.path.dirname(__file__), '..', 'public', 'prokr.js'); open(p, 'w').write(s)
 print(len(co), '곳', len(s.encode()) // 1000, 'KB', '원문 번호', sum(1 for v in co.values() if v[5]))

@@ -89,15 +89,26 @@ def read(code, no, date, title, x):
 nk = lambda s: re.sub(r'[^가-힣a-z0-9]', '', (s or '').lower())
 
 
+same = lambda a, b: bool(nk(a) and nk(b)) and (nk(a) in nk(b) or nk(b) in nk(a))
+
+
+def belongs(o, d):
+    """해지 d 가 계약 o 의 것인가. 이름만 같은 계약이 여럿이라(전기차 배터리 공급계약) 시작일, 상대, 금액을 같이 본다. 6점부터 붙인다"""
+    H = [h[2] for h in o.get('hist', []) if h[2]] + [o.get('amt')]; a = d.get('amt'); st = bool(o.get('start')) and o.get('start') == d.get('start'); eq = bool(a) and a in H
+    if (o['date'] > d['date'] and not o.get('lost')) or not (st or eq): return 0
+    if o.get('who') and d.get('who') and not same(o['who'], d['who']) and not (st and nk(o.get('name')) == nk(d.get('name'))): return 0
+    if a and any(H) and a > max(h for h in H if h) * 1.05 and not st: return 0
+    return 4 * st + 4 * eq + 3 * same(o.get('who'), d.get('who')) + 2 * (nk(o.get('name')) == nk(d.get('name'))) + 2 * (bool(d.get('end')) and d.get('end') in [o.get('end')] + [h[3] for h in o.get('hist', [])])
+
+
 def link(L):
     """한 회사의 공시를 날짜순으로. 고친 공시는 원래 줄에 합치고, 해지는 원래 계약에 붙인다"""
     out = []; L = sorted(L, key=lambda d: (d['date'], d['no']))
     for d in L:
         old = [o for o in out if o['kind'] == ('order' if d['kind'] == 'end' else d['kind']) and o.get('sub') == d.get('sub')]
         if d['kind'] == 'end':
-            hit = [o for o in old if not o.get('cut') and nk(o.get('name')) == nk(d.get('name')) and nk(d.get('name'))]
-            hit = hit or [o for o in old if not o.get('cut') and o.get('start') == d.get('start') and o.get('who') == d.get('who') and d.get('start')]
-            if hit: hit[-1]['cut'] = [d['date'], d['no'], d.get('amt'), d.get('why', '')]; continue
+            hit = max(((belongs(o, d), i, o) for i, o in enumerate(old) if not o.get('cut')), key=lambda z: z[:2], default=(0, 0, None))
+            if hit[0] >= 6: hit[2]['cut'] = [d['date'], d['no'], d.get('amt'), d.get('why', '')]; continue
             out.append(d); continue
         if d.get('fix'):
             seen = lambda o: d.get('first') and (o['date'] == d['first'] or d['first'] in [h[0] for h in o.get('hist', [])] or o.get('first') == d['first'])
@@ -111,6 +122,10 @@ def link(L):
                 o.pop('fix', 0); continue
             d['lost'] = 1   # 처음 공시가 받은 자료에 없음(2021년 앞이거나 아직 못 받음)
         out.append(d)
+    # 해지와 같은 날이나 뒤에 고친 공시만 받은 계약: 다 묶은 뒤 한 번 더 찾는다
+    for d in [x for x in out if x['kind'] == 'end']:
+        hit = max(((belongs(o, d), i, o) for i, o in enumerate(out) if o['kind'] == 'order' and not o.get('cut') and o.get('sub') == d.get('sub')), key=lambda z: z[:2], default=(0, 0, None))
+        if hit[0] >= 9: hit[2]['cut'] = [d['date'], d['no'], d.get('amt'), d.get('why', '')]; out.remove(d)
     return out
 
 

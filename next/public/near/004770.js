@@ -1,0 +1,1 @@
+(window.PRONEAR=window.PRONEAR||{})["004770"]=[["044990",[["n","044990"]],null]];

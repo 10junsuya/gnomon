@@ -1,25 +1,42 @@
 // Pro 실적 발표 준비, 예상 질문. 가운데는 질문, 오른쪽은 그 질문이 나온 숫자와 원문, 답 메모
-import {useState} from 'react';
-import {asks, usual} from './proask';
+import {useEffect, useState} from 'react';
+import {asks, usual, evOf} from './proask';
 import {talk} from './proscript';
 import {Spark} from './ProSumx';
 import {FactSide, Quote, File} from './ProFact';
 import {GenSumSide} from './ProSumGen';
 import {SumSide} from './ProSum';
 import {vsNear} from './ProVs';
+import {again} from './proprev';
+import {ASKED} from './askidx';
+import './proask.css';
 
 const KEY = 'gnomon-ask', read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
-export function useMemoNote(t) { const [m, set] = useState(read); return [m[t] || {}, (id, v) => set(o => { const n = {...o, [t]: {...o[t], [id]: v}}; if (v == null || (v === '' && !id.startsWith('p:'))) delete n[t][id]; try { localStorage.setItem(KEY, JSON.stringify(n)); } catch { /* 저장을 못 쓰는 곳에서는 이 화면에서만 남는다 */ } return n; })]; }
-export function askList({P, t, D, f, C, LQ}) {
-  const a = asks({P, t, D, f, LQ}).map(x => ({...x, sec: 'num'})), s = (C?.inv?.sec || []).filter(x => x.a).map((x, i) => ({id: `s${i}`, sec: 'page', q: x.h, a: x.a, i})), u = usual(vsNear(P, t, 1).n).map(x => ({...x, sec: 'usual'}));
-  return [...a, ...s, ...u];
+let NOTE = read(), PUT = null; const OLD = 'q:old';
+/* 스크립트 자료 하나를 부르고, 오면 다시 그리게 한다 */
+const pull = (dir, box, t, done) => { if (window[box]?.[t]) return; const s = document.createElement('script'); s.src = `./${dir}/${t}.js`; s.onload = s.onerror = done; document.head.append(s); };
+export function useMemoNote(t) {
+  const [m, set] = useState(() => (NOTE = read())), [, tick] = useState(0), c = t.split('|')[0], old = !!(m[t]?.[OLD] || m[c]?.[OLD]);
+  useEffect(() => { let on = true; const done = () => on && tick(n => n + 1); if (ASKED.has(c)) { pull('ask', 'PROASK', c, done); if (old) pull('asktxt', 'PROASKT', c, done); } return () => { on = false; }; }, [c, old]);
+  const put = (id, v) => set(o => { const n = {...o, [t]: {...o[t], [id]: v}}; if (v == null || (v === '' && !id.startsWith('p:') && id !== OLD)) delete n[t][id]; NOTE = n; try { localStorage.setItem(KEY, JSON.stringify(n)); } catch { /* 저장을 못 쓰는 곳에서는 이 화면에서만 남는다 */ } return n; });
+  PUT = put; return [m[t] || {}, put];
 }
-const SEC = [['num', '이번 숫자와 공시에서 나온 질문'], ['page', '노몬이 답을 찾아 둔 것'], ['usual', '업종에서 늘 나오는 질문']];
+export function askList({P, t, D, f, C, LQ}) {
+  const A = evOf(t, LQ), text = NOTE[`${t}|${LQ}`]?.[OLD] ?? NOTE[t]?.[OLD] ?? '', p = text ? again({text, P, t, D, f, A: LQ === '2026Q3' ? A : null, X: window.PROASKT?.[t], LQ}) : [], a = asks({P, t, D, f, LQ, A}), s = (C?.inv?.sec || []).filter(x => x.a).map((x, i) => ({id: `s${i}`, sec: 'page', q: x.h, a: x.a, i})), u = usual(vsNear(P, t, 1).n).map(x => ({...x, sec: 'usual'}));
+  return Object.assign([...p, ...a, ...s, ...u], {old: text, read: ASKED.has(t), key: `${t}|${LQ}`});
+}
+const SEC = [['prev', '지난 분기에 받은 질문'], ['floor', '발표장에서 나올 질문'], ['gap', '보고서에서 어긋난 곳'], ['page', '노몬이 답을 찾아 둔 것'], ['usual', '업종에서 늘 묻는 것']], NOTES = {usual: '이 회사 숫자에서 나온 것이 아니에요. 같은 업종이면 어디서나 묻는 말이에요.', gap: '분기보고서와 공시의 원문 줄이 있는 것만 넣었어요.', prev: '이번 숫자와 그 뒤의 공시로 바꿨어요. 바꿀 숫자가 없으면 그대로 뒀어요.'};
 
 export const MineBar = ({on, flip}) => <p className="mb">{on ? '내가 넣은 2026년 4분기 숫자로 만들었어요.' : '공시된 2026년 3분기 숫자로 만들었어요.'}<button type="button" onClick={flip}>{on ? '공시된 3분기로 보기' : '내 4분기 숫자로 보기'}</button></p>;
-export function AskMid({L, sel, setSel, memo, who, bar}) {
+/* 지난 분기 질문을 붙여 넣는 칸 */
+function OldBox({v, set}) {
+  const [on, open] = useState(false), [w, put] = useState(v); useEffect(() => { put(v); }, [v]);
+  if (!on) return <p className="mb">{v ? '지난 분기에 받은 질문을 이번 숫자로 바꿔 봤어요.' : '지난 분기에 받은 질문을 넣으면 이번 숫자로 바꿔 보여 드려요.'}<button type="button" onClick={() => open(true)}>{v ? '질문 고치기' : '질문 붙여 넣기'}</button>{v && <button type="button" onClick={() => set(null)}>지우기</button>}</p>;
+  return <form className="obx" onSubmit={e => { e.preventDefault(); set(w.trim() ? w : null); open(false); }}><label htmlFor="obx">지난 분기에 받은 질문</label><textarea id="obx" autoFocus rows={6} value={w} onChange={e => put(e.target.value)} placeholder={'한 줄에 하나씩 붙여 넣으세요\n예: 가동률은 언제 회복됩니까?'} /><div><button type="submit">이번 숫자로 바꾸기</button><button type="button" onClick={() => { put(v); open(false); }}>그만두기</button><span>이 브라우저에만 저장되고 밖으로 나가지 않아요.</span></div></form>;
+}
+export function AskMid({L, sel, setSel, memo, setMemo = PUT, who, bar}) {
   const on = L.some(x => x.id === sel) ? sel : L[0]?.id, show = L.filter(x => !who || x.who === who); let n = 0;
-  return <div className="ak">{bar}{SEC.map(([k, h]) => { const a = show.filter(x => x.sec === k); return a.length > 0 && <section key={k}><h2>{h} <small>{a.length}개</small></h2><ol>{a.map(x => { n++; return <li key={x.id}><button type="button" aria-pressed={on === x.id} onClick={() => setSel(x.id)}><i>{n}</i><span className="aq">{x.q}</span>{x.ev && <span className="ae">{x.ev.slice(0, 3).map(([l, v, w]) => <span key={l}>{l} <b>{v}</b>{w && `, 이전 ${w}`}</span>)}</span>}{x.a && <span className="ae">{x.a}</span>}<span className="aw">{x.who || ''}{memo[x.id] && <em>답 적음</em>}</span></button></li>; })}</ol></section>; })}</div>;
+  return <div className="ak">{bar}{setMemo && <OldBox key={L.key} v={L.old || ''} set={v => setMemo(OLD, v ?? (L.key.endsWith('2026Q3') ? null : ''))} />}{SEC.map(([k, h]) => { const a = show.filter(x => x.sec === k); if (!a.length) return k === 'gap' && !who && L.read ? <section key={k}><h2>{h}</h2><p className="akx">분기보고서와 공시를 봤는데 따로 걸린 곳이 없어요.</p></section> : null; return <section key={k}><h2>{h} <small>{a.length}개</small></h2>{(NOTES[k] || (k === 'floor' && !L.read)) && <p className="akx">{NOTES[k] || '이 회사는 분기보고서 원문을 아직 읽지 못해 재무 숫자, 지난 사업보고서, 공시로만 만들었어요.'}</p>}<ol>{a.map(x => { n++; return <li key={x.id}><button type="button" aria-pressed={on === x.id} onClick={() => setSel(x.id)}><i>{n}</i><span className="aq">{x.q}</span>{x.sec === 'prev' && <span className="ae">{x.none ? '이번 보고서와 숫자에서 찾은 것이 없어요. 답은 직접 준비해 주세요.' : x.kept ? <span className="wr">{x.txt ? `보고서에 “${x.txt.hit}” 문장이 있어요` : '회사 전체 숫자만 있어요'}</span> : <span className="wr">지난번: {x.old}</span>}</span>}{x.ev?.length > 0 && !(x.sec === 'prev' && x.none) && <span className="ae">{x.ev.slice(0, 3).map(([l, v, w]) => <span key={l}>{l} <b>{v}</b>{w && `, 이전 ${w}`}</span>)}</span>}{x.a && <span className="ae">{x.a}</span>}<span className="aw">{x.who || ''}{memo[x.id] && <em>답 적음</em>}</span></button></li>; })}</ol></section>; })}</div>;
 }
 
 export function AskLeft({L, who, setWho, memo}) {
@@ -28,16 +45,17 @@ export function AskLeft({L, who, setWho, memo}) {
 }
 
 export function AskSide({L, sel, D, Q, f, c, ch, memo, setMemo, toNum, go, see}) {
-  const x = L.find(z => z.id === sel) || L[0]; if (!x) return null; const v = memo[x.id] || '';
-  const Src = () => (x.quote ? <div className="tsrc"><h3>원문</h3><Quote q={x.quote} hit={x.hit} /><File f={f} /></div> : !x.src ? null : x.src[0] === 'm' || x.src[0] === 'b' ? <FactSide f={f} sel={{k: x.src[0], i: x.src[1]}} go={see} /> : <GenSumSide c={null} f={f} ch={ch} sel={x.src[0] + x.src[1]} toNum={toNum} go={go} see={see} />);
-  return <><div className="tsrc aks">{x.sec !== 'page' && <p className="akq">{x.q}</p>}
+  const x = L.find(z => z.id === sel) || L[0]; if (!x) return null; const v = memo[x.id] || '', lines = (x.docs && x.src || []).filter(z => z[2]), dart = no => `https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${no}`;
+  const Src = () => (x.docs ? (!lines.length && !x.txt ? null : <div className="tsrc"><h3>원문</h3>{x.txt && <div className="asr"><p>{x.txt.t}</p><a href={dart(x.txt.n)} target="_blank" rel="noopener noreferrer">분기보고서 열기</a>{x.txt.new && <small>지난 사업보고서에는 없던 문장이에요</small>}</div>}{lines.map(([d, , r], i) => <div className="asr" key={i}><p>{r.split('|').map(z => z.trim()).filter(Boolean).join(' , ').replace(/ , /g, ' · ')}</p><a href={dart(x.docs[d][1])} target="_blank" rel="noopener noreferrer">{x.docs[d][0]} 열기</a></div>)}</div>) : x.quote ? <div className="tsrc"><h3>원문</h3><Quote q={x.quote} hit={x.hit} /><File f={f} /></div> : !x.src ? null : x.src[0] === 'm' || x.src[0] === 'b' ? <FactSide f={f} sel={{k: x.src[0], i: x.src[1]}} go={see} /> : <GenSumSide c={null} f={f} ch={ch} sel={x.src[0] + x.src[1]} toNum={toNum} go={go} see={see} />);
+  return <><div className="tsrc aks">{x.sec !== 'page' && <p className="akq">{x.q}</p>}{x.sec === 'prev' && !x.kept && <><h3>지난번 질문</h3><p className="akx0">{x.old}</p></>}
     {x.ev && <><h3>질문이 나온 숫자</h3><table><tbody>{x.ev.map(([l, a, b, k]) => <tr key={l}><th scope="row">{k ? <button type="button" onClick={() => toNum(k)}>{l}</button> : l}</th><td>{b}</td><td><b>{a}</b></td></tr>)}</tbody></table></>}
     {x.sp && <div className="akp"><Spark v={Q.slice(-12).map(q => D[q]?.[x.sp] ?? null)} line={['opm', 'invd', 'ard', 'debt'].includes(x.sp)} /><span>{Q.at(-12).slice(0, 4)}년 {Q.at(-12).slice(5)}분기부터 12개 분기</span></div>}
-    {x.n?.length > 0 && <><h3>이어서 나올 질문</h3><ul className="akn">{x.n.map(z => <li key={z}>{z}</li>)}</ul></>}
+    {x.cand?.length > 0 && <><h3>가능한 까닭<small>회사가 확인해야 해요</small></h3><dl className="akc">{x.cand.map(([h, then, yes, no]) => <div key={h}><dt>{h}</dt><dd>{then}</dd>{yes.map(z => <dd key={z} className="y">맞는 숫자: {z}</dd>)}{no.map(z => <dd key={z} className="y">안 맞는 숫자: {z}</dd>)}</div>)}</dl></>}{x.n?.length > 0 && <><h3>이어서 나올 질문</h3><ul className="akn">{x.n.map(z => <li key={z}>{z}</li>)}</ul></>}
     <h3><label htmlFor="akm">답 메모</label><small>{v ? `${v.length}자` : ''}</small></h3><textarea id="akm" value={v} rows={v ? 6 : 3} onChange={e => setMemo(x.id, e.target.value)} placeholder="답할 숫자와 까닭" /></div>
     {x.sec === 'page' ? <SumSide c={c} sel={`q${x.i}`} toNum={toNum} /> : <Src />}</>;
 }
-export const askSheet = (L, memo) => [['번호', '질문', '나온 숫자', '이어서 나올 질문', '답할 사람', '답 메모'], ...L.map((x, i) => [i + 1, x.q, (x.ev || []).map(([l, a, b]) => `${l} ${a}${b ? ` (전 ${b})` : ''}`).join(' / ') || x.a || '', (x.n || []).join(' / '), x.who || '', memo[x.id] || ''])];
+const KO = Object.fromEntries(SEC);
+export const askSheet = (L, memo) => [['번호', '묶음', '질문', '나온 숫자', '이어서 나올 질문', '답할 사람', '답 메모'], ...L.map((x, i) => [i + 1, KO[x.sec] || '', x.q, (x.ev || []).map(([l, a, b]) => `${l} ${a}${b ? ` (전 ${b})` : ''}`).join(' / ') || x.a || '', (x.n || []).join(' / '), x.who || '', memo[x.id] || ''])];
 
 /* 대본: 가운데는 말할 글, 오른쪽은 그 문단의 숫자와 뒤에 나올 질문 */
 const Area = ({v, on, ...p}) => <textarea value={v} rows={1} ref={e => { if (e && !CSS.supports('field-sizing', 'content')) { e.style.height = 'auto'; e.style.height = `${e.scrollHeight}px`; } }} onChange={e => on(e.target.value)} {...p} />;
@@ -49,7 +67,7 @@ export function ScriptMid({S, sel, setSel, memo, setMemo, bar}) {
       <div>{o && <Area v={v} on={z => setMemo('p:' + x.id, z === o ? null : z)} aria-label={`${x.h} 문장`} />}{x.blank && <Area className="bl" v={memo['b:' + x.id] || ''} on={z => setMemo('b:' + x.id, z)} placeholder={x.blank} aria-label={`${x.h}, 직접 쓸 것`} />}</div></li>; })}</ol></div>;
 }
 export function ScriptSide({S, L, sel, D, f, c, ch, toNum, go, see, ask}) {
-  const x = S.find(z => z.id === sel) || S[1] || S[0]; if (!x) return null; const Qs = L.filter(z => x.ask.includes(z.id) || (z.sec === 'usual' && (x.id === 'next' ? z.who !== '사업 책임자' : x.id === 'biz' && z.who === '사업 책임자'))), q3 = x.n.some(r => r[2] || r[3]);
+  const x = S.find(z => z.id === sel) || S[1] || S[0]; if (!x) return null; const Qs = L.filter(z => x.ask.some(a => z.id === a || (a.startsWith('v:') && z.id.startsWith(a) && /^\d+$/.test(z.id.slice(a.length)))) || (z.sec === 'usual' && (x.id === 'next' ? z.who !== '사업 책임자' : x.id === 'biz' && z.who === '사업 책임자'))), q3 = x.n.some(r => r[2] || r[3]);
   return <><div className="tsrc aks"><h2>{x.h}</h2>{x.n.length > 0 && <><h3>이 문단의 숫자</h3><table>{q3 && <thead><tr><th /><td>1년 전</td><td>앞 분기</td><td>이번</td></tr></thead>}<tbody>{x.n.map(([l, a, b, y, k], i) => <tr key={i}><th scope="row">{k ? <button type="button" onClick={() => toNum(k)}>{l}</button> : l}</th>{q3 && <><td>{y}</td><td>{b}</td></>}<td><b>{a}</b></td></tr>)}</tbody></table></>}
     {(x.ask.length > 0 || Qs.length > 0) && <h3>이 말 뒤에 나올 질문</h3>}{!x.ask.length && !Qs.length ? null : Qs.length ? <ul className="akn aka">{Qs.map(z => <li key={z.id}><button type="button" onClick={() => ask(z.id)}>{z.q}</button></li>)}</ul> : <p className="tno">숫자와 공시에서 따로 걸린 것이 없어요.</p>}</div>
     {x.d && <GenSumSide c={null} f={f} ch={ch} sel={x.d} toNum={toNum} go={go} see={see} />}</>;
