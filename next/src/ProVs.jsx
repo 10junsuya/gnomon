@@ -1,4 +1,5 @@
 // Pro 비교: 아무 회사나 여덟 곳까지, 아무 분기나. 위는 고른 항목의 흐름, 아래는 항목 x 회사. 다른 보기는 업종 안 자리
+import {cutNow, splitNote} from './prosplit';
 import {useState, useMemo, useRef, useLayoutEffect, useEffect} from 'react';
 
 import {LabPick} from './ProLab';
@@ -42,7 +43,8 @@ function rec(P, c, q, n) {
 const ago = q => `${+q.slice(0, 4) - 1}${q.slice(4)}`;
 /* 견줄 1년 전: 회사가 지난해 값을 다시 적었으면 그 값. 한 해 합은 두 기준이 섞여 견주지 않는다 */
 const past = (P, c, q, n) => { const y = rec(P, c, ago(q), n); return n === 4 ? (y || !mixed4(P, c, q) ? ago4(P, c, q, y) || null : null) : noAgo(P, c, q) ? null : mix(y, agoRaw(P, c, q)); };
-const val = (P, c, q, n, m, w) => { const r = w ? past(P, c, w, n) : rec(P, c, q, n); return r ? m[5](r, w ? rec(P, c, ago(q), n) : past(P, c, q, n), n === 4 ? 365 : 91, 4 / n) ?? null : null; };
+const noRate = (P, c, m) => !!P.ins?.[c]?.r && !['rev', 'revg'].includes(m[0]) && (m[4] || []).some(k => k === 'rev' || k === '-rev');
+const val = (P, c, q, n, m, w) => { if (noRate(P, c, m)) return null; /* 보험수익에는 투자로 번 돈이 없어 이익률을 셈하지 않는다 */ const r = w ? past(P, c, w, n) : rec(P, c, q, n); return r ? m[5](r, w ? rec(P, c, ago(q), n) : past(P, c, q, n), n === 4 ? 365 : 91, 4 / n) ?? null : null; };
 /* 한쪽이 적자인 영업이익 YoY 의 말 */
 const flip = (r, y) => (r?.op == null || y?.op == null || r.op > 0 && y.op > 0 ? '' : r.op > 0 ? '흑자 전환' : y.op > 0 ? '적자 전환' : '적자 지속');
 const show = (v, u) => (v == null || !isFinite(v) ? '–' : u === 'pct' ? `${v < 0 ? '−' : ''}${Math.abs(v) >= 1000 ? Math.round(Math.abs(v)).toLocaleString('ko-KR') : Math.abs(v).toFixed(1)}%` : u === 'pct2' ? `${v < 0 ? '−' : ''}${Math.abs(v).toFixed(2)}%` : u === 'x' ? `${v.toFixed(2)}배` : u === 'day' ? `${Math.round(v).toLocaleString('ko-KR')}일` : `${v < 0 ? '−' : ''}${amt(Math.abs(v))}`);
@@ -112,11 +114,12 @@ function Flow({P, t, L: L0, m, sel, setSel, Q: QA}) {
 
 /* 아래: 항목 x 회사. 항목을 누르면 그 항목이 큰 회사부터 서고 위 그래프가 바뀐다 */
 export function VsCmp({P, t, sel, setSel, go}) {
-  const m = metOf(t, sel), Q = P.Q.slice(0, P.Q.indexOf(LQ) + 1), L = listOf(P, t, sel), V = L.map(c => ({c, r: rec(P, c, sel.q, sel.n), y: past(P, c, sel.q, sel.n)})), cell = (o, x) => (o.r ? x[5](o.r, o.y, sel.n === 4 ? 365 : 91, 4 / sel.n) ?? null : null), S = [...V].sort((a, b) => (cell(b, m) ?? -1e15) - (cell(a, m) ?? -1e15)), i = Q.indexOf(sel.q), cc = sel.c && L.includes(sel.c) ? sel.c : t, K = slotOf(t, L);
+  const m = metOf(t, sel), Q = P.Q.slice(0, P.Q.indexOf(LQ) + 1), L = listOf(P, t, sel), V = L.map(c => ({c, r: rec(P, c, sel.q, sel.n), y: past(P, c, sel.q, sel.n)})), cell = (o, x) => (o.r && !noRate(P, o.c, x) ? x[5](o.r, o.y, sel.n === 4 ? 365 : 91, 4 / sel.n) ?? null : null), S = [...V].sort((a, b) => (cell(b, m) ?? -1e15) - (cell(a, m) ?? -1e15)), i = Q.indexOf(sel.q), cc = sel.c && L.includes(sel.c) ? sel.c : t, K = slotOf(t, L);
   return <><Flow P={P} t={t} L={L} m={m} sel={sel} setSel={setSel} Q={Q} />
     <div className="vb"><div className="vq"><button type="button" disabled={i < 1} aria-label="전 분기" onClick={() => setSel(s => ({...s, q: Q[i - 1]}))}><Chev l /></button><b>{ql(sel.q)}{sel.n === 4 && '까지 1년'}</b><button type="button" disabled={i > Q.length - 2} aria-label="다음 분기" onClick={() => setSel(s => ({...s, q: Q[i + 1]}))}><Chev /></button><small>{m[1]}, 큰 회사부터</small></div>
       <table><colgroup><col className="v0" />{S.map(o => <col key={o.c} />)}</colgroup><thead><tr><th aria-label="항목" />{S.map(o => <th key={o.c} scope="col" className={o.c === t ? 'me' : ''}><button type="button" title={P.co[o.c][0]} onClick={() => o.c !== t && go(o.c)}><i className={`ck c${K[o.c]}`} />{P.co[o.c][0]}</button></th>)}</tr></thead>
         {M.map(([g, a]) => { const rows = a.filter(x => !HIDE[t]?.includes(x[0]) && V.some(o => cell(o, x) != null || x[0] === 'opg' && flip(o.r, o.y))); return rows.length > 0 && <tbody key={g}><tr className="g"><th colSpan={S.length + 1} scope="rowgroup">{g}</th></tr>{rows.map(x => <tr key={x[0]} className={x === m ? 'on' : ''}><th scope="row"><button type="button" aria-pressed={x === m} onClick={() => setSel(s => ({...s, k: x[0]}))}>{x[1]}</button></th>{S.map(o => { const v = cell(o, x); return <td key={o.c} className={`${o.c === t ? 'me' : ''}${v < 0 ? ' neg' : ''}`}><button type="button" aria-pressed={x === m && o.c === cc} onClick={() => setSel(s => ({...s, k: x[0], c: o.c}))}>{S.length > 5 && !x[2] && v != null ? short(v, '') : v == null && x[0] === 'opg' && flip(o.r, o.y) || show(v, x[2])}</button></td>; })}</tr>)}</tbody>; })}</table>
+      {V.some(o => P.ins?.[o.c]?.r) && <p className="tno">보험사의 매출 자리는 보험수익이에요. 투자해서 번 돈이 빠져 있어 이익률은 셈하지 않아요.</p>}{V.filter(o => cutNow(P, o.c)).map(o => <p key={'s' + o.c} className="tno">{P.co[o.c][0]}: {splitNote(P, o.c)}</p>)}
       {V.filter(o => thin(o.r)).map(o => <p key={o.c} className="tno">{P.co[o.c][0]}: {eqSay(o.r, 1).replace('셈하지', '부채비율과 ROE를 셈하지')}.</p>)}{V.filter(o => fySay(P, o.c)).map(o => <p key={`f${o.c}`} className="tno">{P.co[o.c][0]}: {fySay(P, o.c)}</p>)}{t === '105560' && <p className="tno">은행은 매출이나 재고가 없어서 이익과 자본만 견줘요. 순이익은 자회사의 다른 주주 몫까지 더한 숫자라 회사가 발표한 것과 조금 달라요.</p>}</div></>;
 }
 const Chev = ({l}) => <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={l ? 'M9 3L5 7l4 4' : 'M5 3l4 4-4 4'} /></svg>;

@@ -6,11 +6,11 @@ import {EVT, EVG, run, show, tab as tabOf} from './proseek';
 import {clean, read as readQ} from './ProSeek';
 import {won} from './ProFact';
 import {ltm} from './prowas';
+import {useStored, set as store, KR} from './store';
 import './proev.css';
 
-const KEY = 'gnomon-today', /* 저장된 값이 깨졌으면 그 칸만 버린다 */
-  read = () => { let o; try { o = JSON.parse(localStorage.getItem(KEY)); } catch { o = null; } o = o && typeof o === 'object' && !Array.isArray(o) ? o : {}; return {w: Array.isArray(o.w) ? [...new Set(o.w.filter(c => typeof c === 'string' && /^\d{4}[\dA-Z]{2}$/.test(c)))] : [], seen: typeof o.seen === 'string' && /^(\d{12,20})?$/.test(o.seen) ? o.seen : '', ...(o.by === 'd' ? {by: 'd'} : {})}; };
-export function useWatch() { const [v, set] = useState(read); return [v, f => set(o => { const n = {...o, ...f(o)}; try { localStorage.setItem(KEY, JSON.stringify(n)); } catch { /* 저장을 못 쓰는 곳 */ } return n; })]; }
+/* 관심 기업(w)은 메인과 같은 목록에서 한국 회사만 본다. 보이지 않는 미국 회사는 건드리지 않는다 */
+export function useWatch() { const a = useStored('watch'), b = useStored('today'), v = useMemo(() => ({...b, w: a.filter(c => KR.test(c))}), [a, b]); return [v, f => { const {w, ...r} = f(v); if (w) store('watch', w, v.w); if (Object.keys(r).length) store('today', o => ({...o, ...r})); }]; }
 export function useToday(on) { const [d, set] = useState(window.PROTODAY || null); useEffect(() => { if (!on || d) return; const s = document.createElement('script'); s.src = './today.js'; s.onload = () => set(window.PROTODAY); s.onerror = () => set({bad: 1}); document.head.append(s); }, [on, d]); return d; }
 export const PER = [['seen', '지난번 본 뒤'], ['d1', '하루'], ['d7', '일주일'], ['d30', '한 달']];
 export const perOf = (st, W) => st.per || (W.seen ? 'seen' : 'd7');

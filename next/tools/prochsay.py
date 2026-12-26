@@ -275,7 +275,11 @@ def told(sec, K, me):
         for m in re.finditer(r'(\d[\d.]*) ?%[^.|]{0,40}?(?:을|를) ?([A-Z][A-Za-z&. ]{2,30}|㈜ ?[가-힣]{2,15}|\(주\) ?[가-힣]{2,15}|[가-힣A-Za-z]{2,15}(?:㈜|\(주\)))(?: ?(?:社|사))?(?:에서|로부터|으로부터) ?(?:수입|매입|구매|구입|조달|공급)', l):
             y = clean(m[2].strip()); w = K.why(y)
             if good(y) == 1 and norm(y) != norm(me) and not GEN3.search(y): O.append([y, w[3:] if w[:3] == 'co:' else '', n_(l[max(0, m.start() - 60):m.end() + 30])[:260]])
-    return O[:3]
+        if O or not re.search(r'매입|구매|구입|조달|공급 ?받', l): continue
+        for m in re.finditer(r'((?:[㈜(]?[가-힣A-Za-z&][가-힣A-Za-z&().㈜ ]{1,24}(?:, ?| 및 ?)){1,}[㈜(]?[가-힣A-Za-z&][가-힣A-Za-z&().㈜ ]{1,24}?) ?(?:등)?(?:의 ?[가-힣]{2,8})?(?:으로부터|로부터|에서|에게서) ?[^.|]{0,60}?(?:매입|구매|구입|조달|공급 ?받)', l):   # '한국철강(철근), 엘에스일렉트릭(변압기) … 등으로부터 매입'
+            s = re.sub(r'^.*(?:당사는|회사는|주로|주요|원재료는|원자재는) ', '', m[1]); W = [re.sub(r'\((?!주\))[^)]*\)', '', q).strip() for q in re.split(r', ?| 및 ?', re.sub(r'\(([^)]*)\)', lambda z: z[0].replace(',', '·'), s))]; W = [clean(q) for q in W]; G = [q for q in W if q and good(q) == 1 and norm(q) != norm(me) and not GEN3.search(q) and K.why(q)[:2] in ('co', 'la', 'de')]
+            if len(G) >= 2 and len(G) >= .6 * len(W): G = [q for q in W if q in G or q and good(q) == 1 and norm(q) != norm(me) and not GEN3.search(q)]; O += [[q, K.why(q)[3:] if K.why(q)[:3] == 'co:' else '', n_(l[max(0, m.start() - 20):m.end() + 60])[:260]] for q in G][:8]
+    return O[:8]
 def affs(text):
     """3분기보고서 특수관계자 표에서 '관계기업', '공동기업'이라고 적힌 이름(norm)"""
     L = text.split('\n'); e = next((i for i, l in enumerate(L[1:], 1) if l.startswith('=== ')), len(L)); O = set(); on = False

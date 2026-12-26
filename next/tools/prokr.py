@@ -113,6 +113,20 @@ for c, q, k, o, n, w in Q4:
     if not e: L.append(e := [Q.index(q), w, [], []]); L.sort(key=lambda x: x[:2])
     e[2 if n is not None else 3].append(C[k]); (bad if n is None else mend.setdefault(c, [])).append([c, co[c][0], q, k, o, guard.WHY[w]] if n is None else (q, k, None if o is None else o * 1e8, n * 1e8, w))
 n9, n_ = prioryear.nine(co, Q, cols, HERE + '/prior-year.json', redo, was); print('1~9월을 보고서 값으로', len(n9), '1년 전 석 달을 보고서 값으로', n_)
+# 받은 자료에 없던 영업이익과 매출(증권사 따위)은 손익계산서에서, 보험사의 매출 자리에는 보험수익을 (finop.py, insrev.py). 까닭 20, 25
+for c, z in [*json.load(open(HERE + '/finop.json')).items(), *((c, {'rev': [*o['r'][1:], None], 'ins': 1}) for c, o in json.load(open(HERE + '/insrev.json')).items() if 'r' in o)]:
+    if c not in co: continue
+    v = co[c]
+    for k in ('op', 'rev'):
+        if k not in z: continue
+        a, a9, b, b9, y = z[k]; w = 25 if z.get('ins') else 20
+        for q, x in (('2026Q3', a), ('2025Q3', b), ('2025Q4', None if y is None else round(y - b9, 1))):
+            r = v[7][Q.index(q) - v[6]] if 0 <= Q.index(q) - v[6] < len(v[7]) else None
+            if r is None or x is None or r[C[k]] is not None: continue
+            r[C[k]] = x; L = mark.setdefault(c, []); e = next((m for m in L if m[0] == Q.index(q) and m[1] == w), None)
+            if not e: L.append(e := [Q.index(q), w, [], []]); L.sort(key=lambda m: m[:2])
+            e[2].append(C[k])
+        n9.setdefault(c, {}).setdefault(k, [a9, b9])
 json.dump(bad, open(HERE + '/prokr-비운칸.json', 'w'), ensure_ascii=False, indent=0)
 # 개별 재무제표로 받은 회사 가운데, 같은 분기의 DART 주요 계정(연결이 있으면 연결)이 5% 넘게 다른 곳. 숫자는 섞지 않고 화면에 알리기만 한다: sep[종목코드] = [[분기 번호, 매출, 영업이익, 자산총계]]
 sep = {}
@@ -124,7 +138,7 @@ for c, v in co.items():
 print('연결 숫자가 따로 있는 개별 회사', len(sep), '최근 분기', sum(x[-1][0] == Q.index('2026Q3') for x in sep.values()))
 json.dump([[c, co[c][0], q, k, None if o is None else round(o / 1e8, 1), None if n is None else round(n / 1e8, 1), guard.WHY[w]] for c, L in mend.items() if c in co for q, k, o, n, w in L], open(HERE + '/prokr-고친칸.json', 'w'), ensure_ascii=False, indent=0)
 print('고친 칸', sum(len(m) for c, m in mend.items() if c in co), '비운 칸', len(bad), '회사', len({b[0] for b in bad}))
-out = {'asof': asof, 'why': guard.WHY, 'mark': mark, 'sep': sep, 'cols': cols, 'names': names, 'Q': Q, 'was': was, 're': redo, 'n9': n9, 'cur': {c: x for c, x in L3['cur'].items() if c in co}, **{k: {c: x for c, x in json.load(open(f)).items() if c in co} for k, f in (('ins', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'insrev.json')), ('kind', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'notekind.json'))) if os.path.exists(f)}, 'bas': {c: q for c, q in BAS.items() if c in co}, 'own': [c for c, z in L3['co'].items() if c in co and z['fs'] != z['was']], 'fy': {c: {'m': z['m'], **({'off': z['off']} if 'off' in z else {})} for c, z in FY.items() if c in co}, 'co': co}
+out = {'asof': asof, 'why': guard.WHY, 'mark': mark, 'sep': sep, 'cols': cols, 'names': names, 'Q': Q, 'was': was, 're': redo, 'n9': n9, 'cur': {c: x for c, x in L3['cur'].items() if c in co}, **{k: {c: x for c, x in json.load(open(f)).items() if c in co} for k, f in (('ins', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'insrev.json')), ('kind', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'notekind.json')), ('spl', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'split.json')), ('big', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'bigitem.json')), ('owe', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'shortdebt.json'))) if os.path.exists(f)}, 'bas': {c: q for c, q in BAS.items() if c in co}, 'own': [c for c, z in L3['co'].items() if c in co and z['fs'] != z['was']], 'fy': {c: {'m': z['m'], **({'off': z['off']} if 'off' in z else {})} for c, z in FY.items() if c in co}, 'co': co}
 s = 'window.PROKR=' + json.dumps(out, ensure_ascii=False, separators=(',', ':'))
 p = os.path.join(os.path.dirname(__file__), '..', 'public', 'prokr.js'); open(p, 'w').write(s)
 print(len(co), '곳', len(s.encode()) // 1000, 'KB', '원문 번호', sum(1 for v in co.values() if v[5]))

@@ -6,7 +6,7 @@ import collections, gzip, json, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 from procust import norm
 import prorev
-import promake
+import promake, prothin
 from promake import when, whens, PLACE
 PL = lambda s: s.replace('+', '플러스')
 key = lambda z: re.sub(r'\W|공장|사업장|사업소|사업부문?|부문', '', re.sub(r'\((?:\*+\d*|주 ?\d*\)?|대수|수량|금액|단위[^)]*|천?톤|천?개|백만개|억개|천?대|EA|㎡|천㎡)\)', '', ''.join(re.sub(r'(?<=\S) ?등$', '', PL(a)) for a in z['t']))).lower()
@@ -336,6 +336,25 @@ def apart(R):
     R[:] = [b for b in R if id(b) not in bad]
     for b in R: b.pop('ar', 0)
     return n
+MASK = re.compile(r'(?:, | \(| > )((?:[A-Z]{1,2} ?사|[A-Z]\d{1,2})(?: ?[외등])?)(?: ?\(주 ?\d+\))?\)?$')
+def masked(out):
+    """매입처를 'A1', 'B사'처럼 가리고 매입처마다 한 줄씩 적은 표: 품목마다 한 줄로 더해요. 가린 이름은 품목 이름이 아니에요"""
+    G = collections.OrderedDict(); O = []
+    for r in out:
+        m = MASK.search(r['i']) if not r['s'] else None; whole = re.fullmatch(r'([A-Z] ?사)(?: ?[외등])?', r['i']) if not r['s'] and not m else None; o = re.search(r' \((?:국내|수입|내수|해외)\)$', r['i'])
+        if not m and not whole and o: m = MASK.search(r['i'][:o.start()]) if not r['s'] else None
+        if not m and not whole: O.append(r); continue
+        i = (r['i'][:m.start()].strip() if m else re.sub(r'\s', '', r['k']) or '원재료') + (o[0] if o and m else ''); k = (r['tb'], r['g'], r['k'], i, r['use'], r.get('u'), 'a' in r)
+        if k not in G: G[k] = {**r, 'i': i, 'mk': 0, '_p': [], '_c': []}; O.append(G[k])
+        e = G[k]; e['_c'].append((m or whole)[1]); e['_p'].append(r); e['mk'] += 1
+    for e in G.values():
+        P = e.pop('_p'); C = e.pop('_c')
+        if len(C) < 3 and all(re.fullmatch(r'[A-Z]\d{1,2}', c) for c in C):   # 'M01' 처럼 재료 이름일 수 있음
+            j = O.index(e); O[j:j + 1] = P; continue
+        for f in ('a', 'a0', 'w'):
+            if f in e: e[f] = round(sum(r.get(f) or 0 for r in P), 4)
+        e['p'] = round(sum(r['p'] for r in P), 2) if all(r['p'] is not None for r in P) else None; e['mk'] = [len(set(C)), C[0]]; e['q'] = ' // '.join(r['q'] for r in P)[:1800]; e['ok'] = min(r['ok'] for r in P)
+    return O
 def buy(B):
     out = []; seen = set()
     for z in B:
@@ -369,7 +388,7 @@ def buy(B):
         if m: r['i'] = f"{a} ({m[1].replace(' ', '')})"
         elif re.fullmatch(r'원 ?재 ?료|부 ?재 ?료|원 ?부 ?재 ?료|상 ?품|제 ?품|반제품|저장품|외주 ?가공비?|원자재|부자재', a): r['k'], r['i'] = a, b
         elif (r['g'], a) in N: r['i'] = b
-    within(out)
+    out = masked(out); within(out)
     for r in out: r.pop('tb')
     D = collections.defaultdict(list); [D[(r['g'], r['i'], r['use'])].append(r) for r in out]
     for v in D.values():   # 이름과 용도가 같고 갈래(원재료, 부재료)만 다르면 갈래를 붙여요
@@ -463,7 +482,12 @@ def unseen(R, M):
     if not M: return ''
     T = re.sub(r'\s', '', ' '.join(r['t'] + ' ' + ' '.join(r.get('q') or []) for r in M)); hit = lambda n: any(w[:2] in T for w in STEM(n)); top = max(R, key=lambda r: r[1])[0]
     return top if STEM(top) and not hit(top) and any(hit(r[0]) for r in R if r[0] != top) else ''
+# 사업계획이나 목표를 '생산능력'으로 적은 회사: 나온 %는 공장 가동률이 아니라 계획을 채운 정도예요
+GOAL = re.compile(r'(?:사업|영업|운영|매출|판매) ?(?:계획|목표)[^.|\n]{0,24}생산 ?능력(?:으로|을)|생산 ?능력(?:은|을|은 연간)?[^.|\n]{0,24}(?:사업 ?계획|매출 ?목표|목표 ?매출|영업 ?목표|초 생산 ?계획|판매 ?계획에 따른|목표 ?D/T)|사업 ?계획을 기재|사업 ?계획 ?대비|가동[률율](?:은|는)? ?(?:연간|생산|매출) ?계획 ?대비|매출 ?계획\)')
+GOALS = {'001230': '운송', '000880': '모멘텀|글로벌부문|보은|온산|여수사업', '010820': '전자자동', '180640': '한진(?!칼)|물류|택배|글로벌|에너지'}   # 한 부문만 그런 곳
+NOTGOAL = {'147830', '090080'}   # 시간으로 잰 가동률이 따로 있거나 실제 가장 많이 만든 양인 곳
 def main(src):
+    CO_ = json.loads(re.sub(r';?\s*$', '', open(os.environ.get('PROKR') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '../public/prokr.js'), encoding='utf-8').read().split('window.PROKR=', 1)[1].split('\n')[0]))['co']
     global NOW
     nf = os.path.join(H, '다른회사.json'); NOTCO = {(a, b) for a, b, *_ in json.load(open(nf, encoding='utf-8'))['p']} if os.path.exists(nf) else set()   # 이름만 같은 다른 회사
     fx = os.path.join(H, '생산-고침.json'); FX = json.load(open(fx, encoding='utf-8')) if os.path.exists(fx) else {}
@@ -488,6 +512,10 @@ def main(src):
             C[c] = {k: e for k, e in C[c].items() if e['r'] or e['d'] or e['b']}
             o['cust'] = [[e['n'], e['c'], known(e['r'])[:3], [[d[0], d[1], d[2], d[3], d[4]] + ([SB[d[4]]] if SB.get(d[4]) else []) for d in sorted(once(e['d']), key=lambda d: d[2], reverse=True)][:60], [[b[0], b[2]] for b in e['b']][:3]] for e in join(C[c].values())]
         if c in V: o['comp'] = comp(V[c]['c'])
+        g = GOAL.search('\n'.join(s for t, s in r['biz'].items() if t.startswith('3.'))) if o.get('make') else None
+        if g:
+            for m in o['make']:
+                if re.search(GOALS.get(c, ''), m['t']) and c not in NOTGOAL and not m.get('h'): m['gl'] = 1; n['계획을 능력으로 적은 줄'] += 1
         if c in L: o['deal'] = deals([d for d in L[c] if d['no'] not in OLD], me)
         if c in Q3 and o.get('make'): k, st = now9(o['make'], Q3[c], me); n['1~9월 가동률 줄'] += k; n['지난해 표를 그대로 실은 곳'] += st; o.update({'n9': Q3[c]['no']} if k else {}); o.update({'n9o': Q3[c]['no']} if st and not k else {})
         for k, key in (('make', 't'), ('buy', 'i')):
@@ -531,6 +559,9 @@ def main(src):
         if HID: LOG[c] = [me, *[list(q) for q in dict.fromkeys(map(tuple, HID))]]; pt['make'] = pt['make'] or [['', None]]   # 뺀 줄이 있으면 화면이 '일부만 읽었어요. 전체는 보고서에서' 라고 말해요
         if c in B:
             pt['buy'], big = partbuy(B[c])
+            Z = prothin.biggest(r['biz']); top = max([b.get('a') or b.get('w') or 0 for b in o['buy']] or [0]); su = sum(b.get('a') or b.get('w') or 0 for b in o['buy']); cg = prothin.cogs(CO_.get(c))
+            if Z[0] > max(1, 1.3 * top) and (top or any(b['p'] for b in o['buy'])): big = 1; pt['buy'] = pt['buy'] or [['', None]]; n['큰 매입 줄을 놓친 곳'] += 1
+            if su and cg and su < .02 * cg and not big: big = 1; n['매입액이 매출원가의 2% 아래'] += 1   # 물류처럼 정말 작은 곳. 딱지는 없이 개요에서만 빼요
             if big: o['nobig'] = 1; n['가장 큰 재료를 말하지 않는 곳'] += 1
         if c in SALE and SALE[c]['y'] == o['y']: o['sale'] = SALE[c]['tab']; n['제품별 매출'] += 1
         so = SOLD.get(c, {})   # 공장이 없는 회사: 생산 대신 무엇을 팔아 버나 (tools/prosale.py)

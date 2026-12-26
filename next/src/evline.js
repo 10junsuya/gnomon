@@ -6,7 +6,9 @@ const ym = d => `${d.slice(0, 4)}년 ${+d.slice(4, 6)}월`, day = d => `${ym(d)}
 /* 원문의 긴 글을 뜻이 끊기지 않게 줄인다 */
 const cut = (s, n = 90) => { const x = String(s || '').replace(/^\s*(?:[-*·]|\d+[.)]|[가-하][.)])\s*/, '').trim(); if (x.length <= n) return x.replace(/[.…]+$/, ''); const m = x.slice(0, n).search(/[.;,]\s[^.;,]*$/); return m > n * .45 ? x.slice(0, m) : x.slice(0, n).replace(/\s\S*$/, '') + '…'; };
 const join = a => a.filter(Boolean).join(', ');
-const PER = i => (i.pct && i.of ? `${i.of}의 ${i.pct.toLocaleString('ko-KR')}%` : '');
+/* '증자 전 주식의 17667.15%'처럼 뜻 없는 비율은 말하지 않는다. 자회사의 증자 비율은 3배가 넘으면 빼고, 나머지는 10배가 넘으면 몇 배로 */
+export const rateOf = ({pct, of, sub}) => (!pct || !of || sub && /증자 전/.test(of) && pct > 300 ? '' : pct >= 1000 ? `${of}의 ${(pct / 100).toLocaleString('ko-KR', {maximumFractionDigits: 1})}배` : `${of}의 ${pct.toLocaleString('ko-KR')}%`);
+const PER = i => rateOf(i);
 
 export function evLine(i) {
   if (!i) return ''; const r = k => (i.raw || []).find(x => x[0] === k)?.[1] || '', any = (...k) => k.map(r).find(Boolean) || '', why = (i.fix || []).map(f => f[3]).filter(Boolean).at(-1), A = i.amt > 0 ? money(i.amt) : i.won ? `${i.won} 원` : '', P = PER(i), kin = KIN.test(r('회사와의 관계')) ? `${r('회사와의 관계').replace(/^해외 ?/, '')} ` : '', W = i.who ? (['ma', 'sell', 'inv'].includes(i.ty) ? '' : kin) + i.who : '', by = i.sub ? `${i.sub === '자회사' ? '자회사' : `자회사 ${i.sub}`}의 일. ` : '', goal = k => (k ? `. ${cut(k)}` : '');

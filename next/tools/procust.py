@@ -57,6 +57,7 @@ def pieces(s):   # 괄호 밖 쉼표로 나눠요
     return out + [b]
 def good(n):
     if n.startswith('대한주정판매'): return 1   # 소주 회사가 주정을 사 오는 곳. '판매'가 붙어 일반 말로 걸렸어요
+    if n.endswith(' 주식회사') and len(n) > 12 and not NOT.search(n[:-5]): n = n[:-5]   # '한국베링거인겔하임동물약품 주식회사'의 '주식회사' 안에 '회사'가 있어 일반 말로 걸렸어요
     if not (2 <= len(n) <= 45) or TOT.search(n) or NOT.search(n): return 0
     if ANON.search(n): return -1
     if re.search(r'^(?:Technology|Co|Ltd|Inc|Corp|Company|Limited|International)\b|원청|^경우|^전량|^통해|[가-힣](?:은|는|에게|에서)$|^각 |장비$|etcher', n, re.I): return 0

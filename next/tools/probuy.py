@@ -4,7 +4,7 @@
 합쳐진 칸 때문에 짧아진 줄은 오른쪽부터 맞추고, 칸의 모양(숫자, %)이 다르면 버려요. ok: 1 = 금액과 비중이 서로 맞음, 0 = 견줄 것이 없음, -1 = 서로 안 맞음"""
 import collections, gzip, json, os, re, statistics, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import prochk, protbl, proscope, prostuff
+import prochk, protbl, proscope, prostuff, protidy
 from procust import LAW, Known, clean, good, norm, pieces
 SUP = re.compile(r'매입 ?처|구입 ?처|구매 ?처|조달 ?처|공급 ?처|공급 ?업체|공급 ?사|공급 ?선|매입 ?거래처|구입 ?업체|^거래 ?처 ?명?$'); SUPNO = re.compile(r'관계|여부|특이|안정|현황|비중|비율|금액')
 ITEM = re.compile(r'품 ?목|원 ?재 ?료|원 ?부 ?재 ?료|품 ?명|자재|재료명|상품명|매입 ?품'); KIND = re.compile(r'매입 ?유형|^유 ?형|^구 ?분'); SEG = re.compile(r'부 ?문|부 ?분|사 ?업|회 ?사|법 ?인|제 ?품'); USE = re.compile(r'용 ?도|생산 ?(?:품 ?목|제 ?품)|적용 ?제 ?품'); PCT = re.compile(r'비 ?중|비 ?율|구성비|점유|\(%\)|^%$'); AMT = re.compile(r'매입 ?액|금 ?액|매입 ?금액|구입 ?액|투입 ?액|사용 ?액'); YR = re.compile(r'20\d\d|제? ?\d+ ?\(?당?\)? ?기|당 ?기|당기')
@@ -129,7 +129,7 @@ def table(R, pre, unit, tp=''):
             if num(w2[a]) is not None and not NUMY(w2[a - 1]) and (p is None or pct(w2[p]) is not None): r, d, row = r2, d - 1, w2
         if tot: V = [num(c) if num(c) is not None else float(both(c)[1].replace(',', '')) if both(c) else None for c in r]; out.append({'nums': [v for v in ([V[a - W]] if a is not None and len(r) >= W - a and V[a - W] else [v for v in V if v and v > 100][:1])], 'tot': num(row[a]) if a is not None and d < W and a >= d else None, 'l': k + x, 'sub': bool(re.search(r'소 ?계|부문', ' '.join(r[:3])))}); continue
         rest.append((x, r)); n0 = len(out)
-        if d and d > min(it[0] + 1, 3):
+        if d and d > (it[0] + 1 if read.src and it[0] > 2 and a is not None and a >= it[0] + 1 and len(r) - (W - left) == 1 and not NUMY(r[0]) and not ORG.match(r[0]) else min(it[0] + 1, 3)):
             nl = len(r) - (W - left); lab = [c for c in r[:max(nl, 0)] if c and c != '-']; v = amt(r); q = pct(r[p - W]) if p is not None and len(r) >= W - p else None
             if v and q and lab and nl <= 3 and not any(NUMY(c) or ORG.match(c) for c in lab) and not NOSUP.match(lab[0]) and not LAND.match(lab[0]) and not ORGN.search(lab[0]) and not re.match(r'기 ?타', lab[0]) and len(lab[0]) <= 60:   # 가운데 칸들이 위와 합쳐진 줄: 금액과 비중이 서로 맞을 때만 살려요
                 out.append({'n': len(out), 'row': prev[:W], 'yr': '', 'i': lab[0], 'k': '', 'g': ', '.join(dict.fromkeys(q for q in ([prev[seg[0]]] if seg else []) + [prev[c] for c in range(left) if re.search(r'회사|법인', h[c]) and not re.search(r'매입|관계', h[c]) and c not in seg and good(clean(prev[c]))] if q)), 'u': '', 'o': '', 'a': v, 'p': q, 's': [], 'm': 0, 'l': k + x, 'h': h[a], 'cand': 1})
@@ -275,8 +275,13 @@ def whole(R, top, pre, unit):
     H = ' '.join(c for r in R[:2] for c in r); near = H + ' ' + ' '.join(top) + ' ' + pre[-60:]
     if re.search(r'면적|장부|상각|생산 ?능력|가동|매출(?!원)|판매|재고|기초|기말|수량|단 ?가|가격|임차|투자|계약|수주', H) or not (re.search(r'매입 ?(?:액|금액)|구입 ?(?:액|금액)|구매 ?(?:액|금액)', H) or re.search(r'매입 ?(?:현황|실적|내역)|원 ?재 ?료.{0,6}현황', near) and re.search(r'금 ?액|비 ?[중율]', H)): return []
     return [[n_(pre[-40:]) or n_(R[1][0]), None]] if sum(any((num(c) or 0) >= 100 for c in r) for r in R) >= 2 else []
-def read(text, me=''):
-    L = prochk.join(text); SC = proscope.Scope(me, L); out = []; i = 0; pre = ''; unit = ''; tp = ''; LOST = []
+def read(text, me='', V=None):
+    L = prochk.join(text); read.src = None
+    if V is not None:
+        raw = L; L, S_ = protidy.rows(L, V)
+        if L == raw: return None, L
+        read.src = [' // '.join(raw[j] for j in s) for s in S_]
+    SC = proscope.Scope(me, L); out = []; i = 0; pre = ''; unit = ''; tp = ''; LOST = []
     BS = {}
     while i < len(L):
         if '|' not in L[i]:
@@ -303,8 +308,9 @@ def read(text, me=''):
             for z in Z:   # 회사 칸: 표에 회사가 둘 이상이거나 이 회사가 아닐 때만 묶음 이름에 붙여요
                 c = z.pop('fm', '')
                 if c and len(c) <= 45 and (len(fm) > 1 or f1(c) != f1(me)) and f1(c) not in f1(z['g']): z['co'] = c; z['g'] = f"{z['g']}, {c}" if z['g'] else c
-            un0 = re.sub(r'(?i)thousand ?(?=USD)|USD ?천 ?(?=달러)|1,000 ?(?=USD|US\$)', '천', re.sub(r'(?i)million ?(?=USD)|USD ?백만 ?(?=달러)', '백만', unit))
-            for z in Z: u = re.search(r'조원|억원|백만 ?원|천 ?원|만원|원|(?:천|백만|만|억)?(?:US\$|USD|미?달러|유로|EUR|엔|JPY)', un0.replace(' ', '')); z['l'] += a; z['tb'] = tb; z['ent'], z['cy'] = ent, cy; z['un'] = u[0] if u else ''; out.append(z)
+            un0 = re.sub(r'(?i)thousand ?(?=USD)|USD ?천 ?(?=달러)|1,000 ?(?=USD|US\$)', '천', re.sub(r'(?i)million ?(?=USD)|USD ?백만 ?(?=달러)', '백만', re.sub(r'(?<!US)\$', 'US$', unit)))
+            won = re.search(r'조원|억원|백만원|천원|만원|(?<![가-힣])원', un0.replace(' ', '')) if re.search(r'USD|\$|달러', un0) and not re.search(r'USD|\$|달러|외화', ' '.join(' '.join(q) for q in R[:2])) else None
+            for z in Z: u = won or re.search(r'조원|억원|백만 ?원|천 ?원|만원|원|(?:천|백만|만|억)?(?:US\$|USD|미?달러|유로|EUR|엔|JPY)', un0.replace(' ', '')); z['l'] += a; z['tb'] = tb; z['ent'], z['cy'] = ent, cy; z['un'] = u[0] if u else ''; out.append(z)
         i = j; pre = ''; 
     if {'별', '연'} <= {BS.get(z['tb']) for z in out}: out = [z for z in out if BS.get(z['tb']) != '별']   # 같은 것을 연결과 별도로 두 번 적은 표: 연결만
     read.lost = LOST; return out, L
@@ -326,7 +332,7 @@ def around(L, i):
         b -= 1
     return [h[:40], [u[:40] for u in up][-3:], [x[:30] for x in c if txt(x) and x not in ('-', '－')][:6]]
 rank = lambda v: (len({z['i'] for z in v if not re.match(r'기 ?타|원 ?재 ?료|부 ?재 ?료|상 ?품', z['i'])}), sum(len(z['s']) for z in v))   # 품목이 더 자세하고 파는 곳이 더 적힌 표
-def again(biz, K, me, code):
+def again(biz, K, me, code, V=None):
     """아무 줄도 못 읽은 회사만 prostuff 로 한 번 더. 결과의 꼴은 read() 와 같게"""
     def names(c, strict=0):
         if re.search(r'습니다|개사|다수|업체$|등록|공급사$|산지', c): return []
@@ -334,29 +340,63 @@ def again(biz, K, me, code):
         return [w for w in out if w and good(w) == 1 and not NOSUP.search(w.replace(' ', '')) and not re.search(r'중매인|^안동$|^[A-Z]\d?\d?$|^[A-Z] ?사$', w) and norm(w) != norm(me) and K.co.get(norm(w)) != code and (not strict or K.why(w)[:2] in ('co', 'la', 'de', 'go'))]
     for t, s in biz.items():
         if not t.startswith('3.'): continue
+        back = {}
+        if V is not None:   # 줄을 고르게 편 글로. 원문 줄은 back 으로 찾아가요
+            raw = prochk.join(prostuff.GAP.sub(r'\1 \2', prostuff.GAP.sub(r'\1 \2', s))); O, S_ = protidy.rows(raw, protidy.words(V, s))
+            if O == raw: continue
+            back = {o: ' // '.join(raw[j] for j in q) for o, q in zip(O, S_)}; s = '\n'.join(O)
         R, L = prostuff.read(s, names)
         if R:
             T = sum(z['a'] or 0 for z in R) if R[0]['ok'] else None
-            return [{'n': 0, 'i': z['i'], 'k': z['k'], 'g': z['g'], 'u': z['u'], 'o': z['o'], 'a': z['a'], 'p': z['p'], 's': z['s'], 'm': 0, 'l': z['l'], 'h': '', 'T': T, 'ok': z['ok'], 'lost': [], 'cuts': [], 'tb': 90000, 'ent': '', 'cy': '', 'un': z['un'], 'q': L[z['l']][:300], 'ar': around(L, z['l']), 'c': [K.co.get(norm(q), '') for q in z['s']]} for z in R]
+            return [{'n': 0, 'i': z['i'], 'k': z['k'], 'g': z['g'], 'u': z['u'], 'o': z['o'], 'a': z['a'], 'p': z['p'], 's': z['s'], 'm': 0, 'l': z['l'], 'h': '', 'T': T, 'ok': z['ok'], 'lost': [], 'cuts': [], 'tb': 90000, 'ent': '', 'cy': '', 'un': z['un'], 'q': back.get(L[z['l']], L[z['l']])[:300], 'ar': around(L, z['l']), 'c': [K.co.get(norm(q), '') for q in z['s']]} for z in R]
     return []
+def more(A, B):
+    """A 가 B 보다 더 읽었나: 가장 큰 금액, 금액 있는 줄 수, 매입처 수. 하나라도 크게 줄면 아니요"""
+    U = {'원': 1, '천원': 1e3, '만원': 1e4, '백만원': 1e6, '억원': 1e8, '조원': 1e12}; f = lambda R: (max([(z['a'] or 0) * U.get(z['un'], 0) for z in R] or [0]), sum(z['a'] is not None and z['un'] in U for z in R), sum(len(z['s']) for z in R)); a, b = f(A), f(B)
+    return a[2] >= b[2] * .7 - .5 and (a[0] >= b[0] * .999 and a[1] >= b[1] and (a[1:] != b[1:] or a[0] > b[0] * 1.001) or a[0] > b[0] * 1.3 and a[1] >= b[1] * .5)
+BADS = re.compile(r'\S\(주\)\S|^\(주\)?$|^자체|공급사$|제조$|매출$|자재대$|사급$|중개상|곡물대|코리아(?=[가-힣]{5,}코리아)|^계약 ?농가|^카자흐|^(?:페인트|도료|강판|철판|부싱|Bushing|수지|부품|가스|유류|볼트|너트|베어링|포장재|박스|잉크)$|^(?:사우디|모로코|남아공|나우루|이스라엘|말레이시아|요르단|이집트|튀니지)')
+def strict(A, B):
+    """prostuff 는 표 하나만 읽으니, 가장 큰 금액이 훌쩍 커지고 앞의 금액을 거의 다 품을 때만"""
+    if not B: return True
+    if any(re.search(r'계\W*$|합계|^매입액$', z['i']) or re.search(r'노무비|인건비|경비|급여|감가상각|기기|설비', z['i'] + z['g'] + z['k']) for z in A) or len({(z['g'], z['i'], z['o'], z['k']) for z in A}) < len(A): return False
+    nm = lambda z: re.sub(r'[\W_]|원재료|기타', '', z['i'].split(' > ')[-1]).lower(); v = [z for z in A if z['a']]; b = [z for z in B if z['a']]; un = {z['un'] for z in A if z['a']}
+    if not b: return bool(v) and len(A) >= len(B) * .6 and '?' not in un
+    if {z['un'] for z in b} != un or not v or max(z['a'] for z in v) <= max(z['a'] for z in b) * 1.2: return False
+    M = [(x, y) for y in b for x in v if abs(x['a'] - y['a']) <= .002 * y['a']]
+    return len({id(y) for _, y in M}) >= .6 * len(b) and sum(nm(x) in nm(y) or nm(y) in nm(x) for x, y in M) >= .8 * len(M)
 def main(src, deals, dst):
     REV = prochk.revenue(os.path.join(os.path.dirname(os.path.abspath(__file__)), os.environ.get('PROKR', '../public/prokr.js')))
-    global KN; KN = K = Known(src, deals); O = {}; ODD = []; DL = json.load(gzip.open(deals)); n = collections.Counter()
+    global KN; KN = K = Known(src, deals); O = {}; ODD = []; DL = json.load(gzip.open(deals)); n = collections.Counter(); two = False
+    VO = protidy.vocab(s for f in sorted(os.listdir(src)) for x in [json.load(gzip.open(os.path.join(src, f), 'rt', encoding='utf-8'))] for y in [max([k for k, r in x['reports'].items() if r.get('biz')] or [''])] if y for t, s in x['reports'][y]['biz'].items() if t.startswith('3.'))
     for f in sorted(os.listdir(src)):
         x = json.load(gzip.open(os.path.join(src, f), 'rt', encoding='utf-8')); ys = [k for k, r in x['reports'].items() if r.get('biz')]
         if not ys: continue
-        y = max(ys); a = []; LS = []
-        for t, s in x['reports'][y]['biz'].items():
-            if t.startswith('3.'):
-                r, L = read(s, x['name']); LS += read.lost
-                for z in r:
-                    old = [int(v) for v in re.findall(r'20\d\d', z['h'] + ' ' + z['g'] + ' ' + z['k'] + ' ' + z.pop('yr', ''))]
-                    if not old and z['cy']: old = [int(z['cy'])]
-                    if old and max(old) < int(y[:4]): n['지난해 줄'] += 1; continue
-                    if re.fullmatch(r'아시아|미주|유럽|중국|북미|미국|내수|수출|한국|인도|일본|베트남|멕시코|브라질|동남아|중동', z['i']): n['지역 이름뿐인 줄'] += 1; continue
-                    if not z['un']: u = re.search(r'(백만|천|억)? ?원(?=\)|,|$)', z['h'] + ' ' + L[z['l']]); z['un'] = u[0].replace(' ', '') if u and (u[1] or '(원)' in z['h']) else '?'   # 표 위에 단위가 없으면 머리 칸에서
-                    z['s'] = [q for q in (re.sub(r' 매입$', '', q) for q in z['s']) if not re.search(r'\S\(주\)\S|^\(주\)?$|^자체|공급사$|제조$|매출$|자재대$|사급$|중개상|곡물대|코리아(?=[가-힣]{5,}코리아)|^계약 ?농가|^카자흐|^(?:페인트|도료|강판|철판|부싱|Bushing|수지|부품|가스|유류|볼트|너트|베어링|포장재|박스|잉크)$|^(?:사우디|모로코|남아공|나우루|이스라엘|말레이시아|요르단|이집트|튀니지)', q) and not NOSUP.search(q.replace(' ', '')) and not ORG.match(q) and norm(q) != norm(x['name']) and K.co.get(norm(q)) != f[:6]]; z['q'] = L[z['l']][:300]; z['ar'] = around(L, z['l']); z['c'] = [K.co.get(norm(q), '') for q in z['s']]; a.append(z)
-        if not a: a = again(x['reports'][y]['biz'], K, x['name'], f[:6]); n['두 번째 읽는 법으로 읽은 회사'] += bool(a)
+        y = max(ys); LS = []; C = []
+        for tidy in (0, 1):   # 그대로 한 번, 줄을 고르게 편 뒤 한 번. 고르게 편 쪽은 금액을 더 많이 읽었을 때만 써요
+            a = []; ls = []
+            for t, s in x['reports'][y]['biz'].items():
+                if t.startswith('3.'):
+                    r, L = read(s, x['name'], protidy.words(VO, s) if tidy else None); src_ = read.src or L
+                    if r is None: r, L = read(s, x['name']); src_ = L
+                    ls += read.lost
+                    for z in r:
+                        old = [int(v) for v in re.findall(r'20\d\d', z['h'] + ' ' + z['g'] + ' ' + z['k'] + ' ' + z.pop('yr', ''))]
+                        if not old and z['cy']: old = [int(z['cy'])]
+                        if old and max(old) < int(y[:4]): n['지난해 줄'] += not tidy; continue
+                        if re.fullmatch(r'아시아|미주|유럽|중국|북미|미국|내수|수출|한국|인도|일본|베트남|멕시코|브라질|동남아|중동', z['i']): n['지역 이름뿐인 줄'] += not tidy; continue
+                        if not z['un']: u = re.search(r'(백만|천|억)? ?원(?=\)|,|$)', z['h'] + ' ' + L[z['l']]); z['un'] = u[0].replace(' ', '') if u and (u[1] or '(원)' in z['h']) else '?'   # 표 위에 단위가 없으면 머리 칸에서
+                        z['s'] = [q for q in (re.sub(r' 매입$', '', q) for q in z['s']) if not BADS.search(q) and not NOSUP.search(re.sub(r'(?<=.........)주식회사$', '', q.replace(' ', ''))) and not ORG.match(q) and norm(q) != norm(x['name']) and K.co.get(norm(q)) != f[:6]]; z['q'] = src_[z['l']][:300]; z['ar'] = around(L, z['l']); z['c'] = [K.co.get(norm(q), '') for q in z['s']]; a.append(z)
+            if not a and not tidy: a = again(x['reports'][y]['biz'], K, x['name'], f[:6]); two = bool(a)
+            if tidy:   # 나라 이름이 줄줄이 있는 표는 같은 것을 산 나라로 다시 나눈 것이에요
+                cn = collections.Counter(z['tb'] for z in a if LAND.match(z['i']) or z['i'] in ('영국', '프랑스', '대만', '이탈리아', '스위스')); al = collections.Counter(z['tb'] for z in a); a = [z for z in a if cn[z['tb']] * 3 < al[z['tb']]]
+                D2 = collections.defaultdict(list); [D2[re.sub(r'\s', '', z['i']), z['a'], z['un']].append(z) for z in a if z['a']]
+                bye = {id(z) for v in D2.values() if len({z['tb'] for z in v}) > 1 for z in sorted(v, key=lambda z: (-len(z['s']), z['tb']))[1:] if z['tb'] != max(v, key=lambda z: len(z['s']))['tb']}; a = [z for z in a if id(z) not in bye]   # 표 둘에 똑같이 적힌 줄은 매입처가 적힌 쪽만
+            C.append((a, ls))
+        P = again(x['reports'][y]['biz'], K, x['name'], f[:6]); Q = again(x['reports'][y]['biz'], K, x['name'], f[:6], VO); w = 0
+        C += [(q, []) for q in (P, Q)]
+        for k in (1, 2, 3):
+            if C[k][0] and more(C[k][0], C[w][0]) and (k == 1 or strict(C[k][0], C[w][0])): w = k
+        a, LS = C[w]; n['고른 읽는 법 %d' % w] += bool(a); n['두 번째 읽는 법으로 읽은 회사'] += two and not w; n['줄을 고르게 펴서 더 읽은 회사'] += w % 2; two = False
         W1 = {'원': 1, '천원': 1e3, '만원': 1e4, '백만원': 1e6, '억원': 1e8, '조원': 1e12}; rev = REV(f[:6], y[:4]) or max([d.get('base') or 0 for d in DL.get(f[:6], [])] or [0]); m = {}
         for z in a:
             if z['a'] and z['un'] in W1: m[z['un']] = m.get(z['un'], 0) + z['a'] * W1[z['un']]

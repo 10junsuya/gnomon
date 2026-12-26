@@ -10,3 +10,22 @@ export const landSay = (P, t) => { const z = P?.kind?.[t]?.inv; return z ? `3분
 export const equitySay = (P, t) => { const z = P?.kind?.[t]?.rev; return z ? `1~9월 매출의 ${z[1]}%(${w(z[0])})는 물건을 판 돈이 아니라 투자한 회사의 이익 가운데 이 회사 몫(지분법이익)이에요.` : ''; };
 /* 표에서 어느 칸까지가 옛 기준인지 */
 export const oldSay = (P, t, qs) => { const c = P?.was?.[t]?.cut; if (!c || !P.was[t].say) return ''; const L = qs.filter(q => /^\d{4}Q\d$/.test(q) && q <= c); return L.length && qs.some(q => q > c) ? `표에서 ${+c.slice(0, 4)}년 ${c[5]}분기까지의 매출과 이익 칸은 옛 기준, 그 뒤는 새 기준이라 바로 이어 보면 안 맞아요.` : ''; };
+/* 이익을 크게 흔든 한 번짜리 일 (P.big, tools/bigitem.py). had 는 이미 적은 줄. 석 달 몫을 알면 석 달로, 모르면 1~9월(9월 결산은 한 해)이라고 밝힌다 */
+const pt = s => { const c = s.at(-1).charCodeAt(0) - 0xac00; return s + (c >= 0 && c % 28 ? '을' : '를'); }, ig = s => { const c = s.at(-1).charCodeAt(0) - 0xac00; return s + (c >= 0 && c % 28 ? '이' : '가'); };
+export function bigSay(P, t, had = []) {
+  const T = had.map(x => x.s).join(' '), m = P?.fy?.[t]?.m, yr = m ? `2025년 ${m % 12 + 1}월부터 2026년 ${m}월까지 한 해` : '한 해';
+  return (P?.big?.[t] || []).filter(o => !T.includes(o.n.slice(0, 6))).slice(0, 2).map(o => {
+    const q = o.q, per = o.y ? yr : '1~9월', side = o.d > 0 ? '이익' : '손실', old = o.c0 > 0 ? ` 1년 전 같은 기간은 ${w(o.c0)}이었어요.` : '';
+    if (o.n === '과징금') return {o, s: `올해 과징금 ${pt(w(o.c)).replace(/원[을를]$/, '원을')} 부과받았어요${o.ex ? '. 1~9월 비용에 들어 있어요' : ''}.`};
+    if (q > 1 && q >= o.c * .5) return {o, s: `3분기 순이익에 ${o.n} ${w(q)}이 ${o.d > 0 ? '들어 있어요' : '비용으로 들어 있어요'}.${o.q0 > 1 ? ` 1년 전은 ${w(o.q0)}이었어요.` : ''}`};
+    return {o, s: `${per} 순이익에 ${o.n} ${w(o.c)}이 ${o.d > 0 ? '들어 있어요' : '비용으로 들어 있어요'}.${q != null ? (Math.abs(q) < Math.max(1, o.c * .05) ? ' 3분기에는 거의 없어요.' : '') : o.y ? '' : ' 석 달 몫은 보고서에서 나눠 읽지 못했어요.'}${old}`};
+  });
+}
+/* 바로 쓸 돈보다 1년 안에 갚을 빚이 두 배 넘게 많은 곳 (P.owe, tools/shortdebt.py) */
+export const oweSay = (P, t) => { const z = P?.owe?.[t]; return z ? `현금과 단기 금융자산은 ${w(z[0])}인데 1년 안에 갚을 차입금과 사채는 ${w(z[1])}이에요.${z[2] > 0 ? ` ${P.fy?.[t] ? '지난 결산 때는' : '작년 말에는'} ${w(z[2])}이었어요.` : ''}` : ''; };
+/* 큰 고객이 없다는 말. 원문이 '10%를 넘는 고객은 다음과 같습니다' 뒤에 1년 전 칸에만 이름이 있는 표(라온시큐어)면 거꾸로 읽히므로 무엇이 비었는지 말한다. '없으며, 1년 전 고객은 다음과 같습니다'는 없다는 데까지만 옮긴다 */
+export function noneSay(q) {
+  const s = String(q || ''); const m = /(?:다음과|아래와) ?같[^|]*?(?:다\.?|\))\s*(?:\(단위[^)]*\)\.?\s*)?\.?\s*([^|.]{1,40}?)\s*\|/.exec(s) || !/없/.test(s) && /비중\s+([^|.]{1,20}?)\s*\|/.exec(s);
+  if (m && !/없/.test(s.split('|')[0])) return {h: `10%를 넘는 고객의 표에서 올해 칸은 비어 있고, 1년 전 칸에만 ${/수$|개수|매출$/.test(m[1].trim()) ? '값이' : `‘${m[1].replace(/\(\*?\d*\)/g, '').trim()}’의 금액이`} 있어요. 올해는 10%를 넘는 고객이 없다는 뜻이에요.`, q: s};
+  const c = /^(.*?없)(?:으며|고|었으며)[, ].*(?:다음과|아래와) ?같/.exec(s); return {h: '매출의 10%를 넘는 고객이 없다고 적었어요.', q: c ? `${c[1]}으며, …` : s};
+}

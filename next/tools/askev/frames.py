@@ -46,10 +46,17 @@ own=lambda c,w: bool(w) and re.sub(r'[^가-힣A-Za-z]','',c.G['n'])[:3].lower() 
 YEAR='20250930' # 이날 뒤에 바뀐 것만 '바뀌었다'고 묻는다
 def amt_move(x):
     """같은 계약의 정정 사슬에서 지난 한 해에 금액이 바뀐 것. → (앞 금액 억 원, 앞 금액이 적힌 공시 줄) 숨겼던 금액을 처음 밝힌 것은 바뀐 것이 아니다"""
-    h=[z for z in x['hist'] if z[2]]
-    for a,b in zip(h,h[1:]):
-        if a[2]!=b[2] and b[0]>YEAR: return a[2]/1e8,a
-    return None
+    h=[z for z in x['hist'] if z[2]]; L=[(a,b) for a,b in zip(h,h[1:]) if a[2]!=b[2] and b[0]>YEAR]
+    if not L: return None
+    # 바로 앞 금액을 쓴다. 마지막 바뀐 폭이 작고 지난 한 해를 모두 더해야 크면 그 해의 첫 금액
+    a,b=L[-1]; f=L[0][0]; step=abs(b[2]/a[2]-1)>=.1
+    return (a[2]/1e8,a,b[0],h[0],None) if step or len(L)==1 else (f[2]/1e8,f,b[0],h[0],a)
+def when_amt(m,now,first):
+    """언제 값인지: 바뀐 때, 처음 금액과 그때, 여러 번에 걸쳐 바뀌었으면 바로 앞 금액"""
+    a,h0,d,f,mid=m; t=''
+    if mid: t+=f" 바로 앞 금액은 {ym(mid[0])}의 {won(mid[2]/1e8)}이었습니다."
+    if first and f[1]!=h0[1] and abs(f[2]/1e8/a-1)>.01: t+=f" {ym(f[0])}에 처음 맺을 때는 {won(f[2]/1e8)}이었습니다."
+    return t
 def past(x,h): return dict(kind='first',s=x['s'],v=(h[2] or 0)/1e8,who=x['who'],e=h[3] or '',src='공시 '+h[1],no=h[1])
 def old(x):
     """처음 공시. 고치기 전 금액과 끝나는 날의 근거"""
@@ -63,11 +70,11 @@ def f_cut(c):
         if x['e']<NOW or not x['v'] or x['sub'] or own(c,x['who']) or re.search('자회사|종속',x['rel']): continue
         m=amt_move(x)
         if not m: continue
-        a,h0=m; A_=[z[2]/1e8 for z in x['hist'] if z[2]]
+        a,h0=m[:2]; A_=[z[2]/1e8 for z in x['hist'] if z[2]]
         e=next((p for p in c.k('prog') if p['e']==x['e'] and p['who'] and x['who'] and (p['who'] in x['who'] or x['who'] in p['who']) and any(abs(p['p']/z-1)<.02 for z in A_)),None) # 진행표는 금액까지 맞는 것만 같은 계약
         if not a or abs(x['v']/a-1)<.1 or abs(x['v']-a)<c.ry*.02: continue
-        dn=x['v']<a; W=f"{wa(cap(x['who']))} 맺은 " if x['who'] else ''; left=max(mon('20261001',x['e'])/12,.25); q=f"{W}{nm(x['s'])}{'' if re.search('계약|공사|사업|건설|용역$',nm(x['s'])[-8:]) else ' 공급계약'} 금액이 {mv(x['v'],a)} {'줄었' if dn else '늘었'}습니다."
-        ev=[['계약 금액',won(x['v']),won(a)]]
+        dn=x['v']<a; W=f"{wa(cap(x['who']))} 맺은 " if x['who'] else ''; left=max(mon('20261001',x['e'])/12,.25); q=f"{W}{nm(x['s'])}{'' if re.search('계약|공사|사업|건설|용역$',nm(x['s'])[-8:]) else ' 공급계약'} 금액이 {ym(h0[0])}의 {mv(x['v'],a)} {'줄었' if dn else '늘었'}습니다."+when_amt(m,x['v'],not x.get('first0'))
+        ev=[['계약 금액',won(x['v']),won(a)]]+([['처음 금액, '+ym(m[3][0]),won(m[3][2]/1e8),'']] if '처음 맺을 때는' in q else [])+([['바로 앞 금액, '+ym(m[4][0]),won(m[4][2]/1e8),'']] if m[4] else [])
         if e and e['v']>0:
             y=(x['v']-e['v'])/left; q+=f" {ym(e['asof'])}까지 {j(won(e['v']),'을','를')} 넘겼으니 {x['e'][:4]}년까지 해마다 {won(y)}쯤을 더 넘겨야 합니다."; ev.append([f"{ym(e['asof'])}까지 넘긴 것",won(e['v']),''])
         o=max([p for p in c.k('prog') if p is not e and p['e']>NOW and p['p']>a*.1 and p['who'] and nn(p['who'])!=nn(x['who'])],key=lambda p:p['p'],default=None)

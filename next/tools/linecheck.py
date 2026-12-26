@@ -5,7 +5,7 @@
       python3 linecheck.py ... --read 100 [씨앗]   사람이 읽을 줄을 원문 둘레와 함께 뽑아요"""
 import collections, gzip, json, os, random, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import prochk, protbl
+import prochk, protbl, protidy
 from prochk import PRICE
 sq = lambda s: re.sub(r'[\s·ㆍ.,\-_/()\[\]*†※"\'〃″]|주\d?\)', '', s or '').lower()
 num = lambda c: (lambda m: float(m[1].replace(',', '')) if m else None)(re.match(r'^\(?\s*(?:약 ?)?([\d,]*\d(?:\.\d+)?)', c.strip()))
@@ -46,22 +46,27 @@ def newest(h, c):
     if '…' in h or not m or not ys: return True
     v = int(m[1] or m[2]); return v >= max(y for y in ys if (y > 1900) == (v > 1900))
 def buy(D, r, y):
-    I = D.find(r['q'])
+    I = D.find(r['q'].split(' // ')[0])
     if not I: return '원문 줄 없음'
     bad = []
     for i in I[:6]:
-        c = D.ctx(i); R = cells(D.L[i]); un = re.sub(r'\s', '', c['unit']); H = ' '.join(x for h in c['head'] for x in h); w = None
+        c = D.ctx(i); R = cells(D.L[i]); more = r['q'].split(' // ')[1:]; glued = [v for y in R for x in protidy.parts(y) for v in [num(x)] if v is not None]
+        if r.get('mk') or glued: extra = [glued, [sum(glued)], [sum(v) for v in zip(*[[num(x) or 0 for x in cells(q) if num(x) is not None or x in ('-', '－')] for q in r['q'].split(' // ')])] if r.get('mk') else []]
+        else: extra = []
+        for q in more: R = R + cells(q) if not r.get('mk') else R
+        un = re.sub(r'\s', '', c['unit']); H = ' '.join(x for h in c['head'] for x in h); w = None
         if r.get('a') is not None:
             hit = [k for k, x in enumerate(R) if num(x) is not None and any(abs(num(x) * f - r['a']) <= max(.011, r['a'] * 1e-3) for u, f in W1.items() if (u in un + H + D.L[i] or un in ('', '원,%')) and (u != '원' or not re.search(r'[천만억조]원', un)))]
-            if not hit: w = '금액과 단위가 안 맞음'
+            if not hit and any(abs(v * f - r['a']) <= max(.011, r['a'] * 1e-3) for E_ in extra for v in E_ for u, f in W1.items() if u in un + H + D.L[i]): pass   # 한 칸에 붙은 금액이나 가린 매입처를 더한 금액
+            elif not hit: w = '금액과 단위가 안 맞음'
             else:
                 hd = D.col(c, i, hit[0] - len(R)); pr = [m.end() for t in c['title'] for m in PRICE.finditer(t)]; last = c['title'][-1:] + c['title'][-2:-1]
                 if '…' not in hd and re.search(r'단 ?가|가격', hd) and '금액' not in hd or not re.search(r'매입|구입|비 ?[중율]', H) and any(PRICE.search(t[-60:]) and not re.search(r'매입 ?(?:현황|실적|내역|액|처)|구[입매]', t[-60:]) for t in last): w = '한 개 값을 산 금액으로'
                 elif not newest(hd, c): w = '지난해 칸'
         if not w:
-            miss = above(D, c, i, [re.sub(r'^[\s(]+|[\s)]+$', '', p) for p in re.split(r' > |, |\s\(', r['i'])] + (re.split(r', ', r['g']) if r['g'] else []))
+            miss = above(D, c, i, [re.sub(r'^[\s(]+|[\s)]+$', '', p) for p in re.split(r' > |, |\s\(', r['i'].replace(' (여러 품목을 더한 금액)', ''))] + (re.split(r', ', r['g']) if r['g'] else []))
             if miss: w = f'이름이 표에 없음 {miss[:2]}'
-            elif r.get('p') is not None and not any(num(x) is not None and abs(num(x) - r['p']) < .006 or re.search(r'(?<![\d.,])' + re.escape(f"{r['p']:g}").replace(r'\.', '[.,]') + r'0*(?!\d)', x) for x in R): w = '비중이 줄에 없음'
+            elif r.get('p') is not None and not extra and not any(num(x) is not None and abs(num(x) - r['p']) < .006 or re.search(r'(?<![\d.,])' + re.escape(f"{r['p']:g}").replace(r'\.', '[.,]') + r'0*(?!\d)', x) for x in R): w = '비중이 줄에 없음'
         if not w: return ''
         bad.append(w)
     return bad[0]

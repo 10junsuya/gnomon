@@ -126,6 +126,25 @@ def audit(L):
             if g is not None and gc is None and g < len(full) and len(full) == len(h) and not NO.match(full[g]): gc = [re.sub(r'\s+', ' ', per), full[a] if a is not None else '', full[g][:140], j + 1, L[j][:300]]
         if op: return op, gc
     return None, None
+def stopped(L, end):
+    """코스피는 까닭 있는 거래정지를 공시 목록에 따로 싣지 않는다('매매거래정지및정지해제(중요내용공시)'는 30분 멈춤뿐). 그래서 3분기보고서에 회사가 적은 말에서 읽는다: [날짜 또는 '', 줄, 글]. 병합·분할·감자만으로 멈춘 것, 풀렸다고 적은 것, 끝난 기간, 남의 주식은 뺀다"""
+    G = re.compile(r'거래[가를는은이의 ]{0,3}(?:계속 )?(?:정지|중지)|정지 ?(?:상태|중)'); DT = re.compile(r'(20\d\d)[년.\-] ?(\d{1,2})[월.\-] ?(\d{1,2})일?'); best = None; off = ''
+    for i, l in enumerate(L):
+        if '정지' not in l and '중지' not in l or '거래' not in l: continue
+        for z in re.split(r'(?<=[다음임함])\.\s*|\s\|\s|※|\s(?=\* )|(?<=\))(?=[가-힣])', l):
+            if not re.search(r'정지|중지', z) or not re.search(r'매매|주권|주식|거래', z) or len(z) > 520: continue
+            D = [f'{a}{int(b):02d}{int(c):02d}' for a, b, c in DT.findall(z)]
+            if re.search(r'(?:정지|중지)[가는은를]? ?(?:가 )?(?:해제|풀|종료)|거래[가를는]? ?(?:재개|가 재개)', z): off = max([off, *[d for d in D if d <= end]]); continue
+            if not re.search(r'거래[가를는은이의 ]{0,3}(?:계속 |가 )?(?:정지|중지)', z): continue
+            if re.search(r'병합|액면|분할|합병', z) and not re.search('실질심사|상장폐지|의견거절|의견 ?거절|개선기간|회생', z): continue
+            if re.search(r'예정|경우|될 수|우려|가능성|때에는|하여야|정지일의|신탁|파생|담보|[~∼] ?20\d\d[년.\- ]+\d{1,2}[월.\- ]+\d{1,2}일? ?\)? ?(?:까지)?된', z) and not re.search(r'(?:지속|상태|중으로|정지 ?중)', z): continue
+            if re.search(r'보유 ?(?:중인|하고 있는|한)[^.]{0,30}주식|의 주식은 발행사', z): continue
+            if re.search(r'(?:지분증권|투자주식|피투자|종목명|관계기업|종속기업)', z) and not re.search('당사|회사의|지배기업', z): continue
+            if re.search(r'부터[^.]{0,70}(?:정지|중지)|(?:정지|중지)(?:된|가|는)? ?(?:지속|상태|중)|자로[^.]{0,60}정지 ?되|정지 ?되(?:었|어 ?있)', z):
+                p = re.search(r'(20\d\d)[년.\-] ?(\d{1,2})[월.\-] ?(\d{1,2})일? ?(?:부터|자로|이후|부)?[^0-9]{0,60}(?:정지|중지)', z); d = f'{p[1]}{int(p[2]):02d}{int(p[3]):02d}' if p else ''
+                if d and not '20210101' <= d <= end: continue
+                if best is None or d > best[0]: best = [d, i + 1, re.sub(r'\s+', ' ', z).strip()[:300]]
+    return best if best and not (off and off >= (best[0] or off)) else off or None
 def main(src, ev):
     E = collections.defaultdict(list); now = ''
     for f in sorted(glob.glob(ev + '/*')):
@@ -147,6 +166,12 @@ def main(src, ev):
             if z and z[1] > o['list'][1]: o['list'] = [z[0], z[1], no, 0, *o['list'][4:6], z[3][:300], z[2]]
             if op and op[0] != '적정': o['audit'] = [*op[:4], d, no, h[0].strip(), op[4], op[5]]
             if gc and doubt(gc[2], L): o['gc'] = [*gc[:3], d, no, h[0].strip(), gc[3], gc[4]]
+        if P[c][1] == '코스피' and not ('halt' in o and not o['halt'][3]):
+            hot = any(k in o and not o[k][3] for k in ('list', 'reorg')) or o.get('audit', [''])[0] == '의견거절'
+            z = os.path.exists(p) and hot and stopped(L, d)
+            if isinstance(z, str): z = None if o.get('halt') else o.__setitem__('halt', ['풀림', z, no, 1, z, no, '보고서에 적힌 거래정지 해제']) 
+            if z and not (o.get('list') and o['list'][3] and o['list'][1] > (z[0] or d)): o['halt'] = ['정지', z[0] or d, no, 0, z[0], no, z[2], z[1]]
+            elif 'halt' not in o and o.get('list') and not o['list'][3] and '우려' not in o['list'][0]: o['blind'] = 1   # 멈췄는지 이 자료로는 모른다
         if o: out[c] = o; n.update(o.keys())
     json.dump({'asof': now, 'co': out}, open(H + '/../src/prostate.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     print(len(out), '곳', dict(n), '까지', now, os.path.getsize(H + '/../src/prostate.json') // 1024, 'KB')

@@ -313,7 +313,7 @@ def score(r):
 WAY = re.compile(r'^\W*(?:\(?[\dA-Z가-하]{1,2}[.)]?\)?\s*)?(?:주요 ?)?판매 ?(?:경로|채널|조직 ?및 ?판매 ?경로)(?! ?별)[^|.]{0,24}$'); HEAD = re.compile(r'^\s*(?:\(?\d{1,2}[.)]|[가-하][.)]|[①-⑳]|\([가-하]\)|[■□◆◇]|\[)\s*\S')
 def way(sec):
     """'판매경로' 소제목 아래의 글이나 표 (다섯 줄까지). 소제목, 조직 인원 줄은 빼요"""
-    L = [n_(l) for l in re.sub(r'(?<=[가-힣.)])(?=\[[^\]|\n]{2,20}\])', '\n', sec).split('\n')]   # '소비자[면세점 부문]협력사'처럼 붙은 글은 부문마다 끊어요
+    L = [n_(l) for q in sec.split('\n') for l in (q if '|' in q else re.sub(r'(?<=[가-힣.)])(?=\[[^\]|\n]{2,20}\])', '\n', q)).split('\n')]   # '소비자[면세점 부문]협력사'처럼 붙은 글은 부문마다 끊어요
     for i, l in enumerate(L):
         if not WAY.match(l) or len(l) > 45: continue
         out = []; org = False
@@ -322,6 +322,9 @@ def way(sec):
             if WAY.match(q) and len(q) <= 45: org = False; continue
             if re.search(r'판매 ?조직|조직 ?도|인원|조직 ?구', q[:40]) : org = True
             if org or not q or re.search(r'\.(?:jpg|png|gif)', q) or '|' not in q and len(q) < 14: continue
+            if '|' in q and (any(len(c.strip()) > 80 and len(re.findall(r'(?<=[가-힣)\]])- ?(?=[가-힣\[])', c)) > 1 or len(re.findall(r'\d%\)(?=[가-힣A-Z㈜(])', c)) > 1 for c in q.split('|'))):   # 여러 줄이 한 칸에 붙은 표는 읽기 어려워요. 그 앞까지만
+                if sum('|' not in o or len(o) > 60 for o in out): break
+                return None
             q = re.sub(r'^(?:\(?[\dA-Z가-하]{1,2}[.)]\)?|[-ㆍ·•○●▶])\s*', '', q); out.append(q if len(q) <= 170 else q[:q.rfind(' ', 0, 168)] + ' …')
             if len(out) >= 5 or sum(map(len, out)) > 450: break
         t = ' '.join(out)
@@ -358,7 +361,7 @@ def main(src, dst):
         r = read(b, y[:4], R0)
         if r and not proof(r): n['다시 재서 버린 표'] += 1; r = None
         if not r or (r['k'] or 1) < .5:   # 못 읽었거나 회사 매출의 절반이 안 되는 표뿐이면, 회사 매출과 꼭 맞는 칸을 한 번 더 찾아요
-            r2 = prosale2.read(b, y[:4], R0); n['두 번째 읽는 법'] += bool(r2); r = r2 or r
+            r2 = prosale2.read(b, y[:4], R0) or (not r and prosale2.broker(b, y[:4]) or None); n['두 번째 읽는 법'] += bool(r2); r = r2 or r
         if r: o['sold'] = {k: r[k] for k in ('y', 'k', 't', 't1', 'r')}; n['표'] += 1; n['회사 매출과 같은 표'] += bool(r['k'] and abs(r['k'] - 1) < .012); n['앞 해도'] += bool(r['t1'])
         w = next((w for t, s in b.items() if t[:2] == '4.' for w in [way(s)] if w), None)
         if w: o['way'] = w; n['판매경로'] += 1

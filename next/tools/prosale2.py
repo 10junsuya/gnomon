@@ -1,7 +1,7 @@
 """제품별 매출을 한 번 더 (AI 없음). prosale.py 가 못 읽은 회사에만 써요. 칸을 짚는 법을 따지지 않고,
 줄을 모두 더해 회사의 한 해 매출과 꼭 맞는 칸(오차 0.6%)을 찾아요. 맞는 칸이 없으면 안 써요. 이름은 머리의 '품목' 칸에서 가져와요"""
 import collections, re
-import prochk
+import prochk, protidy
 from prosale import U, UN, GENK, GEO, TOT, SUBT, LAND, DASH, HEAD_, cells, num, pct, per, n_, s_
 ADJ = re.compile(r'조정|제거|상계|차감|내부 ?거래|연결 ?효과'); ITEM = re.compile(r'품 ?목|제 ?품(?! ?명| ?매출)|제품 ?명|서비스|주요 ?제품|상 ?품|세부|내 ?용|구 ?분|계정|종 ?류|매출 ?유 ?형|유 ?형|부 ?문|사 ?업')
 OFF = re.compile(r'용 ?도|상 ?표|브랜드|특 ?징|설 ?명|비 ?고|거래처|고객|경 ?로|개시|시작|법 ?인|회 ?사')
@@ -12,7 +12,7 @@ def val(c):
     c = re.sub(r'\s*\([$€¥][^)]*\)|\s*\((?:USD|EUR|US\$)[^)]*\)', '', c); q = num(c); return q[0] if q and '%' not in c.split('(')[0] else None
 isv = lambda c: val(c) is not None or pct(c) is not None or not c
 def tables(sec):
-    sec = re.sub(r'((?:제? ?\d+ ?\(?[당전]*\)? ?기|20\d\d ?(?:년도?|연도)?)[^\n|]{0,8})\n(\([^|\n]{2,22}\)(?= *(?:\| *[^(|\s]|\n|$)))', r'\1 \2', sec); L = prochk.join(sec); i = 0; pre = []; unit = None
+    sec = re.sub(r'((?:제? ?\d+ ?\(?[당전]*\)? ?기|20\d\d ?(?:년도?|연도)?)[^\n|]{0,8})\n(\([^|\n]{2,22}\)(?= *(?:\| *[^(|\s]|\n|$)))', r'\1 \2', sec); L = prochk.join(protidy.halves(sec)); i = 0; pre = []; unit = None
     while i < len(L):
         if '|' not in L[i]: m = UN.search(L[i].replace(' ', '')); unit = m[1] if m else unit if len(L[i]) < 60 else None; pre = (pre + [L[i]])[-3:]; i += 1; continue
         j = i
@@ -20,7 +20,7 @@ def tables(sec):
         a = i; u = unit
         while a < j and re.search(r'단 ?위|기준일|기준 ?:', L[a]) and not re.search(r'\d,\d{3}', L[a]): m = UN.search(L[a].replace(' ', '')); u = m[1] if m else u; a += 1
         ti = next((x for x in reversed(pre) if x.strip() and not re.match(r'^\W*(?:단 ?위|기준)', x)), '')[-50:]
-        if j - a > 2 and not NOT.search(ti): yield L[a:j], u, ti
+        if j - a > 2 and not NOT.search(re.sub(r'매출 ?(?:및|과) ?(?:주요 ?)?매출처', '', ti)): yield L[a:j], u, ti
         pre = []; unit = None; i = j
 def one(T0, unit, R0, y, part=0): return one_(T0, unit, R0, y, part, 0) or one_(T0, unit, R0, y, part, 1)
 def one_(T0, unit, R0, y, part, cut):
@@ -58,7 +58,8 @@ def one_(T0, unit, R0, y, part, cut):
         if not any(l): return None
         T_ = any(tot(c) for c in l if c); G = all(geo(c) or DASH.fullmatch(c) or not c for c in l)
         if len(l) < La:
-            if len(l) == 1 and ik < La - 1 and not geo(l[0]) and not T_: full = prev[:ik] + l + [''] * (La - 1 - ik)
+            if len(l) == 1 and ik == La - 2 and re.search(r'매 ?출 ?처|^구 ?분$', lh[-1]) and any(tot(c) for r_ in B[:-1] for c in r_[:1]) and not T_: full = prev[:-1] + l   # 품목마다 '주택용, 업무용 … 소계'
+            elif len(l) == 1 and ik < La - 1 and not geo(l[0]) and not T_: full = prev[:ik] + l + [''] * (La - 1 - ik)
             else:
                 if not R: return None   # 첫 줄부터 이름 칸이 모자라요
                 full = [l[0]] + [''] * (La - len(l)) + l[1:] if len(l) > 1 and GENK.fullmatch(prev[La - len(l)]) and not GENK.fullmatch(l[0]) else prev[:La - len(l)] + l   # 갈래 칸이 윗줄과 합쳐진 새 부문
@@ -105,6 +106,18 @@ def one_(T0, unit, R0, y, part, cut):
         if sum(bool(re.match(r'현대자동차|현대차|기아|GM|한국지엠|삼성전자|LG전자|현대모비스|SK하이닉스', r[1])) for r in rows) > 1: return None
         return {'y': int(y), 'k': round(s * u / R0, 4), 't': round(s * u, 2), 't1': None, 'r': rows}
     return None
+def broker(biz, y):
+    """증권사: 수익원마다 표가 하나씩('위탁영업 | 지난해 | 1Q … 4Q | 합계')인 곳. 표 넷이 넘을 때만"""
+    s = next((s for t, s in biz.items() if t[:2] == '2.' and '영업' in t), ''); L = s.split('\n'); R = []
+    for i, l in enumerate(L[:-1]):
+        if not re.fullmatch(r'1Q \| 2Q \| 3Q \| 4Q \| 합 ?계', l.strip()) or not re.search(r'FY(20\d\d)\s*$', L[i - 1]) or L[i - 1].strip()[-4:] != y or '억원' not in ' '.join(L[max(0, i - 3):i]): continue
+        c = cells(L[i + 1]); v = re.match(r'-?[\d,]+', c[-1]) if len(c) == 7 else None
+        if not v: return None
+        R.append(['', c[0], '', float(v[0].replace(',', '')), 0, None, L[i + 1]])
+    t = sum(r[3] for r in R)
+    if len(R) < 4 or t <= 0: return None
+    for r in R: r[4] = round(r[3] / t * 100, 2)
+    return {'y': int(y), 'k': None, 't': round(t, 2), 't1': None, 'r': R}
 def read(biz, y, R0):
     C = []
     for t, s in biz.items():

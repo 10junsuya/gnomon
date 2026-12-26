@@ -10,8 +10,8 @@ for (const t of show.length ? show : Object.keys(P.co)) {
   if (show.length) { console.log('\n##', t, P.co[t][0], '\n ', I?.s); G.forEach(g => { console.log(' [' + g.h + ']'); g.a.forEach(a => console.log('   ', a.s)); }); continue; }
   const T = (w, c) => { n++; if (!c) bad.push([t, P.co[t][0], w]); };
   if (!D[LQ]) { st.noq = (st.noq || 0) + 1; continue; }
-  T('묶음이 없음', G.length > 1); T('소개 없음', !!I); L.forEach(a => { len++; if (!/^w/.test(a.id)) T('이상한 글자: ' + a.s, !BAD.test(a.s)); if (!/^[we]/.test(a.id)) T('권유, 전망: ' + a.s, !NO.test(a.s)); }); T('되풀이', new Set(L.map(a => a.id)).size === L.length);
-  if (I) T('소개 ' + I.s, !BAD.test(I.s) && I.s.length < 190);
+  T('묶음이 없음', G.length > 1); T('소개 없음', !!I); L.forEach(a => { len++; if (!/^w/.test(a.id)) T('이상한 글자: ' + a.s, !BAD.test(a.s)); if (!/^[we]/.test(a.id)) T('권유, 전망: ' + a.s, !NO.test(a.s.replace('염가매수', ''))); }); T('되풀이', new Set(L.map(a => a.id)).size === L.length);
+  if (I) T('소개 ' + I.s, !BAD.test(I.s) && I.s.length < (I.sp ? 330 : 190));
   for (const g of G) st[g.h] = (st[g.h] || 0) + (g.a.some(a => !a.dim) ? 1 : 0);
   /* 방향: '늘었어요'면 이번이 크고, 문장의 두 금액이 그 칸의 값 */
   for (const a of L.filter(a => a.k && a.id !== 'sea' && !/^ni\d/.test(a.id))) { const w = D[LQ][a.k], b = (['inv', 'ar', 'cash', 'liab', 'capex', 'cfo'].includes(a.k) ? D[y0(LQ)] : 'ago' in D[LQ] ? D[LQ].ago : D[y0(LQ)])[a.k], s = moveSay(a.k, w, b); T(`${a.k} 말과 숫자 ${a.s}`, a.s.startsWith(s) && (!/늘었어요\.$|흑자가 됐어요\.$/.test(s) || w > b) && (!/줄었어요\.$/.test(s) || (/손실/.test(s) ? w > b : w < b))); }
@@ -20,7 +20,7 @@ for (const t of show.length ? show : Object.keys(P.co)) {
   for (const a of L.filter(a => a.no)) { const i = X.i.find(z => z.no === a.no || z.fix?.some(f => f[1] === a.no)); T('공시 번호', !!i); T('자회사의 일을 회사 일처럼 ' + a.s, !i.sub || /자회사/.test(a.s)); if (i.d < '20260701') T('옛 공시를 새것처럼 ' + a.s, /고친 공시예요/.test(a.s)); }
 }
 /* 이름난 틀림: 빌리는 돈을 투자라고 함(제주항공), 고친 계약의 처음 금액(코오롱글로벌), 보험사의 매출 자리, 재고의 대부분이 땅, 매출에 든 지분법이익 */
-if (!show.length) for (const [t, yes, no] of [['089590', /건물을 2067년 4월까지 빌리기로 했어요\. 빌리는 값은 516억 원/, /시설투자 ‘건물’/], ['089590', /빚 1,751억 원을 대신 갚겠다고 약속/, null], ['003070', /2023년 12월에 4,339억 원으로 처음 낸 ‘평택 사무6동[^’]*’의 금액이 7월 뒤 4,829억 원에서 1조 150억 원으로/, null], ['088350', /1~9월 28조 8,852억 원/, null], ['000370', /‘매출’ 대신 보험수익/, null], ['452260', /2,495억 원은 팔 물건이 아니라 건물을 지을 땅/, null], ['210980', /15%\(442억 원\)는/, null], ['115160', /최대주주가 변대규/, null]]) {
+if (!show.length) for (const [t, yes, no] of [['089590', /건물을 2067년 4월까지 빌리기로 했어요\. 빌리는 값은 516억 원/, /시설투자 ‘건물’/], ['089590', /빚 1,751억 원을 대신 갚겠다고 약속/, null], ['003070', /5,183억 원\(2026년 8월 값\)에서 1조 150억 원으로 바뀌었어요\. 2023년 12월에 처음 낸 금액은 4,339억 원이에요/, null], ['088350', /1~9월 28조 8,852억 원/, null], ['000370', /‘매출’ 대신 보험수익/, null], ['452260', /2,495억 원은 팔 물건이 아니라 건물을 지을 땅/, null], ['210980', /15%\(442억 원\)는/, null], ['006280', /1,220억 원\(2025년 12월 값\)에서 1,421억 원으로 바뀌었어요\. 2023년 7월에 처음 낸 금액은 1,194억 원이에요\. 공시에 적은 까닭/, null], ['009580', /올해 과징금 581억 원을 부과받았어요\. 1~9월 비용에/, null], ['008870', /한 해 순이익에 유형자산손상차손 132억 원이 비용으로/, null], ['071320', /1년 안에 갚을 차입금과 사채는 1조 2,137억 원/, null], ['003470', /영업이익이 1년 전 391억 원에서 537억 원/, null], ['111770', /SCOTT SPORTS SA에 빌려준 2,593억 원의 갚을 날을 늦춰/, /17667/], ['115160', /최대주주가 변대규/, null]]) {
   const X = js(`evx/${t}.js`, '"]='), S = delta({P, t, D: table(t), X: X?.i, one: js(`one/${t}.js`, '"]=')}).flatMap(g => g.a).map(a => a.s).join('\n'); n++; if (!yes.test(S) || no?.test(S)) bad.push([t, P.co[t][0], String(yes), S.slice(0, 1500)]);
 }
 if (!show.length) { console.log('시험', n, '떨어짐', bad.length, '줄', len, st); bad.slice(0, 40).forEach(b => console.log(...b)); process.exit(bad.length ? 1 : 0); }

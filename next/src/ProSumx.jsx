@@ -2,6 +2,7 @@
 import {vsPlace, vsYear} from './ProVs';
 import {evAfter, evFixed, won} from './ProEvh';
 import {chNews} from './ProChx';
+import {cutNow, splitNote} from './prosplit.js';
 import {agoOf, prevOf, reOf, eqSay, fySay, noNum, reSay, wasOf} from './prowas';
 
 const LQ = '2026Q3', QE = '20260930', U = {pct: '%', pct2: '%', day: '일', yr: '년'};
@@ -22,14 +23,14 @@ export function SumNums({P, t, D, Q, item, fmt, toNum}) {
   return <section className="sn"><h2>핵심 지표 <small>억 원</small></h2><table><colgroup><col className="n0" /><col className="n1" /><col /><col /><col /><col /><col className="n5" /></colgroup><thead><tr><th scope="col">항목</th><th scope="col">{q12[0].slice(2, 4)}.{q12[0].slice(5)}Q부터 12개 분기</th><th scope="col">26.3Q</th><th scope="col">QoQ</th><th scope="col">YoY</th><th scope="col">LTM</th><th scope="col">업종 내 순서</th></tr></thead>
     <tbody>{rows.map(m => { const v = D[LQ][m.k], a = gap(m, v, prevOf(P, t, D, LQ, prev(Q, LQ, 1))?.[m.k]), b = gap(m, v, agoOf(D, LQ)?.[m.k]), last4 = Q.slice(-4).map(q => D[q]?.[m.k]), y = m.k === 'debt' ? null : m.k[0] !== 'x' && !STOCK.includes(m.k) ? vsYear(P, t, m.k) : !m.u && !STOCK.includes(m.k) && last4.every(z => z != null) ? last4.reduce((s, z) => s + z, 0) : null, r = vsPlace(P, t, m.k);
       if (v == null) return <tr key={m.k} onClick={() => toNum(m.k)}><th scope="row"><button type="button">{m.ft || m.t}</button></th><td className="sp"><Spark v={q12.map(q => D[q]?.[m.k] ?? null)} line /></td><td className="eqn" colSpan="5">{eqSay(D[LQ], 1)}</td></tr>;
-      return <tr key={m.k} onClick={() => toNum(m.k)}><th scope="row"><button type="button">{m.ft || m.t}</button></th><td className="sp"><Spark v={q12.map(q => D[q]?.[m.k] ?? null)} line={!!m.u} /></td><td className={`b${v < 0 ? ' neg' : ''}`}>{f(m, v)}</td><td>{a?.s || '–'}</td><td>{b?.s || '–'}</td><td>{y == null ? (none.includes(m) ? '–' : '') : f(m, y)}</td><td title={r ? `${r.g} ${r.n}곳 가운데 값이 큰 쪽에서 ${r.i}번째` : undefined}>{r && `${r.i}/${r.n}`}</td></tr>; })}</tbody></table>{whyNo && <p className="tno">{none.map(m => m.ft || m.t).join(', ')}의 LTM 칸이 빈 까닭: {whyNo}</p>}{rows.some(m => vsPlace(P, t, m.k)) && <p className="tno">업종 내 순서는 값이 큰 쪽이 1이에요. 3/79면 79곳 가운데 셋째로 커요.{rows.some(m => ['debt', 'invd'].includes(m.k)) && ' 부채비율과 재고일수는 1에 가까울수록 빚과 재고가 많은 쪽이에요.'}</p>}{fySay(P, t) && <p className="tno">{fySay(P, t)}</p>}</section>;
+      return <tr key={m.k} onClick={() => toNum(m.k)}><th scope="row"><button type="button">{m.ft || m.t}</button></th><td className="sp"><Spark v={q12.map(q => D[q]?.[m.k] ?? null)} line={!!m.u} /></td><td className={`b${v < 0 ? ' neg' : ''}`}>{f(m, v)}</td><td>{a?.s || '–'}</td><td>{b?.s || '–'}</td><td>{y == null ? (none.includes(m) ? '–' : '') : f(m, y)}</td><td title={r ? `${r.g} ${r.n}곳 가운데 값이 큰 쪽에서 ${r.i}번째` : undefined}>{r && `${r.i}/${r.n}`}</td></tr>; })}</tbody></table>{splitNote(P, t) && <p className="tno was">{splitNote(P, t)}</p>}{whyNo && <p className="tno">{none.map(m => m.ft || m.t).join(', ')}의 LTM 칸이 빈 까닭: {whyNo}</p>}{rows.some(m => vsPlace(P, t, m.k)) && <p className="tno">업종 내 순서는 값이 큰 쪽이 1이에요. 3/79면 79곳 가운데 셋째로 커요.{rows.some(m => ['debt', 'invd'].includes(m.k)) && ' 부채비율과 재고일수는 1에 가까울수록 빚과 재고가 많은 쪽이에요.'}</p>}{fySay(P, t) && <p className="tno">{fySay(P, t)}</p>}</section>;
 }
 
 /* 이번에 달라진 것 */
 const jo = v => won(v * 1e8).replace(/^$/, '0억');
 export function sumNews({P, t, D, Q, items}) {
   /* 앞 해를 다시 적은 칸은 여러 해를 한 줄로 견줄 수 없어 '가장 많아요' 같은 말을 하지 않는다 */
-  const redo = new Set([...Object.values(reOf(P, t)?.b || {}).flat(), ...(reOf(P, t)?.h || []), ...(P.was?.[t]?.say ? ['rev', 'op', 'ni'] : [])]); if (P.own?.includes(t) || P.bas?.[t] > '2021Q1') items = [];   // 자회사를 빼거나 더하면서 기준이 바뀌어 지난 해들과 한 줄로 견줄 수 없다
+  const redo = new Set([...Object.values(reOf(P, t)?.b || {}).flat(), ...(reOf(P, t)?.h || []), ...(P.was?.[t]?.say ? ['rev', 'op', 'ni'] : [])]); if (P.own?.includes(t) || P.bas?.[t] > '2021Q1' || cutNow(P, t)) items = [];   // 자회사를 빼거나 더하면서 기준이 바뀌어 지난 해들과 한 줄로 견줄 수 없다
   items = items.filter(m => !redo.has(m.k) && !m.of?.some(x => redo.has(x)));
   const out = [], seen = new Set(), val = (m, q) => D[q]?.[m.k] ?? null, say = (m, v) => (m.u ? `${v < 0 ? '−' : ''}${Math.abs(v).toFixed(m.u === 'day' ? 0 : m.u === 'pct2' ? 2 : 1)}${U[m.u]}` : `${v < 0 ? '−' : ''}${jo(Math.abs(v))} 원`), big = m => (m.u === 'pct' || m.u === 'pct2' ? ['높아요', '낮아요'] : m.u === 'day' || m.u === 'yr' ? ['길어요', '짧아요'] : ['많아요', '적어요']);
   items.filter(m => !['revg', 'cogs', 'sga', 'gp', 'ar', 'inv', 'assets', 'liab', 'eq', 'capex', 'ca', 'cl', 'sgam', 'cfom', 'nir', 'cur'].includes(m.k) && !(m.k === 'fcf' && Q.some(q => D[q]?.capex < 0)) && val(m, LQ) != null).forEach(m => {

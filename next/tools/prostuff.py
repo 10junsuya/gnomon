@@ -18,6 +18,8 @@ def pct(c):
     m = re.match(r'^\(?\s*(\d{1,3}(?:\.\d*)?)\s*%\s*\)?$', c.strip()) or re.search(r'\d\s*\(\s*(\d{1,3}(?:\.\d+)?)\s*%\s*\)\s*$', c); return float(m[1]) if m else None
 VAL = lambda c: num(c) is not None or pct(c) is not None or c.strip() in ('-', '－', '–', '')
 def when(h):
+    m = re.match(r"\s*['’‘`](\d\d) ?년", h)
+    if m: return 2000 + int(m[1])
     m = YH.search(h)
     if not m: return None
     return int(m[1]) if m[1] else int(m[2]) + 0 if m[2] else 3000 if m[3] else 1 if m[4] else 2
@@ -69,7 +71,7 @@ def read(text, good=None):
         a = i
         while i < len(L) and '|' in L[i]: i += 1
         T = [[n_(x) for x in l.split('|')] for l in L[a:i]]; b = a
-        while T and any(re.search(r'단 ?위|기준일', x) for x in T[0]) and not any(num(x) and num(x) > 999 for x in T[0]):
+        while T and any(re.search(r'단 ?위|기준일', x) for x in T[0]) and not re.search(r'품 ?목|매입 ?유형', ' '.join(T[0])) and not any(num(x) and num(x) > 999 for x in T[0]):
             m = UNW.search(' '.join(T[0])); unit = m[1].replace(' ', '') if m else unit; T = T[1:]; b += 1
         title = ' '.join(pre)[-220:]; z = table(T, title, last[-80:], unit, b, good) if T else None; pre = []
         if z: best.append(z)
@@ -83,7 +85,7 @@ def table(T, title, last, unit, at, good=None):
     near = last + ' ' + hd
     if not re.search(r'매 ?입|구 ?입|구 ?매|조 ?달|원 ?재 ?료|원 ?부 ?자? ?재', near) or PRICE.search(last) and not re.search(r'매 ?입 ?(?:금 ?)?액|매입 ?현황', near) or PRICE.search(hd) and not re.search(r'매 ?입 ?(?:금 ?)?액|금 ?액', hd) or BADT.search(hd if not re.search(r'매 ?입 ?(?:금 ?)?액', hd) else re.sub(r'매출|판매', '', hd)) or BADT.search(re.sub(r'원 ?재 ?료 ?및 ?생산 ?설비', '', last[-40:])) and not re.search(r'매 ?입', last[-40:]): return None
     m = re.search(r'(백만 ?원|천 ?원|억 ?원)', hd); unit = unit or (m[1].replace(' ', '') if m else '')
-    if unit not in MON or re.search(r'원 ?/ ?|/ ?(?:kg|톤|EA|ton|개|장|m)|USD|\$', hd, re.I): return None
+    if unit not in MON or re.search(r'원 ?/ ?(?!부)|/ ?(?:kg|톤|EA|ton|개|장|m)|USD|\$', hd, re.I): return None
     W = max(len(r) for r in D); full = [r for r in D if len(r) == W and any(num(x) is not None and num(x) for x in r)]
     if not full: return None
     if len(H) == 2 and len(H[0]) < W and len(H[0]) + len(H[1]) - 1 == W and re.match(r'(?:원|부)? ?재 ?료 ?명?$|품 ?목 ?명?$|부 ?문$|유 ?형$', H[1][0]) and any(when(x) for x in H[1]) and not any(when(x) for x in H[0]): H = [H[0][:-1] + [n_(H[0][-1] + H[1][0])] + H[1][1:]]   # 머리 칸 하나가 두 줄
@@ -127,7 +129,7 @@ def table(T, title, last, unit, at, good=None):
     snap = None; R = []; prev = [''] * s; tot = None; subs = []; ptl = [''] * tail
     for j, r in enumerate(D):
         if len(r) > W: return None
-        if re.match(r'^(?:\(?주 ?\d*\)|※|\*)', r[0]): break
+        if re.match(r'^(?:\(?주 ?\d+\)|주\)|※|\*)', r[0]): break
         if SUM.match(r[0]) and len(r) < N + 1 + tail and any(num(x) for x in r[1:]): tot = max(tot or 0, next(num(x) for x in r[1:] if num(x))); continue
         F = [x for x in range(0 if s == 0 else 1, len(r) - N + 1) if all(VAL(y) and y != '' for y in r[x:x + N]) and x <= s and len(r) - x - N <= tail]
         f = next((x for want in (tail, 0) for x in F if len(r) - x - N == want and any(num(y) or pct(y) for y in r[x:x + N])), F[0] if F else None)
@@ -173,7 +175,8 @@ def table(T, title, last, unit, at, good=None):
     for z in R if sum(q['p'] or 0 for q in R) < 102 else []:
         if z['v'] and z['p'] and S and z['v'] / S * 100 < z['p'] / 20: z['v'] = None   # '8.240(14.37%)' 처럼 쉼표를 점으로 적은 줄
     if tot:
-        if abs(S - tot) > .006 * abs(tot): return None
+        by = [z for z in R if z['p'] and z['v']]
+        if abs(S - tot) > .006 * abs(tot) and not (len(by) >= max(2, .7 * len(R)) and S < tot and all(abs(z['v'] / tot * 100 - z['p']) <= .11 for z in by)): return None   # 합계와 달라도 줄마다 비중이 합계와 맞으면 (연결 조정이 낀 표) 써요
         ok = 1
     elif p is not None and all(z['p'] is not None for z in R) and 98 < sum(z['p'] for z in R) < 102: ok = 1
     if len({tuple(z['lab']) for z in R}) < len(R) and sl is None: return None
