@@ -3,9 +3,9 @@
 # 쓰기: bash tools/factall.sh <보고서 폴더(corpus/kr)>      재무(prokr.js)와 계약(deal.json.gz)을 먼저 새로 만들어 두세요
 # 걸리면 지금 화면 자료는 그대로 둬요. 줄 수가 일부러 달라진 날은 fact-넘김.json 에 까닭을 적고 다시 돌려요
 set -euo pipefail
-SRC=$(realpath "$1"); cd "$(dirname "$0")"; NOW=$PWD; PUB=$(realpath ../public); W=$(mktemp -d "$PUB/.fact.XXXX"); trap 'rm -rf "$W"' EXIT
+SRC=$(realpath "$1"); SRC0=$SRC; cd "$(dirname "$0")"; NOW=$PWD; PUB=$(realpath ../public); W=$(mktemp -d "$PUB/.fact.XXXX"); trap 'rm -rf "$W"' EXIT
 [ "$(ls "$SRC" | wc -l)" -gt 2000 ] || { echo "보고서가 2,000곳도 안 돼요: $SRC"; exit 1; }
-export PROKR=$PUB/prokr.js; mkdir "$W/t" "$W/fact"; cp ./*.py ./*.json.gz "$W/t/"; [ -f prorev.json ] && cp prorev.json "$W/t/"; cp 생산-고침.json 다른회사.json 큰고객-손.json 매입-손.json 매출-손.json "$W/t/"; cd "$W/t"
+export PROKR=$PUB/prokr.js; mkdir "$W/t" "$W/fact"; cp ./*.py ./*.json.gz "$W/t/"; [ -f prorev.json ] && cp prorev.json "$W/t/"; cp 생산-고침.json 다른회사.json 큰고객-손.json 매입-손.json 매출-손.json 점유율-손.json "$W/t/"; cd "$W/t"
 python3 -B newannual.py "$SRC" "${FILINGS:-/tmp/filings-kr}" "$W/src"; SRC=$W/src   # 사업보고서를 새로 낸 회사는 새것으로
 python3 -B test_prochk.py
 python3 -B promake.py "$SRC" make.json.gz; python3 -B probuy.py "$SRC" deal.json.gz buy.json.gz
@@ -23,4 +23,5 @@ mkdir -p "${KEEP:-/tmp/fact-앞판}"; tar -czf "${KEEP:-/tmp/fact-앞판}/$(date
 cd "$NOW"; python3 -B onefill.py   # 개요의 빈 매출 비중을 제품 탭의 표로. prointro.py 를 새로 돌린 날도 뒤에 한 번
 python3 -B topcust.py   # 가장 큰 고객의 몫 표(topcust.json). 찾기와 질문이 같이 써요
 python3 -B profind.py --fact
+python3 -B oldco.py "$SRC0"   # 상장이 끝난 회사의 이름표
 echo "바꿔 끼웠어요. 앞 판은 ${KEEP:-/tmp/fact-앞판} 에 셋까지. 공시 목록까지 새로 왔으면 profind.py, prosub.py 도 돌려요"

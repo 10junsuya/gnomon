@@ -1,5 +1,6 @@
 // 말로 찾기의 둘째 읽기. 브라우저 규칙이 못 읽은 말이 남은 문장만 AI 가 옮긴 조건 글자로 읽는다. 옮긴 것은 여기서 다시 검사하고, 우리말로 되읽어 사용자가 고르게 한다.
 // 자료(public/seekai.js 의 window.SEEKAI, 문장 → 답)가 없으면 아무것도 바뀌지 않는다. 시험: node tools/test_seekai.mjs
+import {OLDCO} from './oldco.js';
 import {canon, called, namesOf} from './proseekco.js';
 import {textOf} from './proseekwhy.js';
 import {hasGood, hasRaw, MT, EVT, STN, say, OPS, L4} from './proseek.js';
@@ -45,7 +46,7 @@ export function und(s, {P, W, F: D}) {
   if ((t === 'i' || t === 'ni') && !IN.has(k) && !KIN[k] && W.w.some(w => w[0] === k)) return {t: 'w', k, ...(t === 'ni' ? {no: 1} : {})};
   if (t === 'i' || t === 'ni') { const v = [...new Set(k.split('+').flatMap(x => (IN.has(x) ? [x] : KIN[x] || [x])))]; return v.every(x => IN.has(x) || x === '금융지주') ? {t: 'i', k: v, ...(t === 'ni' ? {no: 1} : {})} : null; }
   if (t === 'w' || t === 'nw') return W.w.some(w => w[0] === k) ? {t: 'w', k, ...(t === 'nw' ? {no: 1} : {})} : null;
-  if (t === 'c') { const c = P.co[k] ? k : Object.keys(P.co).find(z => S(P.co[z][0]) === S(k)) || k; return D?.cu?.[c] ? {t: 'c', k: c, n: P.co[c]?.[0] || c} : null; }
+  if (t === 'c') { const c = P.co[k] ? k : Object.keys(P.co).find(z => S(P.co[z][0]) === S(k)) || k; return D?.cu?.[c] ? {t: 'c', k: c, n: P.co[c]?.[0] || OLDCO[c] || c} : null; }
   if ((t === 'e' || t === 'no') && a.length === 2) a.push('12'); if (t === 'e' || t === 'no') { const v = k.split('+'), y = /^y(202[56])$/.exec(a[2] || ''), n = /^x(\d+)$/.exec(a[3] || ''); return v.every(x => EVT[x]) && (y || num(a[2]) > 0 && num(a[2]) <= 24) ? {t: 'e', k: v, ...(y ? {y: +y[1]} : {m: num(a[2])}), ...(n && +n[1] > 1 ? {n: +n[1]} : {}), ...(t === 'no' ? {no: 1} : {})} : null; }
   if (!MT[k]) return null;
   if (t === 'run') return ['ge', 'le'].includes(a[2]) && !isNaN(num(a[3])) && num(a[4]) > 1 && !F.has(k) ? {t: 'm', k, op: 'r' + a[2], v: num(a[3]), n: num(a[4])} : null;

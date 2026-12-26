@@ -52,7 +52,7 @@ from finetab import fine, pay   # 과징금은 개요, 질문, 대본이 같은 
 DT = debttab.load()
 def owe(c):
     """바로 쓸 돈, 1년 안에 갚을 차입금과 사채, 그 줄의 이름. 셈은 tools/debttab.py 한 곳에서만"""
-    z = DT.get(c) or {}; return [r2(z['c']), r2(z['d']), [r[0] for r in z['D'] if r[1]], *([1] if z.get('m') else [])] if z.get('d') and z['c'] > 0 else None
+    z = DT.get(c) or {}; return [r2(z['c']), r2(z['d']), [r[0] for r in z['D'] if r[1]], *([int(bool(z.get('m'))), *([z['w']] if z.get('w') else [])] if z.get('m') or z.get('w') else [])] if z.get('d') and z['c'] > 0 else None
 def spare(t, H2, lab):
     """재무상태표의 금융자산: 현금 말고 단기, 그리고 비유동. 이름에 관계기업, 파생, 보증금, 리스가 든 줄은 빼고"""
     for a, b in zip(H2, H2[1:]):

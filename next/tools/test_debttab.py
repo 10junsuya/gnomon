@@ -14,6 +14,10 @@ for c, z in T.items():
     if not z['d']: pass
     else: n['빚 있음'] += 1
     if 'd1' not in z: n['주석으로 나눔'] += 1; continue
+    if z.get('w'):   # 이름을 '단기금융부채' 그대로 말하는 곳: 그 줄이 원문 재무상태표에 그대로 있고 다른 빚 줄은 없다
+        n['이름 그대로'] = n.get('이름 그대로', 0) + 1
+        if len(z['D']) != 1 or not re.fullmatch('(?:단기|유동)금융부채', z['w']) or not any(z['D'][0][3] in x for x in L): bad.append((c, v[0], '이름 그대로인데 원문 줄이 없음', z['D']))
+        continue
     # 재무상태표 가운데 유동부채가 맞는 곳
     ok = False; best = None
     for i in range(len(L) - 1, -1, -1):
@@ -48,7 +52,7 @@ for c, z in T.items():
     if not ok: bad.append((c, v[0], '다른 읽기와 다름', z['d'], best and round(best, 2), [x[:2] for x in z['D']][:5]))
 if '-v' in sys.argv: [print(*b) for b in bad]
 # 이름난 틀림 (써보기11)
-for nmx, d in (('조이시티', 985), ('타임X AI', 730.3), ('신세계인터내셔날', 2104.9), ('삼립', 1874.5), ('풍산', 9112.5), ('탑머티리얼', 662.6), ('크린앤사이언스', 284), ('지역난방공사', 12137.3)):
+for nmx, d in (('조이시티', 985), ('타임X AI', 730.3), ('신세계인터내셔날', 2104.9), ('삼립', 1874.5), ('풍산', 9112.5), ('탑머티리얼', 662.6), ('크린앤사이언스', 284), ('지역난방공사', 12137.3), ('코스맥스', 9337), ('디아이동일', None), ('저스템', 179.3)):
     c = next(c for c, v in P['co'].items() if v[0] == nmx)
-    if abs(T[c].get('d', 0) - d) > 1: bad.append((c, nmx, d, T[c].get('d')))
+    if d is None and not T[c].get('w') or d is not None and abs(T[c].get('d', 0) - d) > 1: bad.append((c, nmx, d, T[c].get('d')))
 print('갚을 빚', n, '어긋남', len(bad)); [print(*b) for b in bad[:14]]; sys.exit(bool(bad) or n['읽음'] < 2250)

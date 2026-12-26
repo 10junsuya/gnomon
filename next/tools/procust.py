@@ -64,7 +64,7 @@ def good(n):
     if re.search(r'^(?:Technology|Co|Ltd|Inc|Corp|Company|Limited|International)\b|원청|^경우|^전량|^통해|[가-힣](?:은|는|에게|에서)$|^각 |장비$|etcher', n, re.I): return 0
     if n.count('(') != n.count(')') or n.count(',') > 1 or re.search(r'[가-힣](?:\(주\)|㈜)[가-힣A-Z(㈜]|(?:\bINC|LTD|LLC)[A-Z]{3}|[\'"“”‘’;:]|수요처|구역|[가-힣]{2,}(?:은|는|의|인|과|와) |^[^\w(㈜㈔]|채널$|순\)|\(주\) [가-힣]{5,}$|(?:도이체|LG에너지솔루션).{4,}', n.replace("KOHL'S", '').replace("LOWE'S", '').replace("L'O", '').replace("De'L", '')) or len(re.findall(r'\(주\)|㈜|주식회사', n)) > 1: return 0
     if re.search(r'(?:공사|공단|청)(?=(?:한국|서울|조달|국가)[가-힣]{2,})|^(?:현금|어음|전자결제|직매|일반 ?소비자)', n): return 0
-    if re.search(r'습니다|있으며|하는|되는|위한|대한|통해|으로 |에서|로서|따라|및 ', n) or n.count(' ') > 6: return 0
+    if re.search(r'습니다|있으며|하는|되는|위한|대한|통해|으로 |에서|로서|따라|및 ', re.sub(r'^((?:㈜|\(주\))?)대한(?!민국)(?=[가-힣]{2})', r'\1', n)) or n.count(' ') > 6: return 0
     return 1
 num = lambda s: float(re.sub(r'[^\d.]', '', s)) if re.fullmatch(r'\s*약?\s*\d{1,3}(?:\.\d+)?\s*%?\s*(?:내외|수준)?\s*', s) else None
 BADROW = re.compile(r'원재료|원료|매입처|경쟁|MOU|업무 ?협약|임차|임대|양수|양도|매수|매각|협력|공동 ?(?:판매|연구)|국고|보조금|해지|투자회사|차입|유통 ?계약|판매 ?계약|라이선스|기술 ?이전')

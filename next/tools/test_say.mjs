@@ -1,6 +1,6 @@
 // 대본의 문장이 "그 줄이 그 말을 하나" 시험. 나온 글만 보고 문장마다 재무 자료, 공시, 분기보고서에서 읽은 줄로 다시 맞춘다. 모르는 꼴의 문장, 잘린 이름, 같은 이름 두 번, 130% 넘는 가동률, 견준 기준이 없는 가격은 틀림으로 친다.
 // node tools/test_say.mjs 묶은파일 [회사코드 ...]
-const file = process.argv[2], only = process.argv.slice(3); process.argv = [process.argv[0], process.argv[1], file, '000000']; const {ctxOf, L, P, ld, nwOk} = await import('./test_ir.mjs');
+const file = process.argv[2], only = process.argv.slice(3); process.argv = [process.argv[0], process.argv[1], file, '000000']; const {readFileSync} = await import('fs'), {ctxOf, L, P, ld, nwOk, PB} = await import('./test_ir.mjs');
 import {crossed} from './dirck.mjs'; const SEEN = {n: 0};
 const all = only.length ? only : Object.keys(P.co).filter(c => P.co[c][7]), num = s => +s.replace(/,/g, '');
 const M = '((?:약 [\\d,]+조(?: [\\d,]+(?:천)?억)?|[\\d,]+조(?: [\\d,]+억)?|[\\d,]+억(?: [\\d,]+(?:천)?만)?|[\\d,]+(?:천)?만|0)) 원', PC = '([\\d,.]+)%';
@@ -23,6 +23,8 @@ function said(x, s, id) {
 const saidState = (t, s) => L.ask.statesOf(t).some(x => L.ask.spoken(x).includes(s));
 const OW2 = x => x.J?.opw, nz = s => s.replace(/\([^)]*\)/g, '').trim();
 const R = [
+  ['^(?:1월부터 9월까지를 놓고 보면, )?보고서에 적은 까닭은 (.+)입니다\\.$', (x, n) => { const k = L.KN[x.t], f = s => String(s).replace(/\\s/g, ''); return !!k && k[1] === n && ['whyai', 'jb'].some(d => { try { return f(readFileSync(`${PB}${d}/${x.t}.js`, 'utf8')).includes(f(k[2])); } catch { return false; } }); }],
+  [`^1년 안에 갚을 차입금과 사채는 ${M}이고, 바로 쓸 돈은 ${M}입니다\\.$`, (x, a, b) => !!P.owe?.[x.t] && is(a, P.owe[x.t][1]) && is(b, P.owe[x.t][0])],
   [`^영업이익과 순이익이 모두 (적자로|흑자로) 돌아섰습니다\\.$`, (x, w) => ['op', 'ni'].every(k => (w[0] === '적') === x.q[k] < 0 && x.q[k] < 0 !== x.y[k] < 0)],
   [`^그 안에서 1년 전보다 가장 크게 달라진 것은 (.+), ${M}입니다\\.$`, (x, n, a) => nwOk(x.t, n, a, is)],
   [`^1년 전에는 (.+[이익손실상금]) ${M}이 있었지만, 이번에는 거의 없습니다\\.$`, (x, n, a) => nwOk(x.t, n, a, is, 1)],

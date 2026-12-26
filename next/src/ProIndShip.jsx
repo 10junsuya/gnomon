@@ -4,7 +4,7 @@
 import {AcctHost, AcctLink} from './ProGate';
 import {saveXlsx} from './proxlout';
 import Wrong from './ProWrong';
-import {hilo, moved, span, BIG, MANY} from './proindsay';
+import {hilo, moved, qmoved, span, BIG, MANY} from './proindsay';
 import {Fragment, useState, useEffect, useMemo, useRef} from 'react';
 import {loadRc} from './ProVs';
 import {agoRaw, noAgo, mix} from './prowas';
@@ -175,6 +175,7 @@ function Fin({P, D, s, set}) {
   return <><div className="chd shh"><h2>{P.co[t][0]} {m[1]}<small>{m[2] ? '%' : '억 원'}</small></h2><span className="cq">{ql(S[i])}</span><span className="cs"><b>{f(A[i])}</b></span>{m[0] !== 'revy' && y != null && A[i] != null && <span className="cs">전년 동기 <b>{f(y)}</b></span>}</div>
     <EC h={216} dep={[t, m[0], q]} label={`${P.co[t][0]} ${m[1]}`} hover={setHv} pick={x => S[x] && set({q: S[x], c: t})} opt={(C, tx) => ({grid: {left: 62, right: 24, top: 16, bottom: 28}, xAxis: XA(C, tx, S, {axisPointer: PT(C), axisLabel: {...tx, interval: 0, margin: 10, formatter: qn}}), yAxis: YA(C, tx, ''), series: [{type: bar ? 'bar' : 'line', barMaxWidth: 34, symbol: 'circle', symbolSize: 6, cursor: 'pointer', emphasis: {disabled: true}, lineStyle: {width: 2, color: C.accent}, itemStyle: {color: C.accent}, data: A.map((v, j) => (v == null ? '-' : bar ? {value: +v.toFixed(1), itemStyle: {color: v < 0 ? C.error : S[j] === q ? C.accent : C['glyph-2']}} : +v.toFixed(1)))}]})} />
     <Rd>{hilo(GR[0][1].filter(c => P.co[c]).map(c => [P.co[c][0], fin(P, c, q)[m[0]]]), v => (m[2] ? pct(v) : `${neg(ko(v))}억`), `조선사 ${ql(q)} ${m[1]}`, m[2] ? undefined : BIG)}</Rd>
+    {['opm', 'op', 'rev'].includes(m[0]) && <Rd>{m[0] === 'opm' ? moved(GR[0][1].filter(c => P.co[c]).map(c => [P.co[c][0], fin(P, c, S[S.indexOf(q) - 1] || q).opm, fin(P, c, q).opm]), pc, '조선사 영업이익률', '바로 앞 분기', ['오르고', '내렸어요', '올랐어요']) : qmoved(P, GR[0][1], m[0], q, m[1], v => `${neg(ko(v))}억`, ['늘고', '줄었어요', '늘었어요'])}</Rd>}
     <table className="tt shf"><thead><tr><th>{m[1]}, {m[2] ? '%' : '억 원'}</th>{S.map(x => <th key={x} className={x === q ? 'on' : ''}>{qn(x)}</th>)}</tr></thead><tbody>{GR.map(([g, L]) => <Fragment key={g}><tr className="grp"><th colSpan={S.length + 1}>{g}</th></tr>{L.filter(c => P.co[c]).map(c => <tr key={c} className={c === t ? 'on' : ''}><th scope="row"><button type="button" onClick={() => set({c})}>{P.co[c][0]}</button></th>{S.map(x => { const v = fin(P, c, x)[m[0]]; return <td key={x} className={(c === t && x === q ? 'cell' : '') + (v < 0 ? ' neg' : '')} onClick={() => set({c, q: x})}>{v == null ? '–' : m[2] ? neg(ko(v, 1)) : v >= 1e5 ? `${ko(v / 1e4, 1)}조` : neg(ko(v, 0))}</td>; })}</tr>)}</Fragment>)}</tbody></table>
     <p className="tno shn">회사 전체 연결 숫자예요. HD한국조선해양에는 HD현대중공업과 HD현대삼호가, HJ중공업에는 건설이 들어 있어요. HD현대중공업은 2025년 12월에 HD현대미포를 합쳐 그 뒤 매출 증가율이 커요.</p></>;
 }

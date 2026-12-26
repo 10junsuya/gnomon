@@ -140,7 +140,8 @@ def keep(c, me, R, subs, K):
     return out
 def main(src, deals, cu, dst, ch=None):
     CS = json.load(gzip.open(ch)) if ch else {}
-    K = Known(src, deals); C = json.load(gzip.open(cu))['cust']; O = {}; n = collections.Counter()
+    K = Known(src, deals); C = json.load(gzip.open(cu))['cust']; O = {}; n = collections.Counter(); HP = {}; hp = os.path.join(os.path.dirname(os.path.abspath(__file__)), '점유율-손.json')
+    if os.path.exists(hp): HP = json.load(open(hp, encoding='utf-8')).get('+', {})
     for f in sorted(os.listdir(FI)):
         c = f[:6]; p = os.path.join(src, c + '.json.gz')
         if not f.endswith('.txt.gz') or not os.path.exists(p): continue
@@ -148,6 +149,9 @@ def main(src, deals, cu, dst, ch=None):
         if not m or '보고서 (2026.09)' not in t[:200]: continue
         me = json.load(gzip.open(p, 'rt', encoding='utf-8'))['name']; R = [z for z in read(part2(t), K, me, {norm(e['n']) for e in C.get(c, {}).values()}) if z['k'] in ('share', 'own', 'say', 'me')]
         R = keep(c, me, R, {norm(x) for x in (CS.get(c) or {}).get('subs') or []}, K) if R else R
+        for h in HP.get(c, []):   # 규칙으로 못 읽는 꼴은 원문을 보고 적어 뒀어요. 그 줄이 이번 보고서에 그대로 있을 때만
+            if all(re.sub(r'\s', '', q) in re.sub(r'\s', '', t) for q in ([p for r in h['r'] for p in r[2].split(' // ')] if 'r' in h else [h['q']])):
+                R.append({'k': 'own', 't': h['mk'], 'y': h['y'], 'r': [['me', a, '', v, q] for a, v, q in h['r']], 'who': h['who'], 'src': h['src'], 'ok': 0, 'me': True, 'mk': h['mk']} if 'r' in h else {'k': 'me', 'z': h['q'], 'v': float(h['v']), 'who': h['who'], 'src': h['src'], 'mk': h['mk'], 'vs': h['vs']})
         if R: O[c] = {'no': m[1], 'c': R, 'a': len(t)}
     W = collections.defaultdict(list)   # 자회사 보고서와 똑같은 글: 어미 회사 쪽의 '당사'는 자회사예요
     for c, v in O.items():

@@ -7,6 +7,7 @@ import {niCause, niMoved, whyq, earnOf, EARN, movedIn} from './nicause';
 import {vsNear} from './ProVs';
 import {prevOf, nine} from './prowas';
 import {scriptAid, because} from './projb';
+import {known} from './proknown';
 import {sayAi, whyOf, bigOf} from './proai9';
 import {bigOfCo, tell, formal, custName} from './bigev';
 /* 영어로 끝나는 이름은 읽는 소리로 받침을 가린다: Rock과, Sequencing은 */
@@ -101,7 +102,7 @@ const ST = statesOf(t), aud = ST.find(x => x.k === 'audit' && x.live);
     /* 되돌아온 비용(마이너스로 적힌 항목)이나 비용 표에서 가장 크게 움직인 항목. 빈칸을 줄이는 것은 이익이 움직인 것의 40% 넘게를 말해 줄 때만 */
     const bk = !mine && !it && !cs0 && !bank && !sp && y.op != null && LQ === '2026Q3' ? backItem(J, q, y) : null, oi = !mine && !it && !cs0 && !bk && !bank && !sp && y.op != null && LQ === '2026Q3' ? (z => (z && (z[1] - z[2]) * (z[3] === '영업비용' ? q.rev - q.op - y.rev + y.op : q.sga - y.sga) > 0 ? z : null))(opItem(J, q, y, .25)) : null, big4 = bk ? Math.abs(bk.v) >= Math.abs(d) * .4 : oi && Math.abs(oi[1] - oi[2]) >= Math.abs(d) * .4;
     if (bk) s.push(rep(bk.old ? `1년 전에는 ${iga(bk.n)} ${loud(bk.v)} 되돌아와 이익이 그만큼 컸습니다.` : `이번에는 ${iga(bk.n)} ${loud(bk.v)} 되돌아와 이익이 그만큼 커졌습니다.`)); if (oi) s.push(rep(`${oi[3]} 가운데서는 ${iga(oi[0])} ${loud(oi[2])}에서 ${ro(loud(oi[1]))} ${oi[1] > oi[2] ? '늘었습니다' : '줄었습니다'}.`));
-    const calm = y.op != null && loud(q.op) === loud(y.op) && q.op * y.op > 0 || y.op != null && Math.abs(d) <= Math.abs(y.op) * .1 && Math.abs(dm) < 1, why = !calm && said('op', d); const core = z => z.replace(/^.*?(늘어난|줄어든|좋아진|나빠진) 것은 /, ''); if (why && !out.some(o => o.s.some(z => core(z) === core(why)))) s.push(rep(why));
+    const calm = y.op != null && loud(q.op) === loud(y.op) && q.op * y.op > 0 || y.op != null && Math.abs(d) <= Math.abs(y.op) * .1 && Math.abs(dm) < 1, kn = !calm && !mine && LQ === '2026Q3' ? known(t, 'op', J, d) : null, why = !calm && (said('op', d) || (kn ? `${kn.nine ? '1월부터 9월까지를 놓고 보면, ' : ''}보고서에 적은 까닭은 ${kn.n}입니다.` : null)); const core = z => z.replace(/^.*?(늘어난|줄어든|좋아진|나빠진) 것은 /, ''); if (why && !out.some(o => o.s.some(z => core(z) === core(why)))) s.push(rep(why));
     const L0 = q.op < 0 && y.op > 0 ? '영업손실이 난 까닭을' : q.op > 0 && y.op < 0 ? '흑자로 돌아선 까닭을' : q.op < 0 && y.op < 0 ? `영업손실이 ${d > 0 ? '줄어든' : '늘어난'} 까닭을` : `영업이익이 ${d > 0 ? '늘어난' : '줄어든'} 까닭을`;
     add({id: 'op', who: CFO, h: '영업이익', s, blank: (it || cs0 || big4) && !mine || why || calm || y.op == null ? null : ask1(L0, mine ? OLDQ : '한 번뿐인 비용이나 이익이면 다음 분기를 다르게 봐요.', bank ? '○○에서 난 이익이 ○억 원 늘었습니다' : d > 0 ? '○○ 비용이 ○억 원 줄었고, 이 가운데 한 번뿐인 것은 없습니다' : '○○ 비용 ○억 원이 이번에 한 번 들었습니다'), n: rows(row('영업이익', 'op', W), !bank && row('영업이익률', 'opm', P1), !bank && row('매출총이익률', 'gpm', P1), !bank && row('판관비율', 'sgam', P1)), ask: ['opm', 'cross', 'base', 'lossrun', 'sgaup', 'buy', 'v:sub', 'v:sga', 'v:move']});
   }
@@ -148,7 +149,7 @@ const ST = statesOf(t), aud = ST.find(x => x.k === 'audit' && x.live);
   const cs = [], cx = q.capex > 0 ? loud(q.capex) : null; if (q.cfo != null) cs.push(q.cfo >= 0 ? `영업활동으로 현금 ${loud(q.cfo)}이 들어왔${cx ? `고, 설비투자에 ${cx}을 썼습니다.` : '습니다.'}` : `영업활동에서 현금 ${loud(q.cfo)}이 나갔${cx ? `고, 설비투자에 ${cx}을 썼습니다.` : '습니다.'}`); else if (cx) cs.push(`설비투자에 ${cx}을 썼습니다.`);
   /* 나간 현금의 절반 넘게를 재고와 외상이 앞 분기보다 늘어난 것으로 셈할 수 있으면 그것을 말한다 */
   const p0 = nz(D[PQ]) || {}, di = q.inv > 0 && p0.inv > 0 ? q.inv - p0.inv : 0, da = q.ar > 0 && p0.ar > 0 ? q.ar - p0.ar : 0, tie = q.cfo < 0 && Math.max(di, 0) + Math.max(da, 0) >= -q.cfo * .5 && di + da >= -q.cfo * .4; if (tie) cs.push(Math.min(di, da) > Math.max(di, da) * .05 ? `앞 분기보다 재고가 ${loud(di)}, 매출채권이 ${loud(da)} 늘어 현금이 묶였습니다.` : `앞 분기보다 ${di > da ? `재고가 ${loud(di)}` : `매출채권이 ${loud(da)}`} 늘어 현금이 묶였습니다.`);
-  const dbt = q.debt > 0 && q.debt < 3000 && q.rev > 0 ? P1(q.debt) : null; if (q.cash > 0) cs.push(dbt ? `분기 말에 가진 현금은 ${loud(q.cash)}, 부채비율은 ${dbt}입니다.` : `분기 말에 가진 현금은 ${loud(q.cash)}입니다.`); else if (dbt) cs.push(`부채비율은 ${dbt}입니다.`);
+  const dbt = q.debt > 0 && q.debt < 3000 && q.rev > 0 ? P1(q.debt) : null; if (q.cash > 0) cs.push(dbt ? `분기 말에 가진 현금은 ${loud(q.cash)}, 부채비율은 ${dbt}입니다.` : `분기 말에 가진 현금은 ${loud(q.cash)}입니다.`); else if (dbt) cs.push(`부채비율은 ${dbt}입니다.`); { const o = !mine && !bank && LQ === '2026Q3' ? P.owe?.[t] : null; if (o && o[1] >= 10) cs.push(`1년 안에 갚을 차입금과 사채는 ${loud(o[1])}이고, 바로 쓸 돈은 ${loud(o[0])}입니다.`); }   /* 갚을 빚이 바로 쓸 돈의 두 배가 넘는 곳(개요가 경고하는 곳)만 */
   const drain = q.cfo < 0 && !tie && (-q.cfo > (q.cash || 0) * .1 || q.op > 0); if (cs.length && !bank) add({id: 'cash', who: CFO, h: '현금과 투자', s: [cs.length === 1 && /^부채비율/.test(cs[0]) ? '다음은 빚입니다.' : '다음은 현금입니다.', ...cs], blank: drain ? ask1('현금이 나간 까닭과 언제 다시 들어오는지를', '이익이 나도 현금이 마르면 돈을 새로 빌려야 하는지를 물어요.', '세금 ○억 원과 재료값 ○억 원을 이번 분기에 치렀고, ○월에 대금이 들어옵니다') : null, n: rows(row('영업현금흐름', 'cfo', W), row('설비투자', 'capex', W), row('재고자산', 'inv', W), row('매출채권', 'ar', W), row('가진 현금', 'cash', W), row('부채비율', 'debt', P1)), ask: ['cash', 'capex', 'capcut', 'pile', 'debt', 'liqr', 'run', 'inv', 'j:liq']});
 
   /* 새로 받은 일. 매출로 잡히는 때는 공시한 계약 기간으로 말한다 */

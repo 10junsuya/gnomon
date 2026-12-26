@@ -1,4 +1,5 @@
 // 로그인, 관심 기업 옮기기, 계정, 구독 관리와 해지. 데스크의 오른쪽 칸에서 한다. 시안: 방향 가
+import {OLDCO} from './oldco.js';
 import {useEffect, useRef, useState} from 'react';
 import {useAcct, go, signIn, signOut, move, cancel, resume, quit, waiting, list} from './acct.js';
 import {Plan, Pay, Blank, won, day, dates} from './ProPlan';
@@ -16,7 +17,7 @@ export function useDo() {
 export const Say = ({s, k}) => <p className="ac-say" role="status">{s.say && !s.wait && (!k || k.includes(s.k)) ? s.say : ''}</p>;
 export const Tab = ({t, x = 1}) => <div className="ac-tab"><b>{t}</b>{x ? <button type="button" className="ac-ln" onClick={() => go('')}>닫기</button> : null}</div>;
 export const Row = ({h, r}) => <div className="tco ac-tco"><h1 tabIndex={-1}>{h}</h1><span className="r">{r}<button type="button" className="ac-ln" onClick={() => go('')}>닫기</button></span></div>;
-const nameOf = c => window.PROKR?.co?.[c]?.[0] || c;
+const nameOf = c => window.PROKR?.co?.[c]?.[0] || OLDCO[c] || c;
 
 /* 공식 단추로 바꿀 자리. 구글: 흰 바탕 #FFFFFF, 테두리 #747775, 받은 G 로고 그대로. 카카오: 바탕 #FEE500, 말풍선 기호, 모서리 12px, "카카오 로그인". 로고는 두 회사가 주는 파일만 쓰고 그리지 않는다 */
 const VIA = [['google', '구글로 계속하기', '구글 창에서 기다리고 있어요'], ['kakao', '카카오로 계속하기', '카카오 창에서 기다리고 있어요']];

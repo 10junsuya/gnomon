@@ -20,6 +20,9 @@ RULE = [(g, re.compile(r), s, e) for g, r, s, e in [
     ('list', r'상장적격성실질심사대상결정(?!기한)|실질심사대상결정\)', '실질심사 대상으로 결정', 0), ('list', r'실질심사.*(?:기한안내|사유발생|사유추가|관련안내)|상장폐지사유발생|상장폐지기준해당|형식적상장폐지ㆍ', '심사 사유가 생김', 0),
     ('mgmt', r'관리종목지정사유해소|관리종목해제', '해제', 1), ('mgmt', r'^내부결산시점관리종목지정|관리종목지정사유발생', '지정 사유가 생김', 0), ('warn', r'관리종목지정우려|관리종목지정사유추가우려', '우려 안내', 0)]]
 STOP = re.compile(r'상장폐지|실질심사|회생|파산|투자자보호|개선기간|감사의견|횡령')   # 영업정지와 관리종목 사유로 멈춘 것은 알린 뒤 저절로 풀리고 공시가 없다
+# 회사가 스스로 낸 '상장폐지결정 효력정지 가처분' 공시. 신청했다는 것은 거래소가 이미 상장폐지를 결정했다는 뜻이다 (뉴인텍, 형지I&C)
+COURT = re.compile(r'상장폐지(?:결정)?.{0,3}효력정지.{0,3}가처분')
+def court(b): return None if not COURT.search(b) or '주주총회' in b else '상장폐지 결정의 효력이 멈춤' if '인용' in b else '상장폐지 결정에 낸 가처분이 끝남' if re.search('기각|각하|취하', b) else '상장폐지 결정에 가처분 신청'
 MARKET = re.compile(r'기타시장안내|주권매매거래정지|내부결산시점|반기검토|투자유의안내|상장적격성')   # 거래소가 적은 것만. '상장폐지결정'은 해외 증권시장이나 이전 상장이고(삼성전자, 엘앤에프), 이의신청은 가처분에도 쓴다(가비아)
 def read(E, now):
     """E [(날짜, 번호, 제목)] → {갈래: [단계, 날짜, 번호, 끝났나, 처음 날짜, 처음 번호, 제목]}"""
@@ -38,6 +41,11 @@ def read(E, now):
             elif (m[2] and STOP.search(m[2]) and '우선주' not in m[2]) or not m[2] and (bare or halt):
                 if bare and not halt: S['halt'] = ['정지', *bare, 0, *bare, t]; halt = 1; bare = None
                 f = S['halt'] if halt else None; S['halt'] = ['정지', d, no, 0, f[4] if f else d, f[5] if f else no, t]; halt = 1
+        w = court(b)
+        if w and not MARKET.match(b):
+            o = S.get('list'); live = o and not o[3]
+            if not (w.endswith('신청') and live and o[0] in ('상장폐지가 정해졌지만 정리매매는 멈춤', '상장폐지 결정의 효력이 멈춤', w)) and not (live and o[0] == '상장폐지, 정리매매' and not w.endswith('멈춤')): S['list'] = [w, d, no, 0, o[4] if live else d, o[5] if live else no, t]
+            continue
         for g, r, s, e in RULE:
             if not r.search(b) or g in ('list', 'mgmt', 'warn') and (not MARKET.match(b) or '우선주' in b): continue
             if s is None: break

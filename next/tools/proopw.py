@@ -113,7 +113,10 @@ def nib(t, con, B, FT=None):
         own = [x for x in own if not fxtab.isfx(x[0])]; z = ((FT or {}).get('g') or {}).get(nm)   # 환율은 표 하나(fxtab.py)에서. 속을 못 읽은 묶음이면 말하지 않는다
         if z: own.append([f'{nm} 안의 환율 이익과 손실', z[0], z[1], 0, *[q[3] for q in sorted(z[2], key=lambda q: -abs(q[1] - q[2]))[:4]]])
         items += own
-    return {'g': G, 'i': items, 'all': int(seen[0] == seen[1] and seen[0] > 0)}
+    two = (FT or {}).get('g') or {}; both = {}
+    if len(two) == 2 and max(abs(v) for z in two.values() for v in z[:2]) >= 1:   # 기타손익과 금융손익 양쪽에 다 있으면 한쪽만 보이지 않게 따로 한 문장으로 (대동, 대상, GS건설, 오로라)
+        items = [x for x in items if '안의 환율 이익과 손실' not in x[0]]; both = {'fx': {k: z[:2] for k, z in two.items()}}
+    return {**both, 'g': G, 'i': items, 'all': int(seen[0] == seen[1] and seen[0] > 0)}
 SGN = re.compile(r'(?:지급 ?수수료|(?<!수입)(?<!수입 )수수료|보험료|개발비|급여|상각비|임차료|세금과 ?공과금?|여비 ?교통비|접대비|복리 ?후생비|선전비|소모품비|운반비|전력비|통신비|수선비|교육 ?훈련비)$')
 OPC = re.compile(r'^(?:급여|퇴직급여|감가상각비|(?:무형|사용권)자산상각비|복리후생비|소모품비|외주가공비|(?:지급)?임차료|세금과공과금?|경상(?:연구)?개발비|판매(?:수수료|장려금|촉진비)|광고선전비|여비교통비|매출(?:원가|총손익|총이익|액)|영업이익|일반관리비|법인세비용|미지급.*|선급.*|이연대출.*|배당금지급|.* ?조정)$')
 def wrong(hit, s_, L=()):
@@ -162,6 +165,17 @@ def signok(x):
     if not (re.search('(손실|차손|비용)$', n) and x[1] > .5 or re.search('(이익|차익|수익)$', n) and x[1] < -.5): return True
     v = [(-1 if z.strip()[0] in '(-' else 1) * float(re.sub(r'[^\d.]', '', z)) for z in x[4].split(' | ')[1:] if re.fullmatch(r'\(?-?[\d,]+(?:\.\d+)?\)?', z.strip())]
     return len(v) > 1 and v[0] * v[1] <= 0
+def mend(J):
+    """장부의 줄 바로잡기. ① 비용인데 이익 쪽으로 적힌 것(되돌아온 비용)에 빼기 표시 (체리부로 기타비용 −0.8억 → −12억) ② 비용 줄을 사업 부문으로 읽은 것은 버린다 (한화투자증권 판매비와관리비)"""
+    W = J.get('where') or []; bad = lambda w: w.get('k') == '부문' and any(re.search('판매비|관리비|영업비용|순영업수익|매출원가', str(x[0])) for x in w.get('it') or [])
+    if any(bad(w) for w in W): J['where'] = [w for w in W if not bad(w)]
+    won = lambda v: ('−' if v < 0 else '') + (f'{abs(v) / 1e4:,.2f}조' if abs(v) >= 1e4 else f'{abs(v):,.0f}억' if abs(v) >= 10 or abs(v) < .05 else f'{abs(v):,.1f}억') + ' 원'
+    for w in J.get('where') or []:
+        c, p = w.get('cur'), w.get('prev')
+        if w.get('of') != 'ni' or not re.search('(?:비용|원가|손실)$', w.get('k', '')) or c is None or p is None or max(c, p) < .05 or '되돌' in w.get('say', ''): continue
+        w['say'] = re.sub(r'^(.+?[은는]) (?:1년 전 )?[−\d.,조억]+ 원에서 (?:이번 )?[−\d.,조억]+ 원으로 바뀌어 (.*?)(?=어요\.)', lambda m: f"{m[1]} {won(-p)}에서 {won(-c)}으로 바뀌어 {m[2]}", w['say'], count=1)
+        if '−' in w['say']: w['say'] += ' 비용 앞의 빼기는 앞서 적은 비용을 되돌렸다는 뜻이에요.'
+    return J
 if __name__ == '__main__':
     _b = open(H + '/../public/below.js', encoding='utf8').read(); BL = json.JSONDecoder().raw_decode(_b[_b.index('{', _b.index('=')):])[0]['co']
     FXT = fxtab.main(sys.argv[1] if len(sys.argv) > 1 else '/tmp/filings-kr'); FL = sys.argv[1] if len(sys.argv) > 1 else '/tmp/filings-kr'; st = collections.Counter()
@@ -176,6 +190,7 @@ if __name__ == '__main__':
             if B.get('b') and d is not None and B.get('p') and abs(d) >= 1:
                 w = nib(t, J.get('fs') == '연결', B, FXT.get(c)); st['순이익 묶음'] += 1;
                 w['i'] = sorted((x for x in w['i'] if abs(x[1] - x[2]) >= max(1, .1 * abs(d)) and signok(x)), key=lambda x: -abs(x[1] - x[2]))[:5]; st['순이익 항목'] += bool(w['i']); w['n'] = B.get('no'); w['p'] = B['p']; w.pop('all'); J['niw'] = w
+        J = mend(J)
         J = samenum.walk(J)   # 보이는 값이 같은데 늘었다고 하는 말
         n = s[:i] + json.dumps(J, ensure_ascii=False, separators=(',', ':')) + s[i + e:]
         if n != s: open(f, 'w', encoding='utf8').write(n)

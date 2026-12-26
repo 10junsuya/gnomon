@@ -8,6 +8,7 @@ def stat(D):
     n = collections.Counter(회사=len(D))
     for o in D.values():
         for k in KEY: n[k] += len(o.get(k) or [])
+        n['comp'] += len(o.get('comp3') or [])   # 같은 시장을 두 보고서가 다 적으면 새 분기 것만 남겨서, 둘을 더해 세요
         for b in o.get('buy') or []: n['매입 금액'] += b.get('a') is not None; n['매입 억'] += b.get('a') or 0
         for c in o.get('cust') or []:
             for r in c[2]:

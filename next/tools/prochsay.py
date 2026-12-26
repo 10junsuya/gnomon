@@ -208,11 +208,12 @@ def say(sec, H, K, me):
 from probuy import NOSUP, SUPNO, ORG
 MASK = re.compile(r'(?:(?:국내|해외|외주 ?가공처|매입 ?처|거래처|구매처|공급처|업체) ?)?[A-Z가-하]\d? ?(?:사|社|업체|기업)|(?:매입 ?처|거래처|업체) ?[A-Z\d]|.*[*○●]+.*|[가-힣]O+|[A-Z]제약')
 NOTN = re.compile(r'%|^낙농가|^본?국내$|^[A-Z]\d$|류$|^(?:원단|필름|LNG|LPG|암모니아|카타르|Fe-Si|원유|전력|연료|경유|항공유|도시가스|목장|낙농가|OPC|철스크랩)$|연료$|[a-zA-Z]기$|종속 ?회사|자회사|특수 ?관계')
+U3B = {'030200': '자회사 지니뮤직이 파는 MD상품'}   # 자회사가 적은 매입 표: 회사 전체의 매입처로 읽히지 않게
 def cols(sec, K, me):
     """머리에 '매입처' 칸이 있는 표에서 그 칸만. → (이름들, 이름을 A사, B사로 가려 적은 줄)"""
-    L = prochk.join(sec); N = collections.OrderedDict(); mask = None; i = 0; hd = re.compile(r'^(?:주요 ?)?' + HU.pattern + r'(?: ?명)?(?:\([^)]*\))?$|^(?:업체|거래처) ?명$')
+    L = prochk.join(sec); N = collections.OrderedDict(); mask = None; i = 0; hd = re.compile(r'^(?:주요 ?)?' + HU.pattern + r'(?: ?명)?(?: ?\([^)]*\))?$|^(?:업체|거래처) ?명$')
     while i < len(L):
-        H = [n_(x) for x in L[i].split('|')]; a = next((k for k, x in enumerate(H) if hd.search(x) and not SUPNO.search(x)), None) if len(H) > 1 else None
+        H = [n_(x) for x in L[i].split('|')]; a = next((k for k, x in enumerate(H) if hd.search(x) and not SUPNO.search(re.sub(r'\([^)]*여부\)', '', x))), None) if len(H) > 1 else None
         if a is None or re.search(r'매출|판매|공시지가|차입|임차', L[i]): i += 1; continue
         B_ = [len(q.split('|')) for q in L[i + 1:i + 30] if '|' in q]
         if re.match(r'비 ?고$', H[-1]) and a < len(H) - 1 and B_ and max(B_) == len(H) - 1: H = H[:-1]
@@ -224,7 +225,7 @@ def cols(sec, K, me):
             if len(T_) > 1 and all(x in ('-', '－', '−', '--') for x in T_) and any(re.search(r'20\d\d|제 ?\d+ ?기|매입 ?금?액', x) for x in H[a + 1:]): j += 1; continue   # 해마다의 금액이 모두 '-': 산 것이 없는 곳
             for x in C if ok else []:
                 if not x or num(x) is not None or re.search(r'습니다|\d{3}', x) or SUPNO.search(x): continue
-                x = re.sub(r'\(\*+\d*\)(?=\s*\S)', ', ', x)
+                x = re.sub(r'\((?:주주|계열사|관계사|특수관계자?)\)', '', re.sub(r'\(\*+\d*\)(?=\s*\S)', ', ', x))
                 P = [clean(y) for p in pieces(x) for y in re.split(r'(?<=[가-힣)]) ?(?:및|와|과) (?=[가-힣A-Z(㈜])', p)]
                 if any(MASK.fullmatch(y) for y in P): mask = mask or n_(L[j])[:260]; continue
                 for y in P:
@@ -448,7 +449,7 @@ def main(src, deals, dst):
             R3 = [v for v in (cols(s3, K, x['name'])[0] or cols3(s3, K, x['name'])) if K.why(v[0])[:2] in ('co', 'la', 'de')] if s3 else []
             w3 = '표'
             if not R3 and s3: R3 = custsay.bought(s3, K, x['name']); w3 = '글'
-            if R3: o['u3'] = {'s': 'q', 'no': no1[1], **when(t1.split('\n')), 'r': [[a, b, None, '', '', 0, w3, c9] for a, b, c9 in R3[:12]]}; n['3분기보고서의 매입처 표'] += 1
+            if R3: o['u3'] = {'s': 'q', 'no': no1[1], **when(t1.split('\n')), 'r': [[a, b, None, '', U3B.get(c, ''), 0, w3, c9] for a, b, c9 in R3[:12]]}; n['3분기보고서의 매입처 표'] += 1
         if os.path.exists(q):   # 고객으로 나온 이름이 이 회사의 자회사나 관계기업인지 지분율 표에서 한 번 더
             for w9, k9 in kinof(t0, [r[0] for r in (o.get('top') or {}).get('r', [])] + [r[0] for r in o.get('c', [])] + CN.get(c, [])).items():
                 s9 = o.setdefault('subs' if k9 == 1 else 'affs', [])

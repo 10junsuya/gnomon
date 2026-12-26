@@ -336,7 +336,7 @@ class B:
         at = lambda q: next((i + 1 for i, l in enumerate(s.L) if l.strip()[:150].rstrip(' |') == q[:150].rstrip(' |')), None)
         D, C = ([(x[0][:30], x[1], x[2], at(x[3])) for x in z[k] if x[1] or x[2]] for k in ('D', 'C')); D, C = ([x for x in w if x[3] is not None] for w in (D, C))
         c0, d0, d1 = z['c'], z['d'], z.get('d1') or 0
-        if D and C and d0 > 30 and c0 < .5 * d0: s.add('tie', k='clash', of='liq', say=f"현금과 단기 금융자산은 {W(c0)}인데 1년 안에 갚을 차입금과 사채는 {'적어도 ' if z.get('m') else ''}{W(d0)}이에요." + (f" 작년 말에는 {W(d1)}이었어요." if d1 > 0 else ''), calc=[[[x[0], x[1], x[2], 1, x[3], x[3]] for x in w] for w in (D, C)], src=[s.src(x[3]) for x in D[:3] + C[:3]])
+        if D and C and d0 > 30 and c0 < .5 * d0: s.add('tie', k='clash', of='liq', say=f"현금과 단기 금융자산은 {W(c0)}인데 1년 안에 갚을 {z.get('w') or '차입금과 사채'}는 {'적어도 ' if z.get('m') else ''}{W(d0)}이에요." + (f" 작년 말에는 {W(d1)}이었어요." if d1 > 0 else ''), calc=[[[x[0], x[1], x[2], 1, x[3], x[3]] for x in w] for w in (D, C)], src=[s.src(x[3]) for x in D[:3] + C[:3]])
     def cust(s):
         """매출의 10%가 넘는 고객. 비중이 적혀 있거나 3개월과 누적이 나뉜 표만 읽어요"""
         if s.fin: return

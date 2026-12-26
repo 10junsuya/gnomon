@@ -11,7 +11,7 @@
 쓰는 법: python3 proevx.py <events-kr 폴더> <events-doc-kr 폴더> <나올 폴더 public/evx>
 설계: 이 파일 맨 아래 build() 가 회사마다 {i: 공시, n: 뺀 알림 수} 를 만든다.
 """
-import collections, datetime, difflib, glob, gzip, json, os, re, sys
+import collections, datetime, difflib, glob, gzip, json, os, re, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import proevx2
 
 FROM = '2021'
 sq = lambda t: re.sub(r'[\sㆍ·,]', '', t or '')
@@ -485,6 +485,8 @@ def gone(ty, title, why='', fx=()):
     if not isfix(title): return ''
     w = re.sub(r'(?:공시)?유보(?:사유|기간|기한|관련|내용|사항|신청|만료|종료|[에로의인따른한및을를])*해[제지]|비밀유지[가-힣]{0,14}해[제지]', '', w)
     if re.search(r'일부|잔여|수량|물량|품목|분리해지|중단해지|척에대|가능|일정취소|감액|요청', w): return ''
+    if ty == 'stop': return '철회' if re.search('직권취소', w) else ''   # '처분 취소 소송'은 다투는 중이고 '작업중지 명령 해제'는 다시 일하는 것이다. 거래나 생산을 멈춘 일을 거둬들인 것이 아니다 (영풍, 제이에스링크)
+    if ty == 'pledge' and '상환' in w or '가처분' in w: return ''   # 빚을 갚아 담보가 풀린 것, 법원의 가처분이 취소된 것 (대구백화점)
     if ty == 'con': return '해지·취소' if re.search(r'계약(?:의|을|를)?(?:전부|전체)?(?:철회|취소|해지|해제|파기|무산)|합의해[지제]', w) else ''
     if ty in ('end', 'guar') and re.search('해[제지]', w) and not re.search('철회|취소', w): return ''   # 갚아서 끝난 보증은 거둬들인 것이 아니다
     return '철회' if re.search('철회|취소|해제(합의|$)|무산', w) or any(re.search('(취소|철회)$', q[2]) for q in fx) else ''
@@ -502,11 +504,13 @@ def company(L, doc, det, per=None):
         x = doc.get(no, ['', '', ''])[2]; r = None
         try:
             if len(x) > 100: r = from_doc(ty, title, x)
+            if not r and len(x) > 100: r = proevx2.extra(sys.modules[__name__], ty, title, x)
             if r and ty in HOLD: r = None; st['표본이 모자라 안 켬 ' + ty] += 1
             if not r and no in det: r = from_det(*det[no])
         except (IndexError, KeyError, TypeError, ValueError): st['깨진 자료'] += 1; r = None
         rs, _, why, first = split(x) if len(x) > 100 else ([], [], '', [])
         i = dict(d=d, no=no, ty=ty, **(r or {'u': 1})); i['t'] = i.get('t') or plain(title); i['b'] = re.sub(r'\(.*', '', base(title)); fx = isfix(title); i['off'] = gone(ty, title, why, fixes(rs) if fx else ())
+        if fx and not i['off'] and (q := proevx2.quit_(ty, title, x)): i['off'] = '철회'; why = why or tidy(q, 60)
         if issub(title): i.setdefault('sub', '자회사')
         if fx:
             first = [z for z in first if z < d or z == d]; bd = i.get('bd'); same = [j for j in out if j['ty'] == ty and j['b'] == i['b'] and bool(j.get('sub')) == bool(i.get('sub'))]
@@ -553,7 +557,7 @@ def company(L, doc, det, per=None):
         for k in [k for k in i if i[k] in ('', None, [], 0, False)]: i.pop(k)
         i.setdefault('t', NAME[i['ty']])
         if i.get('pct') and not i.get('of'): i.pop('pct')
-    out.sort(key=lambda i: (i['d'], i['no']), reverse=True); return out, drop, st
+    proevx2.follow(out, L); out.sort(key=lambda i: (i['d'], i['no']), reverse=True); return out, drop, st
 
 
 def load(ev, dc):

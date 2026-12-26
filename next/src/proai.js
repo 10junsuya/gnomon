@@ -2,6 +2,7 @@
 // 서버 주소가 비어 있으면 화면에 아무것도 나오지 않는다. 시험할 때만 window.GNOMON_AI_URL 로 바꿔 넣는다
 import {won} from './ProFact';
 import {back} from './proask';
+import {off} from './proaiamt';
 import {SL, choose, need, core, cleanWhy, GAP, whyNot, mend} from './proaigate';
 const ADDR = '';   // 준수 님이 서버를 올리기로 하면 여기에 주소를 적는다
 export const aiUrl = () => globalThis.GNOMON_AI_URL || ADDR;
@@ -87,7 +88,9 @@ export function sound(x, now) {
 }
 /* 답할 사람: 돈 이야기는 재무, 공장과 제품과 고객은 사업 책임자. 나머지는 갈래대로 */
 const MAN = x => (/환율|파생|순이익|순손실|현금|차입|빚|부채|전환사채|유상증자|매출채권|평가손실|원가율|이익률|재고자산/.test(x.q) ? '재무 책임자' : /가동|공장|임상|고객|입점|제품|증설|출시|요금제|수주|주문|양산|개발|납품|생산/.test(x.q) ? '사업 책임자' : WHO[x.k]);
-export const ready = (t, now) => { const F = globalThis.PROASKAI?.[t]; if (!F || (F.lq && F.lq !== '2026Q3')) return []; const seen = new Set(); return (F.q || []).map((x, i) => [x, i]).filter(([x]) => sound(x, now) && !seen.has(x.q) && seen.add(x.q)).map(([x, i]) => ({id: `am:${i}`, sec: x.k === GAP ? 'gap' : 'floor', g: x.k, who: MAN(x), q: x.q, why: x.why, ev: x.ev, pg: x.pg, chk: !!(x.chk || F.by), ...(x.txt ? {txt: x.txt, docs: [['분기보고서 (2026.09)', x.txt.n]], src: []} : {})})); };
+/* 회사 전체의 금액이 지금 표와 다른 질문도 버린다. 1년 안에 갚을 빚은 개요가 쓰는 값(P.owe)과 견준다 */
+const tableOf = (t, D, P) => { const o = P?.owe?.[t]; return D && {now: {...D['2026Q3'], due: o?.[1], ready: o?.[0]}, ago: D['2026Q3']?.ago || D['2025Q3'], ye: {...D['2025Q4'], due: o?.[2] || null}}; };
+export const ready = (t, now, D, P) => { const T = tableOf(t, D, P); const F = globalThis.PROASKAI?.[t]; if (!F || (F.lq && F.lq !== '2026Q3')) return []; const seen = new Set(); return (F.q || []).map((x, i) => [x, i]).filter(([x]) => sound(x, now) && !(T && off(x.q, T).length) && !seen.has(x.q) && seen.add(x.q)).map(([x, i]) => ({id: `am:${i}`, sec: x.k === GAP ? 'gap' : 'floor', g: x.k, who: MAN(x), q: x.q, why: x.why, ev: x.ev, pg: x.pg, chk: !!(x.chk || F.by), ...(x.txt ? {txt: x.txt, docs: [['분기보고서 (2026.09)', x.txt.n]], src: []} : {})})); };
 /* 질문이 무엇을 묻나: 이익, 순이익, 재고, 외상, 현금, 투자, 빚, 가동률, 부문 하나. AI 질문이 물은 것은 규칙이 다시 묻지 않게 견준다 */
 const ONE = l => {
   l = String(l).replace(/\([^)]*\)|,.*$/g, '').trim();

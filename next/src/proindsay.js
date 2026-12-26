@@ -16,3 +16,9 @@ export const BIG = ['크고', '작아요'], MANY = ['많고', '적어요'];
 export function moved(rows, fmt, what, from, w = ['늘고', '줄었어요', '늘었어요']) { const L = rows.filter(r => r[1] != null && r[2] != null), u = L.filter(r => r[2] > r[1] && fmt(r[1]) !== fmt(r[2])).length, d = L.filter(r => r[2] < r[1] && fmt(r[1]) !== fmt(r[2])).length; return L.length < 2 ? '' : `${eun(what)} ${from}보다 ${u && d ? `${u}곳에서 ${w[0]} ${d}곳에서 ${w[1]}` : u ? `${u}곳에서 ${w[2]}` : d ? `${d}곳에서 ${w[1]}` : '달라지지 않았어요'}.`; }
 /* 처음과 끝: 한 줄이 여러 해일 때 */
 export const span = (what, a, z, x, y, fmt) => (x == null || y == null ? '' : fmt(x) === fmt(y) ? `${eun(what)} ${a}과 ${z}이 ${ro(fmt(x))} 같아요.` : `${eun(what)} ${a} ${fmt(x)}에서 ${z} ${ro(fmt(y))} 바뀌었어요.`);
+/* 석 달 숫자를 바로 앞 분기, 1년 전 같은 분기와: P 는 prokr.js. 회사가 앞 숫자를 다시 적어 기준이 섞이는 곳(P.re, P.was)과 빈 칸은 빼고 센다 */
+export function qmoved(P, codes, k, q, what, fmt, w) {
+  const at = (c, z) => P.co[c]?.[7][P.Q.indexOf(z) - P.co[c][6]]?.[P.cols.indexOf(k)] ?? null, i = P.Q.indexOf(q), ql = z => `${z.slice(0, 4)}년 ${z[5]}분기`; if (i < 4) return '';
+  const say = (z, name, skip) => moved(codes.filter(c => P.co[c] && !skip(c)).map(c => [P.co[c][0], at(c, z), at(c, q)]), fmt, `${ql(q)} 석 달 ${what}`, name, w);
+  const a = say(P.Q[i - 1], '바로 앞 분기', c => P.re?.[c]?.h?.includes(k) || P.was?.[c]?.say), b = say(P.Q[i - 4], '1년 전', c => P.re?.[c]?.b?.[q.slice(0, 4)]?.includes(k) || P.was?.[c]?.say); return [a, a && b ? b.replace(/^.*? 석 달 .*?[은는] /, '') : b].filter(Boolean).join(' ');
+}

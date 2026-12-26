@@ -451,12 +451,25 @@ def deals(L, me=''):
         out.append({'k': {'order': 'con', 'invest': 'inv', 'end': 'end'}[d['kind']], 'n': (d.get('name') or '')[:70], 'w': d.get('who') or '', 'a': d.get('amt'), 'd': d['date'], 's': d.get('start') or d.get('sign') or d['date'], 'e': d.get('end') or '', 'no': d['no'], 'p': d.get('pct'), 'live': int(live), 'fix': int(bool(d.get('fix'))), 'sub': sub(d.get('sub'), me)})
     return sorted(out, key=lambda d: -(d['a'] or 0))[:60]
 NOW = '20261224'   # 받은 계약 공시 가운데 가장 새 날짜로 main 에서 바꿔요
+KIND = re.compile(r'원 ?재 ?료|원 ?부 ?재 ?료|상 ?품|부 ?재 ?료|부 ?자 ?재|제 ?품|저 ?장 ?품|소 ?모 ?품')
+def samename(B):
+    """이름이 같은 매입 품목 여럿: 위 칸의 이름이 잘못 내려온 줄은 제 이름으로 고치고, 원재료와 상품으로 갈린 것은 그 말을 d 에 붙여요. → 고친 줄 수"""
+    G = collections.defaultdict(list); k = 0; q0 = lambda b: [x.strip() for x in str(b['q'][0] if isinstance(b['q'], list) else b['q']).split(' // ')[0].split('|')]; f = lambda s: re.sub(r'\W', '', s or '')
+    for b in B: G[b['i'], b.get('g') or '', b.get('d') or '', b.get('co') or ''].append(b)
+    for K_, a in G.items():
+        if len(a) < 2: continue
+        for b in a:
+            c = q0(b)
+            if b.get('use') and f(b['use']) == f(c[0]) and f(b['i']) not in f(' '.join(c)): b['i'], b['use'] = c[0], ''; k += 1
+        a = [b for b in a if b['i'] == K_[0]]; D = [next((x for x in q0(b)[:3] if KIND.fullmatch(x) and x != b['i']), '') for b in a]
+        if len(a) > 1 and not K_[2] and len(set(D)) == len(D) and all(D): [b.__setitem__('d', re.sub(r'\s', '', d)) for b, d in zip(a, D)]
+    return k
 def comp(L):
     out = []
     for z in L:
         if z['k'] == 'say': out.append({'k': 'say', 'n': z['n'][:10], 'q': z['z'], **({'pr': z['pr'][:10]} if z.get('pr') else {})})
-        elif z['k'] == 'me': out.append({'k': 'me', 'v': z['v'], 'q': z['z'], 'who': z['who']})
-        else: out.append({'k': z['k'], 't': z['t'], 'y': z['y'][:3], 'r': [[t[0], t[1], t[2], t[3][:3], t[4]] for t in z['r'][:16]], 'who': z['who'], 'src': z['src'][:160], 'ok': z['ok'], 'u': z.get('u', '')})
+        elif z['k'] == 'me': out.append({'k': 'me', 'v': z['v'], 'q': z['z'], 'who': z['who'], **{k: z[k] for k in ('mk', 'vs') if k in z}})
+        else: out.append({'k': z['k'], 't': z['t'], 'y': z['y'][:3], 'r': [[t[0], t[1], t[2], t[3][:3], t[4]] for t in z['r'][:16]], 'who': z['who'], 'src': z['src'][:160], 'ok': z['ok'], 'u': z.get('u', ''), **{k: z[k] for k in ('mk', 'vs') if k in z}})
     return out
 def addrate(M, R2, y):
     """tools/prorate2.py 가 읽은 가동률 줄: 이름이 같은 줄이 있으면 빈 가동률만 채우고, 없으면 새 줄로"""
@@ -531,6 +544,7 @@ def main(src):
     V3 = G('comp3') if os.path.exists(os.path.join(H, 'comp3.json.gz')) else {}
     CH, Q3 = ((G(k) if os.path.exists(os.path.join(H, k + '.json.gz')) else {}) for k in ('chsay', 'q3')); SOLD = G('sale') if os.path.exists(os.path.join(H, 'sale.json.gz')) else {}; CR = CU_['raw']; SALE = prorev.load()   # 꺼 두면 빈 것
     for f in os.listdir(OUT): os.remove(os.path.join(OUT, f))
+    import proshare, procust; KW, OFF = procust.Known(src, os.path.join(H, 'deal.json.gz')), []
     for f in sorted(os.listdir(src)):
         c = f[:6]
         if all(c not in q for q in (M, B, C, V, L, SALE, CH, SOLD)): continue
@@ -549,10 +563,15 @@ def main(src):
             for e in C[c].values(): e['b'] = [] if (c, e['c']) in NOTCO else e['b']
             C[c] = {k: e for k, e in C[c].items() if e['r'] or e['d'] or e['b']}
             o['cust'] = [[e['n'], e['c'], known(e['r'])[:3], [[d[0], d[1], d[2], d[3], d[4]] + ([SB[d[4]]] if SB.get(d[4]) else []) for d in sorted(once(e['d']), key=lambda d: d[2], reverse=True)][:60], [[b[0], b[2]] for b in e['b']][:3]] for e in join(C[c].values())]
-        if c in V: o['comp'] = comp(V[c]['c'])
-        if c in V3:   # 3분기보고서에서 읽은 점유율과 경쟁사 (procomp3.py). 사업보고서에서 이미 읽은 갈래는 두고, 없는 것만
-            H3 = {z['k'] for z in o.get('comp', [])}; Z3 = [z for z in V3[c]['c'] if z['k'] not in H3 and not ('share' in H3 and z['k'] in ('own', 'me')) and not ('own' in H3 and z['k'] == 'me')]
-            if Z3: o['comp3'] = [{**z, 'no': V3[c]['no']} for z in comp(Z3)]; n['3분기보고서의 점유율'] += 1
+        SU = {proshare.norm(q) for q in (CH.get(c) or {}).get('subs') or []}; tid = lambda Z, k: proshare.run({'y': o['y'], k: Z}, c, me, CO_.get(c, [''] * 5)[4] == '12', SU, KW, OFF).get(k, [])   # 남의 몫과 이름 모를 점유율은 빼요
+        Z1 = tid(comp(V[c]['c']), 'comp') if c in V else []
+        if c in V3:   # 3분기보고서에서 읽은 점유율과 경쟁사 (procomp3.py). 같은 시장을 두 보고서가 다 적었으면 새것으로, 아니면 사업보고서에 없는 갈래만
+            Z3 = tid([{**z, 'no': V3[c]['no']} for z in comp(V3[c]['c'])], 'comp3'); hd = [z for z in Z3 if z.get('hand')]; same = lambda a, b: a['k'] == b['k'] in ('own', 'share', 'me') and a.get('mk') == b.get('mk') and [q[1:3] for q in a.get('r', []) if q[0] == 'me'] == [q[1:3] for q in b.get('r', []) if q[0] == 'me']
+            nw = [z for z in Z3 if any(same(a, z) for a in Z1) and (z.get('yl') or z['k'] == 'me')]; k_ = [a for a in Z1 if not any(same(a, z) for z in nw) and not (hd and a['k'] in ('own', 'share', 'me'))]; n['점유율을 새 분기 값으로'] += len(Z1) - len(k_); Z1 = k_; H3 = {z['k'] for z in Z1}
+            Z3 = [z for z in Z3 if z in nw or z in hd or z['k'] not in H3 and not ('share' in H3 and z['k'] in ('own', 'me')) and not ('own' in H3 and z['k'] == 'me')]
+            SM = {z['mk'] for z in Z3 if z['k'] == 'share' and z.get('mk')}; Z1 = [z for z in Z1 if not (z['k'] == 'own' and z.get('mk') in SM and len(z['r']) == 1 and not z['r'][0][1])]   # 회사별 표가 있으면 우리 것만 적은 줄은 필요 없어요
+            if Z3: o['comp3'] = Z3; n['3분기보고서의 점유율'] += 1
+        if Z1: o['comp'] = Z1
         g = GOAL.search('\n'.join(s for t, s in r['biz'].items() if t.startswith('3.'))) if o.get('make') else None
         if g:
             for m in o['make']:
@@ -562,6 +581,7 @@ def main(src):
         for k, key in (('make', 't'), ('buy', 'i')):
             for t in byhand(o.get(k) or [], [e for e in FX.get(c, []) if e['k'] == k], key):
                 if k == 'make': HID.append((t, '원문과 맞춰 보고 감춘 줄'))
+        n['위 칸 이름이 잘못 내려온 매입 품목'] += samename(o.get('buy') or [])
         TS_ = [z['t'] for z in o.get('make') or []]
         for z in o.get('make') or []:   # '제품 > 정수기 외 > 시흥사업장': 앞의 '제품'은 아무것도 말해 주지 않아요
             t = re.sub(r'^(?:제 ?품|품 ?목|생산 ?품목) > (?=\S)', '', z['t'])
@@ -626,6 +646,11 @@ def main(src):
         so = SOLD.get(c, {})   # 공장이 없는 회사: 생산 대신 무엇을 팔아 버나 (tools/prosale.py)
         if so.get('sold') and so['sold']['y'] == o['y']: o['sold'] = {k: v for k, v in so['sold'].items() if k != 'y'}; o['sold']['r'] = [[*r[:6], r[6][:260]] for r in o['sold']['r']]; n['매출 구성'] += 1
         if o.get('sold'): n['고객 이름을 품목으로 읽은 매출 줄'] += whom(o['sold']['r'])
+        if o.get('sold'):   # '연결'은 자회사 매출, 숫자뿐인 이름은 순위나 금액이 품목 칸에 들어온 것
+            for z in o['sold']['r']:
+                if re.fullmatch(r'연 ?결', z[1]): z[1] = '연결 자회사'
+                elif re.fullmatch(r'[\d,]{5,}', z[1]): z[1] = z[0] or '제품'; z[0] = ''
+            if sum(bool(re.fullmatch(r'\d{1,2}', z[1])) for z in o['sold']['r']) >= 3: del o['sold']; n['순위 표라 뺀 매출 표'] += 1
         if so.get('way') and not o.get('make'): o['way'] = so['way']; n['판매 경로'] += 1
         dv = ch.get('div')   # 부문별 매출(3분기보고서 주석). 사업보고서 표가 회사 매출을 다 담으면 필요 없어요
         if dv and not (not o.get('make') and o.get('sold') and abs((o['sold']['k'] or 0) - 1) < .012):
@@ -637,5 +662,6 @@ def main(src):
     dead = [(c, e['q'][:50]) for c, v in FX.items() if c != '_' for e in v if not FIXED[id(e)]]; n['손으로 고친 줄'] = sum(FIXED.values())
     if dead: print('쓰이지 않은 고침', len(dead), dead[:200])   # 원문이 바뀌었거나 규칙이 이미 고친 줄
     json.dump(LOG, open(OUT.rstrip('/') + '-감춘줄.json', 'w'), ensure_ascii=False, indent=0)
+    print('뺀 점유율', dict(collections.Counter(z[3]['why'] for z in OFF)))
     print(dict(n), f'{size / 1e6:.1f}MB')
 if __name__ == '__main__': main(sys.argv[1])

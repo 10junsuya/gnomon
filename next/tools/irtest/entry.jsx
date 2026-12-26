@@ -3,3 +3,4 @@ export {askList} from '../../src/ProAsk'; export {script} from '../../src/proscr
 export * as ask from '../../src/proask'; export * as sc from '../../src/proscript'; export * as prev from '../../src/proprev'; export * as vs from '../../src/ProVs';
 export {parse, run} from '../../src/proseek'; export * as was from '../../src/prowas'; export * as delta from '../../src/prodelta'; export * as vsm from '../../src/ProVs';
 export * as lex from '../../src/prolex';
+export {KN} from '../../src/proknown'; export {KICS} from '../../src/prokics';

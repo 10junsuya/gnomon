@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """1년 안에 갚을 차입금과 사채, 바로 쓸 수 있는 돈: 표 하나 → tools/debttab.json. 개요(shortdebt.py → P.owe), 상황 장부(projb/ledger.py), 질문과 대본(whyq.py → WHYQ.d)이 모두 이것만 읽는다
-{종목: {c 현금과 단기 금융자산, d 갚을 돈, d1 지난해 말, no 접수번호, m 1이면 '적어도'(속을 모르는 금융부채가 더 있음), D [[이름, 이번, 앞, 원문 줄]], C [같은 꼴]}} 또는 {종목: {x: 못 믿는 까닭}}  (억 원)
+{종목: {c 현금과 단기 금융자산, d 갚을 돈, d1 지난해 말, no 접수번호, w 차입금이 아니라 이 이름으로 말해야 하는 줄(단기금융부채: 미지급금이 섞였을 수 있음), m 1이면 '적어도'(속을 모르는 금융부채가 더 있음), D [[이름, 이번, 앞, 원문 줄]], C [같은 꼴]}} 또는 {종목: {x: 못 믿는 까닭}}  (억 원)
 뜻: 재무상태표의 유동부채 안에 있는 차입금, 사채, 전환·교환·신주인수권부사채, 기업어음, 유동성장기부채, 비유동 차입금의 유동성 대체 부분. 리스부채, 상환전환우선주, 파생상품, 매입채무는 넣지 않는다
 믿는 조건: 유동부채(유동자산) 줄을 나무로 세워 맨 위 줄의 합이 유동부채와 맞을 때만. 이름만으로 빚인지 모르는 줄(금융부채)이 크면 주석에서 나눈 합이 맞을 때만 쓰고, 아니면 금액을 말하지 않는다
 python3 debttab.py <보고서 원문 폴더> [-v],  python3 debttab.py --test"""
@@ -135,7 +135,7 @@ def read0(b, m, cl, ca, off):
     if A is None: return {'x': '유동자산 줄의 합이 안 맞음'}
     D, Q = pick(L, isdebt, NOT, VAGUE); C, _ = pick(A, lambda n: bool(CASH.fullmatch(n)), re.compile('^$'))
     if not any(r[0].startswith('현금') for r in C): return {'x': '현금 줄이 없음'}
-    d = sum(r[1] for r in D); more = []; least = 0
+    d = sum(r[1] for r in D); more = []; least = 0; whole = None
     for r in Q:
         if r[1] * u < max(1, .03 * d * u): continue
         if re.search('^기타', r[0]) or re.match(r'\w*기타', r[0]):       # 기타금융부채: 빚 줄이 따로 있으면 미지급금과 보증금이라 보고 더하지 않는다. 빚 줄이 하나도 없을 때만 주석에서 속을 본다
@@ -148,12 +148,14 @@ def read0(b, m, cl, ca, off):
         else: z = split(b, r, u, D)
         if z is None: z = byname(b, r, u) if not D else None
         if z is None and D and d * u >= 1: least = 1; continue     # 이름이 분명한 빚은 있으니 '적어도'라고 말한다
+        if z is None and not any(x[1] for x in D) and re.fullmatch('(?:단기|유동)금융부채', r[0]) and r[1] > .1 * lt: whole = r; continue    # 빚 줄이 이것 하나뿐: 속을 못 나눠도 '단기금융부채'라는 이름 그대로 말한다 (코스맥스)
         if z is None: return {'x': '금융부채의 속을 모름'}
         more += z
+    if whole and not more: D = [whole]
     d1 = None if more else sum(r[2] for r in D); D = D + more; d = sum(r[1] for r in D); c = sum(r[1] for r in C)
     if d > lt * 1.0001 + 2 or c > at * 1.0001 + 2 or d < 0: return {'x': '유동부채보다 큼'}
     f = lambda L: [[r[0], round(r[1] * u, 2), round((r[2] or 0) * u, 2), r[3]] for r in L if r[1] or r[2]]
-    return {'c': round(c * u, 2), 'd': round(d * u, 2), **({'m': 1} if least else {}), **({'d1': round(d1 * u, 2)} if d1 is not None else {}), 'D': f(D), 'C': f(C)}
+    return {'c': round(c * u, 2), 'd': round(d * u, 2), **({'m': 1} if least else {}), **({'w': whole[0]} if whole and not more else {}), **({'d1': round(d1 * u, 2)} if d1 is not None else {}), 'D': f(D), 'C': f(C)}
 def body(t): a = re.split(r'(?m)^=== (.*?) ===$', t); return next(((a[i], a[i + 1]) for i in range(1, len(a), 2) if '2026.09' in a[i]), ('', ''))
 def main(IN):
     s = open(H + '/../public/prokr.js', encoding='utf8').read(); P = json.JSONDecoder().raw_decode(s[s.index('{'):])[0]; K = P['cols']; i3 = P['Q'].index('2026Q3'); out = {}; st = collections.Counter()
