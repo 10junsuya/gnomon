@@ -14,6 +14,7 @@ export function nums(P, t) {
 /* r = today.js 의 한 줄, k 는 갈래. 자회사의 일이면 말하지 않는다 */
 export function factOf(P, r) {
   const e = r[6], k = r[3], n = nums(P, r[0]); if (!n || r[4] & 1) return ''; const a = e?.[0] > 0 ? e[0] / 1e8 : null, fin = FIN.test(P.co[r[0]][2]), rate = e?.[1];
+  if (r[4] & 2 && k !== 'con' && !(e?.[7] && e[0] && e[7] !== e[0])) return '';   // 금액은 그대로 두고 날짜나 조건만 고친 공시. 예전 금액을 지금 현금에 견주면 새 돈이 오가는 것처럼 읽힌다 (젠큐릭스)
   const cash = lead => (a >= 1 && n.cash > 1 && !fin ? `${lead ? `${lead} ` : ''}가진 현금 ${w(n.cash)}의 ${times(a / n.cash)}` : '');
   const debt = () => { const z = P.owe?.[r[0]]; return z ? `가진 현금과 단기 금융자산 ${w(z[0])}, 1년 안에 갚을 빚 ${w(z[1])}` : n.cash > 0 && n.cl > 0 ? `가진 현금 ${w(n.cash)}, 유동부채 ${w(n.cl)}` : ''; };
   if (k === 'con') { const y = yrs(e?.[5], e?.[6]); if (e?.[6] && yrs(r[1], e[6]) * 365 <= 31) return `계약 기간은 ${e[6].slice(0, 4)}년 ${+e[6].slice(4, 6)}월 ${+e[6].slice(6)}일까지예요`; if (a && n.rev > 0 && y >= 1.3) return `기간 ${+y.toFixed(1)}년. 고르게 나누면 한 해 ${w(a / y)}, 최근 1년 매출 ${w(n.rev)}의 ${times(a / y / n.rev)}`; return a && n.rev > 0 ? `최근 1년 매출 ${w(n.rev)}의 ${times(a / n.rev)}` : ''; }
@@ -28,4 +29,16 @@ export function factOf(P, r) {
   if (k === 'stop') return a && n.rev > 0 && rate == null ? `최근 1년 매출 ${w(n.rev)}의 ${times(a / n.rev)}` : '';
   if (k === 'fraud') return a && n.eq > 0 && !/자기자본/.test(e[9] || '') ? `자본총계 ${w(n.eq)}의 ${times(a / n.eq)}` : '';
   return '';
+}
+/* 한 회사의 여러 공시 가운데 늘 맨 앞에 세울 일: 회생, 부도, 원리금 미지급, 횡령, 매매거래 정지, 상장폐지. 기각이나 해제, 우려 안내, 자회사의 일, 거둬들인 것은 아니다. 2 새 공시, 1 고친 공시 */
+export function grave(k, flag, title) {
+  const t = String(title || '').replace(/\s/g, ''); if (flag & 5 || /기각|종결|피보증|출자법인|해제|해소|취하|제외|미진행|미지정|우려|예고|이의신청기간/.test(t) || !['reorg', 'miss', 'fraud', 'halt', 'mgmt', 'late'].includes(k)) return 0;
+  const hit = k === 'fraud' || (k === 'reorg' || k === 'miss' ? /회생|파산|미지급|부도|관리절차|기한이익/.test(t) : k === 'late' ? false : /상장폐지|실질심사|회생|파산|부도|횡령|투자자보호|감사의견/.test(t) || /매매거래정지$/.test(t));
+  return hit ? (flag & 10 ? 1 : 2) : 0;
+}
+export const score = r => r[7]?.[0] ?? -3;
+/* 묶음마다 [차례 값, 보일 줄부터 세운 공시들, 급한 일인가]. byCo 면 회사마다 한 묶음, 아니면 갈래마다. 급한 일은 원문을 못 읽었어도 앞에 서고, 그 밖에는 원문을 읽은 줄을 앞에 보인다 */
+export function packs(L, byCo, T) {
+  const m = new Map(), g = r => grave(r[3], r[4], T.T[r[5]]); L.forEach(r => { const k = byCo ? r[0] : r[0] + r[3] + (r[4] & 1 ? 's' : '') + (r[3] === 'x' ? r[5] : ''); m.has(k) ? m.get(k).push(r) : m.set(k, [r]); });
+  return [...m.values()].map(a => { const L = [...a].sort((x, y) => g(y) - g(x) || (g(x) && x[1] !== y[1] ? (x[1] < y[1] ? 1 : -1) : 0) || score(y) - score(x) || (x[2] < y[2] ? 1 : -1)), q = g(L[0]) || L[0][6]?.[2] ? 0 : Math.max(0, L.findIndex(r => r[6]?.[2])); return [Math.max(...a.map(score)), [L[q], ...L.filter((_, i) => i !== q)], g(L[0])]; }).sort((a, b) => (byCo ? 0 : b[2] - a[2]) || b[0] - a[0] || (a[1][0][2] < b[1][0][2] ? 1 : -1));
 }

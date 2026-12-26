@@ -203,6 +203,47 @@ def rate(f, o, y):
     lo, hi = min(v for v, *_ in V), max(v for v, *_ in V); top = WD(S[0][0]) if S else set()
     v, b, L = max(V, key=lambda z: (any(top & WD(r['t']) for r in z[2]), len(z[2]))); n = L[0]['t'].split(' > ')[-1]
     return put(v, b, n if len(A) == 1 else f'공장 줄 {len(L)}개', lo, hi)
+def eq25():
+    """2025년 말 자본총계(억 원). src/prosek 이 쓰는 분기 자료와 같은 값"""
+    s = open(PUB + 'prokr.js', encoding='utf-8').read(); P = json.loads(s[s.index('{'):s.rindex('}') + 1]); q = P['Q'].index('2025Q4'); e = P['cols'].index('eq'); o = {}
+    for c, v in P['co'].items():
+        i = q - v[6]
+        if 0 <= i < len(v[7]) and v[7][i] and v[7][i][e] is not None: o[c] = v[7][i][e]
+    return o
+def capital(src):
+    """2025년 말 자본금(억 원) → tools/capital.json. 사업보고서의 자본금과 자본총계가 한 표에 같이 있고, 그 자본총계가 앱의 값과 맞는 곳만(단위와 연결, 별도가 여기서 가려진다)"""
+    E = eq25(); O = {}; n = collections.Counter()
+    def num(t):
+        t = t.strip()
+        if not re.search(r'\d', t) or not re.fullmatch(r'[(△▲\-−]*\s*[\d,]+(?:\.\d+)?\s*\)?', t): return None
+        return (-1 if re.match(r'[(△▲\-−]', t) else 1) * float(re.sub(r'[^\d.]', '', t))
+    for f in sorted(os.listdir(src)):
+        c = f[:6]; e = E.get(c)
+        if e is None: continue
+        r = json.load(gzip.open(os.path.join(src, f), 'rt', encoding='utf-8'))['reports'].get('2025')
+        if not r: continue
+        cap = None; ok = None
+        for i, l in enumerate(((r.get('mdna') or '') + '\n' + '\n'.join(map(str, (r.get('biz') or {}).values()))).split('\n')):
+            z = l.split('|')
+            if len(z) < 2: continue
+            v = num(z[1]); k = re.sub(r'[\s\[\]ⅠⅡI1-9.()ㆍ·\-①주,]', '', z[0])
+            if v is None: continue
+            if k in ('자본금', '납입자본금'): cap = (i, v)
+            if k in ('자본총계', '자본합계', '자본총액') and cap and i - cap[0] <= 16:
+                ok = next((cap[1] / u for u in (1e8, 1e5, 1e2, 1) if abs(v / u - e) <= max(.02 * abs(e), .6)), None)
+                if ok: break
+        if ok and ok >= .01: O[c] = round(ok, 2)
+        n['맞음' if ok else '못 맞춤'] += 1
+    json.dump(O, open(H + '/capital.json', 'w', encoding='utf-8'), separators=(',', ':'), sort_keys=True); print('자본금', dict(n)); return O
+def caps(F):
+    """자본총계가 자본금의 몇 %인가(2025년 말). 100% 아래면 부분 자본잠식, 0 이하면 완전 자본잠식"""
+    p = H + '/capital.json'; C = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}; E = eq25()
+    for c, v in C.items():
+        if c in E: F.setdefault(c, {})['capr'] = [round(E[c] / v * 100, 1), None, f'자본금 {v:,.0f}억 원']
+    return F
+def cap_only(src):
+    p = PUB + 'find.js'; s = open(p, encoding='utf-8').read(); o = json.loads(s[s.index('=') + 1:].rstrip().rstrip(';')); capital(src); caps(o['f'])
+    open(p + '.new', 'w', encoding='utf-8').write('window.PROFIND=' + json.dumps(o, ensure_ascii=False, separators=(',', ':')) + ';'); os.replace(p + '.new', p); print('자본금 비율', sum('capr' in v for v in o['f'].values()))
 def facts():
     """fact 에서 가동률, 고객 비중, 계약, 투자"""
     F = {}; bc = H + '/bigcust.json'; BC = json.load(open(bc, encoding='utf-8')) if os.path.exists(bc) else {}   # 가장 큰 고객 한 곳의 몫 표: {종목코드: [매출에서 차지하는 %, 고객 이름]}. 있으면 이것을 먼저 쓴다
@@ -218,7 +259,7 @@ def facts():
             s = [d['a'] for d in L if d['k'] == k]
             if s: x[kk] = [round(sum(s) / 1e8), len(s)]
         if x: F[f[:-3]] = x
-    return F
+    return caps(F)
 
 def buyers():
     """누구에게 파나: 보고서에 고객이나 매출처로 적힌 이름 → 파는 회사들. 이름이 같은 비상장은 두 곳 넘게 적은 것만"""
@@ -397,4 +438,4 @@ def again():
     p = PUB + 'find.js'; s = open(p, encoding='utf-8').read(); o = json.loads(s[s.index('=') + 1:].rstrip().rstrip(';')); a = o['f']; o['f'] = b = facts(); o['cu'] = abroad(buyers()); o['su'] = sellers(); putgoods(); reorgs(o['ev']); amounts(o['ev'], o['asof']); dates(o['ev']); o['px'] = parts(o['ev'])
     if len(b) < len(a) * .9: raise SystemExit(f'회사가 너무 줄었어요: {len(a)} -> {len(b)}')
     open(p + '.new', 'w', encoding='utf-8').write('window.PROFIND=' + json.dumps(o, ensure_ascii=False, separators=(',', ':')) + ';'); os.replace(p + '.new', p); print('회사 찾기의 사실', {k: (sum(k in v for v in a.values()), sum(k in v for v in b.values())) for k in ('rate', 'cust', 'ord', 'inv')})
-if __name__ == '__main__': split_only() if sys.argv[1:] == ['--split'] else again() if sys.argv[1:] == ['--fact'] else main(sys.argv[1], sys.argv[2])
+if __name__ == '__main__': split_only() if sys.argv[1:] == ['--split'] else cap_only(sys.argv[2]) if sys.argv[1:2] == ['--cap'] else again() if sys.argv[1:] == ['--fact'] else main(sys.argv[1], sys.argv[2])

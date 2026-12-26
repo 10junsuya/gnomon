@@ -6,7 +6,7 @@ import {EVT, EVG, run, show, tab as tabOf} from './proseek';
 import {clean, read as readQ} from './ProSeek';
 import {won} from './ProFact';
 import {ltm} from './prowas';
-import {factOf} from './protofact';
+import {factOf, score, packs} from './protofact';
 import {ofName} from './evline';
 import {useStored, set as store, KR} from './store';
 import './proev.css';
@@ -20,13 +20,12 @@ const back = (d, n) => { const x = new Date(Date.UTC(+d.slice(0, 4), +d.slice(4,
 const md = d => `${+d.slice(4, 6)}월 ${+d.slice(6)}일`, dot = d => (d ? `${d.slice(0, 4)}.${d.slice(4, 6)}.${d.slice(6)}` : ''), wk = d => '일월화수목금토'[new Date(Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6))).getUTCDay()];
 const dart = no => `https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${no}`, eok = v => (v > 0 && v < 1e8 ? `${Math.round(v / 1e4).toLocaleString('ko-KR')}만` : won(v / 1e8)), OWN = ['fac'];
 const fresh = r => !(r[4] & 14), kind = (r, T) => `${EVT[r[3]] || T.T[r[5]].replace(/ ?\(\d{4}\.\d{2}\)$/, '')}${r[4] & 4 ? ' 철회' : r[4] & 10 ? ' (고침)' : ''}`;
-const score = r => r[7]?.[0] ?? -3;
 const WHY = {off: () => '거둬들인 공시', up: (n) => `금액을 ${n}% 늘려 고침`, dn: n => `금액을 ${-n}% 줄여 고침`, max: n => `이 회사의 같은 공시 가운데 금액이 가장 큼 (읽은 ${n}건)`, first: n => (n >= 5 ? '최근 5년 사이 처음' : `최근 ${n}년 사이 처음`), size: (n, r) => (r[3] === 'red' ? '줄이는 주식이 많음' : `${base(r)}에 견줘 큰 금액`), proc: () => '', delist: () => '상장폐지나 실질심사와 이어진 일', fight: () => '경영권 분쟁', worry: () => '아직 지정이 아니라 우려 단계', ownc: () => '최대주주가 주식을 넘기는 계약', spare: () => ''};
 /* 숫자로 된 까닭이 없을 때: 이 갈래가 왜 위에 오는지 */
 const SORT = {own: '회사의 주인이 바뀌는 일', ownc: '최대주주가 주식을 넘기는 계약', merge: '회사의 모양이 바뀌는 일', split: '회사의 모양이 바뀌는 일', red: '주식 수를 줄이는 일', reorg: '빚을 갚는 일과 이어진 절차', fraud: '횡령이나 배임', stop: '일이 멈춘 공시', mgmt: '거래소가 내린 조치나 안내', late: '공시를 어겨 받은 지정', end: '맺은 계약이 없어지는 일', law: '법원의 판단이나 다툼', paid: '새 주식이 나오는 일', cb: '주식으로 바뀔 수 있는 빚', bw: '주식으로 바뀔 수 있는 빚', eb: '주식으로 바뀔 수 있는 빚'};
 export const why = r => { const w = r[7]?.[1]; return w ? WHY[w[0]]?.(w[1], r) || '' : (!(r[4] & 2) && SORT[r[3]]) || ''; };
 /* 중요한 순: 여러 회사가 섞인 목록은 회사마다 한 줄로, 한 회사만 볼 때는 같은 갈래끼리 묶고, 묶음의 가장 큰 값으로 줄을 세운다 */
-const pack = (L, byCo) => { const m = new Map(); L.forEach(r => { const k = byCo ? r[0] : r[0] + r[3] + (r[4] & 1 ? 's' : '') + (r[3] === 'x' ? r[5] : ''); m.has(k) ? m.get(k).push(r) : m.set(k, [r]); }); return [...m.values()].map(a => { const L = [...a].sort((x, y) => score(y) - score(x) || (x[2] < y[2] ? 1 : -1)), q = L[0][6]?.[2] ? 0 : Math.max(0, L.findIndex(r => r[6]?.[2])); return [score(L[0]), why(L[0]), [L[q], ...L.filter((_, i) => i !== q)]]; }).sort((a, b) => b[0] - a[0] || (a[2][0][2] < b[2][0][2] ? 1 : -1)); };   // 원문을 못 읽은 줄이 맨 위면, 같은 묶음에서 읽은 줄을 앞에 보인다
+const pack = (L, byCo, T) => packs(L, byCo, T).map(([v, a, g]) => [v, why(a[0]), a, g]);
 /* 어느 접수번호 뒤부터 새것으로 볼지 */
 export const since = (T, W, p) => (p === 'seen' ? W.seen || back(T.asof, 7) + '999999' : back(T.asof, {d1: 1, d7: 7, d30: 30}[p]) + '999999');
 const late = (r, a) => (r[1] + r[2].slice(8) > a);
@@ -41,7 +40,7 @@ const What = ({r, T}) => { const e = r[6]; if (!e) { const n = T.T[r[5]], z = x 
 const base = r => r[6]?.[9] ?? (OWN.includes(r[3]) ? '자기자본' : '매출');
 const pct = r => (r[6]?.[1] != null ? `${ofName(base(r))}의 ${r[6][1] >= 10 ? r[6][1].toFixed(0) : r[6][1].toFixed(1)}%` : '');
 function Rows({L: L0, T, X, st, put, who, one, top, n = 12}) {
-  const [m, set] = useState(n), [op, setOp] = useState({}), G = useMemo(() => (top ? pack(L0, who) : null), [L0, top, who]); let was = '';
+  const [m, set] = useState(n), [op, setOp] = useState({}), G = useMemo(() => (top ? pack(L0, who, T) : null), [L0, top, who, T]); let was = '';
   const L = G || L0, A = G ? G.slice(0, m).flatMap(([, y, a]) => [[a[0], a.length - 1, a[0][2] + a[0][0], y], ...(op[a[0][2] + a[0][0]] ? a.slice(1).map(r => [r, 0, '', '']) : [])]) : L0.slice(0, m).map(r => [r, 0, '', '']);
   return <><table className={top ? 'tdr why2' : 'tdr'}><tbody>{A.map(([r, more, id, y]) => { const d = one || top || r[1] !== was; was = r[1]; const f = one ? '' : factOf(X, r) || y, sub = top && !id, gone = op[id]; return <tr key={r[2] + r[0]} className={(st.no === r[2] + r[0] ? 'on' : '') + (sub ? ' sub2' : '')} onClick={() => put({no: r[2] + r[0]})}><td className="d">{d ? md(r[1]) : ''}</td>{who && <th scope="row">{!sub && <button type="button" aria-pressed={st.no === r[2] + r[0]}>{X.co[r[0]][0]}</button>}</th>}{!one && <td className="k">{who && !sub ? kind(r, T) : <button type="button">{kind(r, T)}</button>}</td>}<td className="w"><What r={r} T={T} />{f && <span className="yy2">{f}</span>}{more > 0 && <button type="button" className="etc2" aria-expanded={!!gone} onClick={e => { e.stopPropagation(); setOp(o => ({...o, [id]: !o[id]})); }}>{gone ? '접기' : `${who ? '이 회사의 ' : ''}다른 공시 ${more}건`}</button>}</td><td className="n">{r[6]?.[0] ? eok(r[6][0]) : ''}{pct(r) && <small>{pct(r)}</small>}</td></tr>; })}</tbody></table>
     {L.length > m && <button type="button" className="fmore" onClick={() => set(m + 40)}>나머지 {(L.length - m).toLocaleString('ko-KR')}건 보기</button>}</>;

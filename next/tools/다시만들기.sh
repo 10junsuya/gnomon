@@ -55,7 +55,7 @@ if step 6 "상황 장부"; then
 fi
 if step 7 "질문의 증거"; then
   mkdir "$W/ask"; ASKOUT=$W/ask python3 -B tools/askev/build.py | tail -1; ASKOUT=$W/ask python3 -B tools/askev/test.py; ASKOUT=$W/ask python3 -B tools/askev/test_seg.py; swap ask; idx "$PUB/ask" src/askidx.js ASKED "tools/askev/build.py 가 만든다. 분기보고서까지 읽은 회사"
-  python3 -B tools/probelow.py "$FILINGS"; python3 -B tools/askfit.py | tail -1; IR=$(mktemp -d /tmp/irfit.XXXX); IROUT=$IR npx vite build --config tools/irtest/vite.config.mjs >/dev/null 2>&1; echo '{"type":"module"}' > "$IR/package.json"; node tools/askfit.mjs "$IR/entry.js" | tail -1; python3 -B tools/whyq.py "$FILINGS"; python3 -B tools/evdeal.py | tail -1; node tools/bigev.mjs "$IR/entry.js" | tail -1; rm -rf "$IR" /tmp/askfit.jsonl; python3 -B tools/askev/segnet.py
+  python3 -B tools/probelow.py "$FILINGS"; python3 -B tools/askfit.py | tail -1; IR=$(mktemp -d /tmp/irfit.XXXX); IROUT=$IR npx vite build --config tools/irtest/vite.config.mjs >/dev/null 2>&1; echo '{"type":"module"}' > "$IR/package.json"; node tools/askfit.mjs "$IR/entry.js" | tail -1; python3 -B tools/whyq.py "$FILINGS"; python3 -B tools/evdeal.py | tail -1; python3 -B tools/custprev.py "$FILINGS"; node tools/bigev.mjs "$IR/entry.js" | tail -1; rm -rf "$IR" /tmp/askfit.jsonl; python3 -B tools/askev/segnet.py
 fi
 if step 8 "시험"; then node tools/projb/read_t.mjs | tail -2; for t in test_prior test_delta; do node tools/$t.mjs | tail -2; done; fi
 echo "다 됐어요 ($(date +%H:%M:%S)). 화면은 따로 묶어요: flock /tmp/ai30/build.lock bash /tmp/pb.sh"

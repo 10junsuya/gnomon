@@ -6,8 +6,8 @@ def evx(d):
     for f in glob.glob(d + '/evx/*.js'):
         n['회사'] += 1
         for i in cut(f)['i']:
-            n['공시'] += len({i['no'], i.get('no0', i['no'])} | {h[1] for h in i.get('fix') or []});   # 줄 수가 아니라 접수번호 수. 고친 공시가 처음 것에 이어지면 줄은 준다
-            n['읽음'] += not i.get('u'); n['금액'] += bool(i.get('amt')); n['읽음 ' + i['ty']] += not i.get('u'); n['고친 것'] += sum(len(h) > 2 and bool(h[2]) for h in i.get('fix') or [])
+            k = len({i['no'], i.get('no0', i['no'])} | {h[1] for h in i.get('fix') or []}); n['공시'] += k;   # 줄 수가 아니라 접수번호 수. 고친 공시가 처음 것에 이어지면 줄은 준다
+            n['읽음'] += k * (not i.get('u')); n['금액'] += k * bool(i.get('amt')); n['읽음 ' + i['ty']] += k * (not i.get('u')); n['고친 것'] += sum(len(h) > 2 and bool(h[2]) for h in i.get('fix') or [])
     return n
 def check(a, b):
     why = []; A, B = evx(a), evx(b)

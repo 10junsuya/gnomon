@@ -6,7 +6,7 @@ const ld=(d,g,c)=>{const f=PB+d+'/'+c+'.js';if(!fs.existsSync(f))return null;(0,
 const BAD=/undefined|NaN|null|\[object|Infinity(?! [A-Z])|  |−−/;
 for(const c of all){const D=L.asAgo(L.table(P,c),'2026Q3'),f=ld('fact','PROFACT',c)||{},A=ld('ask','PROASK',c),jb=ld('jb','PROJB',c),a=L.ask.asks({P,t:c,D,f,A,J:jb}),b=L.ask.asks({P,t:c,D,f,A,J:jb});
  ok(J(a)===J(b),['되풀이',c]);ok(a.every((x,i)=>x.sec!=='state'||a.slice(0,i).every(z=>z.sec==='state')),['회사 상황이 맨 위가 아님',c]);ok(a.every((x,i)=>x.sec!=='big'||a.slice(0,i).every(z=>['state','big'].includes(z.sec))),['큰 일이 위가 아님',c]);ok(new Set(a.map(x=>x.id)).size===a.length,['같은 이름표',c]);
- for(const x of a){ok(!BAD.test(x.q+J(x.ev||[])),[c,x.q]);ok(['floor','gap','state','big'].includes(x.sec),[c,x.id]);ok(x.sec!=='gap'||x.src?.length,['어긋난 곳에 원문이 없음',c,x.id]);ok(/\?$/.test(x.q),[c,x.q]);ok(!/(?<!판)매수(?!차익)|매도(?!가능|청구)|목표가|저평가/.test(x.q),[c,x.q])}
+ for(const x of a){ok(!BAD.test(x.q+J(x.ev||[])),[c,x.q]);ok(['floor','gap','state','big'].includes(x.sec),[c,x.id]);ok(x.sec!=='gap'||x.src?.length,['어긋난 곳에 원문이 없음',c,x.id]);ok(/\?$/.test(x.q),[c,x.q]);ok(!/(?<!판)매수(?!차익)|(?<!판)매도(?!가능|청구)|목표가|저평가/.test(x.q),[c,x.q])}
  if(A?.r?.length)ok(!a.some(x=>x.k==='rate'),['묵은 가동률',c]);
  const s=L.sc.script({P,t:c,D,f,J:jb});for(const x of s)for(const r of x.n)ok(!BAD.test(r.slice(0,4).join('|').replace(/null/g,'')),[c,x.h,r]);for(const x of s)ok(!BAD.test(x.s.join(' ')),[c,x.h,x.s.join(' ')])}
 // 자료 없는 회사, 깨진 자료

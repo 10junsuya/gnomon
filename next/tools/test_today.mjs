@@ -1,7 +1,7 @@
 /* 적힌 바탕 숫자가 반올림된 것이라 그 폭 안이면 맞은 것이다 */
 /* 오늘 화면의 사실 한 줄 (src/protofact.js). node tools/test_today.mjs
    모든 줄: 글에 빈 값이 없고 판단하는 말이 없고, 비율과 배수를 다시 셈하면 맞다 */
-import fs from 'fs'; import {factOf} from '../src/protofact.js';
+import fs from 'fs'; import {factOf, grave, packs} from '../src/protofact.js';
 const get = (f, k) => { globalThis.window = {}; (0, eval)(fs.readFileSync(new URL('../public/' + f, import.meta.url), 'utf8')); return window[k]; }, P = get('prokr.js', 'PROKR'), T = get('today.js', 'PROTODAY'), L = Array.isArray(T.r) ? T.r : Object.values(T).find(v => Array.isArray(v) && v.length > 1000), st = {}, bad = [];
 const amt = s => { const m = /([−]?)(?:([\d,]+)조 ?)?(?:([\d,.]+)억)?/.exec(s); return (+(m[2] || '0').replace(/,/g, '') * 1e4 + +(m[3] || '0').replace(/,/g, '')) * (m[1] ? -1 : 1); };
 for (const r of L) { if (!P.co[r[0]]) continue; const s = factOf(P, r), k = r[3]; if (!s) continue; st[k] = (st[k] || 0) + 1; const a = r[6]?.[0] / 1e8;
@@ -10,4 +10,11 @@ for (const r of L) { if (!P.co[r[0]]) continue; const s = factOf(P, r), k = r[3]
 /* 공시유보 해제는 철회가 아니다 (필에너지, LS). 법원이 없앤 판결은 회사가 거둬들인 것이 아니고 금액을 새로 낼 돈처럼 보이지 않는다 (이오플로우) */
 const row = (c, no) => L.find(r => r[0] === c && r[2] === no), pil = row('378340', '20261224900317'), eo = row('294090', '20261224900834'); if (pil && (pil[4] & 4 || /매출/.test(factOf(P, pil)))) bad.push(['필에너지', pil[4], factOf(P, pil)]); if (eo && (eo[4] & 4 || eo[6]?.[0] != null || factOf(P, eo) || !/법원이 기존 판결을 취소/.test(eo[6]?.[2]))) bad.push(['이오플로우', JSON.stringify(eo)]);
 for (const r of L) if (P.co[r[0]] && r[3] === 'con' && /은행|증권|보험|금융/.test(P.co[r[0]][2]) && /매출/.test(factOf(P, r))) bad.push(['금융회사 매출', P.co[r[0]][0]]);
+/* 대표 줄: 같은 회사에 회생, 부도, 원리금 미지급, 횡령, 거래정지, 상장폐지가 있으면 늘 먼저 (하나기술, 성원에너텍) */
+for (const [k, f, t, w] of [['reorg', 0, '사채원리금미지급 발생', 2], ['reorg', 0, '회생절차 개시 결정', 2], ['reorg', 2, '회생절차 개시 결정', 1], ['reorg', 0, '파산신청기각', 0], ['reorg', 0, '회생절차 종결 결정', 0], ['reorg', 0, '피보증(담보)법인회생절차및파산관련신청', 0], ['fraud', 0, '횡령·배임 사실 확인', 2], ['fraud', 1, '횡령·배임 사실 확인', 0], ['halt', 0, '주식 매매거래 정지 (무상증자)', 0], ['halt', 0, '주식 매매거래 정지 (투자자 보호)', 2], ['mgmt', 0, '기타 시장 안내 (주가 미달에 따른 상장폐지 우려 관련 안내)', 0], ['mgmt', 0, '기타 시장 안내 (상장공시위원회 개최 결과 및 상장폐지 결정)', 2], ['con', 0, '공급계약 체결', 0]]) if (grave(k, f, t) !== w) bad.push(['급한 일', t, grave(k, f, t)]);
+let gv = 0; for (const [, a, g] of packs(L.filter(r => r[3] !== 'x' && r[3] !== 'rep'), true, T)) { const h = a.some(r => grave(r[3], r[4], T.T[r[5]])); gv += h; if (h !== !!g || h && !grave(a[0][3], a[0][4], T.T[a[0][5]])) bad.push(['대표 줄', a[0]]); }
+/* 금액을 늘려/줄여 고침은 정정표가 앞 금액을 말하고 그 비율이 맞을 때만. 금액이 그대로인 고친 공시는 현금에 견주지 않는다 (젠큐릭스). 양식 칸 이름과 이름 없는 금액이 내용으로 나오지 않는다 (타임X AI) */
+let ch = 0; for (const r of L) { const w = r[7]?.[1], e = r[6]; if (w && (w[0] === 'up' || w[0] === 'dn')) { ch++; if (!e?.[7] || !e[0] || Math.abs((e[0] / e[7] - 1) * 100 - w[1]) > 1) bad.push(['늘려 고침', r[0], r[2], w, e?.[0], e?.[7]]); } if (e && (/회사명 ?\(성명\)/.test(e[2] + e[3]) || /\. [\d,]+원$/.test(e[2]))) bad.push(['칸 이름', r[0], e[2], e[3]]); if (r[4] & 2 && r[3] !== 'con' && !(e?.[7] && e[7] !== e[0]) && factOf(P, r)) bad.push(['고친 공시의 현금', r[0], r[2]]); }
+const gx = row('229000', '20261224000529'); if (gx && !gx[6]?.[10]?.some(f => f[0] === '잔금 날' && f[1] === '2026-12-24' && f[2] === '2027-12-24')) bad.push(['젠큐릭스', gx[6]?.[10]]);
+console.log('급한 일이 있는 회사', gv, '금액을 고친 공시', ch);
 console.log('줄', L.length, '사실을 적은 줄', Object.values(st).reduce((x, y) => x + y, 0), JSON.stringify(st), '떨어짐', bad.length); bad.slice(0, 12).forEach(b => console.log(...b)); process.exit(bad.length || !L.length ? 1 : 0);

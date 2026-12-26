@@ -4,7 +4,7 @@ opw = {k: 'sga'|'cost', t: [이번 석 달, 1년 전 석 달], n: 접수번호, 
 믿는 조건: 표의 항목을 모두 더한 값이 손익계산서의 석 달 숫자와 **이번과 1년 전 모두** 맞을 때만. 안 맞으면 넣지 않는다.
 python3 proopw.py <보고서 원문 폴더>   상황 장부를 새로 만든 다음에 돌린다"""
 import collections, functools, glob, gzip, itertools, json, os, re, sys
-H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); import prioryear as Y
+H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); import prioryear as Y, samenum
 TOT = re.compile(r'^(?:합 ?계|총 ?계|소 ?계|계|.*(?:합 ?계|총계|소계)|성격별 ?비용)$|^(?:판매비와?및? ?(?:일반)?관리비|영업비용|판매비 ?및 ?관리비)(?: ?합계)?$'); HEAD = re.compile(r'^(?:구 ?분|과 ?목|계 ?정|내 ?역|항 ?목|3개월|누적|당|전|제 ?\d|공시금액|장부금액)')
 SGA = re.compile(r'^(?:판매비와(?:일반)?관리비|판매비및(?:일반)?관리비|판매관리비|판관비|일반관리비|판매비와관리비및연구개발비)$'); COST = re.compile(r'^(?:영업비용|영업비용합계)$')
 @functools.lru_cache(100000)
@@ -30,6 +30,15 @@ def blocks(L):
         elif cur:
             if len(cur) < 2 and re.search(r'^\S', l) and len(l) < 40 and not l.startswith('#'): continue   # 표 안의 묶음 이름 줄
             yield a, cur; cur = []
+CASH = re.compile(r'증감$|감소 ?\(증가\)|증가 ?\(감소\)|영업(?:활동)?(?:에서|으로|으로부터)? ?(?:창출|발생)[가-힣]* ?현금|순이익 ?조정|현금의 ?(?:유입|유출)|현금흐름')
+def cashflow(L):
+    """현금흐름표와 그 주석이 차지하는 줄 번호. 그 표의 재고자산의 증감, 감가상각비는 현금을 셈하려고 더하고 뺀 값이라 이익의 까닭이 아니다 (한솔제지, 풍전약품)"""
+    on, S = False, set()
+    for i, l in enumerate(L):
+        if l.startswith('## '): on = '현금흐름' in l or '영업활동' in l
+        if on: S.add(i)
+    return S
+def nocash(q, B, S): return q not in S and not any(CASH.search(re.sub(r'\s*\([^)]*주[^)]*\)', '', z)) for _, c in B for z in c[:2])
 def rows(B):
     out = []
     for i, c in B:
@@ -54,7 +63,7 @@ def read(t, con):
     L = t.split('\n')
     for k, (T1, T2) in S.items():
         if T1 < .5 or T2 < .5 or abs(T1 - T2) < 1e-6: continue
-        B = [(a, rows(b)) for a, b in blocks(L)]; B = [(a, r) for a, r in B if len(r) > 3]
+        S_ = cashflow(L); B = [(a, rows(b)) for a, b in blocks(L) if a not in S_]; B = [(a, r) for a, r in B if len(r) > 3]
         for n, (a, R) in enumerate(B):
             w = collections.Counter(len(r[2]) for r in R).most_common(1)[0][0]; R = [r for r in R if len(r[2]) == w]
             if len(R) < 4: continue
@@ -84,7 +93,7 @@ def nib(t, con, B):
             c = [z.strip() for z in l.split(' | ')]; v = [Y.num(z) if z not in ('-', '') else (0 if z == '-' else None) for z in c[1:]]
             if len(v) >= 4 and None not in v[:4]: IS.setdefault(re.sub(r'\s', '', re.sub(r'\s*\(주[^)]*\)', '', c[0])), (v[0] * sc, v[2] * sc))
         if IS: break
-    G = [[g[0], g[1], g[2]] for g in B['b']]; items = []; seen = [0, 0]; L = t.split('\n'); T_ = None
+    G = [[g[0], g[1], g[2]] for g in B['b']]; items = []; seen = [0, 0]; L = t.split('\n'); T_ = None; CF_ = cashflow(L)
     for nm, now, was, lines in B['b']:
         V = [(n, IS[re.sub(r'\s', '', n)]) for n in lines if re.sub(r'\s', '', n) in IS]
         if nm in ('법인세',) or not V or len(V) != len(lines) or len(V) > 5: continue
@@ -94,17 +103,20 @@ def nib(t, con, B):
         for s_, (n, (a, b)) in zip(sg, V):
             if abs(a - b) < 1: continue
             seen[0] += 1
-            if T_ is None: T_ = [(q, [r for r in r_ if len(r[2]) == collections.Counter(len(x[2]) for x in r_).most_common(1)[0][0]]) for q, r_ in ((q, rows(z)) for q, z in blocks(L) if len(z) < 90 and re.search('기타|영업외|금융|재무|외환|이자', ' '.join(L[max(0, q - 4):q]) + ' '.join(c[0] + (c[1] if len(c) > 1 else '') for _, c in z))) if 1 < len(r_) < 60 and any(ITEM.search(r[1]) for r in r_)]
+            if T_ is None: T_ = [(q, [r for r in r_ if len(r[2]) == collections.Counter(len(x[2]) for x in r_).most_common(1)[0][0]]) for q, r_ in ((q, rows(z)) for q, z in blocks(L) if len(z) < 90 and nocash(q, z, CF_) and re.search('기타|영업외|금융|재무|외환|이자', ' '.join(L[max(0, q - 4):q]) + ' '.join(c[0] + (c[1] if len(c) > 1 else '') for _, c in z))) if 1 < len(r_) < 60 and any(ITEM.search(r[1]) for r in r_)]
             hit = deep(T_, a, b, L)
-            if not hit or wrong(hit, s_): continue
+            if not hit or wrong(hit, s_, L): continue
             seen[1] += 1; own += [[q[0], round(s_ * q[1], 2), round(s_ * q[2], 2), q[3], *q[4:]] for q in hit]
         fx = [x for x in own if FX.search(x[0]) and not re.search('파생|사채|차입', x[0])]   # 이 묶음의 줄을 모두 읽었을 때만 환율의 이익과 손실을 서로 뺀다
         if len(fx) > 1 and seen[1] - s0[1] == seen[0] - s0[0]: own = [x for x in own if x not in fx] + [[f'{nm} 안의 환율 이익과 손실', round(sum(x[1] for x in fx), 2), round(sum(x[2] for x in fx), 2), *sorted(fx, key=lambda x: -abs(x[1] - x[2]))[0][3:]]]
         items += own
     return {'g': G, 'i': items, 'all': int(seen[0] == seen[1] and seen[0] > 0)}
 SGN = re.compile(r'(?:지급 ?수수료|(?<!수입)(?<!수입 )수수료|보험료|개발비|급여|상각비|임차료|세금과 ?공과금?|여비 ?교통비|접대비|복리 ?후생비|선전비|소모품비|운반비|전력비|통신비|수선비|교육 ?훈련비)$')
-def wrong(hit, s_):
+OPC = re.compile(r'^(?:급여|퇴직급여|감가상각비|(?:무형|사용권)자산상각비|복리후생비|소모품비|외주가공비|(?:지급)?임차료|세금과공과금?|경상(?:연구)?개발비|판매(?:수수료|장려금|촉진비)|광고선전비|여비교통비|매출(?:원가|총손익|총이익|액)|영업이익|일반관리비|법인세비용|미지급.*|선급.*|이연대출.*|배당금지급|.* ?조정)$')
+def wrong(hit, s_, L=()):
     """판관비 표의 이어진 몇 줄이 우연히 기타수익과 같은 금액일 때(한신공영 수수료 '181억 원 이익'), 석 달과 누적 칸을 이번과 1년 전으로 읽었을 때: 통째로 버린다. 수익 쪽 줄에 판관비 이름이 나오면 그렇다. 비용 쪽의 '대손상각비'가 +인 것은 되돌린 것이라 괜찮다"""
+    hd = next((L[i] for i in range(min(hit[0][3], len(L)) - 1, -1, -1) if L[i].startswith('## ')), '') if L else ''
+    if not re.search(r'(?:기타|영업외|금융).{0,12}(?:수익|비용|손익|이익|손실|원가)', hd) and any(OPC.match(re.sub(r'\([^)]*\)|\s', '', q[0])) and max(abs(q[1]), abs(q[2])) > .5 for q in hit): return True   # 영업이익 위의 비용이나 현금 셈의 줄이 든 표는 기타손익의 속이 아니다
     return s_ > 0 and any(SGN.search(n) and '대손' not in n and max(q[1], q[2]) > .5 for q in hit for n in [re.sub(r'\([^)]*\)', '', q[0]).strip()])
 def deep(T_, a, b, L):
     """손익계산서 한 줄(이번 a, 1년 전 b)의 속을 나눈 주석 표. 부호가 뒤집힌 표(비용을 +로 적음)도 두 때가 같이 뒤집혔을 때만"""
@@ -161,6 +173,7 @@ if __name__ == '__main__':
             if B.get('b') and d is not None and B.get('p') and abs(d) >= 1:
                 w = nib(t, J.get('fs') == '연결', B); st['순이익 묶음'] += 1;
                 w['i'] = sorted((x for x in w['i'] if abs(x[1] - x[2]) >= max(1, .1 * abs(d)) and signok(x)), key=lambda x: -abs(x[1] - x[2]))[:5]; st['순이익 항목'] += bool(w['i']); w['n'] = B.get('no'); w['p'] = B['p']; w.pop('all'); J['niw'] = w
+        J = samenum.walk(J)   # 보이는 값이 같은데 늘었다고 하는 말
         n = s[:i] + json.dumps(J, ensure_ascii=False, separators=(',', ':')) + s[i + e:]
         if n != s: open(f, 'w', encoding='utf8').write(n)
     print('어디서 움직였나', dict(st))

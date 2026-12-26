@@ -16,7 +16,7 @@ export function bigSay(P, t, had = []) {
   const T = had.map(x => x.s).join(' '), m = P?.fy?.[t]?.m, yr = m ? `2025년 ${m % 12 + 1}월부터 2026년 ${m}월까지 한 해` : '한 해';
   return (P?.big?.[t] || []).filter(o => !T.includes(o.n.slice(0, 6))).slice(0, 2).map(o => {
     const q = o.q, per = o.y ? yr : '1~9월', side = o.d > 0 ? '이익' : '손실', old = o.c0 > 0 ? ` 1년 전 같은 기간은 ${w(o.c0)}이었어요.` : '';
-    if (o.n === '과징금') return {o, s: `올해 과징금 ${pt(w(o.c)).replace(/원[을를]$/, '원을')} 부과받았어요${o.ex ? '. 1~9월 비용에 들어 있어요' : ''}.`};
+    if (o.n === '과징금') return {o, s: `올해 과징금 ${pt(w(o.c)).replace(/원[을를]$/, '원을')} 부과받았어요${o.ex ? '. 1~9월 비용에 들어 있어요' : ''}.${o.k ? ` ${o.k[0]}번에 나눠 ${o.k[1] ? `${o.k[1].slice(0, 4)}년 ${+o.k[1].slice(4, 6)}월까지 ` : ''}내요.` : ''}`};
     if (q > 1 && q >= o.c * .5) return {o, s: `3분기 순이익에 ${o.n} ${w(q)}이 ${o.d > 0 ? '들어 있어요' : '비용으로 들어 있어요'}.${o.q0 > 1 ? ` 1년 전은 ${w(o.q0)}이었어요.` : ''}`};
     return {o, s: `${per} 순이익에 ${o.n} ${w(o.c)}이 ${o.d > 0 ? '들어 있어요' : '비용으로 들어 있어요'}.${q != null ? (Math.abs(q) < Math.max(1, o.c * .05) ? ' 3분기에는 거의 없어요.' : '') : o.y ? '' : ' 석 달 몫은 보고서에서 나눠 읽지 못했어요.'}${old}`};
   });

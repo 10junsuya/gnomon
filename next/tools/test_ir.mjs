@@ -13,6 +13,8 @@ const amt = s => { const neg = s.startsWith('−'), t = s.replace('−', ''), m 
 const is = (s, v) => { if (v == null) return false; const [a, e] = amt(s); return Math.abs(a - v) <= e + 1e-6; }, pc = (s, v) => v != null && Math.abs(num(s) - v) <= .0501, day = (s, v) => v != null && Math.abs(+s - v) <= .501;
 const dir = (w, d) => (/늘|올랐|커|길|높|많/.test(w) ? d > 0 : /줄|내렸|작|짧|낮|적/.test(w) ? d < 0 : false);
 /* 문장 꼴 → 맞는지. x = 회사의 숫자 */
+/* 사업보고서의 같은 줄에 적힌 지난해 가동률 */
+const factRate = (x, n, a) => (x.f?.make || []).some(m => n.replace(/[()]/g, ' ').split(/\s+/).filter(Boolean).every(w => m.t.replace(/[\s>()]/g, '').includes(w)) && [m.rate?.[x.f.y], m.cap?.[x.f.y] > 0 ? m.out?.[x.f.y] / m.cap[x.f.y] * 100 : null].some(v => v != null && Math.abs(v - +a) < .06));
 const R = [
   [`^가진 현금은 ${A}이고, 단기와 장기 금융자산이 ${A} 더 있습니다\\.$`, (x, a, b) => is(a, x.q.cash) && is(b, globalThis.WHYQ.co[x.t].x.reduce((s, v) => s + v, 0))],
   [`^영업이익은 (?:1년 전과 거의 같은데|${A} (늘었고|늘었는데|줄었고|줄었는데)) 순이익은 ${A}에서 ${A}(?:으로|로) (늘었습니다|줄었습니다)\\.$`, (x, a, w, b, c, v) => (a == null ? Math.abs(x.q.op - x.y.op) < Math.abs(x.y.op) * .031 : is(a, Math.abs(x.q.op - x.y.op)) && w.startsWith('늘') === x.q.op > x.y.op && w.endsWith('고') === (w[0] === v[0])) && is(b, x.y.ni) && is(c, x.q.ni) && dir(v, x.q.ni - x.y.ni)],
@@ -22,7 +24,13 @@ const R = [
   [`^1년 전에(도|는) (손실|이익) ${A}이었습니다\\.$`, (x, k, w, a) => (z => is(a, Math.abs(z[2])) && (w === '손실') === z[2] < 0 && (k === '도') === z[2] < 0)(x.B.b.find(z => /지분법/.test(z[0])))],
   [`^(\\d{4})년 (\\d+)월에 공시한 (.+)[은는] ${A}이고, (\\d{4})년 (\\d+)월까지입니다\\.$`, (x, y, m, n, a, y2, m2) => x.deals('con').some(d => d.d.startsWith(y + m.padStart(2, '0')) && d.e.startsWith(y2 + m2.padStart(2, '0')) && is(a, d.a / 1e8))],
   [`^올해 1~9월 (.+) 가동률은 ${PC}입니다\\.$`, (x, n, a) => !!(x.rl = x.A?.r.find(r => pc(a, r[1]) && (n === '공장' || r[0].replace(/\s/g, '').includes(n.split(' ').at(-1).replace(/\s/g, '')))))],
-  [`^지난해 ${PC}와 비슷합니다\\.$`, (x, a) => pc(a, x.rl[2]) && Math.abs(x.rl[1] - x.rl[2]) < 2], [`^지난해는 ${PC}였습니다\\.$`, (x, a) => pc(a, x.rl[2]) && Math.abs(x.rl[1] - x.rl[2]) >= 2],
+  [`^지난해 ${PC}와 비슷합니다\\.$`, (x, a) => pc(a, x.rl[2]) && Math.abs(x.rl[1] - x.rl[2]) < 2], [`^지난해는 ${PC}였습니다\\.$`, (x, a) => x.rl[2] != null ? pc(a, x.rl[2]) && Math.abs(x.rl[1] - x.rl[2]) >= 2 : factRate(x, x.rl[0], a)],
+  [`^(.+) 가동률이 지난해 ${PC}에서 올해 1~9월 ${PC}(?:으로|로) 내렸습니다\\.$`, (x, n, a, b) => +b < +a - 14 && !!x.A?.r.some(r => pc(b, r[1]) && r[0].replace(/[\s()]/g, '').includes(n.split(' ').at(-1).replace(/[\s()]/g, '')) && (r[2] != null ? pc(a, r[2]) : factRate(x, r[0], a)))],
+  [`^(\\d{4})년 매출은 ${A} (늘었는데|줄었는데), 그 가운데 ${A}[이가] (.+)에서 (늘었습니다|줄었습니다)\\.$`, (x, y, a, w, b, n, v) => { const T = x.f.sold, r = T.r.find(r => r[1].replace(/\s*\([^)]*\)/g, '').replace(/\s*\/\s*/g, '/').replace(/\s+/g, ' ').trim() === n), d = T.t - T.t1; return String(x.f.y) === y && !!r && is(a, Math.abs(d)) && is(b, Math.abs(r[3] - r[5])) && w[0] === v[0] && (w[0] === '늘') === d > 0 && (r[3] - r[5]) * d > 0 && Math.abs(r[3] - r[5]) <= Math.abs(d) + .1; }],
+  [`^올해 3분기 매출은 1년 전(?:과 거의 같습니다|보다 ${PC} (늘었습니다|줄었습니다))\\.$`, (x, a, w) => { const g = (x.q.rev / x.y.rev - 1) * 100; return a == null ? Math.abs(g) <= 3 : pc(a, Math.abs(g)) && dir(w, g); }],
+  [`^순이익이 앞 분기 ${A}에서 이번 분기 ${A}(?:으로|로) (늘었습니다|줄었습니다)\\.$`, (x, a, b, w) => is(a, x.at(1).ni) && is(b, x.q.ni) && dir(w, x.q.ni - x.at(1).ni)],
+  [`^(순이자이익|순수수료이익|보험손익|투자손익)은 1년 전 ${A}에서 ${A}(?:으로|로) (늘었습니다|줄었습니다)\\.$`, (x, n, a, b, w) => { const z = globalThis.WHYQ.co[x.t].s.find(z => ({이자: '순이자이익', 수수료: '순수수료이익', 보험: '보험손익', 투자: '투자손익'})[z[0]] === n); return !!z && is(a, z[2]) && is(b, z[1]) && dir(w, z[1] - z[2]); }],
+  [`^(\\d+)번에 나눠 (?:(\\d{4})년 (\\d+)월까지 )?냅니다\\.$`, (x, n, y, m) => { const f = globalThis.WHYQ.co[x.t].f; return f[3][0] === +n && (y == null ? !f[3][1] : f[3][1].startsWith(y + m.padStart(2, '0'))); }],
   [`^(\\d{4})년 매출의 ${PC}[가이] (.+)에서 나왔습니다\\.$`, (x, y, a, n) => String(x.f?.y) === y && !!x.f.sold.r.find(r => r[1].replace(/\s*\([^)]*\)/g, '').replace(/^㈜|㈜$|주식회사/g, '').replace(/\s+/g, ' ').trim() === n && pc(a, r[4]))],
   [`^매출은 1년 전보다 ${PC} (늘었습니다|줄었습니다)\\.$`, (x, a, w) => pc(a, Math.abs(x.g)) && dir(w, x.g)],
   [`^영업(이익|손실)은 ${A}입니다\\.$`, (x, k, a) => is(a, Math.abs(x.q.op)) && (k === '손실') === x.q.op < 0],
@@ -107,7 +115,7 @@ const R = [
   ['^보고서에 적힌 사 오는 곳은 (.+) 하나입니다\\.$', (x, n) => !!x.f?.buy?.some(b => b.s?.length === 1 && b.s[0][0] === n)],
   [`^지난 사업보고서를 보면 (.+) 가동률이 (\\d{4})년 ${PC}(?:에서 (\\d{4})년 ${PC}(?:으로|로) (올랐습니다|내렸습니다)|입니다)\\.$`, (x, n, y1, a, y2, b, w) => { const v = (r, y) => r.rate[y] ?? (r.nr || !r.cap[y] ? null : r.out[y] / r.cap[y] * 100), m = (x.f?.make || []).filter(r => (n === '공장' || n.replace(/\([^)]*\)/g, ' ').split(' ').every(z => r.t.replace(/\s|\([^)]*\)/g, '').includes(z.replace(/\s/g, '')))) && pc(a, v(r, y1)) && (!y2 || pc(b, v(r, y2)))); return m.length > 0 && (!y2 || +y2 === +y1 + 1 && dir(w, num(b) - num(a))); }],
   ['^만들 수 있는 양도 (늘었습니다|줄었습니다)\\.$', (x, w) => !!x.f.make.some(r => { const c = Object.keys(r.cap).sort(); return c.length > 1 && dir(w, r.cap[x.f.y] - r.cap[x.f.y - 1]); })],
-  [`^(.+)에 ${A}[을를]? 투자하기로 공시했습니다\\.$`, (x, n, a) => x.deals('inv').some(d => is(a, d.a / 1e8) && x.nameOk(n, d.n || '시설투자'))],
+  [`^(.+)에 ${A}[을를]? 투자하기로 공시했습니다\\.$`, (x, n, a) => x.deals('inv').some(d => is(a, d.a / 1e8) && (n === '새 시설' ? /투자/.test(d.n || '시설투자') : x.nameOk(n, d.n || '시설투자')))],
   [`^(\\d{4})년 매출의 ${PC}[가이] (.+) 한 곳에서 나왔습니다\\.$`, (x, y, p, n) => !!x.f.cust?.some(c => c[0] === n && c[2].some(z => z[1] != null && pc(p, z[1]) && has(z[2], z[1]))) && +y === x.f.y],
   [`^(?:(.+) )?시장 점유율이 (\\d{4})년 ${PC}에서 (\\d{4})년 ${PC}(?:으로|로) (올랐습니다|내렸습니다)\\.$`, (x, g, y1, a, y2, b, w) => !!x.f.comp?.some(z => z.y && z.r?.some(r => r[0] === 'me' && z.y.some((k, i) => k.includes(y1) && pc(a, r[3][i])) && z.y.some((k, i) => k.includes(y2) && pc(b, r[3][i])) && (/^[^|]*20\d\d/.test(r[4] || '') || has(r[4] || '', num(b))) && !z.r.some(o => o[0] !== 'me' && o[1] && (r[4] || '').includes(o[1])))) && dir(w, num(b) - num(a))],
   [`^같은 기간 (.+)[은는] ([\\d.]+)%p (올랐습니다|내렸습니다)\\.$`, (x, n, a, w) => !!x.f.comp?.some(z => z.r?.some(r => r[1] === n))],

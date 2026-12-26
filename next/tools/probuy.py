@@ -403,6 +403,28 @@ def hand(e, biz, a, K):
     U = {'원': 1, '천원': 1e3, '백만원': 1e6, '억원': 1e8}; o = [{'n': 0, 'i': r[3], 'k': r[2], 'g': r[1], 'u': r[5], 'o': r[4], 'a': r[6], 'p': r[7], 's': r[8], 'm': r[10] if len(r) > 10 else 0, 'l': -1, 'h': '', 'T': None, 'ok': 1, 'lost': [], 'cuts': [], 'tb': 90000, 'ent': '', 'cy': '', 'un': r[9] if len(r) > 9 else e['un'], 'q': r[0], 'ar': ['', [], []], 'c': [K.co.get(norm(q), '') for q in r[8]], 'hd': 1} for r in R]
     new = {(re.sub(r'\s', '', z['i']), round(z['a'] * U[z['un']])) for z in o if z['a'] is not None}
     return o if e.get('all') else o + [z for z in a if (re.sub(r'\s', '', z['i']), round((z['a'] or 0) * U.get(z['un'], 0))) not in new]
+LW = re.compile(r'㈜|\(주\)|주식회사|유한회사|(?i:(?<![a-z])(?:co|ltd|inc|corp|gmbh|llc|corporation|limited|b\.v|pte)(?![a-z]))')
+def unglue(q):
+    """'한솔제지홍원제지무림제지' → 셋. 같은 끝말이 되풀이되며 남김없이 나뉠 때만"""
+    for t in ('제지', '특수강', '철강', '금속', '화학', '산업', '상사', '전자', '물산', '제강'):
+        w = re.findall(rf'[가-힣A-Z]{{2,6}}?{t}', q)
+        if len(w) > 1 and ''.join(w) == q: return w
+    return [q]
+def late(z, me):
+    """줄의 끝쪽 칸에 법인 표시가 붙은 이름이 있는데 옮기지 못한 줄: '강남화성(주) 외', '흥국산업주식회사, 우림레미콘주식회사 등' → (이름들, 다른 곳도 있나)"""
+    c = [re.sub(r'\s+', ' ', x).strip() for x in z['q'].split(' // ')[0].split('|')]; own = norm(z['g']) + '|' + norm(z.get('co') or '') + '|' + norm(z['i']); last = max([k for k, x in enumerate(c) if re.fullmatch(r'\(?[\d,.]+\)?%?', x)] or [0])
+    for k in range(len(c) - 1, 0, -1):
+        t = c[k]
+        if not LW.search(t) or len(t) > 130 or re.search(r'습니다|합니다|\d{4}|^\(?[\d,.]+', t) or k < last - 6: continue
+        m = int(bool(re.search(r'(?:외|外|등)\s*$', t))); t = re.sub(r'\s*(?:외|外|등)\s*$', '', re.sub(r'^\W*-\s*|^수입, ', '', t))
+        if re.match(r'(?:\(주\)|㈜)', t): P = re.split(r',\s*|\s*(?=\(주\)|㈜)', t)
+        else: P = [y for x in re.split(r',\s*(?!\s*(?i:ltd|inc|llc|co\b|corp))', t) for y in re.split(r'(?<=[가-힣]\(주\))\s*(?=[가-힣A-Z]{2}(?!지점|공장))|(?<=[가-힣]㈜)\s*(?=[가-힣A-Z]{2})|(?<=Ltd\.)\s+(?=[A-Z])|(?<=Ltd)(?=[A-Z])|(?<=주식회사)(?=[가-힣]{3})', x)]
+        W = [re.sub(r'\s+(?:여수|울산|인천|양산)?공장$|\s*\(\*\)$', '', y).strip(' .,') for y in P if y.strip(' .,')]
+        if not W or len(W) > 8 or any(len(y) > 45 or len(y) < 2 or y.count('(') != y.count(')') or re.search(r'\*\*|지원|제조$|수입$', y) or good(y) != 1 for y in W): continue
+        if len(W) > 1 and ',' not in t and any(not LW.search(y) or re.search(r'지점$|(?:㈜|\(주\))\S+ \S', y) for y in W): continue   # '에이치엘비(주)헬스케어', '(주)드림텍 인탑스(주)수원지점': 어디서 끊을지 모름
+        if any(norm(y) == norm(me) or norm(y) in own.split('|') or norm(y) and norm(y) in own for y in W): continue
+        return W, m
+    return [], 0
 def main(src, deals, dst):
     REV = prochk.revenue(os.path.join(os.path.dirname(os.path.abspath(__file__)), os.environ.get('PROKR', '../public/prokr.js')))
     global KN; KN = K = Known(src, deals); O = {}; ODD = []; DL = json.load(gzip.open(deals)); n = collections.Counter(); two = False
@@ -493,6 +515,13 @@ def main(src, deals, dst):
         cv = prochk.cover([(z['tb'], z['a'], z['T']) for z in a])
         for z in a: z['cv'], z['cs'] = cv[z['tb']]; z.pop('T'); z.pop('n')
         for t, (p, w) in cv.items(): n['표 ' + w] += 1
+        for z in a:   # 매입처 칸이 있는데 이름을 못 옮긴 줄, 이름이 붙어 버린 줄
+            c0 = z['q'].split('|')[0].strip()
+            if not z['s'] and re.search(r'사업부문?$', z['i']) and LW.search(c0) and good(c0) == 1 and norm(c0) != norm(x['name']): z['g'] = z['g'] or z['i']; z['i'] = '매입'; z['s'], z['c'] = [c0], [K.co.get(norm(c0), '')]   # 품목 칸이 없이 매입처만 적은 표(뉴온)
+            if not z['s']:
+                W, m_ = late(z, x['name'])
+                if W: z['s'], z['c'], z['m'] = W, [K.co.get(norm(q), '') for q in W], m_; n['끝 칸에서 옮긴 매입처'] += 1
+            elif any(len(unglue(q)) > 1 for q in z['s']): W = [y_ for q in z['s'] for y_ in unglue(q)]; z['s'], z['c'] = W, [K.co.get(norm(q), '') for q in W]; n['붙은 이름을 뗀 줄'] += 1
         if a: O[f[:6]] = {'name': x['name'], 'year': y, 'no': x['reports'][y].get('no'), 'b': a, 'lost': LS}
         n['회사'] += bool(a); n['줄'] += len(a); n['금액 있는 줄'] += sum(z['a'] is not None for z in a); n['검산 맞은 줄'] += sum(z['ok'] == 1 for z in a); n['검산된 회사'] += any(z['ok'] == 1 for z in a); n['사 오는 곳 있는 줄'] += sum(bool(z['s']) for z in a); n['사 오는 곳 아는 회사'] += any(z['s'] for z in a); n['사 오는 곳'] += sum(len(z['s']) for z in a); n['상장사 상대'] += sum(bool(c) for z in a for c in z['c'])
     json.dump(O, gzip.open(dst, 'wt', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); print(dict(n)); print('단위 이상', ODD)

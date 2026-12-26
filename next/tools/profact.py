@@ -489,10 +489,13 @@ def unseen(R, M):
 GOAL = re.compile(r'(?:사업|영업|운영|매출|판매) ?(?:계획|목표)[^.|\n]{0,24}생산 ?능력(?:으로|을)|생산 ?능력(?:은|을|은 연간)?[^.|\n]{0,24}(?:사업 ?계획|매출 ?목표|목표 ?매출|영업 ?목표|초 생산 ?계획|판매 ?계획에 따른|목표 ?D/T)|사업 ?계획을 기재|사업 ?계획 ?대비|가동[률율](?:은|는)? ?(?:연간|생산|매출) ?계획 ?대비|매출 ?계획\)')
 GOALS = {'001230': '운송', '000880': '모멘텀|글로벌부문|보은|온산|여수사업', '010820': '전자자동', '180640': '한진(?!칼)|물류|택배|글로벌|에너지'}   # 한 부문만 그런 곳
 NOTGOAL = {'147830', '090080'}   # 시간으로 잰 가동률이 따로 있거나 실제 가장 많이 만든 양인 곳
+BASE = lambda s: norm(re.sub(r'(?:와|과|및)? ?그 ?(?:종속|계열|자회사).*$|(?:와|과) ?(?:종속|계열).*$', '', s))
 def onerow(R):
     """같은 매입 줄이 표 둘에 되풀이되면(휴림에이텍) 한 줄로. 매입처 이름과 비중은 있는 쪽 것을 써요"""
     O = []; S = {}
     for r in R:
+        r['g'] = r['g'].strip(' ,')
+        if r.get('a') == 0: r['a'] = None   # 금액 칸이 0이나 '-'인 줄: '0만'이라고 적지 않아요
         k = (re.sub(r'\s', '', r['i']), r.get('a'), r['g']); q = S.get(k) if r.get('a') and r['a'] > 1 else None
         if q is None: S[k] = r; O.append(r); continue
         if not q['s'] and r['s']: q['s'] = r['s']; q['q'] = r['q']; q.update({'m': r['m']} if r.get('m') else {})
@@ -553,15 +556,15 @@ def main(src):
         for e in o.get('cust', []) if AF else []:
             if norm(e[0]) in AF: e.append(2); n['관계기업인 고객'] += 1
         for x in (o.get('top') or {}).get('r', []) if AF else []:
-            if norm(x[0]) in AF: x.append(2); n['관계기업인 고객'] += 1
+            if BASE(x[0]) in AF: x.append(2); n['관계기업인 고객'] += 1
         if SU:
-            for e in o.get('cust', []):
-                if norm(e[0]) in SU: e.append(1); n['자회사인 고객'] += 1
             for x in (o.get('top') or {}).get('r', []):
-                if norm(x[0]) in SU: x.append(1); n['자회사인 고객'] += 1
+                if BASE(x[0]) in SU: x.append(1); n['자회사인 고객'] += 1
         if ch.get('c'):   # 표로는 못 읽고 '주요 매출처' 글에서 찾은 고객
             K = {norm(e[0]) for e in o.get('cust', [])} | {e[1] for e in o.get('cust', []) if e[1]}; W = [[a, b, [['', None, q, '', 0]], [], []] for a, b, q in ch['c'] if norm(a) not in K and (not b or b not in K)]
             if W: o['cust'] = (o.get('cust') or []) + W; n['글에서 찾은 고객'] += len(W)
+        for e in o.get('cust') or []:
+            if len(e) == 5 and (BASE(e[0]) in SU or BASE(e[0]) in AF): e.append(1 if BASE(e[0]) in SU else 2); n['자회사인 고객' if e[5] == 1 else '관계기업인 고객'] += 1
         if not any(b['s'] for b in o.get('buy', [])):
             if ch.get('u'): o['xu'] = ch['u']; n['글에서 찾은 매입처'] += 1
             elif ch.get('nou'): o['nou'] = ch['nou']

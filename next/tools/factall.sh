@@ -16,6 +16,7 @@ FACT=$W/fact python3 -B profact.py "$SRC"
 python3 -B linecheck.py "$SRC" "$W/fact" --hide || { echo "걸린 줄이 3%를 넘어 지금 자료를 그대로 뒀어요"; exit 1; }
 python3 -B progate.py "$PUB/fact" "$W/fact" "$NOW/fact-넘김.json" || { echo "지금 자료를 그대로 뒀어요"; exit 1; }
 python3 -B linecheck.py "$SRC" "$W/fact" "$PUB/ask" "${FILINGS:-/tmp/filings-kr}" || { echo "그 줄이 그 말을 하는지 보는 시험에 걸려 지금 자료를 그대로 뒀어요"; exit 1; }
+python3 -B test_custago.py "$W/fact" || { echo "큰 고객의 1년 전 값이 다른 고객의 값이거나 한 해 값이라 지금 자료를 그대로 뒀어요"; exit 1; }
 cp "$W/fact-감춘줄.json" "$NOW/생산-감춘줄.json"; cp make.json.gz buy.json.gz cust.json.gz comp.json.gz chsay.json.gz q3.json.gz sale.json.gz "$NOW/"; rm -rf "$PUB/.fact.old"; mv "$PUB/fact" "$PUB/.fact.old"; mv "$W/fact" "$PUB/fact"
 mkdir -p "${KEEP:-/tmp/fact-앞판}"; tar -czf "${KEEP:-/tmp/fact-앞판}/$(date +%Y%m%d-%H%M).tgz" -C "$PUB/.fact.old" .; rm -rf "$PUB/.fact.old"; ls -1t "${KEEP:-/tmp/fact-앞판}"/*.tgz | tail -n +4 | xargs -r rm --
 cd "$NOW"; python3 -B onefill.py   # 개요의 빈 매출 비중을 제품 탭의 표로. prointro.py 를 새로 돌린 날도 뒤에 한 번

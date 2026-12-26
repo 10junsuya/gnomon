@@ -230,7 +230,7 @@ def from_doc(ty, title, x):
     elif ty == 'inv' or (ty == 'sell' and '유형자산' in s):
         w = '취득' if ty == 'inv' else '처분'; money([w + '금액(원)', w + '가액(원)', w + '금액', '양수금액(원)', '양도금액(원)', '양수금액', '양도금액'], (['자산총액(원)', '자산총액', '지배회사의연결자산총액(원)', '연결자산총액(원)'], ['자산총액대비(%)', '자산총액대비', '지배회사의연결자산총액대비(%)', '연결자산총액대비(%)']), '자산'); d.update(t=tidy(F.any(w + '물건명', w + '목적물', '물건명', '취득대상', '자산명'), 60), who=corp(F.any('거래상대방', '거래상대', '거래상대방명') if '양수결정' not in s and '양도결정' not in s else F.side('회사명(성명)')), end=day(F.any(w + '예정일자', ('양수예정일자', '양수기준일'), ('양도예정일자', '양도기준일'), '등기예정일자'))); put(w + ' 목적', F.any(w + '목적', '양수목적', '양도목적'), 120); put('거래 상대와의 관계', F.any('회사와의관계')); key = d['t']
     elif ty in ('ma', 'sell'):
-        w = '취득' if ty == 'ma' else '처분'; nm = F.side('회사명') or F.side('회사명(국적)') or F.any(('발행회사', '회사명')); nm = re.sub(r'^1\.\s*(.+?)\s*2\..*$', r'\1 외', nm); nm = re.sub(rf'\s*\((?:{LAND})[^()]*\)$', '', nm); nm = '' if re.fullmatch(rf'(?:{LAND})(\s*\([^()]*\))?', nm.strip()) else nm; money([w + '금액(원)', '양수금액(원)', '양도금액(원)'], (['자기자본(원)', '자기자본(원)(C)'], ['자기자본대비(%)']), '자기자본'); w2 = '양수' if '양수결정' in s else '양도' if '양도결정' in s else w; tr = next((r[i + 1] for r in R if '거래상대' in sq(r[0]) for i, c in enumerate(r[:-1]) if lab(c) == '회사명(성명)' and not nil(r[i + 1])), ''); d.update(who=corp(tr), t=(corp(nm, 50) + f' 지분 {w}').strip(), end=day(F.any(w + '예정일자', ('양수예정일자', '양수기준일'), ('양도예정일자', '양도기준일'), '양수예정일자', '양도예정일자')))
+        w = '취득' if ty == 'ma' else '처분'; nm = F.side('회사명') or F.side('회사명(국적)') or F.any(('발행회사', '회사명')); nm = re.sub(r'^1\.\s*(.+?)\s*2\..*$', r'\1 외', nm); nm = re.sub(rf'\s*\((?:{LAND})[^()]*\)$', '', nm); nm = '' if re.fullmatch(rf'(?:{LAND})(\s*\([^()]*\))?', nm.strip()) else nm; money([w + '금액(원)', '양수금액(원)', '양도금액(원)'], (['자기자본(원)', '자기자본(원)(C)'], ['자기자본대비(%)']), '자기자본'); w2 = '양수' if '양수결정' in s else '양도' if '양도결정' in s else w; tr = next((r[i + 1] for r in R if '거래상대' in sq(r[0]) for i, c in enumerate(r[:-1]) if lab(c) == '회사명(성명)' and lab(r[i + 1]) != '회사명(성명)' and not nil(r[i + 1])), ''); d.update(who=corp(tr), t=(corp(nm, 50) + f' 지분 {w}').strip(), end=day(F.any(w + '예정일자', ('양수예정일자', '양수기준일'), ('양도예정일자', '양도기준일'), '양수예정일자', '양도예정일자')))
         p = F.any((w + '후소유주식수및지분비율', '지분비율(%)'), (w2 + '후소유주식수및지분비율', '지분비율(%)')); put('거래 뒤 지분율', p + '%' if num(p) is not None else ''); put(w + ' 방법', F.any(w + '방법')); put(w + ' 목적', F.any(w + '목적', w2 + '목적'), 120); put('하는 일', F.side('주요사업')); put('회사와의 관계', F.side('회사와관계')); key = nm
     elif ty == 'div':
         p = next((v for L, r in F.r for v in [r[-1]] if L and L[0].startswith('1주당배당금') and any('보통' in l for l in L)), ''); y = next((v for L, r in F.r for v in [r[-1]] if L and L[0].startswith('시가배당') and any('보통' in l for l in L)), '')
@@ -267,6 +267,9 @@ def from_doc(ty, title, x):
         g = lambda a, b: next((r[-1] for L, r in F.r if a in L and any(l.startswith(b) for l in L) and not nil(r[-1])), ''); a, b = g('변경전', '최대주주등') or g('변경전', '최대주주'), g('변경후', '최대주주등') or g('변경후', '최대주주')
         q = [num(g(z, '소유비율')) for z in ('변경전', '변경후')]; d.update(t='최대주주 변경', who=corp(b)); put('바뀌기 전', corp(a) + (f' {q[0]:g}%' if q[0] is not None else '')); put('바뀐 뒤', corp(b) + (f' {q[1]:g}%' if q[1] is not None else '')); put('사유', F.any('변경사유'), 120); put('인수 목적', F.any('지분인수목적')); put('바뀐 날', F.any('변경일자'))
         key = a and (b or F.any('변경사유')) and all(v is None or 0 <= v <= 100 for v in q)
+    elif ty == 'fraud':   # 원문을 하나도 받지 못한 채 표준 양식만 보고 쓴 줄: 금액 ÷ 자기자본이 적힌 비율과 맞을 때만 쓴다
+        money(['발생금액(원)', '횡령금액(원)', '배임금액(원)', '횡령배임금액(원)', '확인금액(원)', '사고금액(원)', '발생금액'], (['자기자본(원)', '자기자본'], ['자기자본대비(%)', '자기자본대비']), '자기자본'); w = '사실 확인' if '사실확인' in s else '진행 사항' if '진행' in s else '혐의 발생'
+        d['t'] = '횡령·배임 ' + w; put('내용', F.any('사고발생내용', '횡령배임내용', '혐의내용', '발생내용'), 140); key = d.get('amt') and ok is True
     elif ty == 'etc': d['t'] = tidy(F.any('제목'), 90); put('내용', F.any('주요내용'), 200); put('확인한 날', F.any('이사회결의일(결정일)또는사실확인일')); key = d['t']
     elif ty == 'ceo':
         g = lambda a: next((r[-1] for L, r in F.r if any(l == a or l == a + '대표이사' for l in L) and not nil(r[-1])), ''); d.update(t='대표이사 변경', who=tidy(g('변경후'), 40)); put('바뀌기 전', g('변경전')); put('바뀐 뒤', g('변경후')); put('사유', F.any('변경사유')); put('바뀐 날', F.any('변경일자', '변경일')); key = g('변경후')
@@ -340,6 +343,17 @@ def parts(s):
     p = PART.split(s or ''); return {tidy(k): tidy(v) for k, v in zip(p[1::2], p[2::2]) if tidy(v)} if len(p) > 2 and not tidy(p[0]) else {}
 
 
+DATE = re.compile(r"(20\d\d|'?\d\d)\s*[년.\-/]\s*(\d{1,2})\s*[월.\-/]\s*(\d{1,2})\s*일?")
+def moved(a, b):
+    """긴 글에서 날짜 하나만 바뀌었으면 [무슨 날, 앞, 뒤]. 예: 지급 조건 글의 잔금 날만 한 해 미룬 것 (젠큐릭스)"""
+    A, B = list(DATE.finditer(a)), list(DATE.finditer(b))
+    if len(A) != len(B) or not A or pure(DATE.sub('', a)) != pure(DATE.sub('', b)): return None
+    D = [(x, y) for x, y in zip(A, B) if day(x[0]) != day(y[0])]
+    if len(D) != 1 or not day(D[0][0][0]) or not day(D[0][1][0]): return None
+    x, y = D[0]; w = sq(a[max(0, x.start() - 16):x.start()]); f = next((n for q, n in ((r'잔금일?[:(]?$', '잔금 날'), (r'중도금[^:]*[:(]?$', '중도금 날'), (r'계약금[^:]*[:(]?$', '계약금 날'), (r'지급일?[:(]?$', '돈 주는 날'), (r'납입일?[:(]?$', '돈 넣는 날')) if re.search(q, w)), '')
+    iso = lambda d: f'{d[:4]}-{d[4:6]}-{d[6:]}'; return (f, iso(day(x[0])), iso(day(y[0]))) if f else None
+
+
 def fixes(rs):
     """정정표 줄 → [이름, 앞, 뒤]. 긴 글은 [이름, '', ''] (글이 바뀜)"""
     out, seen, path = [], set(), ''
@@ -351,6 +365,7 @@ def fixes(rs):
         if len(r) < 3: continue
         L = [tidy(re.sub(r'^\s*[\-※]?\s*\d+(-\d+)?\s*[.)]\s*', '', c)) for c in r[:-2]]; L = [l for l in dict.fromkeys(L) if l]; f = re.sub(r'\s*[/>]\s*|\s+-\s*(?=[가-힣])|(?<=간)-(?=[종시])', ' ', re.sub(r'^\s*(계약|투자)\s?내역\s*(?:中|중|[-/>:])?\s*(?=[가-힣])', '', ' '.join(L)))[:44].strip(); a, b = [(lambda v, d: f'{d[:4]}-{d[4:6]}-{d[6:]}' if d and re.fullmatch(r'[\d\s년월일.\-/]+', v) and len(v) < 16 else v)(tidy(v), day(v)) for v in r[-2:]]
         if not f or sq(a) == sq(b) or SKIPF.search(sq(f)): continue
+        if max(len(a), len(b)) > 64 and (z := moved(a, b)): f, a, b = z
         long = max(len(a), len(b)) > 64; row = [f, '', ''] if long else [f, a or '-', b or '-']
         if (k := json.dumps(row)) in seen or (row[2] and ISAMT(f) and ('금액', a, b) in seen): continue
         seen.add(('금액', a, b))
@@ -370,6 +385,26 @@ def before(fx):
     """정정표가 말하는 고치기 전 금액과 끝나는 날, 고친 뒤 금액. 앞판을 찾는 열쇠"""
     A = [(num(a), num(b)) for f, a, b in fx if re.search('계약금액|투자금액|취득금액|처분금액|권면|보증금액|대여금액', sq(f)) and not re.search('해지|조건|최초|기존', f)]; A = [z for z in A if z[0] or z[1]]
     E_ = [day(a) for f, a, _ in fx if re.search('종료일', f)]; return (A[0] if len({z for z in A}) == 1 else (None, None)) + (E_[0] if len(E_) == 1 else '',)
+
+
+NUMS = re.compile(r'\d[\d,.]{5,}\d')
+def olds(rs):
+    """정정표의 '정정 전' 칸에 적힌 큰 수들과 글. 앞판을 가려내는 열쇠 (금액의 점과 쉼표를 섞어 쓴 표도 있다)"""
+    L = [str(r[-2]) for r in rs if len(r) > 2]; return {int(re.sub(r'\D', '', z)) for c in L for z in NUMS.findall(re.sub(r'(?<=\d)\s*([,.])\s*(?=\d)', r'\1', c))}, pure(' '.join(L))
+
+
+VAGUE = re.compile(r'^(기타)?(판매|상품|제품|용역|물품)?(공급|판매공급)(계약)?(체결)?$')
+def heir(j, i, old):
+    """고친 공시 i의 앞판이 j일 수 있나. 같은 날 여러 계약을 한꺼번에 고치면 날짜와 상대만으로는 남의 계약에 붙는다 (하나기술 124억 ← 227억).
+    금액이 같거나, 정정표의 정정 전 칸에 j의 금액이 적혔거나, 이름과 시작한 날이 모두 같아야 한다. 이름이 다르면 정정표에 옛 이름이 있거나 금액이 맞아야 한다"""
+    if i.get('u') or j.get('u'): return True
+    a, b, x, y = j.get('amt') or 0, i.get('amt') or 0, pure(j['t']), pure(i['t']); nm = x == y; like = nm or x in y or y in x or difflib.SequenceMatcher(None, x, y).ratio() > .6
+    was = len(x) > 3 and x[:14] in old[1]; s = bool(j.get('s')) and j.get('s') == i.get('s')
+    if a and a in old[0]: return True
+    if a and b and abs(a - b) <= max(2, b * 1e-6): return like or was or s or VAGUE.match(x) is not None
+    if not a: return like or was or s or VAGUE.match(x) is not None      # 숨겼던 금액을 밝힌 것
+    if not b: return nm or was
+    return nm and s
 
 
 # ── 한 회사: 처음 공시와 고친 공시 잇기 ─────────────────────────────────
@@ -447,6 +482,12 @@ def company(L, doc, det, per=None):
             b0, _, e_ = before(fixes(rs)); near = lambda x, y: abs(x - y) <= max(2, abs(y) * 1e-6)
             if b0:                                                               # 정정표의 '정정 전 금액'이 앞판의 금액과 달라야 할 까닭이 없다: 맞는 것이 있으면 그것만, 다 다르면 잇지 않는다
                 hit = [j for j in c if j.get('amt') and near(j['amt'], b0)]; c = hit or [j for j in c if not j.get('amt')]
+            old = olds(rs)
+            if ty in ('con', 'inv', 'ma', 'sell') and rs:
+                c = [j for j in c if heir(j, i, old)]; tie = lambda j: not e_ or not j.get('end') or j['end'] == e_
+                if ty == 'con' and any(tie(j) for j in c): c = [j for j in c if tie(j)]
+                if not c and i.get('amt'):                                       # 적힌 날짜가 이번 날짜뿐이면 이름, 정정 전 금액, 정정 전 끝나는 날로 찾는다
+                    c = [j for j in same if j.get('amt') and pure(j['t']) == pure(i['t']) and tie(j) and (j['amt'] in old[0] or near(j['amt'], i['amt'])) and (not j.get('s') or not i.get('s') or j['s'] == i['s'])]
             if e_ and len(c) > 1: c = [j for j in c if j.get('end') == e_] or c
             if len(c) > 1 or (c and ty in ('con', 'inv')):
                 nk = lambda s: re.sub(r'[^가-힣a-z0-9]', '', (s or '').lower()); sc = lambda j: 4 * (nk(j['t']) == nk(i['t'])) + 2 * (j.get('end') == i.get('end')) + 2 * (bool(i.get('amt')) and j.get('amt') == i.get('amt')) + 2 * (nk(j.get('who')) == nk(i.get('who'))) + (j.get('s') == i.get('s'))
@@ -459,6 +500,9 @@ def company(L, doc, det, per=None):
                 n = {**({} if r else {k: v for k, v in j.items() if k not in ('no', 'fix')}), **i, **keep, 'no0': j.get('no0', j['no']), 'fix': h}
                 if not r and not j.get('u'): n.pop('u', 0); n['t'] = j['t']; n['late'] = 1   # 고친 판을 못 읽음: 앞판 값이라고 밝힌다
                 if per is not None: per[no] = dict(r=r, off=i['off'], root=n['no0'], a=j.get('amt'), e=j.get('end'), w=j.get('who'), fix=h[-1][2], why=why)
+                said = j.get('amt') in old[0] or (any(ISAMT(sq(f[0])) and (num(f[1]) or 0) > 0 for f in fixes(rs)) and ty not in ('con', 'inv', 'ma', 'sell'))   # 정정표가 금액을 고쳤다고 말한 때에만 금액이 달라졌다고 한다
+                if not said and j.get('amt') != n.get('amt'): a0 = None; n.pop('a0', 0)
+                if per is not None and not said: per[no]['a'] = None
                 if a0 and n.get('amt') and a0 != n['amt']: n['a0'] = a0
                 if e0 and n.get('end') and e0 != n['end']: n['e0'] = e0
                 out.remove(j); out.append(n); continue

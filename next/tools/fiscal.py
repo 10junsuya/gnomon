@@ -121,8 +121,26 @@ def main(FL, BK):
                 if any(full(fy, k) is None for k in ('rev', 'op', 'ni')) and any(S0.values()) and r.get('mdna'):
                     a = last(Y, r['mdna'], S0)
                     if a: z.setdefault('yr', {})[y] = a
+        if 'off' not in z and t and not z.get('yr'):   # 사업보고서 글이 없으면, 9월 말 보고서의 요약재무정보에 적힌 지난 두 해. 앞 해가 우리 네 분기의 합과 같을 때만 (신영증권)
+            F = align({r[0]: r[1:] for r in raw[c]['q']}, cols, m); y = cal(fis('2026Q3', m)[:4] + 'Q4', m)[:4]; y = str(int(y) - (0 if z.get('full') else 1)); fy = fis(cal_of_year(y, m), m)[:4]
+            full = lambda y, k: (lambda v: None if None in v else sum(v) / 1e8)([(F.get(f'{y}Q{j}') or {}).get(k) for j in (1, 2, 3, 4)])
+            if any(full(fy, k) is None for k in ('rev', 'op', 'ni')) and (a := digest(Y, t, {k: full(int(fy) - 1, k) for k in IS})): z['yr'] = {y: a}
         out[c] = z
     json.dump(out, open(PATH, 'w'), ensure_ascii=False, separators=(',', ':')); print('결산 달이 12월이 아닌 곳', len(out), '못 맞추는 곳', sum('off' in z for z in out.values()), '한 해 값을 읽은 곳', sum('yr' in z for z in out.values()), '목록의 결산 달과 다른 곳', st['기간 다름'])
+
+
+def digest(Y, t, S0):
+    """요약재무정보 표의 마지막 두 칸(지난해, 그 앞 해)에서 지난해 값. 그 앞 해가 우리 값과 둘 넘게 같을 때만"""
+    m = re.search(r'(?ms)^## [^\n]*요약 ?재무정보[^\n]*\n(.*?)(?=^## )', t); out = {}
+    for T in Y.tables(m[1]) if m else []:
+        R = {}
+        for l in T:
+            p = [x.strip() for x in l.split(' | ')]; n = Y.name(p[0]); k = next((k for k in IS if Y.PAT[k].match(n)), None)
+            if k and k not in R and len(p) > 3 and None not in [Y.num(x) for x in p[-2:]]: R[k] = [Y.num(x) for x in p[-2:]]
+        for sc in Y.U.values():
+            hit = [k for k in R if S0.get(k) is not None and abs(S0[k]) > 3 and Y.near(R[k][1] * sc, S0[k], .002, .06)]
+            if len(hit) >= 2: [out.setdefault(k, round(R[k][0] * sc, 2)) for k in hit]
+    return out
 
 
 def last(Y, m, S0):

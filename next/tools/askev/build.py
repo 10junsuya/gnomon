@@ -4,7 +4,7 @@
 질문의 원문은 src:[[문서 번호, 줄, 원문]]"""
 from frames import *
 import glob, gzip, json, os, re, sys
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")); import linecheck as LC
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")); import linecheck as LC, samenum
 OUT=os.environ.get('ASKOUT') or H+'/../../public/ask'
 def docs(c):
     R=[]
@@ -90,6 +90,7 @@ if __name__=='__main__':
         o['q']=LLM.get(c,[])+o['q']
         for b in bad(o): drop.append((c,)+b)
         sure_late(c,o)
+        o=json.loads(samenum.flat(json.dumps(o,ensure_ascii=False)))   # 12%에서 12%로 바뀌었다는 말
         s=f'(window.PROASK=window.PROASK||{{}})["{c}"]={json.dumps(o,ensure_ascii=False,separators=(",",":"))};'
         open(f'{OUT}/{c}.js','w',encoding='utf8').write(s); ok.append(c); n+=1; k+=len(o['q']); z+=len(s.encode())
     if not sys.argv[1:] and not os.environ.get('ASKOUT'): open(H+'/../../src/askidx.js','w').write('// tools/askev/build.py 가 만든다. 분기보고서까지 읽은 회사\nexport const ASKED = new Set((\''+' '.join(ok)+'\').split(\' \'));\n')

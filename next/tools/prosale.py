@@ -410,7 +410,7 @@ def hand(e, biz, y, R0):
     w = lambda v: re.sub(r'\s+', ' ', v); T = w('\n'.join(s for t, s in biz.items() if t[:2] in ('2.', '4.'))); u = {'원': 1e-8, '천원': 1e-5, '백만원': 1e-2, '억원': 1}[e['un']]
     if not all(w(r[0]) in T for r in e['rows']) or abs(sum(r[4] for r in e['rows']) - e['t']) > 1e-4 * abs(e['t']): return None
     m = lambda v: None if v is None else round(v * u, 2)
-    return {'y': int(y), 'k': round(m(e['t']) / R0, 4) if R0 else None, 't': m(e['t']), 't1': m(e['t1']), 'r': [[r[1], r[2], r[3], m(r[4]), round(r[4] / e['t'] * 100, 2), m(r[5]), r[0]] for r in e['rows']]}
+    return {'y': int(y), **({'gp': e['gp']} if e.get('gp') else {}), 'k': round(m(e['t']) / R0, 4) if R0 and not e.get('gp') else None, 't': m(e['t']), 't1': m(e['t1']), 'r': [[r[1], r[2], r[3], m(r[4]), round(r[4] / e['t'] * 100, 2), m(r[5]), r[0]] for r in e['rows']]}
 FN = re.compile(r'\s*\((?:주|\*)(?: ?\d|,)*\)(?=$|,)')
 MON = {'원': 1e-8, '천원': 1e-5, '만원': 1e-4, '백만원': 1e-2, '억원': 1}
 def third(biz, y, R0, V, k0):
@@ -448,7 +448,7 @@ def main(src, dst):
         if r and not proof(r): n['다시 재서 버린 표'] += 1; r = None
         if not r or (r['k'] or 1) < .5:   # 못 읽었거나 회사 매출의 절반이 안 되는 표뿐이면, 회사 매출과 꼭 맞는 칸을 한 번 더 찾아요
             r2 = prosale2.read(b, y[:4], R0) or (not r and prosale2.broker(b, y[:4]) or None); n['두 번째 읽는 법'] += bool(r2); r = r2 or r
-        if r: o['sold'] = {k: r[k] for k in ('y', 'k', 't', 't1', 'r')}; n['표'] += 1; n['회사 매출과 같은 표'] += bool(r['k'] and abs(r['k'] - 1) < .012); n['앞 해도'] += bool(r['t1'])
+        if r: o['sold'] = {k: r[k] for k in ('y', 'k', 't', 't1', 'r', 'gp') if k in r}; n['표'] += 1; n['회사 매출과 같은 표'] += bool(r['k'] and abs(r['k'] - 1) < .012); n['앞 해도'] += bool(r['t1'])
         if not r or (r['k'] or 1) < .5:
             r3 = third(b, y[:4], R0, V, (r or {}).get('k') or 0)
             if r3: o['sold'] = r3; n['셋째 읽는 법'] += 1

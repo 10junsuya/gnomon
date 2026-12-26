@@ -6,6 +6,7 @@
 import collections, gzip, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import probig, prochk, prodiv, procost, promatch, prorel
+import proago
 from procust import Known, clean, good, norm, pieces, LAW
 FI = os.environ.get('FILINGS', '/tmp/filings-kr'); n_ = lambda s: re.sub(r'\s+', ' ', s).strip()
 U = {'원': 1e-8, '천원': 1e-5, '백만원': 1e-2, '억원': 1.0}
@@ -17,12 +18,12 @@ TEN = re.compile(r'(?:10 ?%|10 ?퍼센트|100분의 ?10) ?(?:을|를|의)? ?(?:�
 WHO_ = re.compile(r'고객|거래처|매출처|업체|회사|기업|그룹|^\W?[가-하A-Z]\W?$|^[A-Z]{1,2}\W?[사社]|[A-Z가-하] ?(?:사|社)$|은행|공사$|공단$|Ltd|Inc|Corp|Co\b', re.I); NOWHO = re.compile(r'자산|부채|매출$|수익$|이익|비용|부문|대한민국|한국$|중국$|미국$|베트남$|유럽$|일본$|아시아|기타|재화나|시점에|걸쳐|국가$|아프리카|아메리카|오세아니아|^국[내외]$|해외|^외국$|채권|관련 금액|사업부|지배기업$')
 NONE = re.compile(r'(?:고객|거래처|매출처|거래 ?상대방).{0,30}(?:없|존재하지|해당 ?사항)|해당 ?사항 ?(?:이 ?)?없')
 BADN = re.compile(r'^(?:합 ?계|소 ?계|계|기 ?타|총 ?.*|매출액?|수 ?익.*|비 ?율|비 ?중|구 ?분|부 ?문|고객 ?(?:유형|구분)|주요 ?고객.*합계|주요 ?고객(?:사|명)?|.*합계|당 ?분?기.*|전 ?분?기.*|3개월|누 ?적|누계|영업수익|외부 ?고객.*|.*부문|국내|해외|그 외.*|기업전체.*|\d.*)$')
-def nine(P):
+def nine(P, Y='2026'):
     Q = P['Q']; ix = P['cols'].index('rev')
     def f(c):
         v = P['co'].get(c)
         if not v or v[4] != '12': return None
-        r = dict(zip(Q[v[6]:], v[7])); q = [(r.get(f'2026Q{i}') or [None] * 9)[ix] for i in (1, 2, 3)]
+        r = dict(zip(Q[v[6]:], v[7])); q = [(r.get(f'{Y}Q{i}') or [None] * 9)[ix] for i in (1, 2, 3)]
         return None if None in q else sum(q)
     return f
 REV_ = re.compile(r'\W*(?:[ⅠI1]\s*\.?\s*)?(?:영업수익|매출액|매출|수익 ?\(매출액\)|수익)\s*(?:\(.*\))?\s*')
@@ -379,8 +380,27 @@ def plain(text, rev, kind='연결'):
                 break
     if best_: best_.update(when(L))
     return best_
+BASE = lambda s: norm(re.sub(r'(?:와|과|및)? ?그 ?(?:종속|계열|자회사).*$|(?:와|과) ?(?:종속|계열).*$', '', s))
+def kinof(text, names):
+    """고객 이름 → 1 자회사(지분 절반 넘음), 2 관계기업. 3분기보고서의 지분율 표에서 그 이름이 첫 두 칸에 있는 줄만 봐요"""
+    W = {BASE(x) for x in names if len(BASE(x)) >= 3 and good(clean(x)) != -1 and not re.fullmatch(r'대한민국|한국|미국|중국|일본|베트남|인도|정부', BASE(x))}; O = {}
+    if not W: return O
+    L = text.split('\n'); e = next((i for i, l in enumerate(L[1:], 1) if l.startswith('=== ')), len(L)); cut = lambda x: norm(re.sub(r'\s*\((?:\*|주)[^)]*\)$', '', x))
+    for i, l in enumerate(L[:e]):
+        if '|' not in l: continue
+        c = [n_(x) for x in l.split('|')]; w = next((cut(x) for x in c[:2] if len(x) < 60 and cut(x) in W), None)
+        P_ = [float(m[1]) for x in c[1:] for m in [re.fullmatch(r'(\d{1,3}\.\d+|100) ?%?', x)] if m]
+        if not w or not P_ or P_[0] <= 0 or any(re.fullmatch(r'[\d,]+ ?주', x) for x in c): continue
+        a = i
+        while a > 0 and '|' in L[a - 1] and i - a < 90: a -= 1
+        x = ' '.join(L[a:min(i, a + 3)]) + ' ' + ' '.join(z[-140:] for z in [z for z in L[max(0, a - 5):a] if z.strip()][-3:])
+        if not re.search('지분|소유|투자비율', x) or re.search(r'주주|최상위|매출처|매출액|의결권|단순투자|최초취득', x): continue
+        sub, aff = re.search('종속|연결 ?대상', x), re.search('관계 ?기업|공동 ?기업|관계회사', x + ' ' + c[0])
+        k = 1 if sub and not (aff and P_[0] <= 50) else 2 if aff and P_[0] <= 50 else 0
+        if k and O.get(w) != 1: O[w] = k
+    return O
 def main(src, deals, dst):
-    t = open(os.environ.get('PROKR') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '../public/prokr.js'), encoding='utf-8').read(); P = json.loads(re.sub(r';?\s*$', '', t.split('window.PROKR=', 1)[1].split('\n')[0])); R9 = nine(P); K = Known(src, deals); globals()['KN'] = K; O = {}; n = collections.Counter()
+    t = open(os.environ.get('PROKR') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '../public/prokr.js'), encoding='utf-8').read(); P = json.loads(re.sub(r';?\s*$', '', t.split('window.PROKR=', 1)[1].split('\n')[0])); R9 = nine(P); R8 = nine(P, '2025'); K = Known(src, deals); globals()['KN'] = K; CN = {k: [e['n'] for e in v.values()] for k, v in json.load(gzip.open('cust.json.gz', 'rt', encoding='utf-8'))['cust'].items()} if os.path.exists('cust.json.gz') else {}; O = {}; n = collections.Counter()
     for f in sorted(os.listdir(src)):
         c = f[:6]; x = json.load(gzip.open(os.path.join(src, f), 'rt', encoding='utf-8')); o = {}; ys = [k for k, r in x['reports'].items() if r.get('biz')]; q = f'{FI}/{c}.txt.gz'
         if os.path.exists(q):
@@ -396,6 +416,11 @@ def main(src, deals, dst):
             u = affs(t0)
             if u: o['affs'] = u
             if v: o['div'] = v; n['부문 매출'] += 1
+            if z and 'r' in z:   # 1년 전 값과, 표나 글에 적힌 진짜 이름 (proago.py)
+                L9 = t0.split('\n'); s9 = [i for i, l in enumerate(L9) if l.startswith('=== ')]; L9 = L9[s9[0] if s9 else 0:s9[1] if len(s9) > 1 else len(L9)]
+                y9 = proago.ago(L9, z['r'], None if z.get('sep') else R8(c))
+                if y9: z['y'] = [[i, *v[:3]] for i, v in sorted(y9.items())]; n['고객의 1년 전 값'] += len(y9)
+                for i, (w9, q9) in proago.names(L9, z['r']).items(): z['r'][i][0] = w9; z['r'][i][3] = (z['r'][i][3][:200] + (' / ' + q9 if q9 else ''))[:420]; n['원문에서 찾은 고객 이름'] += 1
             if z and 'r' in z:   # 가린 고객과 금액이 똑같은 특수관계자
                 nm = [[i, q_, K.co.get(norm(q_), ''), l_] for i, q_, l_ in promatch.find(t0, z['r'], x['name'])]
                 if nm: z['nm'] = nm; n['가린 고객을 이은 회사'] += 1
@@ -411,6 +436,10 @@ def main(src, deals, dst):
                         if mk and not N: o['mku'] = mk; n['u 가림'] += 1
                     if N: o[k] = [list(v) for v in N]; n[k + ' 이름'] += 1
                     if no: o['no' + k] = no; n[k + ' 안 밝힘'] += 1
+        if os.path.exists(q):   # 고객으로 나온 이름이 이 회사의 자회사나 관계기업인지 지분율 표에서 한 번 더
+            for w9, k9 in kinof(t0, [r[0] for r in (o.get('top') or {}).get('r', [])] + [r[0] for r in o.get('c', [])] + CN.get(c, [])).items():
+                s9 = o.setdefault('subs' if k9 == 1 else 'affs', [])
+                if w9 not in s9 and not (k9 == 2 and w9 in (o.get('subs') or [])): s9.append(w9); n['지분율 표로 안 자회사' if k9 == 1 else '지분율 표로 안 관계기업'] += 1
         if o: O[c] = o
     json.dump(O, gzip.open(dst, 'wt', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); print(dict(n))
 if __name__ == '__main__': main(*sys.argv[1:4])

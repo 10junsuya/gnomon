@@ -47,20 +47,7 @@ def fin(t, a, b):
             p = next((n for n in R if re.fullmatch(up, n)), None); q = next((n for n in R if re.fullmatch(dn, n)), None)
             if p and q and R[p][0] > 0 and R[q][0] != 0: out.append([lab, r2(R[p][0] - abs(R[q][0])), r2(R[p][1] - abs(R[q][1])), [p, q]])
     return out
-FINE = re.compile(r'과징금[^.|]{0,44}?(?<![\d,.])([\d,]+(?:\.\d+)?)\s*(천원|백만\s?원|억\s?원|원)')
-def fine(t, a, b, nm):
-    for l in t[a:b]:                                                       # 주석: "당분기 중 … 과징금 … 58,065,000천원"
-        if '과징금' in l and re.search(r'당분기|당기', l) and re.search(r'부과받|부과된|납부|인식|계상', l) and not re.search(r'환급|환입|취소되|승소|전기 중|전분기 중|예상되는|추정하여|면제', l):
-            for c in l.split('|'):
-                if re.search(r'당분기|당기 ?중', c) and (m := FINE.search(c)) and not re.search(r'20(1\d|2[0-5])년', c[max(0, m.start() - 160):m.end()]): return [r2(num(m[1]) / UN[re.sub(r'\s', '', m[2])]), '올해 1~9월', re.sub(r'\s+', ' ', c).strip()[:220]]
-    best = None
-    for l in t[a:b]:                                                       # 제재 현황 표: 2026.06 | 공정거래위원회 | 회사 | 과징금 부과 | 57,473백만원
-        if '과징금' in l and re.match(r'\s*(20)?26[.년\-/]', l) and nm[:2] in l and not re.search(r'면제|취소|유예|환급', l):
-            m = next((x for c in l.split('|') if (x := re.fullmatch(r'\s*(?:약 ?)?([\d,]+(?:\.\d+)?)\s*(천원|백만\s?원|억\s?원|원)\s*(?:부과)?\s*', c))), None) or re.search(r'과징금[^\d|]{0,14}([\d,]+(?:\.\d+)?)\s*(천원|백만\s?원|억\s?원|원)', l)
-            if m:
-                v = r2(num(m[1]) / UN[re.sub(r'\s', '', m[2])])
-                if best is None or v > best[0]: best = [v, '올해', re.sub(r'\s+', ' ', l).strip()[:220]]
-    return best
+from finetab import fine, pay   # 과징금은 개요, 질문, 대본이 같은 표를 쓴다
 OWE = re.compile(r'(단기 ?차입금|단기 ?사채|유동성?(장기)?(차입금|사채|회사채|차입부채)|유동성(장기)?부채|기업어음|유동금융부채|전환사채|신주인수권부사채)(\((유동|단기)\))?')
 def owe(t, H2, lab, cl):
     """재무상태표: 바로 쓸 돈(현금과 단기 금융상품)과 1년 안에 갚을 차입금·사채"""
@@ -135,7 +122,9 @@ for f in sorted((f for d in SRC for f in glob.glob(d + '/*.txt.gz')), key=lambda
     if year: YR.append(c)
     rev = max((v[7][P['Q'].index('2026Q3') - v[6]] or [0])[0] or 0, 1) if 0 <= P['Q'].index('2026Q3') - v[6] < len(v[7]) else 1
     x = fine(t, 0, end, v[0])
-    if x and x[0] >= max(5, rev * .005) and x[0] < rev * 10: o['f'] = x; T['과징금'] += 1
+    if x and x[0] >= max(5, rev * .005) and x[0] < rev * 10:
+        o['f'] = x; T['과징금'] += 1; z = pay(t, 0, end, x[0])
+        if z: x.append(z)
     x = [z for z in imp(t, H2, lab, year) if z[1] >= max(5, rev * .01)]
     if x: o['m'] = x; o['p'] = '한 해' if year else '1~9월'; T['손상'] += 1
     row = v[7][P['Q'].index('2026Q3') - v[6]] if 0 <= P['Q'].index('2026Q3') - v[6] < len(v[7]) else None; cl = row[P['cols'].index('cl')] if row and 'cl' in P['cols'] else None
