@@ -1,12 +1,27 @@
 // 말로 찾기의 둘째 읽기. 브라우저 규칙이 못 읽은 말이 남은 문장만 AI 가 옮긴 조건 글자로 읽는다. 옮긴 것은 여기서 다시 검사하고, 우리말로 되읽어 사용자가 고르게 한다.
 // 자료(public/seekai.js 의 window.SEEKAI, 문장 → 답)가 없으면 아무것도 바뀌지 않는다. 시험: node tools/test_seekai.mjs
-import {MT, EVT, say, OPS, L4} from './proseek.js';
+import {hasGood, MT, EVT, STN, say, OPS, L4} from './proseek.js';
 const F = new Set(['rate', 'cust', 'ord']), S = s => String(s || '').replace(/\s+/g, ''), num = s => (/^-?\d+(\.\d+)?$/.test(s) ? +s : NaN), money = k => ['won', 'end'].includes(MT[k]?.u);
 /* 업종 묶음 말. AI 가 업종 이름 대신 이 말을 써도 알아듣는다. 화면 규칙(proseek.js 의 NICK)과 같은 묶음이다 */
 const KIN = {건설사: ['건설', '전문 건설'], 조선사: ['조선'], 게임사: ['게임'], 금융사: ['은행', '보험', '증권', '금융 서비스', '투자·신탁'], 바이오: ['연구개발(바이오 등)', '제약 원료·바이오'], 제약사: ['의약품', '제약 원료·바이오'], 제약: ['의약품', '제약 원료·바이오'], 증권사: ['증권'], 보험사: ['보험'], 항공사: ['항공 운송'], 항공: ['항공 운송'], 통신사: ['통신'], 해운사: ['해운'], 철강사: ['철강'], 지주사: ['지주·투자'], 지주회사: ['지주·투자'], 화학: ['기초 화학', '기타 화학', '합성수지·고무'], 유통: ['종합 소매', '소매', '온라인 쇼핑', '도매·상사'], '자동차 부품사': ['자동차 부품'], 식품사: ['식품']};
+/* 고침 6~8에서 생긴 꼴. 글자는 시험(tools/seek_test.mjs 의 dsl)과 같다. undefined 면 여기 것이 아니고, null 이면 꼴이 틀린 것
+   not(조건&조건) 묶어 빼기, !조건 그 조건에 맞는 곳 빼기, co 와 cog 다른 회사의 값과 증가율, m:항목:ih[:g][:x배 | :v폭], vs:가>나:3y | :q, vg:가>나:x2, p 매출 품목, s 지금 상태, b 매입처, e:이름:d날수 | :up */
+const NOs = z => (z ? {no: 1} : {}), wide = z => { const m = /^([xv])(\d+(?:\.\d+)?)$/.exec(z || ''); return !z ? {} : m && +m[2] > 0 ? {[m[1]]: +m[2]} : null; };
+function fresh(s, X) {
+  const {P, W, F: D} = X, met = k => MT[k] && !F.has(k); let m;
+  if (s[0] === '!') { const z = und(s.slice(1), X); return z && !z.no && z.t !== 'top' && z.t !== 'e' ? {...z, no: 1} : null; }
+  if ((m = /^not\((.+)\)$/.exec(s))) { const a = m[1].split('&').map(z => und(z, X)); return a.every(z => z && z.t !== 'top' && z.t !== 'not') ? {t: 'not', a} : null; }
+  if ((m = /^co(g?):(\w+):(hi|lo):([^:]+)(?::([^:]+))?$/.exec(s))) { const b = P.co[m[4]] ? m[4] : Object.keys(P.co).find(z => S(P.co[z][0]) === S(m[4])), w = wide(m[5]); return b && met(m[2]) && w && !(w.v && money(m[2]) && !m[1]) && !(w.x && m[1]) ? {t: 'co', k: m[2], b, n: P.co[b][0], d: m[3] === 'lo' ? -1 : 1, ...(m[1] ? {g: 1} : {}), ...w} : null; }
+  if ((m = /^m:(\w+):(ih|il)(:g)?(?::([xv].*))?$/.exec(s)) && (m[3] || m[4])) { const w = wide(m[4]); return met(m[1]) && w ? {t: 'm', k: m[1], op: m[2], v: null, ...(m[3] ? {g: 1} : {}), ...w} : null; }
+  if ((m = /^m:(\w+):(hi|lo):ly$/.exec(s))) return met(m[1]) ? {t: 'm', k: m[1], op: m[2], v: null, ly: 1} : null;
+  if ((m = /^vs:(\w+)>(\w+):(?:([2-5])y|q)$/.exec(s))) return met(m[1]) && met(m[2]) && m[1] !== m[2] && (MT[m[1]].u === MT[m[2]].u || money(m[1]) && money(m[2])) ? {t: 'vs', k: m[1], b: m[2], ...(m[3] ? {n: +m[3]} : {q: 1})} : null;
+  if ((m = /^vg:(\w+)>(\w+):x(\d+(?:\.\d+)?)$/.exec(s))) return met(m[1]) && met(m[2]) && m[1] !== m[2] && +m[3] > 0 ? {t: 'vg', k: m[1], b: m[2], x: +m[3]} : null;
+  if ((m = /^(n?)([psb]):([^:]+)$/.exec(s))) return m[2] === 'p' ? (W.pr && !hasGood(X, m[3]) ? null : {t: 'p', k: m[3], ...NOs(m[1])}) : m[2] === 's' ? (Object.hasOwn(STN, m[3]) ? {t: 's', k: m[3], ...NOs(m[1])} : null) : D?.su?.[m[3]] ? {t: 'b', k: m[3], n: P.co[m[3]]?.[0] || m[3], ...NOs(m[1])} : null;
+  if ((m = /^(e|no):([\w+]+):(?:d(\d+)|up)$/.exec(s))) { const k = m[2].split('+'); return k.every(x => Object.hasOwn(EVT, x)) && (!m[3] || +m[3] > 0 && +m[3] < 100) ? {t: 'e', k, ...(m[3] ? {d: +m[3]} : {m: 12, up: 1}), ...NOs(m[1] === 'no')} : null; }
+}
 /* 조건 글자 → 화면이 쓰는 꼴. 꼴이 틀리거나 모르는 말이면 null */
 export function und(s, {P, W, F: D}) {
-  s = String(s || '').trim(); const IN = und.IN?.P === P ? und.IN.s : (und.IN = {P, s: new Set(Object.values(P.co).map(c => c[2]))}).s; let m;
+  s = String(s || '').trim(); const IN = und.IN?.P === P ? und.IN.s : (und.IN = {P, s: new Set(Object.values(P.co).map(c => c[2]))}).s; let m; const f8 = fresh(s, {P, W, F: D}); if (f8 !== undefined) return f8;
   if ((m = s.match(/^(vs|vg):(\w+)[>:](\w+)$/))) return MT[m[2]] && MT[m[3]] && m[2] !== m[3] && !F.has(m[2]) && !F.has(m[3]) && (m[1] === 'vg' || MT[m[2]].u === MT[m[3]].u || money(m[2]) && money(m[3])) ? {t: m[1], k: m[2], b: m[3]} : null;
   if ((m = s.match(/^rt:(\w+)\/(\w+):(ge|le):(\d+(?:\.\d+)?)$/))) return money(m[1]) && money(m[2]) && m[1] !== m[2] ? {t: 'rt', k: m[1], b: m[2], op: m[3], v: +m[4]} : null;
   if ((m = s.match(/^ord:(\d+)$/))) s = `m:ord:ge:${m[1]}`;
@@ -57,20 +72,22 @@ export function check(text, out, X) {
     if (c?.t === 'e' && c.m && !c.n && nums(o.q || '').has(c.m) && /(?:번|차례|건|회) ?(?:이상|넘|이나)?/.test(o.q) && !/달|개월|년/.test(o.q)) c = {...c, n: c.m, m: 12};
     /* 업종과 사업 낱말은 문장에 그 이름이나 같은 뜻의 말이 있어야 한다. '엔터'를 공연·예술로, '회사'를 기타 제조로 짐작한 것을 막는다 */
     if (c && (c.t === 'i' || c.t === 'w')) { const W0 = c.t === 'w' ? X.W.w.find(w => w[0] === c.k) || [c.k] : [...c.k.flatMap(n => [n, ...n.split(/[·()\s]+/)]), ...Object.keys(KIN).filter(n => KIN[n].every(z => c.k.includes(z)) && KIN[n].length === c.k.length)], ok = W0.map(S).filter(n => n.length > 1 && !/^(소재|부품|기타|제조|서비스|투자|전문|장비|회사|기기)$/.test(n)).some(n => q.includes(n) || n.length > 2 && q.includes(n.slice(0, -1)) || n.length === 2 && q.includes(n)); if (!ok && !(c.k === '김')) { lose(o.q, `문장에 없는 업종이나 낱말 ${o.s}`); continue; } }
+    /* 새 꼴은 그 회사, 물건, 상태, 빼는 말이 문장에 있어야 한다 */
+    if (c) { const nm = n => T.includes(S(n)) || T.includes(S(n).slice(0, -1)) && S(n).length > 3, Z = c.t === 'not' ? c.a : [c]; if (Z.some(z => z.t === 'co' && !nm(z.n) || z.t === 'b' && !nm(z.n || z.k) || z.t === 'p' && !T.includes(S(z.k))) || Z.some(z => z.t === 's') && !/정지|멈|상장폐지|상폐|관리종목|회생|법정관리|채권단|워크아웃|감사|의견|한정|계속기업|부도|못 ?갚|미지급|풀린/.test(text) || (c.t === 'not' || o.s[0] === '!') && !/빼|뺀|제외|말고|피하|피할|싫|거르|걸러|아닌/.test(text)) { lose(o.q, `문장에 없는 이름 ${o.s}`); continue; } }
     if (!c) { lose(o?.q, `모르는 조건 ${o?.s}`); continue; } if (q.length < 1 || !T.includes(q)) { lose('', `문장에 없는 말 ${o?.q}`); continue; }
-    if (NOPE.test(o.q) && !(c.t === 'e' && c.k.includes('loan'))) { lose(o.q, '셀 자료가 없는 말'); continue; }
+    if (NOPE.test(['ih', 'il'].includes(c.op) ? o.q.replace(/평균 ?보다/g, '') : o.q) && !(c.t === 'e' && c.k.includes('loan')) && c.t !== 's' && !(c.t === 'p' && S(c.k).length > 1 && NOPE.test(c.k))) { lose(o.q, '셀 자료가 없는 말'); continue; }
     /* 숫자는 문장에 있던 수여야 한다. 정해 둔 기본값만 예외 */
-    const V = []; if (typeof c.v === 'number' && c.v !== 0) V.push([Math.abs(c.v), ['up', 'dn'].includes(c.op) && c.v === 1]); if (c.t === 'e' && !c.y) V.push([c.m, c.m === 12]); if (c.n && typeof c.n === 'number') V.push([c.n, c.t === 'top' && c.n === 10]);
+    const V = []; for (const z of c.t === 'not' ? c.a : [c]) { if (typeof z.v === 'number' && z.v !== 0) V.push([Math.abs(z.v), ['up', 'dn'].includes(z.op) && z.v === 1]); if (z.t === 'e' && !z.y) V.push(z.d ? [z.d, z.d === 7 && /이번 ?주|일주일|한 ?주/.test(text) || z.d === 15 && /보름/.test(text) || z.d === 10 && /열흘/.test(text)] : [z.m, z.m === 12]); if (z.n && typeof z.n === 'number') V.push([z.n, z.t === 'top' && (z.n === 10 || z.n === 1 && /어디|누구|하나|한 ?곳|제일|가장/.test(text))]); if (z.x) V.push([z.x, z.x < 1 && (N.has(+(1 / z.x).toFixed(2)) || N.has(+(z.x * 100).toFixed(2)) || z.x === .5 && /절반|반도|반이/.test(text)) || N.has(+((z.x - 1) * 100).toFixed(2))]); }
     const badv = V.find(([v, ok]) => !ok && !N.has(+v.toFixed(2)) && !N.has(+(v / 100).toFixed(2))); if (badv) { lose(o.q, `문장에 없는 수 ${badv[0]}`); continue; }
     if (c.y && !(c.y === 2026 ? /올해|2026|26년/ : /작년|지난해|2025|25년|전년/).test(text)) { lose(o.q, '문장에 없는 해'); continue; } if (c.ly && !/작년|지난해|2025|25년/.test(text) || c.yt && !/올해|2026|들어/.test(text)) { lose(o.q, '문장에 없는 해'); continue; }
     if (!C.some(z => JSON.stringify(z) === JSON.stringify(c))) C.push(c); if (out.c.length === 1 || q.length <= Math.max(16, T.length * .7)) left.add(q);
   }
   for (const l of out.lost || []) { const z = S(l); if (z && T.includes(z) && !/^(?:회사|기업|곳|주|종목|상장사|업체|데)$/.test(z)) lost.add(String(l).trim()); }
-  const no = text.match(new RegExp(NOPE.source, 'g')); if (no) no.forEach(w => { if (![...lost].some(z => S(z).includes(S(w)))) lost.add(w); });
+  const no = text.match(new RegExp(NOPE.source, 'g')); if (no) no.filter(w => !(/평균/.test(w) && C.some(c => ['ih', 'il'].includes(c.op)) || /감사/.test(w) && C.some(c => c.t === 's'))).forEach(w => { if (![...lost].some(z => S(z).includes(S(w)))) lost.add(w); });
   /* 문장에 적힌 수가 어느 조건에도 안 쓰였으면 말해 준다 */
-  const VS = C.flatMap(c => [c.v, c.n, c.m, c.op === 'yup' || c.op === 'ydn' ? c.v / 100 + 1 : null, c.v / 100].filter(v => v != null).map(Math.abs)); for (const m of text.matchAll(/\d[\d,.]*(?: ?조(?: ?\d[\d,]*천? ?억)?| ?[천백]? ?억| ?(?:%p?|배|일|곳|개(?! ?분기)|위|번|건|명|주|원|살))/g)) { if ([...nums(m[0])].some(v => VS.some(z => Math.abs(z - v) < .02)) && left.add(S(m[0])) || [...lost].some(z => S(z).includes(S(m[0])))) continue; lost.add(m[0]); why.push(`쓰지 않은 수 ${m[0]}`); }
+  const VS = C.flatMap(c => (c.t === 'not' ? c.a : [c])).flatMap(c => [c.v, c.n, c.m, c.d, c.x, c.x && 1 / c.x, c.x && c.x * 100, c.x === .1 ? 1 : null, c.op === 'yup' || c.op === 'ydn' ? c.v / 100 + 1 : null, c.v / 100].filter(v => v != null).map(Math.abs)); for (const m of text.matchAll(/\d[\d,.]*(?: ?조(?: ?\d[\d,]*천? ?억)?| ?[천백]? ?억| ?(?:%p?|배|일|곳|개(?! ?분기)|위|번|건|명|주|원|살))/g)) { if ([...nums(m[0])].some(v => VS.some(z => Math.abs(z - v) < .02)) && left.add(S(m[0])) || [...lost].some(z => S(z).includes(S(m[0])))) continue; lost.add(m[0]); why.push(`쓰지 않은 수 ${m[0]}`); }
   /* 납품처로 쓰이지 않은 회사 이름 */
-  const WS = text.split(/\s+/); for (const n of names(X.P)) if (WS.some((w, i) => w.startsWith(n) || (w + (WS[i + 1] || '')).startsWith(n) && w.length > 1 && n.startsWith(w)) && !C.some(c => c.t === 'c' && S(c.n) === n) && ![...lost].some(z => S(z).includes(n))) { lost.add(n); why.push(`쓰지 않은 회사 이름 ${n}`); }
+  const WS = text.split(/\s+/); for (const n of names(X.P)) if (WS.some((w, i) => w.startsWith(n) || (w + (WS[i + 1] || '')).startsWith(n) && w.length > 1 && n.startsWith(w)) && !C.flatMap(c => (c.t === 'not' ? c.a : [c])).some(c => ['c', 'co', 'b'].includes(c.t) && S(c.n || c.k) === n) && ![...lost].some(z => S(z).includes(n))) { lost.add(n); why.push(`쓰지 않은 회사 이름 ${n}`); }
   /* 쓰지도 않고 못 읽었다고도 안 한 낱말이 남으면 말해 준다 */
   const used = [...left, ...[...lost].map(S)]; for (const w0 of text.split(/[\s,.?!·]+/).filter(Boolean)) { const w = S(w0); if (LEAD.test(w) || used.some(u => u.includes(w) || w.includes(u) && u.length >= 2)) continue; const b = w.replace(JO, ''); if (!b || LEAD.test(b) || used.some(u => u.includes(b))) continue; lost.add(w0); why.push(`쓰지 않은 말 ${w0}`); }
   /* '가장 나쁜 다섯 곳' 을 순위와 '2021년 이후 가장 낮다' 로 두 번 옮긴 것은 순위만 */
@@ -80,7 +97,7 @@ export function check(text, out, X) {
 /* 규칙이 이미 읽은 조건을 AI 답이 말없이 빠뜨렸으면 되살린다. 업종, 시장, 사업 낱말, 납품처는 규칙이 이름을 보고 읽은 것이라 그대로 합치고, 나머지(숫자, 공시)는 못 읽은 말로 알린다 */
 export function join(r, z) {
   const ri = r.c.filter(c => c.t === 'i' && !c.no); if (ri.length === 1) z = {...z, c: z.c.map(a => (a.t === 'i' && !a.no && a.k.every(k => ri[0].k.includes(k)) ? ri[0] : a))};   // 업종 묶음은 규칙이 더 넓게 안다
-  const has = c => z.c.some(a => ('iw'.includes(c.t) && 'iw'.includes(a.t)) || (a.t === c.t && 'kc'.includes(c.t)) || (a.t === 'e' && c.t === 'e' && c.k.some(k => a.k.includes(k))) || (['m', 'top', 'vs', 'vg', 'rt'].includes(c.t) && ([a.k, a.b].some(k => k && (k === c.k || k === c.b)) || ['tb', 'tl', 'nar', 'wid'].includes(c.op) && a.op === c.op))), told = c => z.lost.some(l => say(c).split(/[\s,·()]+/).some(w => w.length > 1 && S(l).includes(w)));
+  const has = c => z.c.some(a => JSON.stringify(a) === JSON.stringify(c) || a.t === 'not' && a.a.some(y => y.k === c.k && y.t === c.t) || ('iw'.includes(c.t) && 'iw'.includes(a.t)) || (a.t === c.t && 'kc'.includes(c.t)) || (a.t === 'e' && c.t === 'e' && c.k.some(k => a.k.includes(k))) || (['m', 'top', 'vs', 'vg', 'rt', 'co'].includes(c.t) && ([a.k, a.b].some(k => k && (k === c.k || k === c.b)) || ['tb', 'tl', 'nar', 'wid'].includes(c.op) && a.op === c.op))), told = c => z.lost.some(l => say(c).split(/[\s,·()]+/).some(w => w.length > 1 && S(l).includes(w)));
   const C = [...z.c], L = [...z.lost]; for (const c of r.c) { if (has(c) || told(c)) continue; if ('ikwc'.includes(c.t)) C.push(c); else L.push(say(c)); } return {...z, c: C, lost: L};
 }
 export const key = t => String(t || '').replace(/[\s,.?!]+/g, '').slice(0, 200);

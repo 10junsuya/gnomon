@@ -1,5 +1,6 @@
 // Pro 비교: 아무 회사나 여덟 곳까지, 아무 분기나. 위는 고른 항목의 흐름, 아래는 항목 x 회사. 다른 보기는 업종 안 자리
 import {cutNow, splitNote} from './prosplit';
+import {vsSay} from './provsay';
 import {useState, useMemo, useRef, useLayoutEffect, useEffect} from 'react';
 
 import {LabPick} from './ProLab';
@@ -23,15 +24,18 @@ const LAB = {rev: '매출', cogs: '매출원가', gp: '매출총이익', sga: '�
 export {HIDE, listOf, slotOf, show, short, val};
 /* 추천: 손으로 고른 곳이 먼저, 없으면 비슷한 회사 AI 가 같은 사업으로 본 곳. 자회사와 지주회사는 같은 매출을 두 번 견주게 되어 뺀다 (tools/propeer.py) */
 const OWN = {'003490': ['020560', '272450', '298690', '005430'], '004170': ['037710']};
-const aiOf = (P, t) => (P.peer?.[t]?.[0] || '').split(' ').filter(x => P.co[x] && !OWN[t]?.includes(x));
+/* 떼어 낸 사업 때문에 묶였던 회사는 뺀다 (tools/prosplit.py 의 x) */
+export const goneOf = (P, t) => (P.spl?.[t] || []).flatMap(e => (e.x || []).map(c => [c, e.n]));
+const okOf = (P, t) => { const g = goneOf(P, t).map(x => x[0]); return x => P.co[x] && !OWN[t]?.includes(x) && !g.includes(x); };
+const aiOf = (P, t) => (P.peer?.[t]?.[0] || '').split(' ').filter(okOf(P, t));
 /* 가까운 회사: 같은 사업이라고 말할 만큼은 아니지만 가까운 순서. 이미 고른 곳은 뺀다 */
-const nearOf = (P, t) => (P.peer?.[t]?.[3] ? [] : (P.peer?.[t]?.[1] || '').split(' ').filter(x => P.co[x] && !OWN[t]?.includes(x)));
+const nearOf = (P, t) => (P.peer?.[t]?.[3] ? [] : (P.peer?.[t]?.[1] || '').split(' ').filter(okOf(P, t)));
 /* 까닭: 회사마다 작은 파일 하나 (tools/pronear.py) */
 const useWhy = t => { const [w, set] = useState({}); useEffect(() => { const put = () => set({t, m: window.PRONEAR?.[t] || [], g: window.PROSEG?.[t] || [], f: window.PROOVS?.[t] || []}); if (window.PRONEAR?.[t]) { put(); return; } let on = 1; const s = document.createElement('script'); s.src = `./near/${t}.js`; s.onload = () => on && put(); s.onerror = () => on && set({t, m: []}); document.head.append(s); return () => { on = 0; }; }, [t]); return useMemo(() => ({why: Object.fromEntries((w.t === t ? w.m : []).map(x => [x[0], x])), seg: w.t === t ? w.g || [] : [], ovs: w.t === t ? w.f || [] : []}), [w, t]); };
 const WHY = {p: '제품', c: '같은 고객', m: '같은 원재료'}, whyOf = x => (x?.[1] || []).map(([k, ...a]) => (k === 'n' ? '사업보고서에 경쟁사로 적힘' : k === 'r' ? `이 회사의 ${a[0]}` : k === 's' ? `${a[0]}, 이 회사 매출의 ${a[1]}%` : k === 's' ? `${a[0]} 사업${a[1] != null ? `, 그 회사 매출의 ${a[1]}%` : ''}` : `${WHY[k]} ${a.join(', ')}`)), gapOf = (x, me, P, t) => { const d = x?.[2]; if (!d || [x[0], t].some(c => stale4(P, c, `최근 1년 ${d[0]}`) || /영업이익률/.test(d[0]) && stale4(P, c, '최근 1년 영업이익 매출'))) return ''; const u = d[0].startsWith('재고') ? '일' : '%', f = v => `${v < 0 ? '−' : ''}${Math.abs(v).toFixed(u === '일' ? 0 : 1)}${u}`; return `최근 1년 ${d[0].replace(/ \(.*/, '')} ${f(d[2])}, ${me} ${f(d[1])}`; };
 /* 추천이 비었을 때 까닭 (tools/propeer.py 의 여섯째 칸) */
 const NOPE = {1: '가까운 상장사를 찾지 못했어요. 견줄 사업보고서 내용이 아직 없어요.', 2: '가까운 상장사를 찾지 못했어요. 국내 상장사 가운데 담배를 만드는 곳은 이 회사뿐이에요.', 3: '가까운 상장사를 찾지 못했어요. 제품과 매출 구성이 뚜렷이 겹치는 곳이 없어요.'};
-const recOf = (P, t) => { const a = PRE[t] || aiOf(P, t); return a.length || PRE[t] ? a : (P.peer?.[t]?.[4] || '').split(' ').filter(x => P.co[x] && !OWN[t]?.includes(x)); };
+const recOf = (P, t) => { const a = PRE[t] || aiOf(P, t); return a.length || PRE[t] ? a : (P.peer?.[t]?.[4] || '').split(' ').filter(okOf(P, t)); };
 const listOf = (P, t, s) => [t, ...(s.cos || recOf(P, t)).filter(x => x !== t && P.co[x])];
 const metOf = (t, s) => ALL.find(m => m[0] === s.k && !HIDE[t]?.includes(m[0])) || ALL.find(m => m[0] === ({'105560': 'roe', '196170': 'op'}[t] || 'opm'));
 
@@ -114,9 +118,10 @@ function Flow({P, t, L: L0, m, sel, setSel, Q: QA}) {
 
 /* 아래: 항목 x 회사. 항목을 누르면 그 항목이 큰 회사부터 서고 위 그래프가 바뀐다 */
 export function VsCmp({P, t, sel, setSel, go}) {
-  const m = metOf(t, sel), Q = P.Q.slice(0, P.Q.indexOf(LQ) + 1), L = listOf(P, t, sel), V = L.map(c => ({c, r: rec(P, c, sel.q, sel.n), y: past(P, c, sel.q, sel.n)})), cell = (o, x) => (o.r && !noRate(P, o.c, x) ? x[5](o.r, o.y, sel.n === 4 ? 365 : 91, 4 / sel.n) ?? null : null), S = [...V].sort((a, b) => (cell(b, m) ?? -1e15) - (cell(a, m) ?? -1e15)), i = Q.indexOf(sel.q), cc = sel.c && L.includes(sel.c) ? sel.c : t, K = slotOf(t, L);
+  const m = metOf(t, sel), Q = P.Q.slice(0, P.Q.indexOf(LQ) + 1), L = listOf(P, t, sel), V = L.map(c => ({c, r: rec(P, c, sel.q, sel.n), y: past(P, c, sel.q, sel.n)})), cell = (o, x) => (o.r && !noRate(P, o.c, x) ? x[5](o.r, o.y, sel.n === 4 ? 365 : 91, 4 / sel.n) ?? null : null), S = [...V].sort((a, b) => (cell(b, m) ?? -1e15) - (cell(a, m) ?? -1e15)), i = Q.indexOf(sel.q), cc = sel.c && L.includes(sel.c) ? sel.c : t, K = slotOf(t, L), line = L.length > 1 ? vsSay(L, (c, x) => (HIDE[t]?.includes(x[0]) ? null : cell(V.find(o => o.c === c), x)), ALL, m, show, cutNow(P, t)) : '', gone = goneOf(P, t).filter(x => P.co[x[0]] && !L.includes(x[0]));
   return <><Flow P={P} t={t} L={L} m={m} sel={sel} setSel={setSel} Q={Q} />
     <div className="vb"><div className="vq"><button type="button" disabled={i < 1} aria-label="전 분기" onClick={() => setSel(s => ({...s, q: Q[i - 1]}))}><Chev l /></button><b>{ql(sel.q)}{sel.n === 4 && '까지 1년'}</b><button type="button" disabled={i > Q.length - 2} aria-label="다음 분기" onClick={() => setSel(s => ({...s, q: Q[i + 1]}))}><Chev /></button><small>{m[1]}, 큰 회사부터</small></div>
+      {line && <p className="vline"><b>{P.co[t][0]}</b> {line}</p>}{gone.length > 0 && <p className="tno">{gone.map(x => `떼어 낸 ${x[1]}에서 비슷했던 ${P.co[x[0]][0]}`).join(', ')}: 추천에서 뺐어요.</p>}
       <table><colgroup><col className="v0" />{S.map(o => <col key={o.c} />)}</colgroup><thead><tr><th aria-label="항목" />{S.map(o => <th key={o.c} scope="col" className={o.c === t ? 'me' : ''}><button type="button" title={P.co[o.c][0]} onClick={() => o.c !== t && go(o.c)}><i className={`ck c${K[o.c]}`} />{P.co[o.c][0]}</button></th>)}</tr></thead>
         {M.map(([g, a]) => { const rows = a.filter(x => !HIDE[t]?.includes(x[0]) && V.some(o => cell(o, x) != null || x[0] === 'opg' && flip(o.r, o.y))); return rows.length > 0 && <tbody key={g}><tr className="g"><th colSpan={S.length + 1} scope="rowgroup">{g}</th></tr>{rows.map(x => <tr key={x[0]} className={x === m ? 'on' : ''}><th scope="row"><button type="button" aria-pressed={x === m} onClick={() => setSel(s => ({...s, k: x[0]}))}>{x[1]}</button></th>{S.map(o => { const v = cell(o, x); return <td key={o.c} className={`${o.c === t ? 'me' : ''}${v < 0 ? ' neg' : ''}`}><button type="button" aria-pressed={x === m && o.c === cc} onClick={() => setSel(s => ({...s, k: x[0], c: o.c}))}>{S.length > 5 && !x[2] && v != null ? short(v, '') : v == null && x[0] === 'opg' && flip(o.r, o.y) || show(v, x[2])}</button></td>; })}</tr>)}</tbody>; })}</table>
       {V.some(o => P.ins?.[o.c]?.r) && <p className="tno">보험사의 매출 자리는 보험수익이에요. 투자해서 번 돈이 빠져 있어 이익률은 셈하지 않아요.</p>}{V.filter(o => cutNow(P, o.c)).map(o => <p key={'s' + o.c} className="tno">{P.co[o.c][0]}: {splitNote(P, o.c)}</p>)}

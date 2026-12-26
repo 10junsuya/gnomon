@@ -54,3 +54,5 @@
 .xch { padding-bottom: 0; } .iex tbody tr { cursor: pointer; } .iex thead th { white-space: nowrap; line-height: 1.35; } .iex thead th small { font-weight: 400; color: var(--color-ink-3, var(--color-ink-2)); } .iex tbody tr.on th, .iex tbody tr.on td { background: var(--color-accent-wash, var(--color-paper-3)); }
 .iex thead th:first-child { width: 216px; } .iex tbody th { white-space: nowrap; } .ind .tsrc .mk0.one thead th:first-child { text-align: left; }
 .term .ioth { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--color-muted); white-space: nowrap; } .term .ioth select { font: inherit; color: var(--color-ink); background: transparent; border: 0; border-bottom: 1px solid var(--color-rule); padding: 3px 2px; max-width: 150px; } .term .ilf .ionly { padding: 10px 12px 0; margin: 0; }
+/* 표 위에 한 줄 읽어 주기 (src/proindsay.js) */
+.term .indl { margin: 0; padding: var(--space-xs) 16px; font-size: 13px; line-height: 1.5; color: var(--color-ink); word-break: keep-all; text-wrap: pretty; }

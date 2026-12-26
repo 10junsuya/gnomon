@@ -1,0 +1,12 @@
+/* 비교 표 위 한 줄과 떼어 낸 사업으로 묶인 회사 빼기, 산업 표의 한 줄. node tools/test_vs.mjs */
+import fs from 'fs'; import {vsSay, rankOf, med} from '../src/provsay.js'; import {hilo, moved, span, iga, ro} from '../src/proindsay.js';
+let n = 0; const ok = (x, w) => { n++; if (!x) { console.error('틀림', w); process.exit(1); } }, eq = (a, b, w) => ok(a === b, `${w}\n  나옴 ${a}\n  바람 ${b}`);
+const pc = (v, u) => (u ? `${v.toFixed(1)}%` : `${v}억`), M = [['opm', '영업이익률', 'pct'], ['sgam', '판관비율', 'pct'], ['revg', '매출 YoY', 'pct'], ['rev', '매출', '']], V = {A: {opm: 14.2, sgam: 6.2, revg: 1, rev: 300}, B: {opm: 25.3, sgam: 2.3, revg: 2, rev: 100}, C: {opm: 17.5, sgam: 4.8, revg: 3, rev: 500}, D: {opm: 10.7, sgam: 4.7, revg: 4, rev: null}}, get = (c, m) => V[c][m[0]];
+eq(vsSay(['A', 'B', 'C', 'D'], get, M, M[0], pc), '영업이익률은 14.2%로 4곳 가운데 높은 쪽에서 셋째예요 (다른 3곳의 중앙값 17.5%). 매출 YoY는 1.0%로 4곳 가운데 가장 낮아요 (다른 3곳의 중앙값 3.0%).', '넷');
+eq(vsSay(['A', 'B', 'C', 'D'], get, M, M[0], pc, true).includes('YoY'), false, '떼어 낸 회사는 증감을 견주지 않음'); eq(vsSay(['A', 'B'], get, M.slice(0, 1), M[0], pc), '영업이익률은 14.2%로 더 낮아요 (다른 한 곳은 25.3%).', '둘'); eq(vsSay(['A'], get, M, M[0], pc), '', '혼자'); eq(vsSay(['A', 'B', 'C'], get, M.slice(3), M[3], pc), '매출은 300억으로 3곳 가운데 큰 쪽에서 둘째예요 (다른 2곳의 중앙값 300억).'.replace(/.*/, ''), '중앙값과 같으면 말하지 않음');
+ok(rankOf(['D', 'A'], get, M[3]) === null && med([3, 1, 2, 4]) === 2.5, '빈 값');
+const F = v => `${v.toFixed(1)}%`; eq(hilo([['가', 1], ['나', 3], ['다', 3.04], ['라', null], ['마', 2]], F, '비율'), '비율은 다, 나가 3.0%로 가장 높고, 가가 1.0%로 가장 낮아요. 4곳의 중앙값은 2.5%예요.', '같은 값은 함께'); eq(hilo([['가', 1]], F, 'x'), '', '한 곳');
+eq(moved([['가', 1, 2], ['나', 3, 1], ['다', null, 1]], F, '몫', '2025년'), '몫은 2025년보다 1곳에서 늘고 1곳에서 줄었어요.', '오르내림'); eq(span('값', '2021년', '2026년', 1, 2, F), '값은 2021년 1.0%에서 2026년 2.0%로 바뀌었어요.', '처음과 끝'); eq(iga('삼성') + ro('3조') + ro('5억'), '삼성이3조로5억으로', '조사');
+/* 떼어 낸 사업 때문에 묶였던 회사 */
+const s = fs.readFileSync(new URL('../public/prokr.js', import.meta.url), 'utf8'), P = JSON.parse(s.slice(s.indexOf('{'), s.lastIndexOf('}') + 1)), X = Object.entries(P.spl).flatMap(([c, L]) => L.filter(e => e.x).map(e => [c, e])); ok(X.some(([c, e]) => c === '051360' && e.x.includes('336680')), '토비스와 탑런토탈솔루션'); ok(X.every(([, e]) => e.eff === 1 && e.d <= '20261224' && ['spin', 'sell', 'out'].includes(e.k)), '이미 떼어 낸 것만');
+ok(!/좋|나쁘|우수|부진|매수|추천|전망|기대/.test(fs.readFileSync(new URL('../src/provsay.js', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')), '판단하는 말'); console.log('시험', n, '개 모두 맞음');

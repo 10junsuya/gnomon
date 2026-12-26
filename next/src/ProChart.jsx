@@ -28,8 +28,9 @@ export default function ProChart({ctl, Q, sets, m, sub, at, onAt, fmt, tableRef,
     let lo = Math.min(...vals), hi = Math.max(...vals); if (col || lo < 0) { lo = Math.min(0, lo); hi = Math.max(0, hi); }
     const tk = ticks(lo, hi, 3), a = tk[0], b = tk.at(-1), Y = z => T + (b - z) / (b - a) * MH, bar = Math.min(26, Math.round(cw * 0.42));
     const avg = one && u && vals.length > 7 ? vals.reduce((x, z) => x + z, 0) / vals.length : null;
-    const off = a => Math.min(...a.map(q => get(sets[0], q)).filter(z => z != null).map(z => Math.abs(Y(z) - Y(avg))), 99), avl = avg != null && off(qs.slice(0, 2)) > off(qs.slice(-2));   // 평균 글자는 선과 먼 쪽에
-    const sv = qs.map(q => d0[q]?.[sub.k] ?? null), sn = sv.filter(z => z != null), slo = Math.min(0, ...sn), shi = Math.max(0, ...sn), SYv = z => SY + (shi - z) / (shi - slo || 1) * SH, near = z => v != null && Math.abs(Y(z) - Y(v)) < 13;
+    const off = a => Math.min(...a.map(q => get(sets[0], q)).filter(z => z != null).map(z => Math.abs(Y(z) - Y(avg))), 99), avl = avg != null && off(qs.slice(0, 2)) > off(qs.slice(-2));// 평균 글자는 선과 먼 쪽에. 그 자리에서 선이 평균보다 위면 글자는 아래에
+    const avS = avg == null ? [] : (avl ? qs.slice(0, 2) : qs.slice(-2)).map(q => get(sets[0], q)).filter(z => z != null), avu = avg != null && Y(avg) > T + 16 && (Y(avg) + 16 > SY - 8 || avS.reduce((n, z) => n + z, 0) / (avS.length || 1) <= avg);
+    const sv = qs.map(q => d0[q]?.[sub.k] ?? null), sn = sv.filter(z => z != null), slo = Math.min(0, ...sn), shi = Math.max(0, ...sn), SYv = z => SY + (shi - z) / (shi - slo || 1) * SH, near = z => v != null && Math.abs(Y(z) - Y(v)) < 17, tg = v == null ? '' : `${fmt(v, u)}${U[u] || ''}`, tw = Math.max(50, [...tg].reduce((n, c) => n + (/\d/.test(c) ? 7.9 : /[,.]/.test(c) ? 4 : /[()−]/.test(c) ? 6 : 12.5), 0) + 9);
     const rect = (i, y1, y2, c) => <rect key={i} x={X(i) - 0.5 - bar / 2} width={bar} y={Math.min(y1, y2)} height={Math.max(1, Math.abs(y1 - y2))} className={c + (i === ci ? ' on' : '')} />;
     svg = (
       <svg className="pch" width={R} height={H} role="img" aria-label={`${sets.map(s => s.n).join(', ')} ${m.t}`} onMouseLeave={() => setHov(null)}>
@@ -37,10 +38,10 @@ export default function ProChart({ctl, Q, sets, m, sub, at, onAt, fmt, tableRef,
         {qs.map((q, i) => i > 0 && q.endsWith('1') && <line key={q} x1={Math.round(X(i) - cw / 2) + 0.5} x2={Math.round(X(i) - cw / 2) + 0.5} y1="0" y2={H} className="yr" />)}
         {cut && qs.includes(cut) && qs.indexOf(cut) < qs.length - 1 && (x => <g className="wcut"><line x1={x} x2={x} y1="0" y2={SY - 8} /><text x={x + 5} y="12">다시 적은 뒤</text></g>)(Math.round(X(qs.indexOf(cut)) + cw / 2) + 0.5)}
         {tk.map(z => <g key={z}><line x1={L} x2={R} y1={Math.round(Y(z)) + 0.5} y2={Math.round(Y(z)) + 0.5} className={z === 0 ? 'zero' : 'gl'} />{!near(z) && <text x={L - 8} y={Y(z) + 4} className="ax">{short(z, u)}</text>}</g>)}
-        {avg != null && <><line x1={L} x2={R} y1={Math.round(Y(avg)) + 0.5} y2={Math.round(Y(avg)) + 0.5} className="avg" /><text x={avl ? L + 6 : R - 6} style={avl ? {textAnchor: 'start'} : undefined} y={Y(avg) + (Y(avg) > T + 20 ? -5 : 13)} className="avt">평균 {fmt(avg, u)}{U[u]}</text></>}
+        {avg != null && <><line x1={L} x2={R} y1={Math.round(Y(avg)) + 0.5} y2={Math.round(Y(avg)) + 0.5} className="avg" /><text x={avl ? L + 6 : R - 6} style={avl ? {textAnchor: 'start'} : undefined} y={Y(avg) + (avu ? -5 : 13)} className="avt">평균 {fmt(avg, u)}{U[u]}</text></>}
         {col ? qs.map((q, i) => { const z = get(sets[0], q); return z != null && rect(i, Y(z), Y(0), z < 0 ? 'cb neg' : 'cb'); })
           : [...sets.keys()].reverse().map(n => { const s = sets[n]; let d = '', pen = false; qs.forEach((q, i) => { const z = get(s, q); if (z == null) pen = false; else { d += `${pen ? 'L' : 'M'}${X(i)} ${Y(z).toFixed(1)}`; pen = true; } }); return <g key={s.t} className={'s l' + n}><path d={d} />{qs.map((q, i) => get(s, q) != null && (i === ci || !all) && <circle key={q} cx={X(i)} cy={Y(get(s, q))} r={i === ci ? 4 : 2} className={i === ci ? 'on' : ''} />)}</g>; })}
-        {v != null && <g><rect x={L - 54} width="50" y={Y(v) - 8.5} height="17" className="tag" /><text x={L - 8} y={Y(v) + 4} className="tagt">{fmt(v, u)}{U[u]}</text></g>}
+        {v != null && <g><rect x={L - 4 - tw} width={tw} y={Y(v) - 8.5} height="17" className="tag" /><text x={L - 8} y={Y(v) + 4} className="tagt">{tg}</text></g>}
         <line x1="0" x2={R} y1={SY - 7.5} y2={SY - 7.5} className="cut" />
         <text x="16" y={SY + 12} className="sn">{one ? sub.t : `${sets[0].n} ${sub.t}`}</text><text x="16" y={SY + 28} className="sv">{fmt(d0[cur]?.[sub.k] ?? null, sub.u)}{d0[cur]?.[sub.k] != null && (U[sub.u] || (Math.abs(d0[cur][sub.k]) >= 1e6 ? ' 원' : '억 원'))}</text>
         {sv.map((z, i) => z != null && rect(i, SYv(z), SYv(0), z < 0 ? 'sb neg' : 'sb'))}

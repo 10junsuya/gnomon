@@ -351,6 +351,14 @@ def read(biz, y, R0):
     C = [r for r in C if sum(bool(LAND.search(x[1])) for x in r['r']) < .4 * len(r['r'])]   # 나라별로만 나눈 표는 무엇을 파는지 말해 주지 않아요
     if not C: return None
     return max(C, key=score)
+HP = os.path.join(os.path.dirname(os.path.abspath(__file__)), '매출-손.json'); HAND = json.load(open(HP, encoding='utf-8')) if os.path.exists(HP) else {}
+def hand(e, biz, y, R0):
+    """사람이 원문을 보고 옮긴 표(매출-손.json). 원문 조각이 보고서에 모두 글자 그대로 있고 더해서 합계와 맞을 때만"""
+    if not e: return None
+    w = lambda v: re.sub(r'\s+', ' ', v); T = w('\n'.join(s for t, s in biz.items() if t[:2] in ('2.', '4.'))); u = {'원': 1e-8, '천원': 1e-5, '백만원': 1e-2, '억원': 1}[e['un']]
+    if not all(w(r[0]) in T for r in e['rows']) or abs(sum(r[4] for r in e['rows']) - e['t']) > 1e-4 * abs(e['t']): return None
+    m = lambda v: None if v is None else round(v * u, 2)
+    return {'y': int(y), 'k': round(m(e['t']) / R0, 4) if R0 else None, 't': m(e['t']), 't1': m(e['t1']), 'r': [[r[1], r[2], r[3], m(r[4]), round(r[4] / e['t'] * 100, 2), m(r[5]), r[0]] for r in e['rows']]}
 def main(src, dst):
     import prosale2
     H = os.path.dirname(os.path.abspath(__file__)); REV = prochk.revenue(os.path.join(H, os.environ.get('PROKR', '../public/prokr.js'))); O = {}; n = collections.Counter()
@@ -363,6 +371,8 @@ def main(src, dst):
         if not r or (r['k'] or 1) < .5:   # 못 읽었거나 회사 매출의 절반이 안 되는 표뿐이면, 회사 매출과 꼭 맞는 칸을 한 번 더 찾아요
             r2 = prosale2.read(b, y[:4], R0) or (not r and prosale2.broker(b, y[:4]) or None); n['두 번째 읽는 법'] += bool(r2); r = r2 or r
         if r: o['sold'] = {k: r[k] for k in ('y', 'k', 't', 't1', 'r')}; n['표'] += 1; n['회사 매출과 같은 표'] += bool(r['k'] and abs(r['k'] - 1) < .012); n['앞 해도'] += bool(r['t1'])
+        h = hand(HAND.get(f[:6]), b, y[:4], R0)
+        if h: o['sold'] = h; n['손으로 옮긴 표'] += 1
         w = next((w for t, s in b.items() if t[:2] == '4.' for w in [way(s)] if w), None)
         if w: o['way'] = w; n['판매경로'] += 1
         if o: O[f[:6]] = o

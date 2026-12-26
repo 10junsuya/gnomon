@@ -4,12 +4,12 @@
 - 계약: 조선사가 사업보고서와 분기보고서에 적은 '단일판매·공급계약 진행상황' 표(계약금액, 매출로 잡은 돈, 받은 돈)와 수주 공시(tools/deal.json.gz)
 - 선가: 수주 공시의 계약금액 ÷ 그 공시에 적힌 계약일 환율 ÷ 척수. 조사기관 값은 쓰지 않는다
 - 손으로 옮긴 숫자(FIX)는 모두 원문 줄을 같이 적고, 그 줄이 원문에 그대로 있는지 만들 때마다 확인한다. 없으면 멈춘다
-쓰는 법: python3 -I tools/proindship.py <filings-kr 폴더> <events-doc-kr 폴더> <business-kr 폴더>
+쓰는 법: python3 -I tools/proindship.py <filings-kr 폴더> <events-doc-kr 폴더> <business-kr 폴더> [corpus/kr 폴더]. 그 뒤 같은 폴더로 tools/shipcheck.py 를 돌린다 (원문과 못 맞춘 계약 표시)
 """
 import collections, gzip, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FIL, EVD, BIZ = sys.argv[1:4]
+FIL, EVD, BIZ = sys.argv[1:4]; COR = sys.argv[4] if len(sys.argv) > 4 else ''   # COR: 회사마다의 앞선 보고서 글 (corpus/kr). 보고서 폴더에 3분기 것만 있는 회사의 매출 몫을 찾을 때만 쓴다
 YARD = {'329180': 'hhi', '010140': 'shi', '042660': 'hwo', '439260': 'dhs'}
 REP = {}
 
@@ -103,7 +103,7 @@ def deals():
             if k == 'x' or t == '097230' and k not in ('con', 'tnk', 'lng', 'gas', 'nav', 'etc') or t == '097230' and not re.search('척|함|선', x['name']): continue
             hs = [h[1] for h in x.get('hist', [])]; no = hs[-1] if hs and hs[-1] in docs(t) else x['no']; d = docs(t).get(no); body = d[2] if d else ''   # 고친 계약은 마지막으로 고친 공시를 연다
             fx = rate(body) or next((rate(docs(t)[h][2]) for h in hs if h in docs(t) and rate(docs(t)[h][2])), None)
-            R.append(dict(y=y, n=x['name'], w=x.get('who') or '', d=x.get('sign') or x['start'], e=x.get('end') or '', a=x['amt'] / 1e8, no=no, pub=x.get('first') or x['date'], fx=fx, k=k, c=ships(x['name']), z=size(x['name']), aff=x.get('rel') or '', ok=x.get('pct') is not None))
+            R.append(dict(y=y, n=x['name'], w=x.get('who') or '', d=x.get('sign') or x['start'], e=x.get('end') or '', a=x['amt'] / 1e8, no=no, pub=x.get('first') or x['date'], fx=fx, k=k, c=ships(x['name']), z=size(x['name']), aff=x.get('rel') or '', ok=x.get('pct') is not None, dd={x.get('sign') or '', x.get('start') or ''} - {''}, pp={x.get('first') or x['date'], x['date'], *[h[0] for h in x.get('hist', [])]}, aa=[x['amt'] / 1e8] + [h[2] / 1e8 for h in x.get('hist', []) if len(h) > 2 and h[2]]))
     return R
 
 
@@ -118,34 +118,36 @@ def n_(c, i, div=100):
     v = num(c[i]); assert v is not None, c; return round(v / div, 4)
 
 
-def ev(t):
-    s = open(f'{HERE}/../public/evx/{t}.js').read(); d = json.loads(s[s.index(']=') + 2:].rstrip().rstrip(';')); m = collections.defaultdict(list)
-    for x in d['i']:
-        if x['ty'] == 'con': m[x['d']].append(x['no'])
-    return m
-
-
 HELD = {('shi', '20201218'), ('shi', '20201221'), ('shi', '20201223'), ('hwo', '20190412')}   # 원문에 '계약 발효 시점이 연기', '계약 발효 보류'라고 적힌 계약
 
 
-def live(D, T):
+def find(D, y, r):
+    """보고서 표의 한 줄 r 이 어느 공시인가: 같은 조선사, 같은 배 종류와 척수, 같은 금액(고치기 앞 금액도)이고 계약일이나 공시일이 같은 것. 하나로 안 정해지면 None.
+    날짜만 같은 공시를 붙이면 다른 배의 공시가 열린다 (2024-07-08 의 P/C선 2척에 VLGC 2척 공시)"""
+    rf = re.sub(r'\D', '', r['rf']); L = [x for x in D if x['y'] == y and x['k'] == kind(r['n']) and x['c'] == ships(r['n']) and (r['d'] in x['dd'] or rf in x['pp']) and any(abs(a - r['a']) <= max(1, .002 * a) for a in x['aa'])]
+    return L[0] if len({x['no'] for x in L}) == 1 else next((x for x in L if x['e'] == r['e']), None)
+
+
+def ev(t, rf, a):
+    """배가 아닌 계약(해상풍력 등)의 공시: 그날 나온 계약 공시 가운데 금액(억 원)이 같은 것 하나"""
+    s = open(f'{HERE}/../public/evx/{t}.js').read(); d = json.loads(s[s.index(']=') + 2:].rstrip().rstrip(';'))
+    L = [x['no'] for x in d['i'] if x['ty'] == 'con' and x['d'] == rf and x['no'] in docs(t) and any(abs(int(z.replace(',', '')) / 1e8 - a) <= 1 for z in re.findall(r'\d{1,3}(?:,\d{3}){3,}', docs(t)[x['no']][2]))]
+    return L[0] if len(L) == 1 else ''
+
+
+def live(D, T, ALL):
     """2027년 이후에 끝나는 계약. 보고서의 진행상황 표에 그 뒤 나온 수주 공시를 더한다"""
-    R = {}; E = {y: ev(t) for t, y in YARD.items()}; idx = collections.defaultdict(list)
-    for x in D: idx[(x['y'], x['d'], x['c'], x['k'])].append(x)
+    R = {}; used = set()
     for (t, rep, rows, no) in T:
         y = YARD[t]
         for r in rows:
             k = kind(r['n']); c = ships(r['n'])
             if k == 'x' or (y, r['d']) in HELD: continue
-            m = idx.get((y, r['d'], c, k)); src = m[0]['no'] if m else ''
-            if not src:
-                h = E[y].get(re.sub(r'\D', '', r['rf']))
-                src = h[0] if h and len(h) == 1 else ''
-            R[(y, r['d'], c, k, round(r['a']))] = dict(y=y, d=r['d'], e=(m[0]['e'] if m and m[0]['e'] else r['e']), n=r['n'], w=r['w'], a=r['a'], c=c, k=k, no=src or no, rep=0 if src else 1)
-    have = {k[:4] for k in R}
+            m = find(ALL, y, r); used |= {m['no']} if m else set()   # 공시를 찾으면 가장 최근에 고친 금액과 끝나는 날을 쓴다. 여는 원문과 같은 숫자가 되게
+            R[(y, r['d'], c, k, round(r['a']))] = dict(y=y, d=r['d'], e=(m and m['e'] or r['e']), n=r['n'], w=r['w'], a=m['a'] if m else r['a'], c=c, k=k, no=m['no'] if m else no, rep=0 if m else 1)
     for x in D:
-        if x['y'] in ('hj',) or (x['y'], x['d'], x['c'], x['k']) in have: continue
-        if x['y'] in ('hhi', 'shi', 'hwo') and x['d'] < '20260101' and x['y'] != 'sam': continue   # 끝난 계약이거나 표에 이미 있는 계약
+        if x['y'] == 'hj' or x['no'] in used or '크레인' in x['n']: continue
+        if x['y'] in ('hhi', 'shi', 'hwo') and x['d'] < '20260101': continue   # 끝난 계약이거나 표에 이미 있는 계약
         R[(x['y'], x['d'], x['c'], x['k'], round(x['a']))] = dict(y=x['y'], d=x['d'], e=x['e'], n=x['n'], w=x['w'], a=x['a'], c=x['c'], k=x['k'], no=x['no'], rep=0)
     return list(R.values())
 
@@ -178,20 +180,22 @@ def parts():
             o = f'{HERE}/../public/one/{c[0]}.js'
             if os.path.exists(o): z += open(o).read()
             if os.path.exists(f'{FIL}/{c[0]}.txt.gz'): z += gzip.open(f'{FIL}/{c[0]}.txt.gz', 'rt').read()
+            if c[3] not in z and COR and os.path.exists(f'{COR}/{c[0]}.json.gz'): z = gzip.open(f'{COR}/{c[0]}.json.gz', 'rt').read()
             if c[3] not in z: miss.append((k[0], c))
     if miss: raise SystemExit(f'원문에 없는 몫: {miss}')
     return PARTS
 
 
 def build():
-    D = deals(); TT = {(t, r): table(t, r) for t, r in (('329180', 'q'), ('329180', 'y'), ('010140', 'y'), ('042660', 'y'))}
+    ALL = deals(); D = [x for x in ALL if x['y'] == 'hwo' or max(x['pp']) >= '20240701']   # 화면에 싣는 공시는 2024년 7월 뒤에 나오거나 고친 것 (한화오션은 앞 것도). 보고서 표와 맞출 때는 모두 본다
+    TT = {(t, r): table(t, r) for t, r in (('329180', 'q'), ('329180', 'y'), ('010140', 'y'), ('042660', 'y'))}
     T = [(t, r, *TT[(t, r)]) for t, r in (('329180', 'q'), ('010140', 'y'), ('042660', 'y'))]
     # 대한조선은 공시 표가 상장한 뒤 것만 있어서, 3분기 보고서의 배 한 척씩 적은 표를 쓴다
     dh = []
     for l in text('439260')['q']['L']:
         c = [x.strip() for x in l.split(' | ')]
         if c[0] == '대한조선㈜' and len(c) >= 11 and re.match(r'20\d\d\.', c[3]): dh.append(dict(n=c[1], w=f'{c[2]} 지역 선주', d=day(c[3]), e=day(c[4]), a=num(c[5]) / 100, p=float(c[6]) if re.match(r'[\d.]+$', c[6]) else 0.0))
-    V = live(D, T); no = text('439260')['q']['no']; seen = collections.Counter()
+    V = live(D, T, ALL); no = text('439260')['q']['no']; seen = collections.Counter()
     V = [x for x in V if x['y'] != 'dhs' or not any(z['d'] == x['d'] for z in dh)]
     for z in dh:
         if z['p'] < 100: V.append(dict(y='dhs', d=z['d'], e=z['e'], n=z['n'], w=z['w'], a=z['a'], c=1, k='con' if 'TEU' in z['n'] else 'tnk', no=no, rep=1))
@@ -216,13 +220,12 @@ def build():
             if kind(x['n']) not in ('lng', 'tnk', 'con', 'gas', 'etc') or x['na'] or (YARD[t], x['d']) in HELD or not x['e']: continue
             m = f(x['e']) - b0; k = B[0 if m <= 6 else 1 if m <= 12 else 2 if m <= 18 else 3 if m <= 24 else 4 if m <= 36 else 5]; k[0] += 1; k[1] += x['a']; k[2] += x['rs']; k[3] += x['ps']
         return [[k[0]] + [round(z) for z in k[1:]] for k in B]
-    E = {YARD[t]: ev(t) for t in YARD}
     def prog(t, r):
         R = []
         for x in TT[(t, r)][0]:
             if '인증서' in x['n'] or not x['d']: continue
-            h = E[YARD[t]].get(re.sub(r'\D', '', x['rf'])); m = next((z['no'] for z in D if z['y'] == YARD[t] and z['d'] == x['d'] and z['c'] == ships(x['n']) and z['k'] == kind(x['n'])), '')
-            R.append([x['d'], x['e'], x['n'], x['w'], round(x['a']), round(x['rv']), round(x['rs']), round(x['pv']), round(x['ps']), ships(x['n']), kind(x['n']), m or (h[0] if h and len(h) == 1 else ''), x['na'], int((YARD[t], x['d']) in HELD)])
+            m = find(ALL, YARD[t], x)
+            R.append([x['d'], x['e'], x['n'], x['w'], round(x['a']), round(x['rv']), round(x['rs']), round(x['pv']), round(x['ps']), ships(x['n']), kind(x['n']), m['no'] if m else ev(t, re.sub(r'\D', '', x['rf'])[:8], x['a']), x['na'], int((YARD[t], x['d']) in HELD)])
         return R
     # 수주에서 인도까지(달). 같은 계약은 한 번만
     f = lambda s: int(s[:4]) * 12 + int(s[4:6]) + int(s[6:]) / 31; U = {}

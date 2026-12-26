@@ -7,7 +7,7 @@ import gzip, json, os, re, sys, glob
 H = os.path.dirname(os.path.abspath(__file__)); SRC = sys.argv[1] if len(sys.argv) > 1 else '/tmp/filings-kr'
 s = open(H + '/../public/prokr.js').read(); J = json.loads(s[s.index('{'):s.rindex('}') + 1]); P, Q = J['co'], J['Q']; FY = J.get('fy', {}); ix = {k: i for i, k in enumerate(J['cols'])}
 PRE = r'^(?:[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩIVX\d]+ ?\.)? ?'
-PAT = {'rev': r'(?:매출액|수익 ?\(매출액\)|매출|영업수익|수익)', 'cogs': r'매출원가', 'gp': r'매출총이익', 'sga': r'판매비와 ?(?:일반)?관리비', 'op': r'영업이익', 'ni': r'(?:연결 ?)?(?:당기|분기|당분기) ?순이익'}
+PAT = {'rev': r'(?:매출액? ?(?:및|과) ?기타 ?(?:영업)?수익|매출액|수익 ?\(매출액\)|매출|영업수익|수익)', 'cogs': r'매출원가', 'gp': r'매출총이익', 'sga': r'판매비와 ?(?:일반)?관리비', 'op': r'영업이익', 'ni': r'(?:연결 ?)?(?:당기|분기|당분기) ?순이익'}
 END = r'(?: ?\([^|)]*\))*(?: ?\(주[^|]*)? ?\|'
 def num(z):
     z = z.strip(); t = re.sub(r'[,\s()△▲−-]', '', z)
@@ -31,6 +31,8 @@ def read(c, text):
                     if cum is None or abs(a[1] * f - cum) <= max(.3, abs(cum) * .15): out[k] = (a[2] * f, a[3] * f)   # 올해 앞 분기도 고쳐 적은 회사가 있어 누적은 넉넉히 본다
                     break
             if k in out: break
+    # 매출 줄의 이름이 낯설어 못 읽었으면 매출원가 + 매출총이익. 올해 칸에서 그 셈이 맞을 때만 (SK)
+    if 'rev' not in out and 'cogs' in out and 'gp' in out and now[ix['rev']] and all(now[ix[k]] is not None for k in ('cogs', 'gp')) and abs(now[ix['cogs']] + now[ix['gp']] - now[ix['rev']]) <= max(1, now[ix['rev']] * .001): out['rev'] = tuple(a + b for a, b in zip(out['cogs'], out['gp']))
     for j in (0, 1):   # 지난해 칸의 셈이 안 맞으면 매출과 영업이익, 순이익만 남긴다
         if all(k in out for k in ('rev', 'cogs', 'gp')) and abs(out['rev'][j] - out['cogs'][j] - out['gp'][j]) > max(1, abs(out['rev'][j]) * .005): [out.pop(k, None) for k in ('cogs', 'gp', 'sga')]
         if all(k in out for k in ('gp', 'sga', 'op')) and abs(out['gp'][j] - out['sga'][j] - out['op'][j]) > max(1, abs(out['gp'][j]) * .005): out.pop('sga', None)

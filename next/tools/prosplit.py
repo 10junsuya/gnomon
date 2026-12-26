@@ -88,6 +88,14 @@ def main():
                         if e.get('na') and .5 < a / e['na'] < 2: e['na'] = round(a, 1); e['q'].append(sq(m[0])[:300]); e['nad'] = 1
                         break
         L.sort(key=lambda e: e['d'], reverse=True); [e.pop(k) for e in L for k in [k for k in e if e[k] in (None, '', [])]]
+    # 떼어 낸 사업 때문에 비교 회사로 고른 곳 (토비스의 차량용 디스플레이 → 탑런토탈솔루션). 까닭은 public/near 에 있다
+    for c, L in out.items():
+        for e in L:
+            f = f'{H}/../public/near/{c}.js'
+            if e['k'] not in ('spin', 'sell', 'out') or not e['eff'] or not e.get('n') or e['d'] > '20261224' or not os.path.exists(f): continue
+            z = js(f); W = [w for w in re.split(r'[ ,·()]+', e['n']) if len(w) >= 2 and not re.fullmatch('사업|부문|가운데|등|공장|디스플레이|소재|제조|솔루션', w)]
+            x = [r[0] for r in json.JSONDecoder().raw_decode(z[z.index(']=') + 2:])[0] if any(k[0] in 'psr' and any(w in str(v) for w in W for v in k[1:] if isinstance(v, str)) for k in (r[1] or [])) and not any(k[0] in 'ps' and not any(w in str(v) for w in W for v in k[1:] if isinstance(v, str)) for k in (r[1] or []))]
+            if x: e['x'] = x
     out = {c: L for c, L in out.items() if L}; json.dump(out, open(H + '/split.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':')); print('나누고 합친 일', len(out), '곳', dict(st)); return out, CO
 if __name__ == '__main__':
     o, CO = main()

@@ -147,6 +147,17 @@ export function readBook(sheets, {fs = '', past = null, year = 26, quarter = 4} 
 }
 /* 넣기 전 마지막 확인: 앞 분기와 견줘 크기가 너무 다르면 말해 준다 */
 export function tooFar(vals, past, cum) { const out = []; for (const [k, n] of [['rev', '매출'], ['liab', '부채총계'], ['eq', '자본총계'], ['inv', '재고자산']]) { const v = vals[k], p = past?.[k]; if (v == null || !(p > 20)) continue; const r = v / p, hi = cum && k === 'rev' ? 9 : 2.5, lo = cum && k === 'rev' ? 1.6 : .4; if (r > hi || r < lo) out.push([n, r]); } return out; }
+/* 원가 줄이 없으면 매출에서 매출총이익을 뺀 값. 둘 다 있고 0보다 크지 않은 원가는 나오지 않을 때만 */
+export const cogsBy = (rev, gp) => (rev == null || gp == null || !(rev > 0) || gp > rev ? null : rev - gp);
+/* 파일에 같이 적힌 지난 분기 값이 앱의 값과 다른 칸: [항목, 분기, 파일, 앱]. 석 달 열만 본다(누적, 예산, 다른 기준의 열은 뺀다). 누적 값을 분기 이름만으로 적은 열은 1~9월 합(n9)과 같으면 뺀다.
+   1%와 1.5억 원 가운데 큰 쪽보다 많이 다를 때만 말한다 (반올림한 표) */
+export function pastDiff(X, D, {fs = '', skip = '2026Q4'} = {}) {
+  const out = [], ABSK = ['cogs', 'sga', 'capex'];
+  for (const [k, p] of Object.entries(X.pick)) { if (!p || p.st === 'ask' || !SLOT[k]) continue; const T = X.L[p.s], m = X.mul?.[p.s] ?? T.mul, l = T.S.lines.find(z => z.i === p.i); if (!(m > 0) || !l) continue;
+    T.S.heads.forEach((h, c) => { const z = period(h); if (typeof z.y !== 'number' || z.plan || z.diff || z.cum || z.mon != null || !(z.q >= 1 && z.q <= 4) && z.q !== 'end' || z.q === 'end' && SHEET(k) !== 'BS' || z.sep && fs !== '별도' || z.con && fs === '별도') return; const q = `20${String(z.y).padStart(2, '0')}Q${z.q === 'end' ? 4 : z.q}`, a = D[q]?.[k], v0 = l.v[c]; if (q === skip || a == null || v0 == null) return;
+      const v = (ABSK.includes(k) ? Math.abs(v0) : v0 * (p.sg || 1)) * m / 1e8, b = ABSK.includes(k) ? Math.abs(a) : a; if (Math.abs(v - b) <= Math.max(1.5, Math.abs(b) * .01)) return; const n9 = q === '2026Q3' ? D.n9?.[k]?.[0] : null; if (n9 != null && Math.abs(v - n9) <= Math.max(1.5, Math.abs(n9) * .01)) return; out.push([k, q, v, b]); }); }
+  return out.sort((x, y) => (x[1] < y[1] ? 1 : x[1] > y[1] ? -1 : 0));
+}
 /* 이름만으로도, 셈으로도 못 고른 줄이 남았나: 남았을 때만 AI 를 부른다 */
 export const need = (S, P) => { const miss = Object.keys(SLOT).filter(k => !P[k] || P[k].st === 'ask'); if (!miss.length) return []; return S.lines.filter(l => !guess(l.name) && !Object.values(P).some(x => x.i === l.i)).slice(0, 400); };
 export const kindOf = (name, S) => { if (/손익|포괄|income|p\s*&\s*l|^is$/i.test(name)) return ['IS']; if (/재무상태|대차|balance|^bs$/i.test(name)) return ['BS']; if (/현금|cash/i.test(name)) return ['CF']; const c = {IS: 0, BS: 0, CF: 0}; S.lines.forEach(l => { const g = guess(l.name); if (g && SLOT[g.k]) c[SHEET(g.k)]++; }); const o = Object.keys(c).filter(k => c[k] > 0); return o.length ? o : ['IS', 'BS']; };

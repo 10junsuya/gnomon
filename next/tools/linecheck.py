@@ -14,7 +14,7 @@ cells = lambda l: [c.strip() for c in l.split('|')]
 class Doc:
     """장 하나의 글. 줄을 찾고 그 줄이 든 표의 제목, 단위, 머리를 줘요"""
     def __init__(s, text, join=True): s.L = prochk.join(text) if join else text.split('\n'); s.at = collections.defaultdict(list); [s.at[l.strip()[:200]].append(i) for i, l in enumerate(s.L)]
-    def find(s, q): return s.at.get(q.strip()[:200], []) or [i for i, l in enumerate(s.L) if q.strip()[:60] and l.strip().startswith(q.strip()[:60])]
+    def find(s, q): return s.at.get(q.strip()[:200], []) or [i for i, l in enumerate(s.L) if q.strip()[:60] and l.strip().startswith(q.strip()[:60])] or (lambda k: [i for i, l in enumerate(s.L) if len(k) > 14 and re.sub(r'\s', '', l[:400]).startswith(k)])(re.sub(r'\s', '', q[:80]))
     def ctx(s, i):
         a = i
         while a > 0 and '|' in s.L[a - 1]: a -= 1
@@ -57,14 +57,15 @@ def buy(D, r, y):
         un = re.sub(r'\s', '', c['unit']); H = ' '.join(x for h in c['head'] for x in h); w = None
         if r.get('a') is not None:
             hit = [k for k, x in enumerate(R) if num(x) is not None and any(abs(num(x) * f - r['a']) <= max(.011, r['a'] * 1e-3) for u, f in W1.items() if (u in un + H + D.L[i] or un in ('', '원,%')) and (u != '원' or not re.search(r'[천만억조]원', un)))]
-            if not hit and any(abs(v * f - r['a']) <= max(.011, r['a'] * 1e-3) for E_ in extra for v in E_ for u, f in W1.items() if u in un + H + D.L[i]): pass   # 한 칸에 붙은 금액이나 가린 매입처를 더한 금액
+            if not hit and r.get('fu') and '천원' in un and any(num(x) is not None and abs(num(x) / 1e8 - r['a']) <= .011 for x in R): pass   # 천원이라고 적고 원으로 쓴 표
+            elif not hit and any(abs(v * f - r['a']) <= max(.011, r['a'] * 1e-3) for E_ in extra for v in E_ for u, f in W1.items() if u in un + H + D.L[i]): pass   # 한 칸에 붙은 금액이나 가린 매입처를 더한 금액
             elif not hit: w = '금액과 단위가 안 맞음'
             else:
                 hd = D.col(c, i, hit[0] - len(R)); pr = [m.end() for t in c['title'] for m in PRICE.finditer(t)]; last = c['title'][-1:] + c['title'][-2:-1]
                 if '…' not in hd and re.search(r'단 ?가|가격', hd) and '금액' not in hd or not re.search(r'매입|구입|비 ?[중율]', H) and any(PRICE.search(t[-60:]) and not re.search(r'매입 ?(?:현황|실적|내역|액|처)|구[입매]', t[-60:]) for t in last): w = '한 개 값을 산 금액으로'
                 elif not newest(hd, c): w = '지난해 칸'
         if not w:
-            miss = above(D, c, i, [re.sub(r'^[\s(]+|[\s)]+$', '', p) for p in re.split(r' > |, |\s\(', r['i'].replace(' (여러 품목을 더한 금액)', ''))] + (re.split(r', ', r['g']) if r['g'] else []))
+            miss = above(D, c, i, [re.sub(r'^[\s(]+|[\s)]+$', '', p) for p in re.split(r' > |, |\s\(', re.sub(r'\((?:주|OEM)\)', ' ', r['i']).replace(' (여러 품목을 더한 금액)', '').replace('에서 산 것', ''))] + (re.split(r', ', r['g']) if r['g'] else []))
             if miss: w = f'이름이 표에 없음 {miss[:2]}'
             elif r.get('p') is not None and not extra and not any(num(x) is not None and abs(num(x) - r['p']) < .006 or re.search(r'(?<![\d.,])' + re.escape(f"{r['p']:g}").replace(r'\.', '[.,]') + r'0*(?!\d)', x) for x in R): w = '비중이 줄에 없음'
         if not w: return ''

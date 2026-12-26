@@ -11,7 +11,7 @@ FOR = re.compile(rf'^(-?[\d,]+(?:\.\d+)?)\s*(?:천원|백만원|원)?\s*\((?=[^(
 SPH = {'매입액', '매입금액', '구입액', '금액', '비율', '비중', '품목', '품명', '구분', '비고', '매입유형', '사업부문', '구체적용도', '용도', '주요매입처', '매입처', '구입처', '원재료', '부재료', '원재료명', '구입금액', '구매금액', '국내', '수입', '기타', '합계', '소계', '총계', '계', '상품', '제품', '외주비', '저장품'}
 METR = re.compile(r'^(?:매입 ?(?:금)?액|금 ?액|매입 ?금액)$'); METP = re.compile(r'^(?:비 ?중|비 ?율|구성비)(?: ?\(%\))?$')
 YEAR = re.compile(r'20\d\d|제? ?\d{1,3} ?\(?[당전]*\)? ?기|[당전]+ ?기')
-HD = re.compile(r'품 ?목|품 ?명|매입|구입|구매|비 ?[율중]|금 ?액|원 ?부? ?재 ?료|용 ?도|부 ?문|유 ?형|구 ?분|비 ?고|기 ?\)?$|년|회사')
+HD = re.compile(r'품 ?목|품 ?명|매입|구입|구매|비 ?[율중]|금 ?액|원 ?부? ?재 ?료|용 ?도|부 ?문|유 ?형|구 ?분|비 ?고|기 ?\)?$|년|회사|^상 ?호|특수 ?관계')
 def cell(c):
     """한 칸을 고르게: 띄어 쓴 머리 말, 외화를 덧붙인 금액, 점 자리의 쉼표, 별표"""
     c = c.strip(); k = sq(c)
@@ -37,10 +37,16 @@ def parts(c):
     one = rf'\d{{1,3}}(?:,\d{{3}})*(?:\.\d{{1,2}})?\s*{P}'
     if re.fullmatch(rf'(?:(?:{one}|-)\s*){{2,}}', s) and '-' in s[1:]: return [x.strip() for x in re.findall(rf'{one}|-', s)]   # 가운데 줄이 '-'
     return []
+HAND = {sq(''.join(v)): v for v in (   # 빈칸 없이 붙어 있어 기계로는 못 나누는 이름. 같은 보고서의 가격 표나 용도 칸에 따로 적힌 이름을 보고 사람이 나눔
+    ['원소맥', '옥수수 外', '정제유지外'], ['맥분', '정백', '유지류', '계란'], ['과일원과류', '과일농축액', '돈육', '야채류', '수산물', '기타'],
+    ['염산테라조신', '유정란', '일라프라졸 설파이드', '기타'], ['하이트린', '백신', '놀텍', '원부자재'], ['POLYESTER FILM', 'POLYPROPYLENE FILM', 'Al-WIRE외 기타 자재'],
+    ['SUMITHION 93% T.G', 'BROFLANILIDE T.G', 'OXOLINIC 90% T.G', 'METCONAZOLE T.G', 'SULFOXAFLOR', '기타'],
+    ['스미토모화학아그로서울(주)', 'MITSUI CHEMICALS CROP&LIFE SOLUTIONS.,INC.', '스미토모화학아그로서울(주)', 'SUMMIT AGRO INTERNATION LTD.', 'CORTEVA AGRISCIENCE INTERNATIONAL SARL', '-'])}
 def cut(c, k, V):
     """붙은 이름 칸을 k 개로. 빈칸, 되풀이, '외', 아는 이름의 차례로 해 보고 못 나누면 None"""
     s = n_(c); q = sq(s)
     if not s or s == '-': return [''] * k
+    if len(HAND.get(q, [])) == k: return HAND[q]
     if re.fullmatch(r'[〃"″]+', q): return ['〃'] * k
     w = s.split(' ')
     if len(q) % k == 0 and q == q[:len(q) // k] * k: return [q[:len(q) // k]] * k   # 원 재 료원 재 료
@@ -140,7 +146,7 @@ def table(T, V):
             r = [*c]
             for i, p in P.items():
                 if len(p) != k: continue
-                v = [re.match(rf'({MONEY})', x) for x in p]; pc = [re.search(r'\((\d{1,3}(?:\.\d+)?)', x) for x in p]; S = sum(float(m[1].replace(',', '')) for m in v)
+                v = [m_ for m_ in (re.match(rf'({MONEY})', x) for x in p) if m_]; pc = [re.search(r'\((\d{1,3}(?:\.\d+)?)', x) for x in p]; S = sum(float(m[1].replace(',', '')) for m in v if m)
                 r[i] = f'{S:.2f}%' if '%' in p[0] and not pc[0] else (f'{S:,.0f}' if S == int(S) else f'{S:,.2f}') + (f'({sum(float(m[1]) for m in pc):.2f}%)' if all(pc) else '')
             r[ix] = re.sub(r'\s*외?$', '', n_(c[ix]))[:60] + ' (여러 품목을 더한 금액)'; out.append((r, s)); continue
         for n in range(k): out.append(([p[n] if len(p := P[i]) == k else (X[i][n] if i in X and X[i] and (i == ix or i > f or len(set(X[i])) == 1 or all(re.fullmatch(r'원재료|부재료|상품|외주비|저장품|국내|수입', y) for y in X[i])) else x if i < ix and not P[i] else '') for i, x in enumerate(c)], s))
@@ -167,7 +173,7 @@ def table(T, V):
         # 5. 머리보다 칸이 많은 표: 품목 칸이 여럿으로 갈라짐
         x = W - len(h0)
         if h == 1 and 0 < x <= 2 and sum(len(c) == W for c, _ in D) >= 1 and len(D[0][0]) == W and not any(re.fullmatch(r'국내|수입|해외|국외|내수|내자|외자', y) for c in F for y in c):
-            hv = [i for i, y in enumerate(h0) if re.search(r'매입액|금액|비율|비중', y) or YEAR.search(y)]; ii = next((i for i, y in enumerate(h0) if re.search(r'품목|품명', sq(y))), None)
+            hv = [i for i, y in enumerate(h0) if re.search(r'매입액|금액|비율|비중', y) or YEAR.search(y)]; ii = next((i for rx in (r'품목|품명', r'원부?재료', r'^구분$') for i, y in enumerate(h0) if re.search(rx, sq(y))), None)
             if hv and ii is not None and ii < hv[0] and hv[-1] + x == vl and hv[0] + x == vf: 
                 nm = ['매입유형' if sum(bool(re.fullmatch(r'원재료|부재료|상품|부자재|원자재|외주비|외주가공비|저장품', sq(c[i]))) for c in F) * 2 > len(F) else '회사명' if any(re.search(r'회사|법인|㈜|\(주\)', c[i]) for c in F) else '부문' for i in range(ii, ii + x)]; h0 = h0[:ii] + nm + ['품목'] + h0[ii + 1:]; T[0] = (h0, T[0][1])
     return T[:h] + D

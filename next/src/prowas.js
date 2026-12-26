@@ -23,7 +23,7 @@ export function prevOf(P, c, D, q, p) { const r = D?.[p], h = q === H && p === '
 export function nine(P, c, D, k, y) { const z = +y === 2026 || +y === 2025 ? P.n9?.[c]?.[k] : null; if (z) return z[+y === 2026 ? 0 : 1]; let s = 0; for (const q of ['Q1', 'Q2', 'Q3']) { const v = D?.[`${y}${q}`]?.[k]; if (v == null) return null; s += v; } return s; }
 /* 네 분기 합. 1년 값을 보고서에서 따로 알면 그것을, 한 해 안에 두 기준이 섞이면 비운다 */
 export function year4(P, c, q, k, sum) {
-  if (!IS.includes(k)) return sum; const w = wasOf(P, c), r = reOf(P, c), Y = yr(q), p = `${+Y - 1}`;
+  if (!IS.includes(k)) return sum ?? (q === H ? P.fy?.[c]?.cf?.[k] ?? null : null); /* 9월 결산: 분기 하나가 비어도 사업보고서의 한 해 현금흐름이 곧 최근 1년 (tools/fiscal.py) */ const w = wasOf(P, c), r = reOf(P, c), Y = yr(q), p = `${+Y - 1}`;
   if (q.endsWith('Q4')) return r?.y?.[Y]?.[k] ?? (w?.y && q === `${yr(w.q)}Q4` ? w.y[P.cols.indexOf(k)] ?? null : sum);
   if (q === H && r?.m?.[k] != null) return r.m[k];   // 두 기준이 섞이지 않은 것을 확인한 곳 (prioryear.py 의 sure4)
   if (q === H && (r?.h?.includes(k) || r?.l?.includes(k))) return null; if (q > H && Y === yr(H) && r?.h?.includes(k)) return null;
@@ -74,7 +74,7 @@ export const eqSay = (r, more) => { const z = thin(r); return !z ? '' : `${z ===
 const bk = (q, n) => { const i = +q.slice(0, 4) * 4 + +q[5] - 1 - n; return `${Math.floor(i / 4)}Q${i % 4 + 1}`; };
 export function ltm(P, c, D, q, k) {
   if (k === 'fcf') { const a = ltm(P, c, D, q, 'cfo'), b = ltm(P, c, D, q, 'capex'); return a == null || b == null ? null : a - b; }
-  let s = 0; for (let i = 0; i < 4; i++) { const v = D?.[bk(q, i)]?.[k]; if (v == null) return IS.includes(k) && q === H ? reOf(P, c)?.m?.[k] ?? null : null; s += v; } return year4(P, c, q, k, s);
+  let s = 0; for (let i = 0; i < 4; i++) { const v = D?.[bk(q, i)]?.[k]; if (v == null) return IS.includes(k) ? q === H ? reOf(P, c)?.m?.[k] ?? null : null : year4(P, c, q, k, null); s += v; } return year4(P, c, q, k, s);
 }
 /* 미리 만들어 둔 글(장부, AI 질문, 비교 까닭)에 비운 최근 1년 값이 적혀 있나 */
 const SAY4 = [['rev', /매출(?!채권|원가)|이익률/], ['op', /영업 ?(?:이익|손실)/], ['ni', /순(?:이익|손실)/], ['cogs', /재고일수|원가/]];

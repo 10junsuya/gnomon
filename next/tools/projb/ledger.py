@@ -201,7 +201,7 @@ class B:
     def moves(s):
         T = dict(ALL.setdefault(s.c, tab(s.c))); T[LQ], T[YQ] = dict(T.get(LQ, {})), dict(T.get(YQ, {})); s.T = T; q, y = T[LQ], T[YQ]; R = []; old = dict(y); s.redo = []
         # 회사가 1년 전 숫자를 고쳐 적었으면(다시 셈함, 접은 사업을 뺌) 고친 숫자로 견줘요
-        for k, p in (('rev', '^(?:매출(?:액)?|영업수익|수익(?:\\(매출액\\))?)$'), ('cogs', '^매출원가$'), ('op', '^영업이익|^영업손'), ('ni', '^(?:분기|당기|연결|반기)*순(?:이익|손익|손실)')):
+        for k, p in (('rev', '^(?:매출(?:액)?(?:(?: ?및 ?| ?과 ?)기타 ?(?:영업 ?)?수익)?|영업수익|수익(?:\\(매출액\\))?)$'), ('cogs', '^매출원가$'), ('op', '^영업이익|^영업손'), ('ni', '^(?:분기|당기|연결|반기)*순(?:이익|손익|손실)')):
             r = next((x for x in (s.IS if k != 'ni' else s.IS[::-1]) if re.search(p, clean(x['n']).replace(' ', '')) and x['p3'] is not None and x['c3'] is not None), None)
             if not r: continue
             for d_, c_ in ((q, 'c3'), (y, 'p3')):
@@ -298,7 +298,7 @@ class B:
         # 영업이익: 비용의 성격, 부문
         op = s.op; dop = op.d(0) if op else None
         if op and dop is not None:
-            rev = find(s.root, r'^매출(?:액)?$|^영업수익$|^수익(?:\(매출액\))?$'); s.rev = rev
+            rev = find(s.root, r'^매출(?:액)?(?:(?: ?및 ?| ?과 ?)기타 ?(?:영업 ?)?수익)?$|^영업수익$|^수익(?:\(매출액\))?$'); s.rev = rev
             if rev and s.co:
                 ax = s.co.ax[0]; K = sorted(ax.kids, key=lambda z: -abs(z.d(0) or 0)); dc = s.co.d(0); dr = rev.d(0)
                 if dr is not None and ax.per == '3':
@@ -460,7 +460,7 @@ class B:
         return [{'doc': e['no'], 'q': e['src'][k]} for k in keys if k in e['src']] or [{'doc': e['no'], 'q': e['title']}]
     def cand(s, of, t, grade, pro, con=None, size=None, base=None, src=None, miss=None, calc=None, fit=None, span=None): return s.add('why' if grade in ON and (fit is None or fit == 1) else 'near', kind='acct' if grade == '계정으로 확인' else 'cause', calc=calc, fit=fit, span=span, of=of, t=t, grade=grade, pro=pro, con=con, amt=None if size is None else round(size, 1), share=round(size / base, 2) if size is not None and base else None, miss=miss, src=src)
     def why(s):
-        rv = getattr(s, 'rev', None) or find(s.root, r'^매출(?:액)?$|^영업수익$'); dr = rv.d(0) if rv else None; do = s.op.d(0) if s.op else None; q, y = s.T.get(LQ, {}), s.T.get(YQ, {}); cand = s.cand
+        rv = getattr(s, 'rev', None) or find(s.root, r'^매출(?:액)?(?:(?: ?및 ?| ?과 ?)기타 ?(?:영업 ?)?수익)?$|^영업수익$'); dr = rv.d(0) if rv else None; do = s.op.d(0) if s.op else None; q, y = s.T.get(LQ, {}), s.T.get(YQ, {}); cand = s.cand
         # 1) 인수: 주석의 취득일과 넘겨받은 것
         for z in s.CB:
             if z.get('same'): s.add('no', t='같은 지배 아래 계열사끼리의 합병', say='연결 숫자에는 처음부터 들어 있던 회사들이라 늘거나 줄지 않아요.', src=[s.src(z['l'], q=z['q'])]); continue

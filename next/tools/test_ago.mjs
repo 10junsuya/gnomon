@@ -1,0 +1,12 @@
+/* 1년 전 매출이 화면마다 같은가 (LG에너지솔루션: 대본 69.2%, AI 질문 59%). node tools/test_ago.mjs
+   ① 회사가 원가와 총이익을 다시 적었는데 매출만 옛 값으로 남은 곳이 없어야 한다 ② AI 질문과 상황 장부의 '매출은 N% 늘/줄'이 대본과 화면이 쓰는 셈과 같아야 한다 ③ 9월 결산 회사의 최근 1년 현금흐름 */
+import fs from 'fs'; import {agoRaw, noAgo, mix, ltm} from '../src/prowas.js';
+const R = f => new URL('../' + f, import.meta.url), rd = f => fs.readFileSync(R(f), 'utf8'), s = rd('public/prokr.js'), P = JSON.parse(s.slice(s.indexOf('{'), s.lastIndexOf('}') + 1)), bad = [], st = {다시적은곳: 0, 말: 0};
+const at = (c, q) => { const x = P.co[c], r = x[7][P.Q.indexOf(q) - x[6]]; return r && Object.fromEntries(P.cols.map((k, i) => [k, r[i]])); }, ago = c => (noAgo(P, c, '2026Q3') ? null : mix(at(c, '2025Q3'), agoRaw(P, c, '2026Q3')));
+for (const c in P.was) { const o = at(c, '2025Q3'), y = ago(c); if (!o || !y || [o, y].some(z => z.rev == null || z.cogs == null || z.gp == null)) continue; st.다시적은곳++; const T = Math.max(2, Math.abs(o.rev) * .005); if (Math.abs(o.rev - o.cogs - o.gp) <= T && Math.abs(y.rev - y.cogs - y.gp) > T) bad.push(['매출만 옛 값', c, P.co[c][0], y.rev, y.cogs, y.gp]); }
+for (const d of ['askai', 'jb']) for (const f of fs.readdirSync(R('public/' + d))) { const c = f.slice(0, 6), x = P.co[c]; if (!x || !/^\w{6}\.js$/.test(f)) continue; const r = at(c, '2026Q3'), y = ago(c), o = at(c, '2025Q3'); if (!r || !(y?.rev > 0) || !(o?.rev > 0)) continue; const g = (r.rev / y.rev - 1) * 100, g0 = (r.rev / o.rev - 1) * 100; if (Math.abs(g - g0) < 2.2) continue;
+  for (const m of rd(`public/${d}/${f}`).matchAll(/매출[은이도] ([\d.,]+)% (늘|줄)/g)) { st.말++; const v = +m[1].replace(',', '') * (m[2] === '줄' ? -1 : 1); if (Math.abs(v - g0) < 1.1 && Math.abs(v - g) > 1.1) bad.push([d, c, x[0], v, '맞는 값', g.toFixed(1)]); } }
+/* 9월 결산: 최근 1년 현금흐름은 사업보고서의 한 해 값. 네 분기가 다 있으면 그 합과도 같아야 한다 */
+const CF = Object.entries(P.fy).filter(([, z]) => z.cf); st['9월 결산'] = CF.length; if (!CF.length) bad.push(['9월 결산이 없음']);
+for (const [c, z] of CF) for (const k of ['cfo', 'capex']) if (z.cf[k] != null) { const D = Object.fromEntries(P.Q.map(q => [q, at(c, q) || {}])), v = ltm(P, c, D, '2026Q3', k); if (v == null || Math.abs(v - z.cf[k]) > Math.max(1, Math.abs(z.cf[k]) * .02)) bad.push(['한 해 현금흐름', c, k, v, z.cf[k]]); if (ltm(P, c, D, '2026Q2', k) === z.cf[k]) bad.push(['다른 때에도 씀', c]); }
+console.log(st, '떨어짐', bad.length); bad.slice(0, 20).forEach(b => console.log(...b)); process.exit(bad.length ? 1 : 0);

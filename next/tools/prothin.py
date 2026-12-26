@@ -4,7 +4,7 @@ import re
 import prochk, protidy
 W1 = {'원': 1e-8, '천원': 1e-5, '만원': 1e-4, '백만원': 1e-2, '억원': 1}
 UN = re.compile(r'단 ?위[^|\n]{0,14}?(백만 ?원|천 ?원|억 ?원|만 ?원|원)(?! ?/)|\((백만 ?원|천 ?원|억 ?원)\)')
-NO = re.compile(r'Swap|파생|명목|미결제|갤런|가격|단가|시세|생산|가동|투자|장부|설비|면적|매출(?!원)|판매|수주|기초|기말|재고|취득|특수 ?관계|채권|인원|연구|수량')
+NO = re.compile(r'Credit|\bCDS\b|천JPY|만기|이자율|USD ?/|Swap|파생|명목|미결제|갤런|가격|단가|시세|생산|가동|투자|장부|설비|면적|매출(?!원)|판매|수주|기초|기말|재고|취득|특수 ?관계|채권|인원|연구|수량')
 TOT = re.compile(r'^(?:[<(]?(?:합|총|소)합?계|총매입|계$|.*(?:합|소|총)계\)?$)|계$|計|^순매입|조정|^매출원가')
 YH = re.compile(r'(20\d\d)|제? ?(\d{1,3}) ?\(?당?기?\)? ?기')
 sq = lambda s: re.sub(r'[\s\[\]]', '', s)
@@ -29,7 +29,7 @@ def biggest(biz):
             ys = [int(m[1] or m[2]) for l in T[:3] for x in l.split('|') for m in [YH.search(x)] if m and not re.search(r'\d,\d{3}', x)]; up = len(ys) > 1 and 5 < ys[0] < ys[-1]; tt = 99
             for l in T:
                 C = [x.strip() for x in l.split('|')]
-                if any(TOT.search(sq(x)) or '합계' in x for x in C[:3]): tt = len(C); continue
+                if any(TOT.search(sq(x)) or '합계' in x for x in C[:3]): tt = max(len(C), tt if tt < 99 else 0); continue
                 if len(C) <= tt < 99 and re.match(r'(?:국 ?내|수 ?입|해 ?외|내 ?수|원 ?재 ?료|부 ?재 ?료|상 ?품|외 ?자|내 ?자|외 ?주)', C[0]): continue   # 합계 아래에 딸린 줄
                 tt = 99
                 if any(re.match(r'기 ?타|그 ?외|토 ?지|건 ?물|노무비|인건비', x) for x in C[:4]): continue

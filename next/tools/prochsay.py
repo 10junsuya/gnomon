@@ -5,7 +5,7 @@
 ③ no    회사가 이름을 밝히지 않는다고 적은 문장"""
 import collections, gzip, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import probig, prochk, prodiv, procost, prorel
+import probig, prochk, prodiv, procost, promatch, prorel
 from procust import Known, clean, good, norm, pieces, LAW
 FI = os.environ.get('FILINGS', '/tmp/filings-kr'); n_ = lambda s: re.sub(r'\s+', ' ', s).strip()
 U = {'원': 1e-8, '천원': 1e-5, '백만원': 1e-2, '억원': 1.0}
@@ -286,6 +286,8 @@ def affs(text):
     for i, l in enumerate(L[:e]):
         if '|' not in l: on = False; continue
         c = [n_(x) for x in l.split('|')]
+        if re.fullmatch(r'(?:관계 ?기업|공동 ?기업|관계 ?기업 ?및 ?공동 ?기업)의 ?명칭', c[0]):   # 이름이 가로로 놓인 표
+            O |= {norm(x) for x in c[1:] if 4 <= len(norm(x)) <= 40 and not re.search(r'합 ?계|관계 ?기업|공동 ?기업', x)}; continue
         if re.fullmatch(r'(?:관계 ?기업|공동 ?기업)(?: ?및 ?(?:관계|공동) ?기업| ?등)?(?:\(.*\))?', c[0]): on = bool(re.search(r'특수 ?관계', ' '.join(L[max(0, i - 40):i + 1])))
         elif len(c) > 2 and re.search(r'기업|회사|주주|관계|임직원|경영진|기 ?타|합 ?계', c[0]) and not LAW.search(c[0]): on = False
         if on:
@@ -345,6 +347,9 @@ def main(src, deals, dst):
             u = affs(t0)
             if u: o['affs'] = u
             if v: o['div'] = v; n['부문 매출'] += 1
+            if z and 'r' in z:   # 가린 고객과 금액이 똑같은 특수관계자
+                nm = [[i, q_, K.co.get(norm(q_), ''), l_] for i, q_, l_ in promatch.find(t0, z['r'], x['name'])]
+                if nm: z['nm'] = nm; n['가린 고객을 이은 회사'] += 1
             if z: o['top'] = z; n['10% 고객 숫자' if 'r' in z else '10% 고객 문장' if 'say' in z else '10% 고객 없음']  += 1
         if ys:
             for t, s in x['reports'][max(ys)]['biz'].items():

@@ -24,3 +24,4 @@
 @media (max-width: 1360px) { .ship .tnav button { padding: 0 8px; } .ship .tt th:first-child { width: 116px !important; } .ship .shu thead th.l:last-child, .ship .shu td.l:last-child { display: none; } .term .shks { padding-left: 16px; } .ship .shdl :is(th, td):nth-child(7) { display: none; } .ship .shdl th:first-child { width: 96px !important; } }
 /* 잔고와 계약금액이 다른 숫자임을 이어 말하는 줄 */
 .term .shbr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--space-sm); margin: 0; padding: var(--space-xs) 16px; border-block: 1px solid var(--color-rule-2); font-size: 13px; } .shbr b { font-size: 16px; font-weight: 600; margin-left: 4px; } .shbr i { font-style: normal; color: var(--color-muted); } .shbr small { flex-basis: 100%; font-size: 13px; line-height: 1.55; color: var(--color-ink-2); }
+.shbad { display: block; color: var(--color-error); font-size: 12px; white-space: normal; }

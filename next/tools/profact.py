@@ -357,6 +357,8 @@ def masked(out):
     return O
 def buy(B):
     out = []; seen = set()
+    WH = re.compile(r'(?:국내|해외|수입|국외) ?매입'); IT = {z['tb'] for z in B if not WH.fullmatch(z['i'])}   # 같은 매입을 산 곳(국내매입, 수입)으로만 다시 나눈 표는 품목 표가 따로 있으면 빼요
+    if any(z['a'] for z in B if z['tb'] in IT and not re.match(r'기 ?타|전체', z['i'])): B = [z for z in B if z['tb'] in IT]
     for z in B:
         k = (z['tb'], z['g'], z['k'], z['i'], z.get('o'), z['u'], z['a'], z['p'], tuple(z['s']))
         if k in seen: continue   # 표에 똑같이 두 번 적힌 줄
@@ -366,6 +368,7 @@ def buy(B):
         won = W1.get(z['un'].replace(' ', '')); a = z['a']
         r = {'g': ', '.join(sp(q) for q in z['g'].split(', ')) if z['g'] != z['i'] else '', 'k': sp(z['k']) if z['k'] != z['i'] and not re.fullmatch(r'국 ?내|수 ?입|해 ?외|내 ?수|외 ?자', z['k']) else '', 'i': sp(z['i']) + (f" ({z['o']})" if z.get('o') and z['o'] not in z['i'] else ''), 'use': z['u'], 'p': z['p'], 'ok': z['ok'], 'q': z['q'], 's': [[n, c] for n, c in zip(z['s'], z['c'])], 'tb': z['tb'], 'ar': z.get('ar'), **({'co': z['co']} if z.get('co') else {})}
         if z.get('m') and r['s']: r['m'] = 1
+        if z.get('fu') and won: r['fu'] = 1   # 천원이라고 적고 원으로 쓴 표
         if a is not None:
             if won: r['a'] = round(a * won, 4)
             elif z['un'] == '?': r['x'] = 1   # 단위를 믿을 수 없음
@@ -521,7 +524,12 @@ def main(src):
         for k, key in (('make', 't'), ('buy', 'i')):
             for t in byhand(o.get(k) or [], [e for e in FX.get(c, []) if e['k'] == k], key):
                 if k == 'make': HID.append((t, '원문과 맞춰 보고 감춘 줄'))
+        TS_ = [z['t'] for z in o.get('make') or []]
+        for z in o.get('make') or []:   # '제품 > 정수기 외 > 시흥사업장': 앞의 '제품'은 아무것도 말해 주지 않아요
+            t = re.sub(r'^(?:제 ?품|품 ?목|생산 ?품목) > (?=\S)', '', z['t'])
+            if t != z['t'] and t not in TS_: z['t'] = t; n['앞의 제품을 뗀 이름'] += 1
         TM = re.compile(r'^제? ?\d{1,3} ?기 ?(?:\(20\d\d ?년?\))?(?:, ?|$)|^20\d\d ?년(?: ?\d ?분기)?(?:, ?|$)')   # 해나 단위를 이름으로 읽은 줄
+        for z in o.get('buy') or []: z['g'] = re.sub(r'^매입액 (?=\S)', '', z['g']); z['i'] = re.sub(r'(?<=\S)\s*\(?주 ?\d\)(?=$| \()', '', z['i']).strip() or z['i']   # 머리 글과 각주 표시
         for z in o.get('buy') or []: z['g'] = TM.sub('', z['g']); z['i'] = TM.sub('', z['i']).strip() or '매입'
         if o.get('make'):
             for z in o['make']:
