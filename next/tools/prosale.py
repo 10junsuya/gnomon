@@ -349,6 +349,7 @@ def read(biz, y, R0):
     if not C: return None
     return max(C, key=score)
 def main(src, dst):
+    import prosale2
     H = os.path.dirname(os.path.abspath(__file__)); REV = prochk.revenue(os.path.join(H, os.environ.get('PROKR', '../public/prokr.js'))); O = {}; n = collections.Counter()
     for f in sorted(os.listdir(src)):
         x = json.load(gzip.open(os.path.join(src, f), 'rt', encoding='utf-8')); ys = [k for k, r in x['reports'].items() if r.get('biz')]
@@ -356,6 +357,8 @@ def main(src, dst):
         y = max(ys); b = x['reports'][y]['biz']; R0 = REV(f[:6], y[:4]); R0 = R0 and R0 / 1e8; o = {}; n['보고서'] += 1
         r = read(b, y[:4], R0)
         if r and not proof(r): n['다시 재서 버린 표'] += 1; r = None
+        if not r or (r['k'] or 1) < .5:   # 못 읽었거나 회사 매출의 절반이 안 되는 표뿐이면, 회사 매출과 꼭 맞는 칸을 한 번 더 찾아요
+            r2 = prosale2.read(b, y[:4], R0); n['두 번째 읽는 법'] += bool(r2); r = r2 or r
         if r: o['sold'] = {k: r[k] for k in ('y', 'k', 't', 't1', 'r')}; n['표'] += 1; n['회사 매출과 같은 표'] += bool(r['k'] and abs(r['k'] - 1) < .012); n['앞 해도'] += bool(r['t1'])
         w = next((w for t, s in b.items() if t[:2] == '4.' for w in [way(s)] if w), None)
         if w: o['way'] = w; n['판매경로'] += 1

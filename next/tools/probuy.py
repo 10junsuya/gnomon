@@ -4,7 +4,7 @@
 합쳐진 칸 때문에 짧아진 줄은 오른쪽부터 맞추고, 칸의 모양(숫자, %)이 다르면 버려요. ok: 1 = 금액과 비중이 서로 맞음, 0 = 견줄 것이 없음, -1 = 서로 안 맞음"""
 import collections, gzip, json, os, re, statistics, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import prochk, protbl, proscope
+import prochk, protbl, proscope, prostuff
 from procust import LAW, Known, clean, good, norm, pieces
 SUP = re.compile(r'매입 ?처|구입 ?처|구매 ?처|조달 ?처|공급 ?처|공급 ?업체|공급 ?사|공급 ?선|매입 ?거래처|구입 ?업체|^거래 ?처 ?명?$'); SUPNO = re.compile(r'관계|여부|특이|안정|현황|비중|비율|금액')
 ITEM = re.compile(r'품 ?목|원 ?재 ?료|원 ?부 ?재 ?료|품 ?명|자재|재료명|상품명|매입 ?품'); KIND = re.compile(r'매입 ?유형|^유 ?형|^구 ?분'); SEG = re.compile(r'부 ?문|부 ?분|사 ?업|회 ?사|법 ?인|제 ?품'); USE = re.compile(r'용 ?도|생산 ?(?:품 ?목|제 ?품)|적용 ?제 ?품'); PCT = re.compile(r'비 ?중|비 ?율|구성비|점유|\(%\)|^%$'); AMT = re.compile(r'매입 ?액|금 ?액|매입 ?금액|구입 ?액|투입 ?액|사용 ?액'); YR = re.compile(r'20\d\d|제? ?\d+ ?\(?당?\)? ?기|당 ?기|당기')
@@ -326,6 +326,19 @@ def around(L, i):
         b -= 1
     return [h[:40], [u[:40] for u in up][-3:], [x[:30] for x in c if txt(x) and x not in ('-', '－')][:6]]
 rank = lambda v: (len({z['i'] for z in v if not re.match(r'기 ?타|원 ?재 ?료|부 ?재 ?료|상 ?품', z['i'])}), sum(len(z['s']) for z in v))   # 품목이 더 자세하고 파는 곳이 더 적힌 표
+def again(biz, K, me, code):
+    """아무 줄도 못 읽은 회사만 prostuff 로 한 번 더. 결과의 꼴은 read() 와 같게"""
+    def names(c, strict=0):
+        if re.search(r'습니다|개사|다수|업체$|등록|공급사$|산지', c): return []
+        out = [clean(q) for q in pieces(re.sub(r'(?<=[가-힣])\.(?=[가-힣])', ', ', c))]
+        return [w for w in out if w and good(w) == 1 and not NOSUP.search(w.replace(' ', '')) and not re.search(r'중매인|^안동$|^[A-Z]\d?\d?$|^[A-Z] ?사$', w) and norm(w) != norm(me) and K.co.get(norm(w)) != code and (not strict or K.why(w)[:2] in ('co', 'la', 'de', 'go'))]
+    for t, s in biz.items():
+        if not t.startswith('3.'): continue
+        R, L = prostuff.read(s, names)
+        if R:
+            T = sum(z['a'] or 0 for z in R) if R[0]['ok'] else None
+            return [{'n': 0, 'i': z['i'], 'k': z['k'], 'g': z['g'], 'u': z['u'], 'o': z['o'], 'a': z['a'], 'p': z['p'], 's': z['s'], 'm': 0, 'l': z['l'], 'h': '', 'T': T, 'ok': z['ok'], 'lost': [], 'cuts': [], 'tb': 90000, 'ent': '', 'cy': '', 'un': z['un'], 'q': L[z['l']][:300], 'ar': around(L, z['l']), 'c': [K.co.get(norm(q), '') for q in z['s']]} for z in R]
+    return []
 def main(src, deals, dst):
     REV = prochk.revenue(os.path.join(os.path.dirname(os.path.abspath(__file__)), os.environ.get('PROKR', '../public/prokr.js')))
     global KN; KN = K = Known(src, deals); O = {}; ODD = []; DL = json.load(gzip.open(deals)); n = collections.Counter()
@@ -343,6 +356,7 @@ def main(src, deals, dst):
                     if re.fullmatch(r'아시아|미주|유럽|중국|북미|미국|내수|수출|한국|인도|일본|베트남|멕시코|브라질|동남아|중동', z['i']): n['지역 이름뿐인 줄'] += 1; continue
                     if not z['un']: u = re.search(r'(백만|천|억)? ?원(?=\)|,|$)', z['h'] + ' ' + L[z['l']]); z['un'] = u[0].replace(' ', '') if u and (u[1] or '(원)' in z['h']) else '?'   # 표 위에 단위가 없으면 머리 칸에서
                     z['s'] = [q for q in (re.sub(r' 매입$', '', q) for q in z['s']) if not re.search(r'\S\(주\)\S|^\(주\)?$|^자체|공급사$|제조$|매출$|자재대$|사급$|중개상|곡물대|코리아(?=[가-힣]{5,}코리아)|^계약 ?농가|^카자흐|^(?:페인트|도료|강판|철판|부싱|Bushing|수지|부품|가스|유류|볼트|너트|베어링|포장재|박스|잉크)$|^(?:사우디|모로코|남아공|나우루|이스라엘|말레이시아|요르단|이집트|튀니지)', q) and not NOSUP.search(q.replace(' ', '')) and not ORG.match(q) and norm(q) != norm(x['name']) and K.co.get(norm(q)) != f[:6]]; z['q'] = L[z['l']][:300]; z['ar'] = around(L, z['l']); z['c'] = [K.co.get(norm(q), '') for q in z['s']]; a.append(z)
+        if not a: a = again(x['reports'][y]['biz'], K, x['name'], f[:6]); n['두 번째 읽는 법으로 읽은 회사'] += bool(a)
         W1 = {'원': 1, '천원': 1e3, '만원': 1e4, '백만원': 1e6, '억원': 1e8, '조원': 1e12}; rev = REV(f[:6], y[:4]) or max([d.get('base') or 0 for d in DL.get(f[:6], [])] or [0]); m = {}
         for z in a:
             if z['a'] and z['un'] in W1: m[z['un']] = m.get(z['un'], 0) + z['a'] * W1[z['un']]

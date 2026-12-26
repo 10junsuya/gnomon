@@ -312,6 +312,9 @@ def main(src, fact, ask, fil, ev=None, read=0, seed=1):
             if i is None: return ''
             d = D.ctx(i); return '\n'.join(['   제목 ' + ' / '.join(d['title'][-2:])[-150:], '   단위 ' + d['unit']] + ['   머리 ' + ' | '.join(h)[:200] for h in d['head'][:2]] + ['   위   ' + l[:160] for l in D.L[max(d['a'] + len(d['head']), i - 3):i]] + ['   줄   ' + D.L[i][:230]])
         for r in o.get('buy') or []: put('매입', buy(D, r, o['y']), c, f"[{r['g']}] {r['i']} | {r.get('a')}억 {r['p']}% | {[z[0] for z in r['s']]}", r['q'], read and near(D, r['q']))
+        for r in o.get('make') or []:
+            z = r.get('q3')
+            if z: put('올해 가동률', '만든 양까지 지난해와 똑같음 (지난해 표)' if z[2] and z[2] == r['out'].get(str(o['y'])) and z[0] == r['rate'].get(str(o['y'])) else '', c, f"{r['t']} 올해 {z[0]} 지난해 {r['rate'].get(str(o['y']))}", z[4])
         for r in o.get('make') or []: put('생산', make(D0, r, o['y']), c, f"{r['t']} | 단위 {r['u']} | 능력 {r['cap']} 실적 {r['out']} 가동률 {r['rate']}", r['q'][0], read and '\n'.join(near(D0, q) for q in r['q'][:3]))
         for e in o.get('cust') or []:
             for r in e[2]: put('고객', cust(e[0], r, raw), c, f'{e[0]} | {r[1]}% | 기준 {r[3:]}', r[2])

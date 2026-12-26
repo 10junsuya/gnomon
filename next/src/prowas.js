@@ -19,6 +19,8 @@ export function mix(y, a) { if (!a) return y; const o = {...y, ...a}, far = k =>
 export const noAgo = (P, c, q) => { const w = wasOf(P, c); return !!w?.say && q > w.cut && q !== next(w.q) && y0(q) <= w.cut; };
 /* 바로 앞 분기: 올해 상반기를 다시 적었으면 2분기는 옛 기준이라 3분기와 견주지 않는다 */
 export function prevOf(P, c, D, q, p) { const r = D?.[p], h = q === H && p === '2026Q2' && reOf(P, c)?.h; if (!h || !r) return r; const o = {...r}; h.forEach(k => { o[k] = null; }); if (h.includes('rev') || h.includes('op')) ['opm', 'nir', 'gpm', 'sgam', 'cfom', 'revg'].forEach(k => { o[k] = null; }); if (h.includes('ni')) o.nir = o.roe = null; if (h.includes('rev')) o.ard = o.invd = null; return o; }
+/* 1~9월 누적. 회사가 앞 분기나 지난해를 다시 적었으면 분기 셋을 더하지 않고 이번 보고서에 적힌 누적을 쓴다(P.n9, tools/prioryear.py 의 nine). y 는 2026 또는 2025 */
+export function nine(P, c, D, k, y) { const z = +y === 2026 || +y === 2025 ? P.n9?.[c]?.[k] : null; if (z) return z[+y === 2026 ? 0 : 1]; let s = 0; for (const q of ['Q1', 'Q2', 'Q3']) { const v = D?.[`${y}${q}`]?.[k]; if (v == null) return null; s += v; } return s; }
 /* 네 분기 합. 1년 값을 보고서에서 따로 알면 그것을, 한 해 안에 두 기준이 섞이면 비운다 */
 export function year4(P, c, q, k, sum) {
   if (!IS.includes(k)) return sum; const w = wasOf(P, c), r = reOf(P, c), Y = yr(q), p = `${+Y - 1}`;
@@ -44,13 +46,14 @@ export const asAgo = (D, q) => (D?.[q]?.ago ? {...D, [y0(q)]: D[q].ago} : D);
 /* 고른 칸에 붙일 한 줄. per: q 분기, 아니면 네 분기 합. ks 는 그 항목을 만든 칸들 */
 const NM = {rev: '매출', cogs: '매출원가', gp: '매출총이익', sga: '판관비', op: '영업이익', ni: '순이익'}, eok = v => `${v < 0 ? '−' : ''}${Math.abs(v) >= 1e4 ? `${(Math.abs(v) / 1e4).toFixed(2)}조` : `${Math.round(Math.abs(v)).toLocaleString('ko-KR')}억`} 원`;
 export function reSay(P, c, q, ks, per, D) {
-  const r = reOf(P, c), Y = yr(q), out = []; if (!r) return out; const a = r.a?.[Y], k = ks.find(x => a?.[x] != null), old = k && D ? [1, 2, 3, 4].map(i => D[`${+Y - 1}Q${i}`]?.[k]) : [], sum = old.length && old.every(v => v != null) ? old.reduce((s, v) => s + v, 0) : null;
+  const r = reOf(P, c) || {}, Y = yr(q), out = []; if (!reOf(P, c) && !P.n9?.[c]) return out; const a = r.a?.[Y], k = ks.find(x => a?.[x] != null), old = k && D ? [1, 2, 3, 4].map(i => D[`${+Y - 1}Q${i}`]?.[k]) : [], sum = old.length && old.every(v => v != null) ? old.reduce((s, v) => s + v, 0) : null;
   if (per !== 'q' && q.endsWith('Q4')) { if (k && (sum == null || Math.abs(sum - a[k]) > Math.max(1, Math.abs(sum) * .003))) out.push(`${Y}년 사업보고서에 적힌 ${+Y - 1}년 ${NM[k]} ${eok(a[k])}과 견줬어요.${sum == null ? '' : ` 처음 낸 숫자는 ${eok(sum)}이었어요.`}`); const z = ks.find(x => r.y?.[Y]?.[x] != null); if (z) out.push(`${Y}년 ${NM[z]}은 사업보고서의 1년 숫자예요. 앞 분기들이 처음 낸 기준 그대로라 네 분기를 더한 값과 달라요.`.replace('판관비은', '판관비는').replace('매출원가은', '매출원가는')); }
   else if (per !== 'q' && q === H && ks.some(x => r.m?.[x] != null)) { const z = ks.find(x => r.m?.[x] != null), v = D ? [0, 1, 2, 3].map(i => D[bk(H, i)]?.[z]) : [], s = v.length && v.every(x => x != null) ? v.reduce((p, x) => p + x, 0) : null; if (s == null || Math.abs(s - r.m[z]) > Math.max(1, Math.abs(s) * .003)) out.push(`최근 1년 ${NM[z]} ${eok(r.m[z])}은 지난해 한 해에서 지난해 1~9월을 빼고 올해 1~9월을 더한 값이에요. 회사가 앞 숫자를 다시 적었거나 빈 분기가 있어 네 분기를 그냥 더하지 않았어요.`); }
   else if (per !== 'q' && q === H && ks.some(x => r.h?.includes(x) && r.m?.[x] == null)) out.push('회사가 올해 상반기 숫자를 다시 적어 네 분기를 더하면 두 기준이 섞여요. 그래서 비웠어요.');
   else if (per !== 'q' && q === H && ks.some(x => r.l?.includes(x))) out.push('회사가 지난해 아홉 달 숫자를 다시 적었는데 4분기까지 고쳤는지 알 수 없어요. 그래서 최근 1년 합을 비웠어요.');
   else if (ks.some(x => r.b?.[Y]?.includes(x) && !(per === 'q' && q === H && r.t3?.includes(x)))) out.push(per === 'q' ? '회사가 앞 해 숫자를 다시 적었는데 이 분기에 견줄 석 달 값은 보고서에 없어요. 그래서 1년 전과 견주지 않아요.' : '회사가 앞 해 숫자를 다시 적어 한 해 안에 두 기준이 섞여요. 그래서 앞 한 해와 견주지 않아요.');
   if (per === 'q' && q === H && ks.some(x => r.h?.includes(x))) out.push('회사가 올해 상반기 숫자도 다시 적었어요. 2분기 석 달 값을 몰라 전 분기와는 견주지 않아요.');
+  if (per === 'q' && /^2025Q[123]$|^2026Q[12]$/.test(q)) { const i = Y === '2026' ? 0 : 1, z = ks.find(x => P.n9?.[c]?.[x]), v = z && D && ['Q1', 'Q2', 'Q3'].map(x => D[Y + x]?.[z]); if (v && v.every(x => x != null)) { const o = v.reduce((p, x) => p + x, 0), n = P.n9[c][z][i]; if (Math.abs(o - n) > Math.max(1.6, Math.abs(n) * .005)) out.push(`처음 낸 숫자예요. 회사가 3분기 보고서에서 ${i ? '지난해' : '올해'} 1~9월 ${NM[z]}을 ${eok(o)}에서 ${eok(n)}으로 다시 적었어요. 그 뒤와 바로 잇대어 보지 마세요.`.replace('판관비을', '판관비를').replace('매출원가을', '매출원가를')); } }
   const e = ks.find(x => r.e?.[q]?.[x] != null); if (e) out.push(`회사가 다음 보고서에 다시 적은 값이에요. 처음 낸 숫자는 ${eok(r.e[q][e])}이었어요.`);
   return out;
 }

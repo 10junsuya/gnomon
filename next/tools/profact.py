@@ -415,17 +415,40 @@ def comp(L):
         elif z['k'] == 'me': out.append({'k': 'me', 'v': z['v'], 'q': z['z'], 'who': z['who']})
         else: out.append({'k': z['k'], 't': z['t'], 'y': z['y'][:3], 'r': [[t[0], t[1], t[2], t[3][:3], t[4]] for t in z['r'][:16]], 'who': z['who'], 'src': z['src'][:160], 'ok': z['ok'], 'u': z.get('u', '')})
     return out
+def addrate(M, R2, y):
+    """tools/prorate2.py 가 읽은 가동률 줄: 이름이 같은 줄이 있으면 빈 가동률만 채우고, 없으면 새 줄로"""
+    f = lambda t: re.sub(r'[^0-9a-z가-힣]', '', re.sub(r'㈜|\(주\)|\(주 ?\d\)', '', t).lower()); Q = {q[:200] for r in M if r['rate'] for q in r['q']}; N = [f(r['t']) for r in M if r['rate']]; k = 0
+    for z in R2:
+        t = ' > '.join(sp(x) for x in z['t']); e = f(z['t'][-1]); full = f(t)
+        if z['q'][:200] in Q or len(e) < 2 and N: continue
+        s = [r for r in M if f(r['t']) == full and not r['rate']]
+        if len(s) == 1: s[0]['rate'] = {y: z['r']}; s[0]['q'] = s[0]['q'] + [z['q']]; k += 1; continue
+        if t == '모두' and N or any(e in q or q in full for q in N) or any(f(r['t']) == full for r in M): continue
+        r = {'t': t, 'u': z['u'] if z['a'] and not z['h'] else '', 'cap': {}, 'out': {}, 'rate': {y: z['r']}, 'ok': 2 if z['a'] else 0, 'q': [z['q']], 's': 0}
+        if z['a'] and z['h']: r['h'] = [z['a'], z['b']]
+        elif z['a'] and z['u']: r['out'] = {y: z['a']}; r['cap'] = {y: z['b']}
+        M.append(r); k += 1
+    return k
 def now9(M, Z, me):
     """올해 1~9월 가동률을 이름과 단위가 똑같은 줄에만 붙여요. 회사가 가동률을 적은 줄만"""
-    f = lambda t: re.sub(r'[^0-9a-z가-힣]', '', re.sub(r'\(?주 ?\d*\)|\(\*?\d*\)|㈜|\(주\)', '', t).lower()); keep = list(HID); R = make([dict(z) for z in Z['p']], 2026, me); HID[:] = keep; D = collections.defaultdict(list); [D[f(r['t'])].append(r) for r in R]; K = collections.Counter(f(r['t']) for r in M); k = 0
+    f = lambda t: re.sub(r'[^0-9a-z가-힣]', '', re.sub(r'\(?주 ?\d*\)|\(\*?\d*\)|㈜|\(주\)', '', t).lower()); keep = list(HID); R = make([dict(z) for z in Z['p'] if not z.get('old')], 2026, me); HID[:] = keep; D = collections.defaultdict(list); [D[f(r['t'])].append(r) for r in R]; K = collections.Counter(f(r['t']) for r in M); k = 0
     for r in M:
         a = [q for q in D.get(f(r['t']), []) if q['rate'].get('2026') is not None and (not q['u'] or not r['u'] or un_(q['u']) == un_(r['u']))]
         if len(a) != 1 or K[f(r['t'])] > 1 and not (a[0]['u'] and r['u']): continue
         q = a[0]; v = q['rate']['2026']; w = next((w for w in q['q'] if any(abs(float(x) - v) < .051 for x in re.findall(r'\d+(?:\.\d+)?', w.replace(',', '')))), '')
         P = [float(x) for x in re.findall(r'(\d+(?:\.\d+)?) ?%', w)]
+        if re.search(r'전 ?기\)?(?: ?\||$)|지난해', w.split('|')[0] + '|') and not re.search('당', w.split('|')[0]): continue   # 해마다 줄이 따로인 표의 지난해 줄
+        F = [float(x) for x in re.findall(r'\d+(?:\.\d+)?', w.replace(',', ''))] if re.match(r'가 ?동 ?[률율]', w) else []; two = 0
+        if len(F) == 3 and v == F[1] == r['rate'].get('2025') and F[0] != v and F[0] <= 300: v = F[0]; two = 1   # '가동률 | 60.19 | 60.43 | 51.80': 맨 앞이 올해
         if len(P) > 1 and v == r['rate'].get('2025') and P[0] != v: continue   # 올해 칸이 아니라 지난해 칸을 읽었을 때
-        if w and 0 <= v <= 300: r['q3'] = [v, q['cap'].get('2026'), q['out'].get('2026'), q['u'], w]; k += 1
-    return k
+        if w and 0 <= v <= 300: r['q3'] = [v, None if two else q['cap'].get('2026'), None if two else q['out'].get('2026'), q['u'], w]; k += 1
+    N_ = lambda q: [x for x in re.findall(r'\d[\d,.]*', q)]
+    A = [r for r in M if r.get('q3')]; S = [r for r in A if r['q3'][0] == r['rate'].get('2025') and (r['q3'][2] and r['q3'][2] == r['out'].get('2025') or len(set(N_(r['q3'][4]))) > 1 and len(N_(r['q3'][4])) > 2 and any(N_(r['q3'][4]) == N_(q) for q in r['q']))]   # 가동률도 양도(또는 줄의 숫자 모두) 지난해와 똑같은 줄: 지난해 표를 그대로 실은 것
+    for r in A:
+        if r not in S and r['q3'][2] and r['q3'][2] == r['out'].get('2025'): r['q3'][1] = r['q3'][2] = None   # 가동률은 올해 것인데 양은 옆 칸(지난해)을 읽은 줄
+    drop = A if S and 2 * len(S) >= len([r for r in A if r['rate'].get('2025') is not None]) else S
+    for r in drop: del r['q3']
+    return k - len(drop), bool(drop) or not k and any(z.get('old') and z['m'] == 'rate' and any(N_(z['q']) == N_(q) for r in M for q in r['q']) for z in Z['p'])
 def inside(B, me):
     """자회사가 본사나 다른 자회사에서 산 것: 바깥의 매입처가 아니라 따로 적어요 (own). 표에 산 회사로 나온 이름이거나 이 회사 자신"""
     G = {norm(q) for b in B for q in [b.get('co') or '', *(b['g'].split(', ') if b['g'] else [])] if LAWISH.search(q)} - {''}; m = norm(me); k = 0
@@ -454,7 +477,7 @@ def main(src):
         if not ys: continue
         y = max(ys); r = x['reports'][y]; o = {'y': int(y[:4]), 'r': r['r'], 'd': r['d']}
         HID.clear()
-        if c in M: o['make'] = make(M[c]['p'], int(y[:4]), me)
+        if c in M: o['make'] = make(M[c]['p'], int(y[:4]), me); n['가동률을 한 번 더 읽어 넣은 줄'] += addrate(o['make'], M[c].get('r2') or [], y[:4]); o = {k: v for k, v in o.items() if k != 'make' or v}
         if c in B: o['buy'] = buy(B[c]['b'])
         OLD = older(L.get(c, [])); n['고쳐서 다시 낸 계약 공시'] += len(OLD)
         for b in o.get('buy', []): b['s'] = [[n_, '' if (t, c) in NOTCO else t] for n_, t in b['s']]
@@ -466,14 +489,25 @@ def main(src):
             o['cust'] = [[e['n'], e['c'], known(e['r'])[:3], [[d[0], d[1], d[2], d[3], d[4]] + ([SB[d[4]]] if SB.get(d[4]) else []) for d in sorted(once(e['d']), key=lambda d: d[2], reverse=True)][:60], [[b[0], b[2]] for b in e['b']][:3]] for e in join(C[c].values())]
         if c in V: o['comp'] = comp(V[c]['c'])
         if c in L: o['deal'] = deals([d for d in L[c] if d['no'] not in OLD], me)
-        if c in Q3 and o.get('make'): k = now9(o['make'], Q3[c], me); n['1~9월 가동률 줄'] += k; o.update({'n9': Q3[c]['no']} if k else {})
+        if c in Q3 and o.get('make'): k, st = now9(o['make'], Q3[c], me); n['1~9월 가동률 줄'] += k; n['지난해 표를 그대로 실은 곳'] += st; o.update({'n9': Q3[c]['no']} if k else {}); o.update({'n9o': Q3[c]['no']} if st and not k else {})
         for k, key in (('make', 't'), ('buy', 'i')):
             for t in byhand(o.get(k) or [], [e for e in FX.get(c, []) if e['k'] == k], key):
                 if k == 'make': HID.append((t, '원문과 맞춰 보고 감춘 줄'))
+        TM = re.compile(r'^제? ?\d{1,3} ?기 ?(?:\(20\d\d ?년?\))?(?:, ?|$)|^20\d\d ?년(?: ?\d ?분기)?(?:, ?|$)')   # 해나 단위를 이름으로 읽은 줄
+        for z in o.get('buy') or []: z['g'] = TM.sub('', z['g']); z['i'] = TM.sub('', z['i']).strip() or '매입'
+        if o.get('make'):
+            for z in o['make']:
+                if re.fullmatch(r'[A-Za-z㎡㎥가-힣]{1,8} ?기준', z['t']): z['t'] = f"모든 제품 ({z['t']})"
+            o['make'] = [z for z in o['make'] if not TM.fullmatch(z['t'].split(' > ')[-1])]
         n['이름이 겹쳐 말을 붙인 매입 줄'] += apart(o.get('buy', []))
         ch = CH.get(c, {})
         if ch.get('top'): o['top'] = ch['top']
         SU = set(ch.get('subs') or [])   # 종속기업 표에 있는 이름: 고객이지만 자회사라고 적어요
+        AF = set(ch.get('affs') or []) - SU
+        for e in o.get('cust', []) if AF else []:
+            if norm(e[0]) in AF: e.append(2); n['관계기업인 고객'] += 1
+        for x in (o.get('top') or {}).get('r', []) if AF else []:
+            if norm(x[0]) in AF: x.append(2); n['관계기업인 고객'] += 1
         if SU:
             for e in o.get('cust', []):
                 if norm(e[0]) in SU: e.append(1); n['자회사인 고객'] += 1
@@ -486,6 +520,9 @@ def main(src):
             if ch.get('u'): o['xu'] = ch['u']; n['글에서 찾은 매입처'] += 1
             elif ch.get('nou'): o['nou'] = ch['nou']
             elif ch.get('mku'): o['mku'] = ch['mku']
+        if not any(b['s'] for b in o.get('buy', [])) and not o.get('xu'):   # 매입처 이름을 못 읽은 회사
+            if ch.get('rel'): o['rel'] = ch['rel']; n['특수관계자 매입처'] += 1
+            if ch.get('cost') and not any((b.get('a') or 0) > 0 or (b.get('a0') or 0) > 0 or (b.get('p') or 0) > 0 for b in o.get('buy', []) if not re.match(r'기 ?타', b['i'])): o['cost'] = ch['cost']; n['많이 쓴 돈'] += 1
         if not o.get('cust') and ch.get('noc'): o['noc'] = ch['noc']
         if not o.get('cust') and not (ch.get('top') or {}).get('r'):   # 이름은 A사로 가렸지만 비중은 적은 고객
             W = [z for z in CR.get(c, {}).get('c', []) if z.get('why') == 'anon' and z.get('s') is not None and 0 < z['s'] <= 100]
@@ -497,10 +534,10 @@ def main(src):
             if big: o['nobig'] = 1; n['가장 큰 재료를 말하지 않는 곳'] += 1
         if c in SALE and SALE[c]['y'] == o['y']: o['sale'] = SALE[c]['tab']; n['제품별 매출'] += 1
         so = SOLD.get(c, {})   # 공장이 없는 회사: 생산 대신 무엇을 팔아 버나 (tools/prosale.py)
-        if so.get('sold') and so['sold']['y'] == o['y'] and not o.get('make'): o['sold'] = {k: v for k, v in so['sold'].items() if k != 'y'}; o['sold']['r'] = [[*r[:6], r[6][:260]] for r in o['sold']['r']]; n['매출 구성'] += 1
+        if so.get('sold') and so['sold']['y'] == o['y']: o['sold'] = {k: v for k, v in so['sold'].items() if k != 'y'}; o['sold']['r'] = [[*r[:6], r[6][:260]] for r in o['sold']['r']]; n['매출 구성'] += 1
         if so.get('way') and not o.get('make'): o['way'] = so['way']; n['판매 경로'] += 1
         dv = ch.get('div')   # 부문별 매출(3분기보고서 주석). 사업보고서 표가 회사 매출을 다 담으면 필요 없어요
-        if dv and not (o.get('sold') and abs((o['sold']['k'] or 0) - 1) < .012):
+        if dv and not (not o.get('make') and o.get('sold') and abs((o['sold']['k'] or 0) - 1) < .012):
             o['div'] = dict(dv); w = unseen(dv['r'], o.get('make') or []); n['부문 매출'] += 1
             if w: o['div']['miss'] = w; n['가장 큰 부문이 생산 표에 없는 곳'] += 1
         if any(pt.values()): o['part'] = {k: v for k, v in pt.items() if v}; n['일부만 딱지'] += 1

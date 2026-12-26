@@ -17,10 +17,30 @@ export function parts(r, y) {
 const say1 = x => { const up = x.a > x.b, m = won(Math.abs(x.d)), e = x.d > 0 ? '늘었' : '줄었';
   if (x.k === 'vol' || x.k === 'rev') return [`매출이 ${up ? '늘어' : '줄어'}`, m, e]; if (x.k === 'rate') return [`원가율이 ${P1(x.b)}에서 ${ro(P1(x.a))} ${up ? '올라' : '내려'}`, m, e];
   return [`${iga(x.n)} ${won(x.b)}에서 ${ro(won(x.a))} ${up ? '늘어' : '줄어'}`, m, e]; };
+/* 순이익: 영업이익과 그 아래 묶음(기타, 금융, 지분법, 법인세)이 얼마씩 움직였나. 묶음을 모두 더하면 순이익이 바뀐 금액과 같은 회사만. N 은 상황 장부의 niw (tools/proopw.py) */
+const eg = v => (Math.abs(v) < .05 ? '0원' : `${won(Math.abs(v))} ${v >= 0 ? '이익' : '손실'}`), GN = {'법인세': '법인세', '중단영업': '그만두었거나 팔기로 한 사업의 손익(중단영업)'};
+/* 석 달은 누적에서 앞 분기까지를 뺀 값이라 '평가손실'이 이익 쪽으로, '평가이익'이 손실 쪽으로 나올 때가 있다. 그때는 같은 것끼리 더해 '평가손익'이라고 부른다. 묶음과 같은 줄(영업외손익)은 되풀이라 뺀다 */
+const END = /(?:이익과 ?손실|손익)(?:\([^)]*\))?$/;
+export const stem = n => n.replace(/\([^)]*\)/g, '').replace(/(?:순)?(?:이익|손실|차익|차손|수익|비용)$/, '').trim();
+export const odd = x => !END.test(x[0]) && (/(?:손실|차손|비용)$/.test(x[0].replace(/\([^)]*\)/g, '').trim()) ? Math.max(x[1], x[2]) > .5 : /(?:이익|차익|수익)$/.test(x[0].replace(/\([^)]*\)/g, '').trim()) && Math.min(x[1], x[2]) < -.5);
+export function tidyI(I, L = []) {
+  const S = new Set(I.filter(odd).map(x => stem(x[0]))), o = new Map(), out = [];
+  for (const x of I) { if (odd(x) && /(?:비용|수익)(?:\([^)]*\))?$/.test(x[0])) continue; const k = stem(x[0]); if (!S.has(k) || END.test(x[0]) || /(?:비용|수익)(?:\([^)]*\))?$/.test(x[0])) { out.push(x); continue; } const z = o.get(k); if (z) { z[1] += x[1]; z[2] += x[2]; } else { const y = [/손상$/.test(k) ? `${k}차손과 환입` : `${k}손익`, x[1], x[2]]; o.set(k, y); out.push(y); } }
+  return out.filter(x => !L.some(g => Math.abs(g.a - x[1]) < .1 && Math.abs(g.b - x[2]) < .1)).sort((a, b) => Math.abs(b[1] - b[2]) - Math.abs(a[1] - a[2]));
+}
+/* 이름이 이미 비용이나 이익이라고 말하면 금액에 되풀이하지 않는다 */
+const it = x => { const n = x[0].replace(/\((?:금융(?:원가|비용|수익)|기타(?:영업외)?(?:비용|수익))\)$/, ''), one = !END.test(x[0]) && (/(?:손실|차손|비용|수수료)$/.test(n) && x[1] <= 0 && x[2] <= 0 || /(?:이익|차익|수익)$/.test(n) && x[1] >= 0 && x[2] >= 0), w = v => (Math.abs(v) < .05 ? '0원' : won(Math.abs(v))); return one ? `${n}(${w(x[2])} → ${w(x[1])})` : `${n}(${eg(x[2])} → ${eg(x[1])})`; };
+export function niWhere(r, y, N) {
+  if (!N?.g?.length || !ok(r?.op, y?.op, r?.ni, y?.ni)) return []; const T = r.ni - y.ni, L = [{k: 'op', n: '영업이익', a: r.op, b: y.op, d: r.op - y.op}, ...N.g.map(([n, a, b]) => ({k: n, n: GN[n] || n, a, b, d: a - b}))], gap = T - L.reduce((s, x) => s + x.d, 0); if (Math.abs(T) < 1 || Math.abs(gap) > Math.max(2, Math.abs(T) * .02)) return [];
+  const dn = T < 0, big = L.filter(x => Math.abs(x.d) >= Math.max(.5, Math.abs(T) * .1)).sort((a, b) => Math.abs(b.d) - Math.abs(a.d)), one = big.filter(x => x.d < 0 === dn), two = big.filter(x => x.d < 0 !== dn), w = x => (x.k === '법인세' ? (x.a <= 0 && x.b <= 0 ? `법인세가 ${won(-x.b)}에서 ${ro(won(-x.a))} ${x.a < x.b ? '늘어' : '줄어'}` : `법인세가 ${x.b > 0 ? `${won(x.b)} 돌려받던 것에서` : `${won(-x.b)} 낸 것에서`} ${x.a > 0 ? `${won(x.a)} 돌려받는 것으로 바뀌어` : `${won(-x.a)} 내는 것으로 바뀌어`}`) : x.a >= 0 && x.b >= 0 || x.a <= 0 && x.b <= 0 ? `${iga(x.a < 0 || x.b < 0 ? `${x.n.replace(/이익$/, '')}${x.k === 'op' ? '손실' : ' 손실'}` : x.n)} ${won(Math.abs(x.b))}에서 ${ro(won(Math.abs(x.a)))} ${Math.abs(x.a) > Math.abs(x.b) ? '늘어' : '줄어'}` : `${iga(x.n)} ${eg(x.b)}에서 ${ro(eg(x.a))} 바뀌어`), f = A => A.map(x => `${w(x)} ${won(Math.abs(x.d))}`).join(', '), out = [];
+  if (one.length) out.push({id: 'niw', N1: 1, T, L, n: N.n, s: `순이익이 ${won(Math.abs(T))} ${dn ? '줄어든' : '늘어난'} 것을 셈으로 나누면, ${f(one.slice(0, 3))} ${dn ? '줄었어요' : '늘었어요'}.${two.length ? ` 거꾸로 ${f(two.slice(0, 2))} ${dn ? '늘었어요' : '줄었어요'}.` : ''}`});
+  const I = tidyI(N.i, L).filter(x => Math.abs(x[1] - x[2]) >= Math.max(1, Math.abs(T) * .12) && !/^(?:기타|그 ?밖|잡)/.test(x[0]) && x[0].length <= 26).slice(0, 3); if (I.length) out.push({id: 'nis', I: N.i, n: N.n, s: `그 안에서 크게 움직인 것은 ${I.map(it).join(', ')}예요.`});
+  return out;
+}
 /* 화면 줄. J 는 상황 장부(opw 칸). near: 장부의 석 달 숫자가 화면 표와 같은 기준인가 */
 export function opWhere(r, y, W) {
   const p = parts(r, y), out = []; if (!p || Math.abs(p.T) < 1) return out; const {T, L} = p, dn = T < 0, big = L.filter(x => Math.abs(x.d) >= Math.max(.5, Math.abs(T) * .1)), one = big.filter(x => x.d < 0 === dn).sort((a, b) => Math.abs(b.d) - Math.abs(a.d)), two = big.filter(x => x.d < 0 !== dn).sort((a, b) => Math.abs(b.d) - Math.abs(a.d));
-  if (one.length) { const f = A => A.map(say1).map(z => `${z[0]} ${z[1]}`); out.push({id: 'opw', T, L, s: `영업이익이 ${won(Math.abs(T))} ${dn ? '줄어든' : '늘어난'} 것을 셈으로 나누면, ${f(one).join(', ')} ${dn ? '줄었어요' : '늘었어요'}.${two.length ? ` 거꾸로 ${f(two.slice(0, 2)).join(', ')} ${dn ? '늘었어요' : '줄었어요'}.` : ''}`}); }
+  if (one.length) { const f = A => A.map(say1).map(z => `${z[0]} ${z[1]}`), rest = T - [...one, ...two.slice(0, 2)].reduce((z, x) => z + x.d, 0); out.push({id: 'opw', T, L, s: `영업이익이 ${won(Math.abs(T))} ${dn ? '줄어든' : '늘어난'} 것을 셈으로 나누면, ${f(one).join(', ')} ${dn ? '줄었어요' : '늘었어요'}.${two.length ? ` 거꾸로 ${f(two.slice(0, 2)).join(', ')} ${dn ? '늘었어요' : '줄었어요'}.` : ''}${Math.abs(rest) >= Math.max(1, Math.abs(T) * .03) ? ` 작은 항목은 모두 더해 영업이익을 ${won(Math.abs(rest))} ${rest > 0 ? '늘렸어요' : '줄였어요'}.` : ''}`}); }
   const near = (a, b) => ok(a, b) && Math.abs(a - b) <= Math.max(.6, Math.abs(b) * .005), k = W?.k === 'sga', a = k ? r.sga : r.rev - r.op, b = k ? y.sga : y.rev - y.op;
   if (W?.i?.length && near(W.t[0], a) && near(W.t[1], b)) {
     const d = W.t[0] - W.t[1], base = Math.max(Math.abs(d), Math.abs(T) * .5, 1), I = W.i.filter(x => Math.abs(x[1] - x[2]) >= base * .2 && !/^(?:기타|그 ?밖|성격별 기타)/.test(x[0]) && x[0].length <= 24).slice(0, 3);

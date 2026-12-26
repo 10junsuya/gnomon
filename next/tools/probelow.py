@@ -18,6 +18,9 @@ def sign(n):
     return 1
 GRP = [('법인세', r'법인세'), ('지분법과 관계기업', r'지분법|관계기업|공동기업|종속기업'), ('중단영업', r'중단'), ('금융손익', r'금융|이자|외환|외화|파생'), ('기타손익', r'.')]
 def bridge(rows):
+    """'영업외손익' 은 줄 하나일 때도, 아래 줄들을 더한 소계일 때도 있다. 넣고 안 맞으면 빼고 다시 맞춘다"""
+    z = bridge1(rows); return z or bridge1([r for r in rows if not (r and re.fullmatch(r'영업외\s*손익(\s*합계)?', name(r[0] or '')))]) if any(r and re.fullmatch(r'영업외\s*손익(\s*합계)?', name(r[0] or '')) for r in rows) else z
+def bridge1(rows):
     """[[줄 이름, 부호, [값들]]] 또는 None"""
     a = [(name(r[0]), [num(z) for z in r[1:]]) for r in rows if r and r[0]]; a = [(n, [v for v in z if v is not None]) for n, z in a]
     i = next((j for j, (n, z) in enumerate(a) if re.fullmatch(r'영업이익\s*(\(손실\))?|영업손익|영업손실\s*(\(이익\))?', n) and len(z) >= 2), None)
@@ -31,6 +34,7 @@ def bridge(rows):
         if len(L) > 14: return None
     else: return None
     m = len(L); S = [sign(n) for n, _ in L]; fit = lambda S: all(abs(op[c] + sum(s * z[c] for s, (_, z) in zip(S, L)) - ni[c]) <= max(3, 1e-6 * abs(ni[c])) for c in range(w))
+    if m and fit([1] * m) and any(z[0] < 0 for n, z in L if re.search('비용|원가', n)): return [(n, 1, z) for n, z in L], op, ni   # 비용을 처음부터 마이너스로 적은 회사
     for r in range(4):
         for ix in itertools.combinations(range(m), r):
             for v in itertools.product((-1, 0, 1), repeat=r):

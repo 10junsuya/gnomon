@@ -1,4 +1,5 @@
 // Pro 회사 작업 화면 (시안). 왼쪽 회사 목록, 가운데 분기 숫자, 오른쪽 셈법과 원문이 한 화면에서 같이 움직인다
+import {insSay, landSay, equitySay, oldSay} from './pronote.js';
 import {saveXlsx} from './proxlout';
 import Wrong from './ProWrong';
 import {useState, useEffect, useMemo, useRef} from 'react';
@@ -73,7 +74,7 @@ const FILE = {'2026Q3': ['20261116001915', '분기보고서 (2026.09)'], '2025Q3
 /* 차트 아래 칸: 비율이면 그 비율을 만든 첫 숫자, 금액이면 1년 전보다 늘어난 % */
 const subOf = (m, t) => (m.u && m.of ? (o => (o.ft ? {...o, t: o.ft} : o))(item(t, m.of[0])) : {k: m.k + '_y', t: 'YoY', u: 'pct'});
 export function table(P, t) {
-  const c = P.co[t], out = {};
+  const c = P.co[t], out = {}; Object.defineProperty(out, 'n9', {value: P.n9?.[t] || {}, enumerable: false});   // 1~9월을 보고서에 적힌 누적으로 (prowas.js 의 nine)
   c[7].forEach((r, i) => { const o = {calc: r?.[17] || 0}; P.cols.forEach((k, j) => { o[k] = r ? r[j] : null; }); out[P.Q[c[6] + i]] = o; });
   X[t]?.forEach(r => Object.entries(r.v).forEach(([q, v]) => { if (out[q]) out[q][r.k] = v; }));
   Object.keys(out).forEach(q => { const a = agoRaw(P, t, q), z = out[y0(q)], no = noAgo(P, t, q), y = a ? mix(z, a) : no ? undefined : z; if (no) Object.defineProperty(out[q], 'ago', {value: null, enumerable: false, configurable: true}); if (a) { ITEMS.forEach(m => { if (m.f && m.k !== 'revg') y[m.k] = m.f(y); }); y.revg = null; Object.defineProperty(out[q], 'ago', {value: y, enumerable: false, configurable: true}); } ITEMS.forEach(m => { if (m.f) out[q][m.k] = m.f(out[q], y); }); itemsOf(t).forEach(m => { const v = out[q][m.k], b = y?.[m.k]; if (!m.u) out[q][m.k + '_y'] = v != null && b > 0 ? (v / b - 1) * 100 : null; }); });
@@ -210,7 +211,7 @@ const spotId = JSON.stringify([t, tab, {num: [k, over, mode, all, per], prod: [s
           <ProChart ctl n={nq} all={per === 'yr' || all} setAll={setAll} lab={per === 'q' ? null : lab} pn={per === 'yr' ? '앞 해보다' : null} fix={per === 'yr'} Q={NQ} m={m.ft ? {...m, t: m.ft} : m} sub={subOf(m, t)} fmt={fmt} at={q} onAt={setQ} tableRef={tab_} cut={per === 'q' && !m.bs && !m.g && !over.length ? cutOf(P, t) : null} marks={over.length ? {} : evMarks(t, {xbk: 'rev', xbks: 'rev', xtech: 'rev'}[k] || k)} sets={[{t, n: c[0], d: DN}, ...over.map(o => ({t: o, n: P.co[o][0], d: per === 'q' ? table(P, o) : yearOf(table(P, o), o, Q, P)}))]} />
           <table className={mode === 'yoy' ? 'tt yy' : 'tt'} ref={tab_}><thead><tr><th>{mode === 'won' ? '억 원' : mode === 'yoy' ? 'YoY' : '매출·자산 대비, %'}</th>{show.map(x => <th key={x} className={(x === q ? 'on' : '') + (P.bas?.[t] === x ? ' bas' : '')} title={P.bas?.[t] === x ? '여기부터 자회사를 더한 연결 숫자' : undefined}>{ch(x)}</th>)}</tr></thead>
             <tbody>{RS.map(r => (Array.isArray(r) ? <tr key={r[0]} className="grp"><th colSpan={show.length + 1}>{r[0]}</th></tr>
-              : <tr key={r.k} className={(r.k === k ? 'on ' : '') + (r.sub ? 'sub' : '')}><th scope="row"><button type="button" onClick={() => setK(r.k)}>{r.t}</button></th>{show.map(x => { const [v, u, g] = val(DN[x], r, agoN(x)); return <td key={x} className={(P.bas?.[t] === x ? 'bas ' : '') + (r.k === k && x === q ? 'cell' : '') + (v < 0 ? ' neg' : '')} onClick={() => { setK(r.k); setQ(x); setSide('src'); }}>{cellTx([v, u, g])}</td>; })}</tr>))}</tbody></table>{RW0}{EQT.map(x => <p key={x} className="tno">{x}</p>)}{fySay(P, t) && <p className="tno">{fySay(P, t)}</p>}
+              : <tr key={r.k} className={(r.k === k ? 'on ' : '') + (r.sub ? 'sub' : '')}><th scope="row"><button type="button" onClick={() => setK(r.k)}>{r.t}</button></th>{show.map(x => { const [v, u, g] = val(DN[x], r, agoN(x)); return <td key={x} className={(P.bas?.[t] === x ? 'bas ' : '') + (r.k === k && x === q ? 'cell' : '') + (v < 0 ? ' neg' : '')} onClick={() => { setK(r.k); setQ(x); setSide('src'); }}>{cellTx([v, u, g])}</td>; })}</tr>))}</tbody></table>{RW0}{[...EQT, per === 'q' && oldSay(P, t, show), equitySay(P, t), landSay(P, t)].filter(Boolean).map(x => <p key={x} className="tno">{x}</p>)}{insSay(P, t) && <p className="tno was">{insSay(P, t).now} {insSay(P, t).sum} <a href={dart(insSay(P, t).no)} target="_blank" rel="noopener noreferrer">2026년 3분기 보고서</a></p>}{fySay(P, t) && <p className="tno">{fySay(P, t)}</p>}
           </>}
         </main>
         <aside className="tright">

@@ -7,7 +7,13 @@ export const pullSeek = () => (SEEKON ? get('seekai.js') : null);
 const NM = {rev: '매출', cogs: '매출원가', op: '영업이익', ni: '순이익'}, flat = s => String(s || '').replace(/\s+/g, ''), bat = s => { const c = s.replace(/[^가-힣]+$/g, '').at(-1)?.charCodeAt(0); return c >= 0xac00 && c <= 0xd7a3 ? (c - 0xac00) % 28 : 0; }, nmOf = r => (r.loss ? r.nm || '순손실' : r.nm || NM[r.of]), mv = r => (r.loss ? '난' : r.d > 0 ? '는' : '준'), iga = s => s + (bat(s) ? '이' : '가');
 const good = r => r && typeof r.q === 'string' && r.q.length > 19 && /^\d{14}$/.test(r.no || '') && (r.d === 1 || r.d === -1) && (!r.of || NM[r.of]);
 /* 사람 대신 읽는 이가 보고서 문단을 읽고 고른 까닭(묶음의 read/merge.py). q 는 원문 그대로, who 가 없으면 회사 전체(연결), 있으면 그 부문이나 자회사, of 가 없으면 매출, 영업이익, 순이익이 아닌 것. cmp: y 1년 전, 9 1~9월을 1년 전과, q 앞 분기, 없으면 모름. 분기가 다르면 없는 것으로 친다 */
-export const whyOf = (t, LQ = '2026Q3') => { const o = globalThis.WHYAI9?.[t]; return o && o.q === LQ ? (o.a || []).map(r => ({...r, no: r.no || o.no, t: o.t})).filter(good) : []; };
+/* 회사 전체 이야기라면서 매출 금액이 이 회사의 석 달, 1~9월 매출과 하나도 안 맞으면 쓰지 않는다 (SK이노베이션 보고서의 "연결 41조 1,168억"은 정유 자회사 이야기, 같은 보고서의 연결 매출은 82조) */
+export function fitWhole(r, t, P = globalThis.PROKR) {
+  const x = P?.co?.[t]; if (r.who || !x) return true; const j = P.cols.indexOf('rev'), G = q => x[7][P.Q.indexOf(q) - x[6]]?.[j], S = y => { const z = [1, 2, 3].map(i => G(`${y}Q${i}`)); return z.every(v => v != null) ? z.reduce((a, b) => a + b, 0) : null; }, now = G('2026Q3'), V = [now, G('2025Q3'), S(2026), S(2025), ...(P.n9?.[t]?.rev || []), P.was?.[t]?.v?.[j]].filter(v => v > 0); if (!V.length || !(now > 0)) return true;
+  const n = m => (m[1] ? +m[1].replace(/,/g, '') : 0) * 1e4 + +m[2].replace(/,/g, '') * (m[3] === '억' ? 1 : .01), A = '(?:([\\d,]+) ?조 ?)?([\\d,]*\\d(?:\\.\\d+)?) ?(억|백만) ?원', L = [...r.q.matchAll(new RegExp(`매출(?:액)?(?:은|이)[^.]{0,40}?${A}(?:을|를)? ?(?:기록|달성|시현)`, 'g')), ...r.q.matchAll(new RegExp(`${A}의 (?:연결 ?)?매출(?!총|원가)`, 'g'))].map(n);
+  return !L.length || L.some(a => a < now * .5 || V.some(v => Math.abs(a - v) <= Math.max(1.5, v * .01)));
+}
+export const whyOf = (t, LQ = '2026Q3') => { const o = globalThis.WHYAI9?.[t]; return o && o.q === LQ ? (o.a || []).map(r => ({...r, no: r.no || o.no, t: o.t})).filter(r => good(r) && fitWhole(r, t)) : []; };
 const when = r => ({9: '1~9월', q: '앞 분기와 견준 이야기'}[r.cmp] || ''), at = r => (r.at || []).join(', '), SAID = '회사가 적은 말', sure = r => !r.who && r.of;
 /* 순이익에 크게 들어간 항목: 재무 주석의 표에서 뽑아 손익계산서와 맞춰 본 것(read/big.py). 영업이익보다 큰 것만. n 이름, v 억 원(크기), d 이익 1 손실 -1, per 3 석 달 9 누적, op 그 기간의 영업이익, src 주석의 줄 */
 export const bigOf = (t, LQ = '2026Q3') => { const o = globalThis.WHYAI9?.[t]; return o && o.q === LQ && /^\d{14}$/.test(o.no || '') ? (o.b || []).filter(b => b && b.n && b.v > 0 && (b.d === 1 || b.d === -1) && b.src?.length).map(b => ({...b, no: o.no, t: o.t})) : []; };

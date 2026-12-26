@@ -29,13 +29,16 @@ for c in G.PK['co']:
     E[c]=x; st['회사']+=1; name=G.PK['co'][c][0]
     for k in {z[0] for z in x}:
         Z=[z for z in x if z[0]==k]; s,adj,tot=Z[0][6]['chk']
+        nm=lambda s:re.sub(r'\s','',' '.join(y for y in s.split('|')[:2] if re.search('[가-힣]',y))); st['올해와 1년 전을 견준 표']+=1; ok(nm(Z[0][5])==nm(Z[0][6]['was'][1]),(c,name,k,'올해와 1년 전이 다른 줄에서 옴',nm(Z[0][5]),nm(Z[0][6]['was'][1])))   # 같은 자: 부문끼리 판 것이 든 줄과 뺀 줄을 견주지 않는다 (LG화학)
+        j=0 if Z[0][6]['per']=='3분기' else 1; x_,y_=[A[q][j] if len(A[q])>j else None for q in 'cp']; a_,b_=sum(z[2] for z in Z),sum(z[3] for z in Z)
+        if k=='seg_rev' and x_ and y_ and a_>0 and b_>0: st['두 해의 부문 합을 회사 매출과 견줌']+=1; ok(abs((b_/y_)/(a_/x_)-1)<(.06 if abs(a_/x_-1)<.02 else .35),(c,name,'부문 합 ÷ 회사 매출이 두 해에 크게 다름',round(a_/x_,3),round(b_/y_,3)))
         ok(len({z[4] for z in Z})==1,(c,name,k,'한 부문 표의 한 줄에서 온 값이 아님')); ok(len({z[1] for z in Z})==len(Z),(c,name,k,'같은 이름이 두 번'))
         ok(tot is None or abs(s+adj-tot)<=abs(tot)*1e-5+.02,(c,name,k,'부문 + 조정이 합계와 다름',s,adj,tot))
         ok(sum(z[2] for z in Z if z[2]>0)<=s+sum(-z[2] for z in Z if z[2]<0)+abs(s)*.01+.02 or k!='seg_rev',(c,name,'부문의 합이 표보다 큼'))
         if k=='seg_rev':
             t=s+adj if tot is None else tot; q=A['c'][0] if Z[0][6]['per']=='3분기' else (A['c'][1:] or [None])[0]
             if not q: st['견줄 매출이 없음']+=1
-            elif abs(t/q-1)<=.01: st['합계 = 전체 매출']+=1
+            elif any(x and abs(t/x-1)<=.01 for x in ([A['c'][0]] if Z[0][6]['per']=='3분기' else A['c'][1:])): st['합계 = 전체 매출']+=1
             else: off.append((c,name,round(t),round(q)))
             for z in Z: ok(z[2]>=0 or not q,(c,name,z[1],'부문 매출이 0보다 작음',z[2]))
 # 합계가 화면의 매출과 다른 곳은 원문을 읽어 두었다: 부문끼리 판 것을 빼지 않은 표(LG화학, 동국제약, 이지홀딩스, 골프존홀딩스), 그만둔 사업 때문에 1~9월 매출을 다시 적은 곳(동화기업, 태림포장, 서진시스템: 표의 합계 = 이번 보고서의 매출), 그만둔 사업이 든 표(크리스에프앤씨), 9월 결산(방림)
@@ -45,7 +48,8 @@ ok(all(abs(t/q-1)<.4 for _,_,t,q in off),('전체 매출과 40% 넘게 다름',o
 FX={'016450':{('seg_rev','의류제조'):16167,('seg_rev','자동차부품제조'):3599,('seg_rev','의류판매'):1818,('seg_op','자동차부품제조'):121.7,('seg_op','의류판매'):2.3,('seg_op','출판인쇄'):-18.2},
  '051910':{('seg_rev','석유화학'):145559},'012330':{('seg_rev','A/S용 부품 사업부문'):103988},'139480':{('seg_rev','건설업'):6255,('seg_op','건설업'):-1172},'028670':{('seg_rev','LNG'):3136,('seg_op','곡물사업'):11.3},'074600':{('seg_rev','Ceramic'):247.8},'352820':{('seg_rev','플랫폼'):3034}}
 for c,f in FX.items():
-    y={z[:2]:z[2] for z in E.get(c,[])}
+    y={z[:2]:z[2] for z in E.get(c,[])}; w_={z[:2]:z[3] for z in E.get(c,[])}
+    if c=='051910': ok(abs(w_.get(('seg_rev','LG에너지솔루션'),0)-188519.9)<1,(c,'LG에너지솔루션 1년 전 매출',w_.get(('seg_rev','LG에너지솔루션'))))
     for k,v in f.items(): ok(k in y and abs(y[k]-v)<=max(.06,abs(v)*.0005+.5*(abs(v)>1000)),(c,k,v,y.get(k)))
 ok(not E.get('005490'),'POSCO홀딩스: 조정만 적은 표를 읽음')
 # ④ 증거 파일
@@ -54,10 +58,10 @@ for c in E if O else []:
     p=f'{O}/{c}.js'
     if not os.path.exists(p): continue
     s=open(p,encoding='utf8').read(); o=json.loads(s[s.index(']=')+2:-1]); y={(z[0],z[4]):[] for z in E[c]}
-    for z in E[c]: y[(z[0],z[4])].append(z[2])
+    for z in E[c]: y[(z[0],z[4])].append((z[2],z[3]))
     for e in o.get('E',o.get('e',[])):
         if str(e[0]).startswith('seg_'):
-            n+=1; ok(any(k==e[0] and any(abs(v-e[2])<=(.51 if abs(v)>=100 else .06) for v in V) for (k,_),V in y.items()),(c,'증거 파일의 부문 값이 원문과 다름',e[:4]))
+            n+=1; ok(any(k==e[0] and any(abs(v-e[2])<=(.51 if abs(v)>=100 else .06) and (e[3] is None or abs(p-e[3])<=(.51 if abs(p)>=100 else .06)) for v,p in V) for (k,_),V in y.items()),(c,'증거 파일의 부문 값이 원문과 다름',e[:4]))
 print('증거 파일의 부문 값',n,'개'); ok(not O or n>500,'증거 파일에 부문 값이 없음')
 # ⑤ 상황 장부의 부문: 영업이익이라고 적은 줄이 원문에서도 이익 줄인가, 같은 줄을 여기서 읽은 값과 같은가
 JB=os.environ.get('JBOUT') or os.path.dirname(os.path.abspath(__file__))+'/../../public/jb'; n=0

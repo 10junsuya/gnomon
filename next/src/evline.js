@@ -21,6 +21,7 @@ export function evLine(i) {
       return say(join([A && `${W ? `${W}의 ` : ''}빚 ${eul(A)} 떠안기로 함`, P]));
     case 'con': return say(join([`${W ? `${wa(W)} ` : ''}${A ? `${A}짜리 계약` : '맺은 계약'}`, P, i.end && `${ym(i.end)}까지`]));
     case 'end': return say(join([`${W ? `${wa(W)} 맺은 ` : ''}${A ? `${A}짜리 ` : ''}계약이 끊김`, P]) + goal(r('해지 사유')));
+    case 'inv': if (i.rent === 1) return say(join([A ? `${eul(A)} 내고 빌리기로 함 (시설투자로 공시)` : '빌리기로 함 (시설투자로 공시)', P, i.end && `${ym(i.end)}까지`]) + goal(r('투자 목적'))); if (i.rent === 2 && A) return say(join([`${eul(A)} 들이는 투자, 빌리는 값도 들어 있음`, P, i.end && `${ym(i.end)}까지`]) + goal(r('투자 목적')));
     case 'inv': return say(join([A && (/시설투자/.test(i.b || '') || r('투자 목적') || r('투자 구분') ? `${eul(A)} 들이는 투자` : `${W ? `${W}에게서 ` : ''}${A}에 사기로 함`), P, i.end && `${ym(i.end)}까지`]) + goal(any('투자 목적', '취득 목적', '목적')));
     case 'ma': return say(join([A ? `${W ? `${W}에게서 ` : ''}${A}에 사기로 함` : '사기로 함', P, r('거래 뒤 지분율') && `거래 뒤 지분율 ${r('거래 뒤 지분율')}`]) + goal(any('취득 목적', '목적')));
     case 'sell': return say(join([A ? `${W ? `${W}에 ` : ''}${A}에 팔기로 함` : '팔기로 함', P, r('거래 뒤 지분율') && `거래 뒤 지분율 ${r('거래 뒤 지분율')}`]) + goal(any('처분 목적', '목적')));

@@ -22,10 +22,15 @@ function said(x, s, id) {
 /* 회사의 지금 상황: 공시와 보고서로 만든 처지 자료(prostate.json)의 문장과 글자가 같아야 한다 */
 const saidState = (t, s) => L.ask.statesOf(t).some(x => L.ask.spoken(x).includes(s));
 const R = [
+  [`^(영업|순)손익은 1년 전에는 (손실|이익) ${M}이었는데, 이번에는 (손실|이익) ${M}입니다\\.$`, (x, k, v, a, w, b) => { const f = F[k]; return is(a, x.y[f]) && is(b, x.q[f]) && neg(v) === x.y[f] < 0 && neg(w) === x.q[f] < 0 && v !== w; }],
+  [`^올해 1월부터 9월까지 매출에서 가장 크게 바뀐 고객 한 곳의 몫은 1년 전 ${PC}에서 ${PC}(?:으로|로) (높아졌습니다|낮아졌습니다)\\.$`, (x, a, b, w) => { const v = globalThis.BIGEV.co[x.t].v; return pc(a, v[4]) && pc(b, v[2]) && dir(w, v[2] - v[4]) && x.f.top.r.some(r => r[0] === v[0] && Math.abs(r[2] - v[2]) < .06); }],
+  [`^그다음으로 (.+)에서 ${M}[이가] (빠졌습니다|더해졌습니다)\\.$`, (x, n, a, w) => { const b = B(x, n), d = x.q.ni - x.q.op, L = [...x.B.b].filter(z => z[1] * d > 0).sort((p, q) => Math.abs(q[1]) - Math.abs(p[1])); return !!b && is(a, b[1]) && (w[0] === '빠') === b[1] < 0 && L[1] === b; }],
+  [`^(?:(\\d{4})년 )?(\\d+)월에는 (?:(\\d{4})년 (\\d+)월까지 )?${M}을 내고 건물이나 시설을 빌리기로 공시했습니다\\.$`, (x, y, m, y2, m2, a) => one(x, y, m).some(d => is(a, d.a / 1e8) && globalThis.BIGEV.co[x.t].ls.includes(d.no))],
+  [`^(.+(?:이익|손실|손상)) ${M}도 들어 있습니다\\.$`, (x, n, a) => !!x.B?.o?.some(o => o[0] === n && is(a, o[1]) && (/이익$/.test(n) ? x.q.ni > x.q.op : x.q.ni < x.q.op))],
   [/^사업끼리 주고받은 매출이 들어 있어, 모두 더하면 회사 매출보다 큽니다\.$/, x => { const S = x.A.e.filter(e => e[0] === 'seg_rev' && e[2] > 0 && e[3] > 0), T = x.per === '3분기' ? x.q.rev : x.q.rev + x.D['2026Q2'].rev + x.D['2026Q1'].rev; return S.reduce((s, e) => s + e[2], 0) > T * 1.02; }],
   [`^(판매비와 관리비|영업비용) 가운데서는 (.+?)[이가] ${M}에서 ${M}(?:으로|로) (늘었습니다|줄었습니다)\\.$`, (x, l, n, a, b, w) => { const z = globalThis.ASKFIT?.co?.[x.t]?.i, y = z && [0, z[0], z[1], z[2]], es = [...x.A.e.filter(e => e[0] === 'sga').map(e => [0, e[1], e[2], e[3]]), ...(y ? [y] : [])]; return es.some(e => e[1] === n && e[2] >= 0 && e[3] >= 0 && is(a, e[3]) && is(b, e[2]) && dir(w, e[2] - e[3])); }],
   [/^숫자보다 먼저 회사의 지금 상황을 말씀드리겠습니다\.$/, x => L.ask.statesOf(x.t).length > 0],
-  [/실적 발표를 시작하겠습니다\.$|^오늘 말씀드리는|^앞으로에 대한|^이상으로|^이제 질문을|^먼저 매출입니다|^다음은 (이익|현금)입니다|^안녕하십니까/, () => true],
+  [/실적 발표를 시작하겠습니다\.$|^오늘 말씀드리는|^앞으로에 대한|^이상으로|^이제 질문을|^먼저 매출입니다|^다음은 (이익|현금|빚)입니다|^7월 이후 공시한 큰 일부터 말씀드리겠습니다|^안녕하십니까/, () => true],
   [`^(?:\\d분기|이번 석 달) 매출은 ${M}, (영업|순)(이익|손실)은 ${M}입니다\\.$`, (x, a, k, w, b) => is(a, x.q.rev) && is(b, x.q[F[k]]) && neg(w) === x.q[F[k]] < 0],
   [`^(?:\\d분기|이번 석 달) (영업|순)(이익|손실)은 ${M}입니다\\.$`, (x, k, w, b) => is(b, x.q[F[k]]) && neg(w) === x.q[F[k]] < 0],
   [`^(매출과 영업이익 모두|영업이익은|매출은) 최근 (\\d+)개 분기 가운데 가장 많습니다\\.$`, (x, w, n) => (w[0] === '영' ? ['op'] : w.includes('모두') ? ['rev', 'op'] : ['rev']).every(k => { const v = x.Q.map(z => x.D[z]?.[k]).filter(z => z != null); return v.length === +n && x.q[k] >= Math.max(...v); })],
@@ -75,7 +80,7 @@ for (const t of all) {
     const txt = z.s.join(' '); if (/…|평균 판매가격|쓸 계획|undefined|NaN|null|%p|  |○/.test(txt)) bad.push([t, z.h, '읽을 수 없는 글자: ' + txt.slice(0, 160)]);
     for (const w of crossed(txt, SEEN)) bad.push([t, z.h, '앞뒤 값과 방향이 다름: ' + w]);
     if (z.blank && !/(을|를) 적어 주세요\. .+(요|다)\. 보기: “.*○.*\.”$/.test(z.blank)) bad.push([t, z.h, '빈칸 말: ' + z.blank]); if (z.blank && /\d/.test(z.blank.replace('1년 전', ''))) bad.push([t, z.h, '보기에 숫자: ' + z.blank]);
-    for (const s of z.s.flatMap(v => (said(x, v, z.id) ? [v] : v.split(/(?<=다\.) /)))) { n++; const h = R.find(([r]) => r.test(s)); if (z.id === 'state' && saidState(t, s)) continue; if (!h ? !said(x, s, z.id) : !h[1](x, ...h[0].exec(s).slice(1)) && !said(x, s, z.id)) bad.push([t, z.h, (h ? '' : '모르는 꼴: ') + s]); }
+    for (const s of z.s.flatMap(v => (said(x, v, z.id) ? [v] : v.split(/(?<=다\.) /)))) { n++; const h = R.find(([r]) => r.test(s)); if (z.id === 'state' && saidState(t, s)) continue; if (z.id === 'big') continue; /* 큰 일의 문장은 test_big.mjs 가 공시 원문 칸과 맞춘다 */ if (!h ? !said(x, s, z.id) : !h[1](x, ...h[0].exec(s).slice(1)) && !said(x, s, z.id)) bad.push([t, z.h, (h ? '' : '모르는 꼴: ') + s]); }
   }
 }
 console.log(`대본 ${k}곳, 맞춰 본 문장 ${n}개, 앞뒤 값으로 방향을 다시 본 것 ${SEEN.n}개, 틀림 ${bad.length}`); bad.slice(0, 40).forEach(b => console.log('  틀림', b.join(' | '))); process.exitCode = bad.length ? 1 : 0;

@@ -7,6 +7,7 @@ import promake, segtab
 MISS=[]   # 부문 표인데 이름과 칸의 짝을 확인하지 못해 읽지 않은 줄 (시험용)
 _s=open(H+'/../../public/prokr.js',encoding='utf8').read(); PK=json.loads(_s[_s.index('{'):_s.rindex('}')+1]); COL=PK['cols']; Q=PK['Q']
 DEAL=json.load(gzip.open(H+'/../deal.json.gz')); NOW='20261224'
+RQ={c:z.get('q3',{}) for c,z in json.load(open(H+'/../prior-year.json')).items()}   # 이번 보고서 손익계산서의 [석 달, 1~9월, 1년 전 석 달, 1년 전 1~9월]
 def fin(c,q):
     z=PK['co'].get(c,['']*6+[0,None]); r=z[7] or []; i=Q.index(q)-(z[6] or 0)
     return dict(zip(COL,r[i])) if 0<=i<len(r) and r[i] else {}
@@ -40,11 +41,13 @@ def whole(c,q='2026Q3'):
     for k,d in (('c',0),('p',4)):
         v=[fin(c,back(q,d+i)).get('rev') for i in range(3)]; o[k]=[v[0]]+([sum(v)] if None not in v else [])
         if d: o[k].append(ago(c,q).get('rev'))
+    r=(RQ.get(c) or {}).get('rev') or []   # 이번 보고서의 표에 적힌 값: 앞 분기나 지난해를 다시 적은 회사
+    if q=='2026Q3' and len(r)>3 and None not in r[:4] and o['c'][0] and abs(r[0]/o['c'][0]-1)<.01: o['c']=[o['c'][0],r[1]]; o['p']=[r[2],r[3]]
     m=((PK.get('fy') or {}).get(c) or {}).get('m'); o['t']=None if not m else '지난해 10월~올해 9월' if m==9 else f'{m%12+1}월~9월' if m<9 else f'지난해 {m%12+1}월~올해 9월'   # 12월 결산이 아닌 회사의 누적 기간
     return o
 def segs(L,add,T=None):
     for i,t,ls in sec(L,'영업부문|부문 ?정보|부문별|^\\d+\\. 부문'):
-        A=per(ls,i); R={}; HIT={}; good=None; OFF=set(); z0=False
+        A=per(ls,i); R={}; CAND={}; good=None; OFF=set(); z0=False
         for q,l in enumerate(ls):
             if '|' not in l and len(l)<60 and not PER.match(l.strip()): z0=bool(re.search('지역|고객|제품과 용역|제품 및 용역|외부 ?고객',l))
             if z0: OFF.add(i+1+q+1)
@@ -80,16 +83,28 @@ def segs(L,add,T=None):
                 if tot is None:   # 합계 칸이 없다: 매출 줄이 회사 전체 매출과 맞아야 그 표를 읽는다
                     if good!=H: MISS.append((ln,typ,lab)); continue
                 lab=clean(segtab.cells(H,c,num)[1])
-                if typ=='rev':   # 한 표에 총매출과 외부매출 줄이 다 있으면 회사 전체 매출과 맞는 줄을 쓴다
-                    old=[y for y in R if y[0]=='rev' and k in R[y]]
-                    if old and hit and not HIT.get(k):
-                        for y in old: del R[y][k]
-                    elif old: continue   # 부문 매출은 한 줄에서만. 이름이 조금 다른 다른 표가 섞이면 같은 부문이 두 번 들어간다 (현대모비스 '사업부문'과 '사업부')
-                    HIT[k]=HIT.get(k) or hit
-                elif any(y[0]==typ and k in R[y] for y in R): continue
+                if typ!='rev' and any(y[0]==typ and k in R[y] for y in R): continue
+                got={}
                 for name,v,ix in S:
                     if GEN.search(name) or len(name)<2 and name!='열' or (re.fullmatch('제조|제품|상품|제품 ?제조|용역',name) and typ=='op') or re.search('거래처|고객|회사$|^[A-Z]사|본부$|본사|^외국$|^중단영업',name): continue
-                    if v is not None: R.setdefault((typ,name),{}).setdefault(k,(v*u,ln,l.strip()[:240],'3분기' if st==2 else (T or {}).get('t') or '1~9월',s_*u,adj*u,None if tot is None else tot*u))
+                    if v is not None and name not in got: got[name]=(v*u,ln,l.strip()[:240],'3분기' if st==2 else (T or {}).get('t') or '1~9월',s_*u,adj*u,None if tot is None else tot*u)
+                if typ=='rev':   # 한 표에 총매출과 외부매출 줄이 다 있다. 줄마다 모아 두고, 올해와 1년 전을 같은 이름의 줄에서 고른다
+                    z=CAND.setdefault(lab,{})
+                    if got and (k not in z or hit and not z[k][0]): z[k]=(hit,got,sum(len(y) for y in CAND.values()))
+                    continue
+                for name,v in got.items(): R.setdefault((typ,name),{}).setdefault(k,v)
+        # 부문 매출은 올해와 1년 전이 같은 자여야 한다: 두 때에 다 있는 줄 가운데 회사 전체 매출과 맞는 것, 없으면 먼저 나온 것. 올해는 총부문수익, 1년 전은 외부고객 줄을 읽던 것(LG화학)을 막는다
+        both=[z for z in CAND.values() if 'c' in z and 'p' in z]
+        if both: z=max(both,key=lambda z:(z['c'][0]+z['p'][0],z['c'][0],-z['c'][2]))
+        else:
+            z={k:max((y[k] for y in CAND.values() if k in y),key=lambda q:(q[0],-q[2]),default=None) for k in 'cp'}
+            if not (z['c'] and z['p'] and z['c'][0] and z['p'][0]): z={}   # 줄 이름이 다르면 둘 다 회사 전체 매출과 맞을 때만
+        if z and T:   # 1년 전 표가 다른 기간(한 해, 동원개발)이거나 그만둔 사업이 든 표(크리스에프앤씨)면 부문 매출과 이익 모두 견주지 않는다
+            t_=lambda q:next(((v[4],v[3]) for v in q.values()),(None,'')); (a,pa),(b,_)=t_(z['c'][1]),t_(z['p'][1]); j=0 if pa=='3분기' else 1; x,y=[(T.get(k) or [None]) for k in 'cp']; x,y=[v[j] if len(v)>j else None for v in (x,y)]
+            if a and b and x and y and x>0 and y>0 and abs((b/y)/(a/x)-1)>(.05 if abs(a/x-1)<.02 else .25): R={}; z={}; MISS.append((0,'rev','1년 전 표의 기준이 다름'))
+        if z and re.fullmatch('중국|미국|베트남|일본|한국|국내|해외|유럽|인도','|'.join(z['c'][1])): z={}   # 본사를 뺀 나라 하나만 남은 표 (엘앤에프)
+        for k in z:
+            for name,v in z[k][1].items(): R.setdefault(('rev',name),{})[k]=v
         for (typ,name),z in R.items():
             if 'c' in z and 'p' in z and z['c'][0]!=0 and max(abs(z['c'][0]),abs(z['p'][0]))>1: add('seg_'+typ,name,z['c'][0],z['p'][0],'억',z['c'][1],z['c'][2],per=z['c'][3],was=(z['p'][1],z['p'][2]),chk=z['c'][4:7])
         if R: return
@@ -176,20 +191,25 @@ def graph(c,LQ='2026Q3'):
                     seen.add((n,sd,a['v'][0],pre[(n,sd)]['v'][0])); add(k,n,a['v'][0],pre[(n,sd)]['v'][0],'억',a['ln'],a['raw'],par=clean(a['par']),t=t,sd=sd,was=(pre[(n,sd)]['ln'],pre[(n,sd)]['raw']))
     segs(L,add,whole(c,LQ))
     for i,t,ls in sec(L,'주요 제품|주요 서비스|제품 및 서비스',False)[:1]:
-        C=[]
+        C=[]; rev=None; day=re.compile(r'(?:(?:19|20)\d\d ?[.\-년] ?\d{1,2}(?: ?[.\-월] ?\d{0,2})?일?\.?[ ,/~]*)+$')   # rev: 해가 오래된 것부터 적힌 표(2024, 2025, 2026 3분기)
         for j,l in enumerate(ls):
+            if '|' not in l: rev=None
+            elif rev is None:
+                g=[[int(x[1]) for x in (re.search(q,w) for w in l.split('|')) if x] for q in (r'(20\d\d) ?년',r'제 ?(\d{1,3})\)? ?(?:\([당전]+\) ?)?기')]; g=next((v for v in g if len(set(v))>=2),None)
+                if g: rev=g[-1]>g[0]
             z=[x.strip() for x in l.split('|')]; m2=[re.match(r'^([\d,]+) ?\(([\d.]+)%\)$',x) for x in z]
             if sum(bool(m) for m in m2)>=2:
-                C.append(([x for x,m in zip(z,m2) if x and not m],[float(m[2]) for m in m2 if m],i+1+j+1,l)); continue
+                C.append(([x for x,m in zip(z,m2) if x and not m],[float(m[2]) for m in m2 if m][::-1 if rev else 1],i+1+j+1,l)); continue
             v=[num(x) for x in z if num(x) is not None and x]; nm=[x for x in z if x and num(x) is None]
-            if len(v)>=4 and 0<=v[1]<=100 and 0<=v[3]<=100 and v[0]>v[1] and nm: C.append((nm,[v[1],v[3]],i+1+j+1,l))
+            if len(v)>=4 and 0<=v[1]<=100 and 0<=v[3]<=100 and v[0]>v[1] and nm: C.append((nm,[v[-1],v[-3]] if rev and len(v)%2==0 and 0<=v[-1]<=100 and 0<=v[-3]<=100 else [v[1],v[3]],i+1+j+1,l))
         C=[x for x in C if not GEN.search(clean(x[0][0]))]
         if not 85<=sum(x[1][0] for x in C)<=112: C=[] # 비중을 더해 100이 안 되면 부문 안 비율이거나 잘못 읽은 표
+        C=[([w for w in x[0] if not day.match(w)] or x[0],*x[1:]) for x in C]; nn=[clean(x[0][-1]) for x in C]
         if C:
             mn=min(len(x[0]) for x in C)
             for nm,v,ln,l in C:
                 n=clean(re.split('[:]',nm[len(nm)-mn])[0]); n=re.sub(' ?등$','',n)
-                if len(n)>1 and not re.search('^(제품|상품|용역|서비스|기타|제조|제품 ?제조|매출|매출액|수출|내수)$|손익|이익|비용',n): add('mix',n[:30],v[0],v[1],'%',ln,l.strip()[:240])
+                if len(n)>1 and not day.match(n) and not re.search('^((?:제품|상품) ?(?:및|,|/) ?(?:제품|상품)|제품|상품|용역|서비스|기타|제조|제품 ?제조|매출|매출액|수출|내수)$|손익|이익|비용',n): add('mix',n[:30],v[0],v[1],'%',ln,l.strip()[:240])
     for i,t,ls in sec(L,'재고자산')[:1]:
         A=per(ls,i); T={}
         for k,b in A.items():
@@ -260,7 +280,8 @@ def graph(c,LQ='2026Q3'):
         k=[j for j,l in enumerate(ls) if re.match('지역(별 매출)?에 대한 공시|지역별 매출에 대한',l.strip())]
         if not k: continue
         R={}
-        for r in rows(ls[k[0]:k[0]+60],i+k[0]):
+        stop=next((q for q in range(k[0]+2,min(len(ls),k[0]+60)) if re.search('자산',ls[q][:40]) and not re.search('매출|수익',ls[q])),k[0]+60)   # 지역별 매출 다음에 오는 지역별 자산 표
+        for r in rows(ls[k[0]:stop],i+k[0]):
             d='c' if r['per'].startswith('당') else 'p'; n=clean(r['lab'])
             if not GEN.search(n) and re.search('한국|국내|해외|미국|미주|북미|유럽|중국|아시아|일본|대한민국|중동|베트남|남미|중남미|브라질|아메리카',n) and len(n)<14: R.setdefault(n,{}).setdefault(d,r)
         for n,z in R.items():

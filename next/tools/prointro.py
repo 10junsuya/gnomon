@@ -120,6 +120,13 @@ def sold(z, own=''):
     for n, _ in L[:4]:   # 줄바꿈이 지워져 이름 둘이 붙은 것, 괄호가 깨진 것, 회사 이름
         if n.count('(') != n.count(')') or len(n) > 20 and not re.search(r'[,·/&]|\(', n) or len(n) > 13 and ' ' not in n and not re.search(r'[A-Za-z,·/()]', n) or len(re.findall('류', n)) > 1 or n in LIST or own and own in n: return None
     L = [x for x in L if x[1] >= 1][:4]; return L, [x[1] for x in sorted(q, key=lambda x: -x[0])[:4]]
+def fresh(c, m):
+    """9월 결산 회사의 새 사업보고서: (접수번호, {절 이름: 글})"""
+    f = next((f for f in (f'{d}/{c}.txt.gz' for d in (os.environ.get('FILINGS') or '/tmp/filings-kr', '/tmp/qkr/quarter-kr')) if os.path.exists(f)), None)
+    if m != 9 or not f: return None
+    a = re.split(r'(?m)^=== (.*?) ===$', gzip.open(f, 'rt', errors='replace').read()); t = next((a[i:i + 2] for i in range(1, len(a), 2) if a[i].startswith('사업보고서 (2026.09')), None)
+    if not t: return None
+    x = re.split(r'(?m)^## (.*)$', t[1]); return re.search(r'rcpNo=(\d{14})', t[0])[1], {x[i]: x[i + 1].strip() for i in range(1, len(x), 2) if re.match(r'[24]\. ', x[i])}
 def main():
     os.makedirs(OUT, exist_ok=True); [os.remove(f) for f in glob.glob(OUT + '/*.js')]; st = collections.Counter(); W = {}
     rt = {}; f = '/tmp/ai-j13/train/compare/data/companies.jsonl'
@@ -147,6 +154,8 @@ def main():
         f = f'{SRC}/{c}.json.gz'; r5 = json.load(gzip.open(f))['reports'].get('2025', {}) if os.path.exists(f) else {}; b = r5.get('biz'); o = {}
         FIN = re.search(r'은행|증권|보험|투자·신탁|금융 서비스|리츠', P[c][2])
         y, R = full(c); b = (json.load(gzip.open(f))['reports'].get(y, {}) if os.path.exists(f) else {}).get('biz')
+        nw = fresh(c, FY.get(c, {}).get('m', 12))   # 9월 결산: 12월에 낸 새 사업보고서가 분기보고서 폴더에 있다
+        if nw: v = [(lambda i: P[c][7][i][C['rev']] if 0 <= i < len(P[c][7]) and P[c][7][i] else None)(NOW - n - P[c][6]) for n in range(4)]; y, R, b = '2026', None if None in v else sum(v), nw[1]
         if b and R and not FIN:   # 읽은 표의 합이 회사의 한 해 매출과 맞는 곳만. 이름만 나열하거나 일부만 읽은 것은 말하지 않는다 (introtab.py)
             g = [(introtab.read(b[k], R, P[c][0]), k) for k in b if k[0] in '24']; g = [x for x in g if x[0]]
             if not g and c not in FY and (PY.get(c, {}).get('2025', {}).get('rev') or [0])[0] > R * 1.02: g = [(introtab.read(b[k], PY[c]['2025']['rev'][0], P[c][0]), k) for k in b if k[0] in '24']; g = [x for x in g if x[0]]   # 부문끼리 판 것을 빼기 전 합과 맞는 표 (롯데웰푸드)
@@ -157,7 +166,7 @@ def main():
         w = said(r5['mdna'], G(c)) if r5.get('mdna') else {}
         if w: o['w'] = w; st['지난해 까닭'] += 1; [st.__setitem__('까닭 ' + k, st['까닭 ' + k] + 1) for k in w]
         if not o: st['없음'] += 1; continue
-        o['r'] = NO.get(c, [''])[0]; W[c] = o
+        o['r'] = nw[0] if nw and o.get('s') else NO.get(c, [''])[0]; W[c] = o
     W.update({c: o for c, o in json.load(open(H + '/introhand.json')).items() if c not in W})   # 금융 회사처럼 규칙이 못 읽는 곳. 사업보고서의 표에서 손으로 옮긴 줄
     for c, (g, gs) in GONE.items():
         if W.get(c, {}).get('s'): W[c]['g'] = g; W[c].update({'gs': gs} if gs else {})

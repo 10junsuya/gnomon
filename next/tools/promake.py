@@ -451,19 +451,20 @@ def thousand(u, un):
     if not u or not P or f(u) in P or re.match(r'천|백만|만|억', u): return u
     H = [k for k in ('천', '백만', '만', '십만', '억') if k + f(u) in P]; return next(p.strip() for p in re.split(r'[,/]|수량|금액|[:：()]', un) if f(p) == H[0] + f(u)) if len(H) == 1 else u
 def main(src, dst):
+    import prorate2
     O = {}; n = collections.Counter()
     for f in sorted(os.listdir(src)):
         x = json.load(gzip.open(os.path.join(src, f), 'rt', encoding='utf-8')); ys = [k for k, r in x['reports'].items() if r.get('biz')]
         if not ys: continue
-        y = max(ys); a = []
+        y = max(ys); a = []; r2 = []
         for t, s in x['reports'][y]['biz'].items():
             if not t.startswith('3.'): continue
-            r, L = read(s, x['name']); RW = s.split('\n')
+            r2 += prorate2.read(s, x['name'], int(y[:4])); r, L = read(s, x['name']); RW = s.split('\n')
             for z in r:
                 w = when(z['y'][0]) if z['y'] else None
                 if w and w > 1900 and w < int(y[:4]): n['지난해 줄'] += 1; continue
                 z['q'] = (RW[z['l']] if z['l'] < len(RW) and RW[z['l']].strip() else L[z['l']])[:300]; a.append(z)
-        if a: O[f[:6]] = {'name': x['name'], 'year': y, 'no': x['reports'][y].get('no'), 'p': a}
+        if a or r2: O[f[:6]] = {'name': x['name'], 'year': y, 'no': x['reports'][y].get('no'), 'p': a, **({'r2': r2} if r2 else {})}; n['가동률 표를 한 번 더 읽은 줄'] += len(r2)
         TB = collections.defaultdict(list)
         for z in a:
             if z['m'] in ('cap', 'out'): TB[z['tb'], z['m'], z['s']].append(z)

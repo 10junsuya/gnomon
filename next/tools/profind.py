@@ -246,7 +246,7 @@ def main(src, repo):
             elif not re.search('기업설명회|소유주식|주주총회|감사보고서|주주명부|기준가|안내공시|보고서|풍문|주식명의|추가상장|변경상장', z): un[z[:24]] += 1
     for c in E:
         for k in E[c]: E[c][k].sort(reverse=True); E[c][k] = E[c][k][:12]
-    F = facts(); amounts(E, last)
+    F = facts(); reorgs(E); amounts(E, last)
     out = {'asof': last, 'ev': E, 'f': F, 'cu': buyers()}; s = 'window.PROFIND=' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';'; open(PUB + 'find.js', 'w', encoding='utf-8').write(s)
     print('사건', len(E), {k: sum(k in v for v in E.values()) for k, _ in EV}, f'{len(s) / 1e6:.1f}MB', last); print('못 넣은 제목', un.most_common(25)); print('사실', {k: sum(k in v for v in F.values()) for k in ('rate', 'cust', 'ord', 'inv')})
     P = [re.compile('|'.join(ONE.get(p) or rx(p) for p in w)) for w in W]; ALL = re.compile('|'.join(f'(?:{p.pattern})' for p in P)); IX = [{} for _ in W]
@@ -271,6 +271,25 @@ def main(src, repo):
             IX[i][c] = [3 if top or len(pr) >= 8 else 2 if pr else 1, len(hit), q]
     import protheme; Z = protheme.build(src, {'w': [list(w) for w in W], 'x': IX})   # 주요 테마는 손으로 고른 표로
     s = 'window.PROFINDW=' + json.dumps(Z, ensure_ascii=False, separators=(',', ':')) + ';'; open(PUB + 'findw.js', 'w', encoding='utf-8').write(s); print('말', len(W), f'{len(s.encode()) / 1e6:.1f}MB'); print([(w[0], sum(v[0] == 3 for v in x.values()), len(x)) for w, x in zip(W, IX)])
+def reorgs(E):
+    """회생, 파산, 부도: 출자한 곳이나 보증 선 곳의 일은 남의 일로 적고([2] = 1), 신청이 기각됐거나 거둬들인 것은 뺀다(항고해서 다시 신청한 것은 남는다)"""
+    n = collections.Counter()
+    for c in list(E):
+        L = E[c].get('reorg'); f = PUB + 'evx/' + c + '.js'
+        if not L or not os.path.exists(f): continue
+        I = js(f)['i']; T = {}; back = 0
+        for e in I:
+            for no in [e['no'], *[x[1] for x in e.get('fix') or []]]: T[no] = (T.get(no) or '') + ' ' + re.sub(r'\s', '', e.get('t') or '')
+            if e['ty'] == 'reorg' and any(re.search('회생.*취하', str(z[1])) and len(str(z[1])) < 60 for z in e.get('raw') or []): back = max(back, int(e['no'][:8]))
+        for z in L:
+            if re.search('출자|피보증|담보제공|자회사|종속회사', T.get(z[1], '')) and not (len(z) > 2 and z[2]): z[2:3] = [1]; n['남의 일'] += 1
+        for kind in ('회생', '파산'):
+            own = sorted((z for z in L if not (len(z) > 2 and z[2]) and kind in T.get(z[1], '')), key=lambda z: z[:2])
+            if not own: continue
+            end = re.search('기각|취하|사유해소', T[own[-1][1]]) and '항고' not in T[own[-1][1]]
+            if end or kind == '회생' and back >= int(own[-1][0]): L[:] = [z for z in L if z not in own]; n[kind + ' 기각이나 취하'] += 1
+        if not L: del E[c]['reorg']
+    print('회생과 파산에서 거른 것', dict(n))
 def amounts(E, last):
     """공시마다 회사가 적은 금액(억 원)과 매출이나 자기자본에 견준 비율을 붙인다: [날짜, 번호, 자회사, 금액, 비율]. 읽지 못한 공시는 비워 둔다. 중대재해 발생도 넣는다"""
     n = collections.Counter(); g = collections.Counter()
@@ -290,7 +309,7 @@ def amounts(E, last):
 AMTS = ('cb', 'bw', 'eb', 'paid', 'both', 'buy', 'sell', 'acq', 'disp', 'fac', 'con', 'end', 'guar', 'law'); PCTS = ('con', 'end', 'fac', 'acq', 'disp')
 def again():
     """공시 목록은 그대로 두고 fact 에서 온 숫자만 새로"""
-    p = PUB + 'find.js'; s = open(p, encoding='utf-8').read(); o = json.loads(s[s.index('=') + 1:].rstrip().rstrip(';')); a = o['f']; o['f'] = b = facts(); o['cu'] = buyers(); amounts(o['ev'], o['asof'])
+    p = PUB + 'find.js'; s = open(p, encoding='utf-8').read(); o = json.loads(s[s.index('=') + 1:].rstrip().rstrip(';')); a = o['f']; o['f'] = b = facts(); o['cu'] = buyers(); reorgs(o['ev']); amounts(o['ev'], o['asof'])
     if len(b) < len(a) * .9: raise SystemExit(f'회사가 너무 줄었어요: {len(a)} -> {len(b)}')
     open(p + '.new', 'w', encoding='utf-8').write('window.PROFIND=' + json.dumps(o, ensure_ascii=False, separators=(',', ':')) + ';'); os.replace(p + '.new', p); print('회사 찾기의 사실', {k: (sum(k in v for v in a.values()), sum(k in v for v in b.values())) for k in ('rate', 'cust', 'ord', 'inv')})
 if __name__ == '__main__': again() if sys.argv[1:] == ['--fact'] else main(sys.argv[1], sys.argv[2])

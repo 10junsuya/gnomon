@@ -235,3 +235,52 @@ def table(L, i, ten, rev, last, need=0):
                     q = [r[1] * w / rev * 100 for r in R]
                     if ten and 9.4 <= max(q) <= 100.5 and sum(q) <= 104: return [[r[0], round(r[1] * w, 1), round(x, 1), r[3]] for r, x in zip(R, q)]
     return None
+WHOIS = re.compile(r'(?:고객|거래처|매출처|주요거래처)(?:은|는) ?(?:카드부문의 ?)?["“]?((?:주식회사 |㈜|\(주\)|\(사\))?[A-Za-z가-힣][^"”|,]{1,42}?)["”]? ?(?:\(社\) ?)?(?:이며|가 있으며|이 있으며|로서|으로서|로 매출|으로 매출|로 [\d,]|으로[ 당]|가 있고|입니다|사이며|\d곳으로)')
+def said(z, rev):
+    """글로만 적은 큰 고객: '외부 고객은 2개사이며 매출액은 12,780백만원입니다' → 숫자로. 올해 이야기만, 매출의 10% 안팎일 때만"""
+    t = re.sub(r'\([^()]*전 ?(?:3 ?)?(?:분|반)?기[^()]*\)|\(전년[^()]*\)', '', z['say']); c = [m.start() for m in re.finditer(r'(?:및|,|며|고) ?전 ?(?:3 ?)?(?:분|반)?기', t)]
+    if re.search(r'^[^\d]*(?:10 ?%[^\d]*)?전 ?(?:3 ?)?(?:분|반)?기에', t) or re.search(r'당 ?(?:분|반)?기 ?및 ?전 ?(?:분|반)?기의|종속회사 중|상위 ?\d|당 ?(?:분|반)?기 ?및 ?전 ?(?:분|반)?기 ?매출(?:액)?은 각각|고객은 전 ?(?:분|반)?기에', t): return z
+    f = re.search(r'\d[\d,]{3,} ?(?:백만원|천원|억원|원)|\d+(?:\.\d+)? ?%(?! ?(?:를|을)? ?(?:이상|초과|넘))', t)
+    if not f: return z
+    t = t[:next((x for x in c if x > f.end()), len(t))]; k = re.search(r'(\d) ?(?:개사|곳|개의? ?(?:의약품|업체|회사|고객|거래처|업체)|개(?= ?거래처))', t); k = int(k[1]) if k else 0; q = z['say'][:260]; o = {a: b for a, b in z.items() if a != 'say'}; ok = lambda R: {**o, 'r': R} if R and all(8 <= r[2] <= 100.5 for r in R) and max(r[2] for r in R) >= 9.4 and sum(r[2] for r in R) <= 104 else z
+    A = [(float(a.replace(',', '')) * U[u]) for a, u in re.findall(r'(?<![\d,])(\d[\d,]{3,}) ?(백만원|천원|억원|원)', t)]; N = re.findall(r'([A-Z]) ?(?:사|고객)(?:는|은)? ?(?=\d)', t); P = [float(x) for x in re.findall(r'(\d+(?:\.\d+)?) ?%(?! ?(?:를|을)? ?(?:이상|초과|넘))', t.split('이상', 1)[-1])]
+    W = WHOIS.search(t.split('이상', 1)[-1] if '이상' in t else t); W = W and re.sub(r'^(?:특수관계자인|독일소재|대한민국의|국내) ?', '', W[1].strip()); W = W if W and 2 <= len(W) <= 44 and not re.search(r'\d개|^한 곳|고객$|거래처$|업체|단일|^주요|다음|부문$|관련', W) else ''
+    pn = re.search(r'업체 ?\(([^()\d]{4,60})\)', t); pn = [x.strip() for x in pn[1].split(',')] if pn else []
+    nm = lambda n: [f'{x}사' for x in N] if len(N) == n else pn if len(pn) == n else [f'고객 {x + 1}' for x in range(n)] if n > 1 else [W] if W and k < 2 else ['10%를 넘는 고객' + (f' {k}곳 합' if k > 1 else '')]
+    if A:
+        if len(A) == 1 or len(A) == k: return ok([[n, round(a, 1), round(P[0] if len(A) == len(P) == 1 and P[0] >= 9.4 else a / rev * 100, 1), q] for n, a in zip(nm(len(A)), A)])
+        return z
+    return ok([[n, None, round(p, 1), q] for n, p in zip(nm(len(P)), P)]) if len(P) == 1 or len(P) == k else z
+KRS = re.compile(r'(?:주요 ?고객|거래 ?처|고객)[은는이가] ?((?:주식회사|㈜|\(주\)) ?[가-힣A-Za-z&]{2,20}|[가-힣A-Za-z&]{2,20}(?:㈜|\(주\)| ?주식회사))(?=[^가-힣A-Za-z&]| 및| 그| 등|이며|입니다|이고)')
+def polish(z, L, rev):
+    """이름 없이 '10%를 넘는 고객'이라고만 읽은 줄: 표 옆의 글에 이름, 회사마다의 금액, 몇 곳인지, 올해는 없다는 말이 있으면 그것을 써요"""
+    if z and z.get('say') and 'r' not in z and rev: return said(z, rev)
+    if not z or 'r' not in z or len(z['r']) != 1: return z
+    r = z['r'][0]
+    if re.fullmatch(r'[\d.]+ ?%', r[0]): c = [n_(x) for x in r[3].split('|')]; r[0] = c[0] if not val(c[0]) else '10%를 넘는 고객'
+    if not r[0].startswith('10%를'): return z
+    key = r[3].split(' … ')[-1].split(' / ')[-1][:60]; i = next((k for k, l in enumerate(L) if n_(l).startswith(n_(key)[:50]) or l.strip().startswith(key[:50])), None)
+    if i is None: return z
+    dn = []
+    for l in L[i + 1:i + 4]:
+        if OLD.search(l[:12]) or l.startswith('## '): break
+        dn.append(l)
+    up = []
+    for l in L[i - 1:max(0, i - 6):-1]:
+        if l.startswith('## '): break
+        up.append(l)
+    D = ' '.join(dn); T = ' '.join(up[::-1] + dn)
+    m = re.search(r'당 ?(?:3 ?)?분?기[^.|]{0,60}10 ?%[^.|]{0,50}(?:없습니다|존재하지 ?않습니다)', D)
+    if m: return {**{k: v for k, v in z.items() if k != 'r'}, 'none': n_(m[0])}   # 숫자는 지난해 것
+    P = re.findall(r'([A-Z가-하](?:사|社)|고객 ?[A-Z]) ?([\d,]{5,}) ?(백만원|천원|원|억원)', D)
+    if len(P) > 1 and r[1] and abs(sum(float(a.replace(',', '')) * U[u] for _, a, u in P) / r[1] - 1) < .02:
+        q = n_(next(l for l in dn if P[0][0] in l))[:260]; return {**z, 'r': [[n, round(float(a.replace(',', '')) * U[u], 1), round(float(a.replace(',', '')) * U[u] / rev * 100, 1) if rev else None, q] for n, a, u in P]}
+    X = [(m[1], n_(l)) for l in L[i:i + 4] for m in [re.search(r'(?:외부 ?고객|고객|거래처) ?([A-Z])(?= \|)', l)] if m]
+    if len(X) > 1 and n_(L[i]) == X[0][1] and rev and r[1]:
+        v = [val(n_(q.split('|')[-1])) for _, q in X]; k = r[1] / v[0][1] if v[0] and v[0][1] else 0
+        if k and all(v): return {**z, 'r': [[f'고객 {a}', round(b[1] * k, 1), round(b[1] * k / rev * 100, 1), q[:260]] for (a, q), b in zip(X, v)]}
+    m = KRS.search(T)
+    if m: r[0] = m[1].strip() + ('와 그 계열' if re.search(r'지배력|계열|종속|그룹', T[m.end():m.end() + 40]) else ''); return z
+    m = re.search(r'(?:거래 ?처 ?수|고객 ?수|거래처수)[^|]{0,12}\| *(\d) ?(?:개|곳|\|)|10 ?%[^.|]{0,40}(?:고객|거래처)[은는이가]? ?(\d) ?(?:개|곳)', T)
+    if m and '곳 합' not in r[0]: k = int(m[1] or m[2]); r[0] = f'10%를 넘는 고객 {k}곳 합' if k > 1 else '10%를 넘는 고객'
+    return z

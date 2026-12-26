@@ -1,6 +1,6 @@
 // 말로 찾기의 둘째 읽기. 브라우저 규칙이 못 읽은 말이 남은 문장만 AI 가 옮긴 조건 글자로 읽는다. 옮긴 것은 여기서 다시 검사하고, 우리말로 되읽어 사용자가 고르게 한다.
 // 자료(public/seekai.js 의 window.SEEKAI, 문장 → 답)가 없으면 아무것도 바뀌지 않는다. 시험: node tools/test_seekai.mjs
-import {MT, EVT, say, OPS} from './proseek.js';
+import {MT, EVT, say, OPS, L4} from './proseek.js';
 const F = new Set(['rate', 'cust', 'ord']), S = s => String(s || '').replace(/\s+/g, ''), num = s => (/^-?\d+(\.\d+)?$/.test(s) ? +s : NaN), money = k => ['won', 'end'].includes(MT[k]?.u);
 /* 업종 묶음 말. AI 가 업종 이름 대신 이 말을 써도 알아듣는다. 화면 규칙(proseek.js 의 NICK)과 같은 묶음이다 */
 const KIN = {건설사: ['건설', '전문 건설'], 조선사: ['조선'], 게임사: ['게임'], 금융사: ['은행', '보험', '증권', '금융 서비스', '투자·신탁'], 바이오: ['연구개발(바이오 등)', '제약 원료·바이오'], 제약사: ['의약품', '제약 원료·바이오'], 제약: ['의약품', '제약 원료·바이오'], 증권사: ['증권'], 보험사: ['보험'], 항공사: ['항공 운송'], 항공: ['항공 운송'], 통신사: ['통신'], 해운사: ['해운'], 철강사: ['철강'], 지주사: ['지주·투자'], 지주회사: ['지주·투자'], 화학: ['기초 화학', '기타 화학', '합성수지·고무'], 유통: ['종합 소매', '소매', '온라인 쇼핑', '도매·상사'], '자동차 부품사': ['자동차 부품'], 식품사: ['식품']};
@@ -23,7 +23,7 @@ export function und(s, {P, W, F: D}) {
   if (t === 'yr') return ['up', 'dn'].includes(a[2]) && num(a[3]) > 0 && !F.has(k) ? {t: 'm', k, op: a[2] === 'up' ? 'yu' : 'yd', v: num(a[3])} : null;
   if (t !== 'm') return null; const op = a[2], O = new Set(OPS(k).map(o => o[0])); if (!O.has(op) || ['rge', 'rle', 'yu', 'yd', 'nq'].includes(op)) return null;
   if (['hi', 'lo', 'tb', 'tl', 'ih', 'il', 'nar', 'wid'].includes(op)) return a.length === 3 ? {t: 'm', k, op, v: null} : null;
-  const w = /^(-?\d+(?:\.\d+)?)억$/.exec(a[3] || ''), v = w ? +w[1] : num(a[3]); if (isNaN(v) || w && !(money(k) && ['yup', 'ydn'].includes(op))) return null; const f = a[4]; if (f && !(MT[k].u === 'won' && ['ge', 'le'].includes(op) && ['ly', 'yt'].includes(f))) return null;
+  const w = /^(-?\d+(?:\.\d+)?)억$/.exec(a[3] || ''), v = w ? +w[1] : num(a[3]); if (isNaN(v) || w && !(money(k) && ['yup', 'ydn'].includes(op))) return null; const f = a[4]; if (f && !(MT[k].u === 'won' && ['ge', 'le'].includes(op) && ['ly', 'yt'].includes(f)) && !(f === 'l4' && ['yup', 'ydn'].includes(op) && L4(k) && !['roe', 'roa'].includes(k))) return null;
   return {t: 'm', k, op, v, ...(w ? {w: 1} : {}), ...(f ? {[f]: 1} : {})};
 }
 /* 문장에 있는 수. 두 배, 절반, 두 자릿수 같은 말도 수로 */

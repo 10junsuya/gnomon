@@ -155,6 +155,62 @@ def fill4(co, Q, cols, path, re_, was):
         if c in re_ and not m: re_[c].pop('m', 0)
         if c in re_ and not re_[c]: del re_[c]
     return got
+def quart4(co, Q, cols, path, re_, got, src, was):
+    """4분기는 한 해에서 앞 아홉 달을 뺀 값이라 둘의 기준이 같아야 한다. 고친 것 [(종목, 분기, 칸, 앞 값, 새 값, 까닭)]
+    ① 사업보고서가 새 기준임을 확인한 곳(fill4 의 ③): 새 기준의 아홉 달을 뺀다 ② 총이익 - 판관비 - 영업이익이 앞 세 분기에서 어긋난 만큼 4분기에서 거꾸로 어긋나면 판관비의 기준이 바뀐 것(대웅제약): 새 기준 아홉 달을 알면 그것으로, 모르면 비운다
+    ③ 지난해 아홉 달 영업현금흐름을 다시 적은 곳은 4분기 현금흐름을 비운다"""
+    C = {k: i for i, k in enumerate(cols)}; Z = json.load(open(path)) if os.path.exists(path) else {}; log = []; r1 = lambda v: round(v, 1) if abs(v) < 1000 else round(v)
+    for c, v in co.items():
+        at = lambda q: (lambda i: v[7][i] if 0 <= i < len(v[7]) else None)(Q.index(q) - v[6]); z = Z.get(c, {}); Y, T = z.get('2025', {}), z.get('q3', {})
+        def put(q, k, x, w):
+            r = at(q); o = r[C[k]]; x = None if x is None else r1(x)
+            if o != x: r[C[k]] = x; log.append((c, q, k, o, x, w))
+        def new(k):   # 새 기준의 4분기
+            return Y[k][0] - T[k][3] if k in Y and len(T.get(k) or []) > 3 else None
+        r = at('2025Q4'); K = [k for k, w in got.get(c, {}).items() if w == 3]
+        if r and K:
+            for k in K:
+                if new(k) is not None and r[C[k]] is not None: put('2025Q4', k, new(k), 22); re_.setdefault(c, {}).setdefault('y', {}).setdefault('2025', {})[k] = r1(Y[k][0])
+            if {'rev', 'op'} & set(K) and was.get(c, {}).get('cut') == '2025Q4': was[c]['cut'] = '2025Q3'   # 4분기부터 새 기준
+            a, b, g, s, o = (r[C[k]] for k in ('rev', 'cogs', 'gp', 'sga', 'op')); far = lambda x, y: abs(x - y) > max(2, .004 * abs(x))
+            if None not in (a, b, g) and far(a - b, g): put('2025Q4', 'cogs' if 'cogs' not in K else 'gp', a - g if 'cogs' not in K else a - b, 22); g = r[C['gp']]
+        for y in range(2021, 2026):
+            R4 = [at(f'{y}Q{i}') for i in (1, 2, 3, 4)]
+            if not all(R4): continue
+            d = [None if None in (x[C['gp']], x[C['sga']], x[C['op']]) else x[C['gp']] - x[C['sga']] - x[C['op']] for x in R4]
+            if None in d: continue
+            a = sum(d[:3]); q = f'{y}Q4'; g = R4[3][C['gp']]
+            if a * d[3] < 0 and abs(d[3]) > max(5, .02 * abs(g)) and abs(a + d[3]) < .15 * abs(d[3]):
+                x = new('sga') if y == 2025 else None; ok = x is not None and abs(g - x - R4[3][C['op']]) <= max(3, .01 * abs(g)); put(q, 'sga', x if ok else None, 22 if ok else 23)
+                if ok: re_.setdefault(c, {}).setdefault('y', {}).setdefault('2025', {})['sga'] = r1(Y['sga'][0])
+        N = ((src.get(c) or {}).get(v[3]) or {}).get('cfo') or {}; n9 = [None if not at(f'2025Q{i}') else at(f'2025Q{i}')[C['cfo']] for i in (1, 2, 3)]; h9 = [None if not at(f'2026Q{i}') else at(f'2026Q{i}')[C['cfo']] for i in (1, 2, 3)]
+        if r and r[C['cfo']] is not None and None not in n9 + h9 and '2025N' in N and '2026N' in N and abs(N['2026N'] / 1e8 - sum(h9)) <= max(1, .01 * abs(sum(h9))):
+            e = abs(N['2025N'] / 1e8 - sum(n9))
+            if e > max(10, .1 * abs(r[C['cfo']])): put('2025Q4', 'cfo', None, 24)
+    return log
+def nine(co, Q, cols, path, re_, was):
+    """1년 전과 견주는 값은 이번 보고서의 앞 해 칸이 자다. ① 1년 전 석 달이 화면의 견줄 값과 다르면 was 를 보고서 값으로 ② 1~9월 누적(올해, 지난해)이 분기 셋을 더한 값과 다르면 n9[종목] = {칸: [올해, 지난해]}
+    ③ 올해 상반기도 옛 기준이면 새 기준은 3분기부터라, 표시(cut)를 2분기 뒤로 옮긴다"""
+    if not os.path.exists(path): return {}, 0
+    C = {k: i for i, k in enumerate(cols)}; out, fixed = {}, 0; r1 = lambda v: round(v, 1) if abs(v) < 1000 else round(v)
+    for c, z in json.load(open(path)).items():
+        if c not in co or 'q3' not in z: continue
+        R, s0 = co[c][7], co[c][6]; g = lambda q, k: (lambda i: R[i][C[k]] if 0 <= i < len(R) and R[i] else None)(Q.index(q) - s0); w = was.get(c); b = re_.get(c, {})
+        for k in IS:
+            v = z['q3'].get(k)
+            if not v or len(v) < 4 or g('2026Q3', k) is None or abs(g('2026Q3', k) - v[0]) > max(1, abs(v[0]) * .005): continue
+            a3, a9, b3, b9 = v[:4]; hid = k in b.get('b', {}).get('2026', []) and k not in b.get('t3', []) and not (w and w['v'][C[k]] is not None); y = w['v'][C[k]] if w and w['q'] == '2025Q3' and w['v'][C[k]] is not None else g('2025Q3', k)
+            if hid or y is None or abs(y - b3) > max(.6, abs(b3) * .005):
+                if not w: w = was[c] = {'q': '2025Q3', 'v': [None] * len(cols), 'no': z.get('no'), 'say': 0, 'cut': '2025Q4'}
+                if w['q'] == '2025Q3': w['v'][C[k]] = r1(b3); fixed += 1; w['say'] = int(w['say'] or k in ('rev', 'op', 'ni') and y is not None and abs(b3 - y) >= max(1, abs(y) * .01))
+            far = lambda y, t: (lambda L: None in L or round(sum(L)) != round(t) or abs(sum(L) - t) > .06 and abs(t) < 10)([g(f'{y}Q{i}', k) for i in (1, 2, 3)])
+            if far(2026, a9) or far(2025, b9): out.setdefault(c, {})[k] = [r1(a9), r1(b9)]
+        if w and w['say'] and w['q'] == '2025Q3':   # 다시 적은 회사는 빈 칸을 '모름'으로 읽으므로, 처음 낸 값과 같은 칸도 보고서 값으로 적어 둔다
+            for k in IS:
+                v = z['q3'].get(k)
+                if v and len(v) > 3 and w['v'][C[k]] is None and g('2026Q3', k) is not None and abs(g('2026Q3', k) - v[0]) <= max(1, abs(v[0]) * .005): w['v'][C[k]] = r1(v[2])
+        if w and w['say'] and {'rev', 'op'} & set(b.get('h', [])) and w['cut'] == '2025Q4': w['cut'] = '2026Q2'
+    return out, fixed
 def effects(co, Q, cols, path, was):
     """읽은 값을 화면이 쓸 모양으로. co 를 고친다(깨진 4분기를 비우고, 지난해 말 잔액을 다시 적은 값으로). 돌려주는 것 re[종목코드] =
     a: {해: {칸: 앞 해 값}} 연간 증감이 견줄 값, y: {해: {칸: 1년 값}} 분기를 더한 값과 다른 해의 보고서 값, b: {해: [칸]} 그해 분기를 1년 전과 견줄 수 없는 칸,

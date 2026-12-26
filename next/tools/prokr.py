@@ -107,6 +107,12 @@ for c, v in co.items():
     if m: mark[c] = [[q, w, [C[k] for k in x if not x[k]], [C[k] for k in x if x[k]]] for (q, w), x in sorted(m.items())]
 prioryear.fill(co, Q, cols, HERE + '/prior-year.json', redo)
 got4 = prioryear.fill4(co, Q, cols, HERE + '/prior-year.json', redo, was); print('보고서로 채운 최근 1년', len(got4), '까닭', [sum(w in x.values() for x in got4.values()) for w in (1, 2, 3)]); json.dump({c: [co[c][0], x, redo[c]['m']] for c, x in got4.items()}, open(HERE + '/ltm-채움.json', 'w'), ensure_ascii=False, indent=0)
+Q4 = prioryear.quart4(co, Q, cols, HERE + '/prior-year.json', redo, got4, src, was); print('4분기의 기준을 맞춘 칸', len(Q4), '회사', len({x[0] for x in Q4}), {w: sum(x[5] == w for x in Q4) for w in (22, 23, 24)})
+for c, q, k, o, n, w in Q4:
+    L = mark.setdefault(c, []); e = next((x for x in L if x[0] == Q.index(q) and x[1] == w), None)
+    if not e: L.append(e := [Q.index(q), w, [], []]); L.sort(key=lambda x: x[:2])
+    e[2 if n is not None else 3].append(C[k]); (bad if n is None else mend.setdefault(c, [])).append([c, co[c][0], q, k, o, guard.WHY[w]] if n is None else (q, k, None if o is None else o * 1e8, n * 1e8, w))
+n9, n_ = prioryear.nine(co, Q, cols, HERE + '/prior-year.json', redo, was); print('1~9월을 보고서 값으로', len(n9), '1년 전 석 달을 보고서 값으로', n_)
 json.dump(bad, open(HERE + '/prokr-비운칸.json', 'w'), ensure_ascii=False, indent=0)
 # 개별 재무제표로 받은 회사 가운데, 같은 분기의 DART 주요 계정(연결이 있으면 연결)이 5% 넘게 다른 곳. 숫자는 섞지 않고 화면에 알리기만 한다: sep[종목코드] = [[분기 번호, 매출, 영업이익, 자산총계]]
 sep = {}
@@ -118,7 +124,7 @@ for c, v in co.items():
 print('연결 숫자가 따로 있는 개별 회사', len(sep), '최근 분기', sum(x[-1][0] == Q.index('2026Q3') for x in sep.values()))
 json.dump([[c, co[c][0], q, k, None if o is None else round(o / 1e8, 1), None if n is None else round(n / 1e8, 1), guard.WHY[w]] for c, L in mend.items() if c in co for q, k, o, n, w in L], open(HERE + '/prokr-고친칸.json', 'w'), ensure_ascii=False, indent=0)
 print('고친 칸', sum(len(m) for c, m in mend.items() if c in co), '비운 칸', len(bad), '회사', len({b[0] for b in bad}))
-out = {'asof': asof, 'why': guard.WHY, 'mark': mark, 'sep': sep, 'cols': cols, 'names': names, 'Q': Q, 'was': was, 're': redo, 'cur': {c: x for c, x in L3['cur'].items() if c in co}, 'bas': {c: q for c, q in BAS.items() if c in co}, 'own': [c for c, z in L3['co'].items() if c in co and z['fs'] != z['was']], 'fy': {c: {'m': z['m'], **({'off': z['off']} if 'off' in z else {})} for c, z in FY.items() if c in co}, 'co': co}
+out = {'asof': asof, 'why': guard.WHY, 'mark': mark, 'sep': sep, 'cols': cols, 'names': names, 'Q': Q, 'was': was, 're': redo, 'n9': n9, 'cur': {c: x for c, x in L3['cur'].items() if c in co}, **{k: {c: x for c, x in json.load(open(f)).items() if c in co} for k, f in (('ins', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'insrev.json')), ('kind', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'notekind.json'))) if os.path.exists(f)}, 'bas': {c: q for c, q in BAS.items() if c in co}, 'own': [c for c, z in L3['co'].items() if c in co and z['fs'] != z['was']], 'fy': {c: {'m': z['m'], **({'off': z['off']} if 'off' in z else {})} for c, z in FY.items() if c in co}, 'co': co}
 s = 'window.PROKR=' + json.dumps(out, ensure_ascii=False, separators=(',', ':'))
 p = os.path.join(os.path.dirname(__file__), '..', 'public', 'prokr.js'); open(p, 'w').write(s)
 print(len(co), '곳', len(s.encode()) // 1000, 'KB', '원문 번호', sum(1 for v in co.values() if v[5]))

@@ -52,6 +52,17 @@ def read(E, now):
     half = (datetime.date(int(now[:4]), int(now[4:6]), int(now[6:])) - datetime.timedelta(days=150)).strftime('%Y%m%d')
     return {g: v for g, v in S.items() if (v[1] >= old if v[3] or g in ('mgmt', 'dish', 'broke', 'miss') else v[1] >= half if g == 'warn' or g == 'list' and v[0] in ('심사 사유가 생김', '상장폐지 우려 안내') else True)}
 NO = re.compile(r'^(?:[-–—―\s.]*|해당 ?사항 ?(?:이 ?)?없음.*|해당 ?없음.*|미해당|없음|N/?A|예외사항 ?없음|비해당|X|x|특이사항 ?없음.*|적정.*|\(\*.*|주\d?\).{0,3})$')
+_no = NO.match
+class _N:   # 따옴표, 줄표를 붙이거나 '없슴'으로 적은 '해당사항 없음'도 없는 것이다 (무림P&P, 케이티알파)
+    def match(s, x): z = re.sub(r'^[\s"\'“”‘’\-–－―·.(\[]+|[\s"\'“”‘’)\].]+$', '', x or '').replace('없슴', '없음'); return True if not z else _no(z) or re.match(r'(?:해당|특이|기재|별도)? ?(?:사항|사업|내용)?(?:이|은)? ?(?:없음|없습니다|없다)', z)
+NO = _N()
+def doubt(v, T):
+    """'계속기업 관련 중요한 불확실성' 칸의 글이 정말 그 말인가. 칸이 밀려 다른 이야기가 들었거나 감사인의 책임을 옮긴 상투 문장이면 아니다. '해당, O, 주석 참조'처럼 짧으면 보고서의 다른 글에서도 확인한다"""
+    z = re.sub(r'\s', '', v)
+    if re.search('여부에대하여결론|존재하는지여부', z): return False
+    if re.search('계속기업|존속|영업손실|순손실|결손|잠식|초과|재무구조|회생|유동성|기한이익', z): return True
+    if re.fullmatch(r'[OoＯ○◯●✓Vv예]|해당(?:됨|함|사항있음)?|있음|존재(?:함)?|기재됨', z): return True
+    return any('의견변형사유' not in l.replace(' ', '') and re.search(r'계속기업[^|]{0,80}(?:불확실|의문)|존속[^|]{0,40}의문', l) for l in T)
 DAY = re.compile(r"(20\d\d)\s?[년.]\s?0?(\d{1,2})\s?[월.]\s?0?(\d{1,2})\s?일?")
 def named(L):
     """보고서 글에 적힌 관리종목 지정: [날짜, 줄, 글]. 지정은 거래소가 바로 해서 공시 목록에 없다. 해제됐다고 적혀 있으면 None"""
@@ -135,7 +146,7 @@ def main(src, ev):
             z = o.get('list') and not o['list'][3] and '정해' not in o['list'][0] and '결정' != o['list'][0][-2:] and '정리매매' not in o['list'][0] and delist(L)   # 심사 중이라고 알고 있는데 보고서에는 그 뒤에 상장폐지를 결정했다고 적은 곳
             if z and z[1] > o['list'][1]: o['list'] = [z[0], z[1], no, 0, *o['list'][4:6], z[3][:300], z[2]]
             if op and op[0] != '적정': o['audit'] = [*op[:4], d, no, h[0].strip(), op[4], op[5]]
-            if gc: o['gc'] = [*gc[:3], d, no, h[0].strip(), gc[3], gc[4]]
+            if gc and doubt(gc[2], L): o['gc'] = [*gc[:3], d, no, h[0].strip(), gc[3], gc[4]]
         if o: out[c] = o; n.update(o.keys())
     json.dump({'asof': now, 'co': out}, open(H + '/../src/prostate.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     print(len(out), '곳', dict(n), '까지', now, os.path.getsize(H + '/../src/prostate.json') // 1024, 'KB')

@@ -19,4 +19,8 @@ for (const t of show.length ? show : Object.keys(P.co)) {
   const NL = L.filter(a => /^ni\d/.test(a.id)); if (NL.length) { const N = NIB[t], up = i => N.b.reduce((s, b) => s + b[i], 0); T('순이익 줄의 합', Math.abs(D[LQ].op + up(1) - D[LQ].ni) <= Math.max(2, Math.abs(D[LQ].ni) * .01) && Math.abs(N.p[0] + up(2) - N.p[1]) <= Math.max(2, Math.abs(N.p[1]) * .01)); for (const a of NL) T('순이익 줄 ' + a.s, N.b.some(b => a.s.startsWith(b[0]) && (b[1] > b[2]) === a.s.endsWith('늘렸어요.'))); st.ni줄 = (st.ni줄 || 0) + 1; }
   for (const a of L.filter(a => a.no)) { const i = X.i.find(z => z.no === a.no || z.fix?.some(f => f[1] === a.no)); T('공시 번호', !!i); T('자회사의 일을 회사 일처럼 ' + a.s, !i.sub || /자회사/.test(a.s)); if (i.d < '20260701') T('옛 공시를 새것처럼 ' + a.s, /고친 공시예요/.test(a.s)); }
 }
+/* 이름난 틀림: 빌리는 돈을 투자라고 함(제주항공), 고친 계약의 처음 금액(코오롱글로벌), 보험사의 매출 자리, 재고의 대부분이 땅, 매출에 든 지분법이익 */
+if (!show.length) for (const [t, yes, no] of [['089590', /건물을 2067년 4월까지 빌리기로 했어요\. 빌리는 값은 516억 원/, /시설투자 ‘건물’/], ['089590', /빚 1,751억 원을 대신 갚겠다고 약속/, null], ['003070', /2023년 12월에 4,339억 원으로 처음 낸 ‘평택 사무6동[^’]*’의 금액이 7월 뒤 4,829억 원에서 1조 150억 원으로/, null], ['088350', /1~9월 28조 8,852억 원/, null], ['000370', /‘매출’ 대신 보험수익/, null], ['452260', /2,495억 원은 팔 물건이 아니라 건물을 지을 땅/, null], ['210980', /15%\(442억 원\)는/, null], ['115160', /최대주주가 변대규/, null]]) {
+  const X = js(`evx/${t}.js`, '"]='), S = delta({P, t, D: table(t), X: X?.i, one: js(`one/${t}.js`, '"]=')}).flatMap(g => g.a).map(a => a.s).join('\n'); n++; if (!yes.test(S) || no?.test(S)) bad.push([t, P.co[t][0], String(yes), S.slice(0, 1500)]);
+}
 if (!show.length) { console.log('시험', n, '떨어짐', bad.length, '줄', len, st); bad.slice(0, 40).forEach(b => console.log(...b)); process.exit(bad.length ? 1 : 0); }

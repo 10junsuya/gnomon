@@ -10,7 +10,7 @@
 #   ④ prosga  판관비를 견줄 수 없는 때, prointro 회사 소개
 #   ⑤ factall 생산, 매입, 고객, 점유율 (줄마다 원문과 맞추고, 걸린 줄은 감추고, 3%를 넘으면 멈춤)
 #   ⑥ projb   상황 장부, proopw 영업이익이 어디서 움직였나(판관비 항목)
-#   ⑦ askev   질문의 증거 (새 분기 가동률과 부문 포함), probelow 영업이익 아래 줄, askfit 업종 말이 보고서와 맞나, segnet AI 질문의 부문 매출을 표와 같은 값으로
+#   ⑦ askev   질문의 증거 (새 분기 가동률과 부문 포함), probelow 영업이익 아래 줄, askfit 업종 말이 보고서와 맞나, bigev 이번 분기의 큰 일(evx 와 fact 가 새것이어야 함), segnet AI 질문의 부문 매출을 표와 같은 값으로
 #   ⑧ 시험
 # 어느 하나가 떨어지면 거기서 멈추고, 그 단계의 앞 판을 그대로 둬요. 중간부터 하려면: FROM=5 bash tools/다시만들기.sh …
 set -euo pipefail
@@ -45,16 +45,17 @@ if step 3 "재무와 앞 해"; then
     if grep -qF "$n" "$W/seen"; then [ "$(stat -c %s "$W/py1")" -le "$(stat -c %s tools/prior-year.json)" ] || { cp "$W/py1" tools/prior-year.json; python3 -B tools/prokr.py > "$W/log2" || back; }; echo "두 답을 오가서 더 많이 찾은 쪽으로 정했어요"; ok=1; break; fi
   done
   if [ -n "$ok" ]; then echo "$i번 돌려 정해졌어요"; else echo "여섯 번을 돌려도 아직 바뀌어요"; back; fi; head -5 "$W/log2" | cut -c1-200; python3 -B tools/prokr_check.py | tail -3 || back
+  python3 -B tools/insrev.py "$FILINGS" | tail -1; python3 -B tools/notekind.py "$FILINGS" > "$W/log3" || back; head -1 "$W/log3"; python3 -B tools/prokr.py > "$W/log2" || back   # 보험사의 매출 자리, 속이 다른 매출과 재고
   python3 -B tools/test_unit.py "$FILINGS" | tail -5 || back   # 화면의 3분기 숫자가 원문과 같은 돈, 같은 단위인지 모든 회사
 fi
 if step 4 "판관비, 소개"; then python3 -B tools/prosga.py; python3 -B tools/prointro.py "$BK"; python3 -B tools/test_intro.py; python3 -B tools/ownsay.py "$FILINGS"; EVL=${3:-/tmp/ai30/t/raw}/events-kr/list; [ ! -d "$EVL" ] || { python3 -B tools/prostate.py "$FILINGS" "$EVL"; node tools/test_state.mjs; }; fi
 if step 5 "사업보고서의 표"; then bash tools/factall.sh "$BK"; fi
 if step 6 "상황 장부"; then
-  cp -r "$PUB/jb" "$W/jb"; JBOUT=$W/jb python3 -B tools/projb/make.py; python3 -B tools/projb/test.py; swap jb; python3 -B tools/proopw.py "$FILINGS"; node tools/test_opw.mjs | tail -2; python3 -B tools/proni.py "$FILINGS"; idx "$PUB/jb" src/jbidx.js JBED "tools/projb/make.py 가 만든다. 상황 장부가 있는 회사"
+  cp -r "$PUB/jb" "$W/jb"; JBOUT=$W/jb python3 -B tools/projb/make.py; python3 -B tools/projb/test.py; swap jb; python3 -B tools/probelow.py "$FILINGS"; python3 -B tools/proopw.py "$FILINGS"; node tools/test_opw.mjs | tail -2; python3 -B tools/proni.py "$FILINGS"; idx "$PUB/jb" src/jbidx.js JBED "tools/projb/make.py 가 만든다. 상황 장부가 있는 회사"
 fi
 if step 7 "질문의 증거"; then
   mkdir "$W/ask"; ASKOUT=$W/ask python3 -B tools/askev/build.py | tail -1; ASKOUT=$W/ask python3 -B tools/askev/test.py; ASKOUT=$W/ask python3 -B tools/askev/test_seg.py; swap ask; idx "$PUB/ask" src/askidx.js ASKED "tools/askev/build.py 가 만든다. 분기보고서까지 읽은 회사"
-  python3 -B tools/probelow.py "$FILINGS"; python3 -B tools/askfit.py | tail -1; IR=$(mktemp -d /tmp/irfit.XXXX); IROUT=$IR npx vite build --config tools/irtest/vite.config.mjs >/dev/null 2>&1; echo '{"type":"module"}' > "$IR/package.json"; node tools/askfit.mjs "$IR/entry.js" | tail -1; rm -rf "$IR" /tmp/askfit.jsonl; python3 -B tools/askev/segnet.py
+  python3 -B tools/probelow.py "$FILINGS"; python3 -B tools/askfit.py | tail -1; IR=$(mktemp -d /tmp/irfit.XXXX); IROUT=$IR npx vite build --config tools/irtest/vite.config.mjs >/dev/null 2>&1; echo '{"type":"module"}' > "$IR/package.json"; node tools/askfit.mjs "$IR/entry.js" | tail -1; node tools/bigev.mjs "$IR/entry.js" | tail -1; rm -rf "$IR" /tmp/askfit.jsonl; python3 -B tools/askev/segnet.py
 fi
 if step 8 "시험"; then node tools/projb/read_t.mjs | tail -2; for t in test_prior test_delta; do node tools/$t.mjs | tail -2; done; fi
 echo "다 됐어요 ($(date +%H:%M:%S)). 화면은 따로 묶어요: flock /tmp/ai30/build.lock bash /tmp/pb.sh"

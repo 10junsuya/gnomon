@@ -16,6 +16,15 @@ import collections, datetime, difflib, glob, gzip, json, os, re, sys
 FROM = '2021'
 sq = lambda t: re.sub(r'[\sㆍ·,]', '', t or '')
 tidy = lambda s, n=0: (lambda z: z if not n or len(z) <= n else z[:n - 1].rstrip() + '…')(re.sub(r'\s+', ' ', re.sub(r'&cr;?', ' ', s or '')).strip(' -'))
+
+# 투자라고 냈지만 빌리는 데 드는 돈인 것 (사옥 40년 임대료, 항공기와 컨테이너 리스, 영업장 임대차 갱신). 1 모두 빌리는 값, 2 공사비 따위와 섞임. '임차비용 절감'은 사는 것이라 아니다
+def rent(d, goal, more):
+    g = re.sub(r'(임차|임대)\s*(비용|료)[^,.]{0,6}절감', '', goal); t = d.get('t') or ''; m = re.search(r'투자금액[^.]{0,90}(?:임대료|리스료|임차료)[^.]{0,12}(?:총액|합계|선납)|임차하는 리스', more); w = re.search(r'투자금액[^.]{0,60}공사비[^.]{0,60}(?:임대료|임차료)', more)
+    if w: d['rent'] = 2
+    elif m or re.search(r'임차\s*\(리스\)|리스를 통한', g) or re.search(r'임차 ?계약 ?(?:연장|갱신|체결)|임대차 ?계약 ?(?:연장|갱신|체결)|\d+대 리스$', t):
+        d['rent'] = 1
+        if t and not re.search('임차|리스|임대차', t): d['t'] = t + ' 임차'
+
 def corp(s, n=40):
     s = tidy(re.sub(r'주식회사|\(주\)|㈜|\(유\)', ' ', s or ''))
     s = re.sub(r'\s*\([^()]{0,40}에 대한 사항은.*$', '', s)
@@ -217,7 +226,7 @@ def from_doc(ty, title, x):
         key = d['t']
         if ty == 'end': d['end'] = ''
     elif ty == 'inv' and '시설투자' in s:
-        money(['투자금액(원)', '투자금액'], (['자기자본(원)', '자기자본'], ['자기자본대비(%)', '자기자본대비']), '자기자본'); d.update(t=tidy(F.any('투자대상') or F.any('투자구분'), 70), s=day(F.any(('투자기간', '시작일'))), end=day(F.any(('투자기간', '종료일')))); put('투자 구분', F.any('투자구분')); put('투자 목적', F.any('투자목적'), 120); key = d['t']
+        money(['투자금액(원)', '투자금액'], (['자기자본(원)', '자기자본'], ['자기자본대비(%)', '자기자본대비']), '자기자본'); d.update(t=tidy(F.any('투자대상') or F.any('투자구분'), 70), s=day(F.any(('투자기간', '시작일'))), end=day(F.any(('투자기간', '종료일')))); put('투자 구분', F.any('투자구분')); put('투자 목적', F.any('투자목적'), 120); key = d['t']; rent(d, F.any('투자목적'), next((' '.join(r) for r in R if '기타투자판단' in sq(r[0])), ''))
     elif ty == 'inv' or (ty == 'sell' and '유형자산' in s):
         w = '취득' if ty == 'inv' else '처분'; money([w + '금액(원)', w + '가액(원)', w + '금액', '양수금액(원)', '양도금액(원)', '양수금액', '양도금액'], (['자산총액(원)', '자산총액', '지배회사의연결자산총액(원)', '연결자산총액(원)'], ['자산총액대비(%)', '자산총액대비', '지배회사의연결자산총액대비(%)', '연결자산총액대비(%)']), '자산'); d.update(t=tidy(F.any(w + '물건명', w + '목적물', '물건명', '취득대상', '자산명'), 60), who=corp(F.any('거래상대방', '거래상대', '거래상대방명') if '양수결정' not in s and '양도결정' not in s else F.side('회사명(성명)')), end=day(F.any(w + '예정일자', ('양수예정일자', '양수기준일'), ('양도예정일자', '양도기준일'), '등기예정일자'))); put(w + ' 목적', F.any(w + '목적', '양수목적', '양도목적'), 120); put('거래 상대와의 관계', F.any('회사와의관계')); key = d['t']
     elif ty in ('ma', 'sell'):

@@ -14,7 +14,7 @@ export function useMine() { const m = useStore(KEY); return [m, (t, f) => save(K
 /* 넣은 글자를 억 원 단위 4분기 숫자로. 누적으로 넣었으면 앞 세 분기를 뺀다 */
 export function mineOf(m, D) {
   if (!m) return {}; const o = {}, k = mul(m.u);
-  K.forEach(x => { let v = num(m.v[x]); if (v == null) return; v *= k; if (m.cum && FLOW.includes(x)) { const p = [1, 2, 3].map(n => D[back(MQ, n)]?.[x]); if (p.some(z => z == null)) return; v -= p[0] + p[1] + p[2]; } o[x] = v; });
+  K.forEach(x => { let v = num(m.v[x]); if (v == null) return; v *= k; if (m.cum && FLOW.includes(x)) { const z9 = D.n9?.[x]?.[0], p = [1, 2, 3].map(n => D[back(MQ, n)]?.[x]); if (z9 == null && p.some(z => z == null)) return; v -= z9 ?? p[0] + p[1] + p[2];   /* 회사가 상반기를 다시 적었으면 이번 보고서의 1~9월을 뺀다 */ } o[x] = v; });
   if (o.op == null && o.rev != null && o.cogs != null && o.sga != null) { o.op = o.rev - o.cogs - o.sga; o.auto = 1; }
   return o;
 }

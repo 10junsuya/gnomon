@@ -1,1 +1,1 @@
-(window.PRONEAR=window.PRONEAR||{})["024900"]=[["067570",[["p","TRIM","DOOR"],["c","기아자동차","현대자동차"]],null],["012330",[["c","기아자동차","현대자동차"],["r","고객"]],null],["010690",[["p","MODULE"]],null]];(window.PROSEG=window.PROSEG||{})["024900"]=[["DOOR TRIM",13,[["007860","자동차 부품 제조",94]]]];
+(window.PRONEAR=window.PRONEAR||{})["024900"]=[["067570",[["p","TRIM","DOOR"],["c","기아자동차"]],null],["012330",[["c","기아자동차"],["r","고객"]],null],["010690",[["p","MODULE"],["c","현대모비스"]],null]];(window.PROSEG=window.PROSEG||{})["024900"]=[["DOOR TRIM",13,[["007860","자동차 부품 제조",94]]]];

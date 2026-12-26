@@ -3,10 +3,11 @@
 opw = {k: 'sga'|'cost', t: [이번 석 달, 1년 전 석 달], n: 접수번호, i: [[항목, 이번, 1년 전, 원문 줄, 원문 글, (1년 전 표가 따로면) 그 줄]]}  (억 원, 움직인 금액이 큰 차례로 여덟까지)
 믿는 조건: 표의 항목을 모두 더한 값이 손익계산서의 석 달 숫자와 **이번과 1년 전 모두** 맞을 때만. 안 맞으면 넣지 않는다.
 python3 proopw.py <보고서 원문 폴더>   상황 장부를 새로 만든 다음에 돌린다"""
-import collections, glob, gzip, json, os, re, sys
+import collections, functools, glob, gzip, itertools, json, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); import prioryear as Y
 TOT = re.compile(r'^(?:합 ?계|총 ?계|소 ?계|계|.*(?:합 ?계|총계|소계)|성격별 ?비용)$|^(?:판매비와?및? ?(?:일반)?관리비|영업비용|판매비 ?및 ?관리비)(?: ?합계)?$'); HEAD = re.compile(r'^(?:구 ?분|과 ?목|계 ?정|내 ?역|항 ?목|3개월|누적|당|전|제 ?\d|공시금액|장부금액)')
 SGA = re.compile(r'^(?:판매비와(?:일반)?관리비|판매비및(?:일반)?관리비|판매관리비|판관비|일반관리비|판매비와관리비및연구개발비)$'); COST = re.compile(r'^(?:영업비용|영업비용합계)$')
+@functools.lru_cache(100000)
 def clean(s):
     s = re.sub(r'\((?:주|주석|\*)[^)]*\)|\(\*+\d*\)|\*+\d*|\[.*?\]', '', s); s = re.sub(r'^(?:기타)?(?:판매비와 ?관리비|판매비 ?및 ?관리비|판관비|관리비|판매비)\s*[,>:_-]\s*', '', s); s = re.sub(r'(?:,|\()\s*(?:판관비|판매비와 ?관리비|관리비|판매비)\)?$', '', s); return re.sub(r'\s+', ' ', s).strip(' .,-·')
 def stmt(t, con):
@@ -71,15 +72,91 @@ def read(t, con):
             if sum(q in old for q in x) < .6 * len(x): continue
             K.sort(key=lambda z: -abs(z[1] - z[2])); return {'k': k, 't': [round(T1, 2), round(T2, 2)], 'i': [z for z in K if abs(z[1] - z[2]) >= .05][:8]}
     return None
+ITEM = re.compile(r'외환|환산|이자|처분|평가|손상|잡|배당|파생|임대|수수료|기부|폐기|보조금|환입|소송|보험')
+FX = re.compile(r'외환|외화 ?환산|환율|환차|환산(?:이익|손실|손익)')
+def nib(t, con, B):
+    """영업이익과 순이익 사이. B 는 below.js 의 한 회사(모든 기간에서 셈이 맞은 것만). [[묶음, 이번, 1년 전]] 과, 손익계산서 줄마다 주석 표의 합이 이번과 1년 전 모두 맞을 때 그 속의 항목 [[이름, 순이익에 준 몫 이번, 1년 전, 줄, 글…]]"""
+    p = '2' if con else '4'; IS = {}
+    for x in re.finditer(rf'(?m)^## {p}-\d+\. .*손익계산서.*$', t):
+        s = t[x.end():].split('\n## ', 1)[0]; u = re.search(r'단위\s*[:：]?\s*([가-힣]+)', s[:600]); sc = Y.U.get(u[1] if u else '원')
+        if sc is None: continue
+        for l in s.split('\n'):
+            c = [z.strip() for z in l.split(' | ')]; v = [Y.num(z) if z not in ('-', '') else (0 if z == '-' else None) for z in c[1:]]
+            if len(v) >= 4 and None not in v[:4]: IS.setdefault(re.sub(r'\s', '', re.sub(r'\s*\(주[^)]*\)', '', c[0])), (v[0] * sc, v[2] * sc))
+        if IS: break
+    G = [[g[0], g[1], g[2]] for g in B['b']]; items = []; seen = [0, 0]; L = t.split('\n'); T_ = None
+    for nm, now, was, lines in B['b']:
+        V = [(n, IS[re.sub(r'\s', '', n)]) for n in lines if re.sub(r'\s', '', n) in IS]
+        if nm in ('법인세',) or not V or len(V) != len(lines) or len(V) > 5: continue
+        sg = next((z for z in itertools.product((1, -1), repeat=len(V)) if all(abs(sum(q * v[1][j] for q, v in zip(z, V)) - (now, was)[j]) <= .05 for j in (0, 1))), None)
+        if not sg: continue
+        own = []; s0 = list(seen)
+        for s_, (n, (a, b)) in zip(sg, V):
+            if abs(a - b) < 1: continue
+            seen[0] += 1
+            if T_ is None: T_ = [(q, [r for r in r_ if len(r[2]) == collections.Counter(len(x[2]) for x in r_).most_common(1)[0][0]]) for q, r_ in ((q, rows(z)) for q, z in blocks(L) if len(z) < 90 and re.search('기타|영업외|금융|재무|외환|이자', ' '.join(L[max(0, q - 4):q]) + ' '.join(c[0] + (c[1] if len(c) > 1 else '') for _, c in z))) if 1 < len(r_) < 60 and any(ITEM.search(r[1]) for r in r_)]
+            hit = deep(T_, a, b, L)
+            if not hit: continue
+            seen[1] += 1; own += [[q[0], round(s_ * q[1], 2), round(s_ * q[2], 2), q[3], *q[4:]] for q in hit]
+        fx = [x for x in own if FX.search(x[0]) and not re.search('파생|사채|차입', x[0])]   # 이 묶음의 줄을 모두 읽었을 때만 환율의 이익과 손실을 서로 뺀다
+        if len(fx) > 1 and seen[1] - s0[1] == seen[0] - s0[0]: own = [x for x in own if x not in fx] + [[f'{nm} 안의 환율 이익과 손실', round(sum(x[1] for x in fx), 2), round(sum(x[2] for x in fx), 2), *sorted(fx, key=lambda x: -abs(x[1] - x[2]))[0][3:]]]
+        items += own
+    return {'g': G, 'i': items, 'all': int(seen[0] == seen[1] and seen[0] > 0)}
+def deep(T_, a, b, L):
+    """손익계산서 한 줄(이번 a, 1년 전 b)의 속을 나눈 주석 표. 부호가 뒤집힌 표(비용을 +로 적음)도 두 때가 같이 뒤집혔을 때만"""
+    def pk(R, j, T, sig):
+        I = [(r[0], clean(r[1]), r[2][j]) for r in R if j < len(r[2]) and not TOT.match(clean(r[1]))]; A = sum(abs(x[2]) for x in I)
+        for u in (1e-8, 1e-5, 1e-2):
+            if A * u < .99 * abs(T): continue
+            J = [x for x in I if not same(abs(x[2]) * u, abs(T), 0, u)]
+            if len(J) < 2: continue
+            for lo in range(len(J)):   # 수익과 비용이 한 표에 이어진 것: 연달은 줄의 합
+                s = 0
+                for hi in range(lo, len(J)):
+                    s += J[hi][2] * u
+                    if hi - lo >= 1 and same(s * sig, T, hi - lo + 1, u) and abs(T) > 20 * u:
+                        K = J[lo:hi + 1]; N = [re.sub(r'\s', '', n) for _, n, _ in K]
+                        if len(set(N)) == len(N): return {q: (n, v * u * sig, i) for q, (i, n, v) in zip(N, K)}
+        return None
+    for n, (q, R) in enumerate(T_):
+        w = len(R[0][2]) if R else 0
+        for sig in (1, -1):
+            for j in range(min(w, 5)):
+                x = pk(R, j, a, sig)
+                if not x: continue
+                y = next((z for j2 in range(min(w, 5)) if j2 != j for z in [pk(R, j2, b, sig)] if z), None) if w > 1 else None
+                if not y:
+                    for q2, R2 in T_[n + 1:n + 4]:
+                        y = next((z for j2 in range(min(len(R2[0][2]) if R2 else 0, 5)) for z in [pk(R2, j2, b, sig)] if z), None)
+                        if y: break
+                if not y or sum(k in y for k in x) < .5 * min(len(x), len(y)): continue
+                o = []
+                for k in dict.fromkeys([*x, *y]):
+                    p1, p0 = x.get(k), y.get(k); li = (p1 or p0)[2]; o.append([(p1 or p0)[0], p1[1] if p1 else 0, p0[1] if p0 else 0, li, L[li - 1][:160], *([L[p0[2] - 1][:160]] if p1 and p0 and p1[2] != p0[2] else [])])
+                return o
+    return None
+def signok(x):
+    """소계 줄(기타손실, 금융원가)과, 석 달과 누적이 같은 쪽인데 이름과 부호가 반대인 줄은 쓰지 않는다. 석 달만 반대면 앞 분기에 적은 것을 되돌린 것이라 쓴다"""
+    n = re.sub(r'\([^)]*\)', '', x[0]).strip()
+    if '이익과 손실' in n: return True
+    if re.fullmatch(r'(?:기타|금융|영업외|순금융)(?:영업외|금융)?(?:손익|이익|손실|수익|비용|원가)|.*(?:당기|분기|차감전)순(?:이익|손실|손익)|중단영업의 .*', n): return False
+    if not (re.search('(손실|차손|비용)$', n) and x[1] > .5 or re.search('(이익|차익|수익)$', n) and x[1] < -.5): return True
+    v = [(-1 if z.strip()[0] in '(-' else 1) * float(re.sub(r'[^\d.]', '', z)) for z in x[4].split(' | ')[1:] if re.fullmatch(r'\(?-?[\d,]+(?:\.\d+)?\)?', z.strip())]
+    return len(v) > 1 and v[0] * v[1] <= 0
 if __name__ == '__main__':
+    _b = open(H + '/../public/below.js', encoding='utf8').read(); BL = json.JSONDecoder().raw_decode(_b[_b.index('{', _b.index('=')):])[0]['co']
     FL = sys.argv[1] if len(sys.argv) > 1 else '/tmp/filings-kr'; st = collections.Counter()
     for f in sorted(glob.glob(os.environ.get('JBOUT', H + '/../public/jb') + '/*.js')):
         s = open(f, encoding='utf8').read(); c = os.path.basename(f)[:-3]
         if ']={' not in s: st['빈 장부'] += 1; continue
-        i = s.index(']={') + 2; J, e = json.JSONDecoder().raw_decode(s[i:]); st['장부'] += 1; J.pop('opw', 0); p = f'{FL}/{c}.txt.gz'
+        i = s.index(']={') + 2; J, e = json.JSONDecoder().raw_decode(s[i:]); st['장부'] += 1; J.pop('opw', 0); J.pop('niw', 0); p = f'{FL}/{c}.txt.gz'
         if os.path.exists(p) and 'head' in J and J['head'].get('op'):
             t = gzip.open(p, 'rt', errors='replace').read(); st['영업이익 있음'] += 1; r = read(t, J.get('fs') == '연결')
             if r and r['i']: r['n'] = (re.search(r'rcpNo=(\d{14})', t) or ['', ''])[1]; J['opw'] = r; st[r['k']] += 1
+            B = BL.get(c, {}); d = None if not J['head'].get('ni') else J['head']['ni'][0] - J['head']['ni'][1]
+            if B.get('b') and d is not None and B.get('p') and abs(d) >= 1:
+                w = nib(t, J.get('fs') == '연결', B); st['순이익 묶음'] += 1;
+                w['i'] = sorted((x for x in w['i'] if abs(x[1] - x[2]) >= max(1, .1 * abs(d)) and signok(x)), key=lambda x: -abs(x[1] - x[2]))[:5]; st['순이익 항목'] += bool(w['i']); w['n'] = B.get('no'); w['p'] = B['p']; w.pop('all'); J['niw'] = w
         n = s[:i] + json.dumps(J, ensure_ascii=False, separators=(',', ':')) + s[i + e:]
         if n != s: open(f, 'w', encoding='utf8').write(n)
     print('어디서 움직였나', dict(st))

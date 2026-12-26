@@ -50,9 +50,33 @@ def fill(F, m, z):
                 p = [at(cur[:5] + str(i), k) for i in (1, 2, 3)]
                 if None in p: continue
                 r[k] = v[0] * E - sum(p)
+            elif k in ('cfo', 'capex'):   # 사업연도 첫날부터의 누적에서 앞 분기들을 뺀다
+                p = [at(cur[:5] + str(i), k) for i in range(1, int(cur[5]))]
+                if None in p or k == 'capex' and v[0] * E < sum(p): continue
+                r[k] = v[0] * E - sum(p)
             else: r[k] = v[0] * E
             n += 1
     return n
+
+
+def more(t, con):
+    """9월 말 보고서의 재무상태표와 현금흐름표에서 filing 이 못 읽은 줄: {칸: [올해, 앞 해]} (억 원)"""
+    import prosrc as S; import prioryear as Y; p = '2' if con else '4'; o = {}
+    a = re.split(r'(?m)^=== (.*?) ===$', t); b = next((a[i + 1] for i in range(1, len(a), 2) if '2026.09' in a[i]), ''); X = list(re.finditer(r'(?m)^## (.*)$', b)); L = {**S.BS, 'cash': ('현금및현금성자산',)}
+    for i, x in enumerate(X):
+        m = re.match(rf'{p}-\d+\. .*(재무상태표|현금흐름표)', x[1])
+        if not m: continue
+        s = b[x.end():X[i + 1].start() if i + 1 < len(X) else len(b)]; u = re.search(r'단위\s*[:：]?\s*([가-힣]+)', s); sc = Y.U.get(u[1] if u else '원')
+        if sc is None: continue
+        for l in s.split('\n')[:220]:
+            c = [z.strip() for z in l.split(' | ')]; n = re.sub(r'^\(\d+\)', '', S.name(c[0])).replace('유동재고', '재고'); v = [Y.num(z) for z in c[1:]]
+            if not v or v[0] is None: continue
+            if m[1] == '재무상태표':
+                for k, N in L.items():
+                    if n in N and k not in o: o[k] = [round(z * sc, 2) if z is not None else None for z in v[:2]]
+            elif S.CFO.match(n) and 'cfo' not in o: o['cfo'] = [round(v[0] * sc, 2)]
+            elif n in S.CX and 'capex' not in o: o['capex'] = [round(abs(v[0]) * sc, 2)]
+    return o
 
 
 def once(z, cols):
@@ -85,6 +109,7 @@ def main(FL, BK):
         z['m'] = m
         if t:
             R, no = Y.filing(t.replace(' | 반기보고서', ''), raw[c].get('fs') == '연결'); v = {k: [x for x in a if x is not None] for k, a in R.get('Q3', {}).items()}; z['no'] = no.get('Q3')
+            for k, a in more(t, raw[c].get('fs') == '연결').items(): v.setdefault(k, a)   # (1)현금및현금성자산처럼 번호가 붙은 줄, 매출채권및기타채권, 누적 현금흐름
             z['now'] = {k: a[:4] for k, a in v.items() if a}
             if h and not h[1] and span == 12: z['full'] = 1
             if z.get('off') and h and not h[1] and span != 3: z['now'] = {k: a for k, a in z['now'].items() if k not in IS}   # 여섯 달치 손익은 석 달 칸에 넣지 않는다

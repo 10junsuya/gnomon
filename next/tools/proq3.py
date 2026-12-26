@@ -3,6 +3,23 @@
 제품 탭이 지난해 값 옆에 올해 값을 세울 때 써요. 이름이 똑같은 줄에만 붙여요 (profact.py 의 now9)"""
 import gzip, json, os, re, sys
 import promake
+OLDB = re.compile(r'(20\d\d) ?년 ?도? ?(?:말|기말|연간|12월 ?말?|사업연도)? ?기준')
+def basis(T, y=2026):
+    """'* 2025년도말 기준입니다': 지난해 표를 그대로 실은 보고서. 표 바로 아래 글이나 머리에 적힌 해가 올해가 아니면 그 해 → {줄 번호: 해}"""
+    O = {}; i = 0
+    while i < len(T):
+        if '|' not in T[i]: i += 1; continue
+        j = i
+        while j < len(T) and '|' in T[j]: j += 1
+        dn = []
+        for l in T[j:j + 4]:
+            if '|' in l or re.match(r'\s*(?:\(?\d+\)|[가-하]\.|\d+[.)]) ?', l) and dn: break
+            dn.append(l[:160])
+        S = ' '.join(T[max(0, i - 2):i])[-160:] + ' ' + ' '.join(T[i:i + 2]) + ' ' + ' '.join(dn); m = OLDB.search(S)
+        if m and int(m[1]) < y and not re.search(rf'{y}|당 ?(?:3 ?)?분?기|3 ?분기|누적', ' '.join(T[max(0, i - 2):i])[-80:] + ' '.join(T[i:i + 2])):
+            for k in range(i, j): O[k] = int(m[1])
+        i = j
+    return O
 FI = os.environ.get('FILINGS', '/tmp/filings-kr')
 def main(dst):
     O = {}; n = 0
@@ -13,7 +30,8 @@ def main(dst):
         st = [i for i, l in enumerate(L) if l.startswith('=== ')]; L = L[:st[1]] if len(st) > 1 else L; H = [i for i, l in enumerate(L) if l.startswith('## ')]; a = next((i for i in H if re.search(r'원재료 및 생산|생산 ?설비', L[i])), None)
         if a is None: continue
         r, T = promake.read('\n'.join(L[a + 1:next((i for i in H if i > a), len(L))]), re.sub(r'.*?([가-힣A-Za-z&]+)\s*$', r'\1', L[1])); p = []
-        for z in r: z['q'] = T[z['l']][:300]; p.append(z)
+        old = basis(T)
+        for z in r: z['q'] = T[z['l']][:300]; z.update({'old': old[z['l']]} if z['l'] in old else {}); p.append(z)
         if any(z['m'] in ('rate', 'cap') for z in p): O[f[:6]] = {'no': m[1], 'p': p}; n += any(z['m'] == 'rate' for z in p)
     json.dump(O, gzip.open(dst, 'wt', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); print({'분기 생산 표': len(O), '가동률 있는 회사': n})
 if __name__ == '__main__': main(sys.argv[1])

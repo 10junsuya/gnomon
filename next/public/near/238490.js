@@ -1,1 +1,1 @@
-(window.PRONEAR=window.PRONEAR||{})["238490"]=[["255440",[["p","디스플레이 장비"]],["영업이익률",-30.0,20.9]]];
+(window.PRONEAR=window.PRONEAR||{})["238490"]=[["255440",[["p","디스플레이 장비"],["c","Guangzhou China Star Optoelectronics printing Display Technology Co.  Ltd."]],["영업이익률",-30.0,20.9]]];
