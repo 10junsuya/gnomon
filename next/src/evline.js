@@ -7,7 +7,9 @@ const ym = d => `${d.slice(0, 4)}년 ${+d.slice(4, 6)}월`, day = d => `${ym(d)}
 const cut = (s, n = 90) => { const x = String(s || '').replace(/^\s*(?:[-*·]|\d+[.)]|[가-하][.)])\s*/, '').trim(); if (x.length <= n) return x.replace(/[.…]+$/, ''); const m = x.slice(0, n).search(/[.;,]\s[^.;,]*$/); return m > n * .45 ? x.slice(0, m) : x.slice(0, n).replace(/\s\S*$/, '') + '…'; };
 const join = a => a.filter(Boolean).join(', ');
 /* '증자 전 주식의 17667.15%'처럼 뜻 없는 비율은 말하지 않는다. 자회사의 증자 비율은 3배가 넘으면 빼고, 나머지는 10배가 넘으면 몇 배로 */
-export const rateOf = ({pct, of, sub}) => (!pct || !of || sub && /증자 전/.test(of) && pct > 300 ? '' : pct >= 1000 ? `${of}의 ${(pct / 100).toLocaleString('ko-KR', {maximumFractionDigits: 1})}배` : `${of}의 ${pct.toLocaleString('ko-KR')}%`);
+/* 공시의 '최근 매출액'은 공시할 때 지난 사업연도의 매출이라, 옆에 적는 최근 1년 매출과 다르다. 어느 때 매출인지 이름으로 밝힌다 */
+export const ofName = of => (of === '최근 매출' ? '공시에 적힌 매출' : of);
+export const rateOf = ({pct, of: of0, sub}, of = ofName(of0)) => (!pct || !of || sub && /증자 전/.test(of) && pct > 300 ? '' : pct >= 1000 ? `${of}의 ${(pct / 100).toLocaleString('ko-KR', {maximumFractionDigits: 1})}배` : `${of}의 ${pct.toLocaleString('ko-KR')}%`);
 const PER = i => rateOf(i);
 
 export function evLine(i) {
@@ -38,8 +40,8 @@ export function evLine(i) {
     case 'coco': return say(`${A} 규모의 조건부자본증권을 내기로 함`);
     case 'free': return say(join([r('배정 (한 주에)') || r('무상 배정 (한 주에)') ? `한 주에 ${r('배정 (한 주에)') || r('무상 배정 (한 주에)')}씩 공짜로 나눠 주기로 함` : '새 주식을 공짜로 나눠 주기로 함', P && `새 보통주가 ${P}`]));
     case 'red': return say(join([P ? `주식 수나 자본금을 줄이기로 함, ${P}` : '자본금을 줄이기로 함', r('방법') && cut(r('방법'), 50)]) + goal(r('사유')));
-    case 'loan': return say(join([A && `짧게 빌린 돈이 ${A} 늘어남`, P]) + goal(r('차입 목적')));
-    case 'law': return say(/^벌금/.test(i.t) ? join([`${W ? `${iga(W)} ` : ''}${A ? `${eul(A)} 물림` : '벌금이나 과징금을 물림'}`, P]) : join([W && `소송을 낸 쪽 ${W}`, A && (/^판결/.test(i.t) ? `판결 금액 ${A}` : `청구 금액 ${A}`), P]) + goal(cut(any('판결 내용', '청구 내용'), 70)));
+    case 'loan': if (/한도/.test(r('차입 형태'))) return say(join([A && `짧게 빌릴 수 있는 한도 ${eul(A)} 정하거나 늘림`, P]) + goal(r('차입 목적'))); return say(join([A && `짧게 빌린 돈이 ${A} 늘어남`, P]) + goal(r('차입 목적')));
+    case 'law': if (r('법원이 한 일')) return say(join([r('법원이 한 일'), A && r('적힌 금액에 든 것') && `공시에 적힌 ${A}은 ${eul(r('적힌 금액에 든 것'))} 더한 금액`])); return say(/^벌금/.test(i.t) ? join([`${W ? `${iga(W)} ` : ''}${A ? `${eul(A)} 물림` : '벌금이나 과징금을 물림'}`, P]) : join([W && `소송을 낸 쪽 ${W}`, A && (/^판결/.test(i.t) ? `판결 금액 ${A}` : `청구 금액 ${A}`), P]) + goal(cut(any('판결 내용', '청구 내용'), 70)));
     case 'own': return /주식 계약/.test(i.t) ? say(join([r('파는 쪽') && r('사는 쪽') && `${iga(r('파는 쪽'))} ${r('사는 쪽')}에 ${A ? `${A}어치 ` : ''}주식을 넘기기로 함`, r('바뀐 뒤 지분율') && `새 최대주주 지분율 ${r('바뀐 뒤 지분율')}`])) : say(join([r('바뀌기 전') && r('바뀐 뒤') && `${r('바뀌기 전')}에서 ${ro(r('바뀐 뒤'))}`, !r('바뀐 뒤') && r('바뀌기 전') && `앞 최대주주 ${r('바뀌기 전')}`]) + goal(r('사유')));
     case 'pledge': return say(join([r('담보로 맡긴 주식') && `최대주주가 주식 ${eul(r('담보로 맡긴 주식'))} 담보로 맡김`, i.who && `맡은 곳 ${i.who}`, r('빌린 돈') && `빌린 돈 ${money(+r('빌린 돈').replace(/\D/g, ''))}`, r('담보를 다 잃으면 지분율') && `다 잃으면 지분율 ${r('담보를 다 잃으면 지분율')}`]));
     case 'stop': return say(/중대재해/.test(i.t) ? join([r('다치거나 숨진 사람'), cut(r('무슨 일'), 80)]) : join([A && `관련 매출 ${A}`, P]) + goal(cut(any('내용', '무슨 정지') || r('사유'), 80)));

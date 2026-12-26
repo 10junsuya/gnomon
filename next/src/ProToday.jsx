@@ -7,6 +7,7 @@ import {clean, read as readQ} from './ProSeek';
 import {won} from './ProFact';
 import {ltm} from './prowas';
 import {factOf} from './protofact';
+import {ofName} from './evline';
 import {useStored, set as store, KR} from './store';
 import './proev.css';
 
@@ -38,7 +39,7 @@ const subOf = (T, r) => (r[4] & 1 ? `자회사${T.sub?.[r[2] + r[0]] ? ` ${T.sub
 const short = s => (s || '').replace(/(\d{1,3}(?:,\d{3}){2,}) ?원/g, (m, n) => `${eok(+n.replace(/,/g, ''))} 원`);
 const What = ({r, T}) => { const e = r[6]; if (!e) { const n = T.T[r[5]], z = x => (x || '').replace(/[^가-힣]|결정|공시|발생/g, ''), same = z(n) === z(EVT[r[3]]); return r[3] === 'x' || r[3] === 'rep' ? subOf(T, r) : [subOf(T, r), same ? '' : n, r[4] & 2 ? '고친 내용은 원문에서' : ''].filter(Boolean).join(', '); } const h = change(e); return <span>{r[4] & 1 ? <><em className="sub1">{subOf(T, r)}</em> </> : ''}{h ? <><b>{r[3] === 'con' ? `바뀐 계약, ${h}` : h}</b> </> : ''}{short(e[2])}{e[3] ? `, ${e[3]}` : ''}</span>; };
 const base = r => r[6]?.[9] ?? (OWN.includes(r[3]) ? '자기자본' : '매출');
-const pct = r => (r[6]?.[1] != null ? `${base(r)}의 ${r[6][1] >= 10 ? r[6][1].toFixed(0) : r[6][1].toFixed(1)}%` : '');
+const pct = r => (r[6]?.[1] != null ? `${ofName(base(r))}의 ${r[6][1] >= 10 ? r[6][1].toFixed(0) : r[6][1].toFixed(1)}%` : '');
 function Rows({L: L0, T, X, st, put, who, one, top, n = 12}) {
   const [m, set] = useState(n), [op, setOp] = useState({}), G = useMemo(() => (top ? pack(L0, who) : null), [L0, top, who]); let was = '';
   const L = G || L0, A = G ? G.slice(0, m).flatMap(([, y, a]) => [[a[0], a.length - 1, a[0][2] + a[0][0], y], ...(op[a[0][2] + a[0][0]] ? a.slice(1).map(r => [r, 0, '', '']) : [])]) : L0.slice(0, m).map(r => [r, 0, '', '']);

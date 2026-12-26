@@ -194,12 +194,15 @@ def hide(src, fact):
     for f in sorted(os.listdir(fact)):
         s = open(f'{fact}/{f}', encoding='utf-8').read(); a, b = s.split(']=', 1); o = json.loads(b.rstrip().rstrip(';')); p = f'{src}/{f[:6]}.json.gz'
         if not o.get('make') or not os.path.exists(p): continue
-        x = json.load(gzip.open(p, 'rt', encoding='utf-8')); y = max(q for q, r in x['reports'].items() if r.get('biz')); D = Doc('\n'.join(s for t, s in x['reports'][y]['biz'].items() if t.startswith('3.')), False); keep = []
+        x = json.load(gzip.open(p, 'rt', encoding='utf-8')); y = max(q for q, r in x['reports'].items() if r.get('biz')); D = Doc('\n'.join(s for t, s in x['reports'][y]['biz'].items() if t.startswith('3.')), False); keep = []; ub = False
         for r in o['make']:
-            w = make(D, r, o['y']); n += 1; k += bool(w); why[re.sub(r' \[.*', '', w)] += bool(w)
+            w = make(D, r, o['y'])
+            if w == '단위가 표에 없음' and not make(D, {**r, 'u': ''}, o['y']): r['u'] = ''; w = ''; ub = True   # 단위만 못 맞춘 줄(풀무원 'ea, 시간, 만 병')은 단위를 비우고 남겨요
+            n += 1; k += bool(w); why[re.sub(r' \[.*', '', w)] += bool(w)
             if not w: keep.append(r)
             else: LOG.setdefault(f[:6], [x['name']]).append([r['t'], w])
-        if len(keep) < len(o['make']): o['make'] = keep; o.setdefault('part', {}).setdefault('make', [['', None]]); open(f'{fact}/{f}', 'w', encoding='utf-8').write(a + ']=' + json.dumps(o, ensure_ascii=False, separators=(',', ':')))
+        if len(keep) < len(o['make']): o['make'] = keep; o.setdefault('part', {}).setdefault('make', [['', None]]); ub = True
+        if ub: open(f'{fact}/{f}', 'w', encoding='utf-8').write(a + ']=' + json.dumps(o, ensure_ascii=False, separators=(',', ':')))
     json.dump(LOG, open(lp, 'w'), ensure_ascii=False, indent=0)
     print(f'생산 {n}줄 가운데 {k}줄을 감췄어요 ({k / max(1, n) * 100:.1f}%)', dict(why.most_common())); return k / max(1, n) * 100
 def cust(n, r, raw):

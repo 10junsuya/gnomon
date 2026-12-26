@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["013870"]={"s":[["GreenEnergy Parts",36.9],["Transmission Parts",27.4],["Engine Parts",26.8]],"q":["GreenEnergy Parts | 친환경차 부품 | 290,550,656 | 28.9%","자동차부품 | Transmission Parts | 변속기관련부품 | 215,572,614 | 21.4%","Engine Parts | 엔진부품 | 210,711,285 | 21.0%"],"t":2,"r":"20260320001109"}

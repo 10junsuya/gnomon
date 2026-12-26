@@ -400,7 +400,7 @@ def hand(e, biz, a, K):
     """사람이 원문을 보고 옮긴 줄(매입-손.json). 원문 조각이 보고서에 글자 그대로 있을 때만"""
     w = lambda v: re.sub(r'\s+', ' ', v).strip(); T = w('\n'.join(s for t, s in biz.items() if t.startswith('3.'))); R = [r for r in e['rows'] if w(r[0]) in T]
     if len(R) < len(e['rows']): return a
-    U = {'원': 1, '천원': 1e3, '백만원': 1e6, '억원': 1e8}; o = [{'n': 0, 'i': r[3], 'k': r[2], 'g': r[1], 'u': r[5], 'o': r[4], 'a': r[6], 'p': r[7], 's': r[8], 'm': 0, 'l': -1, 'h': '', 'T': None, 'ok': 1, 'lost': [], 'cuts': [], 'tb': 90000, 'ent': '', 'cy': '', 'un': r[9] if len(r) > 9 else e['un'], 'q': r[0], 'ar': ['', [], []], 'c': [K.co.get(norm(q), '') for q in r[8]], 'hd': 1} for r in R]
+    U = {'원': 1, '천원': 1e3, '백만원': 1e6, '억원': 1e8}; o = [{'n': 0, 'i': r[3], 'k': r[2], 'g': r[1], 'u': r[5], 'o': r[4], 'a': r[6], 'p': r[7], 's': r[8], 'm': r[10] if len(r) > 10 else 0, 'l': -1, 'h': '', 'T': None, 'ok': 1, 'lost': [], 'cuts': [], 'tb': 90000, 'ent': '', 'cy': '', 'un': r[9] if len(r) > 9 else e['un'], 'q': r[0], 'ar': ['', [], []], 'c': [K.co.get(norm(q), '') for q in r[8]], 'hd': 1} for r in R]
     new = {(re.sub(r'\s', '', z['i']), round(z['a'] * U[z['un']])) for z in o if z['a'] is not None}
     return o if e.get('all') else o + [z for z in a if (re.sub(r'\s', '', z['i']), round((z['a'] or 0) * U.get(z['un'], 0))) not in new]
 def main(src, deals, dst):

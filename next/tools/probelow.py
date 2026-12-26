@@ -18,21 +18,32 @@ def sign(n):
     return 1
 GRP = [('법인세', r'법인세'), ('지분법과 관계기업', r'지분법|관계기업|공동기업|종속기업'), ('중단영업', r'중단'), ('금융손익', r'금융|이자|외환|외화|파생'), ('기타손익', r'.')]
 def bridge(rows):
+    return strict(rows) or bridge1(rows, True)   # 먼저 표를 그대로 읽고, 안 맞으면 빈칸을 0 으로, 귀속 줄과 다시 적은 아래 줄을 빼고 다시 맞춘다. 믿는 조건은 같다
+def strict(rows):
     """'영업외손익' 은 줄 하나일 때도, 아래 줄들을 더한 소계일 때도 있다. 넣고 안 맞으면 빼고 다시 맞춘다"""
     z = bridge1(rows); return z or bridge1([r for r in rows if not (r and re.fullmatch(r'영업외\s*손익(\s*합계)?', name(r[0] or '')))]) if any(r and re.fullmatch(r'영업외\s*손익(\s*합계)?', name(r[0] or '')) for r in rows) else z
-def bridge1(rows):
+def bridge1(rows, loose=False):
     """[[줄 이름, 부호, [값들]]] 또는 None"""
-    a = [(name(r[0]), [num(z) for z in r[1:]]) for r in rows if r and r[0]]; a = [(n, [v for v in z if v is not None]) for n, z in a]
+    a = [(name(r[0]), [0 if loose and z == '' and len(r) == 5 and any(r[1:]) else num(z) for z in r[1:]]) for r in rows if r and r[0]]; a = [(n, [v for v in z if v is not None]) for n, z in a]
     i = next((j for j, (n, z) in enumerate(a) if re.fullmatch(r'영업이익\s*(\(손실\))?|영업손익|영업손실\s*(\(이익\))?', n) and len(z) >= 2), None)
     if i is None: return None
     w = len(a[i][1]); op = a[i][1]; L = []
     for n, z in a[i + 1:]:
         if len(z) != w: continue
         if re.fullmatch(r'(연결)?\s*(당기|분기|반기|당분기)?\s*순(이익|손익|손실)\s*(\((손실|이익)\))?', n): ni = z; break
-        if re.search(r'차감전|계속영업\s*(당기|분기)?\s*순?(이익|손익)|계속사업', n): continue
+        if re.search(r'차감전|계속영업\s*(당기|분기)?\s*순?(이익|손익)|계속사업', n) or loose and re.search(r'계속영업|귀속|비지배|지배기업', n): continue
+        if loose and not any(z): continue
         L.append((n, z))
         if len(L) > 14: return None
     else: return None
+    return solve(L, op, ni, w) or (solve(kids(L, w), op, ni, w) if loose else None)
+def kids(L, w):
+    """'금융손익' 바로 아래에 '금융수익', '금융비용' 을 다시 적은 표: 아래 한두 줄을 더하고 뺀 것이 윗줄과 모든 칸에서 같으면 아래 줄을 뺀다"""
+    out, j = [], 0
+    while j < len(L):
+        out.append(L[j]); z = L[j][1]; k = next((k for k in (3, 2, 1) if j + k < len(L) and any(z) and any(all(abs(z[c] - sum(s * L[j + 1 + i][1][c] for i, s in enumerate(S))) <= max(3, 1e-6 * abs(z[c])) for c in range(w)) for S in itertools.product((1, -1), repeat=k))), 0); j += k + 1
+    return out
+def solve(L, op, ni, w):
     m = len(L); S = [sign(n) for n, _ in L]; fit = lambda S: all(abs(op[c] + sum(s * z[c] for s, (_, z) in zip(S, L)) - ni[c]) <= max(3, 1e-6 * abs(ni[c])) for c in range(w))
     if m and fit([1] * m) and any(z[0] < 0 for n, z in L if re.search('비용|원가', n)): return [(n, 1, z) for n, z in L], op, ni   # 비용을 처음부터 마이너스로 적은 회사
     for r in range(4):

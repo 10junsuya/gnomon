@@ -20,7 +20,7 @@ const Groups = ({G, sel, setSel}) => G.map(g => <div key={g.h}><h3>{g.h}</h3><ul
 const T9 = '2026년 7월부터 나온 공시예요. 큰 것부터 네 갈래까지 적었어요.';
 /* 손으로 쓴 글이 이익이나 매출의 까닭을 말하는가 */
 const tells = c => !!c?.inv?.sec?.some(s => s.a && /이익|매출/.test(s.a) && /때문|덕분|영향|늘면서|줄면서|올라서|내려서|회사는/.test(s.a));
-const opRows = (P, t, D, J) => { const y = agoOf(D, LQ), h = J.head.op; return !h || FIN.test(P.co[t][2]) || y?.op == null || Math.abs(y.op - h[1]) > Math.max(1, Math.abs(h[1]) * .01) ? [] : opWhere(D[LQ], y, J.opw).map(x => ({id: `y:${x.id}`, s: x.s})); };
+const opRows = (P, t, D, J) => { const y = agoOf(D, LQ), h = J.head.op; return !h || FIN.test(P.co[t][2]) || y?.op == null || Math.abs(y.op - h[1]) > Math.max(1, Math.abs(h[1]) * .01) ? [] : opWhere(D[LQ], y, J.opw, P.etc?.[t]).map(x => ({id: `y:${x.id}`, s: x.s})); };
 /* 상황 장부가 있는 회사는 장부로, 없는 회사는 재무와 공시를 셈한 것으로. 어느 회사든 나온다 */
 export function JbNews({t, P, D, c, sel, setSel}) {
   const J = useJb(t), on = useEvx(t), one = useFile('one', 'PROONE', t), wait = JBED.has(t) && !J && !window.PROJB?.[t]; if (!on || !one || wait) return <section className="jb"><h2>이번 분기에 달라진 것</h2><p>불러오는 중이에요.</p></section>;
@@ -36,7 +36,7 @@ export function JbNews({t, P, D, c, sel, setSel}) {
 }
 const nt0 = (G, h, id, s) => { const g = G.find(x => x.h === h); if (g) g.a.splice(1, 0, {id, s}); };
 /* 회사 소개 한두 문장. 사람이 쓴 소개가 없는 회사에만 */
-export function One({t, P, sel, setSel}) { const on = useFile('one', 'PROONE', t), o = on && intro(P, t, window.PROONE?.[t]); return o ? <section className="one"><button type="button" aria-pressed={sel === 'j:y:one'} disabled={!o.q?.length} onClick={() => setSel('j:y:one')}>{o.s}</button></section> : null; }
+export function One({t, P, sel, setSel}) { const on = useFile('one', 'PROONE', t), fa = useFile('fact', 'PROFACT', t), o = on && fa !== 0 && intro(P, t, window.PROONE?.[t]); return o ? <section className="one"><button type="button" aria-pressed={sel === 'j:y:one'} disabled={!o.q?.length} onClick={() => setSel('j:y:one')}>{o.s}</button></section> : null; }
 /* 옆 칸: 셈한 줄의 숫자와 원문 */
 function YSide({t, P, D, id, toNum, openEv}) {
   const one = window.PROONE?.[t], X = evAll(t);

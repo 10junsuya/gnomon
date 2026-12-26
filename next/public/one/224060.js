@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["224060"]={"s":[["Coil&Transformer",48.0],["반도체",6.1],["SMPSInductor",3.5]],"q":["제품 | Coil&Transformer | 수출 | - | - | - | - | - | 6,879 | - | 9,090","제품 | 반도체 | 수 출 | - | - | - | - | - | - | - | -","제품 | SMPSInductor(3) | 수출 | - | - | - | - | - | 272 | - | 239"],"t":2,"r":""}

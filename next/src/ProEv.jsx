@@ -58,7 +58,7 @@ const NUMS = i => (con(i) ? ['rev', '매출'] : inv(i) || i.k === 'ma' ? ['capex
 /* 오른쪽 칸: 6년 기록의 그 건에, 2026년 것은 손으로 확인한 사실을 더한다 */
 export function EvSide({t, sel, goProd, goNum}) {
   const on = useEvx(t); if (sel.v === 'txt') return <TxtSide t={t} />; if (!on) return null; const h = evNow(t, sel), i = h && evItems(t).find(x => x.no === h.no), th = i?.thread?.filter(x => x[3] || !x[2]) || [];
-  return <EvhSide i={h} more={i && <>{th.length > 0 && <ul className="evn">{th.filter(x => x[3]).map(([d, a, , n]) => <li key={d + a}><b>{D(d)}, {a}</b><p>{n}</p></li>)}</ul>}{i.late && !i.thread && <p className="tno">예정일이 지났어요. 끝났다는 공시는 따로 찾지 못했어요.</p>}{i.facts?.length > 0 && <dl className="psp">{i.facts.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>}</>}
+  return <EvhSide t={t} i={h} more={i && <>{th.length > 0 && <ul className="evn">{th.filter(x => x[3]).map(([d, a, , n]) => <li key={d + a}><b>{D(d)}, {a}</b><p>{n}</p></li>)}</ul>}{i.late && !i.thread && <p className="tno">예정일이 지났어요. 끝났다는 공시는 따로 찾지 못했어요.</p>}{i.facts?.length > 0 && <dl className="psp">{i.facts.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>}</>}
     go={i && <>{i.go && t === '009150' && <p><button type="button" className="open" onClick={() => goProd(...i.go)}>이 제품 보기</button></p>}{NUMS(i) && <p><button type="button" className="open" onClick={() => goNum(NUMS(i)[0], qOf(i.d))}>{NUMS(i)[1]} 숫자와 같이 보기</button></p>}</>} />;
 }
 

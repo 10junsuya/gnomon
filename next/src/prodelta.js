@@ -28,11 +28,18 @@ export function intro(P, t, o0) {
   const z = intro0(P, t, o0), e = z && splitOf(P, t).find(e => e.d >= '20260101' && e.d <= NOWD && (away(e) || e.k === 'born' || ['in', 'buy'].includes(e.k) && e.eff && (e.rv || e.a))); if (!e) return z;
   return {...z, s: `${z.s.replace(/ 제품별 매출 비중은 사업보고서에서 확실하게 읽지 못해 적지 않았어요\./, e.k === 'born' ? '' : '$&')} ${splitSay(e)}${z.k === 's' && away(e) ? ' 이 비중은 떼어 내기 전이에요.' : ''}`, sp: e};
 }
+/* 소개 자료에는 비중이 없는데 제품 탭에는 매출 표가 있는 곳(fact 의 sold): 같은 표를 쓴다. k 는 표의 합 ÷ 회사 전체 매출. 1에 가까울 때만 비중을 말하고, 아니면 제품 탭에 있다고만 한다 */
+export function soldOf(z) {
+  if (!z?.r?.length) return null; const name = r => { const f = x => (x || '').replace(/^[\s.\-]+|\([^)]*\)/g, '').replace(/(?<=^|\s)([가-힣]) (?=[가-힣](?:\s|$))/g, '$1').replace(/\s+/g, ' ').trim(), plain = /^(?:제품|상품|용역|기타|공사|서비스|임대)?(?:매출액?|수익|등)?$/, n = f(r[1]), g = f(r[0]); return !n || plain.test(n.replace(/\s|및|,/g, '')) ? (g && !plain.test(g.replace(/\s|및|,/g, '')) ? g : n) : n; }, m = new Map();
+  z.r.forEach(r => { if (r[4] >= 0) { const n = name(r), o = m.get(n) || [0, []]; o[0] += r[4]; o[1].push(r[6]); m.set(n, o); } }); const L = [...m].sort((x, y) => y[1][0] - x[1][0]).filter(x => x[1][0] >= 1).slice(0, 3), good = L.length > 0 && L.every(([n]) => n.length > 1 && n.length <= 30 && !/^(?:제품|상품|용역|기타|종속|자회사)/.test(n));
+  if (z.k >= .9 && z.k <= 1.1 && good) return {s: `2025년 매출 비중은 ${L.map(([n, v]) => `${n.replace(/\s*,\s*/g, '·')} ${v[0].toFixed(1)}%`).join(', ')}예요.`, q: L.flatMap(x => x[1][1]).filter(Boolean).slice(0, 4), k: 's'};
+  return {s: z.k && (z.k < .9 || z.k > 1.1) ? '제품별 매출 표는 제품 탭에 있어요. 표의 합이 회사 전체 매출과 달라서 여기에는 비중을 적지 않았어요.' : '제품별 매출 표는 제품 탭에 있어요.', q: z.r.slice(0, 3).map(r => r[6]).filter(Boolean), k: ''};
+}
 function intro0(P, t, o0) {
   const ind = BIZ[t]?.x ? BIZ[t].i[0] : P.co[t]?.[2], a = ind && ind !== '기타' ? `${ind} 업종이에요.` : '', S0 = (o0?.s || []).filter(x => x[1] >= 1), land = S0.length > 0 && S0.every(x => LAND.test(x[0].trim())), o = o0 && {...o0, s: S0.length && !land && spot(S0[0][0]) ? [] : S0.filter(x => land || !spot(x[0])), n: (o0.n || []).filter(x => !spot(x)), m: (o0.m || []).filter(x => !spot(x))}, L = o?.s || [];
   if (land) return {s: `${a} 2025년 매출은 지역별로 ${L.map(x => `${x[0]} ${x[1]}%`).join(', ')}예요. 제품별 매출은 찾지 못했어요.`.trim(), q: o.q, r: o.r, k: 's'};
   if (L.length) { L.forEach((x, i) => { L[i] = [x[0].replace(/\s*,\s*/g, '·'), x[1]]; }); const top = L[0], w = L.length === 1 || top[1] >= 90 && L.reduce((s, x) => s + x[1], 0) <= 101 ? `${o.y || '2025년'} 매출의 ${top[1]}%가 ${ro(top[0]).slice(0, top[0].length)}에서 나왔어요.` : `${o.y || '2025년'} 매출 비중은 ${L.map(x => `${x[0]} ${x[1]}%`).join(', ')}예요.${L.reduce((s, x) => s + x[1], 0) > 101 ? ' 부문끼리 판 것을 빼기 전이라 더하면 100%가 넘어요.' : ''}`; return {s: `${a} ${w}${o.g ? ` ${o.g}` : ''}`.trim(), q: o.q, r: o.r, k: 's'}; }
-  if (FIN.test(ind || '')) return {s: a, q: [], k: ''}; return {s: `${a} 제품별 매출 비중은 사업보고서에서 확실하게 읽지 못해 적지 않았어요.`.trim(), q: [], r: o?.r, k: ''};
+  if (FIN.test(ind || '')) return {s: a, q: [], k: ''}; const h = soldOf(globalThis.window?.PROFACT?.[t]?.sold); if (h) return {...h, s: `${a} ${h.s}`.trim(), r: globalThis.window.PROFACT[t].r}; return {s: `${a} 제품별 매출 비중은 사업보고서에서 확실하게 읽지 못해 적지 않았어요.`.trim(), q: [], r: o?.r, k: ''};
 }
 
 /* ── 큰 공시 ── X = evx 의 줄. 이번 분기 첫날 뒤의 것. 고친 공시는 금액이 바뀐 계약만, 처음 금액과 함께 적는다 */
@@ -89,7 +96,7 @@ export function delta({P, t, D, X, one, W, N: NW}) {
   const c0 = cutNow(P, t), cut0 = c0 && c0.k !== 'born' && !again(P, t) ? c0 : null; const A = [], main = ['rev', 'op', 'ni'].filter(k => ok(r[k])), lone = main.filter(k => !ok(y?.[k]));
   for (const k of main) {
     if (!ok(y?.[k])) continue; const a = r[k], b = y[k]; let s = move(k, a, b);
-const ow = k === 'op' && !fin ? opWhere(r, y, W) : [];
+const ow = k === 'op' && !fin ? opWhere(r, y, W, P.etc?.[t]) : [];
     if (k === 'ni' && ok(r.op, y.op)) { const d = a - b, o = r.op - y.op, e = d - o; if (Math.abs(e) >= Math.max(1, Math.abs(d) * .5) && Math.abs(e) >= Math.abs(o)) s += ` 영업이익보다 영업 밖 손익과 세금이 더 크게 움직였어요(${sg(e)}).`; }
     if (k === 'rev' && cut0) s += ` ${away(cut0) ? '떼어 낸 사업의 매출이 1년 전에는 들어 있어서' : '합친 회사의 매출이 1년 전에는 없어서'} 그대로 견줄 수 없어요.`;
     A.push({id: k, k, s, big: 1}, ...(k === 'rev' && equitySay(P, t) ? [{id: 'eqr', s: equitySay(P, t)}] : []), ...ow);

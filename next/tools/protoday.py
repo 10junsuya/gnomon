@@ -59,8 +59,9 @@ for c, d, no, t in R.values():
     if n not in TI: TI[n] = len(T); T.append(n)
     q = PER.get(c, {}).get(no) or {}; r = q.get('r'); off = off or bool(q.get('off')); sub = V.issub(t); e = 0
     if r:
-        raw = {a: b for a, b in r.get('raw', [])}; det_ = [v for a, v in r.get('raw', []) if a in ('전환가액', '교환가액', '행사가액', '자금 용도', '목적', '취득 목적', '처분 목적', '투자 목적', '사유', '판결 내용', '방식', '바뀌기 전')][:1]
+        raw = {a: b for a, b in r.get('raw', [])}; det_ = [raw['법원이 한 일']] if raw.get('법원이 한 일') else [v for a, v in r.get('raw', []) if a in ('전환가액', '교환가액', '행사가액', '자금 용도', '목적', '취득 목적', '처분 목적', '투자 목적', '사유', '판결 내용', '방식', '바뀌기 전')][:1]
         e = [int(r['amt']) if r.get('amt') else None, r.get('pct') if r.get('of') else None, r['t'] + (f'. {V.tidy(det_[0], 60)}' if det_ and k not in ('con', 'end') else ''), r.get('who') or '', '', r.get('s') or '', r.get('end') or '', int(q['a']) if q.get('a') else None, q.get('e') or None, r.get('of') or '']
+        if raw.get('법원이 한 일'): e[0] = e[1] = e[7] = None   # 없어진 판결의 금액을 새로 물 돈처럼 보이지 않는다 (이오플로우 994억)
     fx = [f for f in q.get('fix') or [] if f[2]][:3]
     if fx or q.get('why'):
         if not e: e = [None, None, '', '', '', '', '', None, None, '']
@@ -72,7 +73,7 @@ for c, d, no, t in R.values():
         sc, why = S.score(ty, sub, fix, off, len(H_), yrs[c], rate.get(ty, .1), e[1] if e else None, a / a0 if a and a0 else None, 1, top, note, a)
         if '미만의청구' in b: sc = round(sc - 1, 2)
         m = [sc, why or 0, q.get('root', no) if q.get('root', no) != no else 0]
-    row = [c, d, no, k, (1 if sub else 0) | (2 if fix else 0) | (4 if off else 0) | (16 if ty == 'law' and re.search('판결.{0,4}(취소|파기)', z) else 0) | (8 if att else 0), TI[n]]
+    row = [c, d, no, k, (1 if sub else 0) | (2 if fix else 0) | (4 if off else 0) | (8 if att else 0), TI[n]]
     if m: row += [e, m]
     elif e: row.append(e)
     out.append(row)

@@ -39,9 +39,34 @@ def isf(c): return bool(FINI.search(c.ind+c.G['n']) or c.k('seg_nii'))
 class C:
     def __init__(s,G):
         s.G=G;s.E=G['E'];s.f=G['f'];s.y=G['y'];s.ind=G['ind'];s.out=[];s.rev=s.f.get('rev') or 0;s.op=s.f.get('op'); s.g=(s.rev/s.y['rev']-1) if s.rev and s.y.get('rev') else None
-        s.ry=sum((fin(G['c'],back(G['q'],i)).get('rev') or 0) for i in range(4)) or s.rev*4
+        V=[fin(G['c'],back(G['q'],i)).get('rev') for i in range(4)]; h=[v for v in V if v]; s.ry=sum(h)/len(h)*4 if h else s.rev*4   # 크기를 어림할 때만 쓴다. 글에 적는 비율은 share()
+        s.r4=year_rev(G['c'],V)
     def k(s,*a): return [e for e in s.E if e['kind'] in a]
     def add(s,id,sec,g,who,w,q,ev,cand=(),n=(),src=()): s.out.append(dict(id=id,sec=sec,g=g,who=who,w=round(w,3),q=re.sub(r'\s+',' ',q).strip(),ev=[x for x in ev if x],cand=[[a,b,[z for z in p if z],[z for z in q_ if z]] for a,b,p,q_ in cand],n=list(n),src=[e for e in src if e]))
+def year_rev(c,V):
+    """글에 적을 한 해 매출 (이름, 억 원). 네 분기가 다 있고 기준이 섞이지 않았을 때만 '최근 1년', 아니면 2025년 네 분기가 다 있을 때 '2025년 한 해', 그것도 없으면 None.
+    금융회사의 매출 칸은 보험수익처럼 일부만일 때가 있어 쓰지 않는다 (코리안리 29% → 5%)"""
+    P=PK; o=P['co'].get(c)
+    if not o or re.search('은행|증권|보험|금융|카드|투자·신탁',o[2]) or P.get('ins',{}).get(c): return None
+    r=P.get('re',{}).get(c,{}); ix=P['cols'].index('rev')
+    if (r.get('m') or {}).get('rev') is not None: return '최근 1년',r['m']['rev']
+    if any(e.get('k')!='born' and '20251001'<=e.get('d','')<='20260930' and e.get('eff') for e in P.get('spl',{}).get(c,[])): return None   # 사업을 떼거나 합친 해
+    if None not in V and not {'rev'}&set((r.get('h') or [])+(r.get('l') or [])) and sum(V)>0: return '최근 1년',sum(V)
+    y=(r.get('y') or {}).get('2025',{}).get('rev'); Y=[o[7][i][ix] if 0<=i<len(o[7]) and o[7][i] else None for q in range(1,5) for i in [P['Q'].index(f'2025Q{q}')-o[6]]]
+    y=y if y is not None else sum(Y) if None not in Y else None
+    return ('2025년 한 해',y) if y and y>0 else None
+_EV={}
+def share(c,x):
+    """이 금액이 얼마나 큰가 한 문장. 매출을 모르면 공시에 적힌 자기자본 비율, 그것도 없으면 빈 글"""
+    if c.r4:
+        z=x['v']/c.r4[1]*100
+        if z<=300: return f" {c.r4[0]} 매출의 {z:.0f}%입니다."
+        return f" {c.r4[0]} 매출의 {z/100:.1f}배입니다."
+    g=c.G['c']
+    if g not in _EV:
+        f=os.path.join(os.path.dirname(os.path.abspath(__file__)),f'../../public/evx/{g}.js'); t=open(f).read() if os.path.exists(f) else ''; _EV[g]=json.loads(t[t.index(']=')+2:].rstrip().rstrip(';'))['i'] if ']=' in t else []
+    e=next((i for i in _EV[g] if x.get('no') in (i['no'],i.get('no0')) or any(h[1]==x.get('no') for h in i.get('fix',[]))),None)
+    return f" 공시에는 자기자본의 {e['pct']:g}%라고 적혀 있습니다." if e and e.get('pct') and e.get('of')=='자기자본' else ''
 own=lambda c,w: bool(w) and re.sub(r'[^가-힣A-Za-z]','',c.G['n'])[:3].lower() in re.sub(r'[^가-힣A-Za-z]','',w).lower() or bool(re.search('자회사|종속|계열',w or ''))
 YEAR='20250930' # 이날 뒤에 바뀐 것만 '바뀌었다'고 묻는다
 def amt_move(x):
@@ -111,7 +136,7 @@ def f_end(c):
     E=[x for i,x in enumerate(E) if not any(z['v']==x['v'] and z['s'][:8]==x['s'][:8] for z in E[:i])]
     for x in E[:2]:
         part=x['p'] and x['v']<x['p']*.95; oth=sum(1 for y in c.k('d_order') if y['e']>NOW and y['who'] and x['who'] and y['who'][:4]==x['who'][:4])
-        c.add('v:end'+x['no'][-6:],'gap','계약',CEO,1.2+min(x['v']/c.ry,3),f"{ym(x['d'])}에 {wa(cap(x['who']))+' 맺은 ' if x['who'] else ''}{nm(x['s'])}{f' {won(x[chr(112)])} 가운데' if part else ''} {j(won(x['v']),'이','가')} 해지됐습니다. 최근 1년 매출의 {x['v']/c.ry*100:.0f}%입니다."+(f" 회사가 적은 까닭은 '{x['raw'][:44]}'입니다." if 4<len(x['raw'])<=44 else '')+(f" 같은 고객과 남은 계약 {oth}건은 그대로입니까?" if oth else ' 이미 들인 공사비는 돌려받고, 빌려준 돈이나 보증은 남아 있습니까?' if re.search('건설|토목',c.ind) or re.search('공사|재개발|재건축|신축|정비사업',x['s']) else ' 이 계약 때문에 들인 설비와 재료는 어떻게 하고, 돌려받는 돈이 있습니까?'),
+        c.add('v:end'+x['no'][-6:],'gap','계약',CEO,1.2+min(x['v']/c.ry,3),f"{ym(x['d'])}에 {wa(cap(x['who']))+' 맺은 ' if x['who'] else ''}{nm(x['s'])}{f' {won(x[chr(112)])} 가운데' if part else ''} {j(won(x['v']),'이','가')} 해지됐습니다.{share(c,x)}"+(f" 회사가 적은 까닭은 '{x['raw'][:44]}'입니다." if 4<len(x['raw'])<=44 else '')+(f" 같은 고객과 남은 계약 {oth}건은 그대로입니까?" if oth else ' 이미 들인 공사비는 돌려받고, 빌려준 돈이나 보증은 남아 있습니까?' if re.search('건설|토목',c.ind) or re.search('공사|재개발|재건축|신축|정비사업',x['s']) else ' 이 계약 때문에 들인 설비와 재료는 어떻게 하고, 돌려받는 돈이 있습니까?'),
           [['해지 금액',won(x['v']),''],['해지 공시',ym(x['d']),'']],[('그 고객만의 일','다른 계약은 그대로예요',[],[]),('시장 전체의 일','남은 계약도 다시 봐야 해요',[],[])],['빠진 매출은 무엇으로 채웁니까?'],[x])
 def f_inv(c):
     I=c.k('inv'); T=next((e for e in I if e['tot']),None); q=next((e for e in c.k('acq') if not e['self'] and e['date']>='202510'),None)
@@ -279,6 +304,7 @@ def f_rate(c):
     c.add('v:rate','floor','생산',BIZ,1.8+min(abs(e['v']-e['p'])/20,1),t,[[f'{s} 가동률',f"{e['v']:g}%",f"{e['p']:g}%"]]+([[f"{o['s']} 가동률",f"{o['v']:g}%",f"{o['p']:g}%"]] if o else []),[],['이번 분기만 보면 몇 %입니까?'],[e,o,iv if (up and e['v']>=85) or not up else None])
 def f_cust(c):
     if isf(c): return
+    if any(fin(c.G['c'],back(c.G['q'],i)).get('rev') is None for i in (0,1,2,4,5,6)): return   # 석 달 하나라도 비면 1~9월이 아니다
     T=sum((fin(c.G['c'],back(c.G['q'],i)).get('rev') or 0) for i in range(3)); T0=sum((fin(c.G['c'],back(c.G['q'],i+4)).get('rev') or 0) for i in range(3))
     if not T or not T0: return
     A=[e for e in c.k('cust') if not re.search('멕시코|인도|튀르키예|터키|대만|홍콩|싱가포르|태국|말레이|필리핀|인도네시아|폴란드|독일|영국|프랑스|캐나다|호주|러시아|브라질|아프리카|기타국|수출|매출|상품|제품|용역|로열티',e['s']) and e['p'] and e['v'] and abs(e['v']-e['p'])>T*.04 and (e['v']/e['p']<.75 or e['v']/e['p']>1.5) and e['v']<T]
@@ -294,7 +320,7 @@ def f_invest(c):
     x=max(I,key=lambda e:e['v']); KW=[w for w in re.split(r'[\s,()·]+',x['s']) if len(w)>=3 and not re.fullmatch('공급|생산시설|시설투자|신규시설투자|신규시설|공장신설|공장증설|제조시설|제조공장|신축|증설|신설|확장|구축|설비투자|생산설비|기계장치|부대시설|제4|제5',w)]
     od=[o for o in c.k('d_order') if o['v']>0 and o['d']>'20251001' and not o['sub'] and any(w[:4] in o['s'] for w in KW)]; so=sum(o['v'] for o in od); cash=c.f.get('cash') or 0
     aft=[(m[0],e) for e in c.k('after') for m in [re.search(r'([\d,]+)억 ?원의? ?(상환전환우선주|전환우선주|전환사채|신주인수권부사채|무보증사채|회사채|유상증자)',e['s'])] if m]
-    t=f"{nm(x['s'])}에 {ym(x['e'])}까지 {j(won(x['v']),'을','를')} 씁니다. 최근 1년 매출의 {x['v']/c.ry*100:.0f}%입니다."; F=sum(float(re.sub(r'\D','',m.split('억')[0])) for m,_ in aft)
+    t=f"{nm(x['s'])}에 {ym(x['e'])}까지 {j(won(x['v']),'을','를')} 씁니다.{share(c,x)}"; F=sum(float(re.sub(r'\D','',m.split('억')[0])) for m,_ in aft)
     if aft: t+=f" 분기가 끝난 뒤 {j(' '.join(dict.fromkeys(re.sub('^.*? ','',re.sub('원의? ?','원 ',m)) for m,_ in aft[:2])).replace(' ','와 '),'을','를')} 새로 내 {j(won(F),'을','를')} 모았습니다."
     if od: t+=f" 이 시설과 이어질 만한 올해 계약은 {len(od)}건, {won(so)}입니다. 새로 생기는 자리 가운데 이 계약들로 차는 몫은 얼마입니까?"
     elif re.search('해운|항공',c.ind) and re.search('선|기|척|VL[GC]C|Tanker',x['s']): t+=' 실어 나를 화물이나 노선이 정해져 있습니까?'

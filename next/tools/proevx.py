@@ -258,7 +258,7 @@ def from_doc(ty, title, x):
         money(['차입금액(원)', '단기차입금증가금액(원)', '차입금액'], (['자기자본(원)'], ['자기자본대비(%)']), '자기자본'); d['t'] = '단기차입금 증가'; put('차입 목적', F.any('차입목적')); put('차입 형태', F.any('차입형태')); key = d['amt']
     elif ty == 'law':
         nm = next((c for L, r in F.r if '사건의명칭' in L[0] for c in r[1:] if lab(c) != '사건의명칭'), ''); money(['청구금액(원)', '판결결정금액(원)', '부과금액(원)', '청구금액'], (['자기자본(원)'], ['자기자본대비(%)']), '자기자본')
-        d.update(t=('벌금·과징금' if '벌금' in s else '판결' if '판결' in s else '소송 제기') + (' (경영권 분쟁)' if '경영권분쟁' in s else '') + (', ' + tidy(nm, 50) if nm else ''), who=corp(F.any('원고(신청인)', '원고', '부과기관', '처벌부과기관'))); put('판결 내용', F.any('판결결정내용'), 160); put('청구 내용', F.any('청구내용'), 160); put('관할 법원', F.any('관할법원')); put('확인한 날', F.any('확인일자')); key = nm or d['amt']
+        d.update(t=('벌금·과징금' if '벌금' in s else '판결' if '판결' in s else '소송 제기') + (' (경영권 분쟁)' if '경영권분쟁' in s else '') + (', ' + tidy(nm, 50) if nm else ''), who=corp(F.any('원고(신청인)', '원고', '부과기관', '처벌부과기관'))); put('판결 내용', F.any('판결결정내용'), 160); cut_ = re.search(r'((?:손해배상|기존|원심|1심|제1심|항소심|2심)[^.|]{0,14}?판결)[을이]? ?(?:전부 ?|모두 ?)?(취소|파기)', nm + ' ' + F.any('판결결정내용')); put('법원이 한 일', f'법원이 {cut_[1]}을 {cut_[2]}' if cut_ and '판결' in s else ''); am_ = re.search(r'판결 ?결정 ?금액은 ([^.|]{8,110}?) ?(?:의 ?)?합계', re.sub(r'\([^()]*\)', '', x)); put('적힌 금액에 든 것', am_[1].strip() if am_ and '판결' in s else '', 110); put('청구 내용', F.any('청구내용'), 160); put('관할 법원', F.any('관할법원')); put('확인한 날', F.any('확인일자')); key = nm or d['amt']
     elif ty == 'stop' and '중대재해' in s: d.update(t='중대재해 발생'); put('무슨 일', F.any('재해발생내용', '중대재해개요', '재해내용', '발생재해내용', ('중대재해내용', '발생재해내용')), 140); put('다치거나 숨진 사람', ', '.join(f'{b} {v}명' for a, b in (('사망자수', '사망'), ('부상자수', '부상')) for v in [F.any(a, ('중대재해내용', a))] if num(v))); put('일어난 곳', F.any('발생장소', ('중대재해내용', '발생장소'))); put('일어난 날', F.any('재해발생일자', '중대재해발생일자', '발생일자')); key = raw
     elif ty == 'stop':
         money(['생산중단분야의매출액(원)', '영업정지금액(원)', '영업정지분야의매출액(원)', '거래중단금액(원)', '거래중단금액', '해당거래처에대한매출액(원)'], (['최근매출액(원)', '최근매출총액(원)', '최근매출총액'], ['매출액대비(%)', '매출액대비']), '최근 매출')
@@ -421,8 +421,9 @@ def gone(ty, title, why='', fx=()):
     return '철회' if re.search('철회|취소|해제(합의|$)|무산', w) or any(re.search('(취소|철회)$', q[2]) for q in fx) else ''
 
 
-# 원문과 견준 표본이 20건이 안 돼 아직 켜지 않은 종류. 원문을 읽어도 '원문 보기'로 두고, 전자공시가 칸으로 준 자료(from_det)만 쓴다. 표본 20건을 읽어 틀림이 없으면 여기서 지운다
-HOLD = ('free', 'red', 'loan', 'ceo', 'plan'); HOLDT = re.compile('주식배당결정')
+# 대표이사 16건, 주식배당 9건, 회사가 밝힌 계획 14건, 단기차입 3건은 원문과 모두 맞아 켰다 (2026-12-26). 주식배당은 비율 × 주식 수까지 원문 칸 그대로다
+# 원문과 견준 표본이 모자라 아직 켜지 않은 종류. 원문을 읽어도 '원문 보기'로 두고, 전자공시가 칸으로 준 자료(from_det)만 쓴다. 표본 20건을 읽어 틀림이 없으면 여기서 지운다
+HOLD = ('free', 'red')
 def company(L, doc, det, per=None):
     """L: 목록 줄 [종목, 날, 번호, 제목], doc: 번호 → [날, 제목, 글], det: 번호 → (주소, 칸)"""
     out, drop, st = [], 0, collections.Counter()
@@ -432,7 +433,7 @@ def company(L, doc, det, per=None):
         x = doc.get(no, ['', '', ''])[2]; r = None
         try:
             if len(x) > 100: r = from_doc(ty, title, x)
-            if r and (ty in HOLD or HOLDT.search(sq(title))): r = None; st['표본이 모자라 안 켬 ' + (ty if ty in HOLD else HOLDT.search(sq(title))[0])] += 1
+            if r and ty in HOLD: r = None; st['표본이 모자라 안 켬 ' + ty] += 1
             if not r and no in det: r = from_det(*det[no])
         except (IndexError, KeyError, TypeError, ValueError): st['깨진 자료'] += 1; r = None
         rs, _, why, first = split(x) if len(x) > 100 else ([], [], '', [])

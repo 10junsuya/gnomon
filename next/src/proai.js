@@ -106,7 +106,7 @@ export function about(x, rule) { const T = new Set((x.ev || []).map(e => ONE(e[0
 const PLUS = /^((cut|end|new|inv|debt|liqr|owe|imp|run|lossrun)$|v:(inv(?!q)|lta|cust|bank)|j:)/, num = q => new Set(q.match(/\d[\d,.]*(?=조|억|%|일)/g) || []);
 export function apart(rules, ai) {
   if (!ai.length) return rules; const A = ai.map(x => ({t: about(x), n: num(x.q + ' ' + x.ev.map(e => e.slice(1).join(' ')).join(' ')), w: new Set(names(x.q + ' ' + x.ev.map(e => e[0]).join(' ')))})), all = new Set(A.flatMap(x => [...x.t]));
-  const hit = r => { const T = [...about(r, true)], n = [...num(r.q)], w = names((r.ev || []).map(e => e[0]).join(' ')); if (T.some(k => all.has(k))) return true; return A.some(a => n.filter(z => a.n.has(z)).length >= Math.min(2, n.length || 9) || w.some(z => a.w.has(z))); };
-  const L = rules.filter(r => !hit(r)); return [...L.filter(x => x.sec !== 'gap' && PLUS.test(x.id)).slice(0, 2), ...L.filter(x => x.sec === 'gap').slice(0, 5)];
+  const hit = r => { if (r.id === 'owe') return ai.some(x => /갚|만기/.test(x.q)); const T = [...about(r, true)], n = [...num(r.q)], w = names((r.ev || []).map(e => e[0]).join(' ')); if (T.some(k => all.has(k))) return true; return A.some(a => n.filter(z => a.n.has(z)).length >= Math.min(2, n.length || 9) || w.some(z => a.w.has(z))); };
+  const L = rules.filter(r => !hit(r)); const PQ = L.filter(x => x.sec !== 'gap' && PLUS.test(x.id)), two = new Set(PQ.filter(x => x.id !== 'owe').slice(0, 2)); /* 1년 안에 갚을 빚은 개요가 경고하는 것이라 언제나 남긴다 */ return [...PQ.filter(x => x.id === 'owe' || two.has(x)), ...L.filter(x => x.sec === 'gap').slice(0, 5)];
 }
 export {whyNot, mend};

@@ -205,13 +205,14 @@ def rate(f, o, y):
     return put(v, b, n if len(A) == 1 else f'공장 줄 {len(L)}개', lo, hi)
 def facts():
     """fact 에서 가동률, 고객 비중, 계약, 투자"""
-    F = {}
+    F = {}; bc = H + '/bigcust.json'; BC = json.load(open(bc, encoding='utf-8')) if os.path.exists(bc) else {}   # 가장 큰 고객 한 곳의 몫 표: {종목코드: [매출에서 차지하는 %, 고객 이름]}. 있으면 이것을 먼저 쓴다
     for f in os.listdir(PUB + 'fact'):
         t = open(PUB + 'fact/' + f, encoding='utf-8').read(); o = json.loads(t[t.index(']=') + 2:]); x = {}; y = str(o['y'])
         w = rate(f, o, y)
         if w: x['rate'] = w
         p = [(q[1], e[0]) for e in o.get('cust') or [] for q in e[2] if q[1] is not None and 0 < q[1] <= 100 and q[3:4] == ['전체'] and not q[4]]   # 분모가 회사 전체이고 한 곳인 비중만
         if p: x['cust'] = [round(max(p)[0], 1), max(p)[1]]
+        if f[:-3] in BC: x['cust'] = [round(BC[f[:-3]][0], 1), BC[f[:-3]][1]]
         L = [d for d in o.get('deal') or [] if d['live'] and d['a']]
         for k, kk in (('con', 'ord'), ('inv', 'inv')):
             s = [d['a'] for d in L if d['k'] == k]
@@ -285,7 +286,7 @@ def dates(E):
                 if z[1] in D: z[2:] = [z[2] if len(z) > 2 else 0, None, None, D[z[1]]]; n += 1
     print('합병과 분할의 기일', n)
 
-PLANT = re.compile(r'공장|(?:생산|제조) ?(?:시설|설비|라인|동|기지|거점|센터)[^/]{0,24}(?:신설|신축|증설|증축|확장|확충|확대|건설|구축|조성)|증설|제조시설')
+PLANT = re.compile(r'공장|(?:생산|제조) ?(?:시설|설비|라인|동|기지|거점|센터)[^/]{0,24}(?:신설|신축|증설|증축|확장|확충|확대|건설|구축|조성|확보)|증설|증축|제조 ?시설|(?<![A-Za-z])Fab(?![A-Za-z])|팹 |M\d+ ?건설|생산 ?기반 ?확보|GMP ?(?:수준의 )?[^/]{0,12}시설')
 NOTP = re.compile(r'항공기|선박|(?:컨테이너|벌크|유조|운반)선|VLCC|VLGC|CBM|\d척|호텔|데이터 ?센터|물류센터')
 def parts(E):
     """시설투자와 부동산 취득 가운데 공장만(plant), 분할만(spin), 주식교환과 이전만(swap). 공시 제목과 회사가 적은 구분, 목적, 물건 이름으로 가른다.
@@ -303,6 +304,7 @@ def parts(E):
             e = I.get(z[1]); t = ' / '.join([e.get('t') or '', *[str(x[1]) for x in e.get('raw') or [] if len(x) == 2 and re.search('구분|목적|무엇|물건', str(x[0]))]]) if e else ''
             if not e or e.get('u') and not PLANT.search(t): px.setdefault(c, []).append(z[:3]); n['모름'] += 1
             elif PLANT.search(re.sub('공장 ?자동화', '', t)) and not NOTP.search(e.get('t') or ''): E[c].setdefault('plant', []).append(list(z)); n['공장'] += 1
+            elif re.search(r'생산|수요|CAPA|설비|시설 ?투자', t, re.I) and not re.search('임대|사옥|부동산|항공기|엔진|선박|건조|GPU|호텔|연구|건물|토지|데이터|장비|개발|예식장|운영|소각', t) and not NOTP.search(t): px.setdefault(c, []).append(z[:3]); n['공장인지 안 적힘'] += 1
             else: n['공장 아님'] += 1
         for z in E[c].get('split') or []:
             t = (I.get(z[1]) or {}).get('t') or ''; k = 'swap' if re.search('교환|이전', t) else 'spin' if '분할' in t else None; n[k or '못 가름'] += 1

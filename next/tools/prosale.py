@@ -326,10 +326,62 @@ def way(sec):
                 if sum('|' not in o or len(o) > 60 for o in out): break
                 return None
             q = re.sub(r'^(?:\(?[\dA-Z가-하]{1,2}[.)]\)?|[-ㆍ·•○●▶])\s*', '', q); out.append(q if len(q) <= 170 else q[:q.rfind(' ', 0, 168)] + ' …')
-            if len(out) >= 5 or sum(map(len, out)) > 450: break
+            if len(out) >= 14 or sum(map(len, out)) > 1100 or '|' not in q and sum('|' not in x for x in out) >= 5: break
         t = ' '.join(out)
-        if len(re.findall('[가-힣]', t)) >= 14 and not re.search(r'해당 ?사항 ?(?:이 ?)?없|기재할 ?사항|참고하', t[:120]): return out
+        if len(re.findall('[가-힣]', t)) >= 14 and not re.search(r'해당 ?사항 ?(?:이 ?)?없|기재할 ?사항|참고하', t[:120]): return waytidy(out)
     return None
+PATH = re.compile(r'판매 ?경로|판 매 경 로|유통 ?경로|^경로$|판매 ?방법|판매 ?방식|수익 ?구조'); AMT_ = re.compile(r'매 ?출 ?액|금 ?액|경로별|품목별 ?매출|부문별 ?매출'); SHR_ = re.compile(r'비 ?[중율]|구성비')
+def wayrows(T, unit):
+    """판매 경로 표를 '제품 장기재생플랫폼: 대리점/병원 (매출의 23%)' 같은 문장으로. 칸이 안 맞는 표는 버려요"""
+    T = [[n_(x) for x in l.split('|')] for l in T]; h = next((i for i, c in enumerate(T[:3]) if any(PATH.search(x) and len(x) < 20 for x in c)), None)
+    if h is None: return []
+    H = T[h]; pi = next(i for i, x in enumerate(H) if PATH.search(x) and len(x) < 20 and not AMT_.search(x)) if any(PATH.search(x) and len(x) < 20 and not AMT_.search(x) for x in H) else None
+    if pi is None: return []
+    two = sum(PATH.search(x) is not None and not AMT_.search(x) for x in H) > 1; W = len(H); prev = [''] * pi; out = []; bad = 0
+    if len({x for x in H if re.search(r'20\d\d|제 ?\d+ ?기', x)}) > 1: vals = False
+    else: vals = True
+    for c in T[h + 1:]:
+        if re.search(r'환율|^\(?주 ?\d*\)|^※|^\*', c[0]) or not c[0] and len(c) > 1 and re.search('환율', c[1]): break
+        if re.fullmatch(r'[\[(<]?(?:합|소|총|누)? ?계[\])>]?|총 ?합 ?계', c[0]) or any(re.fullmatch(r'(?:합|소|총) ?계|계', x) for x in c[:pi]) or re.search(r'매출 ?\(비중', c[0]): continue
+        if len(c) > W: return []
+        if len(c) < W:   # 앞 칸이 윗줄과 합쳐진 줄
+            k = W - len(c)
+            if k > pi: continue
+            if any(re.match(r'^[\d,.]+(?: ?\(|%|$)', x) and len(x) > 1 for x in c[:pi - k + 1]): continue
+            c = prev[:k] + c
+        prev = c[:pi]; path = c[pi]
+        if len(path) < 2 or not re.search(r'[가-힣A-Za-z]', path) or re.match(r'^[\d,.]+(?:%|\(|$)', path) or re.search(r'매출유형|판매경로|참고|참조', path): continue
+        if re.fullmatch(r'(?:국내|해외|내수|수출|수입|국외|국 내|수 출|내 수|제품|상품)(?:[/ㆍ·,및 ]*(?:국내|해외|내수|수출|외|국외))?', path): bad += 1; continue
+        lab = [x for x in dict.fromkeys(c[:pi]) if x and x not in ('-', '"', '〃', '″') and len(x) <= 46 and x != path]; sh = ''
+        if vals:
+            i = next((i for i in range(pi + 1, W) if SHR_.search(H[i]) and not AMT_.search(H[i])), None); m = i is not None and re.fullmatch(r'\(?(\d{1,3}(?:\.\d+)?) ?%?\)?', c[i])
+            a = next((i for i in range(pi + 1, W) if AMT_.search(H[i])), None)
+            if not m and a is not None: m = re.search(r'\((\d{1,3}(?:\.\d+)?) ?%\)', c[a])
+            if m and 0 < float(m[1]) <= 100: sh = f' (매출의 {m[1]}%)'
+            elif a is not None and unit and re.fullmatch(r'\d{1,3}(?:,\d{3})+', c[a]): v = float(c[a].replace(',', '')) * unit; sh = f' (매출 {v:,.0f}억 원)' if v >= 10 else f' (매출 {v:.1f}억 원)' if v >= .1 else ''
+        path = re.sub(r'\s*(?:→|▷|▶|⇒|->|=>|➔|➡)\s*', ' → ', path); path = path.strip(' →'); path = re.sub(r'(?<=[가-힣)])(?=(?:당사|본사) → )', ' / ', path); out.append((', '.join(lab), path[:110] + ('…' if len(path) > 110 else ''), sh))
+    if bad * 3 > len(out) + bad: return []
+    if sum(float(m[1]) for *_, x in out for m in [re.search(r'매출의 ([\d.]+)%', x)] if m) > 102: out = [(l, w, x.replace('매출의', '그 묶음 안에서')) for l, w, x in out]   # 수출 안에서, 내수 안에서 따로 100%인 표
+    J = collections.OrderedDict()
+    for l, w, sh in out: J.setdefault(w if not sh else (l, w), []).append((l, w, sh))
+    R = []
+    for g in J.values():   # 경로가 같은 줄은 묶어요
+        ls = [x[0] for x in g if x[0]]; R.append((' / '.join(dict.fromkeys(ls)) if len(ls) < 4 else ' / '.join(list(dict.fromkeys(ls))[:3]) + ' 등') + (': ' if ls else '') + g[0][1] + g[0][2])
+    return R
+def waytidy(out):
+    """표는 문장으로 바꾸고 단위 줄은 빼요. 남는 것이 없으면 None"""
+    if not out: return None
+    R = []; T = []; u = None
+    for q in [*out, '']:
+        if q and re.search(r'단 ?위|기준일', q) and len(q) < 60 and not PATH.search(q): m = re.search(r'(백만 ?원|천 ?원|억 ?원|원)', q); u = {'백만원': 1e-2, '천원': 1e-5, '억원': 1, '원': 1e-8}[m[1].replace(' ', '')] if m else u; continue
+        if '|' in q: T.append(q); continue
+        if T: R += wayrows(T, u); T = []
+        if q and not re.match(r'^(?:판매 ?(?:전략|방법|조건|조직)|첫째|둘째|셋째|넷째|다섯째|※|\(?주 ?\d*\)|\*)', q): R.append(q)
+    R = [x for x in dict.fromkeys(R) if len(x) > 5 and not re.fullmatch(r'\[.*\].{0,24}', x)]; n = 0; Z = []
+    for x in R[:8]:
+        if n + len(x) > 620 and Z: break
+        Z.append(x); n += len(x)
+    return Z if len(re.findall('[가-힣A-Za-z]', ' '.join(Z))) >= 14 else None
 def proof(o):
     """읽은 것과 따로 한 번 더: 줄마다 금액이 그 원문 줄(내수와 수출로 나뉘었으면 같은 칸끼리의 합)에 있나, 모두 더하면 합계인가"""
     if abs(sum(r[3] for r in o['r']) - o['t']) > max(.02 * len(o['r']), o['t'] * 1.5e-3): return False
@@ -359,8 +411,34 @@ def hand(e, biz, y, R0):
     if not all(w(r[0]) in T for r in e['rows']) or abs(sum(r[4] for r in e['rows']) - e['t']) > 1e-4 * abs(e['t']): return None
     m = lambda v: None if v is None else round(v * u, 2)
     return {'y': int(y), 'k': round(m(e['t']) / R0, 4) if R0 else None, 't': m(e['t']), 't1': m(e['t1']), 'r': [[r[1], r[2], r[3], m(r[4]), round(r[4] / e['t'] * 100, 2), m(r[5]), r[0]] for r in e['rows']]}
+FN = re.compile(r'\s*\((?:주|\*)(?: ?\d|,)*\)(?=$|,)')
+MON = {'원': 1e-8, '천원': 1e-5, '만원': 1e-4, '백만원': 1e-2, '억원': 1}
+def third(biz, y, R0, V, k0):
+    """앞의 둘이 못 읽은 표를 prosum 으로. 회사 매출과 맞는 것을 먼저, 없으면 절반 넘게 담은 것 (별도 기준인 표)"""
+    if not R0: return None
+    C = []
+    for t, s in biz.items():
+        if t[:2] not in ('2.', '4.'): continue
+        for r in prosum.sales(s, protidy.words(V, s)):
+            if any(re.search(r'자본금|예수금|차입금|이익잉여금|현금 ?및|유가증권|대출채권', z['q']) for z in r): continue
+            J = collections.OrderedDict()
+            for z in r:   # 수출과 내수로 나눈 줄은 한 줄로
+                y_ = J.setdefault((z['g'], z['i'], z['k'], z['u']), {**z, 'a': 0, 'a1': None, 'q': '', 'os': []}); y_['a'] += z['a']; y_['q'] += ' // ' * bool(y_['q']) + z['q']; y_['os'].append(z['o'])
+                if z['a1'] is not None: y_['a1'] = (y_['a1'] or 0) + z['a1']
+            if len(r) > 1 and all(z['i'] in ('매출', '제품', '상품') and not z['g'] and not z['o'] for z in r) or any(re.match(r'^\((?!주\)|유\)|재\))|^(?:현지)?내수', z['i']) or re.search(r'[을를] (?:조정|사용|공급)하', z['i']) for z in r): continue
+            q_ = list(J.values()); alone = len({(z['g'], z['i'], z['k']) for z in q_}) == 1
+            if alone and q_[0]['i'] in ('매출', '상품', '제품'): r = [{**z, 'i': {'내수': '국내 매출', '국내': '국내 매출', '수출': '수출', '해외': '해외 매출', '국외': '해외 매출'}.get(z['o'], z['i']), 'o': ''} for z in r]
+            else: r = [{**z, 'o': z['os'][0] if len(z['os']) == 1 and z['i'] == '매출' else ''} for z in q_]
+            if len(r) < 2 and r[0]['i'] in ('매출', '상품', '제품'): continue
+            u = MON[r[0]['un']]; S = sum(z['a'] for z in r); k = S * u / R0
+            if S <= 0 or len(r) < 2 and k < .97 or not (.5 <= k <= 1.35) or k <= k0 + .1 or sum(z['i'].endswith(' 매출') for z in r) * 2 > len(r) and k < .97: continue
+            P1 = [z['a1'] for z in r if z['a1'] is not None]; m = lambda v: None if v is None else round(v * u, 2)
+            if r[0]['ent'] and abs(k - 1) > .05: continue   # '[자회사㈜]' 아래의 표: 그 회사만의 매출
+            C.append((abs(k - 1) < .012, not r[0]['dup'] and not any(re.match(r'^매출', z['i']) for z in r), sum(not z['i'].endswith(' 매출') for z in r) > 0, -abs(k - 1), min(len(r), 14), {'y': int(y), 'k': round(k, 4), 't': m(S), 't1': m(sum(P1)) if len(P1) >= .7 * len(r) else None, 'r': [[FN.sub('', z['g']), FN.sub('', z['i']) + (f" ({z['o']})" if z['o'] else ''), z['k'], m(z['a']), round(z['a'] / S * 100, 2), m(z['a1']), z['q'][:300]] for z in r]}))
+    return max(C, key=lambda c: c[:5])[5] if C else None
 def main(src, dst):
-    import prosale2
+    import prosale2; global prosum, protidy
+    import prosum, protidy; V = protidy.vocab([s for f in sorted(os.listdir(src))[::4] for x in [json.load(gzip.open(os.path.join(src, f), 'rt', encoding='utf-8'))] for y in [max([k for k, r in x['reports'].items() if r.get('biz')] or [''])] if y for t, s in x['reports'][y]['biz'].items() if t[:2] in ('2.', '4.')])
     H = os.path.dirname(os.path.abspath(__file__)); REV = prochk.revenue(os.path.join(H, os.environ.get('PROKR', '../public/prokr.js'))); O = {}; n = collections.Counter()
     for f in sorted(os.listdir(src)):
         x = json.load(gzip.open(os.path.join(src, f), 'rt', encoding='utf-8')); ys = [k for k, r in x['reports'].items() if r.get('biz')]
@@ -371,6 +449,9 @@ def main(src, dst):
         if not r or (r['k'] or 1) < .5:   # 못 읽었거나 회사 매출의 절반이 안 되는 표뿐이면, 회사 매출과 꼭 맞는 칸을 한 번 더 찾아요
             r2 = prosale2.read(b, y[:4], R0) or (not r and prosale2.broker(b, y[:4]) or None); n['두 번째 읽는 법'] += bool(r2); r = r2 or r
         if r: o['sold'] = {k: r[k] for k in ('y', 'k', 't', 't1', 'r')}; n['표'] += 1; n['회사 매출과 같은 표'] += bool(r['k'] and abs(r['k'] - 1) < .012); n['앞 해도'] += bool(r['t1'])
+        if not r or (r['k'] or 1) < .5:
+            r3 = third(b, y[:4], R0, V, (r or {}).get('k') or 0)
+            if r3: o['sold'] = r3; n['셋째 읽는 법'] += 1
         h = hand(HAND.get(f[:6]), b, y[:4], R0)
         if h: o['sold'] = h; n['손으로 옮긴 표'] += 1
         w = next((w for t, s in b.items() if t[:2] == '4.' for w in [way(s)] if w), None)

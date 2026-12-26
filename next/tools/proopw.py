@@ -96,12 +96,16 @@ def nib(t, con, B):
             seen[0] += 1
             if T_ is None: T_ = [(q, [r for r in r_ if len(r[2]) == collections.Counter(len(x[2]) for x in r_).most_common(1)[0][0]]) for q, r_ in ((q, rows(z)) for q, z in blocks(L) if len(z) < 90 and re.search('기타|영업외|금융|재무|외환|이자', ' '.join(L[max(0, q - 4):q]) + ' '.join(c[0] + (c[1] if len(c) > 1 else '') for _, c in z))) if 1 < len(r_) < 60 and any(ITEM.search(r[1]) for r in r_)]
             hit = deep(T_, a, b, L)
-            if not hit: continue
+            if not hit or wrong(hit, s_): continue
             seen[1] += 1; own += [[q[0], round(s_ * q[1], 2), round(s_ * q[2], 2), q[3], *q[4:]] for q in hit]
         fx = [x for x in own if FX.search(x[0]) and not re.search('파생|사채|차입', x[0])]   # 이 묶음의 줄을 모두 읽었을 때만 환율의 이익과 손실을 서로 뺀다
         if len(fx) > 1 and seen[1] - s0[1] == seen[0] - s0[0]: own = [x for x in own if x not in fx] + [[f'{nm} 안의 환율 이익과 손실', round(sum(x[1] for x in fx), 2), round(sum(x[2] for x in fx), 2), *sorted(fx, key=lambda x: -abs(x[1] - x[2]))[0][3:]]]
         items += own
     return {'g': G, 'i': items, 'all': int(seen[0] == seen[1] and seen[0] > 0)}
+SGN = re.compile(r'(?:지급 ?수수료|(?<!수입)(?<!수입 )수수료|보험료|개발비|급여|상각비|임차료|세금과 ?공과금?|여비 ?교통비|접대비|복리 ?후생비|선전비|소모품비|운반비|전력비|통신비|수선비|교육 ?훈련비)$')
+def wrong(hit, s_):
+    """판관비 표의 이어진 몇 줄이 우연히 기타수익과 같은 금액일 때(한신공영 수수료 '181억 원 이익'), 석 달과 누적 칸을 이번과 1년 전으로 읽었을 때: 통째로 버린다. 수익 쪽 줄에 판관비 이름이 나오면 그렇다. 비용 쪽의 '대손상각비'가 +인 것은 되돌린 것이라 괜찮다"""
+    return s_ > 0 and any(SGN.search(n) and '대손' not in n and max(q[1], q[2]) > .5 for q in hit for n in [re.sub(r'\([^)]*\)', '', q[0]).strip()])
 def deep(T_, a, b, L):
     """손익계산서 한 줄(이번 a, 1년 전 b)의 속을 나눈 주석 표. 부호가 뒤집힌 표(비용을 +로 적음)도 두 때가 같이 뒤집혔을 때만"""
     def pk(R, j, T, sig):
@@ -124,7 +128,7 @@ def deep(T_, a, b, L):
             for j in range(min(w, 5)):
                 x = pk(R, j, a, sig)
                 if not x: continue
-                y = next((z for j2 in range(min(w, 5)) if j2 != j for z in [pk(R, j2, b, sig)] if z), None) if w > 1 else None
+                y = next((z for j2 in range(min(w, 5)) if j2 != j for z in [pk(R, j2, b, sig)] if z), None) if w > 1 and not (w == 2 and re.search('누 ?적', ' '.join(L[max(0, q - 3):q + 5]))) else None
                 if not y:
                     for q2, R2 in T_[n + 1:n + 4]:
                         y = next((z for j2 in range(min(len(R2[0][2]) if R2 else 0, 5)) for z in [pk(R2, j2, b, sig)] if z), None)

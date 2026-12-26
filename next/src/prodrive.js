@@ -27,7 +27,7 @@ export function drive(k, a, b, x = {}) {
   if (x.seg?.length && !x.u) { const s = x.seg.map(([n, w]) => [w, a[n] == null && b[n] == null ? 0 : d(n), n]); put('사업으로 나누면', s, {rest: '그 밖과 서로 뺀 금액'}); }
   const oth = r => (ok(r.rev, r.cogs, r.sga, r.op) ? (r.rev - r.cogs - r.sga - r.op) / r.rev : null), other = ok(oth(a), oth(b)) && Math.max(Math.abs(oth(a) * a.rev), Math.abs(oth(b) * b.rev)) > 1.5;
   if (k === 'op') {
-    if (ok(d('cogs'), d('sga'), d('rev'))) { put(G.cost, [['매출', d('rev'), 'rev'], ['매출원가', neg('cogs'), 'cogs'], ['판매비와관리비', neg('sga'), 'sga']], {rest: '따로 적은 비용(연구개발비 등)', note: SG});
+    if (ok(d('cogs'), d('sga'), d('rev'))) { put(G.cost, [['매출', d('rev'), 'rev'], ['매출원가', neg('cogs'), 'cogs'], ['판매비와관리비', neg('sga'), 'sga']], {rest: x.etc?.length ? `따로 적은 줄: ${x.etc.slice(0, 3).join(', ')}${x.etc.length > 3 ? ' 등' : ''}` : '그 밖의 영업비용', note: SG});
       if (a.rev > 0 && b.rev > 0 && a.op > 0 && b.op > 0) sh(G.rate, ([r, c, s, o]) => r * (1 - c - s - o), [['매출 규모', 'rev', r => r.rev], ['원가율', 'gpm', dv('cogs', 'rev')], ['판관비율', 'sgam', dv('sga', 'rev')], ['그 밖의 비용률', null, oth]], {note: '매출 규모는 이익률이 그대로였다면 매출만으로 바뀌었을 금액이에요.'}); upside(); }
     else put(G.cost, [['매출', d('rev'), 'rev'], ['모든 영업비용', ok(d('rev')) ? T - d('rev') : null]], {note: SG});
   }

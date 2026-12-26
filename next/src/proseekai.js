@@ -5,12 +5,13 @@ const F = new Set(['rate', 'cust', 'ord']), S = s => String(s || '').replace(/\s
 /* 업종 묶음 말. AI 가 업종 이름 대신 이 말을 써도 알아듣는다. 화면 규칙(proseek.js 의 NICK)과 같은 묶음이다 */
 const KIN = {건설사: ['건설', '전문 건설'], 조선사: ['조선'], 게임사: ['게임'], 금융사: ['은행', '보험', '증권', '금융 서비스', '투자·신탁'], 바이오: ['연구개발(바이오 등)', '제약 원료·바이오'], 제약사: ['의약품', '제약 원료·바이오'], 제약: ['의약품', '제약 원료·바이오'], 증권사: ['증권'], 보험사: ['보험'], 항공사: ['항공 운송'], 항공: ['항공 운송'], 통신사: ['통신'], 해운사: ['해운'], 철강사: ['철강'], 지주사: ['지주·투자'], 지주회사: ['지주·투자'], 화학: ['기초 화학', '기타 화학', '합성수지·고무'], 유통: ['종합 소매', '소매', '온라인 쇼핑', '도매·상사'], '자동차 부품사': ['자동차 부품'], 식품사: ['식품']};
 /* 고침 6~8에서 생긴 꼴. 글자는 시험(tools/seek_test.mjs 의 dsl)과 같다. undefined 면 여기 것이 아니고, null 이면 꼴이 틀린 것
-   not(조건&조건) 묶어 빼기, !조건 그 조건에 맞는 곳 빼기, co 와 cog 다른 회사의 값과 증가율, m:항목:ih[:g][:x배 | :v폭], vs:가>나:3y | :q, vg:가>나:x2, p 매출 품목, s 지금 상태, b 매입처, e:이름:d날수 | :up */
+   not(조건&조건) 묶어 빼기, !조건 그 조건에 맞는 곳 빼기, !cut:항목:hi:10[조건] 상위 몇 곳 빼기, co 와 cog 다른 회사의 값과 증가율, m:항목:ih[:g][:x배 | :v폭], vs:가>나:3y | :q, vg:가>나:x2, p 매출 품목, s 지금 상태, b 매입처, e:이름:d날수 | :up */
 const NOs = z => (z ? {no: 1} : {}), wide = z => { const m = /^([xv])(\d+(?:\.\d+)?)$/.exec(z || ''); return !z ? {} : m && +m[2] > 0 ? {[m[1]]: +m[2]} : null; };
 function fresh(s, X) {
   const {P, W, F: D} = X, met = k => MT[k] && !F.has(k); let m;
   if (s[0] === '!') { const z = und(s.slice(1), X); return z && !z.no && z.t !== 'top' && z.t !== 'e' ? {...z, no: 1} : null; }
   if ((m = /^not\((.+)\)$/.exec(s))) { const a = m[1].split('&').map(z => und(z, X)); return a.every(z => z && z.t !== 'top' && z.t !== 'not') ? {t: 'not', a} : null; }
+  if ((m = /^cut:(\w+)(:g)?:(hi|lo):(\d+)(?:\[(.+)\])?$/.exec(s))) { const a = m[5] ? m[5].split('&').map(z => und(z, X)) : []; return met(m[1]) && +m[4] > 0 && a.every(z => z && !['top', 'cut'].includes(z.t)) ? {t: 'cut', k: m[1], n: +m[4], d: m[3] === 'lo' ? -1 : 1, ...(m[2] ? {g: 1} : {}), ...(a.length ? {in: a} : {})} : null; }
   if ((m = /^co(g?):(\w+):(hi|lo):([^:]+)(?::([^:]+))?$/.exec(s))) { const b = P.co[m[4]] ? m[4] : Object.keys(P.co).find(z => S(P.co[z][0]) === S(m[4])), w = wide(m[5]); return b && met(m[2]) && w && !(w.v && money(m[2]) && !m[1]) && !(w.x && m[1]) ? {t: 'co', k: m[2], b, n: P.co[b][0], d: m[3] === 'lo' ? -1 : 1, ...(m[1] ? {g: 1} : {}), ...w} : null; }
   if ((m = /^m:(\w+):(ih|il)(:g)?(?::([xv].*))?$/.exec(s)) && (m[3] || m[4])) { const w = wide(m[4]); return met(m[1]) && w ? {t: 'm', k: m[1], op: m[2], v: null, ...(m[3] ? {g: 1} : {}), ...w} : null; }
   if ((m = /^m:(\w+):(hi|lo):ly$/.exec(s))) return met(m[1]) ? {t: 'm', k: m[1], op: m[2], v: null, ly: 1} : null;

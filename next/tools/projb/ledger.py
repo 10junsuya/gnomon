@@ -400,7 +400,7 @@ class B:
                     if c and abs(z.d(0) or 0) > 1: FX.setdefault(c, []).append((z.d(0), z, line, name))
         td = op.d(0) or 0; it = sorted(((sum(x[0] for x in v), n, v) for n, v in G.items()), key=lambda x: -abs(x[0])); base = max(abs(td), .05 * abs(op.v[0] or 0))
         for d, n, v in [x for x in it if abs(x[0]) >= .15 * base][:6]:
-            k = v[0][1]; sub = sorted((z for z, l in leafs(k) if z is not k), key=lambda z: -abs(z.d(0) or 0))[:2]; a, b = W(k.sign * k.v[1]), W(k.sign * k.v[0])
+            k = v[0][1]; sub = sorted((z for z, l in leafs(k) if z is not k), key=lambda z: -abs(z.d(0) or 0))[:2]; a, b = (W(k.v[1]), W(k.v[0])) if k.sign < 0 else (W(k.sign * k.v[1]), W(k.sign * k.v[0]))   # 비용은 원문에 적힌 그대로(늘면 +). 뒤집어 적으면 '비용이 −1,251억'이 된다 (코리안리)
             s.add('where', of='op', k=n, d=round(d, 1), cur=round(k.sign * k.v[0], 1), prev=round(k.sign * k.v[1], 1), per='석달', chk=['등식'], say=f"{eun(n)} {a}에서 {b}으로 바뀌어 영업이익을 {W(abs(d))} {'늘렸' if d > 0 else '줄였'}어요.", src=[s.src(k.src[1])] + [s.src(z.src[1]) for z in sub if z.src[0] == 'NT' and z.src[1]])
         if len(FX) > 1:
             tot = {c: sum(x[0] for x in v) for c, v in FX.items()}; inn = {x[3] for v in FX.values() for x in v}; gross = sum(abs(x[0]) for v in FX.values() for x in v)
