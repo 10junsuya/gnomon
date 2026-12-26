@@ -1,1 +1,1 @@
-(window.PRONEAR=window.PRONEAR||{})["222080"]=[["455180",[["p","ROLL","COATER"]],null],["137400",[],null],["137080",[],null],["469750",[],null],["413390",[["p","ROLL"]],null],["412540",[],null]];
+(window.PRONEAR=window.PRONEAR||{})["222080"]=[["455180",[["p","ROLL","COATER"]],null],["137400",[],null],["137080",[],null],["469750",[],null],["413390",[["p","ROLL"]],null],["412540",[],null]];(window.PROSEG=window.PROSEG||{})["222080"]=[["Coater",11,[["418550","",0]]]];

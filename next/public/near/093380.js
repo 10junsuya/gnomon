@@ -1,1 +1,1 @@
-(window.PRONEAR=window.PRONEAR||{})["093380"]=[["024880",[],null],["007530",[["c","기아자동차"]],null]];
+(window.PRONEAR=window.PRONEAR||{})["093380"]=[["024880",[],null],["007530",[["c","한국지엠","현대글로비스"]],null]];

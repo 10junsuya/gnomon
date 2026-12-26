@@ -1,1 +1,1 @@
-(window.PRONEAR=window.PRONEAR||{})["006400"]=[["373220",[["p","ESS"]],null]];
+(window.PRONEAR=window.PRONEAR||{})["006400"]=[["373220",[["p","배터리 셀","ESS"]],null]];

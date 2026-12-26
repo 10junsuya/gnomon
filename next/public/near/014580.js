@@ -1,1 +1,1 @@
-(window.PRONEAR=window.PRONEAR||{})["014580"]=[["171120",[["p","화장품"]],null]];(window.PROSEG=window.PROSEG||{})["014580"]=[["탄산가스",15,[["023900","산업용가스 (선도산업)",27]]]];
+(window.PRONEAR=window.PRONEAR||{})["014580"]=[["171120",[["p","화장품"],["m","MMA,LDPE외"]],null]];(window.PROSEG=window.PROSEG||{})["014580"]=[["탄산가스",15,[["023900","산업용가스 (선도산업)",27]]]];

@@ -3,7 +3,8 @@
 꼴: {d:[[문서 이름, 접수번호, 날짜]], q:[질문], e:[[종류, 이름, 지금, 앞, 단위, 기간, 문서, 줄]], r:[[이름, 새 가동률, 지난해]], s:대본에 넣을 사실, x:버린 종류}
 질문의 원문은 src:[[문서 번호, 줄, 원문]]"""
 from frames import *
-import glob
+import glob, gzip, json, os, re, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")); import linecheck as LC
 OUT=os.environ.get('ASKOUT') or H+'/../../public/ask'
 def docs(c):
     R=[]
@@ -71,6 +72,13 @@ def bad(o):
         elif re.search(r'(?<![\d,.])0(\.0)?억 원에서 0',t): w='빈 숫자'
         if w: B.append((q['id'],w))
     o['q']=[q for q in o['q'] if q['id'] not in {b[0] for b in B}]; return B
+def sure_late(c,o):
+    """'세 번 바뀌어'는 처음 공시부터 정정 공시를 원문에서 하나하나 세어 같을 때만 말한다 (linecheck.late). 아니면 횟수만 빼고 앞뒤 때는 남긴다"""
+    A=[q for q in o['q'] if q['id'].startswith('v:late') and re.search(r'끝나는 때가 \S+ 번 바뀌어 ',q['q'])]; p=os.path.join(os.environ.get('EVDOC','/tmp/ai30/t/raw/events-doc-kr'),f'{c}.json.gz')
+    if not A: return
+    X=json.load(gzip.open(p)) if os.path.exists(p) else {}
+    for q in A:
+        if LC.late(q,X,[o['d'][z[0]][1] for z in q['src']]): q['q']=re.sub(r'(끝나는 때가 )\S+ 번 바뀌어 ',r'\1',q['q'])
 LLM=json.load(open(os.environ['LLMQ'])) if os.environ.get('LLMQ') else {} # llm.py 가 거른 것. 없으면 규칙 질문만
 if __name__=='__main__':
     os.makedirs(OUT,exist_ok=True); codes=sys.argv[1:] or sorted(os.path.basename(p)[:6] for p in glob.glob(F.replace('%s','*'))); n=k=z=0; ok=[]; drop=[]
@@ -81,6 +89,7 @@ if __name__=='__main__':
         if not o['d'] or '분기' not in o['d'][0][0]: print('넘김, 분기보고서 없음',c); continue
         o['q']=LLM.get(c,[])+o['q']
         for b in bad(o): drop.append((c,)+b)
+        sure_late(c,o)
         s=f'(window.PROASK=window.PROASK||{{}})["{c}"]={json.dumps(o,ensure_ascii=False,separators=(",",":"))};'
         open(f'{OUT}/{c}.js','w',encoding='utf8').write(s); ok.append(c); n+=1; k+=len(o['q']); z+=len(s.encode())
     if not sys.argv[1:] and not os.environ.get('ASKOUT'): open(H+'/../../src/askidx.js','w').write('// tools/askev/build.py 가 만든다. 분기보고서까지 읽은 회사\nexport const ASKED = new Set((\''+' '.join(ok)+'\').split(\' \'));\n')

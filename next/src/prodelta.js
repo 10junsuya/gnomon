@@ -53,7 +53,7 @@ export function bigEv(I, {from = '20260701', sales = null} = {}) {
 const cutT = s => (s.length > 40 ? s.slice(0, 38) + '…' : s), am = v => (v < 1 ? `${Math.round(v * 1e4).toLocaleString('ko-KR')}만 원` : won(v));
 export function evSay(o) {
   if (o.fix) return `${md(o.d)}, ${o.d0 ? `${o.d0.slice(0, 4)}년 ${+o.d0.slice(4, 6)}월에 처음 낸` : '앞서 낸'} ${o.src.sub ? (o.src.sub === '자회사' ? '자회사의 ' : `자회사 ${o.src.sub}의 `) : ''}‘${cutT(o.t)}’의 금액이 ${am(o.a)}에서 ${ro(am(o.b))} 바뀌었어요. 새 ${o.ty === 'con' ? '계약' : '일'}이 아니라 고친 공시예요.`;
-  const w = WORD[o.ty], t = cutT(o.t), nm = o.src.u || !o.a || w.split(', ').some(x => o.t.replace(/\s/g, '').includes(x.replace(/\s/g, ''))) ? t : `${w} ‘${t}’`; const who = o.sub ? (o.sub === '자회사' ? '자회사의 ' : `자회사 ${o.sub}의 `) : ''; return `${md(o.d)}, ${who}${nm}${o.a ? `, ${am(o.a)}` : ''}${o.pct && o.of ? ` (${o.of}의 ${o.pct}%)` : ''}.${o.all > 1 ? ` 7월 뒤 ${who ? '자회사 ' : ''}${w} 공시가 모두 ${o.all}건이에요.` : ''}`;
+  const w = WORD[o.ty], t = cutT(o.t).replace(/\.$/, ''), nm = o.src.u || !o.a || w.split(', ').some(x => o.t.replace(/\s/g, '').includes(x.replace(/\s/g, ''))) ? t : `${w} ‘${t}’`; const who = o.sub ? (o.sub === '자회사' ? '자회사의 ' : `자회사 ${o.sub}의 `) : ''; return `${md(o.d)}, ${who}${nm}${o.a ? `, ${am(o.a)}` : ''}${o.pct && o.of ? ` (${o.of}의 ${o.pct}%)` : ''}.${o.all > 1 ? ` 7월 뒤 ${who ? '자회사 ' : ''}${w} 공시가 모두 ${o.all}건이에요.` : ''}`;
 }
 
 /* ── 업종 ── 같은 업종 12월 결산 회사의 매출 증감 */

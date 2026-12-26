@@ -26,7 +26,7 @@ def get(F, *pat, last=True):
 KIND = [('order', '단일판매.?공급계약체결'), ('cancel', '단일판매.?공급계약해지'), ('fac', '신규시설투자|유형자산취득|유형자산양수'), ('halt', '생산중단|영업정지|거래처와의거래중단'), ('acq', '타법인주식및출자증권(?:취득|양수)결정|영업양수'), ('disp', '타법인주식및출자증권(?:처분|양도)결정|영업양도|유형자산(?:처분|양도)'),
         ('note', '투자판단관련주요경영사항'), ('acc', '중대재해발생'), ('fine', '벌금등의부과|과징금'), ('merge', '회사합병결정|회사분할'), ('debt', '단기차입금증가|전환사채권발행|교환사채권발행|신주인수권부사채'), ('cap', '유상증자결정'), ('law', '소송등의')]
 def events(c, frm='20250701', to='20261231'):
-    E = git('data-events-doc-kr', f'events-doc-kr/{c}.json.gz'); out = []
+    p = os.path.join(os.environ.get('EVDOC', ''), f'{c}.json.gz'); E = (json.load(gzip.open(p)) if os.path.exists(p) else {}) if os.environ.get('EVDOC') else git('data-events-doc-kr', f'events-doc-kr/{c}.json.gz'); out = []   # EVDOC: 새로 받은 공시 원문 폴더
     for no, (d, title, body) in sorted(E.items()):
         t = re.sub(r'\s|ㆍ|·', '', title); fix = '정정' in t[:8]; k = next((k for k, p in KIND if re.search(p, t)), None)
         if not k or not frm <= d <= to: continue

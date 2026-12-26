@@ -1,1 +1,1 @@
-(window.PRONEAR=window.PRONEAR||{})["368970"]=[["003310",[["p","사료"]],null]];(window.PROSEG=window.PROSEG||{})["368970"]=[["PB제품",34,[["475460","축산물 상품 판매 (PB 포함)",71]]]];
+(window.PRONEAR=window.PRONEAR||{})["368970"]=[["003310",[["p","펫푸드","반려동물"]],null]];(window.PROSEG=window.PROSEG||{})["368970"]=[["PB제품",34,[["475460","축산물 상품 판매 (PB 포함)",71]]]];

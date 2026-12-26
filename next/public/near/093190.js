@@ -1,1 +1,1 @@
-(window.PRONEAR=window.PRONEAR||{})["093190"]=[["096690",[["p","프린터"],["m","PRESS류"]],["영업이익률",18.6,-43.2]]];(window.PROOVS=window.PROOVS||{})["093190"]=[[[["HON","하니웰"]],"20260703","그 뒤로 미국의 Honeywell, 일본의 Sato, TEC, 대만의 TSC, Argox 등이 경쟁하고 있습니다"]];
+(window.PRONEAR=window.PRONEAR||{})["093190"]=[["096690",[["p","미니프린터","SET"],["m","PRESS류"]],["영업이익률",18.6,-43.2]]];(window.PROOVS=window.PROOVS||{})["093190"]=[[[["HON","하니웰"]],"20260703","그 뒤로 미국의 Honeywell, 일본의 Sato, TEC, 대만의 TSC, Argox 등이 경쟁하고 있습니다"]];

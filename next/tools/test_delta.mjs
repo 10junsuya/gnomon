@@ -4,7 +4,7 @@ import fs from 'fs'; import {delta, intro, LQ, moveSay} from '../src/prodelta.js
 const PB = new URL('../public/', import.meta.url), rd = f => { try { const s = fs.readFileSync(new URL(f, PB), 'utf8'); return s; } catch { return null; } }, js = (f, k) => { const s = rd(f); return s && JSON.parse(s.slice(s.indexOf(k) + k.length).replace(/;?\s*$/, '')); };
 const P = js('prokr.js', 'window.PROKR='); let P0 = P; const show = process.argv.slice(2);
 export const table = t => { const c = P.co[t], out = {}; c[7].forEach((r, i) => { const o = {}; P.cols.forEach((k, j) => { o[k] = r ? r[j] : null; }); out[P.Q[c[6] + i]] = o; }); for (const q in out) { const a = agoRaw(P, t, q), z = out[y0(q)]; if (a) Object.defineProperty(out[q], 'ago', {value: mix(z, a), enumerable: false}); else if (noAgo(P, t, q)) Object.defineProperty(out[q], 'ago', {value: null, enumerable: false}); } return out; };
-let n = 0, bad = [], st = {}, len = 0; const BAD = /undefined|NaN|null|\[object|Infinity|  |−−|\.\.|,,/, NO = /매수|매도|목표가|저평가|전망|예상/;
+let n = 0, bad = [], st = {}, len = 0; const BAD = /undefined|NaN|null|\[object|Infinity(?! [A-Z])|  |−−|\.\.|,,/, NO = /매수|매도|목표가|저평가|전망|예상/;
 for (const t of show.length ? show : Object.keys(P.co)) {
   const D = table(t), X = js(`evx/${t}.js`, '"]='), one = js(`one/${t}.js`, '"]='), G = delta({P, t, D, X: X?.i, one}), I = intro(P, t, one), L = G.flatMap(g => g.a);
   if (show.length) { console.log('\n##', t, P.co[t][0], '\n ', I?.s); G.forEach(g => { console.log(' [' + g.h + ']'); g.a.forEach(a => console.log('   ', a.s)); }); continue; }

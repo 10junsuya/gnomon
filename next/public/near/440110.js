@@ -1,1 +1,1 @@
-(window.PRONEAR=window.PRONEAR||{})["440110"]=[["226590",[],["재고일수 (DIO)",202.4,61.9]]];(window.PROSEG=window.PROSEG||{})["440110"]=[["SSD 완제품",20,[["253590","반도체 후공정 테스터",90],["078350","SSD (제 조용 역기타)",32],["052900","Turnkey Box",31]]]];
+(window.PRONEAR=window.PRONEAR||{})["440110"]=[["226590",[],null]];(window.PROSEG=window.PROSEG||{})["440110"]=[["SSD 완제품",20,[["253590","반도체 후공정 테스터",90],["078350","SSD (제 조용 역기타)",32],["052900","Turnkey Box",31]]]];

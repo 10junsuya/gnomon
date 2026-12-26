@@ -1,1 +1,1 @@
-(window.PRONEAR=window.PRONEAR||{})["003780"]=[["014440",[],null],["008370",[],["유형자산 ÷ 매출",75.7,32.9]]];
+(window.PRONEAR=window.PRONEAR||{})["003780"]=[["014440",[],null],["008370",[],null]];

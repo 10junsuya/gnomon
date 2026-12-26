@@ -1,1 +1,1 @@
-(window.PRONEAR=window.PRONEAR||{})["298050"]=[["120110",[["p","아라미드","타이어"],["c","Autoliv","금호타이어"]],null],["298020",[["p","타이어"],["c","HS HYOSUNG VIETNAM CO LTD"],["r","매입처"]],null],["079980",[["p","폴리에스터","섬유"]],null]];
+(window.PRONEAR=window.PRONEAR||{})["298050"]=[["120110",[["p","아라미드","타이어"],["c","Autoliv","금호타이어"]],null],["298020",[["p","타이어"],["c","HS HYOSUNG VIETNAM CO LTD"],["m","PTMG"],["r","매입처"]],null],["079980",[["p","폴리에스터","섬유"]],null]];

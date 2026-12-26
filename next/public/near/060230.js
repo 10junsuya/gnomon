@@ -1,1 +1,0 @@
-(window.PRONEAR=window.PRONEAR||{})["060230"]=[];(window.PROSEG=window.PROSEG||{})["060230"]=[["전자소재",22,[["083470","OLED (OLED 소재 개발 및 생산)",95],["239890","OLED소재",96]]]];

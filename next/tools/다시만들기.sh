@@ -19,7 +19,7 @@ BK=$(realpath "$1"); T=$(cd "$(dirname "$0")" && pwd); N=$(dirname "$T"); PUB=$N
 W=$(mktemp -d "$PUB/.re.XXXX"); trap 'rm -rf "$W"' EXIT; mkdir "$W/in"; cd "$W/in"
 [ "$(df -Pm "$PUB" | awk 'NR==2{print $4}')" -gt 400 ] || { echo "디스크가 400MB도 안 남았어요"; exit 1; }
 IFS=: read -ra D <<< "$2"; for ((i=${#D[@]}-1; i>=0; i--)); do d=$(realpath "${D[i]}"); find "$d" -maxdepth 1 -name '*.txt.gz' -print0 | xargs -0 ln -sf -t .; done
-export FILINGS=$W/in CORPUS=$BK; cd "$N"; echo "보고서 원문 $(ls "$W/in" | wc -l)곳"
+export FILINGS=$W/in CORPUS=$BK; if [ -d "${3:-}/events-doc-kr" ]; then export EVDOC=$(realpath "$3/events-doc-kr"); fi; cd "$N"; echo "보고서 원문 $(ls "$W/in" | wc -l)곳"
 step() { [ "$FROM" -le "$1" ] && echo "── $1. $2 ($(date +%H:%M:%S))"; }
 swap() { rm -rf "$PUB/.old"; [ ! -e "$PUB/$1" ] || mv "$PUB/$1" "$PUB/.old"; mv "$W/$1" "$PUB/$1"; rm -rf "$PUB/.old"; }
 idx() { python3 - "$1" "$2" "$3" "$4" <<'P'

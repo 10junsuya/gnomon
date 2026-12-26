@@ -1,1 +1,1 @@
-(window.PRONEAR=window.PRONEAR||{})["389470"]=[["196170",[],null],["141080",[],null],["0009K0",[],null],["047920",[],["재고일수 (DIO)",44.7,202.7]]];
+(window.PRONEAR=window.PRONEAR||{})["389470"]=[["196170",[],null],["141080",[],null],["0009K0",[],null],["047920",[],null]];

@@ -1,1 +1,1 @@
-(window.PRONEAR=window.PRONEAR||{})["222420"]=[];(window.PROSEG=window.PROSEG||{})["222420"]=[["분리파우더CSS36",17,[["149950","MLCC",11],["005420","",0]]]];
+(window.PRONEAR=window.PRONEAR||{})["222420"]=[];(window.PROSEG=window.PROSEG||{})["222420"]=[["분리파우더CSS36",17,[["149950","MLCC",11],["078600","",0],["052710","",0]]]];
