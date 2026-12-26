@@ -1,6 +1,6 @@
 /* '이번 분기에 달라진 것'의 시험. 모든 회사.  node tools/test_delta.mjs [보여줄 종목코드들]
  숫자가 그 줄의 말(칸, 때, 방향)과 맞는지 재무 자료로 다시 셈하고, 공시 줄은 번호의 금액과 갈래가 맞는지, 옛 계약의 정정을 새 공시처럼 적지 않았는지 본다 */
-import fs from 'fs'; import {delta, intro, LQ, moveSay} from '../src/prodelta.js'; import {agoRaw, noAgo, mix, y0} from '../src/prowas.js';
+import fs from 'fs'; import {delta, intro, LQ, moveSay} from '../src/prodelta.js'; import NIB from '../src/nibelow.js'; import {agoRaw, noAgo, mix, y0} from '../src/prowas.js';
 const PB = new URL('../public/', import.meta.url), rd = f => { try { const s = fs.readFileSync(new URL(f, PB), 'utf8'); return s; } catch { return null; } }, js = (f, k) => { const s = rd(f); return s && JSON.parse(s.slice(s.indexOf(k) + k.length).replace(/;?\s*$/, '')); };
 const P = js('prokr.js', 'window.PROKR='); let P0 = P; const show = process.argv.slice(2);
 export const table = t => { const c = P.co[t], out = {}; c[7].forEach((r, i) => { const o = {}; P.cols.forEach((k, j) => { o[k] = r ? r[j] : null; }); out[P.Q[c[6] + i]] = o; }); for (const q in out) { const a = agoRaw(P, t, q), z = out[y0(q)]; if (a) Object.defineProperty(out[q], 'ago', {value: mix(z, a), enumerable: false}); else if (noAgo(P, t, q)) Object.defineProperty(out[q], 'ago', {value: null, enumerable: false}); } return out; };
@@ -14,7 +14,9 @@ for (const t of show.length ? show : Object.keys(P.co)) {
   if (I) T('소개 ' + I.s, !BAD.test(I.s) && I.s.length < 190);
   for (const g of G) st[g.h] = (st[g.h] || 0) + (g.a.some(a => !a.dim) ? 1 : 0);
   /* 방향: '늘었어요'면 이번이 크고, 문장의 두 금액이 그 칸의 값 */
-  for (const a of L.filter(a => a.k && !['sea'].includes(a.id))) { const w = D[LQ][a.k], b = (['inv', 'ar', 'cash', 'liab', 'capex', 'cfo'].includes(a.k) ? D[y0(LQ)] : 'ago' in D[LQ] ? D[LQ].ago : D[y0(LQ)])[a.k], s = moveSay(a.k, w, b); T(`${a.k} 말과 숫자 ${a.s}`, a.s.startsWith(s) && (!/늘었어요\.$|흑자가 됐어요\.$/.test(s) || w > b) && (!/줄었어요\.$/.test(s) || (/손실/.test(s) ? w > b : w < b))); }
+  for (const a of L.filter(a => a.k && a.id !== 'sea' && !/^ni\d/.test(a.id))) { const w = D[LQ][a.k], b = (['inv', 'ar', 'cash', 'liab', 'capex', 'cfo'].includes(a.k) ? D[y0(LQ)] : 'ago' in D[LQ] ? D[LQ].ago : D[y0(LQ)])[a.k], s = moveSay(a.k, w, b); T(`${a.k} 말과 숫자 ${a.s}`, a.s.startsWith(s) && (!/늘었어요\.$|흑자가 됐어요\.$/.test(s) || w > b) && (!/줄었어요\.$/.test(s) || (/손실/.test(s) ? w > b : w < b))); }
+  /* 영업이익과 순이익 사이의 줄: 영업이익에 모두 더하면 순이익이고, 이번 순이익이 화면과 같고, 말한 방향이 셈과 같다 */
+  const NL = L.filter(a => /^ni\d/.test(a.id)); if (NL.length) { const N = NIB[t], up = i => N.b.reduce((s, b) => s + b[i], 0); T('순이익 줄의 합', Math.abs(D[LQ].op + up(1) - D[LQ].ni) <= Math.max(2, Math.abs(D[LQ].ni) * .01) && Math.abs(N.p[0] + up(2) - N.p[1]) <= Math.max(2, Math.abs(N.p[1]) * .01)); for (const a of NL) T('순이익 줄 ' + a.s, N.b.some(b => a.s.startsWith(b[0]) && (b[1] > b[2]) === a.s.endsWith('늘렸어요.'))); st.ni줄 = (st.ni줄 || 0) + 1; }
   for (const a of L.filter(a => a.no)) { const i = X.i.find(z => z.no === a.no || z.fix?.some(f => f[1] === a.no)); T('공시 번호', !!i); T('자회사의 일을 회사 일처럼 ' + a.s, !i.sub || /자회사/.test(a.s)); if (i.d < '20260701') T('옛 공시를 새것처럼 ' + a.s, /고친 공시예요/.test(a.s)); }
 }
 if (!show.length) { console.log('시험', n, '떨어짐', bad.length, '줄', len, st); bad.slice(0, 40).forEach(b => console.log(...b)); process.exit(bad.length ? 1 : 0); }

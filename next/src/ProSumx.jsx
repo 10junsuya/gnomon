@@ -2,7 +2,7 @@
 import {vsPlace, vsYear} from './ProVs';
 import {evAfter, evFixed, won} from './ProEvh';
 import {chNews} from './ProChx';
-import {agoOf, prevOf, reOf, eqSay, fySay, noNum} from './prowas';
+import {agoOf, prevOf, reOf, eqSay, fySay, noNum, reSay, wasOf} from './prowas';
 
 const LQ = '2026Q3', QE = '20260930', U = {pct: '%', pct2: '%', day: '일', yr: '년'};
 const ROWS = {'009150': ['rev', 'op', 'opm', 'xcapm', 'xsubm', 'ni', 'fcf', 'invd', 'debt'], '042660': ['rev', 'op', 'opm', 'xbk', 'ni', 'fcf', 'invd', 'debt'], '105560': ['op', 'ni', 'xii', 'xfee', 'xnim', 'xprov', 'xnpl', 'xcet'], '196170': ['rev', 'xtech', 'op', 'opm', 'ni', 'xrd', 'cfo', 'cash'], '259960': ['rev', 'xmob', 'xpc', 'op', 'opm', 'ni', 'fcf', 'cash'], '000150': ['rev', 'op', 'xdbg', 'opm', 'ni', 'fcf', 'invd', 'debt']};
@@ -16,11 +16,13 @@ export function Spark({v, line}) {
 /* 핵심 숫자. 줄을 누르면 숫자 탭의 그 항목 */
 export function SumNums({P, t, D, Q, item, fmt, toNum}) {
   const q12 = Q.slice(-12), rows = (ROWS[t] || ['rev', 'op', 'opm', 'ni', 'fcf', 'invd', 'debt']).map(k => item(t, k)).filter(m => m && (D[LQ]?.[m.k] != null || m.k === 'debt' && eqSay(D[LQ]))), f = (m, v) => (v == null ? '–' : `${fmt(v, m.u)}${U[m.u] || ''}`);
+  const flow = k => k !== 'debt' && k[0] !== 'x' && !STOCK.includes(k), none = noNum(P, t) ? [] : rows.filter(m => D[LQ]?.[m.k] != null && flow(m.k) && vsYear(P, t, m.k) == null), parts = {opm: ['op', 'rev'], invd: ['cogs', 'rev'], fcf: ['cfo', 'capex']};
+  const whyNo = none.length > 0 && (none.flatMap(m => reSay(P, t, LQ, parts[m.k] || [m.k], '4', D)).find(x => /비웠/.test(x)) || (reOf(P, t) || wasOf(P, t) ? '회사가 지난해 숫자를 다시 적었는데 분기마다 얼마인지 알 수 없어서, 네 분기를 더하면 두 기준이 섞여요. 그래서 비웠어요.' : '네 분기 가운데 받지 못한 숫자가 있어요.'));
   if (!rows.length || noNum(P, t) && rows.every(m => D[LQ]?.[m.k] == null)) return <section className="sn"><h2>핵심 지표</h2><p className="tno">{fySay(P, t) || '받은 자료에 2026년 3분기 숫자가 없어요.'}</p></section>;
   return <section className="sn"><h2>핵심 지표 <small>억 원</small></h2><table><colgroup><col className="n0" /><col className="n1" /><col /><col /><col /><col /><col className="n5" /></colgroup><thead><tr><th scope="col">항목</th><th scope="col">{q12[0].slice(2, 4)}.{q12[0].slice(5)}Q부터 12개 분기</th><th scope="col">26.3Q</th><th scope="col">QoQ</th><th scope="col">YoY</th><th scope="col">LTM</th><th scope="col">업종 내 순서</th></tr></thead>
     <tbody>{rows.map(m => { const v = D[LQ][m.k], a = gap(m, v, prevOf(P, t, D, LQ, prev(Q, LQ, 1))?.[m.k]), b = gap(m, v, agoOf(D, LQ)?.[m.k]), last4 = Q.slice(-4).map(q => D[q]?.[m.k]), y = m.k === 'debt' ? null : m.k[0] !== 'x' && !STOCK.includes(m.k) ? vsYear(P, t, m.k) : !m.u && !STOCK.includes(m.k) && last4.every(z => z != null) ? last4.reduce((s, z) => s + z, 0) : null, r = vsPlace(P, t, m.k);
       if (v == null) return <tr key={m.k} onClick={() => toNum(m.k)}><th scope="row"><button type="button">{m.ft || m.t}</button></th><td className="sp"><Spark v={q12.map(q => D[q]?.[m.k] ?? null)} line /></td><td className="eqn" colSpan="5">{eqSay(D[LQ], 1)}</td></tr>;
-      return <tr key={m.k} onClick={() => toNum(m.k)}><th scope="row"><button type="button">{m.ft || m.t}</button></th><td className="sp"><Spark v={q12.map(q => D[q]?.[m.k] ?? null)} line={!!m.u} /></td><td className={`b${v < 0 ? ' neg' : ''}`}>{f(m, v)}</td><td>{a?.s || '–'}</td><td>{b?.s || '–'}</td><td>{y == null ? '' : f(m, y)}</td><td title={r ? `${r.g} ${r.n}곳 가운데 값이 큰 쪽에서 ${r.i}번째` : undefined}>{r && `${r.i}/${r.n}`}</td></tr>; })}</tbody></table>{rows.some(m => vsPlace(P, t, m.k)) && <p className="tno">업종 내 순서는 값이 큰 쪽이 1이에요. 3/79면 79곳 가운데 셋째로 커요.{rows.some(m => ['debt', 'invd'].includes(m.k)) && ' 부채비율과 재고일수는 1에 가까울수록 빚과 재고가 많은 쪽이에요.'}</p>}{fySay(P, t) && <p className="tno">{fySay(P, t)}</p>}</section>;
+      return <tr key={m.k} onClick={() => toNum(m.k)}><th scope="row"><button type="button">{m.ft || m.t}</button></th><td className="sp"><Spark v={q12.map(q => D[q]?.[m.k] ?? null)} line={!!m.u} /></td><td className={`b${v < 0 ? ' neg' : ''}`}>{f(m, v)}</td><td>{a?.s || '–'}</td><td>{b?.s || '–'}</td><td>{y == null ? (none.includes(m) ? '–' : '') : f(m, y)}</td><td title={r ? `${r.g} ${r.n}곳 가운데 값이 큰 쪽에서 ${r.i}번째` : undefined}>{r && `${r.i}/${r.n}`}</td></tr>; })}</tbody></table>{whyNo && <p className="tno">{none.map(m => m.ft || m.t).join(', ')}의 LTM 칸이 빈 까닭: {whyNo}</p>}{rows.some(m => vsPlace(P, t, m.k)) && <p className="tno">업종 내 순서는 값이 큰 쪽이 1이에요. 3/79면 79곳 가운데 셋째로 커요.{rows.some(m => ['debt', 'invd'].includes(m.k)) && ' 부채비율과 재고일수는 1에 가까울수록 빚과 재고가 많은 쪽이에요.'}</p>}{fySay(P, t) && <p className="tno">{fySay(P, t)}</p>}</section>;
 }
 
 /* 이번에 달라진 것 */

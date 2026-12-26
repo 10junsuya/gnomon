@@ -3,7 +3,9 @@
 문장은 화면(src/prodelta.js)이 만든다. 회사가 쓴 문장은 옮기지 않는다. 표를 믿는 조건은 introtab.py. python3 prointro.py [회사 글 폴더]"""
 import gzip, json, os, re, sys, glob, collections
 import introtab
-SAY = {'008770': {'TR': '면세점(TR)'}, '005930': {'DX': '가전과 스마트폰(DX)', 'DS': '반도체(DS)', 'SDC': '디스플레이(SDC)'}}   # 약자를 풀어 쓴 이름. 같은 보고서가 TR 을 면세로 풀어 적었다
+SAY = {'008770': {'TR': '면세점(TR)'}, '005930': {'DX': '가전과 스마트폰(DX)', 'DS': '반도체(DS)', 'SDC': '디스플레이(SDC)'}, '004430': {'Industrial Chemicals산업용 화학제품': '산업용 화학제품', 'Performance Chemicals기능성 화학제품': '기능성 화학제품'}, '278470': {'메디큐브에이프릴스킨포맨트글램디바이오': '메디큐브·에이프릴스킨 등 뷰티', '널디포토그레이': '널디·포토그레이'}, '016100': {'양면골판지이중양면골판지편면골판지': '골판지'}}   # 약자를 풀어 쓴 이름. 같은 보고서가 TR 을 면세로 풀어 적었다
+# 지난해 비중에는 있지만 올해 떼어 냈거나 그만두기로 한 사업. 분기보고서의 문장을 읽고 옮겼다 (2026-12-26). gs 는 점유율 표에 붙일 말
+GONE = {'036420': ('극장(공간)은 메가박스중앙이 2026년 6월 30일 회생절차에 들어가 연결에서 빠졌어요.', '올해 연결에서 빠진 메가박스'), '101330': ('재봉기와 자수기 사업은 올해 팔았어요.', ''), '051980': ('건축자재 사업은 2026년 12월 31일에 그만두기로 했어요.', ''), '000990': ('합금철 사업은 2026년 5월에 그만두기로 했어요.', ''), '002820': ('인테리어 자회사는 2026년 9월에 팔기로 하고 추진하고 있어요.', '')}
 H = os.path.dirname(os.path.abspath(__file__)); SRC = sys.argv[1] if len(sys.argv) > 1 else '/tmp/ai-j13/corpus/kr'; OUT = H + '/../public/one'
 P = json.loads((lambda s: s[s.index('{'):s.rindex('}') + 1])(open(H + '/../public/prokr.js').read()))['co']; NO = json.load(open(H + '/bizno.json'))
 N = lambda s: (lambda m: float(m[1].replace(',', '')) if m else None)(re.fullmatch(r'\(?\s*(\d[\d,]*(?:\.\d+)?)\s*%?\s*\)?', s.strip()))
@@ -131,6 +133,8 @@ def main():
         if not o: st['없음'] += 1; continue
         o['r'] = NO.get(c, [''])[0]; W[c] = o
     W.update({c: o for c, o in json.load(open(H + '/introhand.json')).items() if c not in W})   # 금융 회사처럼 규칙이 못 읽는 곳. 사업보고서의 표에서 손으로 옮긴 줄
+    for c, (g, gs) in GONE.items():
+        if W.get(c, {}).get('s'): W[c]['g'] = g; W[c].update({'gs': gs} if gs else {})
     for c, o in W.items(): open(f'{OUT}/{c}.js', 'w').write(f'(window.PROONE=window.PROONE||{{}})["{c}"]={json.dumps(o, ensure_ascii=False, separators=(",", ":"))}')
     json.dump(W, open('/tmp/ai30/fin/one.json', 'w'), ensure_ascii=False) if os.path.isdir('/tmp/ai30/fin') else 0; print(len(W), dict(st))
 if __name__ == '__main__': main()

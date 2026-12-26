@@ -70,10 +70,12 @@ def caption(L, i, a):
 def join(text):
     """칸 안에서 줄이 바뀌어 두 줄로 쪼개진 표 줄을 다시 이어요"""
     HD = re.compile(r'^\s*(?!\(주\))(?:[(<\[【]?(?:\d{1,2}|[가-하])[).\]]|[①-⑳■□◆◇●○▶▷※▲*\[【<(ㅇ-]|주 ?\d*\)|단 ?위|합 ?계|소 ?계|총 ?계)|단 ?위\s*[:;]|현황|내역|추이|기준')
+    def NEWROW(a, b):   # '… | 한화임팩트 삼남석유화학,' 다음이 'MEG | 원재료 | 101,234 | … | 매입처' 처럼 스스로 다 갖춘 줄
+        A, B = a.split('|'), b.split('|'); return len(B) >= 3 and len(B) >= len(A) - 1 and re.search(r'\d,\d{3}', a) and re.search(r'\d,\d{3}', b) and not re.search(r'\d,\d{3}', B[0])
     T = text.split('\n'); L = []; i = 0
     while i < len(T):
         b = T[i]; a = L[-1] if L else ''; c = T[i + 1] if i + 1 < len(T) else ''; i += 1
-        if '|' in a and b.strip() and re.search(r'[^|\s]\s*,\s*$', a) and not HD.search(b): L[-1] = a.rstrip() + ' ' + b.strip(); continue   # 쉼표로 끝난 칸은 다음 줄로 이어져요
+        if '|' in a and b.strip() and re.search(r'[^|\s]\s*,\s*$', a) and not HD.search(b) and not NEWROW(a, b): L[-1] = a.rstrip() + ' ' + b.strip(); continue   # 쉼표로 끝난 칸은 다음 줄로 이어져요
         if '|' in a and re.search(r'\| ?20\d\d ?년도?\s*$', a) and re.match(r'제 ?\d+ ?기\s*(?:\| ?20\d\d ?년|$)', b): L[-1] = a.rstrip() + ' ' + b.strip(); continue   # '2025년' 다음 줄에 '제12기 | 2024년'
         if '|' in a and '|' in c and b.strip() and '|' not in b and len(b) <= 12 and not re.search(r'\d,\d{3}|\d ?%', a) and re.search(r'\d,\d{3}|\d ?%', c) and re.search(r'20\d\d|기\b|매입|금액', a) and re.search(r'조건|비 ?고|매입 ?처|비 ?율|여부|금액|용도|관계', b) and not HD.search(b): L[-1] = a.rstrip() + ' ' + b.strip(); continue   # 머리 칸이 두 줄로 쪼개진 것
         if '|' in a and '|' in c and b.strip() and '|' not in b and len(b) <= 40 and not HD.search(b) and re.search(r'\d', c) and re.search(r'\d', a) and abs(a.count('|') - c.count('|')) <= 3:

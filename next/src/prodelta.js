@@ -2,6 +2,8 @@
 // 셈으로 나온 사실만 적고 까닭은 적지 않는다. 회사가 적은 까닭은 원문 줄이 있을 때만(지난해 사업보고서) 따로 붙인다. 시험: node tools/test_delta.mjs
 import {drive, season, among, back} from './prodrive.js';
 import {BIZ} from './prohold.js';
+import {enough} from './projb.js';
+import NIB from './nibelow.js';
 import {agoOf, agoRaw, noAgo, mix, prevOf, reOf, y0} from './prowas.js';
 
 export const LQ = '2026Q3';
@@ -19,7 +21,7 @@ export const spot = x => SPOT.test(x.trim()) || LAND.test(x.trim());
 export function intro(P, t, o0) {
   const ind = BIZ[t]?.x ? BIZ[t].i[0] : P.co[t]?.[2], a = ind && ind !== '기타' ? `${ind} 업종이에요.` : '', S0 = (o0?.s || []).filter(x => x[1] >= 1), land = S0.length > 0 && S0.every(x => LAND.test(x[0].trim())), o = o0 && {...o0, s: S0.length && !land && spot(S0[0][0]) ? [] : S0.filter(x => land || !spot(x[0])), n: (o0.n || []).filter(x => !spot(x)), m: (o0.m || []).filter(x => !spot(x))}, L = o?.s || [];
   if (land) return {s: `${a} 2025년 매출은 지역별로 ${L.map(x => `${x[0]} ${x[1]}%`).join(', ')}예요. 제품별 매출은 찾지 못했어요.`.trim(), q: o.q, r: o.r, k: 's'};
-  if (L.length) { L.forEach((x, i) => { L[i] = [x[0].replace(/\s*,\s*/g, '·'), x[1]]; }); const top = L[0], w = L.length === 1 || top[1] >= 90 ? `${o.y || '2025년'} 매출의 ${top[1]}%가 ${ro(top[0]).slice(0, top[0].length)}에서 나왔어요.` : `${o.y || '2025년'} 매출 비중은 ${L.map(x => `${x[0]} ${x[1]}%`).join(', ')}예요.${L.reduce((s, x) => s + x[1], 0) > 101 ? ' 부문끼리 판 것을 빼기 전이라 더하면 100%가 넘어요.' : ''}`; return {s: `${a} ${w}`.trim(), q: o.q, r: o.r, k: 's'}; }
+  if (L.length) { L.forEach((x, i) => { L[i] = [x[0].replace(/\s*,\s*/g, '·'), x[1]]; }); const top = L[0], w = L.length === 1 || top[1] >= 90 && L.reduce((s, x) => s + x[1], 0) <= 101 ? `${o.y || '2025년'} 매출의 ${top[1]}%가 ${ro(top[0]).slice(0, top[0].length)}에서 나왔어요.` : `${o.y || '2025년'} 매출 비중은 ${L.map(x => `${x[0]} ${x[1]}%`).join(', ')}예요.${L.reduce((s, x) => s + x[1], 0) > 101 ? ' 부문끼리 판 것을 빼기 전이라 더하면 100%가 넘어요.' : ''}`; return {s: `${a} ${w}${o.g ? ` ${o.g}` : ''}`.trim(), q: o.q, r: o.r, k: 's'}; }
   if (FIN.test(ind || '')) return {s: a, q: [], k: ''}; return {s: `${a} 제품별 매출 비중은 사업보고서에서 확실하게 읽지 못해 적지 않았어요.`.trim(), q: [], r: o?.r, k: ''};
 }
 
@@ -80,6 +82,9 @@ export function delta({P, t, D, X, one}) {
     if (k === 'op' && ok(r.rev, y.rev) && r.rev > 0 && y.rev > 0) { const g = drive('op', r, y).find(x => x.h === '매출과 이익률로 나누면'); if (g) { const z = g.r.filter(x => Math.abs(x[1]) >= Math.max(.5, Math.abs(g.T) * .1)).sort((p, q) => Math.sign(g.T) * (q[1] - p[1])), f = z.filter(x => x[1] * g.T > 0), rv = z.filter(x => x[1] * g.T < 0), W = x => { const d = x[0] === '매출 규모' ? `매출이 ${r.rev > y.rev ? '는' : '준'} 몫` : x[0] === '원가율' ? `원가율이 ${x[1] < 0 ? '오른' : '내린'} 몫` : x[0] === '판관비율' ? `판관비율이 ${x[1] < 0 ? '오른' : '내린'} 몫` : '그 밖의 비용 몫'; return `${d}이 ${sg(x[1])}`; }; if (f.length && Math.abs(g.T) >= 1) s += ` ${g.T > 0 ? '늘린' : '줄인'} 쪽은 ${f.slice(0, 2).map(W).join(', ')}이에요.${rv.length ? ` 거꾸로 ${W(rv.at(-1))}이에요.` : ''}`.replace(/원이에요/g, '원이에요'); } else s += costs(r, y, a - b); }
     if (k === 'ni' && ok(r.op, y.op)) { const d = a - b, o = r.op - y.op, e = d - o; if (Math.abs(e) >= Math.max(1, Math.abs(d) * .5) && Math.abs(e) >= Math.abs(o)) s += ` 영업이익보다 영업 밖 손익과 세금이 더 크게 움직였어요(${sg(e)}).`; }
     A.push({id: k, k, s, big: 1});
+    /* 영업이익과 순이익 사이의 줄 (tools/proni.py). 1년 전 숫자가 화면과 같을 때만, 순이익 변화가 설명될 때까지 */
+    const N = k === 'ni' && NIB[t], near = (u, v) => ok(u, v) && Math.abs(u - v) <= Math.max(1, Math.abs(v) * .005);
+    if (N && near(N.p[1], b) && near(N.p[0], y.op)) enough(N.b.map(([n, p, q]) => ({n, p, q, d: p - q})).filter(x => Math.abs(x.d) >= Math.max(1, Math.abs(a - b) * .05)).sort((p, q) => Math.abs(q.d) - Math.abs(p.d)), a - b, ok(r.op) ? r.op - y.op : 0).forEach((x, i) => { const minus = /비용|손실|원가/.test(x.n) && !/이익|수익|손익/.test(x.n), m = minus ? -1 : 1; A.push({id: `ni${i}`, k: 'ni', s: `${eun(x.n)} ${won(m * x.q)}에서 ${ro(won(m * x.p))} 바뀌어 순이익을 ${won(Math.abs(x.d))} ${x.d > 0 ? '늘렸어요' : '줄였어요'}.`}); });
   }
   if (lone.length) A.push({id: 'lone', dim: 1, s: reOf(P, t)?.b?.['2026'] || P.was?.[t] ? `회사가 지난해 숫자를 다시 적어 ${lone.map(k => NM[k]).join(', ')}은 1년 전과 견주지 않았어요.` : `1년 전 같은 분기의 ${lone.map(k => NM[k]).join(', ')} 숫자가 없어 견주지 못했어요.`});
   put('실적', A);
@@ -92,7 +97,7 @@ export function delta({P, t, D, X, one}) {
   const I = indRev(P, t); if (I) B.push({id: 'ind', s: `같은 업종(${P.co[t][2]}) ${I.n}곳 가운데 매출이 늘어난 곳은 ${I.up}곳이에요. 중앙값은 ${I.md >= 0 ? '+' : '−'}${pc(I.md)}, 이 회사는 ${I.me >= 0 ? '+' : '−'}${pc(I.me)}로 증가율이 높은 순서로 ${I.rank}번째예요.`});
   put('계절과 업종', B);
   const T = ev(P, t, D, X); if (T.length) put('큰 공시', top4(T)); else if (X) out.push({h: '큰 공시', a: [{id: 'noev', dim: 1, s: '7월 뒤에 난 큰 계약, 증자, 최대주주 변경, 거래소 조치 공시는 없어요.'}]});
-  const C = Object.entries(one?.w || {}).map(([k, s]) => ({id: 'w' + k, dim: 1, s: `지난해 ${NM[k]}을 두고 회사가 사업보고서에 적은 말: “${s}”`, q: s})); put('까닭', C.length ? [...C, {id: 'nw', dim: 1, s: '지난해 이야기예요. 이번 분기 보고서의 글은 아직 읽지 못했어요.'}] : [{id: 'nw', dim: 1, s: '이번 분기 보고서의 글을 아직 읽지 못해서 까닭은 적지 않았어요. 어디서 움직였는지까지만 셈했어요.'}]);
+  const C = Object.entries(one?.w || {}).map(([k, s]) => ({id: 'w' + k, dim: 1, s: `지난해 ${NM[k]}을 두고 회사가 사업보고서에 적은 말: “${s}”`, q: s})); put('까닭', C.length ? [...C, {id: 'nw', dim: 1, s: '지난해 이야기예요. 이번 분기의 까닭은 보고서에서 찾지 못했어요.'}] : [{id: 'nw', dim: 1, s: '회사가 이번 분기의 까닭을 적은 문장을 보고서에서 찾지 못했어요. 어디서 움직였는지까지만 셈했어요.'}]);
   return out;
 }
 /* 네 갈래까지 적고, 남은 갈래는 이름만 알려 준다 */

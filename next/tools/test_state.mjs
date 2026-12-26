@@ -1,0 +1,11 @@
+// 회사의 처지(회생, 의견거절 …) 시험.  node tools/test_state.mjs
+import fs from 'fs'; const H = new URL('.', import.meta.url).pathname, J = JSON.parse(fs.readFileSync(H + '../src/prostate.json')), src = fs.readFileSync(H + '../src/prostate.js', 'utf8').replace(/import S from '[^']+';/, `const S = ${JSON.stringify(J)};`);
+const {stateOf, grave} = await import('data:text/javascript;base64,' + Buffer.from(src).toString('base64')); let bad = 0, n = 0; const ok = (x, m) => { n++; if (!x) { bad++; console.log('떨어짐', m); } }, has = (t, k, live) => stateOf(t).some(x => x.k === k && (live == null || x.live === !!live));
+// 회생, 부도 공시가 난 16곳. 끝난 곳은 '종결'이라고 말한다
+for (const [t, live] of Object.entries({'011810': 0, '002210': 0, '001470': 0, '044180': 1, '002410': 1, '068240': 1, '000490': 1, '348370': 1, '340930': 1, '065570': 1, '263050': 1, '276040': 1, '412540': 1, '352770': 1, '036420': 1, '299030': 1})) { ok(has(t, 'reorg', live), t + ' 회생'); ok(grave(t).some(x => x.k === 'reorg' && /회생/.test(x.say) && (live || /종결/.test(x.say))), t + ' 대본 말'); }
+ok(has('036420', 'audit') && /삼일회계법인.*의견거절/.test(stateOf('036420').find(x => x.k === 'audit').s), '콘텐트리중앙 의견거절');
+// 남의 일, 해외 증권시장, 이전 상장, 가처분은 이 회사의 처지가 아니다
+for (const t of ['005930', '005380', '012630', '066970', '034230', '003000', '079940', '377300', '049630', '104480']) ok(!stateOf(t).some(x => x.live && ['reorg', 'list', 'halt', 'dish', 'broke'].includes(x.k)), t + ' 없는 일을 말함 ' + stateOf(t).map(x => x.s));
+ok(!stateOf('017040').some(x => x.k === 'reorg' && x.live), '광명전기: 거둬들인 신청'); ok(has('289010', 'halt', 1), '아이스크림에듀: 까닭 없이 이어진 정지');
+for (const t of Object.keys(J.co)) for (const x of stateOf(t)) { ok(x.no && /^\d{14}$/.test(x.no) && /^20\d{6}$/.test(x.d) && x.q, `${t} ${x.k} 원문 없음`); ok(/요[.)]?$|요\([^)]+\)\.$|요\. \([^]*\)$/.test(x.s) && !/습니다|undefined|NaN/.test(x.s) && /습니다|입니다/.test(x.say) && !/undefined|NaN/.test(x.say), `${t} ${x.k} 말투: ${x.s}`); ok(!/전망|오를|내릴|사세요|파세요/.test(x.s), t + ' 권유'); }
+ok(Object.keys(J.co).filter(t => grave(t).length).length > 100, '너무 적음'); console.log(`처지 ${Object.keys(J.co).length}곳, 시험 ${n}개, 떨어짐 ${bad}`); process.exit(bad ? 1 : 0);

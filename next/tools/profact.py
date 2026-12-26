@@ -304,6 +304,29 @@ def within(R):
                 break
     for r in R:
         if not r.get('pb'): r.pop('pb', 0)
+def apart(R):
+    """이름, 묶음, 쓰는 곳이 모두 같은데 금액이 다른 줄에 가려 주는 말(d)을 붙여요: 매입유형, 표 위의 소제목(사업부, 자회사), 윗줄 칸, 줄 끝의 말 차례. 못 가리면 몇째 줄인지"""
+    G = collections.defaultdict(list); s_ = lambda t: re.sub(r'\s', '', t or ''); Y = lambda t: (lambda m: int(m[1]) if m else 0)(re.search(r'(20\d\d) ?(?:년|연도|\()', t or '')); bad = set(); n = 0
+    for b in R:   # 품목 이름 자리에 '금액(천원)', '수입(원)'이 온 줄: 품목은 윗줄에서 이어진 칸
+        m = re.fullmatch(r'(금액|수입|국내|내수) ?\((?:천|백만)?원\)', b['i']); u = [q for q in (b.get('ar') or ['', []])[1] if not re.fullmatch(r'(?:원|부|부자|원자)?재료|상품|제품', re.sub(r'\s', '', q))]
+        if m and u: b['i'] = u[-1] + ('' if m[1] == '금액' else f' ({m[1]})')
+    for b in R: G[s_(b['i']), s_(b['g']), s_(b.get('use')).strip('-')].append(b)
+    for v in G.values():
+        if len(v) < 2 or len({(b.get('a'), b.get('a0'), b.get('p')) for b in v}) < 2: continue
+        for b in v:   # 같은 것을 비중만, 또는 외화로 한 번 더 적은 표
+            if b.get('a') is None and b.get('p') is not None and not b['s'] and any(c is not b and c.get('a') is not None and c.get('p') is not None and abs(c['p'] - b['p']) < .15 for c in v): bad.add(id(b))
+        v = [b for b in v if id(b) not in bad]; A = [b.get('ar') or ['', [], []] for b in v]; ys = [Y(' '.join(a[1] + a[2])) for a in A]
+        if all(ys) and len(set(ys)) > 1: bad.update(id(b) for b, y in zip(v, ys) if y < max(ys)); v = [b for b, y in zip(v, ys) if y == max(ys)]; A = [b['ar'] for b in v]   # 지난해 줄
+        if len(v) < 2: continue
+        C = [[b.get('k') or '' for b in v], [a[0] for a in A], *[[a[1][k] if k < len(a[1]) else '' for a in A] for k in range(3)], *[[(lambda W: W[min(k, 0)] if W else '')([q for q in a[2] if s_(q) and s_(q) not in s_(b['i'] + b['g'] + (b.get('use') or '') + (b.get('k') or '')) and not any(s_(n) in s_(q) or s_(q) in s_(n) for n, _ in b['s'])]) for a, b in zip(A, v)] for k in (1, -1)]]; C = [[re.sub(r'\s+', ' ', q).strip() for q in c] for c in C]
+        num_ = lambda c: len(set(c)); C = [c for c in C if num_(c) > 1]; best = next((c for c in C if num_(c) == len(v)), None)
+        if not best and len(C) > 1: best = next((z for z in ([', '.join(q for q in w if q) for w in zip(a, b)] for i, a in enumerate(C) for b in C[i + 1:]) if num_(z) == len(v)), None)
+        if not best: best = [f'{c + ", " if c else ""}같은 이름 {k + 1}번째' for k, c in enumerate(C[0] if C else [''] * len(v))]
+        for b, d in zip(v, best):
+            if d and s_(d) not in s_(b['i']): b['d'] = d; n += 1
+    R[:] = [b for b in R if id(b) not in bad]
+    for b in R: b.pop('ar', 0)
+    return n
 def buy(B):
     out = []; seen = set()
     for z in B:
@@ -313,7 +336,7 @@ def buy(B):
         if re.search(r'단 ?가|사용 ?량|환율|수량$|원/', z['i']) or z['i'].strip() == '등': continue
         z['i'] = re.sub(r'^제 ?\d+ ?기 ?(?:\(\d{4}년?\))?, ?(?=\S)', '', z['i']); z['g'] = re.sub(r'^\d{4}년 ?\(제? ?\d+ ?기\),? ?', '', z['g'])
         won = W1.get(z['un'].replace(' ', '')); a = z['a']
-        r = {'g': ', '.join(sp(q) for q in z['g'].split(', ')) if z['g'] != z['i'] else '', 'k': sp(z['k']) if z['k'] != z['i'] and not re.fullmatch(r'국 ?내|수 ?입|해 ?외|내 ?수|외 ?자', z['k']) else '', 'i': sp(z['i']) + (f" ({z['o']})" if z.get('o') and z['o'] not in z['i'] else ''), 'use': z['u'], 'p': z['p'], 'ok': z['ok'], 'q': z['q'], 's': [[n, c] for n, c in zip(z['s'], z['c'])], 'tb': z['tb'], **({'co': z['co']} if z.get('co') else {})}
+        r = {'g': ', '.join(sp(q) for q in z['g'].split(', ')) if z['g'] != z['i'] else '', 'k': sp(z['k']) if z['k'] != z['i'] and not re.fullmatch(r'국 ?내|수 ?입|해 ?외|내 ?수|외 ?자', z['k']) else '', 'i': sp(z['i']) + (f" ({z['o']})" if z.get('o') and z['o'] not in z['i'] else ''), 'use': z['u'], 'p': z['p'], 'ok': z['ok'], 'q': z['q'], 's': [[n, c] for n, c in zip(z['s'], z['c'])], 'tb': z['tb'], 'ar': z.get('ar'), **({'co': z['co']} if z.get('co') else {})}
         if z.get('m') and r['s']: r['m'] = 1
         if a is not None:
             if won: r['a'] = round(a * won, 4)
@@ -399,11 +422,11 @@ def main(src):
     nf = os.path.join(H, '다른회사.json'); NOTCO = {(a, b) for a, b, *_ in json.load(open(nf, encoding='utf-8'))['p']} if os.path.exists(nf) else set()   # 이름만 같은 다른 회사
     fx = os.path.join(H, '생산-고침.json'); FX = json.load(open(fx, encoding='utf-8')) if os.path.exists(fx) else {}
     LOG = {}; M, B, C, V, L = G('make'), G('buy'), (CU_ := G('cust'))['cust'], G('comp'), G('deal'); NOW = max([d['date'] for l in L.values() for d in l if d.get('date')] + [NOW]); os.makedirs(OUT, exist_ok=True); n = collections.Counter(); size = 0
-    CH, Q3 = ((G(k) if os.path.exists(os.path.join(H, k + '.json.gz')) else {}) for k in ('chsay', 'q3')); CR = CU_['raw']; SALE = prorev.load()   # 꺼 두면 빈 것
+    CH, Q3 = ((G(k) if os.path.exists(os.path.join(H, k + '.json.gz')) else {}) for k in ('chsay', 'q3')); SOLD = G('sale') if os.path.exists(os.path.join(H, 'sale.json.gz')) else {}; CR = CU_['raw']; SALE = prorev.load()   # 꺼 두면 빈 것
     for f in os.listdir(OUT): os.remove(os.path.join(OUT, f))
     for f in sorted(os.listdir(src)):
         c = f[:6]
-        if all(c not in q for q in (M, B, C, V, L, SALE, CH)): continue
+        if all(c not in q for q in (M, B, C, V, L, SALE, CH, SOLD)): continue
         x = json.load(gzip.open(os.path.join(src, f), 'rt', encoding='utf-8')); me = x['name']; SB = {d['no']: sub(d.get('sub'), me) for d in L.get(c, []) if d.get('sub')}; ys = [k for k, r in x['reports'].items() if r.get('biz')]
         if not ys: continue
         y = max(ys); r = x['reports'][y]; o = {'y': int(y[:4]), 'r': r['r'], 'd': r['d']}
@@ -423,6 +446,7 @@ def main(src):
         for k, key in (('make', 't'), ('buy', 'i')):
             for t in byhand(o.get(k) or [], [e for e in FX.get(c, []) if e['k'] == k], key):
                 if k == 'make': HID.append((t, '원문과 맞춰 보고 감춘 줄'))
+        n['이름이 겹쳐 말을 붙인 매입 줄'] += apart(o.get('buy', []))
         ch = CH.get(c, {})
         if ch.get('top'): o['top'] = ch['top']
         if ch.get('c'):   # 표로는 못 읽고 '주요 매출처' 글에서 찾은 고객
@@ -442,6 +466,9 @@ def main(src):
             pt['buy'], big = partbuy(B[c])
             if big: o['nobig'] = 1; n['가장 큰 재료를 말하지 않는 곳'] += 1
         if c in SALE and SALE[c]['y'] == o['y']: o['sale'] = SALE[c]['tab']; n['제품별 매출'] += 1
+        so = SOLD.get(c, {})   # 공장이 없는 회사: 생산 대신 무엇을 팔아 버나 (tools/prosale.py)
+        if so.get('sold') and so['sold']['y'] == o['y'] and not o.get('make'): o['sold'] = {k: v for k, v in so['sold'].items() if k != 'y'}; o['sold']['r'] = [[*r[:6], r[6][:260]] for r in o['sold']['r']]; n['매출 구성'] += 1
+        if so.get('way') and not o.get('make'): o['way'] = so['way']; n['판매 경로'] += 1
         if any(pt.values()): o['part'] = {k: v for k, v in pt.items() if v}; n['일부만 딱지'] += 1
         for k in ('make', 'buy', 'cust', 'comp', 'deal'): n[k] += bool(o.get(k))
         s = f'(window.PROFACT=window.PROFACT||{{}})["{c}"]=' + json.dumps(o, ensure_ascii=False, separators=(',', ':')); size += len(s.encode()); open(os.path.join(OUT, c + '.js'), 'w', encoding='utf-8').write(s); n['회사'] += 1

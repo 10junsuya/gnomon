@@ -7,7 +7,9 @@ const NM = {rev: '매출', op: '영업이익', ni: '순이익', inv: '재고', a
 export const jbOf = (t, LQ = '2026Q3') => { const J = globalThis.PROJB?.[t]; return J && J.q === LQ && J.head ? J : null; };
 export const lineOf = (J, id) => ['where', 'tie', 'why', 'move', 'unk'].flatMap(b => J[b]).find(x => x.id === id) || null;
 /* 원문 줄마다 문서 이름과 접수번호 */
-export const srcs = (J, x) => (x?.src || []).map(s => ({...s, t: s.doc === 'F' ? '노몬 재무 자료' : J.doc[s.doc]?.t, no: s.doc === 'F' ? null : J.doc[s.doc]?.no}));
+/* 손익계산서와 재무상태표 줄의 칸 이름. 분기보고서 2,292곳의 표 머리가 모두 이 차례다 */
+const headOf = s => { if (s.c?.some(Boolean) || s.doc !== 'R') return s.c; const n = (s.q || '').split('|').length - 1; return n === 4 && /손익계산서/.test(s.sec || '') ? ['이번 석 달', '올해 쌓인 값', '1년 전 석 달', '지난해 쌓인 값'] : n === 2 && /재무상태표/.test(s.sec || '') ? ['이번 분기 말', '지난 결산 말'] : s.c; };
+export const srcs = (J, x) => (x?.src || []).map(s => ({...s, c: headOf(s), t: s.doc === 'F' ? '노몬 재무 자료' : J.doc[s.doc]?.t, no: s.doc === 'F' ? null : J.doc[s.doc]?.no}));
 /* 확인된 까닭. 켠 종류만 있고, 회사가 한 말은 금액이 회사 숫자와 맞은 것만 있다. 없으면 null */
 const own = q => q.replace(/^(?:매출액|영업이익) ?: ?[\d,]+(?:백만|천|억)?원(?=제)/, '');
 const told = (J, x) => { const said = x.grade === '회사 말'; return {id: x.id, said, span: x.span || (said ? '이번 석 달' : ''), text: said ? own(x.src[0].q) : `${x.t}. ${x.pro.join(' ')}`, miss: x.miss, src: srcs(J, x)}; };
@@ -23,6 +25,9 @@ const turn = ([a, b]) => { const f = `1년 전 ${won(b)}에서 ${won(a)}으로`;
 const how = (k, [a, b]) => (a < 0 && b < 0 ? `${NM[k].replace('이익', '손실')}이 ${a < b ? '커진' : '줄어든'}` : `${NM[k]}이 ${a >= b ? '늘어난' : '줄어든'}`);
 /* 화면 위 표(D)와 기준이 다른가: 표는 별도, 장부는 연결인 회사가 몇 곳 있다 */
 export const apart = (J, r) => ['rev', 'op', 'ni'].some(k => J.head[k] && r?.[k] != null && Math.abs(J.head[k][0] - r[k]) > Math.max(5, Math.abs(r[k]) * .01));
+/* 순이익 항목은 둘을 먼저 말하고, 영업이익의 변화와 말한 항목을 더해도 순이익 변화와 30% 넘게 어긋나면 다음 항목까지 말한다 (여섯까지). 하나 더해서 더 멀어지는 항목도 셈에 들어간다 */
+const left = (w, T, op) => T - op - w.reduce((s, x) => s + (x.d || 0), 0);
+export const enough = (w, T, op = 0) => { let n = Math.min(2, w.length); while (n < w.length && n < 6 && Math.abs(left(w.slice(0, n), T, op)) > Math.abs(T) * .3) n++; return w.slice(0, n); };
 /* 개요의 '이번 분기에 달라진 것'. [{h: 묶음, a: [{id, s, big, dim}]}] */
 export function news(J, page) {
   const out = [], put = (h, a) => a.length && out.push({h, a}), L = x => ({id: x.id, s: x.say}), at = (b, of) => J[b].filter(x => x.of === of);
@@ -31,7 +36,7 @@ export function news(J, page) {
   for (const of of ['rev', 'op', 'ni']) {
     if (!J.head[of]) continue; const w0 = at('where', of), w = w0.filter(x => !turnAway(x)), a = [{id: `h:${of}`, s: turn(J.head[of]), big: 1}];
     a.push(...J.move.filter(m => m.k === of && m.t.startsWith('고쳐')).map(m => ({id: m.id, s: J.own ? `이번 보고서에는 자회사를 뺀 회사 숫자만 있어요. 1년 전 숫자도 그 보고서의 ${won(m.cur)}이고, 그때 연결로 낸 ${won(m.prev)}과 달라요.` : J.bas ? `1년 전 숫자는 이번 보고서에 적힌 연결 숫자 ${won(m.cur)}이에요. 그때 자회사를 빼고 낸 숫자는 ${won(m.prev)}이었어요.` : `1년 전 숫자는 회사가 이번 보고서에서 ${won(m.prev)}을 ${won(m.cur)}으로 고쳐 적은 값이에요.`})));
-    if (of === 'ni') a.push(...w.filter(x => x.k !== '영업이익').slice(0, 2).map(L), ...(w.length < 3 ? J.unk.filter(x => x.of === 'ni' && x.t === 'half').slice(0, 1).map(x => ({...L(x), dim: 1})) : []));
+    if (of === 'ni') { const T = J.head.ni[0] - J.head.ni[1], op = J.head.op ? J.head.op[0] - J.head.op[1] : 0, N = enough(w.filter(x => x.k !== '영업이익'), T, op), r = left(N, T, op); a.push(...N.map(L), ...(N.length && Math.abs(r) > Math.max(10, Math.abs(T) * .5) ? [{id: 'r:ni', dim: 1, s: `영업이익과 위 항목을 더해도 순이익이 움직인 금액과 ${won(Math.abs(r))} 어긋나요. 나머지 줄은 보고서의 표에서 확실하게 읽지 못했어요.`}] : []), ...(w.length < 3 ? J.unk.filter(x => x.of === 'ni' && x.t === 'half').slice(0, 1).map(x => ({...L(x), dim: 1})) : [])); }
     else a.push(...[...w.filter(x => x.k === '부문'), ...w.filter(x => x.k !== '부문')].slice(0, of === 'op' ? 2 : 1).map(L), ...(w.length < w0.length ? [{id: `p:${of}`, dim: 1, s: w0.find(turnAway).per === '누적' ? '석 달 부문 숫자는 보고서에 없어요. 1~9월 부문 숫자는 석 달과 방향이 달라 여기에 적지 않았어요.' : '보고서의 부문 숫자는 회사 전체와 방향이 달라 여기에 적지 않았어요. 부문끼리 뺀 금액이나 본사 비용이 따로 있어요.'}] : []));
     put(NM[of], a);
   }

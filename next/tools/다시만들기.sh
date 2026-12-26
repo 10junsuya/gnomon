@@ -47,10 +47,10 @@ if step 3 "재무와 앞 해"; then
   if [ -n "$ok" ]; then echo "$i번 돌려 정해졌어요"; else echo "여섯 번을 돌려도 아직 바뀌어요"; back; fi; head -5 "$W/log2" | cut -c1-200; python3 -B tools/prokr_check.py | tail -3 || back
   python3 -B tools/test_unit.py "$FILINGS" | tail -5 || back   # 화면의 3분기 숫자가 원문과 같은 돈, 같은 단위인지 모든 회사
 fi
-if step 4 "판관비, 소개"; then python3 -B tools/prosga.py; python3 -B tools/prointro.py "$BK"; fi
+if step 4 "판관비, 소개"; then python3 -B tools/prosga.py; python3 -B tools/prointro.py "$BK"; python3 -B tools/test_intro.py; python3 -B tools/ownsay.py "$FILINGS"; EVL=${3:-/tmp/ai30/t/raw}/events-kr/list; [ ! -d "$EVL" ] || { python3 -B tools/prostate.py "$FILINGS" "$EVL"; node tools/test_state.mjs; }; fi
 if step 5 "사업보고서의 표"; then bash tools/factall.sh "$BK"; fi
 if step 6 "상황 장부"; then
-  cp -r "$PUB/jb" "$W/jb"; JBOUT=$W/jb python3 -B tools/projb/make.py; python3 -B tools/projb/test.py; swap jb; idx "$PUB/jb" src/jbidx.js JBED "tools/projb/make.py 가 만든다. 상황 장부가 있는 회사"
+  cp -r "$PUB/jb" "$W/jb"; JBOUT=$W/jb python3 -B tools/projb/make.py; python3 -B tools/projb/test.py; swap jb; python3 -B tools/proni.py "$FILINGS"; idx "$PUB/jb" src/jbidx.js JBED "tools/projb/make.py 가 만든다. 상황 장부가 있는 회사"
 fi
 if step 7 "질문의 증거"; then
   mkdir "$W/ask"; ASKOUT=$W/ask python3 -B tools/askev/build.py | tail -1; ASKOUT=$W/ask python3 -B tools/askev/test.py; ASKOUT=$W/ask python3 -B tools/askev/test_seg.py; swap ask; idx "$PUB/ask" src/askidx.js ASKED "tools/askev/build.py 가 만든다. 분기보고서까지 읽은 회사"

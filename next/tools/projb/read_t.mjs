@@ -5,7 +5,7 @@ let ok = 0, bad = 0; const T = (n, c) => { c ? ok++ : (bad++, console.log('떨�
 for (const c of I) {
   const J = g(c), G = U.news(J), A = G.flatMap(x => x.a);
   T(c + ' 개요', A.length > 2 && new Set(A.map(x => x.id)).size === A.length && A.every(x => !BAD.test(x.s)));
-  T(c + ' 줄마다 원문', A.every(x => /^[hnp]:/.test(x.id) || U.srcs(J, U.lineOf(J, x.id)).length > 0 || U.lineOf(J, x.id)?.t === 'half'));
+  T(c + ' 줄마다 원문', A.every(x => /^[hnpr]:/.test(x.id) || U.srcs(J, U.lineOf(J, x.id)).length > 0 || U.lineOf(J, x.id)?.t === 'half'));
   T(c + ' 때만 맞은 일은 안 나옴', !J.near.some(n => A.some(x => x.id === n.id || (n.pro || []).some(p => x.s.includes(p)))));
   const z = G.find(x => x.h === '까닭'); T(c + ' 까닭 칸', !J.head.op && !J.head.rev || z && (z.a.some(x => x.id.startsWith('n:')) || ['rev', 'op'].filter(k => J.head[k]).every(k => U.because(J, k)))); if (z?.a.some(x => !x.id.startsWith('n:'))) w++;
   for (const of of ['rev', 'op']) if (J.head[of]) { const h = J.head[of][0] - J.head[of][1], g = A.filter(x => { const l = U.lineOf(J, x.id); return l?.k === '부문' && l.of === of; }); T(`${c} 부문 설명이 거꾸로 ${of}`, g.every(x => /늘어난 곳/.test(x.s) === /줄어든 곳/.test(x.s) || /늘어난 곳/.test(x.s) === h > 0)); }

@@ -308,6 +308,23 @@ def read(text, me=''):
         i = j; pre = ''; 
     if {'별', '연'} <= {BS.get(z['tb']) for z in out}: out = [z for z in out if BS.get(z['tb']) != '별']   # 같은 것을 연결과 별도로 두 번 적은 표: 연결만
     read.lost = LOST; return out, L
+def around(L, i):
+    """이 줄을 가려 줄 말: (표 위의 소제목, 윗줄에서 이어지는 칸들, 그 줄의 말들). 이름이 겹칠 때만 써요 (profact.apart)"""
+    c = [x.strip() for x in L[i].split('|')]; a = i; txt = lambda x: x and num(x) is None and pct(x) is None and not re.fullmatch(r'[\d.,%()\- ]*|(?:소|합|총) ?계', x)
+    while a > 0 and '|' in L[a - 1]: a -= 1
+    W = max(len(l.split('|')) for l in L[a:i + 1]); up = []; k = W - len(c); j = i
+    while k > 0 and j > a:   # 합쳐진 왼쪽 칸: 칸이 더 많은 윗줄에서
+        j -= 1; r = [x.strip() for x in L[j].split('|')]; w = W - len(r)
+        if w < k: up = [x for x in r[:k - w] if txt(x)] + up; k = w
+    h = ''; b = a - 1
+    while b >= 0 and a - b <= 3 and '|' not in L[b]:
+        t = re.sub(r'^\W*(?:\(?[\d가-하]{1,2}(?:-\d+)?[).]|[①-⑳])?\s*', '', re.split(r'(?<=[가-힣\]])\s*\d\)', L[b].strip())[0]).strip()
+        if t and len(L[b].strip()) <= 70 and not re.search(r'단 ?위|기준일|습니다', t):
+            t = re.sub(r'\s*(?:주요 ?)?(?:원 ?재 ?료|매입|품목)[^()]{0,14}(?:현황|사항|내역)?$|\s*\(?\d?\)? ?주요 ?원재료 ?등의 ?현황$|\s*매입$', '', t).strip(' -:[]')
+            m = re.fullmatch(r'(?:종속 ?회사 ?)?.*?\(([^()]{3,30})\)', t); h = h or (m[1] if m else t)
+            if h: break
+        b -= 1
+    return [h[:40], [u[:40] for u in up][-3:], [x[:30] for x in c if txt(x) and x not in ('-', '－')][:6]]
 rank = lambda v: (len({z['i'] for z in v if not re.match(r'기 ?타|원 ?재 ?료|부 ?재 ?료|상 ?품', z['i'])}), sum(len(z['s']) for z in v))   # 품목이 더 자세하고 파는 곳이 더 적힌 표
 def main(src, deals, dst):
     REV = prochk.revenue(os.path.join(os.path.dirname(os.path.abspath(__file__)), os.environ.get('PROKR', '../public/prokr.js')))
@@ -325,7 +342,7 @@ def main(src, deals, dst):
                     if old and max(old) < int(y[:4]): n['지난해 줄'] += 1; continue
                     if re.fullmatch(r'아시아|미주|유럽|중국|북미|미국|내수|수출|한국|인도|일본|베트남|멕시코|브라질|동남아|중동', z['i']): n['지역 이름뿐인 줄'] += 1; continue
                     if not z['un']: u = re.search(r'(백만|천|억)? ?원(?=\)|,|$)', z['h'] + ' ' + L[z['l']]); z['un'] = u[0].replace(' ', '') if u and (u[1] or '(원)' in z['h']) else '?'   # 표 위에 단위가 없으면 머리 칸에서
-                    z['s'] = [q for q in (re.sub(r' 매입$', '', q) for q in z['s']) if not re.search(r'\S\(주\)\S|^\(주\)?$|^자체|공급사$|제조$|매출$|자재대$|사급$|중개상|곡물대|코리아(?=[가-힣]{5,}코리아)|^계약 ?농가|^카자흐|^(?:페인트|도료|강판|철판|부싱|Bushing|수지|부품|가스|유류|볼트|너트|베어링|포장재|박스|잉크)$|^(?:사우디|모로코|남아공|나우루|이스라엘|말레이시아|요르단|이집트|튀니지)', q) and not NOSUP.search(q.replace(' ', '')) and not ORG.match(q) and norm(q) != norm(x['name']) and K.co.get(norm(q)) != f[:6]]; z['q'] = L[z['l']][:300]; z['c'] = [K.co.get(norm(q), '') for q in z['s']]; a.append(z)
+                    z['s'] = [q for q in (re.sub(r' 매입$', '', q) for q in z['s']) if not re.search(r'\S\(주\)\S|^\(주\)?$|^자체|공급사$|제조$|매출$|자재대$|사급$|중개상|곡물대|코리아(?=[가-힣]{5,}코리아)|^계약 ?농가|^카자흐|^(?:페인트|도료|강판|철판|부싱|Bushing|수지|부품|가스|유류|볼트|너트|베어링|포장재|박스|잉크)$|^(?:사우디|모로코|남아공|나우루|이스라엘|말레이시아|요르단|이집트|튀니지)', q) and not NOSUP.search(q.replace(' ', '')) and not ORG.match(q) and norm(q) != norm(x['name']) and K.co.get(norm(q)) != f[:6]]; z['q'] = L[z['l']][:300]; z['ar'] = around(L, z['l']); z['c'] = [K.co.get(norm(q), '') for q in z['s']]; a.append(z)
         W1 = {'원': 1, '천원': 1e3, '만원': 1e4, '백만원': 1e6, '억원': 1e8, '조원': 1e12}; rev = REV(f[:6], y[:4]) or max([d.get('base') or 0 for d in DL.get(f[:6], [])] or [0]); m = {}
         for z in a:
             if z['a'] and z['un'] in W1: m[z['un']] = m.get(z['un'], 0) + z['a'] * W1[z['un']]

@@ -340,7 +340,7 @@ class B:
             return []
         A_, L_ = block('자산'), block('부채')
         C = [x for x in A_ if re.match('현금|단기|기타금융자산|기타유동금융|유동금융|기타단기금융|유동당기손익|당기손익|상각후원가|유동상각후', nm_(x)) and val(x, 0)]
-        D = [x for x in L_ if re.search('차입|사채|단기금융부채', nm_(x)) and not re.search('리스|매입|파생', nm_(x)) and val(x, 0)]
+        D = [x for x in L_ if re.search('차입|사채|단기금융부채', nm_(x)) and not re.search('리스|매입|파생', nm_(x)) and (val(x, 0) or val(x, 1))]
         if not C or not D or not nm_(C[0]).startswith('현금'): return
         c0, d0, d1 = sum(val(x, 0) for x in C) * u, sum(val(x, 0) for x in D) * u, sum(val(x, 1) or 0 for x in D) * u
         if d0 > 30 and c0 < .5 * d0: s.add('tie', k='clash', of='liq', say=f"현금과 단기 금융자산은 {W(c0)}인데 1년 안에 갚을 차입금과 사채는 {W(d0)}이에요. 작년 말에는 {W(d1)}이었어요.", calc=[[[clean(x[0])[:30], round(val(x, 0) * u, 2), round((val(x, 1) or 0) * u, 2), 1, x[2], x[2]] for x in w] for w in (D, C)], src=[s.src(x[2]) for x in D[:3] + C[:3]])
