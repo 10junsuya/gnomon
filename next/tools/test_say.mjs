@@ -18,7 +18,10 @@ function said(x, s, id) {
   if (m) return Q.some(([q, r]) => flat(q).includes(flat(m[3]).replace(/등$/, '')) && r.of === k[m[1]] && (r.cmp === '9') === nine && dir(m[2], x.q[r.of] - x.y[r.of]));
   const z = flat(s.replace(/^1월부터 9월까지를 놓고 보면, |^.{2,40}?의 경우, /, '')).replace(/\.$/, ''); return z.length > 15 && Q.some(([q, r]) => flat(q).includes(z) && (id === 'biz' ? !!r.who : r.of === id && !r.who && (!r.d || r.d * (x.q[id] - x.y[id]) > 0)));
 }
+/* 회사의 지금 상황: 공시와 보고서로 만든 처지 자료(prostate.json)의 문장과 글자가 같아야 한다 */
+const saidState = (t, s) => L.ask.statesOf(t).some(x => L.ask.spoken(x).includes(s));
 const R = [
+  [/^숫자보다 먼저 회사의 지금 상황을 말씀드리겠습니다\.$/, x => L.ask.statesOf(x.t).length > 0],
   [/실적 발표를 시작하겠습니다\.$|^오늘 말씀드리는|^앞으로에 대한|^이상으로|^이제 질문을|^먼저 매출입니다|^다음은 (이익|현금)입니다|^안녕하십니까/, () => true],
   [`^(?:\\d분기|이번 석 달) 매출은 ${M}, (영업|순)(이익|손실)은 ${M}입니다\\.$`, (x, a, k, w, b) => is(a, x.q.rev) && is(b, x.q[F[k]]) && neg(w) === x.q[F[k]] < 0],
   [`^(?:\\d분기|이번 석 달) (영업|순)(이익|손실)은 ${M}입니다\\.$`, (x, k, w, b) => is(b, x.q[F[k]]) && neg(w) === x.q[F[k]] < 0],
@@ -67,7 +70,7 @@ for (const t of all) {
   for (const z of S) {
     const txt = z.s.join(' '); if (/…|평균 판매가격|쓸 계획|undefined|NaN|null|%p|  |○/.test(txt)) bad.push([t, z.h, '읽을 수 없는 글자: ' + txt.slice(0, 160)]);
     if (z.blank && !/(을|를) 적어 주세요\. .+(요|다)\. 보기: “.*○.*\.”$/.test(z.blank)) bad.push([t, z.h, '빈칸 말: ' + z.blank]); if (z.blank && /\d/.test(z.blank.replace('1년 전', ''))) bad.push([t, z.h, '보기에 숫자: ' + z.blank]);
-    for (const s of z.s.flatMap(v => (said(x, v, z.id) ? [v] : v.split(/(?<=다\.) /)))) { n++; const h = R.find(([r]) => r.test(s)); if (!h ? !said(x, s, z.id) : !h[1](x, ...h[0].exec(s).slice(1)) && !said(x, s, z.id)) bad.push([t, z.h, (h ? '' : '모르는 꼴: ') + s]); }
+    for (const s of z.s.flatMap(v => (said(x, v, z.id) ? [v] : v.split(/(?<=다\.) /)))) { n++; const h = R.find(([r]) => r.test(s)); if (z.id === 'state' && saidState(t, s)) continue; if (!h ? !said(x, s, z.id) : !h[1](x, ...h[0].exec(s).slice(1)) && !said(x, s, z.id)) bad.push([t, z.h, (h ? '' : '모르는 꼴: ') + s]); }
   }
 }
 console.log(`대본 ${k}곳, 맞춰 본 문장 ${n}개, 틀림 ${bad.length}`); bad.slice(0, 40).forEach(b => console.log('  틀림', b.join(' | '))); process.exitCode = bad.length ? 1 : 0;

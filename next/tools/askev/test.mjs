@@ -1,12 +1,12 @@
 // 질문, 대본, 지난 질문 다시 묻기의 시험.  node tools/askev/test.mjs 묶은파일(table, ask, sc, prev, vs, asAgo 를 내보내는 것)
 import fs from 'fs';import assert from 'assert';import path from 'path';import {fileURLToPath} from 'url';
 globalThis.window=globalThis;globalThis.localStorage={getItem(){return null},setItem(){}};globalThis.sessionStorage=globalThis.localStorage;globalThis.location={search:'',hash:'',href:'http://x/'};globalThis.document={head:{append(){}},createElement(){return{getContext(){return new Proxy({},{get:()=>()=>({width:0,data:[]})})},style:{}}},querySelector(){return null},addEventListener(){},documentElement:{dataset:{},classList:{add(){}}}};globalThis.addEventListener=()=>{};
-const PB=path.join(path.dirname(fileURLToPath(import.meta.url)),'../../public/');(0,eval)(fs.readFileSync(PB+'prokr.js','utf8'));const P=globalThis.PROKR,L=await import(path.resolve(process.argv[2]));
+const PB=path.join(path.dirname(fileURLToPath(import.meta.url)),'../../public/');(0,eval)(fs.readFileSync(PB+'prokr.js','utf8'));for(const z of ['below.js','askfit.js'])(0,eval)(fs.readFileSync(PB+z,'utf8'));const P=globalThis.PROKR,L=await import(path.resolve(process.argv[2]));
 const ld=(d,g,c)=>{const f=PB+d+'/'+c+'.js';if(!fs.existsSync(f))return null;(0,eval)(fs.readFileSync(f,'utf8'));return globalThis[g][c]},all=Object.keys(P.co).filter(c=>P.co[c][7]);let n=0;const ok=(x,m)=>{n++;assert(x,JSON.stringify(m))},J=JSON.stringify,A5=x=>x.map(z=>z.q).join('|');
 const BAD=/undefined|NaN|null|\[object|Infinity|  |−−/;
 for(const c of all){const D=L.asAgo(L.table(P,c),'2026Q3'),f=ld('fact','PROFACT',c)||{},A=ld('ask','PROASK',c),jb=ld('jb','PROJB',c),a=L.ask.asks({P,t:c,D,f,A,J:jb}),b=L.ask.asks({P,t:c,D,f,A,J:jb});
- ok(J(a)===J(b),['되풀이',c]);ok(new Set(a.map(x=>x.id)).size===a.length,['같은 이름표',c]);
- for(const x of a){ok(!BAD.test(x.q+J(x.ev||[])),[c,x.q]);ok(['floor','gap'].includes(x.sec),[c,x.id]);ok(x.sec!=='gap'||x.src?.length,['어긋난 곳에 원문이 없음',c,x.id]);ok(/\?$/.test(x.q),[c,x.q]);ok(!/매수|매도|목표가|저평가/.test(x.q),[c,x.q])}
+ ok(J(a)===J(b),['되풀이',c]);ok(a.every((x,i)=>x.sec!=='state'||a.slice(0,i).every(z=>z.sec==='state')),['회사 상황이 맨 위가 아님',c]);ok(new Set(a.map(x=>x.id)).size===a.length,['같은 이름표',c]);
+ for(const x of a){ok(!BAD.test(x.q+J(x.ev||[])),[c,x.q]);ok(['floor','gap','state'].includes(x.sec),[c,x.id]);ok(x.sec!=='gap'||x.src?.length,['어긋난 곳에 원문이 없음',c,x.id]);ok(/\?$/.test(x.q),[c,x.q]);ok(!/(?<!판)매수|매도|목표가|저평가/.test(x.q),[c,x.q])}
  if(A?.r?.length)ok(!a.some(x=>x.k==='rate'),['묵은 가동률',c]);
  const s=L.sc.script({P,t:c,D,f,J:jb});for(const x of s)for(const r of x.n)ok(!BAD.test(r.slice(0,4).join('|').replace(/null/g,'')),[c,x.h,r]);for(const x of s)ok(!BAD.test(x.s.join(' ')),[c,x.h,x.s.join(' ')])}
 // 자료 없는 회사, 깨진 자료

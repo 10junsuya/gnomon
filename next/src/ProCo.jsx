@@ -186,7 +186,7 @@ const spotId = JSON.stringify([t, tab, {num: [k, over, mode, all, per], prod: [s
   const news = (w, x) => { if (w === 'num') return toNum(x); if (w === 'vs') setBy(o => ({...o, v: 'rank', k: x, c: ''})); if (w === 'chain') setCx(o => ({...o, v: 'diff', d: x})); if (w === 'ev') return openEv(x); if (w === 'fix') setEv({...firstEv, v: 'fix', id: x}); setTab({vs: 'vs', chain: 'chain', fix: 'ev'}[w]); setSide('src'); };
   const txt = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + scriptText(SL, memo)], {type: 'text/plain'})); a.download = `노몬-${c[0]}-대본.txt`; a.click(); };
   const toSeek = () => { setSk({w: '', c: [], s: '', o: null, run: w.trim()}); setTab('find'); setW(''); };
-  const csv = () => saveXlsx(tab === 'ev' && hasEv(t) ? evSheet(t, ev) : isT ? todaySheet(TX, P, wl, td) : isF ? seekSheet(sk.c, SR, SX) : tab === 'ask' ? askSheet(AL, memo) : tab === 'vs' ? vsSheet(P, t, by) : [['항목', ...NQ.map(lab)], ...LIST.map(x => [x.ft || (x.g ? x.g + ' ' : '') + x.t, ...NQ.map(y => DN[y]?.[x.k] ?? '')])], isT ? '노몬-오늘' : isF ? '노몬-회사-찾기' : `노몬-${c[0]}${{ev: '-공시', vs: '-비교', ask: '-예상-질문'}[tab] || '-재무'}`, '노몬');
+  const csv = () => saveXlsx(tab === 'ev' && hasEv(t) ? evSheet(t, ev) : isT ? todaySheet(TX, P, wl, td) : isF ? seekSheet(sk.c, SR, SX) : tab === 'ask' ? askSheet(AL, memo) : tab === 'vs' ? vsSheet(P, t, by) : [['항목 (금액은 억 원)', ...NQ.map(lab)], ...LIST.map(x => [x.ft || (x.g ? x.g + ' ' : '') + x.t, ...NQ.map(y => DN[y]?.[x.k] ?? '')])], isT ? '노몬-오늘' : isF ? '노몬-회사-찾기' : `노몬-${c[0]}${{ev: '-공시', vs: '-비교', ask: '-예상-질문'}[tab] || '-재무'}`, '노몬');
   return (
     <div className="term">
       <header className="tbar">

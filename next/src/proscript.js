@@ -1,7 +1,7 @@
 // 실적 발표 대본. 소리 내어 읽을 수 있는 문장만 넣는다. 숫자가 든 문장은 공시된 숫자로 채우고, 까닭과 전망은 회사만 아는 것이라 "[… 적어 주세요]"로 비워 둔다.
 // 읽을 수 없는 이름(잘린 이름, 여러 공장을 붙인 이름), 어느 것인지 모를 숫자(같은 이름이 둘), 견준 기준이 없는 숫자는 문장에 넣지 않는다. 시험: tools/test_say.mjs
 import {rateOf, won, pc} from './ProFact';
-import {called, who, con, bat as bat0, back, evOf, plant, shifted, SOFT, statesOf, spoken, fitOf} from './proask';
+import {called, who, con, bat as bat0, back, evOf, plant, shifted, SOFT, statesOf, spoken} from './proask';
 import {vsNear} from './ProVs';
 import {prevOf} from './prowas';
 import {scriptAid, because} from './projb';
@@ -34,7 +34,7 @@ const REPQ = '2026Q3';   // 보고서에서 읽은 자료(ask, whyai, jb, below)
 /* 빈칸 하나: 무엇을, 왜 적는지와 보기 한 줄. 보기의 ○ 는 회사가 채울 자리라 숫자를 지어내지 않는다 */
 const ask1 = (what, why, ex) => `${what} 적어 주세요. ${why} 보기: “${ex}.”`;
 
-const NOWQ = '노몬은 공시된 데까지만 적었어요. 그 뒤에 바뀐 것이 있으면 위 문장도 고쳐 주세요.', STATEQ = [['reorg', ['절차가 어디까지 왔고 다음에 무엇이 있는지를', NOWQ, '회생계획은 ○월까지 법원에 내고, 진행하던 일은 그대로 이어 갑니다']], ['list', ['거래소에 무엇을 언제까지 내는지를', NOWQ, '거래소에는 ○월까지 고친 것을 내고, 결과는 ○월에 나옵니다']], ['audit', ['다음 감사 전까지 무엇을 고치는지를', NOWQ, '감사인이 확인하지 못한 ○○ 자료를 ○월까지 내고 다시 의견을 받겠습니다']], ['dish', ['못 갚은 돈을 언제 어떻게 갚는지를', NOWQ, '못 갚은 ○억 원은 ○월까지 갚기로 이야기하고 있습니다']], ['miss', ['못 갚은 돈을 언제 어떻게 갚는지를', NOWQ, '못 갚은 ○억 원은 ○월까지 갚기로 이야기하고 있습니다']]];
+const NOWQ = '노몬은 공시된 데까지만 적었어요. 그 뒤에 바뀐 것이 있으면 위 문장도 고쳐 주세요.', STATEQ = [['after', ['절차가 끝난 뒤에 달라진 것을', NOWQ, '갚을 빚은 ○억 원으로 줄었고, 남은 것은 ○년 동안 나눠 갚습니다']], ['reorg', ['절차가 어디까지 왔고 다음에 무엇이 있는지를', NOWQ, '회생계획은 ○월까지 법원에 내고, 진행하던 일은 그대로 이어 갑니다']], ['list', ['거래소에 무엇을 언제까지 내는지를', NOWQ, '거래소에는 ○월까지 고친 것을 내고, 결과는 ○월에 나옵니다']], ['audit', ['다음 감사 전까지 무엇을 고치는지를', NOWQ, '감사인이 확인하지 못한 ○○ 자료를 ○월까지 내고 다시 의견을 받겠습니다']], ['dish', ['못 갚은 돈을 언제 어떻게 갚는지를', NOWQ, '못 갚은 ○억 원은 ○월까지 갚기로 이야기하고 있습니다']], ['miss', ['못 갚은 돈을 언제 어떻게 갚는지를', NOWQ, '못 갚은 ○억 원은 ○월까지 갚기로 이야기하고 있습니다']]];
 /* 매출에서 원가와 판관비를 빼면 영업이익이 되나. 회사가 연구개발비를 다른 줄로 옮겨 적은 해에는 두 해의 비율을 견줄 수 없다 */
 export const sameCost = (q, y) => { const g = o => (o.op == null ? 0 : (o.rev - o.cogs - o.sga - o.op) / o.rev * 100); return Math.abs(g(q) - g(y)) <= .6; };
 
@@ -48,7 +48,7 @@ export function script({P, t, D, f, LQ = '2026Q3', J = null, below = globalThis.
 const ST = statesOf(t), aud = ST.find(x => x.k === 'audit' && x.live);
   add({id: 'open', who: IR, h: '여는 말', s: [`안녕하십니까. ${nm} ${when} 실적 발표를 시작하겠습니다.`, ...(aud && !mine ? [] : ['오늘 말씀드리는 숫자에는 회계법인의 검토가 끝나지 않은 것이 있을 수 있습니다.']), '앞으로에 대한 말씀은 지금의 판단이며, 실제 결과는 다를 수 있습니다.']});
   /* 회생, 부도, 상장폐지 심사, 감사인 의견, 거래정지, 관리종목: 숫자보다 먼저 말한다. 문장은 prostate.js 의 것이고 날짜가 들어 있다 */
-  if (ST.length) add({id: 'state', who: CEO, h: '회사의 지금 상황', s: ['숫자보다 먼저 회사의 지금 상황을 말씀드리겠습니다.', ...ST.slice(0, 6).map(x => dated(spoken(x)))], blank: ask1(...STATEQ.find(([k]) => ST[0].k === k)?.[1] || ['다음 일정을', NOWQ, '○월에 다음 결정이 나옵니다'])});
+  if (ST.length) add({id: 'state', who: CEO, h: '회사의 지금 상황', s: ['숫자보다 먼저 회사의 지금 상황을 말씀드리겠습니다.', ...ST.slice(0, 6).map(x => dated(spoken(x)))], blank: ask1(...STATEQ.find(([k]) => (ST[0].k === 'reorg' && /종결$/.test(ST[0].t) ? 'after' : ST[0].k) === k)?.[1] || ['다음 일정을', NOWQ, '○월에 다음 결정이 나옵니다'])});
 
   /* 회사가 보고서에 적은 까닭(public/whyai, 장부). 회사 전체 이야기이고, 방향이 이번 숫자와 같고, 소리 내어 읽을 만한 길이일 때만 문장으로 넣는다. 나머지는 옆 칸(told)에서 골라 넣는다 */
   const SAID = whyOf(t, LQ).filter(r => r.cmp === 'y' || r.cmp === '9'), neat = z => z.replace(/^\s*(?:[가-하]\.|\(?\d+\)|[-·○※]|다만,?|또한,?|그러나|기간별 재무정보|주된 증가사유는(?= .*있으며)|한편,?|아울러,?|이에 따라,?)\s*/, '').replace(/\s+/g, ' ').trim(), read = z => z.length >= 20 && z.length <= 170 && /(습니다|입니다)\.?$/.test(z) && !/[가-힣]\d+월|백만 ?원|천원|[%％].*[%％].*[%％]|\([^)]{18,}\)|상기|아래|다음과/.test(z) && !/습니다\. .+습니다\. .+습니다/.test(z), dot = z => (/\.$/.test(z) ? z : `${z}.`);
@@ -91,7 +91,6 @@ const ST = statesOf(t), aud = ST.find(x => x.k === 'audit' && x.live);
     if (far && Z && Math.abs(Z[1]) >= Math.abs(d) * .4) { got = 1; const n = Z[0] === '법인세' ? '법인세' : Z[0]; s.push(`영업${q.op < 0 ? '손실' : '이익'}과 차이가 나는 것은 ${n}에서 ${loud(Z[1])}이 ${Z[1] < 0 ? '빠진' : '더해진'} 영향이 가장 큽니다.`); } if (B) { got = 1; s.push(`여기에는 ${B.n.replace(/^환율로 난/, '환율 변동으로 난').replace('금융자산, 파생상품, 가상자산의', '금융자산이나 파생상품의')} ${loud(B.v)}이 들어 있습니다.`); }
     if (split && fit) { const w = [...below.b].map(z => [z[0], z[1] - (z[2] ?? 0)]).filter(z => z[1] * (q.ni - y.ni) > 0).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))[0]; if (w && Math.abs(w[1]) >= Math.abs(q.ni - y.ni) * .4) { got = 1; s.push(`영업이익과 방향이 다른 것은 ${iga(w[0])} 1년 전보다 이익을 ${loud(w[1])} 더 ${w[1] < 0 ? '줄인' : '늘린'} 영향이 가장 큽니다.`); } }
     if (far && !got) { const w = T.filter(z => z.v * d > 0 && !(/(수익|이익)$/.test(z.n) && z.v < 0) && !(/(비용|원가|손실)$/.test(z.n) && z.v > 0)).sort((a, b) => Math.abs(b.v) - Math.abs(a.v))[0]; if (w && Math.abs(w.v) >= Math.abs(d) * .4) { got = 1; s.push(`영업${q.op < 0 ? '손실' : '이익'}과 차이가 나는 것은 ${/(비용|원가|손실|이익|수익)$/.test(w.n) ? `${w.n} ${loud(w.v)}이` : `${w.n}에서 ${loud(w.v)}이`} ${w.v < 0 ? '빠진' : '더해진'} 영향이 가장 큽니다.`); } }
-    if (far && !got && !mine) { const z = fitOf(t)?.b; if (z && z[1] * d > 0) { got = 1; s.push(`영업${q.op < 0 ? '손실' : '이익'}과 차이가 나는 것은 ${z[0]}에서 ${loud(z[1])}이 ${z[1] < 0 ? '빠진' : '더해진'} 영향이 가장 큽니다.`); } }
     if (split && !got) { const c0 = q.ni - y.ni, w = T.filter(z => z.d * c0 > 0).sort((a, b) => Math.abs(b.d) - Math.abs(a.d))[0]; if (w && Math.abs(w.d) >= Math.abs(c0) * .4) { got = 1; s.push(`영업이익과 방향이 다른 것은 ${iga(w.n)} 1년 전보다 이익을 ${loud(w.d)} 더 ${w.d < 0 ? '줄인' : '늘린'} 영향이 가장 큽니다.`); } }
     s.slice(1).forEach(rep); if (why) { got = 1; s.push(rep(why)); }
     add({id: 'ni', who: CFO, h: '순이익', s, blank: (far || split) && !got ? ask1('영업이익과 순이익이 다르게 나온 까닭을', mine ? OLDQ : '되풀이될 돈인지에 따라 다음 분기 순이익이 달라져요.', d < 0 ? '환율로 ○억 원을 잃었고, 이자로 ○억 원이 나갔습니다' : '○○ 지분을 팔아 ○억 원이 들어왔고, 한 번뿐인 이익입니다') : null, n: rows(row('순이익', 'ni', W), row('영업이익', 'op', W)), ask: ['ni', 'fin', 'roe', 'v:mid', 'v:fx', 'v:tax', 'v:fgap']});
@@ -122,7 +121,7 @@ const ST = statesOf(t), aud = ST.find(x => x.k === 'audit' && x.live);
 
   /* 가동률: 올해 숫자만 읽는다. 없으면 이 문단을 두지 않는다 */
   const RR = (A?.r || []).map(([n, a, b]) => [PL.test(n) ? '공장' : plant(n, 24)?.replace(/[()]/g, ' ').replace(/\s+/g, ' ').trim(), a, b]).filter(([n, a]) => n && !NOTP.test(n) && a >= 5 && a <= 130), R = RR.filter(r => RR.filter(z => z[0] === r[0]).length === 1).slice(0, 3), rs = [], tok = R.map(r => r[0].split(' ')), pre = R.length > 1 ? tok[0].filter((w, i) => tok.every(z => z.length > i + 1 && z.slice(0, i + 1).join(' ') === tok[0].slice(0, i + 1).join(' '))).join(' ') : ''; if (pre) R.forEach(r => { r[0] = r[0].slice(pre.length + 1); });
-  if (R.length === 1 && R[0][2] > 0 && R[0][2] <= 130) { const [n, a, b] = R[0]; rs.push(`올해 1월부터 9월까지 ${n === '공장' ? '' : n + ' '}가동률은 ${P1(a)}로, 지난해 ${Math.abs(a - b) < 2 ? '와 비슷합니다'.replace(/^/, `${P1(b)}`) : `${P1(b)}보다 ${a > b ? '높아졌습니다' : '낮아졌습니다'}`}.`); } else if (R.length) { rs.push(`올해 1월부터 9월까지 ${pre && pre + ' '}가동률은 ${R.map(([n, a]) => `${n === '공장' ? '' : n + ' '}${P1(a)}`).join(', ')}입니다.`); const m = R.filter(r => r[2] > 0 && r[2] <= 130 && Math.abs(r[1] - r[2]) >= 2).sort((a, b) => Math.abs(b[1] - b[2]) - Math.abs(a[1] - a[2]))[0]; if (m) rs.push(`${eun(m[0])} 지난해 ${P1(m[2])}보다 ${m[1] > m[2] ? '높아졌습니다' : '낮아졌습니다'}.`); }
+  if (R.length === 1 && R[0][2] > 0 && R[0][2] <= 130) { const [n, a, b] = R[0]; rs.push(`올해 1월부터 9월까지 ${n === '공장' ? '' : n + ' '}가동률은 ${P1(a)}로, 지난해 ${Math.abs(a - b) < 2 ? '와 비슷합니다'.replace(/^/, `${P1(b)}`) : `${P1(b)}보다 ${a > b ? '높아졌습니다' : '낮아졌습니다'}`}.`); } else if (R.length === 1) rs.push(`올해 1월부터 9월까지 ${R[0][0] === '공장' ? '' : R[0][0] + ' '}가동률은 ${P1(R[0][1])}입니다.`); else if (R.length) { rs.push(`올해 1월부터 9월까지 ${pre && pre + ' '}가동률은 ${R.map(([n, a]) => `${n === '공장' ? '' : n + ' '}${P1(a)}`).join(', ')}입니다.`); const m = R.filter(r => r[2] > 0 && r[2] <= 130 && Math.abs(r[1] - r[2]) >= 2).sort((a, b) => Math.abs(b[1] - b[2]) - Math.abs(a[1] - a[2]))[0]; if (m) rs.push(`${eun(m[0])} 지난해 ${P1(m[2])}보다 ${m[1] > m[2] ? '높아졌습니다' : '낮아졌습니다'}.`); }
   const ivn = iv ? nmd(iv).replace(/( ?추진| ?등)$/, '').replace(/(신규 ?)?시설투자 ?(및|-) ?(?=\S)/, '').replace(/^신규 ?투자 ?및 ?/, '') : '', ive = iv?.e?.length === 8 ? `, ${iv.e.slice(0, 4)}년 ${+iv.e.slice(4, 6)}월에 마칠 예정입니다` : null, vs = iv ? [`${ym(iv.d)}에는 ${/^(신규 ?)?(시설|설비)? ?투자$|^신규 ?시설$/.test(ivn) ? '시설투자를' : /투자$/.test(ivn) ? `${ivn}를` : `${ivn}에 투자하기로`} 공시했습니다.`, `금액은 ${loud(iv.a / 1e8)}${ive ? `이고${ive}` : '입니다'}.`] : [];
   const mk = R.length || iv ? {id: 'make', who: BIZ, h: R.length ? '생산과 투자' : '투자', s: [...rs.map(rep), ...vs.map(dated)], n: [...R.map(([n, a, b]) => [n, pc(a), '', b ? pc(b) : '', null]), ...(iv ? [[nmd(iv), W(iv.a / 1e8), '', '', null]] : [])], ask: ['rate', 'inv', 'capex', 'v:rate', 'v:inv'], d: iv ? 'd' + iv.i : null} : null;
   const biz = [ct && {...ct}, mk && {...mk}].filter(Boolean).map(o => ({ask: [], n: [], s: [], ...o}));

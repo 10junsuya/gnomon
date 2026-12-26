@@ -245,7 +245,7 @@ def table(L, i, j, unit, title, y, R0):
     def build(skip):
       out = collections.OrderedDict()
       for r in V:
-        r = {**r, 'l': [c for k, c in enumerate(r['l']) if k not in skip or len(r['l']) != La]}; r['l'] = r['l'] if any(r['l']) else r['own']; l = [c for c in r['l'] if c and not DASH.fullmatch(c) and c not in ('"', '〃', '″', '\'\'')]; g = [c for c in l if ng < 2 or not GEO.fullmatch(c)]; key = tuple(g) or tuple(l)
+        r = {**r, 'l': [c for k, c in enumerate(r['l']) if k not in skip or len(r['l']) != La]}; r['l'] = r['l'] if any(r['l']) else r['own']; l = [c for c in r['l'] if c and not DASH.fullmatch(c) and c not in ('"', '〃', '″', '\'\'')]; g = [c for k, c in enumerate(l) if ng < 2 and k == len(l) - 1 or not GEO.fullmatch(c)]; key = tuple(g) or tuple(l)
         if key in out and not (len(g) < len(l) or not g): key = key + (len(out),)
         o = out.setdefault(key, {'l': list(g or l), 'a': 0, 'a1': 0, 'q': []}); o['a'] += r['a']; o['a1'] = None if o['a1'] is None or r['a1'] is None else o['a1'] + r['a1']; o['q'].append(r['q'])
       rows = []

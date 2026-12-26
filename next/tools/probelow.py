@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """영업이익과 순이익 사이의 줄, 그리고 주석에 적힌 처분, 손상, 보험, 소송 같은 줄을 분기보고서 원문에서 읽는다 → public/below.js (2026년 3분기 석 달과 지난해 같은 석 달, 억 원)
-python3 probelow.py [보고서 글 폴더]
+python3 probelow.py [보고서 글 폴더:다른 폴더 …]   같은 회사가 두 곳에 있으면 앞 폴더의 것, 거기서 못 읽으면 뒤 폴더의 것
 믿는 조건: 영업이익에 줄들을 더하고 뺀 값이 순이익과 **원문에 있는 모든 기간 칸**(석 달, 누적, 지난해 석 달, 지난해 누적)에서 맞을 때만. 더하는지 빼는지는 이름으로 먼저 정하고, 안 맞으면 셋까지 바꿔 본다. 끝내 안 맞으면 버린다.
 주석 줄은 '한 번뿐'이라고 단정하지 않는다. 이름과 금액, 그 줄이 든 표 제목을 그대로 옮긴다."""
 import glob, itertools, json, os, re, sys, zlib
-H = os.path.dirname(os.path.abspath(__file__)); SRC = sys.argv[1] if len(sys.argv) > 1 else '/tmp/filings-kr'
+H = os.path.dirname(os.path.abspath(__file__)); SRC = (sys.argv[1] if len(sys.argv) > 1 else '/tmp/qkr/quarter-kr:/tmp/filings-kr').split(':')
 s = open(H + '/../public/prokr.js').read(); P = json.loads(s[s.index('{'):s.rindex('}') + 1]); I = {k: i for i, k in enumerate(P['cols'])}; QI = P['Q'].index('2026Q3')
 def raw(f):
     b = open(f, 'rb').read(); return zlib.decompressobj(31).decompress(b).decode('utf8', 'ignore').split('\n') if b[:2] == b'\x1f\x8b' else []
@@ -60,8 +60,10 @@ def ones(t, a, b):
     return {n: o for n, o in out.items() if o[0] is not None and o[1] is not None}
 if __name__ == '__main__':
     R, T = {}, dict(회사=0, 아래=0, 주석=0); r1 = lambda v: round(v, 1) if abs(v) < 1000 else round(v)
-    for f in sorted(glob.glob(SRC + '/*.txt.gz')):
-        c = os.path.basename(f)[:-7]; v = P['co'].get(c); j = QI - v[6] if v else -1; r = v[7][j] if v and 0 <= j < len(v[7]) else None
+    for f in sorted((f for d in SRC for f in glob.glob(d + '/*.txt.gz')), key=lambda f: os.path.basename(f)):
+        c = os.path.basename(f)[:-7]
+        if 'b' in R.get(c, {}): continue
+        v = P['co'].get(c); j = QI - v[6] if v else -1; r = v[7][j] if v and 0 <= j < len(v[7]) else None
         t = raw(f) if r else []
         if not t or '2026.09' not in t[0]: continue
         T['회사'] += 1; no = re.search(r'rcpNo=(\d{14})', t[0])[1]; end = next((i for i, l in enumerate(t) if i and l.startswith('=== ')), len(t)); lab = '2' if v[3] == '연결' else '4'; H2 = [i for i in range(end) if t[i].startswith('## ')] + [end]; o = {'no': no}

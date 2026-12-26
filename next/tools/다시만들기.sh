@@ -10,7 +10,7 @@
 #   ④ prosga  판관비를 견줄 수 없는 때, prointro 회사 소개
 #   ⑤ factall 생산, 매입, 고객, 점유율 (줄마다 원문과 맞추고, 걸린 줄은 감추고, 3%를 넘으면 멈춤)
 #   ⑥ projb   상황 장부
-#   ⑦ askev   질문의 증거 (새 분기 가동률과 부문 포함)
+#   ⑦ askev   질문의 증거 (새 분기 가동률과 부문 포함), probelow 영업이익 아래 줄, askfit 업종 말이 보고서와 맞나, segnet AI 질문의 부문 매출을 표와 같은 값으로
 #   ⑧ 시험
 # 어느 하나가 떨어지면 거기서 멈추고, 그 단계의 앞 판을 그대로 둬요. 중간부터 하려면: FROM=5 bash tools/다시만들기.sh …
 set -euo pipefail
@@ -54,6 +54,7 @@ if step 6 "상황 장부"; then
 fi
 if step 7 "질문의 증거"; then
   mkdir "$W/ask"; ASKOUT=$W/ask python3 -B tools/askev/build.py | tail -1; ASKOUT=$W/ask python3 -B tools/askev/test.py; ASKOUT=$W/ask python3 -B tools/askev/test_seg.py; swap ask; idx "$PUB/ask" src/askidx.js ASKED "tools/askev/build.py 가 만든다. 분기보고서까지 읽은 회사"
+  python3 -B tools/probelow.py "$FILINGS"; python3 -B tools/askfit.py | tail -1; IR=$(mktemp -d /tmp/irfit.XXXX); IROUT=$IR npx vite build --config tools/irtest/vite.config.mjs >/dev/null 2>&1; echo '{"type":"module"}' > "$IR/package.json"; node tools/askfit.mjs "$IR/entry.js" | tail -1; rm -rf "$IR" /tmp/askfit.jsonl; python3 -B tools/askev/segnet.py
 fi
 if step 8 "시험"; then node tools/projb/read_t.mjs | tail -2; for t in test_prior test_delta; do node tools/$t.mjs | tail -2; done; fi
 echo "다 됐어요 ($(date +%H:%M:%S)). 화면은 따로 묶어요: flock /tmp/ai30/build.lock bash /tmp/pb.sh"

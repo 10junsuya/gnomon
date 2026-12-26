@@ -21,6 +21,7 @@ def corp(s, n=40):
     s = re.sub(r'\s*\([^()]{0,40}에 대한 사항은.*$', '', s)
     if len(s) < 60 and re.search(r'(참조|참고)', s) and re.search(r'기타|아래|하단|\d\.', s): return ''   # '15. 기타 ... 참조'
     return tidy(re.sub(r'(?<=[가-힣])\s*\([^가-힣)]*[A-Za-z]{3}[^가-힣)]*(\([^)]*\))?[^가-힣)]*\)?$', '', s) or s, n)                                          # 한글 이름 뒤에 되풀이한 영문 이름은 뺀다
+LAND = '대한민국|한국|중국|미국|일본|베트남|홍콩|싱가포르|인도네시아|인도|독일|영국|프랑스|스위스|네덜란드|캐나다|호주|태국|말레이시아|필리핀|대만|폴란드|헝가리|멕시코|브라질|룩셈부르크|케이만|버진|이스라엘|스페인|이탈리아'
 NIL = {'', '-', '해당사항없음', '해당없음', '미정', '-원', '미해당', '해당사항없슴', '--', '추후확정', '미확정', '해당없슴', '－', '0원'}
 nil = lambda s: sq(s) in NIL
 D8 = lambda y, m, d: f'{y}{int(m):02d}{int(d):02d}' if 1 <= int(m) <= 12 and 1 <= int(d) <= 31 else ''
@@ -75,9 +76,19 @@ def split(x):
     head = R[:h] if h is not None else R[:14]
     why = next((r[-1] for r in head if len(r) > 1 and '정정사유' in sq(r[0])), ''); first = [z for r in head if '제출일' in sq(r[0]) for c in (r[1:] if len(r) > 1 else [r[0].split('제출일', 1)[-1]]) for z in [day(c)] if z]
     if h is None: return [], R, tidy(why, 60), first
+    m = [i for i in range(h + 1, len(R)) if re.match(r'(##)?주요사항보고서/거래소신고의무사항', sq(R[i][0]))]
+    if m and len(R) - m[-1] > 15: return R[h + 1:m[0]], R[m[-1]:], tidy(why, 60), first   # 주요사항보고서의 정정은 사이에 '정정 전' 표를 통째로 옮긴 것이 있어, 새 본문은 이 머리 뒤부터
     e = next((i for i in range(h + 1, len(R)) if len(R[i]) == 1 and (R[i][0] in ('-', '') or R[i][0].startswith('## ') or (FORM.search(sq(R[i][0])) and len(R[i][0]) < 60))), None)
     if e is None or len(R) - e < 5: return R[h + 1:], [], tidy(why, 60), first   # 새 본문을 못 찾으면 읽지 않는다
     return R[h + 1:e], R[e:], tidy(why, 60), first
+
+
+def quarter(c):
+    """('22.4Q), 2022년 4분기, 2025.07.01~2025.09.30 → '2022년 4분기'. 모르면 빈칸"""
+    c = c.strip('() '); m = re.search(r"(?:20)?(\d\d)\s*[년.\-/'’]?\s*\.?\s*([1-4])\s*(?:Q|분기|/4)", c, re.I)
+    if m: return f'20{m[1]}년 {m[2]}분기'
+    m = re.search(r'20(\d\d)[.\-년]\s*0?(\d+)[.\-월]\s*0?1일?\.?\s*[~\-]\s*(?:20)?(\d\d)[.\-년]\s*0?(\d+)', c)
+    return f'20{m[1]}년 {(int(m[2]) + 2) // 3}분기' if m and m[1] == m[3] and int(m[4]) - int(m[2]) == 2 and int(m[2]) % 3 == 1 else ''
 
 
 class Form:
@@ -107,6 +118,8 @@ def check(a, b, p):
 
 
 won = lambda v: '' if v is None else f'{int(v):,}원'
+def eok(v):   # 실적 두 값을 말할 때. 빼기표는 − (tidy 가 - 를 지운다)
+    a = abs(v) / 1e8; m = '−' if v < 0 else ''; return m + (f'{a / 1e4:.2f}조' if a >= 1e4 else f'{a:,.0f}억' if a >= 10 else f'{a:.1f}억' if a >= .05 else f'{abs(v) / 1e4:,.0f}만')
 PURP = [('시설자금', 'fclt'), ('영업양수자금', 'bsninh'), ('운영자금', 'op'), ('채무상환자금', 'dtrp'), ('타법인 증권 취득자금', 'ocsa'), ('기타자금', 'etc')]
 
 
@@ -121,19 +134,82 @@ def from_doc(ty, title, x):
         nonlocal ok
         d['amt'] = F.n(*names); b, p = F.n(*basis[0]), num(F.any(*basis[1])); ok = check(d['amt'], b, p)
         if p and ok is not False: d['pct'], d['of'] = p, of
-    if ty in ('con', 'end'):
+    row = lambda *a: next((r for r in R if len(r) > 1 and all(any(lab(c).startswith(sq(z)) for c in r[:-1]) for z in a)), None)   # 한 줄을 통째로 (값이 여럿인 줄)
+    one = lambda r: [c for i, c in enumerate(r) if not i or c != r[i - 1]]
+    if '기타주요경영사항' in s or '기타경영사항' in s:   # 철회 알림처럼 제목과 글만 있는 꼴. 무슨 일인지는 제목, 자세한 것은 글
+        d['t'] = tidy(F.any('제출사유', '제목'), 90); put('내용', F.any('주요내용'), 200); put('정한 날', F.any('결정(발생)일자', '결정(확인)일자', '이사회결의일(결정일)또는사실확인일')); key = d['t']
+    elif ty == 'perf' and '손익구조' in s:
+        u = {'천원': 1e3, '백만원': 1e6, '억원': 1e8, '원': 1}.get((re.search(r'단위\s*:?\s*(천원|백만원|억원|원)', x or '') or [0, ''])[1]); n1 = lambda c: None if nil(c) else num(c.replace('△', '-'))
+        ds = [day(c) for c in one(row('종료일') or [''])[1:]]; bas = F.any('재무제표의종류'); d['t'] = '실적이 크게 달라짐' + (f', {ds[0][:4]}년 {int(ds[0][4:6])}월 결산' if ds and ds[0] else '') + (f' ({bas})' if bas in ('연결', '별도', '개별') else '')
+        got = 0
+        for k, nm in (('매출액', '매출'), ('영업이익', '영업이익'), ('당기순이익', '순이익')):
+            r = next((one(r) for r in R if len(r) > 3 and lab(r[0]).split('(')[0] == k), None); v = [n1(c) for c in r[1:4]] if r else []
+            if u and len(v) == 3 and None not in v and abs(v[0] - v[1] - v[2]) <= max(2, abs(v[0]) * 1e-6): put(nm, f'{eok(v[1] * u)} → {eok(v[0] * u)} 원'); got += 1   # 검산: 올해 − 지난해 = 적힌 증감
+        put('까닭', F.any('매출액또는손익구조변동주요원인'), 200); key = got
+    elif ty == 'perf':
+        u = {'천원': 1e3, '백만원': 1e6, '억원': 1e8, '십억원': 1e9, '조원': 1e12, '원': 1}.get((re.search(r'단위\s*:?\s*(천원|백만원|십억원|억원|조원|원)', (x or '').replace('백만 원', '백만원').replace('억 원', '억원')) or [0, ''])[1]); n1 = lambda c: None if nil(c) else num(re.sub(r'^\((.+)\)$', r'-\1', c.replace('△', '-').replace('+', '')))
+        h = next((r for r in R if len(r) > 5 and lab(r[0]).startswith('구분') and re.search(r'\d\d', ' '.join(r[2:]))), None); per = quarter(h[2]) if h else ''; got = 0
+        d['t'] = ('연결 ' if '연결' in s else '') + '잠정 실적' + (f', {per}' if per else '')
+        for k, nm in (('매출액', '매출'), ('영업이익', '영업이익'), ('당기순이익', '순이익')):
+            r = next((r for r in R if len(r) in (7, 9) and lab(r[0]) == k and lab(r[1]) == '당해실적'), None)
+            if not (r and u and per): continue
+            a, b, g, w = (r[2], r[5], r[6], r[6]) if len(r) == 7 else (r[2], r[6], r[7], r[8]); a, b, g = n1(a), n1(b), n1(g.replace('%', ''))
+            if a is None or b is None: continue
+            if (b > 0 and g is not None and abs((a / b - 1) * 100 - g) <= max(.6, abs(g) * .02)) or (re.search('전환', w) and a * b < 0 and (a < 0) == ('적자' in w)) or (re.search('적자지속', sq(w)) and a < 0 and b < 0): put(nm, f'{eok(b * u)} → {eok(a * u)} 원'); got += 1   # 검산: 적힌 증감률이나 흑자, 적자 전환과 맞는 것만
+        key = got
+    elif ty == 'pledge':
+        i0 = next((i for i, r in enumerate(R) if '개별담보제공계약에관한사항' in sq(r[0]) and len(r) == 1), None); who, q = [], []
+        for r in R[i0 + 1:] if i0 is not None else []:
+            if len(r) == 1 and r[0].startswith('['): break
+            if re.fullmatch(r'\d+', r[0]) and len(r) >= 6: q.append(r); who.append(corp(r[1], 30))
+        me = F.any('명칭(성명,법인명,조합명,단체명)', '명칭(성명', '성명(명칭)'); a, b = F.n('담보설정금액총액(원)'), F.n('채무(차입)금액총액(원)'); who = [w for w in dict.fromkeys(who) if w and not nil(w)]
+        d.update(amt=a, t='최대주주 주식 담보' + (f', {corp(me, 30)}' if me else ''), who=(re.sub(r'\s*외( \d+[인곳명])?$', '', who[0]) + (f' 외 {len(who) - 1}곳' if len(who) > 1 else '')) if who else '')
+        c, e = F.any('누적담보제공주식총수(주)', ('담보제공내역', '누적담보제공주식총수(주)')), F.any(('공시일현재', '소유주식수(주)')); put('담보로 맡긴 주식', c + '주' if num(c) else ''); put('빌린 돈', won(b) if b else ''); g = F.any(('공시일현재', '지분율(%)')); put('지금 지분율', g + '%' if num(g) is not None else ''); g = F.any(('담보권전부실행시', '지분율(%)')) or next((r[-1] for r in R if len(r) > 2 and lab(r[0]).startswith('담보권전부실행시') and lab(r[1]) == '지분율(%)'), ''); put('담보를 다 잃으면 지분율', g + '%' if num(g) is not None else ''); put('가장 최근 계약한 날', F.any('담보권설정계약체결일'))
+        key = me and num(c) and (num(e) is None or num(c) <= num(e) * 1.0001 or len(q) > 1)
+    elif ty == 'own' and '양수도' in s:
+        sd = lambda w: next((r[i + 1] for r in R for i, c in enumerate(r[:-1]) if lab(c) == w and lab(r[i + 1]) != w), ''); a, b, c, e, f_ = sd('양도인'), sd('양수인'), F.n('양수도주식수(주)'), F.n('1주당가액(원)'), F.n('양수도대금(원)'); ok = None if not (c and e and f_) else abs(c * e / f_ - 1) < .02
+        d.update(amt=f_, t='최대주주가 바뀌는 주식 계약', who=corp(b), end=day(F.any('변경예정일자'))); put('파는 쪽', corp(a)); put('사는 쪽', corp(b)); put('주식 수', f'{int(c):,}주' if c else ''); put('바뀔 최대주주', corp(F.any('변경예정최대주주'))); g = F.any('예정소유비율(%)'); put('바뀐 뒤 지분율', g + '%' if num(g) is not None else ''); put('계약한 날', F.any('계약일자')); key = a and b and (c or f_) and not nil(a) and not nil(b)
+    elif ty == 'mkt' and s.startswith('주권매매거래정지'):
+        w = F.any('정지사유'); r = next((r for r in R if any('정지일시' in sq(c) for c in r[:-1])), []); q = [c for c in one(r)[1:] if '정지일시' not in sq(c)]; d['t'] = '주식 거래정지' + (f', {tidy(w, 40)}' if w else ''); put('까닭', w); put('멈춘 때', ' '.join(q[-2:])); put('풀리는 때', F.any('나.만료일시', '만료일시')); key = w and q
+    elif ty == 'mkt' and '불성실' in s: d['t'] = plain(title); put('어긴 것', F.any('불성실공시유형', '유형')); put('내용', F.any('내용', '불성실공시내용'), 160); put('예고한 날', F.any('지정예고일', '예고일자')); key = len(raw) > 1
+    elif ty == 'merge' and '분할합병' not in s and re.search('합병결정', s):
+        q = F.any(('합병상대회사', '회사명')) or F.any('합병상대회사'); d.update(t='합병' + (f', {corp(q, 40)}' if q else ''), who=corp(q), end=day(F.any(('합병일정', '합병기일')) or F.any('합병기일'))); put('방식', F.any('합병방법'), 120); put('합병 비율', F.any('합병비율'), 100); put('목적', F.any('합병목적'), 120); put('상대와의 관계', F.any(('합병상대회사', '회사와의관계'))); put('하는 일', F.any(('합병상대회사', '주요사업'))); key = q and F.any('합병방법', '합병목적')
+    elif ty == 'merge' and '주식교환' in s:
+        q = F.side('가.회사명') or F.any(('교환이전대상법인', '회사명')) or F.any(('교환이전대상법인', '가.회사명')); w = F.any('구분'); w = w if w in ('주식교환', '주식이전') else '주식교환'; d.update(t=f'{w}' + (f', {corp(q, 40)}' if q else ''), who=corp(q), end=day(F.any(('교환이전일정', '교환이전일자'), '교환이전일자'))); put('비율', F.any('교환이전비율'), 100); put('목적', F.any('교환이전목적'), 120); put('완전 모회사', corp(F.any('교환이전후완전모회사명'))); key = q
+    elif ty == 'merge' and '분할결정' in s:
+        q = F.any(('분할설립회사', '회사명')) or F.any(('분할설립회사', '분할설립회사명')); d.update(t='회사 분할' + (f', {corp(q, 40)}' if q else ''), end=day(F.any('분할기일', ('분할일정', '분할기일')))); put('방식', F.any('분할방법'), 120); put('목적', F.any('분할목적'), 120); put('비율', F.any('분할비율'), 100); put('새 회사가 할 일', F.any(('분할설립회사', '주요사업'))); key = q and F.any('분할방법')
+    elif ty == 'unbuy':
+        a = next((num(r[-1]) for r in R if lab(r[0]).startswith('계약금액') and any('해지전' in lab(c) for c in r[:-1])), None); d.update(amt=a, t='자기주식 신탁 해지', who=corp(F.any('해지기관'))); put('사유', F.any('해지목적'), 120); put('해지하는 날', F.any('해지예정일자')); put('돌려받는 것', F.any('해지후신탁재산의반환방법')); key = a
+    elif ty == 'etc' and ('풍문' in s or '조회공시' in s):
+        q = F.any('풍문또는보도의내용', '조회공시요구내용', '풍문또는보도의제목', '제목'); i0 = next((i for i, r in enumerate(R) if re.search('해명내용|답변내용', sq(r[0]))), None); w = '' if i0 is None else next((c for r in [R[i0][1:]] + R[i0 + 1:i0 + 3] for c in r if len(c) > 25), '')
+        d['t'] = ('거래소 물음에 대한 답' if '조회' in s else '보도에 대한 해명') + (f', {tidy(q, 70)}' if q else ''); put('보도한 곳', F.any('풍문또는보도의매체')); put('보도한 날', F.any('풍문또는보도의발생일자')); put('회사의 답', w, 220); put('다시 알리는 날', F.any('재공시예정일', '기한', ('재공시기한', '기한'))); key = q and w
+    elif ty == 'etc' and re.search('주식(분할|병합)결정', s):
+        w = '분할' if '분할' in s else '병합'; r = one(row('1주당가액') or []); q = [num(c) for c in r[-2:]]; d.update(t=f'주식 {w}' + (f', 액면 {q[0]:g}원 → {q[1]:g}원' if len(q) == 2 and None not in q else ''), end=day(F.any('신주권상장예정일'))); put('목적', F.any(f'주식{w}목적'), 120); r = one(row('발행주식총수', '보통주식(주)') or []); q2 = [num(c) for c in r[-2:]]; put('주식 수', f'{int(q2[0]):,}주 → {int(q2[1]):,}주' if len(q2) == 2 and None not in q2 else ''); put('새 주식 상장', F.any('신주권상장예정일')); key = len(q) == 2 and None not in q and (q[0] > q[1]) == (w == '분할')
+    elif ty == 'plan' and '제고계획' in s: d['t'] = '기업가치 제고 계획'; put('내용', F.any('주요내용'), 220); put('정한 날', F.any('결정일자')); key = F.any('주요내용')
+    elif ty == 'plan' and '장래사업' in s: d['t'] = '회사가 밝힌 계획, ' + tidy(F.any('장래계획사항'), 60); put('목적', F.any(('주요내용및추진일정', '목적')), 140); put('내용', F.any(('주요내용및추진일정', '세부내용')), 200); put('쓸 돈', F.any(('주요내용및추진일정', '예상투자금액')), 80); key = F.any('장래계획사항')
+    elif ty == 'red':
+        g = F.any(('감자비율', '보통주식(%)')); d.update(t='감자', end=day(F.any('감자기준일'))); 
+        if num(g): d['pct'], d['of'] = num(g), '보통주'
+        put('방법', F.any('감자방법'), 120); put('사유', F.any('감자사유'), 120); put('감자 기준일', F.any('감자기준일')); key = F.any('감자방법') or num(g)
+    elif ty == 'free':
+        c, n = [next((r[-1] for L, r in F.r if L[0].startswith(k) and any('보통' in l for l in L)), '') for k in ('신주의종류와수', '증자전발행주식총수')]; q = next((r[-1] for L, r in F.r if L[0].startswith('1주당신주배정') and any('보통' in l for l in L)), ''); d.update(t='무상증자', end=day(F.any('신주의상장예정일')))
+        if num(c) and num(n): d['pct'], d['of'] = round(num(c) / num(n) * 100, 2), '증자 전 주식'
+        put('새 보통주', c + '주' if num(c) else ''); put('배정 (한 주에)', q + '주' if num(q) else ''); put('배정 기준일', F.any('신주배정기준일')); put('상장 예정일', F.any('신주의상장예정일')); key = num(c)
+    elif ty == 'div' and s.startswith('주식배당'):
+        q = next((r[-1] for L, r in F.r if L[0].startswith('1주당배당주식수') and any('보통' in l for l in L)), ''); c = next((r[-1] for L, r in F.r if L[0].startswith('배당주식총수') and any('보통' in l for l in L)), ''); d.update(t='주식 배당' + (f', 보통주 한 주에 {q}주' if num(q) else '')); put('나눠 줄 보통주', c + '주' if num(c) else ''); put('배당 기준일', F.any('배당기준일')); key = num(q)
+    elif ty == 'con' or ty == 'end':
         money([('계약금액총액(원)',), '계약금액(원)', '확정계약금액', '해지금액(원)', '해지금액', '계약금액'], ([('최근매출액(원)',), '최근매출액'], ['매출액대비(%)', '매출액대비']), '최근 매출')
-        d.update(t=tidy(F.any('체결계약명', '해지계약명', '세부내용') or F.any('판매공급계약내용', '판매공급계약구분', '판매공급계약해지내용'), 70), who=corp(F.any('계약상대방', '계약상대')), s=day(F.any(('계약기간', '시작일'), '시작일')), end=day(F.any(('계약기간', '종료일'), '종료일')))
-        put('판매·공급지역', F.any('판매공급지역')); put('회사와의 관계', F.any('회사와의관계')); put('해지 사유', F.any('해지주요사유', '해지사유'), 120); put('공개를 미룬 날', F.any('유보기한')); put('조건', F.any('계약조건')) 
+        d.update(t=tidy(F.any('체결계약명', '해지계약명', '세부내용', '세부물건') or F.any('판매공급계약내용', '판매공급계약구분', '판매공급계약해지내용'), 70), who=corp(F.any('계약상대방', '계약상대')), s=day(F.any(('계약기간', '시작일'), '시작일')), end=day(F.any(('계약기간', '종료일'), '종료일')))
+        put('판매·공급지역', F.any('판매공급지역')); put('회사와의 관계', F.any('회사와의관계')); put('해지 사유', F.any('해지주요사유', '해지사유', '주요해지사유'), 120); put('공개를 미룬 날', F.any('유보기한')); put('조건', F.any('계약조건')) 
         key = d['t']
         if ty == 'end': d['end'] = ''
     elif ty == 'inv' and '시설투자' in s:
         money(['투자금액(원)', '투자금액'], (['자기자본(원)', '자기자본'], ['자기자본대비(%)', '자기자본대비']), '자기자본'); d.update(t=tidy(F.any('투자대상') or F.any('투자구분'), 70), s=day(F.any(('투자기간', '시작일'))), end=day(F.any(('투자기간', '종료일')))); put('투자 구분', F.any('투자구분')); put('투자 목적', F.any('투자목적'), 120); key = d['t']
     elif ty == 'inv' or (ty == 'sell' and '유형자산' in s):
-        w = '취득' if ty == 'inv' else '처분'; money([w + '금액(원)', w + '가액(원)', w + '금액'], (['자산총액(원)', '자산총액'], ['자산총액대비(%)', '자산총액대비']), '자산'); d.update(t=tidy(F.any(w + '물건명', '물건명', '취득대상', '자산명'), 60), who=corp(F.any('거래상대방', '거래상대', '거래상대방명')), end=day(F.any(w + '예정일자', '등기예정일자'))); put(w + ' 목적', F.any(w + '목적'), 120); key = d['t']
+        w = '취득' if ty == 'inv' else '처분'; money([w + '금액(원)', w + '가액(원)', w + '금액', '양수금액(원)', '양도금액(원)', '양수금액', '양도금액'], (['자산총액(원)', '자산총액', '지배회사의연결자산총액(원)', '연결자산총액(원)'], ['자산총액대비(%)', '자산총액대비', '지배회사의연결자산총액대비(%)', '연결자산총액대비(%)']), '자산'); d.update(t=tidy(F.any(w + '물건명', w + '목적물', '물건명', '취득대상', '자산명'), 60), who=corp(F.any('거래상대방', '거래상대', '거래상대방명') if '양수결정' not in s and '양도결정' not in s else F.side('회사명(성명)')), end=day(F.any(w + '예정일자', ('양수예정일자', '양수기준일'), ('양도예정일자', '양도기준일'), '등기예정일자'))); put(w + ' 목적', F.any(w + '목적', '양수목적', '양도목적'), 120); put('거래 상대와의 관계', F.any('회사와의관계')); key = d['t']
     elif ty in ('ma', 'sell'):
-        w = '취득' if ty == 'ma' else '처분'; nm = F.side('회사명') or F.any(('발행회사', '회사명')); money([w + '금액(원)', '양수금액(원)', '양도금액(원)'], (['자기자본(원)'], ['자기자본대비(%)']), '자기자본'); d.update(t=corp(nm, 50) + f' 지분 {w}', end=day(F.any(w + '예정일자', '양수예정일자', '양도예정일자')))
-        p = F.any((w + '후소유주식수및지분비율', '지분비율(%)')); put('거래 뒤 지분율', p + '%' if num(p) is not None else ''); put(w + ' 방법', F.any(w + '방법')); put(w + ' 목적', F.any(w + '목적'), 120); put('하는 일', F.side('주요사업')); put('회사와의 관계', F.side('회사와관계')); key = nm
+        w = '취득' if ty == 'ma' else '처분'; nm = F.side('회사명') or F.side('회사명(국적)') or F.any(('발행회사', '회사명')); nm = re.sub(r'^1\.\s*(.+?)\s*2\..*$', r'\1 외', nm); nm = re.sub(rf'\s*\((?:{LAND})[^()]*\)$', '', nm); nm = '' if re.fullmatch(rf'(?:{LAND})(\s*\([^()]*\))?', nm.strip()) else nm; money([w + '금액(원)', '양수금액(원)', '양도금액(원)'], (['자기자본(원)', '자기자본(원)(C)'], ['자기자본대비(%)']), '자기자본'); w2 = '양수' if '양수결정' in s else '양도' if '양도결정' in s else w; tr = next((r[i + 1] for r in R if '거래상대' in sq(r[0]) for i, c in enumerate(r[:-1]) if lab(c) == '회사명(성명)' and not nil(r[i + 1])), ''); d.update(who=corp(tr), t=(corp(nm, 50) + f' 지분 {w}').strip(), end=day(F.any(w + '예정일자', ('양수예정일자', '양수기준일'), ('양도예정일자', '양도기준일'), '양수예정일자', '양도예정일자')))
+        p = F.any((w + '후소유주식수및지분비율', '지분비율(%)'), (w2 + '후소유주식수및지분비율', '지분비율(%)')); put('거래 뒤 지분율', p + '%' if num(p) is not None else ''); put(w + ' 방법', F.any(w + '방법')); put(w + ' 목적', F.any(w + '목적', w2 + '목적'), 120); put('하는 일', F.side('주요사업')); put('회사와의 관계', F.side('회사와관계')); key = nm
     elif ty == 'div':
         p = next((v for L, r in F.r for v in [r[-1]] if L and L[0].startswith('1주당배당금') and any('보통' in l for l in L)), ''); y = next((v for L, r in F.r for v in [r[-1]] if L and L[0].startswith('시가배당') and any('보통' in l for l in L)), '')
         d.update(amt=F.n('배당금총액(원)', '배당금총액'), t=f"{F.any('배당구분') or '배당'}, 보통주 한 주에 {p}원" if num(p) else F.any('배당구분') or '배당', end=day(F.any('배당금지급예정일자'))); put('한 주에 (보통주)', p + '원' if num(p) else ''); put('시가배당률', y + '%' if num(y) else ''); put('배당 기준일', F.any('배당기준일')); key = d['amt'] or num(p)
@@ -150,31 +226,31 @@ def from_doc(ty, title, x):
         key = a or num(c)
     elif ty in ('cb', 'coco'):
         k = '전환' if '전환사채' in s else '교환' if '교환사채' in s else '행사'; d.update(amt=F.n('사채의권면(전자등록)총액(원)', '권면(전자등록)총액(원)', '사채의권면총액', '권면총액'), t={'전환': '전환사채', '교환': '교환사채', '행사': '신주인수권부사채'}[k] if ty == 'cb' else '조건부자본증권', end=day(F.any('사채만기일')))
-        put(k + '가액', F.any(k + '가액(원/주)', k + '가액')); q = num(F.any('주식총수대비비율(%)', '주식총수대비비율')); 
+        n0 = F.side('회차'); d['t'] += (f' 제{n0}회' if n0.isdigit() else '') + (f", {F.any('사채발행방법')}" if F.any('사채발행방법') in ('사모', '공모') else ''); g = F.any(k + '가액(원/주)', k + '가액'); put(k + '가액', g + '원' if num(g) else ''); q = num(F.any('주식총수대비비율(%)', '주식총수대비비율')); 
         if q: d['pct'], d['of'] = q, '주식 총수'
-        put('만기이자율', F.any('만기이자율(%)')); put('발행 방법', F.any('사채발행방법')); put('납입일', F.any('납입일')); key = d['amt']
+        g = F.any('만기이자율(%)'); put('만기이자율', g + '%' if num(g) is not None else ''); put('납입일', F.any('납입일')); P = {a: sum(num(r[-1]) or 0 for L, r in F.r if L[0].startswith('자금조달의목적') and any(l.startswith(sq(a)) for l in L)) for a, _ in PURP}; put('자금 용도', ', '.join(f'{a} {won(v)}' for a, v in P.items() if v), 140); key = d['amt']
     elif ty == 'guar':
         w, who = ('채무보증금액(원)', '채무자') if '채무보증' in s else ('담보설정금액(원)', '채무자') if '담보' in s else ('대여금액(원)', '대여상대') if '대여' in s else ('채무인수금액(원)', '채무자'); money([w], (['자기자본(원)'], ['자기자본대비(%)']), '자기자본')
-        d.update(t={'채무보': '채무보증', '담보': '담보 제공', '대여': '금전 대여', '채무인': '채무 인수'}[re.search('채무보|담보|대여|채무인', s)[0]], who=corp(F.side(who) or F.any(who)), s=day(F.any('시작일')), end=day(F.any('종료일'))); put('회사와의 관계', F.any('회사와의관계')); put('채권자', F.any('채권자')); t = F.any('채무보증총잔액(원)', '담보제공총잔액(원)', '금전대여총잔액(원)'); put('총잔액', t + '원' if num(t) else ''); put('대여 목적', F.any('금전대여목적')); key = d['amt'] and d['who']
+        d.update(t={'채무보': '채무보증', '담보': '담보 제공', '대여': '금전 대여', '채무인': '채무 인수'}[re.search('채무보|담보|대여|채무인', s)[0]], who=corp(F.side(who) or F.side('성명(법인명)') or F.any(who)), s=day(F.any('시작일')), end=day(F.any('종료일'))); put('회사와의 관계', F.any('회사와의관계')); put('채권자', F.any('채권자')); t = F.any('채무보증총잔액(원)', '담보제공총잔액(원)', '금전대여총잔액(원)'); put('총잔액', t + '원' if num(t) else ''); put('대여 목적', F.any('금전대여목적')); key = d['amt'] and d['who']
     elif ty == 'loan':
         money(['차입금액(원)', '단기차입금증가금액(원)', '차입금액'], (['자기자본(원)'], ['자기자본대비(%)']), '자기자본'); d['t'] = '단기차입금 증가'; put('차입 목적', F.any('차입목적')); put('차입 형태', F.any('차입형태')); key = d['amt']
     elif ty == 'law':
         nm = next((c for L, r in F.r if '사건의명칭' in L[0] for c in r[1:] if lab(c) != '사건의명칭'), ''); money(['청구금액(원)', '판결결정금액(원)', '부과금액(원)', '청구금액'], (['자기자본(원)'], ['자기자본대비(%)']), '자기자본')
         d.update(t=('벌금·과징금' if '벌금' in s else '판결' if '판결' in s else '소송 제기') + (', ' + tidy(nm, 50) if nm else ''), who=corp(F.any('원고(신청인)', '원고', '부과기관', '처벌부과기관'))); put('판결 내용', F.any('판결결정내용'), 160); put('청구 내용', F.any('청구내용'), 160); put('관할 법원', F.any('관할법원')); put('확인한 날', F.any('확인일자')); key = nm or d['amt']
-    elif ty == 'stop' and '중대재해' in s: d.update(t='중대재해 발생'); put('무슨 일', F.any('재해발생내용', '중대재해개요', '재해내용'), 140); put('일어난 날', F.any('재해발생일자', '발생일자')); key = raw
+    elif ty == 'stop' and '중대재해' in s: d.update(t='중대재해 발생'); put('무슨 일', F.any('재해발생내용', '중대재해개요', '재해내용', '발생재해내용', ('중대재해내용', '발생재해내용')), 140); put('다치거나 숨진 사람', ', '.join(f'{b} {v}명' for a, b in (('사망자수', '사망'), ('부상자수', '부상')) for v in [F.any(a, ('중대재해내용', a))] if num(v))); put('일어난 곳', F.any('발생장소', ('중대재해내용', '발생장소'))); put('일어난 날', F.any('재해발생일자', '중대재해발생일자', '발생일자')); key = raw
     elif ty == 'stop':
-        money(['생산중단분야의매출액(원)', '영업정지금액(원)', '영업정지분야의매출액(원)', '거래중단금액(원)', '거래중단금액'], (['최근매출액(원)', '최근매출총액(원)', '최근매출총액'], ['매출액대비(%)', '매출액대비']), '최근 매출')
-        w = '생산중단' if '생산' in s else '영업정지' if '영업정지' in s else '거래중단'; d.update(t=w + (f", {tidy(F.any(w + '분야', '거래상대방', '거래상대'), 40)}" if F.any(w + '분야', '거래상대방', '거래상대') else ''), end=day(F.any('생산재개예정일자', '영업재개예정일자'))); put('사유', F.any(w + '사유', '중단사유'), 140); put('중단한 날', F.any(w + '일자', '중단일자')); key = F.any(w + '사유', '중단사유') or d['amt']
+        money(['생산중단분야의매출액(원)', '영업정지금액(원)', '영업정지분야의매출액(원)', '거래중단금액(원)', '거래중단금액', '해당거래처에대한매출액(원)'], (['최근매출액(원)', '최근매출총액(원)', '최근매출총액'], ['매출액대비(%)', '매출액대비']), '최근 매출')
+        w = '생산중단' if '생산' in s else '영업정지' if '영업정지' in s else '거래중단'; d.update(t=w + (f", {tidy(F.any(w + '분야', '거래상대방', '거래상대'), 40)}" if F.any(w + '분야', '거래상대방', '거래상대') else ''), end=day(F.any('생산재개예정일자', '영업재개예정일자'))); d['t'] = ('취소된 ' if re.search('취소 ?확정|처분 ?취소$|처분이? ?취소(되|됨)', F.any(w + '내용')) else '') + d['t']; put('내용', F.any(w + '내용'), 120); put('사유', F.any(w + '사유', '중단사유'), 140); put('중단한 날', F.any(w + '일자', '중단일자')); key = F.any(w + '사유', '중단사유') or d['amt']
     elif ty == 'own':
         g = lambda a, b: next((r[-1] for L, r in F.r if a in L and any(l.startswith(b) for l in L) and not nil(r[-1])), ''); a, b = g('변경전', '최대주주등') or g('변경전', '최대주주'), g('변경후', '최대주주등') or g('변경후', '최대주주')
         q = [num(g(z, '소유비율')) for z in ('변경전', '변경후')]; d.update(t='최대주주 변경', who=corp(b)); put('바뀌기 전', corp(a) + (f' {q[0]:g}%' if q[0] is not None else '')); put('바뀐 뒤', corp(b) + (f' {q[1]:g}%' if q[1] is not None else '')); put('사유', F.any('변경사유'), 120); put('인수 목적', F.any('지분인수목적')); put('바뀐 날', F.any('변경일자'))
-        key = a and b and all(v is None or 0 <= v <= 100 for v in q)
-    elif ty == 'etc': d['t'] = tidy(F.any('제목'), 90); put('확인한 날', F.any('이사회결의일(결정일)또는사실확인일')); key = d['t']
+        key = a and (b or F.any('변경사유')) and all(v is None or 0 <= v <= 100 for v in q)
+    elif ty == 'etc': d['t'] = tidy(F.any('제목'), 90); put('내용', F.any('주요내용'), 200); put('확인한 날', F.any('이사회결의일(결정일)또는사실확인일')); key = d['t']
     elif ty == 'ceo':
-        g = lambda a: next((r[-1] for L, r in F.r if a in L and not nil(r[-1])), ''); d.update(t='대표이사 변경', who=tidy(g('변경후'), 40)); put('바뀌기 전', g('변경전')); put('바뀐 뒤', g('변경후')); put('사유', F.any('변경사유')); put('바뀐 날', F.any('변경일자')); key = g('변경후')
+        g = lambda a: next((r[-1] for L, r in F.r if any(l == a or l == a + '대표이사' for l in L) and not nil(r[-1])), ''); d.update(t='대표이사 변경', who=tidy(g('변경후'), 40)); put('바뀌기 전', g('변경전')); put('바뀐 뒤', g('변경후')); put('사유', F.any('변경사유')); put('바뀐 날', F.any('변경일자', '변경일')); key = g('변경후')
     elif ty == 'buy':
-        a = sum(num(r[-1]) or 0 for L, r in F.r if L[0].startswith('취득예정금액')); d.update(amt=F.n('계약금액(원)', '계약금액') if '신탁' in s else a or None, t='자기주식 취득 신탁' if '신탁' in s else '자기주식 취득', s=day(F.any('시작일')), end=day(F.any('종료일'))); put('목적', F.any('취득목적', '계약목적')); key = d['amt']
-    elif ty == 'give': a = sum(num(r[-1]) or 0 for L, r in F.r if L[0].startswith('처분예정금액')); d.update(amt=a or None, t='자기주식 처분', end=day(F.any('종료일'))); put('목적', F.any('처분목적')); key = d['amt']
+        a = sum(num(r[-1]) or 0 for L, r in F.r if L[0].startswith('취득예정금액')); d.update(amt=F.n('계약금액(원)', '계약금액') if '신탁' in s else a or None, t='자기주식 취득 신탁' if '신탁' in s else '자기주식 취득', s=day(F.any('시작일')), end=day(F.any('종료일'))); c = next((r[-1] for L, r in F.r if L[0].startswith('취득예정주식') and any('보통' in l for l in L)), ''); put('살 보통주', c + '주' if num(c) else ''); put('목적', F.any('취득목적', '계약목적'), 120); key = d['amt'] or num(c)
+    elif ty == 'give': a = sum(num(r[-1]) or 0 for L, r in F.r if L[0].startswith('처분예정금액')); d.update(amt=a or None, t='자기주식 처분', end=day(F.any('종료일'))); c = next((r[-1] for L, r in F.r if L[0].startswith('처분예정주식') and any('보통' in l for l in L)), ''); put('팔거나 줄 보통주', c + '주' if num(c) else ''); put('목적', F.any('처분목적'), 120); q = F.any('처분상대방'); put('누구에게', '' if re.search('참조|참고|하단', q) else q); key = d['amt']
     else: return None
     if not key: return None
     slip = next((v for f, _, b in fixes(fix) if b and d.get('amt') and re.search('금액|총액', f) and not re.search('해지|기준', f) for v in [num(b)] if v and round(d['amt'] / v, 3) in (10, 100, 1000, .1, .01, .001)), None)

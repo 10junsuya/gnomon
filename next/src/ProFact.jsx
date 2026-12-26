@@ -39,6 +39,18 @@ export function GoodsSide({c, i}) {
   return <div className="tsrc gdx"><h2>{x.name}</h2><p className="chw">{x.g}</p><Art c={c} k={x.art} /><p className="gl">{x.one}</p><p>{x.body}</p><dl>{(x.specs || []).map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl><p className="tno">{c.asof} 기준으로 정리한 노몬 회사 페이지의 내용이에요.</p></div>;
 }
 
+/* 공장이 없는 회사: 생산 대신 무엇을 팔아 버나. 보고서의 제품별 매출 표 (tools/prosale.py) */
+const soldNo = Z => (Z.k == null ? '회사 전체 매출과는 맞춰 보지 못한 표예요.' : Math.abs(Z.k - 1) < 0.012 ? '' : Z.k < 1 ? `이 표의 합계는 회사 전체 매출의 ${Z.k < 0.1 ? pc(Z.k * 100) : Math.round(Z.k * 100) + '%'}예요. 한 사업이나 본사만 적은 표일 수 있어요.` : '이 표의 합계는 회사 매출보다 커요. 회사끼리 사고판 것을 빼기 전이거나 다른 기준으로 적은 표일 수 있어요.');
+const wonS = v => (v < 0 ? '−' + won(-v) : v === 0 ? '0' : won(v));
+function Sold({f, Z, on, pick, cut, Rest}) {
+  const R = Z.r, P1 = Z.t1 != null && R.some(r => r[5] != null), kd = R.some(r => r[2]), n = 3 + P1 + kd, no = soldNo(Z); let g0 = '';
+  return <section><h2>무엇을 팔아 버나 <small>{f.y}년 사업보고서</small></h2>
+    <table className="ft b"><thead><tr><th>제품이나 서비스</th>{kd && <th className="t">갈래</th>}<th>매출</th><th>비중</th>{P1 && <th>{f.y - 1}년</th>}</tr></thead>
+      <tbody>{cut(R, 's').map((r, i) => { const h = r[0] !== g0 && (r[0] || '그 밖'); g0 = r[0]; return [h && <tr key={'g' + i} className="g"><th colSpan={n}>{h}</th></tr>, <tr key={i} {...pick('s', i)}><th scope="row"><button type="button" aria-pressed={on('s', i)}>{r[1]}</button></th>{kd && <td className="t">{r[2]}</td>}<td>{wonS(r[3])}</td><td>{pc(r[4]).replace('-', '−')}</td>{P1 && <td>{r[5] == null ? '' : wonS(r[5])}</td>}</tr>]; })}
+        {R.length > 1 && <tr><th scope="row">모두</th>{kd && <td />}<td>{won(Z.t)}</td><td />{P1 && <td>{won(Z.t1)}</td>}</tr>}</tbody></table>
+    <Rest a={R} k="s" />{no && <p className="fno">{no}</p>}</section>;
+}
+
 export function FactMid({f, sel, setSel, bare}) {
   const [more, setMore] = useState({});
   const Y = [f.y, f.y - 1, f.y - 2].map(String), M = f.make || [], B = f.buy || [], N = 14;
@@ -46,9 +58,10 @@ export function FactMid({f, sel, setSel, bare}) {
   const on = (k, i) => sel.k === k && sel.i === i, pick = (k, i) => ({onClick: () => setSel({k, i}), className: on(k, i) ? 'on' : ''});
   const cut = (a, k) => (more[k] || a.length <= N + 3 ? a : a.slice(0, N)), Rest = ({a, k}) => a.length > N + 3 && !more[k] && <button type="button" className="fmore" onClick={() => setMore(o => ({...o, [k]: 1}))}>나머지 {a.length - N}줄 보기</button>;
   const head = t => (t.includes(' > ') ? t.split(' > ')[0] : ''), tail = t => (t.includes(' > ') ? t.split(' > ').slice(1).join(', ') : t), sup = B.some(b => b.s.length), amt = B.some(b => b.a != null || b.a0 != null);
-  const S = f.sale || [];
-  if (!M.length && !B.length && !S.length) return bare ? <p className="fno">사업보고서에서 공장이나 원재료 표는 찾지 못했어요.</p> : <p className="tnone">{f.y ? `이 회사의 ${f.y}년 사업보고서에서` : '이 회사는 받아 둔 사업보고서가 없어서'} 생산이나 원재료 표를 읽지 못했어요.</p>;
+  const S = f.sale || [], Z = !M.length && !S.length ? f.sold : null, G9 = !M.length ? f.way : null;
+  if (!M.length && !B.length && !S.length && !Z && !G9) return bare ? <p className="fno">사업보고서에서 공장이나 원재료 표는 찾지 못했어요.</p> : <p className="tnone">{f.y ? `이 회사의 ${f.y}년 사업보고서에서 생산, 원재료, 제품별 매출 표를 찾지 못했어요.` : '이 회사는 받아 둔 사업보고서가 없어요.'}</p>;
   return <div className="fx">
+    {Z && <Sold f={f} Z={Z} on={on} pick={pick} cut={cut} Rest={Rest} />}{G9 && <section><h2>판매 경로 <small>{f.y}년 사업보고서</small></h2>{G9.map((q, i) => (q.includes(' | ') ? <Quote key={i} q={q} /> : <p key={i} className="fno">{q}</p>))}</section>}
     {S.length > 0 && <section><h2>제품별 매출 <small>{f.y}년 사업보고서</small></h2>
       {S.map((t, k) => <table key={k} className="ft b"><thead><tr><th>제품</th><th>매출</th><th>비중</th></tr></thead><tbody>{t.r.map((r, i) => <tr key={i} title={r[3]}><th scope="row">{r[0]}</th><td>{won(r[1])}</td><td>{pc(r[2])}</td></tr>)}<tr><th scope="row">모두</th><td>{won(t.t)}</td><td /></tr></tbody></table>)}
       <p className="fno">AI 두 개가 같게 읽고 합계까지 맞은 표만 보여 줘요.{S[0].b ? '' : ' 회사 전체 매출과는 다를 수 있어요.'}</p></section>}
@@ -60,14 +73,15 @@ export function FactMid({f, sel, setSel, bare}) {
       <Rest a={M} k="m" />{M.some(r => !r.u && [r.cap, r.out].some(o => Object.values(o).some(v => v != null))) && <p className="fno">단위가 빈 줄은 보고서에서 단위를 찾지 못했어요. 물량인지 금액인지 원문에서 확인하세요.</p>}{partOf(f, 'make') && <p className="fno">{partOf(f, 'make')}</p>}{M.some(r => Y.some(y => rateOf(r, y)?.[1])) && <p className="fno">기울인 가동률은 노몬이 실적 ÷ 능력으로 셈한 거예요. 회사가 적은 가동률과 다를 수 있어요.</p>}</section>}
     {B.length > 0 && <section><h2>원재료 <small>{f.y}년 사업보고서</small></h2>
       <table className="ft b"><thead><tr><th>재료</th><th className="t">어디에 쓰나</th>{amt && <th>산 금액</th>}<th>비중</th>{sup && <th className="t">매입처</th>}</tr></thead>
-        <tbody>{group(cut(B, 'b'), r => r.g).map(([g, a]) => [g && <tr key={g} className="g"><th colSpan="5">{g}</th></tr>, ...a.map(([r, i]) => <tr key={i} {...pick('b', i)}><th scope="row"><button type="button" aria-pressed={on('b', i)}>{r.i}</button></th><td className="t">{r.use || r.k}</td>
+        <tbody>{group(cut(B, 'b'), r => r.g).map(([g, a]) => [g && <tr key={g} className="g"><th colSpan="5">{g}</th></tr>, ...a.map(([r, i]) => <tr key={i} {...pick('b', i)}><th scope="row"><button type="button" aria-pressed={on('b', i)}>{r.i}{r.d && !(r.use || r.k || '').includes(r.d) && `, ${r.d}`}</button></th><td className="t">{r.use || r.k}</td>
           {amt && <td>{r.a != null ? won(r.a) : r.a0 != null ? fx0(r.a0, r.u) : ''}</td>}<td>{r.p != null ? pc(r.p) : ''}{r.p != null && r.pb && r.pb !== '전체' && r.pb !== r.g && <small> {inOf(r)}</small>}</td>{sup && <td className="t">{r.s.map(x => x[0]).join(', ')}</td>}</tr>)])}</tbody></table>
       <Rest a={B} k="b" />{B.some(b => b.p != null && b.pb && b.pb === b.g) && <p className="fno">비중은 묶음 이름 안에서 차지하는 몫이에요.</p>}{(partOf(f, 'buy') || shareSum(f)) && <p className="fno">{partOf(f, 'buy') || shareSum(f)}</p>}{!sup && <p className="fno">{f.nou ? '회사가 매입처 이름을 밝히지 않았어요.' : f.xu ? `이 표에는 이름이 없지만 보고서의 다른 곳에 나와요: ${f.xu.slice(0, 5).map(x => x[0]).join(', ')}.` : '이 표에는 매입처 이름이 없어요.'}</p>}</section>}
   </div>;
 }
 
 export function FactSide({f, sel, go}) {
-  const m = sel.k === 'm' ? f.make?.[sel.i] : null, b = sel.k === 'b' ? f.buy?.[sel.i] : null, Y = [f.y, f.y - 1, f.y - 2].map(String);
+  const z = sel.k === 's' && !f.make?.length ? f.sold?.r[sel.i] : null, m = sel.k === 'm' ? f.make?.[sel.i] : null, b = sel.k === 'b' ? f.buy?.[sel.i] : null, Y = [f.y, f.y - 1, f.y - 2].map(String);
+  if (z) return <div className="tsrc"><h2>{z[1]}</h2><p className="big">{wonS(z[3])}{z[3] ? ' 원' : ''}<small>{f.y}년 매출</small></p><dl><dt>비중</dt><dd>{pc(z[4]).replace('-', '−')}</dd>{z[5] != null && <><dt>{f.y - 1}년</dt><dd>{wonS(z[5])}{z[5] ? ' 원' : ''}</dd></>}{z[0] && <><dt>묶음</dt><dd>{z[0]}</dd></>}{z[2] && <><dt>갈래</dt><dd>{z[2]}</dd></>}</dl><p className="tno">비중은 이 표의 합계로 나눠 셈했어요.{z[6].includes(' // ') && ' 내수와 수출로 나눠 적은 줄은 더했어요.'}{soldNo(f.sold) && ' ' + soldNo(f.sold)}</p><h3>원문</h3>{z[6].split(' // ').map((q, i) => <Quote key={i} q={q} />)}<File f={f} /></div>;
   if (!m && !b) return <div className="tsrc"><p className="tno">그림이나 줄을 누르면 자세한 내용을 여기에 보여 줘요.</p>{f.r && <File f={f} />}</div>;
   if (m) {
     const y = Y.find(q => rateOf(m, q) || m.out[q] != null || m.cap[q] != null), v = rateOf(m, y), a = m.out[y], c = m.cap[y], u = m.u ? ' ' + m.u.replace(/\([^)]*$/, '') : '';
@@ -78,7 +92,7 @@ export function FactSide({f, sel, go}) {
       {m.h && <><h3>회사의 산식</h3><p className="how">실제 가동 시간 ÷ 가동할 수 있는 시간</p><p className="how num">{n0(m.h[0])} ÷ {n0(m.h[1])} = {pc(m.h[0] / m.h[1] * 100)}</p></>}
       <p className="tno">가동률을 재는 법은 회사마다 달라요. 시간으로 재는 곳도, 개수로 재는 곳도 있어요.</p><h3>원문</h3>{m.q.map((q, i) => <Quote key={i} q={q} />)}<File f={f} /></div>;
   }
-  return <div className="tsrc"><h2>{b.i}</h2><p className="big">{b.a != null ? won(b.a) + ' 원' : b.p != null && b.a0 == null ? pc(b.p) : b.a0 != null ? fx0(b.a0, b.u) : ''}<small>{b.a != null || b.a0 != null ? `${f.y}년에 산 금액` : b.p != null ? inOf(b) || '비중' : ''}</small></p>
+  return <div className="tsrc"><h2>{b.i}{b.d && `, ${b.d}`}</h2><p className="big">{b.a != null ? won(b.a) + ' 원' : b.p != null && b.a0 == null ? pc(b.p) : b.a0 != null ? fx0(b.a0, b.u) : ''}<small>{b.a != null || b.a0 != null ? `${f.y}년에 산 금액` : b.p != null ? inOf(b) || '비중' : ''}</small></p>
     <dl>{b.p != null && <><dt>비중</dt><dd>{inOf(b) && `${inOf(b)} `}{pc(b.p)}</dd></>}{b.use && <><dt>쓰는 곳</dt><dd>{b.use}</dd></>}{b.k && <><dt>종류</dt><dd>{b.k}</dd></>}</dl>{b.p != null && !inOf(b) && <p className="tno">{b.pb ? '비중은 이 표에 적힌 매입액 모두에서 차지하는 몫이에요.' : '비중은 회사 전체가 아니라 사업부 안의 몫일 수 있어요.'}</p>}{b.x && <p className="tno">보고서의 단위가 이상해서 금액은 보이지 않게 했어요.</p>}
     {b.s.length > 0 && <><h3>매입처</h3><ul className="fs">{b.s.map(([n, c]) => <li key={n}>{c && window.PROKR?.co[c] ? <button type="button" className="open" onClick={() => go(c)}>{n}</button> : n}</li>)}</ul></>}
     <h3>원문</h3><Quote q={b.q} /><File f={f} /></div>;
@@ -97,10 +111,10 @@ const say = (r, d, b, p) => {
 export function chainFact(f) {
   if (!f?.r) return null; const S = new Map(), T = f.top, sum = a => a.reduce((x, y) => x + y, 0);
   const many1 = new Set((f.buy || []).filter(b => b.s.length).map(b => b.g).filter(Boolean)).size > 1;   // 부문이나 자회사가 둘 이상이면 어디서 산 것인지 붙여요
-  (f.buy || []).forEach(b => b.s.forEach(([n, c]) => { if (!S.has(n)) S.set(n, {n, t: c, w: [], q: []}); const s = S.get(n), who = b.co || (many1 && b.g !== b.i ? b.g : ''), w = who && who.length <= 45 ? `${b.i} (${who.replace(/^㈜|㈜$|^\(주\)|\(주\)$|주식회사/g, '').trim()})` : b.i; if (!s.w.includes(w)) s.w.push(w); s.q.push(['r', b.q, b.a, b.s.length, b.m]); }));
+  (f.buy || []).forEach(b => b.s.forEach(([n, c]) => { if (!S.has(n)) S.set(n, {n, t: c, w: [], q: []}); const s = S.get(n), who = b.co || (many1 && b.g !== b.i ? b.g : ''), bi = b.d ? `${b.i}, ${b.d}` : b.i, w = who && who.length <= 45 ? `${bi} (${who.replace(/^㈜|㈜$|^\(주\)|\(주\)$|주식회사/g, '').trim()})` : bi; if (!s.w.includes(w)) s.w.push(w); s.q.push(['r', b.q, b.a, b.s.length, b.m]); }));
   const up = [...S.values()].map(s => { const one = s.q.every(q => q[2] != null && q[3] === 1), v = one ? sum(s.q.map(q => q[2])) : 0, many = one && s.q.some(q => q[4]); return {many, tag: many ? '다른 곳까지 합친 금액' : '', n: s.n, t: s.t, what: s.w.slice(0, 3).join(', '), amt: v ? won(v) : '', v, q: s.q}; }).sort((a, b) => !!a.many - !!b.many || b.v - a.v);
   if (!up.length) (f.xu || []).forEach(([n, c, q]) => up.push({n, t: c, what: '', amt: '', tag: '', v: 0, q: [['r', q, null, 1, 0]]}));
-  const items = up.length ? [] : (f.buy || []).filter(b => (b.a > 0 || b.a0 > 0 || b.p > 0) && !/^기 ?타/.test(b.i)).map((b, i) => ({id: `산 것 ${i}`, item: 1, n: b.i.split(' > ').join(', '), what: [b.g, b.use].filter(Boolean).join(', '), amt: b.a > 0 ? won(b.a) : b.a0 > 0 ? fx0(b.a0, b.u) : pc(b.p), tag: b.p > 0 && (b.a > 0 || b.a0 > 0) ? `${b.pb === b.g && inOf(b) ? '이 묶음 안에서' : inOf(b) || '비중'} ${pc(b.p)}` : b.pb === b.g && inOf(b) ? '이 묶음 안에서' : inOf(b), v: b.a || b.w || 0, sort: b.p || 0, q: [['r', b.q]]})).sort((a, b) => b.v - a.v || b.sort - a.sort).slice(0, 12);
+  const items = up.length ? [] : (f.buy || []).filter(b => (b.a > 0 || b.a0 > 0 || b.p > 0) && !/^기 ?타/.test(b.i)).map((b, i) => ({id: `산 것 ${i}`, item: 1, n: b.i.split(' > ').join(', ') + (b.d ? `, ${b.d}` : ''), what: [b.g, b.use].filter(Boolean).join(', '), amt: b.a > 0 ? won(b.a) : b.a0 > 0 ? fx0(b.a0, b.u) : pc(b.p), tag: b.p > 0 && (b.a > 0 || b.a0 > 0) ? `${b.pb === b.g && inOf(b) ? '이 묶음 안에서' : inOf(b) || '비중'} ${pc(b.p)}` : b.pb === b.g && inOf(b) ? '이 묶음 안에서' : inOf(b), v: b.a || b.w || 0, sort: b.p || 0, q: [['r', b.q]]})).sort((a, b) => b.v - a.v || b.sort - a.sort).slice(0, 12);
   const dn = (f.cust || []).map(([n, c, r, d, b]) => { const pr = r.find(x => x[1] != null), p = pr?.[1], den = p != null ? pr[3] || '모름' : '', many = !!pr?.[4], v = sum(d.map(x => (x[1] || 0) / 1e8)); const sb = [...new Set(d.map(x => x[5]).filter(Boolean))]; return {n, t: c, v, p, den, many, tag: p == null ? '' : [many && '여러 곳 합', BASE[den]?.[0]].filter(Boolean).join(', '), sub: sb.length ? sb[0] + (sb.length > 1 ? ` 등 ${sb.length}곳` : '') : '', what: say(r, d, b, p), old: p == null && d.length > 0 && d.every(over), nd: p == null ? d.filter(x => x[1]).length : 0, amt: p != null ? pc(p) : v ? won(v) : '', q: [...r.map(x => ['r', x[2]]), ...d.map(x => ['d', ...x]), ...b.map(x => ['b', x[1]])], two: (r.length > 0) + (d.length > 0) + (b.length > 0) > 1};
   }).sort((a, b) => (b.p || 0) - (a.p || 0) || a.old - b.old || b.v - a.v);
   const g = [['계약 공시가 있는 곳', dn.filter(x => x.q.some(q => q[0] === 'd'))], ['사업보고서에 적힌 곳', dn.filter(x => !x.q.some(q => q[0] === 'd') && x.q.some(q => q[0] === 'r'))], ['상대 회사가 적은 곳', dn.filter(x => x.q.every(q => q[0] === 'b'))]].filter(x => x[1].length);
