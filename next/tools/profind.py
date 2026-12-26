@@ -285,6 +285,33 @@ def dates(E):
                 if z[1] in D: z[2:] = [z[2] if len(z) > 2 else 0, None, None, D[z[1]]]; n += 1
     print('합병과 분할의 기일', n)
 
+PLANT = re.compile(r'공장|(?:생산|제조) ?(?:시설|설비|라인|동|기지|거점|센터)[^/]{0,24}(?:신설|신축|증설|증축|확장|확충|확대|건설|구축|조성)|증설|제조시설')
+NOTP = re.compile(r'항공기|선박|(?:컨테이너|벌크|유조|운반)선|VLCC|VLGC|CBM|\d척|호텔|데이터 ?센터|물류센터')
+def parts(E):
+    """시설투자와 부동산 취득 가운데 공장만(plant), 분할만(spin), 주식교환과 이전만(swap). 공시 제목과 회사가 적은 구분, 목적, 물건 이름으로 가른다.
+    내용을 못 읽은 시설투자는 공장이라고도 아니라고도 하지 않고 번호를 px 에 남긴다. 돌려줌: {회사: [[날짜, 번호, 자회사]]}"""
+    n = collections.Counter(); px = {}
+    for c in E:
+        for k in ('plant', 'spin', 'swap'): E[c].pop(k, None)
+        if not (E[c].get('fac') or E[c].get('split')): continue
+        I = {}
+        if os.path.exists(PUB + 'evx/' + c + '.js'):
+            for e in js(PUB + 'evx/' + c + '.js')['i']:
+                for no in [e['no'], e.get('no0'), *[x[1] for x in e.get('fix') or []]]:
+                    if no and (no not in I or I[no].get('u')): I[no] = e
+        for z in E[c].get('fac') or []:
+            e = I.get(z[1]); t = ' / '.join([e.get('t') or '', *[str(x[1]) for x in e.get('raw') or [] if len(x) == 2 and re.search('구분|목적|무엇|물건', str(x[0]))]]) if e else ''
+            if not e or e.get('u') and not PLANT.search(t): px.setdefault(c, []).append(z[:3]); n['모름'] += 1
+            elif PLANT.search(re.sub('공장 ?자동화', '', t)) and not NOTP.search(e.get('t') or ''): E[c].setdefault('plant', []).append(list(z)); n['공장'] += 1
+            else: n['공장 아님'] += 1
+        for z in E[c].get('split') or []:
+            t = (I.get(z[1]) or {}).get('t') or ''; k = 'swap' if re.search('교환|이전', t) else 'spin' if '분할' in t else None; n[k or '못 가름'] += 1
+            if k: E[c].setdefault(k, []).append(list(z))
+    print('가른 공시', dict(n)); return px
+def split_only():
+    """공시 목록과 숫자는 그대로 두고 가른 것만 새로"""
+    p = PUB + 'find.js'; s = open(p, encoding='utf-8').read(); o = json.loads(s[s.index('=') + 1:].rstrip().rstrip(';')); o['px'] = parts(o['ev'])
+    open(p + '.new', 'w', encoding='utf-8').write('window.PROFIND=' + json.dumps(o, ensure_ascii=False, separators=(',', ':')) + ';'); os.replace(p + '.new', p)
 def main(src, repo):
     sq = lambda t: re.sub(r'\(.*?\)|[\s·ㆍ,.]', '', t); G = lambda *a: subprocess.run(['git', '-C', repo, *a], capture_output=True, check=True).stdout
     E = collections.defaultdict(lambda: collections.defaultdict(list)); un = collections.Counter(); last = ''; R = [(k, re.compile(p)) for k, p in EV]; seen = set()
@@ -302,8 +329,8 @@ def main(src, repo):
             elif not re.search('기업설명회|소유주식|주주총회|감사보고서|주주명부|기준가|안내공시|보고서|풍문|주식명의|추가상장|변경상장', z): un[z[:24]] += 1
     for c in E:
         for k in E[c]: E[c][k].sort(reverse=True); E[c][k] = E[c][k][:12]
-    putgoods(); F = facts(); reorgs(E); amounts(E, last); dates(E)
-    out = {'asof': last, 'ev': E, 'f': F, 'cu': abroad(buyers()), 'su': sellers()}; s = 'window.PROFIND=' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';'; open(PUB + 'find.js', 'w', encoding='utf-8').write(s)
+    putgoods(); F = facts(); reorgs(E); amounts(E, last); dates(E); px = parts(E)
+    out = {'asof': last, 'ev': E, 'f': F, 'cu': abroad(buyers()), 'su': sellers(), 'px': px}; s = 'window.PROFIND=' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';'; open(PUB + 'find.js', 'w', encoding='utf-8').write(s)
     print('사건', len(E), {k: sum(k in v for v in E.values()) for k, _ in EV}, f'{len(s) / 1e6:.1f}MB', last); print('못 넣은 제목', un.most_common(25)); print('사실', {k: sum(k in v for v in F.values()) for k in ('rate', 'cust', 'ord', 'inv')})
     P = [re.compile('|'.join(ONE.get(p) or rx(p) for p in w)) for w in W]; ALL = re.compile('|'.join(f'(?:{p.pattern})' for p in P)); IX = [{} for _ in W]
     for f in sorted(os.listdir(src)):
@@ -365,7 +392,7 @@ def amounts(E, last):
 AMTS = ('cb', 'bw', 'eb', 'paid', 'both', 'buy', 'sell', 'acq', 'disp', 'fac', 'con', 'end', 'guar', 'law'); PCTS = ('con', 'end', 'fac', 'acq', 'disp')
 def again():
     """공시 목록은 그대로 두고 fact 에서 온 숫자만 새로"""
-    p = PUB + 'find.js'; s = open(p, encoding='utf-8').read(); o = json.loads(s[s.index('=') + 1:].rstrip().rstrip(';')); a = o['f']; o['f'] = b = facts(); o['cu'] = abroad(buyers()); o['su'] = sellers(); putgoods(); reorgs(o['ev']); amounts(o['ev'], o['asof']); dates(o['ev'])
+    p = PUB + 'find.js'; s = open(p, encoding='utf-8').read(); o = json.loads(s[s.index('=') + 1:].rstrip().rstrip(';')); a = o['f']; o['f'] = b = facts(); o['cu'] = abroad(buyers()); o['su'] = sellers(); putgoods(); reorgs(o['ev']); amounts(o['ev'], o['asof']); dates(o['ev']); o['px'] = parts(o['ev'])
     if len(b) < len(a) * .9: raise SystemExit(f'회사가 너무 줄었어요: {len(a)} -> {len(b)}')
     open(p + '.new', 'w', encoding='utf-8').write('window.PROFIND=' + json.dumps(o, ensure_ascii=False, separators=(',', ':')) + ';'); os.replace(p + '.new', p); print('회사 찾기의 사실', {k: (sum(k in v for v in a.values()), sum(k in v for v in b.values())) for k in ('rate', 'cust', 'ord', 'inv')})
-if __name__ == '__main__': again() if sys.argv[1:] == ['--fact'] else main(sys.argv[1], sys.argv[2])
+if __name__ == '__main__': split_only() if sys.argv[1:] == ['--split'] else again() if sys.argv[1:] == ['--fact'] else main(sys.argv[1], sys.argv[2])

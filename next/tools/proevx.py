@@ -406,6 +406,21 @@ def plain(title):
     return nice(tidy(re.sub(r'\((자회사|종속회사)[^)]*\)|\((자율공시|안내공시|공정공시)\)|\(일정금액[^)]*\)', '', n).replace('ㆍ', '·'), 70))
 
 
+def gone(ty, title, why='', fx=()):
+    """거둬들인 공시인가 → '' 또는 '철회' 또는 '해지·취소'(맺은 계약이 끊김). 모르면 '' (철회라고 하지 않는다)
+    제목에 적혔으면 그것, 아니면 정정사유와 정정표의 뒤 칸. 숨겼던 이름을 밝히는 '공시유보 해제'(필에너지, LS)와 '비밀유지 약정 해제'는 계약이 끝까지 간 것이라 먼저 지운다.
+    일부 품목이나 남은 수량만 없앤 것, 상대가 해지를 요청했다는 것만으로는 말하지 않는다. 소송의 '취소'는 법원이 판결을 없앤 것이지 회사가 거둬들인 것이 아니다 (이오플로우)"""
+    t, w = sq(title), sq(why)
+    if ty == 'law': return '철회' if re.search(r'소송등의제기.*철회', t) else ''
+    if ty != 'con' and re.search('철회|결정취소', t) or ty == 'con' and re.search('계약(?:체결)?(?:결정)?(?:철회|취소)', t): return '철회'
+    if not isfix(title): return ''
+    w = re.sub(r'(?:공시)?유보(?:사유|기간|기한|관련|내용|사항|신청|만료|종료|[에로의인따른한및을를])*해[제지]|비밀유지[가-힣]{0,14}해[제지]', '', w)
+    if re.search(r'일부|잔여|수량|물량|품목|분리해지|중단해지|척에대|가능|일정취소|감액|요청', w): return ''
+    if ty == 'con': return '해지·취소' if re.search(r'계약(?:의|을|를)?(?:전부|전체)?(?:철회|취소|해지|해제|파기|무산)|합의해[지제]', w) else ''
+    if ty in ('end', 'guar') and re.search('해[제지]', w) and not re.search('철회|취소', w): return ''   # 갚아서 끝난 보증은 거둬들인 것이 아니다
+    return '철회' if re.search('철회|취소|해제(합의|$)|무산', w) or any(re.search('(취소|철회)$', q[2]) for q in fx) else ''
+
+
 # 원문과 견준 표본이 20건이 안 돼 아직 켜지 않은 종류. 원문을 읽어도 '원문 보기'로 두고, 전자공시가 칸으로 준 자료(from_det)만 쓴다. 표본 20건을 읽어 틀림이 없으면 여기서 지운다
 HOLD = ('free', 'red', 'loan', 'ceo', 'plan'); HOLDT = re.compile('주식배당결정')
 def company(L, doc, det, per=None):
@@ -421,8 +436,7 @@ def company(L, doc, det, per=None):
             if not r and no in det: r = from_det(*det[no])
         except (IndexError, KeyError, TypeError, ValueError): st['깨진 자료'] += 1; r = None
         rs, _, why, first = split(x) if len(x) > 100 else ([], [], '', [])
-        i = dict(d=d, no=no, ty=ty, **(r or {'u': 1})); i['t'] = i.get('t') or plain(title); i['b'] = re.sub(r'\(.*', '', base(title)); fx = isfix(title); i['off'] = bool(re.search('철회|결정취소', sq(title))   # '주주총회 결의 취소의 소' 같은 소송 이름은 거둬들인 공시가 아니다
-                         or (fx and (re.search('철회|취소|해제(합의|$)|무산', sq(why)) or any(re.search('(취소|철회)$', q[2]) for q in fixes(rs)))))
+        i = dict(d=d, no=no, ty=ty, **(r or {'u': 1})); i['t'] = i.get('t') or plain(title); i['b'] = re.sub(r'\(.*', '', base(title)); fx = isfix(title); i['off'] = gone(ty, title, why, fixes(rs) if fx else ())
         if issub(title): i.setdefault('sub', '자회사')
         if fx:
             first = [z for z in first if z < d or z == d]; bd = i.get('bd'); same = [j for j in out if j['ty'] == ty and j['b'] == i['b'] and bool(j.get('sub')) == bool(i.get('sub'))]

@@ -7,8 +7,9 @@ import '@fontsource/ibm-plex-sans-kr/500.css';
 import '@fontsource/ibm-plex-sans-kr/600.css';
 import './app.css';
 import {createRoot} from 'react-dom/client';
+import Safe from './Safe';
 import ProCo from './ProCo';
 import ProInd from './ProInd';
 import ProIndShip from './ProIndShip';
 const q = new URLSearchParams(location.search);   // i=ship 은 조선 시안. 고르는 자리에는 아직 없다
-createRoot(document.getElementById('root')).render(<div className="app">{q.get('p') !== 'ind' ? <ProCo /> : q.get('i') === 'ship' ? <ProIndShip /> : <ProInd />}</div>);
+createRoot(document.getElementById('root')).render(<div className="app"><Safe>{q.get('p') !== 'ind' ? <ProCo /> : q.get('i') === 'ship' ? <ProIndShip /> : <ProInd />}</Safe></div>);

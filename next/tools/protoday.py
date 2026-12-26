@@ -51,7 +51,7 @@ TY = {'own': 'own', 'red': 'red', 'reorg': 'reorg', 'fraud': 'fraud', 'mgmt': 'm
 T, TI, out = [], {}, []
 for c, d, no, t in R.values():
     z = re.sub(r'\s|ㆍ|·', '', t); fix = bool(re.match(r'\[(기재|첨부)?(정정|추가|연장|변경)', z)); att = z.startswith(('[첨부정정]', '[첨부추가]'))
-    b = re.sub(r'\)$', '', re.sub(r'^주요사항보고서\(', '', re.sub(r'^(\[[^\]]*\])+', '', z))); off = '철회' in z or '취소' in z
+    b = re.sub(r'\)$', '', re.sub(r'^주요사항보고서\(', '', re.sub(r'^(\[[^\]]*\])+', '', z))); off = bool(V.gone(V.kind(t) or 'x', t))
     k = next((k for k, r in EV if re.search(r, b)), 'x') if not re.search('해제|기간변경', b) or b.startswith('단일판매공급계약해지') else 'x'
     ty = V.kind(t) or TY.get(k)   # 제목 꼴이 달라 갈래를 못 읽어도 사건 종류는 안다 (최대주주등소유주식변동신고서(최대주주변경시) 등). 차례 값이 비면 맨 끝으로 가 버린다
     if k == 'x' and ty in MORE: k = MORE[ty]
@@ -72,7 +72,7 @@ for c, d, no, t in R.values():
         sc, why = S.score(ty, sub, fix, off, len(H_), yrs[c], rate.get(ty, .1), e[1] if e else None, a / a0 if a and a0 else None, 1, top, note, a)
         if '미만의청구' in b: sc = round(sc - 1, 2)
         m = [sc, why or 0, q.get('root', no) if q.get('root', no) != no else 0]
-    row = [c, d, no, k, (1 if sub else 0) | (2 if fix else 0) | (4 if off else 0) | (8 if att else 0), TI[n]]
+    row = [c, d, no, k, (1 if sub else 0) | (2 if fix else 0) | (4 if off else 0) | (16 if ty == 'law' and re.search('판결.{0,4}(취소|파기)', z) else 0) | (8 if att else 0), TI[n]]
     if m: row += [e, m]
     elif e: row.append(e)
     out.append(row)

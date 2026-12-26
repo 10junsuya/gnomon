@@ -311,3 +311,6 @@
 .sf td.cal { font-style: italic; }
 /* 개요의 고객사 표: 금액 옆 말이 길면 줄을 바꾼다 (에스엘, 1200) */
 .sf th[colspan="3"] + td.now { white-space: normal; width: 60%; word-break: keep-all; }
+
+/* 화면이 멈췄을 때 (Safe.jsx) */
+.term.safe { grid-template-rows: 44px minmax(0, 1fr); min-width: 0; font-size: 14px; } .safe-top { display: flex; align-items: center; gap: 32px; padding: 0 16px; background: #111827; color: #fff; } .safe-top i { font-style: normal; color: #79adff; } .safe-top nav { display: flex; flex-wrap: wrap; gap: 4px 20px; } .safe-top a { color: #d5dde8; text-decoration: none; } .safe-top a:focus-visible { outline: 2px solid #79adff; outline-offset: 3px; } .safe main { max-width: 560px; margin: 0 auto; padding: 96px 16px; } .safe h1 { margin: 0 0 8px; font-size: 22px; line-height: 1.35; } .safe p { margin: 0 0 24px; } .safe main button { height: 32px; padding: 0 14px; border: 0; border-radius: 6px; background: var(--color-accent, #0a5bd3); color: #fff; font: inherit; font-weight: 600; cursor: pointer; } .safe main button:focus-visible { outline: 2px solid var(--color-accent, #0a5bd3); outline-offset: 2px; }
