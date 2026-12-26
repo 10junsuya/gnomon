@@ -16,9 +16,10 @@ export function factOf(P, r) {
   const e = r[6], k = r[3], n = nums(P, r[0]); if (!n || r[4] & 1) return ''; const a = e?.[0] > 0 ? e[0] / 1e8 : null, fin = FIN.test(P.co[r[0]][2]), rate = e?.[1];
   if (r[4] & 2 && k !== 'con' && !(e?.[7] && e[0] && e[7] !== e[0])) return '';   // 금액은 그대로 두고 날짜나 조건만 고친 공시. 예전 금액을 지금 현금에 견주면 새 돈이 오가는 것처럼 읽힌다 (젠큐릭스)
   const cash = lead => (a >= 1 && n.cash > 1 && !fin ? `${lead ? `${lead} ` : ''}가진 현금 ${w(n.cash)}의 ${times(a / n.cash)}` : '');
-  const debt = () => { const z = P.owe?.[r[0]]; return z ? `가진 현금과 단기 금융자산 ${w(z[0])}, 1년 안에 갚을 빚 ${w(z[1])}` : n.cash > 0 && n.cl > 0 ? `가진 현금 ${w(n.cash)}, 유동부채 ${w(n.cl)}` : ''; };
+  const debt = () => { const z = P.owe?.[r[0]]; return z ? `가진 현금과 단기 금융자산 ${w(z[0])}, 1년 안에 갚을 빚 ${z[6] ? '적어도 ' : ''}${w(z[1])}` : n.cash > 0 && n.cl > 0 ? `가진 현금 ${w(n.cash)}, 유동부채 ${w(n.cl)}` : ''; };
   if (k === 'con') { const y = yrs(e?.[5], e?.[6]); if (e?.[6] && yrs(r[1], e[6]) * 365 <= 31) return `계약 기간은 ${e[6].slice(0, 4)}년 ${+e[6].slice(4, 6)}월 ${+e[6].slice(6)}일까지예요`; if (a && n.rev > 0 && y >= 1.3) return `기간 ${+y.toFixed(1)}년. 고르게 나누면 한 해 ${w(a / y)}, 최근 1년 매출 ${w(n.rev)}의 ${times(a / y / n.rev)}`; return a && n.rev > 0 ? `최근 1년 매출 ${w(n.rev)}의 ${times(a / n.rev)}` : ''; }
   if (k === 'end') return a && n.rev > 0 ? `최근 1년 매출 ${w(n.rev)}의 ${times(a / n.rev)}` : '';
+  if (k === 'cbback' && /되팔기|매도|재매각/.test(e?.[2] || '')) return cash('받을 돈은');
   if (['fac', 'acq', 'lend', 'guar', 'cbback', 'buy', 'loss'].includes(k)) return cash();
   if (['paid', 'cb', 'bw', 'eb', 'coco'].includes(k)) return cash('들어올 돈은');
   if (k === 'disp') return cash('받을 돈은');
@@ -42,3 +43,10 @@ export function packs(L, byCo, T) {
   const m = new Map(), g = r => grave(r[3], r[4], T.T[r[5]]); L.forEach(r => { const k = byCo ? r[0] : r[0] + r[3] + (r[4] & 1 ? 's' : '') + (r[3] === 'x' ? r[5] : ''); m.has(k) ? m.get(k).push(r) : m.set(k, [r]); });
   return [...m.values()].map(a => { const L = [...a].sort((x, y) => g(y) - g(x) || (g(x) && x[1] !== y[1] ? (x[1] < y[1] ? 1 : -1) : 0) || score(y) - score(x) || (x[2] < y[2] ? 1 : -1)), q = g(L[0]) || L[0][6]?.[2] ? 0 : Math.max(0, L.findIndex(r => r[6]?.[2])); return [Math.max(...a.map(score)), [L[q], ...L.filter((_, i) => i !== q)], g(L[0])]; }).sort((a, b) => (byCo ? 0 : b[2] - a[2]) || b[0] - a[0] || (a[1][0][2] < b[1][0][2] ? 1 : -1));
 }
+/* 고친 공급계약이 '바뀐' 것인지 '끝난' 것인지. 회사가 적은 까닭에 끝남, 만료, 정산이 있고 끝나는 날이 공시한 날 언저리이거나 지났을 때만 끝난 계약이라고 한다 (캐스텍코리아, 엑시큐어하이트론) */
+export function closed(r) {
+  const e = r[6], w = String(e?.[11] || '').replace(/\s/g, ''); if (r[3] !== 'con' || !(r[4] & 2) || !w || /연장|유보|수정계약|변경계약|종료일(?!.*(?:이행|정산))|예정/.test(w)) return ''; const end = e[6] || '', near = end && end <= String(+r[1].slice(0, 4) + (r[1] > r[1].slice(0, 4) + '1224' ? 1 : 0)) + (r[1].slice(4) > '1224' ? '0107' : String(+r[1].slice(4) + 7).padStart(4, '0'));
+  return /종료통보|해지통보|중도종료|중도해지|타절/.test(w) ? '끝내기로 한 계약' : near && /계약(?:기간|이행)?(?:의)?(?:종료|만료|완료)|공사(?:종료|완료|준공)|공급(?:계약)?(?:종료|완료)|기간(?:종료|만료)|납품완료|정산|이행완료|준공/.test(w) ? '끝난 계약' : '';
+}
+/* '로'와 '으로' */
+export const to = s => { const c = String(s).replace(/\([^)]*\)$/, '').trim().at(-1)?.charCodeAt(0), b = c >= 0xac00 && c <= 0xd7a3 ? (c - 0xac00) % 28 : 0; return s + (b && b !== 8 ? '으로' : '로'); };

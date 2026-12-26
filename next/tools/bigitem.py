@@ -43,7 +43,21 @@ def fine(b, name, year):
     """과징금: finetab 의 표 그대로. 면제된 것은 없다. ex: 비용으로 적었다는 주석, k: [몇 번에 나눠, 끝나는 날]"""
     L = b.split('\n'); x = finetab.fine(L, 0, len(L), name)
     if not x: return None
-    k = finetab.pay(L, 0, len(L), x[0]); return {'n': '과징금', 'd': -1, 'c': round(x[0], 1), 's': [x[2][:200]], **({'ex': 1} if x[1] == '올해 1~9월' else {}), **({'k': k} if k else {})}
+    k = finetab.pay(L, 0, len(L), x[0]); return {'n': '과징금', 'd': -1, 'c': round(x[0], 2), 's': [x[2][:200]], **({'ex': 1} if x[1] == '올해 1~9월' else {}), **({'k': k} if k else {})}
+def three(b, o):
+    """누적만 읽은 줄의 석 달 몫: 주석 어디든 '3개월 | 누적'이 나란히 적힌 표에서 이름이 같고 누적이 우리 값과 같은 줄 (KSS해운 91만 원)"""
+    L = b.split('\n'); sec = ''; u = Y.U['원']; hd = -99
+    for i, l in enumerate(L):
+        if l.startswith('## '): sec = l
+        m = re.search(r'단위\s*[:：]?\s*([가-힣]+)', l); u = Y.U.get(m[1], u) if m else u
+        if '3개월' in l and '누적' in l: hd = i
+        if '|' not in l or '현금흐름' in sec or i - hd > 45: continue
+        c = [z.strip() for z in l.split('|')]; k = next((j for j, z in enumerate(c[:3]) if nm(z) == o['n']), None)
+        if k is None: continue
+        v = [0. if z in ('-', '') else Y.num(z) for z in c[k + 1:]]
+        if len(v) >= 2 and None not in v[:2] and abs(abs(v[1]) * u - o['c']) <= max(.06, 1e-4 * o['c']):
+            return dict(q=round(abs(v[0]) * u, 3) * (1 if v[0] * v[1] >= 0 else -1), **({'q0': round(abs(v[2]) * u, 3)} if len(v) >= 4 and v[2] is not None else {}), l=l.strip()[:200])
+    return None
 def main():
     s = open(H + '/../public/prokr.js', encoding='utf8').read(); P = json.JSONDecoder().raw_decode(s[s.index('{'):])[0]; C = P['cols']; i3 = P['Q'].index('2026Q3'); out = {}; st = collections.Counter()
     for t, v in P['co'].items():
@@ -62,6 +76,7 @@ def main():
             big = max(o.get('c') or 0, abs(o.get('q') or 0))
             if big < lim or big > 3 * max(abs(op or 0), abs(ni or 0), .3 * abs(rev or 0)): continue
             if year: o['y'] = 1
+            if not year and 'q' not in o and o['n'] != '과징금' and o.get('c') and (z := three(b, o)): o['s'].insert(0, z.pop('l')); o.update(z)
             o['s'] = list(dict.fromkeys(o['s']))[:3]; L.append(o)
         if L: out[t] = sorted(L, key=lambda o: -max(o.get('c') or 0, abs(o.get('q') or 0)))[:3]; no = re.search(r'rcpNo=(\d{14})', h); [o.update(no=no and no[1]) for o in out[t]]; [st.update([o['n']]) for o in out[t]]
     json.dump(out, open(H + '/bigitem.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':')); print('이익을 흔든 일', len(out), '곳', dict(st.most_common(14))); return out, P['co']

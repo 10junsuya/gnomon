@@ -15,7 +15,16 @@ const dir = (w, d) => (/늘|올랐|커|길|높|많/.test(w) ? d > 0 : /줄|내�
 /* 문장 꼴 → 맞는지. x = 회사의 숫자 */
 /* 사업보고서의 같은 줄에 적힌 지난해 가동률 */
 const factRate = (x, n, a) => (x.f?.make || []).some(m => n.replace(/[()]/g, ' ').split(/\s+/).filter(Boolean).every(w => m.t.replace(/[\s>()]/g, '').includes(w)) && [m.rate?.[x.f.y], m.cap?.[x.f.y] > 0 ? m.out?.[x.f.y] / m.cap[x.f.y] * 100 : null].some(v => v != null && Math.abs(v - +a) < .06));
+/* 상황 장부 niw 의 맨 윗줄(순이익이 움직인 쪽으로 가장 크게 달라진 항목)과 이름, 금액, 방향이 맞나. gone 이면 1년 전 값과 견준다 */
+const {tidyI} = await import('../src/proopw.js');
+const NK = {환율: /환율|외화|외환|통화선/, 사채: /사채상환/, 파생: /파생/, 값: /평가/, 금융자산: /금융(자산|상품).*처분/, 지분: /기업.*처분/, 투자: /투자부동산/, 팔기로: /매각예정/, 땅: /유형자산/, 영업권: /영업권/, 무형: /무형/, 싸게: /염가/, 빚을: /채무면제/, 기부금: /기부금/, 소송: /소송/, 이자비용: /^이자비용$/};
+export const nwOk = (t, n, a, same, gone) => ['1', '-1'].some(d => { const z = tidyI(globalThis.PROJB?.[t]?.niw?.i || []).filter(z => (z[1] - z[2]) * d > 0)[0]; if (!z || !Object.entries(NK).some(([k, r]) => n.includes(k) && r.test(z[0]))) return false; const loss = !/이익$/.test(n); return gone ? same(a, Math.abs(z[2])) && Math.abs(z[1]) < Math.abs(z[2]) * .05 && loss === z[2] < 0 : same(a, Math.abs(z[1])) && loss === z[1] < 0; });
 const R = [
+  [`^그 안에서 1년 전보다 가장 크게 달라진 것은 (.+), ${A}입니다\\.$`, (x, n, a) => nwOk(x.t, n, a, is)],
+  [`^1년 전에는 (.+[이익손실상금]) ${A}이 있었지만, 이번에는 거의 없습니다\\.$`, (x, n, a) => nwOk(x.t, n, a, is, 1)],
+  [`^(1년 전에는|이번에는) (.+?) ${A}[이가] 되돌아와 이익이 그만큼 (컸습니다|커졌습니다)\\.$`, (x, w, n, a) => { const i = w[0] === '1' ? 2 : 1, d = x.q.op - x.y.op; return (i === 2) === d < 0 && !!globalThis.PROJB?.[x.t]?.opw?.i.some(z => z[0].startsWith(n.slice(0, 4)) && z[i] < 0 && is(a, -z[i])); }],
+  [`^손실은 1년 전 ${A}에서 ${A}(?:으로|로) (줄었습니다|커졌습니다)\\.$`, (x, a, b, w) => is(a, -x.y.op) && is(b, -x.q.op) && (w[0] === '줄') === x.q.op > x.y.op],
+  [`^가진 현금은 ${A}이고, 최근 1년 영업으로 현금 ${A}[이가] 나갔습니다\\.$`, (x, a, b) => is(a, x.q.cash) && is(b, -x.S('cfo'))],
   [`^가진 현금은 ${A}이고, 단기와 장기 금융자산이 ${A} 더 있습니다\\.$`, (x, a, b) => is(a, x.q.cash) && is(b, globalThis.WHYQ.co[x.t].x.reduce((s, v) => s + v, 0))],
   [`^영업이익은 (?:1년 전과 거의 같은데|${A} (늘었고|늘었는데|줄었고|줄었는데)) 순이익은 ${A}에서 ${A}(?:으로|로) (늘었습니다|줄었습니다)\\.$`, (x, a, w, b, c, v) => (a == null ? Math.abs(x.q.op - x.y.op) < Math.abs(x.y.op) * .031 : is(a, Math.abs(x.q.op - x.y.op)) && w.startsWith('늘') === x.q.op > x.y.op && w.endsWith('고') === (w[0] === v[0])) && is(b, x.y.ni) && is(c, x.q.ni) && dir(v, x.q.ni - x.y.ni)],
   [`^올해 1~9월 (.+?)(?: 부문)?[은는] 영업(손실|이익)이 1년 전 같은 때 ${A}에서 ${A}(?:으로|로) (늘었습니다|줄었습니다|커졌습니다)\\.$`, (x, n, k, a, b, w) => !!x.A?.e.some(e => e[0] === 'seg_op' && e[5] === '1~9월' && e[1].replace(/\s*\([^)]*\)/g, '').includes(n.slice(0, 4)) && is(a, Math.abs(e[3])) && is(b, Math.abs(e[2])) && (k === '손실') === e[2] < 0 && (k === '손실') === e[3] < 0 && (w[0] === '줄') === Math.abs(e[2]) < Math.abs(e[3]))],
@@ -43,7 +52,7 @@ const R = [
   [`^순이익이 1년 전 ${A}에서 ${A}(?:으로|로) 줄었습니다\\.$`, (x, a, b) => is(a, x.y.ni) && is(b, x.q.ni) && x.q.ni < x.y.ni],
   [`^1년 전과 견주어 순이익을 가장 크게 (늘린|줄인) 것은 ([^,]+), ${A}입니다\\.$`, (x, w, n, a) => { const z = x.B?.b?.find(z => z[0] === n), J = x.J?.where.find(z => z.of === 'ni' && z.per === '석달' && z.k.replace(/\(.*?\)/g, '').trim() === (n === '법인세' ? '세금' : n === '지분법과 관계기업' ? '지분법' : n === '투자자산 평가손익' ? z.k.replace(/\(.*?\)/g, '').trim() : n)), d = n === '영업이익' ? x.q.op - x.y.op : z ? z[1] - z[2] : J ? J.cur - J.prev : NaN; x.bl = z || (J && [n, J.cur, J.prev]) || null; return is(a, Math.abs(d)) && (w === '늘린') === d > 0 && d * (x.q.ni - x.y.ni) > 0; }],
   [`^(지난 1년|올해 1~9월) 손익에는 (.+)[이가] ${A} 들어 있습니다\\.$`, (x, p, n, a) => { const w = globalThis.WHYQ.co[x.t]; return n === '과징금' ? is(a, w.f[0]) : !!P.big?.[x.t]?.some(z => is(a, z.c) && z.n.replace(/\s/g, '').slice(0, 3) === n.replace(/\s/g, '').slice(0, 3)) || w.m.some(z => z[0].replace(/손상차손$/, ' 손상') === n && is(a, z[1])) && (p === '지난 1년') === (w.p === '한 해'); }],
-  [`^바로 쓸 돈은 ${A}인데 1년 안에 갚을 (?:금융부채는|차입금과 사채는) ${A}입니다\\.$`, (x, a, b) => { const d = P.owe?.[x.t] || globalThis.WHYQ.co[x.t].d; return is(a, d[0]) && is(b, d[1]) && d[1] <= x.q.cl * 1.01 && d[1] >= d[0] * 1.9; }],
+  [`^바로 쓸 돈은 ${A}인데 1년 안에 갚을 (?:금융부채는|차입금과 사채는) (?:적어도 )?${A}입니다\\.$`, (x, a, b) => { const d = P.owe?.[x.t] || globalThis.WHYQ.co[x.t].d; return is(a, d[0]) && is(b, d[1]) && d[1] <= x.q.cl * 1.01 && d[1] >= d[0] * 1.9; }],
   [`^(?:지난 결산 때|지난해 말) ${A}에서 늘었습니다\\.$`, (x, a) => is(a, P.owe[x.t][2]) && P.owe[x.t][1] > P.owe[x.t][2] * 1.2],
   [`^최근 1년 영업으로 들어온 현금은 ${A}입니다\\.$`, (x, a) => is(a, x.S('cfo'))], [`^최근 1년 영업으로 현금 ${A}[이가] 나갔습니다\\.$`, (x, a) => is(a, -x.S('cfo'))],
   [`^가장 크게 움직인 것은 (순이자이익|순수수료이익|보험손익|투자손익|판매비와 관리비|못 받을 돈에 대비해 쌓은 돈|그 밖의 영업손익)입니다\\.$`, (x, n) => !!(x.ern = n === '그 밖의 영업손익' ? (K => { const J = x.J?.head?.op, o = [x.q.op ?? J?.[0], x.y.op ?? J?.[1]]; return ['', ...[1, 2].map(i => o[i - 1] - K.reduce((s, k) => s + k[i], 0))]; })(globalThis.WHYQ.co[x.t].s.filter(k => Math.abs(k[1]) >= 1 || Math.abs(k[2]) >= 1)) : globalThis.WHYQ.co[x.t].s.find(z => ({이자: '순이자이익', 수수료: '순수수료이익', 보험: '보험손익', 투자: '투자손익', 판관비: '판매비와 관리비'}[z[0]] || '못 받을 돈에 대비해 쌓은 돈') === n))],

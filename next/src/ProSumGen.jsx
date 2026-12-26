@@ -7,17 +7,17 @@ import {fx0, partOf, FactSide, FactChainSide, File, Quote, rateOf, n0, won, pc, 
 
 const NOW = '20261224', ms = d => Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6)), day = d => `${d.slice(0, 4)}.${d.slice(4, 6)}.${d.slice(6)}`;
 const WHO = {org: '바깥 기관 조사', own: '회사가 추정', calc: '공시된 매출로 셈', none: '출처 안 적힘'};
-const yl = h => { const m = h.match(/20(\d\d)|['’](\d\d)|(\d\d)년|(\d\d)\.\d/), g = h.match(/제? ?(\d+) ?\(?(?:당|전|전전)?\)? ?기/); return m ? `${m[1] || m[2] || m[3] || m[4]}년` : g ? `${g[1]}기` : ''; };
+const yl = h => { const m = h.match(/20(\d\d)|['’](\d\d)|(\d\d)년|(\d\d)\.\d/), g = h.match(/제? ?(\d+) ?\(?(?:당|전|전전)?\)? ?기/); const q = /([1-3]) ?분기/.exec(h), w = q ? ` ${q[1]}분기` : ''; return m ? `${m[1] || m[2] || m[3] || m[4]}년${w}` : g ? `${g[1]}기${w}` : ''; };
 
 /* 자회사마다 표가 따로 있는 회사는 누가 샀는지 앞에 붙여요 */
 const own = (r, f) => { const a = r.co || ''; return a.length <= 40 && a && (f.buy || []).some(b => (b.co || '') !== a) ? a.replace(/㈜|\(주\)|주식회사/g, '').trim() : ''; };
 /* 오른쪽 표에 넣을 묶음 */
 export function factRows(f, ch) {
-  const out = [], Y = [f.y - 2, f.y - 1, f.y].map(String), T = (f.comp || []).map((z, i) => ({...z, i}));
+  const out = [], Y = [f.y - 2, f.y - 1, f.y].map(String), T = [...(f.comp || []), ...(f.comp3 || [])].map((z, i) => ({...z, i}));
   T.filter(z => z.k === 'share' || z.k === 'own').slice(0, 2).forEach(z => {
-    const me = z.r.map((r, j) => [r, j]).filter(([r]) => r[0] === 'me'), ot = z.r.map((r, j) => [r, j]).filter(([r]) => r[0] !== 'me' && r[0] !== 'etc').sort((a, b) => (b[0][3][0] || 0) - (a[0][3][0] || 0)), pick = (z.k === 'share' ? [...me.slice(0, 2), ...ot.slice(0, 5 - Math.min(2, me.length))] : me.slice(0, 5)).sort((a, b) => (z.k === 'share' ? (b[0][3][0] || 0) - (a[0][3][0] || 0) : 0));
+    const me = z.r.map((r, j) => [r, j]).filter(([r]) => r[0] === 'me'), ot = z.r.map((r, j) => [r, j]).filter(([r]) => r[0] !== 'me' && r[0] !== 'etc').sort((a, b) => (b[0][3][0] || 0) - (a[0][3][0] || 0)), seg = new Set(z.r.map(r => r[2])).size > 1, s0 = z.r[0]?.[2], pick = (z.k === 'share' && seg && me.length > 1 ? me.slice(0, 5) : z.k === 'share' && seg && !me.length ? ot.filter(([r]) => r[2] === s0).slice(0, 5) : z.k === 'share' ? [...me.slice(0, 2), ...ot.slice(0, 5 - Math.min(2, me.length))] : me.slice(0, 5)).sort((a, b) => (z.k === 'share' && !(seg && me.length > 1) ? (b[0][3][0] || 0) - (a[0][3][0] || 0) : 0));
     const lab = z.y.map(yl), good = lab.every(Boolean) && new Set(lab).size === lab.length, n = good ? Math.min(3, z.y.length) : 1;
-    if (pick.length) out.push({h: '시장 점유율', s: WHO[z.who], cols: good ? lab.slice(0, n).reverse() : [''], r: pick.map(([r, j]) => ({k: `c${z.i}.${j}`, t: [r[1], r[2]].filter(Boolean).join(', ') || '이 회사', me: r[0] === 'me' && z.k === 'share', v: r[3].slice(0, n).reverse().map(v => (v == null ? '' : pc(v)))}))});
+    if (pick.length) out.push({h: '시장 점유율', s: [WHO[z.who], z.no && !good && z.y[0] && !/점유[율률]|비율|M\/?S|추산/.test(z.y[0].replace(/[수송시장]*점유율$/, '')) && z.y[0], z.no && '3분기보고서'].filter(Boolean).join(', '), cols: good ? lab.slice(0, n).reverse() : [''], r: pick.map(([r, j]) => ({k: `c${z.i}.${j}`, t: [r[1], r[2]].filter(Boolean).join(', ') || '이 회사', me: r[0] === 'me' && z.k === 'share', v: r[3].slice(0, n).reverse().map(v => (v == null ? '' : pc(v)))}))});
   });
   if (!out.length) { const z = T.find(q => q.k === 'me'); if (z) out.push({h: '시장 점유율', s: WHO[z.who], cols: [''], r: [{k: `c${z.i}.0`, t: '이 회사', v: [pc(z.v)]}]}); }
   const say = T.find(z => z.k === 'say' && !z.pr), pr = say ? [] : T.filter(z => z.pr).flatMap(z => z.pr.map(([a, b]) => ({k: `c${z.i}.${z.n.indexOf(b)}`, t: b, v: [a]}))).filter((x, i, a) => a.findIndex(y => y.t === x.t) === i).slice(0, 5); if (pr.length) out.push({h: '회사가 적은 경쟁 제품', cols: ['제품'], r: pr}); if (say) out.push({h: '회사가 밝힌 경쟁사', cols: [''], r: say.n.slice(0, 5).map((n, j) => ({k: `c${say.i}.${j}`, t: n, v: ['']}))});
@@ -64,11 +64,11 @@ export function GenSumSide({c, f, ch, sel, toNum, go, see}) {
   if (/^[01]\|/.test(x) && ch && chainPick(ch, x)) return <FactChainSide f={f} c={ch} sel={x} go={go} see={see} />;
   const d = /^d\d+$/.test(x) && f?.deal?.[+x.slice(1)];
   if (d) return <div className="tsrc"><h2>{deal1(d.n) || '이름을 밝히지 않은 계약'}</h2><p className="big">{d.a ? won(d.a / 1e8) + ' 원' : '금액 비공개'}</p><dl className="psp">{[[d.k === 'inv' ? '종류' : '상대', d.k === 'inv' ? '시설이나 사업에 투자' : d.w || '밝히지 않음'], d.sub && ['맺은 자회사', d.sub], ['기간', d.e ? `${day(d.s)}부터 ${day(d.e)}까지` : ''], d.p && [d.k === 'inv' ? '자기자본의' : '최근 매출의', pc(d.p)], [d.fix ? '고친 공시' : '공시한 날', day(d.d)]].filter(q => q && q[1]).map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl><a className="open" href={`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${d.no}`} target="_blank" rel="noopener noreferrer">공시 원문 열기</a></div>;
-  const m = x.match(/^c(\d+)\.(\d+)$/), z = m && f?.comp?.[+m[1]];
+  const m = x.match(/^c(\d+)\.(\d+)$/), z = m && [...(f?.comp || []), ...(f?.comp3 || [])][+m[1]];
   if (z && (z.k === 'me' || z.k === 'say' && z.n[+m[2]] || z.r?.[+m[2]])) { const r = z.r?.[+m[2]], Y = z.y || [];
     return <div className="tsrc"><h2>{z.k === 'say' ? (z.pr ? '회사가 적은 경쟁 제품' : '회사가 밝힌 경쟁사') : z.k === 'rev' ? `${r[1]} 매출` : `${r ? [r[1], r[2]].filter(Boolean).join(', ') || '이 회사' : '이 회사'} 점유율`}</h2>{z.k === 'say' ? <><p className="big nm">{z.n[+m[2]]}</p>{z.pr && <p className="chw">{z.pr.filter(q => q[1] === z.n[+m[2]]).map(q => q[0]).join(', ')}</p>}</> : <p className="big">{z.k === 'rev' ? n0(r[3][0]) : pc(r ? r[3][0] ?? 0 : z.v)}<small>{z.k === 'rev' ? z.u : yl(Y[0] || '')}</small></p>}
       {(z.k === 'share' || z.k === 'own' || z.k === 'me') && <><h3>누가 조사했나</h3><p className="how">{{org: '협회나 조사 회사 같은 바깥 기관의 자료예요.', own: '회사가 스스로 추정한 숫자예요. 다른 자료와 다를 수 있어요.', calc: '공시된 매출을 견주어 셈한 숫자예요.', none: '보고서에서 출처를 찾지 못했어요. 회사가 적은 숫자로만 보세요.'}[z.who]}</p>{z.src && <p className="tno">{z.src}</p>}</>}
       {z.k === 'share' && <><h3>같은 표의 회사</h3><dl className="shr">{z.r.map((q, i) => <div key={i} className={i === +m[2] ? 'hit' : ''}><dt>{[q[1], q[2]].filter(Boolean).join(', ')}</dt><dd>{q[3][0] != null ? pc(q[3][0]) : ''}</dd></div>)}</dl></>}
-      <h3>원문</h3>{z.t && <p className="tno">{z.t}</p>}<Quote q={r ? r[4] : z.q} hit={z.k === 'say' ? z.n[+m[2]] : null} /><File f={f} /></div>; }
+      <h3>원문</h3>{z.t && <p className="tno">{z.t}</p>}<Quote q={r ? r[4] : z.q} hit={z.k === 'say' ? z.n[+m[2]] : null} />{z.no ? <a className="open" href={`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${z.no}`} target="_blank" rel="noopener noreferrer">3분기보고서 열기</a> : <File f={f} />}</div>; }
   return <div className="tsrc"><p className="tno">줄을 누르면 산식과 원문을 여기에 보여 줘요.</p>{f?.r && <File f={f} />}</div>;
 }

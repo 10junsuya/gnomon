@@ -66,6 +66,7 @@ def main(a):
     J = open(PUB + 'prokr.js', encoding='utf-8').read(); J = json.loads(J[J.index('{'):J.rindex('}') + 1]); CO = J['co']; FY = J.get('fy', {}); NO = json.load(open(H + '/bizno.json')); n = collections.Counter(); out = []
     for c, x in CO.items():
         p = f'{ONE}/{c}.js'; o = js(p) if os.path.exists(p) else {}
+        if o.get('s') and o.get('t') != 2 and any(re.fullmatch(r'(?:[A-Z○●*]{1,2}|[가나다라마바사아차카타파하]) ?(?:사|社|업체|고객사?|거래처)(?: ?[등외])?', x[0]) for x in o['s']): o['t'] = 2; n['고객 칸을 제품 이름으로 읽은 곳'] += 1   # 코스메카코리아의 'D사 등 98.6%'
         if o.get('s') and o.get('t') != 2: n['그대로'] += 1; continue
         b = dict(o)
         for k in ('s', 'q', 't', 'y', 'g'):

@@ -1,5 +1,5 @@
 # Pro 회사 찾기 · 회사 화면이 쓰는 한국 회사 분기 재무 (단위 억 원). public/prokr.js 로 내보낸다.
-import json, glob, gzip, os
+import collections, json, glob, gzip, os
 D = os.path.join(os.path.dirname(__file__), '..', '..', 'data', 'kr')
 ix = json.load(open(f'{D}/index.json'))['co']
 K = {'2611':'반도체','2612':'반도체','2927':'반도체·디스플레이 장비','2621':'디스플레이','262':'전자부품','263':'컴퓨터·주변장치','264':'통신·방송 장비','265':'영상·음향기기','271':'의료기기','272':'측정·시험 기기','273':'광학기기','281':'전동기·변압기','282':'이차전지','283':'전선·케이블','284':'조명','285':'가전','289':'기타 전기장비','291':'일반 기계','292':'특수 기계','303':'자동차 부품','301':'자동차','302':'자동차','311':'조선','312':'철도','313':'항공우주·부품','319':'기타 운송장비','211':'제약 원료·바이오','212':'의약품','213':'의료용품·진단','201':'기초 화학','202':'합성수지·고무','203':'농약·비료','204':'화장품·기타 화학','205':'화학섬유','241':'철강','242':'비철금속','243':'주물','582':'소프트웨어·게임','620':'IT 서비스','631':'인터넷·데이터','639':'인터넷·정보','591':'영화·방송 제작','592':'음악·오디오','602':'방송','612':'통신','411':'건설','412':'건설','681':'부동산','701':'연구개발(바이오 등)','649':'지주·투자','641':'은행','642':'투자·신탁','651':'보험','661':'증권','713':'광고','721':'엔지니어링','352':'가스','351':'전력','471':'종합 소매','479':'온라인 쇼핑','511':'항공 운송','501':'해운','25':'금속 가공','23':'유리·시멘트','22':'고무·플라스틱','10':'식품','11':'음료·주류','12':'담배','13':'섬유','14':'의류','15':'가죽·신발','17':'종이','19':'정유','32':'가구','33':'기타 제조','42':'전문 건설','46':'도매·상사','47':'소매','49':'육상 운송','50':'해운','51':'항공 운송','52':'물류','55':'숙박','56':'음식점','58':'출판·콘텐츠','85':'교육','73':'디자인·전문 서비스','71':'전문 서비스','75':'사업 지원','90':'공연·예술','91':'스포츠·여가','76':'렌털','18':'인쇄','16':'목재','74':'사업 지원','64':'금융','66':'금융 서비스','26':'전자부품','28':'기타 전기장비','30':'자동차 부품','31':'기타 운송장비','60':'방송','59':'영화·방송 제작','62':'IT 서비스','63':'인터넷·정보','35':'전력·가스','20':'기초 화학','21':'의약품','24':'철강','29':'일반 기계','27':'의료기기','68':'부동산','70':'연구개발(바이오 등)','72':'엔지니어링','41':'건설','61':'통신'}
@@ -127,6 +127,24 @@ for c, z in [*json.load(open(HERE + '/finop.json')).items(), *((c, {'rev': [*o['
             if not e: L.append(e := [Q.index(q), w, [], []]); L.sort(key=lambda m: m[:2])
             e[2].append(C[k])
         n9.setdefault(c, {}).setdefault(k, [a9, b9])
+# 두뇌가 줄 이름을 읽고 표의 합으로 검산한 원문 숫자로, 아직도 빈칸인 곳만 (acctfill.json. 만드는 법은 고침-빈칸.md). 있는 값은 건드리지 않는다. 현금흐름은 빼는 데 쓴 앞 분기 값이 그대로일 때만
+acct, skip = {}, collections.Counter()
+for c, L in (json.load(open(HERE + '/acctfill.json')) if os.path.exists(HERE + '/acctfill.json') else {}).items():
+    if c not in co: skip['회사 없음'] += len(L); continue
+    v = co[c]; at = lambda q: v[7][Q.index(q) - v[6]] if 0 <= Q.index(q) - v[6] < len(v[7]) else None
+    for e in L:
+        r, k, i = at(e['q']), e['k'], Q.index(e['q'])
+        if r is None and e['q'] == '2025Q3' and k in fiscal.IS:   # 받은 자료에 1년 전 분기가 통째로 없는 새 회사: 견줄 값 자리(was)에
+            w = was.setdefault(c, {'q': '2025Q3', 'v': [None] * len(cols), 'no': e['no'], 'say': 0, 'cut': '2025Q4'})
+            if w['q'] == '2025Q3' and w['v'][C[k]] is None: w['v'][C[k]] = r1(e['v'] * 1e8); acct.setdefault(c, []).append([i, C[k], e['nm'], e['t']]); continue
+        if r is None or r[C[k]] is not None: skip['이미 있음' if r else '분기 없음'] += 1; continue
+        if any(i == m[0] and C[k] in m[3] for m in mark.get(c, [])): skip['까닭이 있어 비운 칸'] += 1; continue
+        if any((at(q) or [None] * 18)[C[k]] != x for q, x in e.get('less', {}).items()): skip['앞 분기 값이 바뀜'] += 1; continue
+        r[C[k]] = r1(e['v'] * 1e8) + 0; w = {'capex': 21, 'cfo': 26}[k] if e.get('less') else 20; M = mark.setdefault(c, []); m = next((m for m in M if m[0] == i and m[1] == w), None)
+        if not m: M.append(m := [i, w, [], []]); M.sort(key=lambda m: m[:2])
+        m[2].append(C[k]); acct.setdefault(c, []).append([i, C[k], e['nm'], e['t']])
+        if e.get('n9'): n9.setdefault(c, {}).setdefault(k, [r1(x * 1e8) for x in e['n9']])
+print('두뇌가 읽은 원문 줄로 채운 칸', sum(map(len, acct.values())), '회사', len(acct), dict(collections.Counter(f"{cols[x[1]]} {Q[x[0]]}" for L in acct.values() for x in L)), '안 채움', dict(skip))
 json.dump(bad, open(HERE + '/prokr-비운칸.json', 'w'), ensure_ascii=False, indent=0)
 # 개별 재무제표로 받은 회사 가운데, 같은 분기의 DART 주요 계정(연결이 있으면 연결)이 5% 넘게 다른 곳. 숫자는 섞지 않고 화면에 알리기만 한다: sep[종목코드] = [[분기 번호, 매출, 영업이익, 자산총계]]
 sep = {}
@@ -138,7 +156,7 @@ for c, v in co.items():
 print('연결 숫자가 따로 있는 개별 회사', len(sep), '최근 분기', sum(x[-1][0] == Q.index('2026Q3') for x in sep.values()))
 json.dump([[c, co[c][0], q, k, None if o is None else round(o / 1e8, 1), None if n is None else round(n / 1e8, 1), guard.WHY[w]] for c, L in mend.items() if c in co for q, k, o, n, w in L], open(HERE + '/prokr-고친칸.json', 'w'), ensure_ascii=False, indent=0)
 print('고친 칸', sum(len(m) for c, m in mend.items() if c in co), '비운 칸', len(bad), '회사', len({b[0] for b in bad}))
-out = {'asof': asof, 'why': guard.WHY, 'mark': mark, 'sep': sep, 'cols': cols, 'names': names, 'Q': Q, 'was': was, 're': redo, 'n9': n9, 'cur': {c: x for c, x in L3['cur'].items() if c in co}, **{k: {c: x for c, x in json.load(open(f)).items() if c in co} for k, f in (('ins', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'insrev.json')), ('kind', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'notekind.json')), ('spl', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'split.json')), ('big', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'bigitem.json')), ('owe', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'shortdebt.json'))) if os.path.exists(f)}, 'bas': {c: q for c, q in BAS.items() if c in co}, 'own': [c for c, z in L3['co'].items() if c in co and z['fs'] != z['was']], 'fy': {c: {'m': z['m'], **({'off': z['off']} if 'off' in z else {}), **({'cf': {k: round(z['now'][k][0], 1) for k in ('cfo', 'capex') if z['now'].get(k)}} if z.get('full') else {})} for c, z in FY.items() if c in co}, 'etc': {c: z for c, z in (json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'opcost.json'))) if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'opcost.json')) else {}).items() if c in co}, 'co': co}
+out = {'asof': asof, 'why': guard.WHY, 'mark': mark, 'sep': sep, 'cols': cols, 'names': names, 'Q': Q, 'was': was, 're': redo, 'n9': n9, 'acct': acct, 'cur': {c: x for c, x in L3['cur'].items() if c in co}, **{k: {c: x for c, x in json.load(open(f)).items() if c in co} for k, f in (('ins', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'insrev.json')), ('kind', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'notekind.json')), ('spl', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'split.json')), ('big', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'bigitem.json')), ('owe', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'shortdebt.json'))) if os.path.exists(f)}, 'bas': {c: q for c, q in BAS.items() if c in co}, 'own': [c for c, z in L3['co'].items() if c in co and z['fs'] != z['was']], 'fy': {c: {'m': z['m'], **({'off': z['off']} if 'off' in z else {}), **({'cf': {k: round(z['now'][k][0], 1) for k in ('cfo', 'capex') if z['now'].get(k)}} if z.get('full') else {})} for c, z in FY.items() if c in co}, 'etc': {c: z for c, z in (json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'opcost.json'))) if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'opcost.json')) else {}).items() if c in co}, 'co': co}
 s = 'window.PROKR=' + json.dumps(out, ensure_ascii=False, separators=(',', ':'))
 p = os.path.join(os.path.dirname(__file__), '..', 'public', 'prokr.js'); open(p, 'w').write(s)
 print(len(co), '곳', len(s.encode()) // 1000, 'KB', '원문 번호', sum(1 for v in co.values() if v[5]))

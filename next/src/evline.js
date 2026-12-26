@@ -19,7 +19,8 @@ export function evLine(i) {
   if (i.off && r('정한 날') && (r('까닭') || r('거둬들인 금액') || r('처음 정한 날'))) { const d = r('처음 정한 날').replace(/\D/g, ''), a = +r('거둬들인 금액').replace(/\D/g, ''); return say(`${d ? `${day(d)}에 정한 ` : '앞서 정한 '}${a ? `${money(a)}짜리 ` : ''}일을 거둬들임${r('까닭') ? goal(cut(r('까닭'), 90)) : ''}`); }
   if (r('내용') && r('정한 날') && !['etc', 'plan'].includes(i.ty)) return say(cut(r('내용'), 110));   // 철회 알림처럼 글로만 적은 것
   switch (i.ty) {
-    case 'guar': if (/^채무보증/.test(i.t)) return say(join([A ? `${W ? `${W}의` : '남의'} 빚 ${eul(A)} 대신 갚겠다고 약속` : W ? `${W}의 빚을 대신 갚겠다고 약속` : '', P, i.end && `${ym(i.end)}까지`]));
+    case 'guar': if (i.gk === 'ship' && A) return say(join([`새로 들여올 배의 값 ${A}에 보증`, P, i.end && `${ym(i.end)}까지`])); if (i.gk === 'pre' && A) return say(join([`분양받은 사람들의 중도금 대출 ${A}에 보증`, P, i.end && `${ym(i.end)}까지`])); if (i.gk === 'deal' && A) return say(join([`${W ? `${W}의 ` : ''}계약 대금과 의무 ${A}에 보증`, P, i.end && `${ym(i.end)}까지`]));
+      if (/^채무보증/.test(i.t)) return say(join([A ? `${W ? `${W}의` : '남의'} 빚 ${eul(A)} 대신 갚겠다고 약속` : W ? `${W}의 빚을 대신 갚겠다고 약속` : '', P, i.end && `${ym(i.end)}까지`]));
       if (/^담보/.test(i.t)) return say(join([`${W ? `${W}의` : '남의'} 빚에 ${A ? `${A}어치 ` : ''}담보를 대 주기로 함`, P, i.end && `${ym(i.end)}까지`]));
       if (/^금전/.test(i.t)) return say(join([A && `${W ? `${W}에 ` : ''}${eul(A)} 빌려주기로 함`, P, i.end && `${ym(i.end)}까지`]) + goal(r('대여 목적')));
       return say(join([A && `${W ? `${W}의 ` : ''}빚 ${eul(A)} 떠안기로 함`, P]));
@@ -50,7 +51,11 @@ export function evLine(i) {
     case 'mkt': return say(/거래정지/.test(i.t) ? join([r('멈춘 때') && `${r('멈춘 때').replace(/:\d\d$/, '').replace(/^(\d+)-0?(\d+)-0?(\d+)/, '$1년 $2월 $3일')}부터 멈춤`, r('풀리는 때') && `풀리는 때: ${r('풀리는 때')}`]) : cut(r('내용'), 100));
     case 'etc': return say(r('회사의 답') ? `회사의 답: ${cut(r('회사의 답').replace(/^본 공시는.*?(?:해명 ?공시|답변|재공시|공시)(?:입니다|사항임|임)?\.?\s*(?:-\s*)?/, ''), 110)}` : /^주식 (?:분할|병합)/.test(i.t) ? join([r('주식 수'), r('새 주식 상장') && `새 주식 상장 ${r('새 주식 상장')}`]) : cut(r('내용'), 110));
     case 'plan': return say(cut(any('내용', '목적'), 110));
-    case 'reorg': if (/^채권은행 관리/.test(i.t) && r('기간')) return say(`관리 기간 ${r('기간').replace(/(\d{4})년 0?(\d+)월 0?(\d+)일/g, '$1년 $2월 $3일')}${r('사유') ? goal(cut(r('사유'), 70)) : ''}`); return say(cut(any('사유', '내용'), 110));
+    case 'reorg': if (/원리금 미지급/.test(i.t)) return say(join([A && `${eul(A)} 제때 갚지 못함`, P]) + goal(cut(r('사유'), 80))); if (/^보증을 서 준/.test(i.t)) return say(join([W, A && `보증 ${A}`, P])); if (/^채권은행 관리/.test(i.t) && r('기간')) return say(`관리 기간 ${r('기간').replace(/(\d{4})년 0?(\d+)월 0?(\d+)일/g, '$1년 $2월 $3일')}${r('사유') ? goal(cut(r('사유'), 70)) : ''}`); return say(cut(any('사유', '내용'), 110));
+    case 'cbback': return say(join([A && `${A}에 ${/되팔기/.test(i.t) ? '팖' : /결정|되사기/.test(i.t) ? '되사기로 함' : '되삼'}`.replace('되사기로 함', r('취득한 날') ? '되삼' : '되사기로 함').replace('팖', '팔기로 함'), r('취득한 사채의 액면') || r('사채의 액면') ? `사채 액면 ${money(+(r('취득한 사채의 액면') || r('사채의 액면')).replace(/\D/g, ''))}` : '', r('남은 사채의 액면') && `남은 사채 ${money(+r('남은 사채의 액면').replace(/\D/g, ''))}`]) + goal(cut(any('매도 목적', '취득 목적', '사유'), 70)));
+    case 'refix': return say(join([r('바꿀 수 있는 주식') && `바꿀 수 있는 주식은 ${r('바꿀 수 있는 주식')}`]) + goal(r('사유')));
+    case 'loss': return say(join([r('무엇에서'), A, P]) + goal(cut(r('까닭'), 80)));
+    case 'fraud': return say(join([A, P]) + goal(cut(r('내용'), 90)));
     default: return '';
   }
 }

@@ -46,6 +46,7 @@ if step 3 "재무와 앞 해"; then
   done
   if [ -n "$ok" ]; then echo "$i번 돌려 정해졌어요"; else echo "여섯 번을 돌려도 아직 바뀌어요"; back; fi; head -5 "$W/log2" | cut -c1-200; python3 -B tools/prokr_check.py | tail -3 || back
   python3 -B tools/insrev.py "$FILINGS" | tail -1; python3 -B tools/notekind.py "$FILINGS" > "$W/log3" || back; head -1 "$W/log3"; python3 -B tools/prosplit.py "$FILINGS" ${EVDOC:+"$EVDOC"} | tail -1; for x in finop bigitem shortdebt opcost; do python3 -B tools/$x.py "$FILINGS" > "$W/log3" || back; head -1 "$W/log3" | cut -c1-200; done; python3 -B tools/prokr.py > "$W/log2" || back   # 보험사의 매출 자리, 속이 다른 매출과 재고
+  python3 -B tools/test_acctfill.py "$FILINGS" | tail -5 || back   # 두뇌가 읽은 줄로 채운 칸(acctfill.json)이 원문과 같은지
   python3 -B tools/test_unit.py "$FILINGS" | tail -5 || back   # 화면의 3분기 숫자가 원문과 같은 돈, 같은 단위인지 모든 회사
 fi
 if step 4 "판관비, 소개"; then python3 -B tools/prosga.py; python3 -B tools/prointro.py "$BK"; python3 -B tools/test_intro.py; python3 -B tools/ownsay.py "$FILINGS"; EVL=${3:-/tmp/ai30/t/raw}/events-kr/list; [ ! -d "$EVL" ] || { python3 -B tools/prostate.py "$FILINGS" "$EVL"; node tools/test_state.mjs; }; fi
@@ -55,7 +56,7 @@ if step 6 "상황 장부"; then
 fi
 if step 7 "질문의 증거"; then
   mkdir "$W/ask"; ASKOUT=$W/ask python3 -B tools/askev/build.py | tail -1; ASKOUT=$W/ask python3 -B tools/askev/test.py; ASKOUT=$W/ask python3 -B tools/askev/test_seg.py; swap ask; idx "$PUB/ask" src/askidx.js ASKED "tools/askev/build.py 가 만든다. 분기보고서까지 읽은 회사"
-  python3 -B tools/probelow.py "$FILINGS"; python3 -B tools/askfit.py | tail -1; IR=$(mktemp -d /tmp/irfit.XXXX); IROUT=$IR npx vite build --config tools/irtest/vite.config.mjs >/dev/null 2>&1; echo '{"type":"module"}' > "$IR/package.json"; node tools/askfit.mjs "$IR/entry.js" | tail -1; python3 -B tools/whyq.py "$FILINGS"; python3 -B tools/evdeal.py | tail -1; python3 -B tools/custprev.py "$FILINGS"; node tools/bigev.mjs "$IR/entry.js" | tail -1; rm -rf "$IR" /tmp/askfit.jsonl; python3 -B tools/askev/segnet.py
+  python3 -B tools/probelow.py "$FILINGS"; python3 -B tools/askfit.py | tail -1; IR=$(mktemp -d /tmp/irfit.XXXX); IROUT=$IR npx vite build --config tools/irtest/vite.config.mjs >/dev/null 2>&1; echo '{"type":"module"}' > "$IR/package.json"; node tools/askfit.mjs "$IR/entry.js" | tail -1; python3 -B tools/whyq.py "$FILINGS"; python3 -B tools/evdeal.py | tail -1; python3 -B tools/guar.py | tail -1; python3 -B tools/parent.py "$FILINGS"; python3 -B tools/custprev.py "$FILINGS"; node tools/bigev.mjs "$IR/entry.js" | tail -1; rm -rf "$IR" /tmp/askfit.jsonl; python3 -B tools/askev/segnet.py
 fi
-if step 8 "시험"; then node tools/projb/read_t.mjs | tail -2; for t in test_prior test_delta; do node tools/$t.mjs | tail -2; done; fi
+if step 8 "시험"; then python3 -B tools/test_debttab.py "$FILINGS" | tail -3; python3 -B tools/finetab.py --test; python3 -B tools/samenum.py --test; node tools/projb/read_t.mjs | tail -2; for t in test_prior test_delta; do node tools/$t.mjs | tail -2; done; fi
 echo "다 됐어요 ($(date +%H:%M:%S)). 화면은 따로 묶어요: flock /tmp/ai30/build.lock bash /tmp/pb.sh"

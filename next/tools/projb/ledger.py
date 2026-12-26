@@ -188,6 +188,10 @@ def period(year=None):
     else: LQ, YQ, PW, P1W, SAME = '2026Q3', '2025Q3', '이번 석 달', '석 달', '1년 전 석 달'; ev.QS, ev.QE, ev.YS, ev.YE, ev.OLD = '20260701', '20260930', '20250701', '20250930', '20250701'; NOWT = r'2026년(?! ?(?:4분기|연간|상반기|1분기|2분기|1~6월))|당분기|3분기|당기|1~9월|9월 ?말|전년 ?(?:동기|동 ?기간|대비|도|의)|전년보다|전기 ?대비'
     ALL.clear(); PEER.clear()
 period_year = None
+_D = {}
+def debts():
+    if not _D: _D.update(json.load(open(os.path.join(H, '..', 'debttab.json'), encoding='utf8')))
+    return _D
 class B:
     def __init__(s, c, path=None, year=None):
         s.yr = year; period(year)
@@ -327,23 +331,12 @@ class B:
     def cash(s, u, R):
         """가진 돈과 1년 안에 갚을 빌린 돈 (유동자산과 유동부채 안의 줄만)"""
         if s.fin: return
-        nm_ = lambda x: re.sub(r'^\W*(?:(?:[IVX]+|\d+|[가-하]|[ⅠⅡⅢⅣⅤ])[.)])?|\s|\(주[^)]*\)', '', x[0]); val = lambda x, i: (lambda v: v[i] if len(v) > i else None)([z for z in x[1] if z is not None])
-        def block(w):
-            """'유동자산'(또는 '유동부채') 합계와 값이 맞는 줄 묶음. 합계가 앞에 오는 표와 뒤에 오는 표가 있어 둘 다 맞춰 봐요"""
-            t = next((i for i, x in enumerate(R) if re.fullmatch(f'(?:총)?유동{w}(?:합계|총계)?', nm_(x)) and val(x, 0)), None)
-            if t is None: return []
-            for step in (1, -1):
-                acc, out, i = 0, [], t + step
-                while 0 <= i < len(R) and len(out) < 40:
-                    acc += val(R[i], 0) or 0; out.append(R[i]); i += step
-                    if abs(acc - val(R[t], 0)) <= max(2, 1e-7 * abs(acc)) and len(out) > 1: return out[::step]
-            return []
-        A_, L_ = block('자산'), block('부채')
-        C = [x for x in A_ if re.match('현금|단기|기타금융자산|기타유동금융|유동금융|기타단기금융|유동당기손익|당기손익|상각후원가|유동상각후', nm_(x)) and val(x, 0)]
-        D = [x for x in L_ if re.search('차입|사채|단기금융부채', nm_(x)) and not re.search('리스|매입|파생', nm_(x)) and (val(x, 0) or val(x, 1))]
-        if not C or not D or not nm_(C[0]).startswith('현금'): return
-        c0, d0, d1 = sum(val(x, 0) for x in C) * u, sum(val(x, 0) for x in D) * u, sum(val(x, 1) or 0 for x in D) * u
-        if d0 > 30 and c0 < .5 * d0: s.add('tie', k='clash', of='liq', say=f"현금과 단기 금융자산은 {W(c0)}인데 1년 안에 갚을 차입금과 사채는 {W(d0)}이에요. 작년 말에는 {W(d1)}이었어요.", calc=[[[clean(x[0])[:30], round(val(x, 0) * u, 2), round((val(x, 1) or 0) * u, 2), 1, x[2], x[2]] for x in w] for w in (D, C)], src=[s.src(x[2]) for x in D[:3] + C[:3]])
+        z = None if s.yr else debts().get(s.c)   # 표는 하나(tools/debttab.py). 개요, 질문, 대본이 모두 같은 값을 쓴다
+        if not z or 'x' in z or not z.get('d'): return
+        at = lambda q: next((i + 1 for i, l in enumerate(s.L) if l.strip()[:150].rstrip(' |') == q[:150].rstrip(' |')), None)
+        D, C = ([(x[0][:30], x[1], x[2], at(x[3])) for x in z[k] if x[1] or x[2]] for k in ('D', 'C')); D, C = ([x for x in w if x[3] is not None] for w in (D, C))
+        c0, d0, d1 = z['c'], z['d'], z.get('d1') or 0
+        if D and C and d0 > 30 and c0 < .5 * d0: s.add('tie', k='clash', of='liq', say=f"현금과 단기 금융자산은 {W(c0)}인데 1년 안에 갚을 차입금과 사채는 {'적어도 ' if z.get('m') else ''}{W(d0)}이에요." + (f" 작년 말에는 {W(d1)}이었어요." if d1 > 0 else ''), calc=[[[x[0], x[1], x[2], 1, x[3], x[3]] for x in w] for w in (D, C)], src=[s.src(x[3]) for x in D[:3] + C[:3]])
     def cust(s):
         """매출의 10%가 넘는 고객. 비중이 적혀 있거나 3개월과 누적이 나뉜 표만 읽어요"""
         if s.fin: return

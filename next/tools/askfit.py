@@ -57,6 +57,6 @@ def one(c):
     return dict(c=c, E=E, D=D, V=V, no=no[1] if no and '분기보고서' in L[0] else '', biz=biz, mat=mat, **{k: o.get(k) for k in ('fs', 'chg', 'newsub', 'cfo9', 'capex9', 'outs', 'eqin', 'finsub', 'noord', 'buy', 'sep')}, **{k: b.get(k) for k in ('cash', 'debt', 'murk', 'arn', 'grow')})
 if __name__ == '__main__':
     C = sys.argv[1:] or sorted(f[:6] for f in os.listdir(os.environ['FILINGS']))
-    with ProcessPoolExecutor(3) as P, open('/tmp/askfit.jsonl', 'w') as f:
+    with ProcessPoolExecutor(3) as P, open(os.environ.get('ASKJ', '/tmp/askfit.jsonl'), 'w') as f:
         for o in P.map(one, C, chunksize=20): f.write(json.dumps(o, ensure_ascii=False) + '\n')
     print('읽은 곳', len(C))

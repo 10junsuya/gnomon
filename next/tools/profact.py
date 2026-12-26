@@ -330,7 +330,9 @@ def apart(R):
         C = [[b.get('k') or '' for b in v], [a[0] for a in A], *[[a[1][k] if k < len(a[1]) else '' for a in A] for k in range(3)], *[[(lambda W: W[min(k, 0)] if W else '')([q for q in a[2] if s_(q) and s_(q) not in s_(b['i'] + b['g'] + (b.get('use') or '') + (b.get('k') or '')) and not any(s_(n) in s_(q) or s_(q) in s_(n) for n, _ in b['s'])]) for a, b in zip(A, v)] for k in (1, -1)]]; C = [[re.sub(r'\s+', ' ', q).strip() for q in c] for c in C]
         num_ = lambda c: len(set(c)); C = [c for c in C if num_(c) > 1]; best = next((c for c in C if num_(c) == len(v)), None)
         if not best and len(C) > 1: best = next((z for z in ([', '.join(q for q in w if q) for w in zip(a, b)] for i, a in enumerate(C) for b in C[i + 1:]) if num_(z) == len(v)), None)
-        if not best: best = [f'{c + ", " if c else ""}같은 이름 {k + 1}번째' for k, c in enumerate(C[0] if C else [''] * len(v))]
+        if not best:   # 매입처 칸이 따로 있어 그 이름으로 가려지면 말을 붙이지 않아요. 매입처로 못 알아본 이름이 원문 줄에 있으면 그 글을 붙이고, 그래도 없으면 비워 둬요 ('같은 이름 4번째'는 아무것도 말해 주지 않아요)
+            f_ = lambda b: next((q for q in (re.sub(r'\s+', ' ', z).strip() for z in b['q'].split(' // ')[0].split(' | ')) if 2 <= len(q) <= 34 and re.search(r'[가-힣A-Za-z一-龥]{2}', q) and not re.search(r'\d,\d{3}|결제|현금|어음|외상|^(?:국 ?내|수 ?입|해외|내수|없음|부|무|기 ?타|NO|YES)$|\d+일', q) and s_(q) not in s_(b['i'] + b['g'] + (b.get('use') or '') + (b.get('k') or '') + (b.get('co') or '')) and s_(b['i'].split(' (')[0]) not in s_(q)), '')
+            F_ = [f_(b) for b in v]; best = [''] * len(v) if len({tuple(x[0] for x in b['s']) for b in v}) == len(v) else [x if x and F_.count(x) == 1 and not any(s_(x) in s_(y[0]) or s_(y[0]) in s_(x) for y in b['s']) else '' for x, b in zip(F_, v)]
         for b, d in zip(v, best):
             if d and s_(d) not in s_(b['i']): b['d'] = d; n += 1
     R[:] = [b for b in R if id(b) not in bad]
@@ -409,11 +411,30 @@ def known(R):
     """같은 비중이 두 자리에 적혔고 한쪽만 분모를 알면 그쪽 것을 써요"""
     K = {a[1]: a[4] for a in R if a[1] is not None and a[4] != '모름'}
     return [[a[0], a[1], a[3]] + ([K.get(a[1], a[4]), a[5]] if a[1] is not None else []) for a in R]
+def akey(n):
+    """같은 상대를 다르게 적은 이름을 하나로: '대한민국 방위사업청'과 '방위사업청', '에스케이하이닉스㈜'와 'SK하이닉스' """
+    k = re.sub(r'\([^)]*\)|㈜|주식회사|유한회사|^대한민국 ', '', n); k = re.sub(r"[\s.,·\-&']", '', k).lower()
+    k = k.replace('에프앤비', 'fb')
+    for a, b in (('에스케이', 'sk'), ('엘지', 'lg'), ('지에스', 'gs'), ('에이치디', 'hd'), ('씨제이', 'cj'), ('현대기아자동차그룹', '현대자동차그룹'), ('현대기아차그룹', '현대자동차그룹')): k = re.sub('^' + a, b, k)
+    return {'현대차': '현대자동차', '기아자동차': '기아'}.get(k, k) or n
+WHOM = re.compile(r'(?:[A-Z○●*]{1,2}|[가나다라마바사아차카타파하]) ?(?:사|社|업체|고객사?|거래처)(?: ?[등외])?|(?:고객사?|거래처|매출처) ?[A-Z\d]')
+def whom(R):
+    """고객 칸('D사 등')을 품목 이름으로 읽은 매출 줄: 같은 줄의 다른 칸에 품목 글이 있으면 그것을, 없으면 묶음의 마지막 이름을 쓰고 고객은 괄호에 적어요"""
+    k = 0; s_ = lambda t: re.sub(r'\s', '', t or '')
+    for r in R:
+        if not WHOM.fullmatch(r[1]): continue
+        C = [c.strip() for c in r[6].split(' // ')[0].split(' | ')]; g = [x.strip() for x in r[0].split(',')]
+        c = next((c for c in C if 2 <= len(c) <= 40 and re.search(r'[가-힣A-Za-z]{2}', c) and not re.search(r'\d,\d{3}|\d %|^(?:국 ?내|수 ?출|내 ?수|해외|제 ?품|상 ?품|용역|기타|합 ?계)$', c) and not WHOM.fullmatch(c) and s_(c) not in s_(r[0]) and s_(c) != s_(r[2])), '')
+        if c: r[1] = re.sub(r'(?<=[가-힣]),(?=[가-힣])', ', ', c)
+        elif g[-1]: r[1] = f'{g[-1]} (고객 {r[1]})'; r[0] = ', '.join(g[:-1])
+        else: continue
+        k += 1
+    return k
 def join(E):
     """이름만 다르게 적힌 같은 상대를 하나로"""
     out, at = [], {}
     for e in E:
-        K = keys(e['n']); hit = next((at[k] for k in K if k in at), None)
+        K = keys(re.sub(r'^대한민국 (?=\S)', '', e['n'])); hit = next((at[k] for k in K if k in at), None)
         if hit is None: hit = {**e, 'r': list(e['r']), 'd': list(e['d']), 'b': list(e['b'])}; out.append(hit)
         else:
             for f in 'rdb': hit[f] += [z for z in e[f] if z not in hit[f]]
@@ -507,6 +528,7 @@ def main(src):
     nf = os.path.join(H, '다른회사.json'); NOTCO = {(a, b) for a, b, *_ in json.load(open(nf, encoding='utf-8'))['p']} if os.path.exists(nf) else set()   # 이름만 같은 다른 회사
     fx = os.path.join(H, '생산-고침.json'); FX = json.load(open(fx, encoding='utf-8')) if os.path.exists(fx) else {}
     LOG = {}; M, B, C, V, L = G('make'), G('buy'), (CU_ := G('cust'))['cust'], G('comp'), G('deal'); NOW = max([d['date'] for l in L.values() for d in l if d.get('date')] + [NOW]); os.makedirs(OUT, exist_ok=True); n = collections.Counter(); size = 0
+    V3 = G('comp3') if os.path.exists(os.path.join(H, 'comp3.json.gz')) else {}
     CH, Q3 = ((G(k) if os.path.exists(os.path.join(H, k + '.json.gz')) else {}) for k in ('chsay', 'q3')); SOLD = G('sale') if os.path.exists(os.path.join(H, 'sale.json.gz')) else {}; CR = CU_['raw']; SALE = prorev.load()   # 꺼 두면 빈 것
     for f in os.listdir(OUT): os.remove(os.path.join(OUT, f))
     for f in sorted(os.listdir(src)):
@@ -528,6 +550,9 @@ def main(src):
             C[c] = {k: e for k, e in C[c].items() if e['r'] or e['d'] or e['b']}
             o['cust'] = [[e['n'], e['c'], known(e['r'])[:3], [[d[0], d[1], d[2], d[3], d[4]] + ([SB[d[4]]] if SB.get(d[4]) else []) for d in sorted(once(e['d']), key=lambda d: d[2], reverse=True)][:60], [[b[0], b[2]] for b in e['b']][:3]] for e in join(C[c].values())]
         if c in V: o['comp'] = comp(V[c]['c'])
+        if c in V3:   # 3분기보고서에서 읽은 점유율과 경쟁사 (procomp3.py). 사업보고서에서 이미 읽은 갈래는 두고, 없는 것만
+            H3 = {z['k'] for z in o.get('comp', [])}; Z3 = [z for z in V3[c]['c'] if z['k'] not in H3 and not ('share' in H3 and z['k'] in ('own', 'me')) and not ('own' in H3 and z['k'] == 'me')]
+            if Z3: o['comp3'] = [{**z, 'no': V3[c]['no']} for z in comp(Z3)]; n['3분기보고서의 점유율'] += 1
         g = GOAL.search('\n'.join(s for t, s in r['biz'].items() if t.startswith('3.'))) if o.get('make') else None
         if g:
             for m in o['make']:
@@ -548,6 +573,9 @@ def main(src):
             for z in o['make']:
                 if re.fullmatch(r'[A-Za-z㎡㎥가-힣]{1,8} ?기준', z['t']): z['t'] = f"모든 제품 ({z['t']})"
             o['make'] = [z for z in o['make'] if not TM.fullmatch(z['t'].split(' > ')[-1])]
+        for z in o.get('buy') or []:   # '매입 (국내)', '매입액': 품목 이름이 아니라 표의 머리 말이에요
+            m = re.fullmatch(r'(원재료|상품)? ?매입 ?(?:액|비용|금액)?(?: ?\(?(국 ?내|내 ?수|수 ?입|해 ?외|국 ?외)\)?)?', z['i'])
+            if m: a9 = '' if not m[2] else '국내' if '내' in m[2] else '해외'; z['i'] = (m[1] + (f' ({a9})' if a9 else '')) if m[1] else f'{a9}에서 산 것' if a9 else '품목이 안 적힌 매입' if z['s'] else '산 것 모두'; n['매입이라고만 적힌 줄'] += 1
         n['이름이 겹쳐 말을 붙인 매입 줄'] += apart(o.get('buy', []))
         ch = CH.get(c, {})
         if ch.get('top'): o['top'] = ch['top']
@@ -560,6 +588,15 @@ def main(src):
         if SU:
             for x in (o.get('top') or {}).get('r', []):
                 if BASE(x[0]) in SU: x.append(1); n['자회사인 고객'] += 1
+        for k9, H9 in (('tc', 'cust'), ('tu', 'buy')):   # 글로 적은 몫. 표에 같은 이름의 몫이 있으면 표가 먼저예요
+            t9 = ch.get(k9)
+            if not t9: continue
+            N9 = {z for e in o.get('cust') or [] if any(r[1] is not None for r in e[2]) for z in (akey(e[0]), e[1]) if z} | {akey(x[0]) for x in (o.get('top') or {}).get('r', [])} if k9 == 'tc' else {z for b in o.get('buy') or [] for s in b['s'] for z in (akey(s[0]), s[1]) if z}
+            P9 = [(akey(re.sub(r'(?:와|과|및) ?그 ?종속.*$', '', x[0])), x[2]) for x in (o.get('top') or {}).get('r', []) if x[2] is not None] if k9 == 'tc' else []; in9 = lambda n, p=None: any(len(a) > 2 and (a in akey(n) or akey(n) in a) and (p is None or abs(p - q) < 1) for a, q in P9)
+            R9 = [r for r in t9['r'] if not (r[2] is not None and (in9(r[0], r[2]) if not r[5] else all(in9(x) for x in re.sub(' 등$', '', r[0]).split(', '))) or akey(r[0]) in N9 or r[1] and r[1] in N9 or r[5] and ',' in r[0] and all(akey(x) in N9 for x in re.sub(' 등$', '', r[0]).split(', ')))]
+            Q9 = {r[7] for r in t9['r'] if r not in R9}; R9 = [r for r in R9 if not (r[7] in Q9 and r[2] is not None and r[2] < 5)]   # 큰 곳은 표에 있고 작은 곳만 남으면 보탤 것이 없어요
+            if R9: o[k9] = {**t9, 'r': R9}; n['글로 적은 몫' if k9 == 'tc' else '글로 적은 매입처'] += 1
+        if o.get('tc'): TN = {akey(x) for r in o['tc']['r'] for x in re.sub(' 등$', '', r[0]).split(', ')}; ch = {**ch, 'c': [w for w in ch.get('c') or [] if akey(w[0]) not in TN]}   # 글에 몫까지 적힌 이름은 한 번만
         if ch.get('c'):   # 표로는 못 읽고 '주요 매출처' 글에서 찾은 고객
             K = {norm(e[0]) for e in o.get('cust', [])} | {e[1] for e in o.get('cust', []) if e[1]}; W = [[a, b, [['', None, q, '', 0]], [], []] for a, b, q in ch['c'] if norm(a) not in K and (not b or b not in K)]
             if W: o['cust'] = (o.get('cust') or []) + W; n['글에서 찾은 고객'] += len(W)
@@ -567,9 +604,10 @@ def main(src):
             if len(e) == 5 and (BASE(e[0]) in SU or BASE(e[0]) in AF): e.append(1 if BASE(e[0]) in SU else 2); n['자회사인 고객' if e[5] == 1 else '관계기업인 고객'] += 1
         if not any(b['s'] for b in o.get('buy', [])):
             if ch.get('u'): o['xu'] = ch['u']; n['글에서 찾은 매입처'] += 1
+            elif ch.get('u3') and not o.get('tu'): o['tu'] = ch['u3']; n['3분기보고서 표의 매입처'] += 1
             elif ch.get('nou'): o['nou'] = ch['nou']
             elif ch.get('mku'): o['mku'] = ch['mku']
-        if not any(b['s'] for b in o.get('buy', [])) and not o.get('xu'):   # 매입처 이름을 못 읽은 회사
+        if not any(b['s'] for b in o.get('buy', [])) and not o.get('xu') and not o.get('tu'):   # 매입처 이름을 못 읽은 회사
             if ch.get('rel'): o['rel'] = ch['rel']; n['특수관계자 매입처'] += 1
             if ch.get('cost') and not any((b.get('a') or 0) > 0 or (b.get('a0') or 0) > 0 or (b.get('p') or 0) > 0 for b in o.get('buy', []) if not re.match(r'기 ?타', b['i'])): o['cost'] = ch['cost']; n['많이 쓴 돈'] += 1
         if not o.get('cust') and ch.get('noc'): o['noc'] = ch['noc']
@@ -587,6 +625,7 @@ def main(src):
         if c in SALE and SALE[c]['y'] == o['y']: o['sale'] = SALE[c]['tab']; n['제품별 매출'] += 1
         so = SOLD.get(c, {})   # 공장이 없는 회사: 생산 대신 무엇을 팔아 버나 (tools/prosale.py)
         if so.get('sold') and so['sold']['y'] == o['y']: o['sold'] = {k: v for k, v in so['sold'].items() if k != 'y'}; o['sold']['r'] = [[*r[:6], r[6][:260]] for r in o['sold']['r']]; n['매출 구성'] += 1
+        if o.get('sold'): n['고객 이름을 품목으로 읽은 매출 줄'] += whom(o['sold']['r'])
         if so.get('way') and not o.get('make'): o['way'] = so['way']; n['판매 경로'] += 1
         dv = ch.get('div')   # 부문별 매출(3분기보고서 주석). 사업보고서 표가 회사 매출을 다 담으면 필요 없어요
         if dv and not (not o.get('make') and o.get('sold') and abs((o['sold']['k'] or 0) - 1) < .012):

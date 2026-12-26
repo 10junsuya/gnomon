@@ -21,8 +21,11 @@ def one(f, rev9):
         m = max(A, key=lambda r: r[2]); k = kind(m[0], m[4] if len(m) > 4 else 0, m[3]); b = '별도' if T.get('sep') else '연결'; w = m[1] / rev9 * 100 if m[1] and rev9 and b == '연결' else None
         off = w is not None and abs(w - m[2]) > max(2.5, m[2] * .06)
         return {'p': m[2], 'n': m[0], 'k': k, 'b': b, 'per': ('2026년 1~9월' if not T.get('m') else f"{T['m'][0]}년 {T['m'][1]}월~2026년 9월"), 'no': T.get('no'), 'q': m[3], 'a': m[1], 'ok': int(k in ('한 곳', '묶음') and not off and m[2] <= 100.5), **({'w': round(w, 1)} if off else {})}
+    Z = f.get('tc') or {}; G_ = [r for r in Z.get('r') or [] if r[2] is not None and not r[4]]   # 글로 적은 몫 (custsay.py). 사업보고서 표에 전체 매출의 몫이 있으면 그것과 견줘 표가 먼저
     C = [(r[1], e[0], r[2], e) for e in f.get('cust') or [] for r in e[2] if r[1] is not None and len(r) > 3 and r[3] == '전체']
     if C: p, n, q, e = max(C, key=lambda c: c[0]); many = next((r[4] for r in e[2] if r[1] == p and len(r) > 4), 0); k = '합' if many else kind(n, e[5] if len(e) > 5 else 0); return {'p': p, 'n': n, 'k': k, 'b': '사업보고서', 'per': f"{f.get('y')}년", 'no': f.get('rc') or '', 'q': q, 'a': None, 'ok': int(k in ('한 곳', '묶음') and p <= 100)}
+    if G_:
+        m = max(G_, key=lambda r: r[2]); q = Z.get('s') == 'q'; return {'p': m[2], 'n': m[0], 'k': '합' if m[5] else kind(m[0], 0), 'b': '글', 'per': {'올해 1~9월': '2026년 1~9월'}.get(m[3], m[3]) or (Z.get('rp') or '2026년 3분기보고서' if q else f"{f.get('y')}년 사업보고서"), 'no': Z.get('no') or f.get('rc') or '', 'q': m[7][:400], 'a': None, 'ok': int(not m[5] and kind(m[0], 0) in ('한 곳', '묶음'))}
     return None
 def main(F, dst):
     t = open(PUB + 'prokr.js', encoding='utf-8').read(); P = json.loads(re.sub(r';?\s*$', '', t.split('window.PROKR=', 1)[1].split('\n')[0])); sys.path.insert(0, H); import prochsay; R9 = prochsay.nine(P); O = {}; n = collections.Counter()

@@ -1,6 +1,6 @@
 // 대본의 문장이 "그 줄이 그 말을 하나" 시험. 나온 글만 보고 문장마다 재무 자료, 공시, 분기보고서에서 읽은 줄로 다시 맞춘다. 모르는 꼴의 문장, 잘린 이름, 같은 이름 두 번, 130% 넘는 가동률, 견준 기준이 없는 가격은 틀림으로 친다.
 // node tools/test_say.mjs 묶은파일 [회사코드 ...]
-const file = process.argv[2], only = process.argv.slice(3); process.argv = [process.argv[0], process.argv[1], file, '000000']; const {ctxOf, L, P, ld} = await import('./test_ir.mjs');
+const file = process.argv[2], only = process.argv.slice(3); process.argv = [process.argv[0], process.argv[1], file, '000000']; const {ctxOf, L, P, ld, nwOk} = await import('./test_ir.mjs');
 import {crossed} from './dirck.mjs'; const SEEN = {n: 0};
 const all = only.length ? only : Object.keys(P.co).filter(c => P.co[c][7]), num = s => +s.replace(/,/g, '');
 const M = '((?:약 [\\d,]+조(?: [\\d,]+(?:천)?억)?|[\\d,]+조(?: [\\d,]+억)?|[\\d,]+억(?: [\\d,]+(?:천)?만)?|[\\d,]+(?:천)?만|0)) 원', PC = '([\\d,.]+)%';
@@ -21,11 +21,18 @@ function said(x, s, id) {
 }
 /* 회사의 지금 상황: 공시와 보고서로 만든 처지 자료(prostate.json)의 문장과 글자가 같아야 한다 */
 const saidState = (t, s) => L.ask.statesOf(t).some(x => L.ask.spoken(x).includes(s));
+const OW2 = x => x.J?.opw, nz = s => s.replace(/\([^)]*\)/g, '').trim();
 const R = [
+  [`^영업이익과 순이익이 모두 (적자로|흑자로) 돌아섰습니다\\.$`, (x, w) => ['op', 'ni'].every(k => (w[0] === '적') === x.q[k] < 0 && x.q[k] < 0 !== x.y[k] < 0)],
+  [`^그 안에서 1년 전보다 가장 크게 달라진 것은 (.+), ${M}입니다\\.$`, (x, n, a) => nwOk(x.t, n, a, is)],
+  [`^1년 전에는 (.+[이익손실상금]) ${M}이 있었지만, 이번에는 거의 없습니다\\.$`, (x, n, a) => nwOk(x.t, n, a, is, 1)],
+  [`^(1년 전에는|이번에는) (.+)[이가] ${M} 되돌아와 이익이 그만큼 (컸습니다|커졌습니다)\\.$`, (x, w, n, a) => !!OW2(x)?.i.some(z => { const v = w[0] === '1' ? z[2] : z[1]; return nz(z[0]).startsWith(n) && v < 0 && is(a, -v); })],
+  [`^(?:영업비용|판매비와 관리비) 가운데서는 (.+)[이가] ${M}에서 ${M}(?:으로|로) (늘었습니다|줄었습니다)\\.$`, (x, n, a, b, w) => !!OW2(x)?.i.some(z => nz(z[0]).startsWith(n) && is(a, z[2]) && is(b, z[1]) && (w[0] === '늘') === z[1] > z[2]) || (x.A?.e || []).some(e => e[1] && nz(e[1]).startsWith(nz(n)) && is(a, e[3]) && is(b, e[2]) && (w[0] === '늘') === e[2] > e[3]) || !!(globalThis.ASKFIT?.co?.[x.t]?.i && is(a, globalThis.ASKFIT.co[x.t].i[2]) && is(b, globalThis.ASKFIT.co[x.t].i[1]))],
+  [`^1년 전보다 순이익이 (늘어난|줄어든) 것은 주로 영업이익이 ${M} (늘었기|줄었기) 때문입니다\\.$`, (x, w, a, v) => w[0] === v[0] && is(a, Math.abs(x.q.op - x.y.op)) && (w === '늘어난') === x.q.ni > x.y.ni],
   [`^1년 전보다 순이익이 (늘어난|줄어든) 데는 영업이익이 ${M} (늘어난|줄어든) 영향이 가장 큽니다\\.$`, (x, w, a, v) => w === v && is(a, Math.abs(x.q.op - x.y.op)) && (w === '늘어난') === x.q.ni > x.y.ni && (v === '늘어난') === x.q.op > x.y.op && Math.abs(x.q.op - x.y.op) >= Math.abs(x.q.ni - x.y.ni) * .5],
   [`^그다음은 (.+)에서 바뀐 ${M}입니다\\.$`, (x, n, a) => { const z = x.B?.b?.find(z => z[0] === n), J = x.J?.where?.find(z => z.of === 'ni' && z.per === '석달' && z.k.replace(/\(.*?\)/g, '').trim() === (n === '법인세' ? '세금' : n === '지분법과 관계기업' ? '지분법' : n === '투자자산 평가손익' ? z.k.replace(/\(.*?\)/g, '').trim() : n)), d = z ? z[1] - (z[2] || 0) : J ? J.cur - J.prev : NaN; return is(a, Math.abs(d)) && d * (x.q.ni - x.y.ni) > 0; }],
   [`^(영업|순)손익은 1년 전에는 (손실|이익) ${M}이었는데, 이번에는 (손실|이익) ${M}입니다\\.$`, (x, k, v, a, w, b) => { const f = F[k]; return is(a, x.y[f]) && is(b, x.q[f]) && neg(v) === x.y[f] < 0 && neg(w) === x.q[f] < 0 && v !== w; }],
-  [`^올해 1월부터 9월까지 매출에서 가장 크게 바뀐 고객 한 곳의 몫은 1년 전 ${PC}에서 ${PC}(?:으로|로) (높아졌습니다|낮아졌습니다)\\.$`, (x, a, b, w) => { const v = globalThis.BIGEV.co[x.t].v; return pc(a, v[4]) && pc(b, v[2]) && dir(w, v[2] - v[4]) && (x.f?.top?.r || globalThis.WHYQ.co[x.t].c).some(r => (r[0] === v[0] || !x.f?.top?.r) && Math.abs(r[2] - v[2]) < .06); }],
+  [`^올해 1월부터 9월까지 매출에서 .+[이가] 차지하는 몫은 1년 전 ${PC}에서 ${PC}(?:으로|로) (높아졌습니다|낮아졌습니다)\\.$`, (x, a, b, w) => { const v = globalThis.BIGEV.co[x.t].v; return pc(a, v[4]) && pc(b, v[2]) && dir(w, v[2] - v[4]) && (x.f?.top?.r || globalThis.WHYQ.co[x.t].c).some(r => (r[0] === v[0] || !x.f?.top?.r) && Math.abs(r[2] - v[2]) < .06); }],
   [`^그다음으로 (.+)에서 ${M}[이가] (빠졌습니다|더해졌습니다)\\.$`, (x, n, a, w) => { const b = B(x, n), d = x.q.ni - x.q.op, L = [...x.B.b].filter(z => z[1] * d > 0).sort((p, q) => Math.abs(q[1]) - Math.abs(p[1])); return !!b && is(a, b[1]) && (w[0] === '빠') === b[1] < 0 && L[1] === b; }],
   [`^(?:(\\d{4})년 )?(\\d+)월에는 (?:(\\d{4})년 (\\d+)월까지 )?${M}을 내고 건물이나 시설을 빌리기로 공시했습니다\\.$`, (x, y, m, y2, m2, a) => one(x, y, m).some(d => is(a, d.a / 1e8) && globalThis.BIGEV.co[x.t].ls.includes(d.no))],
   [`^(.+(?:이익|손실|손상)) ${M}도 들어 있습니다\\.$`, (x, n, a) => !!x.B?.o?.some(o => o[0] === n && is(a, o[1]) && (/이익$/.test(n) ? x.q.ni > x.q.op : x.q.ni < x.q.op))],
@@ -38,7 +45,7 @@ const R = [
   [`^(판매비와 관리비|영업비용) 가운데서는 (.+?)[이가] ${M}에서 ${M}(?:으로|로) (늘었습니다|줄었습니다)\\.$`, (x, l, n, a, b, w) => { const z = globalThis.ASKFIT?.co?.[x.t]?.i, y = z && [0, z[0], z[1], z[2]], es = [...x.A.e.filter(e => e[0] === 'sga').map(e => [0, e[1], e[2], e[3]]), ...(y ? [y] : [])]; return es.some(e => e[1] === n && e[2] >= 0 && e[3] >= 0 && is(a, e[3]) && is(b, e[2]) && dir(w, e[2] - e[3])); }],
   [/^숫자보다 먼저 회사의 지금 상황을 말씀드리겠습니다\.$/, x => L.ask.statesOf(x.t).length > 0],
   [/실적 발표를 시작하겠습니다\.$|^오늘 말씀드리는|^앞으로에 대한|^이상으로|^이제 질문을|^먼저 매출입니다|^다음은 (이익|현금|빚)입니다|^7월 이후 공시한 큰 일부터 말씀드리겠습니다|^안녕하십니까/, () => true],
-  [`^(?:\\d분기|이번 석 달) 매출은 ${M}, (영업|순)(이익|손실)은 ${M}입니다\\.$`, (x, a, k, w, b) => is(a, x.q.rev) && is(b, x.q[F[k]]) && neg(w) === x.q[F[k]] < 0],
+  [`^(?:\\d분기|이번 석 달) (?:매출|보험\\S+|\\S*수익)[은는] ${M}, (영업|순)(이익|손실)은 ${M}입니다\\.$`, (x, a, k, w, b) => is(a, x.q.rev) && is(b, x.q[F[k]]) && neg(w) === x.q[F[k]] < 0],
   [`^(?:\\d분기|이번 석 달) (영업|순)(이익|손실)은 ${M}입니다\\.$`, (x, k, w, b) => is(b, x.q[F[k]]) && neg(w) === x.q[F[k]] < 0],
   [`^(매출과 영업이익 모두|영업이익은|매출은) 최근 (\\d+)개 분기 가운데 가장 많습니다\\.$`, (x, w, n) => (w[0] === '영' ? ['op'] : w.includes('모두') ? ['rev', 'op'] : ['rev']).every(k => { const v = x.Q.map(z => x.D[z]?.[k]).filter(z => z != null); return v.length === +n && x.q[k] >= Math.max(...v); })],
   [`^(?:\\d분기|이번 석 달) 매출은 ${M}(?:으로|로) ${T('1년 전')}었습니다\\.$`, (x, a, ...z) => is(a, x.q.rev) && tail(x.q.rev, x.y.rev, ...z)],

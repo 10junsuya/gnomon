@@ -436,6 +436,14 @@ def third(biz, y, R0, V, k0):
             if r[0]['ent'] and abs(k - 1) > .05: continue   # '[자회사㈜]' 아래의 표: 그 회사만의 매출
             C.append((abs(k - 1) < .012, not r[0]['dup'] and not any(re.match(r'^매출', z['i']) for z in r), sum(not z['i'].endswith(' 매출') for z in r) > 0, -abs(k - 1), min(len(r), 14), {'y': int(y), 'k': round(k, 4), 't': m(S), 't1': m(sum(P1)) if len(P1) >= .7 * len(r) else None, 'r': [[FN.sub('', z['g']), FN.sub('', z['i']) + (f" ({z['o']})" if z['o'] else ''), z['k'], m(z['a']), round(z['a'] / S * 100, 2), m(z['a1']), z['q'][:300]] for z in r]}))
     return max(C, key=lambda c: c[:5])[5] if C else None
+CUSTN = re.compile(r'[A-Z] ?(?:사|社)(?: ?등)?')
+def uncust(r):
+    """품목 자리에 고객을 가린 이름('D사 등')만 든 줄: 같은 줄의 다른 글 칸으로 바꾼다 (코스메카코리아). 바꾸면 이름이 겹치는 표는 그대로 둔다"""
+    R = r.get('r') or []; new = []
+    for x in R:
+        c = [z.strip() for z in str(x[6] or '').split(' // ')[0].split('|')] if CUSTN.fullmatch(x[1] or '') else []; t = next((z for z in c if len(z) > 2 and re.search('[가-힣]', z) and not CUSTN.fullmatch(z) and not re.search(r'\d{2}|^(?:제 ?품|상 ?품|용 ?역|기 ?타|국 ?내|해 ?외|내 ?수|수 ?출|임 ?대)$', z) and z != x[0]), None); new.append(t or x[1])
+    if any(CUSTN.fullmatch(x[1] or '') for x in R) and len({(x[0], n, x[2]) for x, n in zip(R, new)}) == len(R):
+        for x, n in zip(R, new): x[1] = n
 def main(src, dst):
     import prosale2; global prosum, protidy
     import prosum, protidy; V = protidy.vocab([s for f in sorted(os.listdir(src))[::4] for x in [json.load(gzip.open(os.path.join(src, f), 'rt', encoding='utf-8'))] for y in [max([k for k, r in x['reports'].items() if r.get('biz')] or [''])] if y for t, s in x['reports'][y]['biz'].items() if t[:2] in ('2.', '4.')])
@@ -456,6 +464,7 @@ def main(src, dst):
         if h: o['sold'] = h; n['손으로 옮긴 표'] += 1
         w = next((w for t, s in b.items() if t[:2] == '4.' for w in [way(s)] if w), None)
         if w: o['way'] = w; n['판매경로'] += 1
+        if o.get('sold'): uncust(o['sold'])
         if o: O[f[:6]] = o
     json.dump(O, gzip.open(dst, 'wt', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); print(dict(n))
 if __name__ == '__main__': main(*sys.argv[1:3])

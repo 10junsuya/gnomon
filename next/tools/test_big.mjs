@@ -5,6 +5,7 @@ import fs from 'fs';
 const file = process.argv[2], only = process.argv.slice(3); process.argv = [process.argv[0], process.argv[1], file, '000000']; const {ctxOf, L, P, ld, evxOf} = await import('./test_ir.mjs');
 const FROM = '20260701', NOW = '20261224', all = only.length ? only : Object.keys(P.co).filter(c => P.co[c][7]), old = process.env.OUT ? Object.fromEntries(JSON.parse(fs.readFileSync(process.env.OUT, 'utf8')).map(r => [r.t, r])) : null;
 const DEAL = JSON.parse(fs.readFileSync(new URL('./evdeal.json', import.meta.url), 'utf8')), WQ = JSON.parse(fs.readFileSync(new URL('../public/whyq.js', import.meta.url), 'utf8').replace(/^window\.WHYQ=/, '')).co;
+const PAR = JSON.parse(fs.readFileSync(new URL('./parent.json', import.meta.url), 'utf8'));
 const CP = JSON.parse(fs.readFileSync(new URL('./custprev.json', import.meta.url), 'utf8'));
 const num = s => +String(s).replace(/,/g, ''), raw = (e, k) => (e.raw || []).find(x => x[0] === k)?.[1] || '';
 /* 글에 든 금액을 억 원으로 [값, 끝자리 폭] */
@@ -15,9 +16,9 @@ export function must(t, x) {
   const big = Math.max(...R.filter(e => e.ty === 'con' && e.pct >= 10 && e.amt > 0).map(e => e.pct), 0); if (big) put('큰 계약', /계약/, R.find(e => e.ty === 'con' && e.pct === big));
   const law = R.filter(e => e.ty === 'law' && e.pct >= 5 && !/취하|화해/.test(raw(e, '판결 내용')) && !/^벌금/.test(e.t) && !/경영권/.test(e.t)), dead = e => /^소송/.test(e.t) && R.some(z => /^판결/.test(z.t) && z.d >= e.d && z.who === e.who && /취하|화해|각하|기각/.test(raw(z, '판결 내용'))); const l1 = law.find(e => !dead(e)); if (l1) put('큰 소송', /소송/, l1);
   const own = hit(e => e.t === '최대주주 변경' && raw(e, '바뀐 뒤') && raw(e, '바뀌기 전').replace(/ ?外.*| ?외 .*|\s*[\d.]+%.*/g, '') !== raw(e, '바뀐 뒤').replace(/ ?外.*| ?외 .*|\s*[\d.]+%.*/g, '')); if (own) put('최대주주', /최대주주/, own);
-  const guar = hit(e => e.ty === 'guar' && /^채무보증/.test(e.t) && e.pct >= 10 && (!e.end || e.end > NOW)); if (guar) put('채무보증', /보증/, guar);
+  const guar = hit(e => e.ty === 'guar' && /^채무보증/.test(e.t) && e.pct >= 10 && (!e.end || e.end > NOW)); if (guar && !(globalThis.BIGEV.co[t]?.e || []).some(m => m.k === 'ma' && m.d === guar.d)) put('채무보증', /보증/, guar);   // 같은 날 인수와 한 일이면 인수로 말한다
   const fund = hit(e => ['paid', 'cb'].includes(e.ty) && e.amt > 0 && (e.pct >= 10 || eq > 0 && e.amt / 1e8 >= eq * .1)); if (fund) put('유상증자·사채', /유상증자|사채/, fund);
-  const mg = hit(e => /^합병/.test(e.t) && !/철회/.test(e.t) && !/자회사|종속/.test(raw(e, '상대와의 관계')) && !/: ?0\.0{3}/.test(raw(e, '합병 비율'))); if (mg) put('합병', /합치기로|합병|합칠|합쳤/, mg); const sp = hit(e => /^회사 분할/.test(e.t)); if (sp) put('분할', /나누기로|분할|떼어|나눌/, sp);
+  const mg = hit(e => /^합병(?!으로)/.test(e.t) && !/철회/.test(e.t) && !/자회사|종속/.test(raw(e, '상대와의 관계')) && !/: ?0\.0{3}/.test(raw(e, '합병 비율'))); if (mg) put('합병', /합치기로|합병|합칠|합쳤/, mg); const sp = hit(e => /^회사 분할/.test(e.t)); if (sp) put('분할', /나누기로|분할|떼어|나눌/, sp);
   if (evxOf(t).some(e => e.ty === 'stop' && /중대재해/.test(e.t) && !e.sub && !e.off && e.d >= '20260925')) put('중대재해', /중대재해/, null);
   const cut = hit(e => e.ty === 'end' && e.pct >= 10); if (cut) put('계약 해지', /해지/, cut); const st = hit(e => /^영업정지/.test(e.t) && e.pct >= 10); if (st) put('영업정지', /영업정지|그만둔다/, st);
   const fr = E.find(e => /^횡령·배임 (혐의 발생|사실 확인)/.test(e.t) && !(e.u && e.old)); if (fr) put('횡령·배임', /횡령|배임/, fr);
@@ -26,7 +27,7 @@ export function must(t, x) {
   const sv = (P.spl?.[t] || []).find(e => e.eff && !(e.k === 'sell' && P.was?.[t]) && e.d >= '20251001' && e.d <= '20260930'); if (sv) put('나뉨·합침', /떼어|합쳤|넘겼|사 왔|빠졌|갈라져/, null);
   const fell = (a, b, r) => a > 0 && b > 0 && a <= b * r && b - a >= 20, bk = !(q.rev > 0) || /은행|증권|보험|투자|리츠|금융/.test(P.co[t][2] + L.vsNear(P, t, 1).n); if (!sv && !bk && fell(q.rev, y.rev, .7)) put('매출 급감', /매출(?:[^.]|\.\d)*(줄었|줄어)/, null); if (!sv && !bk && fell(q.op, y.op, .6)) put('영업이익 급감', /영업이익(?:[^.]|\.\d)*(줄었|내렸|작아졌)/, null); if (!bk && fell(q.ni, y.ni, .55) && q.op != null && !(q.op <= y.op * .65) && !(q.op < 0 !== y.op < 0)) put('순이익 급감', /순이익(?:[^.]|\.\d)*(줄었|줄인|줄어)/, null);
   if (globalThis.WHYQ?.co?.[t]?.f) put('과징금', /과징금/, null);
-  const v = globalThis.BIGEV?.co?.[t]?.v; if (v) put('큰 고객 몫', /고객|에서 나왔습니다/, null); for (const s of L.ask.statesOf(t)) if (s.live && !(s.k === 'halt' && L.ask.statesOf(t).some(z => z.k === 'list')) && !(s.k === 'dish' && L.ask.statesOf(t).some(z => z.k === 'miss'))) put('회사 처지', new RegExp({reorg: '회생', list: '상장폐지|상장적격성|심사', audit: '의견', halt: '거래', mgmt: '관리종목', warn: '관리종목', miss: '원금|이자', bank: '채권단', broke: '파산', dish: '부도'}[s.k] || '.'), null);
+  const v = globalThis.BIGEV?.co?.[t]?.v; if (v) put('큰 고객 몫', /고객|에서 나왔습니다|차지하는 몫은 1년 전/, null); for (const s of L.ask.statesOf(t)) if (s.live && !(s.k === 'halt' && L.ask.statesOf(t).some(z => z.k === 'list')) && !(s.k === 'dish' && L.ask.statesOf(t).some(z => z.k === 'miss'))) put('회사 처지', new RegExp({reorg: '회생', list: '상장폐지|상장적격성|심사', audit: '의견', halt: '거래', mgmt: '관리종목', warn: '관리종목', miss: '원금|이자', bank: '채권단', broke: '파산', dish: '부도'}[s.k] || '.'), null);
   return M;
 }
 const miss = {q: {}, s: {}}, sum = {}, bad = [], lost = []; let n = 0, nb = 0, zero = 0, z0 = 0;
@@ -44,8 +45,12 @@ for (const t of all) {
     if (!D.length) return bad.push([t, where, '그날의 공시가 없음: ' + fact]); if (/undefined|NaN|null|…|[○*]|\(\s*\)| {2}/.test(fact)) bad.push([t, where, '읽을 수 없는 글자: ' + fact]);
     for (const [v, w] of monies(fact)) if (!pool.some(p => Math.abs(p - v) <= w + .001)) bad.push([t, where, `금액 ${v}: ${fact}`]);
     const yr = x.S('rev'); for (const m of fact.matchAll(/([\d,.]+)%/g)) if (!D.some(e => Math.abs((e.pct || -9) - num(m[1])) <= .0501 || (e.raw || []).some(r => (r[1].match(/[\d.]+(?=%)/g) || []).some(z => Math.abs(z - num(m[1])) <= .0501)) || e.sub && e.amt && [x.q.eq, yr].some(b => b > 0 && Math.abs(e.amt / 1e6 / b - num(m[1])) <= .06))) bad.push([t, where, `비율 ${m[1]}: ${fact}`]); };
-  for (const q of Q.filter(q => q.id.startsWith('b:') && !['b:cust', 'b:fine', 'b:aid'].includes(q.id))) { one(q.q.replace(/[^.?]*\?/g, '').trim(), '질문'); if (!q.q.endsWith('?')) bad.push([t, '질문', '물음으로 끝나지 않음: ' + q.q]); }
-  const B = S.find(z => z.id === 'big'); if (B) B.s.slice(1).join(' ').replace(/(?<=^|다\. )[^.]*에 빌려준 돈 .*?공시는 .*?나왔습니다\. ?/, '').split(/(?<=다\.) (?=(?:\d{4}년 )?\d+월 \d+일 )/).filter(f => dates(f)).forEach(f => one(f, '대본'));
+  for (const q of Q.filter(q => q.id.startsWith('b:') && !['b:cust', 'b:fine', 'b:aid', 'b:less', 'b:par'].includes(q.id))) { one(q.q.replace(/[^.?]*\?/g, '').trim(), '질문'); if (!q.q.endsWith('?')) bad.push([t, '질문', '물음으로 끝나지 않음: ' + q.q]); }
+  /* 줄어든 계약: 고친 공시의 '계약금액' 앞뒤 칸에 두 금액이 그대로 있나. 최대주주의 처지: 이름, 지분율이 보고서에서 읽은 것과 같고 그 회사가 지금 그 처지인가 */
+  const BE = globalThis.BIGEV.co[t]?.e || [], le = BE.find(e => e.k === 'less'), pa = BE.find(e => e.k === 'par'); if (le) { nb++; const z = ev.filter(e => e.ty === 'con').flatMap(e => e.fix || []).filter(f => f[0] === le.d && f[1] === le.no).flatMap(f => f[2] || []).filter(z => /계약 ?금액/.test(z[0])).map(z => z.slice(1).map(s => (String(s).match(/\d{1,3}(?:,\d{3})+|\d{9,}/) || [''])[0].replace(/,/g, '') / 1e8)); if (!z.some(([a, b]) => Math.abs(a - le.a0) < .02 && Math.abs(b - le.a1) < .02 && a > b) || Math.abs(le.a0 - le.a1 - le.a) > .03 || Math.abs(le.a / x.S('rev') * 100 - le.p) > .06) bad.push([t, '줄어든 계약', JSON.stringify(le)]); }
+  if (pa) { nb++; const c = PAR[t]; if (!c || P.co[c[0]][0] !== pa.w || c[2] !== pa.p || !L.ask.statesOf(c[0]).some(s => s.live && s.say === pa.say) || ev.some(e => e.ty === 'own' && e.d >= FROM && !e.off && /변경|계약/.test(e.t))) bad.push([t, '최대주주의 처지', JSON.stringify(pa)]); }
+  const cut2 = s => { if (pa) { const i = s.indexOf(`최대주주인 ${pa.w}`), z = pa.say.split(/(?<=다\.) /).at(-1), j = s.indexOf(z, i); if (i >= 0 && j >= 0) s = s.slice(0, i) + s.slice(j + z.length + 1); } return s.replace(/\d+월 \d+일 [^.]*(?:\.\d[^.]*)*(?:\.[^\d ][^.]*)*줄여 공시했습니다\. 줄어든 .*?입니다\. ?/, ''); };
+  const B = S.find(z => z.id === 'big'); if (B) cut2(B.s.slice(1).join(' ')).replace(/(?<=^|다\. )[^.]*에 빌려준 돈 .*?공시는 .*?나왔습니다\. ?/, '').split(/(?<=다\.) (?=(?:\d{4}년 )?\d+월 \d+일 )/).filter(f => dates(f)).forEach(f => one(f, '대본'));
   /* 나뉘거나 합쳐진 회사에는 '언제 돌아옵니까' 를 묻지 않는다 */
   if ((P.spl?.[t] || []).some(e => e.eff && !(e.k === 'sell' && P.was?.[t]) && e.d >= '20251001' && e.d <= '20260930' && !(e.a && e.a < x.S('rev') * .03)) && !P.was?.[t]) for (const q of Q) if (/줄어든 매출은 언제|줄어든 자리를 채울/.test(q.q)) bad.push([t, '떼어 낸 회사에 ' + q.q]);
   for (const q of Q.filter(q => q.id === 'b:aid')) { nb++; const e = globalThis.BIGEV.co[t].e.find(e => e.k === 'aid'), has = v => ev.some(z => z.ty === 'guar' && z.amt && Math.abs(z.amt / 1e8 - v) < .02 && z.end > NOW); if (!has(e.l) || !has(e.g) || Math.abs(e.l + e.g - e.a) > .05 || Math.abs(e.a / x.q.eq * 100 - e.p) > .06) bad.push([t, 'aid', q.q]); }

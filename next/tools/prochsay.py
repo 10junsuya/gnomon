@@ -6,7 +6,7 @@
 import collections, gzip, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import probig, prochk, prodiv, procost, promatch, prorel
-import proago
+import custsay, proago
 from procust import Known, clean, good, norm, pieces, LAW
 FI = os.environ.get('FILINGS', '/tmp/filings-kr'); n_ = lambda s: re.sub(r'\s+', ' ', s).strip()
 U = {'원': 1e-8, '천원': 1e-5, '백만원': 1e-2, '억원': 1.0}
@@ -436,6 +436,19 @@ def main(src, deals, dst):
                         if mk and not N: o['mku'] = mk; n['u 가림'] += 1
                     if N: o[k] = [list(v) for v in N]; n[k + ' 이름'] += 1
                     if no: o['no' + k] = no; n[k + ' 안 밝힘'] += 1
+        T1 = x['reports'][max(ys)]['biz'] if ys else {}; J_ = lambda *a: '\n'.join(s for p in a for t, s in T1.items() if t.startswith(p)); Y1 = max(ys) if ys else '2025'   # 표가 아니라 글로 적은 몫 (custsay.py): 3분기보고서에 있으면 그것, 없으면 사업보고서
+        t1 = ''; no1 = None
+        if os.path.exists(q): L9 = t0.split('\n'); s9 = [i for i, l in enumerate(L9) if l.startswith('=== ')]; t1 = '\n'.join(L9[s9[0] if s9 else 0:s9[1] if len(s9) > 1 else len(L9)]); no1 = re.search(r'rcpNo=(\d{14})', t1[:400])
+        for k, a, b in (('tc', ('4.', '2.', '1.'), False), ('tu', ('3.',), True)):
+            R1 = custsay.told(t1, K, x['name'], q3=True, buy=b) if no1 and '보고서 (2026.09)' in t1[:200] else []; s1 = 'q'
+            if not R1: R1 = custsay.told(J_(*a), K, x['name'], str(Y1)[:4], buy=b); s1 = 'r'
+            if R1: o[k] = {'s': s1, **({'no': no1[1], **when(t1.split('\n'))} if s1 == 'q' else {}), 'r': [[r['n'], r['c'], r['p'], r['d'], r['b'], r['m'], r['w'], r['q'][:460]] for r in R1[:12]]}; n[{'tc': '글로 적은 고객의 몫', 'tu': '글로 적은 매입처'}[k]] += 1
+        if no1 and '보고서 (2026.09)' in t1[:200]:   # 받아 둔 사업보고서 글은 장마다 6,000자쯤에서 잘려요. 거기서 매입처를 못 읽은 회사는 3분기보고서의 매입처 표에서
+            a3 = re.search(r'^## II\. ?사업의 내용', t1, re.M); b3 = re.search(r'^## III\.', t1, re.M); s3 = '\n'.join(p.split('\n', 1)[1] for p in re.split(r'^## ', t1[a3.end():b3.start()], flags=re.M) if p.startswith('3.') and '\n' in p) if a3 and b3 and b3.start() > a3.end() else ''
+            R3 = [v for v in (cols(s3, K, x['name'])[0] or cols3(s3, K, x['name'])) if K.why(v[0])[:2] in ('co', 'la', 'de')] if s3 else []
+            w3 = '표'
+            if not R3 and s3: R3 = custsay.bought(s3, K, x['name']); w3 = '글'
+            if R3: o['u3'] = {'s': 'q', 'no': no1[1], **when(t1.split('\n')), 'r': [[a, b, None, '', '', 0, w3, c9] for a, b, c9 in R3[:12]]}; n['3분기보고서의 매입처 표'] += 1
         if os.path.exists(q):   # 고객으로 나온 이름이 이 회사의 자회사나 관계기업인지 지분율 표에서 한 번 더
             for w9, k9 in kinof(t0, [r[0] for r in (o.get('top') or {}).get('r', [])] + [r[0] for r in o.get('c', [])] + CN.get(c, [])).items():
                 s9 = o.setdefault('subs' if k9 == 1 else 'affs', [])

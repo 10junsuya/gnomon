@@ -12,12 +12,13 @@ python3 -B promake.py "$SRC" make.json.gz; python3 -B probuy.py "$SRC" deal.json
 python3 -B procust.py "$SRC" deal.json.gz cust.json.gz buy.json.gz; python3 -B procomp.py "$SRC" deal.json.gz cust.json.gz comp.json.gz
 python3 -B prosale.py "$SRC" sale.json.gz   # 매출 구성과 판매 경로
 python3 -B prochsay.py "$SRC" deal.json.gz chsay.json.gz; python3 -B proq3.py q3.json.gz   # 공급망의 빈칸(10% 고객, 글에 적힌 이름, 안 밝힌다는 말)과 올해 1~9월 가동률. FILINGS 의 분기보고서를 읽어요
+python3 -B procomp3.py "$SRC" deal.json.gz cust.json.gz comp3.json.gz chsay.json.gz   # 점유율과 경쟁사: 사업보고서 글이 잘려 못 읽은 것을 3분기보고서에서
 FACT=$W/fact python3 -B profact.py "$SRC"
 python3 -B linecheck.py "$SRC" "$W/fact" --hide || { echo "걸린 줄이 3%를 넘어 지금 자료를 그대로 뒀어요"; exit 1; }
 python3 -B progate.py "$PUB/fact" "$W/fact" "$NOW/fact-넘김.json" || { echo "지금 자료를 그대로 뒀어요"; exit 1; }
 python3 -B linecheck.py "$SRC" "$W/fact" "$PUB/ask" "${FILINGS:-/tmp/filings-kr}" || { echo "그 줄이 그 말을 하는지 보는 시험에 걸려 지금 자료를 그대로 뒀어요"; exit 1; }
 python3 -B test_custago.py "$W/fact" || { echo "큰 고객의 1년 전 값이 다른 고객의 값이거나 한 해 값이라 지금 자료를 그대로 뒀어요"; exit 1; }
-cp "$W/fact-감춘줄.json" "$NOW/생산-감춘줄.json"; cp make.json.gz buy.json.gz cust.json.gz comp.json.gz chsay.json.gz q3.json.gz sale.json.gz "$NOW/"; rm -rf "$PUB/.fact.old"; mv "$PUB/fact" "$PUB/.fact.old"; mv "$W/fact" "$PUB/fact"
+cp "$W/fact-감춘줄.json" "$NOW/생산-감춘줄.json"; cp make.json.gz buy.json.gz cust.json.gz comp.json.gz chsay.json.gz q3.json.gz sale.json.gz comp3.json.gz "$NOW/"; rm -rf "$PUB/.fact.old"; mv "$PUB/fact" "$PUB/.fact.old"; mv "$W/fact" "$PUB/fact"
 mkdir -p "${KEEP:-/tmp/fact-앞판}"; tar -czf "${KEEP:-/tmp/fact-앞판}/$(date +%Y%m%d-%H%M).tgz" -C "$PUB/.fact.old" .; rm -rf "$PUB/.fact.old"; ls -1t "${KEEP:-/tmp/fact-앞판}"/*.tgz | tail -n +4 | xargs -r rm --
 cd "$NOW"; python3 -B onefill.py   # 개요의 빈 매출 비중을 제품 탭의 표로. prointro.py 를 새로 돌린 날도 뒤에 한 번
 python3 -B topcust.py   # 가장 큰 고객의 몫 표(topcust.json). 찾기와 질문이 같이 써요

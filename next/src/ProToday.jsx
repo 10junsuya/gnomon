@@ -6,7 +6,7 @@ import {EVT, EVG, run, show, tab as tabOf} from './proseek';
 import {clean, read as readQ} from './ProSeek';
 import {won} from './ProFact';
 import {ltm} from './prowas';
-import {factOf, score, packs} from './protofact';
+import {factOf, score, packs, closed, to} from './protofact';
 import {ofName} from './evline';
 import {useStored, set as store, KR} from './store';
 import './proev.css';
@@ -30,13 +30,13 @@ const pack = (L, byCo, T) => packs(L, byCo, T).map(([v, a, g]) => [v, why(a[0]),
 export const since = (T, W, p) => (p === 'seen' ? W.seen || back(T.asof, 7) + '999999' : back(T.asof, {d1: 1, d7: 7, d30: 30}[p]) + '999999');
 const late = (r, a) => (r[1] + r[2].slice(8) > a);
 const say = v => (/^\d{4}-\d\d-\d\d$/.test(v) ? v.replace(/-/g, '.') : /^[\d,]{9,}$/.test(v) ? eok(+v.replace(/,/g, '')) : v);
-const amtFix = e => { const z = e?.[10]?.map(x => [x, amtIn(x[1]), amtIn(x[2])]).find(([x, a, b]) => /금액/.test(x[0]) && a && b && a !== b); return z ? `${eok(z[1])}에서 ${eok(z[2])}으로` : ''; }, change = e => (!e ? '' : amtFix(e) ? amtFix(e) : e[7] == null || e[0] == null ? '' : e[7] !== e[0] ? `${eok(e[7])}에서 ${eok(e[0])}으로` : e[8] && e[6] && e[8] !== e[6] ? `끝나는 날 ${dot(e[8])}에서 ${dot(e[6])}로` : e[10]?.length ? `${e[10][0][0]} ${say(e[10][0][1])}에서 ${say(e[10][0][2])}로` : '');
+const amtFix = e => { const z = e?.[10]?.map(x => [x, amtIn(x[1]), amtIn(x[2])]).find(([x, a, b]) => /금액/.test(x[0]) && a && b && a !== b); return z ? `${eok(z[1])}에서 ${eok(z[2])}으로` : ''; }, change = e => (!e ? '' : amtFix(e) ? amtFix(e) : e[7] == null || e[0] == null ? '' : e[7] !== e[0] ? `${eok(e[7])}에서 ${eok(e[0])}으로` : e[8] && e[6] && e[8] !== e[6] ? `끝나는 날 ${dot(e[8])}에서 ${dot(e[6])}로` : e[10]?.length ? `${e[10][0][0]} ${say(e[10][0][1])}에서 ${to(say(e[10][0][2]))}` : '');
 /* 원문을 못 읽은 줄은 공시 제목을 그대로 보인다. 갈래 이름과 같은 말이면 비운다 */
 /* 자회사가 한 일은 늘 '자회사 ○○'로 시작한다. 이름은 tools/todaysub.py */
 const subOf = (T, r) => (r[4] & 1 ? `자회사${T.sub?.[r[2] + r[0]] ? ` ${T.sub[r[2] + r[0]]}` : ''}` : '');
 /* 글 속의 긴 원 금액은 억으로 */
 const short = s => (s || '').replace(/(\d{1,3}(?:,\d{3}){2,}) ?원/g, (m, n) => `${eok(+n.replace(/,/g, ''))} 원`);
-const What = ({r, T}) => { const e = r[6]; if (!e) { const n = T.T[r[5]], z = x => (x || '').replace(/[^가-힣]|결정|공시|발생/g, ''), same = z(n) === z(EVT[r[3]]); return r[3] === 'x' || r[3] === 'rep' ? subOf(T, r) : [subOf(T, r), same ? '' : n, r[4] & 2 ? '고친 내용은 원문에서' : ''].filter(Boolean).join(', '); } const h = change(e); return <span>{r[4] & 1 ? <><em className="sub1">{subOf(T, r)}</em> </> : ''}{h ? <><b>{r[3] === 'con' ? `바뀐 계약, ${h}` : h}</b> </> : ''}{short(e[2])}{e[3] ? `, ${e[3]}` : ''}</span>; };
+const What = ({r, T}) => { const e = r[6]; if (!e) { const n = T.T[r[5]], z = x => (x || '').replace(/[^가-힣]|결정|공시|발생/g, ''), same = z(n) === z(EVT[r[3]]); return r[3] === 'x' || r[3] === 'rep' ? subOf(T, r) : [subOf(T, r), same ? '' : n, r[4] & 2 ? '고친 내용은 원문에서' : ''].filter(Boolean).join(', '); } const h = change(e); return <span>{r[4] & 1 ? <><em className="sub1">{subOf(T, r)}</em> </> : ''}{h ? <><b>{r[3] === 'con' ? `${closed(r) || '바뀐 계약'}, ${h}` : h}</b> </> : ''}{short(e[2])}{e[3] ? `, ${e[3]}` : ''}</span>; };
 const base = r => r[6]?.[9] ?? (OWN.includes(r[3]) ? '자기자본' : '매출');
 const pct = r => (r[6]?.[1] != null ? `${ofName(base(r))}의 ${r[6][1] >= 10 ? r[6][1].toFixed(0) : r[6][1].toFixed(1)}%` : '');
 function Rows({L: L0, T, X, st, put, who, one, top, n = 12}) {
@@ -78,7 +78,7 @@ export function TodaySide({T, P, X, W, setW, st, go}) {
   if (!r) return <div className="tsrc aks sks">{who.length ? <><h2>다가오는 날</h2><p className="tno">공시에 적힌 계약과 투자가 끝나는 날, 정기보고서를 내야 하는 날이에요. 여섯 달까지 보여요.</p><Coming S={T.ups} L={U.slice(0, 30)} P={P} put={go} all={who.length > 1} /></> : <p className="tno">공시를 누르면 금액과 상대, 지난 공시를 보여 줘요. 관심 기업을 더하면 다가오는 날도 나와요.</p>}</div>;
   const o = P.co[r[0]], e = r[6] || null, old = (X?.F.ev[r[0]]?.[r[3]] || []).filter(z => z[1] !== r[2]).sort((a, b) => (a[0] < b[0] ? 1 : -1)), h = e && change(e), D = tabOf(P, r[0], X?.table), y = ltm(P, r[0], D, '2026Q3', 'rev'), on = W.w.includes(r[0]);
   return <div className="tsrc aks sks"><h2>{o[0]}</h2><p className="chw">{kind(r, T)}</p>{e?.[0] ? <p className="big">{eok(e[0])}{pct(r) && <small>{pct(r)}</small>}</p> : null}
-    <dl className="tdd"><dt>나온 날</dt><dd>{dot(r[1])}</dd>{why(r) && <><dt>눈여겨볼 점</dt><dd>{why(r)}</dd></>}{factOf(P, r) && <><dt>회사 숫자와 견주면</dt><dd>{factOf(P, r)}</dd></>}{h && !e?.[10]?.length && <><dt>바뀐 것</dt><dd>{h}</dd></>}{e?.[10]?.map(([f, a, b]) => <Fragment key={f}><dt>고친 것</dt><dd>{f}<br />{say(a)}에서 {say(b)}로</dd></Fragment>)}{e?.[11] && <><dt>고친 까닭</dt><dd>{e[11]}</dd></>}{e && <>{e[2] && <><dt>내용</dt><dd>{e[2]}</dd></>}{e[3] && <><dt>상대</dt><dd>{e[3]}</dd></>}{(e[5] || e[6]) && <><dt>기간</dt><dd>{e[6] ? `${dot(e[5])} ~ ${dot(e[6])}` : dot(e[5])}</dd></>}</>}{r[4] & 1 ? <><dt>누구의 일</dt><dd>{subOf(T, r)}. {o[0]} 본사의 일이 아니에요</dd></> : null}<dt>공시 제목</dt><dd>{T.T[r[5]]}</dd><dt>업종</dt><dd>{o[2]}</dd>{y != null && <><dt>최근 1년 매출</dt><dd>{show('rev', y)}</dd></>}</dl>
+    <dl className="tdd"><dt>나온 날</dt><dd>{dot(r[1])}</dd>{why(r) && <><dt>눈여겨볼 점</dt><dd>{why(r)}</dd></>}{factOf(P, r) && <><dt>회사 숫자와 견주면</dt><dd>{factOf(P, r)}</dd></>}{h && !e?.[10]?.length && <><dt>{closed(r) || '바뀐 것'}</dt><dd>{h}</dd></>}{e?.[10]?.map(([f, a, b]) => <Fragment key={f}><dt>고친 것</dt><dd>{f}<br />{say(a)}에서 {to(say(b))}</dd></Fragment>)}{e?.[11] && <><dt>고친 까닭</dt><dd>{e[11]}</dd></>}{e && <>{e[2] && <><dt>내용</dt><dd>{e[2]}</dd></>}{e[3] && <><dt>상대</dt><dd>{e[3]}</dd></>}{(e[5] || e[6]) && <><dt>기간</dt><dd>{e[6] ? `${dot(e[5])} ~ ${dot(e[6])}` : dot(e[5])}</dd></>}</>}{r[4] & 1 ? <><dt>누구의 일</dt><dd>{subOf(T, r)}. {o[0]} 본사의 일이 아니에요</dd></> : null}<dt>공시 제목</dt><dd>{T.T[r[5]]}</dd><dt>업종</dt><dd>{o[2]}</dd>{y != null && <><dt>최근 1년 매출</dt><dd>{show('rev', y)}</dd></>}</dl>
     {!(e?.[2]) && EVT[r[3]] && r[3] !== 'rep' && <p className="tno">금액은 아직 읽어 오지 못했어요. 원문에서 볼 수 있어요.</p>}
     <p className="sgo"><a className="open" href={dart(r[2])} target="_blank" rel="noopener noreferrer">공시 원문</a><button type="button" className="open" onClick={() => go(r[0])}>회사 화면</button><button type="button" className="open" onClick={() => setW(x => ({w: on ? x.w.filter(c => c !== r[0]) : [...x.w, r[0]]}))}>{on ? '관심 기업에서 빼기' : '관심 기업에 넣기'}</button></p>
     {r[3] === 'mgmt' && <p className="tno">지정된 것뿐 아니라 우려가 있다는 안내도 들어 있어요. 어느 쪽인지는 공시 제목을 보세요.</p>}

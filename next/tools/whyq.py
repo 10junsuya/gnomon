@@ -47,19 +47,12 @@ def fin(t, a, b):
             p = next((n for n in R if re.fullmatch(up, n)), None); q = next((n for n in R if re.fullmatch(dn, n)), None)
             if p and q and R[p][0] > 0 and R[q][0] != 0: out.append([lab, r2(R[p][0] - abs(R[q][0])), r2(R[p][1] - abs(R[q][1])), [p, q]])
     return out
+import debttab
 from finetab import fine, pay   # 과징금은 개요, 질문, 대본이 같은 표를 쓴다
-OWE = re.compile(r'(단기 ?차입금|단기 ?사채|유동성?(장기)?(차입금|사채|회사채|차입부채)|유동성(장기)?부채|기업어음|유동금융부채|전환사채|신주인수권부사채)(\((유동|단기)\))?')
-def owe(t, H2, lab, cl):
-    """재무상태표: 바로 쓸 돈(현금과 단기 금융상품)과 1년 안에 갚을 차입금·사채"""
-    for a, b in zip(H2, H2[1:]):
-        if not re.match(rf'## {lab}-\d+\. .*재무상태표', t[a]): continue
-        side, cash, debt, seen, w = '', 0, 0, set(), []
-        for n, v, u, l in rows(t, a, b):
-            n = re.sub(r'\(주.*?\)', '', n.replace(' ', '')); side = {'유동자산': 'a', '비유동자산': '', '유동부채': 'l', '비유동부채': '', '자본': ''}.get(n, side) if n in ('유동자산', '비유동자산', '유동부채', '비유동부채', '자본') else side
-            if not u or not v or v[0] is None or (side, n) in seen: continue
-            if side == 'a' and re.fullmatch(r'현금및현금성자산|단기금융(상품|자산)|기타유동금융자산|유동성?(당기손익-?공정가치측정)?금융자산|단기투자자산|당기손익-공정가치측정금융자산', n): cash += v[0] / u; seen.add((side, n))
-            if side == 'l' and OWE.fullmatch(n): debt += v[0] / u; seen.add((side, n)); w.append(n)
-        return [r2(cash), r2(debt), w] if debt > 0 and cash > 0 and cl and debt <= cl * 1.01 else None
+DT = debttab.load()
+def owe(c):
+    """바로 쓸 돈, 1년 안에 갚을 차입금과 사채, 그 줄의 이름. 셈은 tools/debttab.py 한 곳에서만"""
+    z = DT.get(c) or {}; return [r2(z['c']), r2(z['d']), [r[0] for r in z['D'] if r[1]], *([1] if z.get('m') else [])] if z.get('d') and z['c'] > 0 else None
 def spare(t, H2, lab):
     """재무상태표의 금융자산: 현금 말고 단기, 그리고 비유동. 이름에 관계기업, 파생, 보증금, 리스가 든 줄은 빼고"""
     for a, b in zip(H2, H2[1:]):
@@ -128,8 +121,7 @@ for f in sorted((f for d in SRC for f in glob.glob(d + '/*.txt.gz')), key=lambda
     x = [z for z in imp(t, H2, lab, year) if z[1] >= max(5, rev * .01)]
     if x: o['m'] = x; o['p'] = '한 해' if year else '1~9월'; T['손상'] += 1
     row = v[7][P['Q'].index('2026Q3') - v[6]] if 0 <= P['Q'].index('2026Q3') - v[6] < len(v[7]) else None; cl = row[P['cols'].index('cl')] if row and 'cl' in P['cols'] else None
-    x = owe(t, H2, lab, cl)
-    if x and x[0] < (row[P['cols'].index('cash')] or 0) * .98: x = None                      # 현금을 덜 읽은 표
+    x = owe(c)
     if x and x[1] >= x[0] * 3 and x[1] - x[0] >= max(20, rev * .4): o['d'] = x; T['빚'] = T.get('빚', 0) + 1
     x = spare(t, H2, lab); cs = row[P['cols'].index('cash')] or 0 if row else 0
     if x and sum(x) >= max(100, cs * .5): o['x'] = x; T['금융자산'] = T.get('금융자산', 0) + 1

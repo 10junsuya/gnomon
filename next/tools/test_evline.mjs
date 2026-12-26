@@ -3,7 +3,7 @@ import fs from 'fs'; import {evLine, money} from '../src/evline.js';
 const D = process.argv[2] || new URL('../public/evx', import.meta.url).pathname, show = process.argv[3]; let n = 0, bad = []; const st = {}, S = [];
 for (const f of fs.readdirSync(D)) { const s = fs.readFileSync(`${D}/${f}`, 'utf8'), J = JSON.parse(s.slice(s.indexOf(']=') + 2)); for (const i of J.i) { const l = evLine(i), o = st[i.ty] ||= [0, 0, 0]; o[0]++; o[1] += !i.u; o[2] += !!l; n++;
   const T = (w, c) => c || bad.push([f.slice(0, 6), i.no, i.ty, w, l]);
-  T('이상한 글자', !/undefined|NaN|null|\[object|,,|, ,|^,|\.\.(?!\.)|원 원/.test(l)); T('너무 긺', l.length < 260);
+  T('이상한 글자', !/undefined|NaN|null|\[object|,,|, ,|^,|(?<!\.)\.\.(?!\.)|원 원/.test(l)); T('너무 긺', l.length < 260);
   if (l && i.amt > 0 && !['merge', 'own', 'perf', 'pledge', 'mkt', 'etc', 'plan', 'red', 'free', 'reorg', 'ceo'].includes(i.ty) && !(i.raw || []).some(x => x[0] === '정한 날')) T('금액이 다름', l.includes(money(i.amt)));
   if (i.u) T('못 읽은 공시에 내용', !l || l.startsWith('고친 까닭')); else if (show === i.ty) S.push([f.slice(0, 6), i.t, '|', l]); } }
 if (show) { let q = 7; for (let k = 0; k < 14 && S.length; k++) { q = q * 7919 % 1000003; console.log(...S[q % S.length]); } }

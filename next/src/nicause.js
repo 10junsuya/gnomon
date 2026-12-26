@@ -1,5 +1,6 @@
 // 순이익이 1년 전과 달라진 까닭을 앱이 가진 자료에서 찾는다. 예상 질문과 대본이 같이 쓴다. 지어내지 않고 손익계산서의 줄과 주석의 항목만 옮긴다. 시험: tools/test_ir.mjs, test_say.mjs
 // 자료 차례: 영업이익 아래 줄(below.js, 더해서 순이익이 되는 것만) → 상황 장부의 줄(jb, 합계가 맞은 것만). 줄 안의 항목: askfit 의 s, below 의 o, whyq 의 과징금과 손상
+import {tidyI} from './proopw';
 const SAME = {세금: '법인세', 지분법: '지분법과 관계기업'}, flat = s => String(s).replace(/\(.*?\)/g, '').replace(/^.* 가운데 /, '').trim();
 export const whyq = t => (globalThis.WHYQ?.q === '2026Q3' ? globalThis.WHYQ.co?.[t] : null) || null;
 /* 흑자·적자가 바뀌거나 반으로 줄지는 않았지만 까닭을 말할 만큼 움직인 것: 영업이익과 방향이 다르거나, 25% 넘게 줄거나 반 넘게 늘었다 */
@@ -37,3 +38,17 @@ export function earnOf(t, q = null, y = null) {
   if (q?.op != null && y?.op != null && L.some(z => z[0] === '수수료') && !L.some(z => /보험|투자/.test(z[0]))) { const f = i => +((i === 1 ? q.op : y.op) - L.reduce((s, z) => s + z[i], 0)).toFixed(2), a = f(1), b = f(2); if (Math.abs(a - b) >= Math.max(10, Math.abs(q.op - y.op) * .3)) L.push(['나머지', a, b, L.some(z => z[0] === '판관비') ? [] : ['판매비와 관리비']]); }
   return L;
 }
+/* 금융손익이나 기타손익 안에서 1년 전보다 가장 크게 달라진 항목 하나. 상황 장부의 niw(tools/proopw.py, 묶음을 더하면 순이익이 바뀐 돈과 같은 회사만)에서 읽고 셈은 하지 않는다.
+   가장 크게 달라진 항목의 이름을 쉬운 말로 못 바꾸면 말하지 않는다. {n 이름, v 이번, b 1년 전, s 문장, gone 이번에는 없어진 것} */
+const PLAINN = [[/환율|외화|외환|통화선/, ['환율로 난 손실', '환율로 난 이익'], 0], [/사채상환/, ['사채를 갚으며 난 손실', '사채를 갚으며 난 이익'], 1], [/파생/, ['파생상품에서 난 손실', '파생상품에서 난 이익'], 1], [/금융(자산|상품|부채).*평가|공정가치.*평가/, ['금융상품의 값이 바뀌어 난 손실', '금융상품의 값이 바뀌어 난 이익'], 1], [/금융(자산|상품).*처분/, ['금융자산을 팔아 난 손실', '금융자산을 팔아 난 이익'], 1],
+  [/(관계|종속|공동)기업.*처분/, ['다른 회사 지분을 판 손실', '다른 회사 지분을 판 이익'], 0], [/투자부동산.*처분/, ['투자 부동산을 판 손실', '투자 부동산을 판 이익'], 2], [/매각예정.*처분/, ['팔기로 했던 자산을 판 손실', '팔기로 했던 자산을 판 이익'], 2], [/유형자산.*처분/, ['땅, 건물, 설비를 판 손실', '땅, 건물, 설비를 판 이익'], 2], [/유형자산.*손상/, ['땅, 건물, 설비의 손상', null], 2], [/영업권.*손상/, ['영업권 손상', null], 0], [/무형자산.*손상/, ['무형자산 손상', null], 2], [/염가매수/, [null, '다른 회사를 싸게 사서 난 이익'], 2], [/채무면제/, [null, '빚을 덜어 받아 난 이익'], 0], [/기부금/, ['기부금', null], 2], [/소송/, ['소송으로 쌓은 돈', '소송으로 쌓은 돈을 되돌린 이익'], 2], [/^이자비용$/, ['이자비용', null], 1]];
+export function movedIn(t, row, d, W) {
+  const N = globalThis.PROJB?.[t]?.q === '2026Q3' ? globalThis.PROJB[t].niw : null, x = N?.i && tidyI(N.i).filter(x => (x[1] - x[2]) * d > 0)[0]; if (!x || !row || row.a == null || !/금융|기타|영업외/.test(row.n)) return null;
+  const n = x[0].replace(/\((?:금융|기타)[^)]*\)/g, ''), g = /^(금융|기타)손익 안의/.exec(n)?.[1], fin = /금융/.test(row.n), r = PLAINN.find(z => z[0].test(n)); if (!r || g && (g === '금융') !== fin || !g && r[2] === 1 && !fin || r[2] === 2 && fin || !g && r[2] === 0 && !N.g.some(z => (fin ? /금융/ : /기타/).test(z[0]) && (z[1] - z[2]) * d > 0 && !N.g.some(o => o !== z && /금융|기타/.test(o[0]) && (o[1] - o[2]) * d > 0))) return null;
+  const mv = Math.abs(x[1] - x[2]), gr = N.g.find(z => (fin ? /금융/ : /기타/).test(z[0])), rd = Math.max(Math.abs(row.a - (row.b ?? 0)), gr && (gr[1] - gr[2]) * d > 0 ? Math.abs(gr[1] - gr[2]) : 0); if (mv < 3 || mv < rd * .4 || mv > rd * 1.3) return null;
+  if (x[1] * d > 0 && Math.abs(x[1]) >= 1 && Math.abs(x[1]) >= Math.abs(row.a) * .3 && Math.abs(x[1]) <= Math.max(Math.abs(row.a) * 1.5, rd * 1.1)) { const m = r[1][d > 0 ? 1 : 0]; return m ? {n: m, v: Math.abs(x[1]), b: x[2], s: `그 안에서 1년 전보다 가장 크게 달라진 것은 ${m}, ${W(Math.abs(x[1]))}입니다.`} : null; }
+  if (x[2] * d < 0 && Math.abs(x[1]) < Math.abs(x[2]) * .05) { const m = r[1][d > 0 ? 0 : 1]; return m ? {n: m, v: 0, b: x[2], gone: 1, s: `1년 전에는 ${m} ${W(Math.abs(x[2]))}이 있었지만, 이번에는 거의 없습니다.`} : null; }
+  return null;
+}
+/* 그 항목을 두고 묻는 말. 없어진 것이면 다시 날 일이 있는지만 */
+export const goneAsk = m => (/이익$/.test(m.n) ? '이런 이익이 다시 날 일이 있습니까, 지금 모습이 보통 때입니까?' : '같은 손실이 다시 날 수 있습니까?');

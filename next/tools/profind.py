@@ -350,10 +350,73 @@ def parts(E):
         for z in E[c].get('split') or []:
             t = (I.get(z[1]) or {}).get('t') or ''; k = 'swap' if re.search('교환|이전', t) else 'spin' if '분할' in t else None; n[k or '못 가름'] += 1
             if k: E[c].setdefault(k, []).append(list(z))
-    print('가른 공시', dict(n)); return px
+    trials(E); print('가른 공시', dict(n)); return px
+def trials(E, last=None):
+    """임상시험: 결과(tres)와 계획 신청, 승인(trial). '투자 판단 관련 주요 경영사항' 의 괄호 속 제목으로만 가른다"""
+    n = collections.Counter()
+    for f in os.listdir(PUB + 'evx'):
+        c = f[:-3]
+        for k in ('clin', 'trial', 'tres'): E.get(c, {}).pop(k, None)
+        for e in js(PUB + 'evx/' + f)['i']:
+            t = e.get('t') or ''
+            if e['d'] < FROM or e['ty'] != 'etc' or '임상' not in t or re.search('원료|위탁|위수탁|공급|검체', t): continue
+            k = 'tres' if re.search('결과|종료|완료|중단|탑라인|톱라인', t) else 'trial' if re.search('신청|승인|계획|개시', t) else None
+            if k:
+                for kk in (k, 'clin'): E.setdefault(c, {}).setdefault(kk, []).append([e['d'], e['no']] + ([1] if e.get('sub') else []))
+                n[k] += 1
+        for k in ('clin', 'trial', 'tres'):
+            if k in E.get(c, {}): E[c][k].sort(reverse=True); E[c][k] = E[c][k][:12]
+    print('임상', dict(n))
+SIDES = ('cbuy', 'fine', 'sued', 'suer', 'lawpat', 'lend', 'coll', 'wdpaid', 'wdcb', 'wdmg', 'ware', 'techo', 'techi', 'stopb', 'stopp', 'stopc', 'dflt', 'capx', 'land', 'spinp', 'spini')
+def sides(E, last):
+    """방향이 있는 공시: 누가 걸고 누가 당했나, 빌려준 쪽인가, 사 온 쪽인가. 제목과 회사가 적은 원고 이름으로만 가른다. 모르는 것은 어느 쪽에도 넣지 않는다"""
+    n = collections.Counter(); NM = {c: re.sub(r'\(주\)|㈜|주식회사|\s', '', v[0]) for c, v in js2(PUB + 'prokr.js')['co'].items()}
+    for c in E:
+        for k in SIDES: E[c].pop(k, None)
+    for f in os.listdir(PUB + 'evx'):
+        c = f[:-3]
+        for e in js(PUB + 'evx/' + f)['i']:
+            t = e.get('t') or ''; y = e['ty']; K = []; raw = ' '.join(str(x[1]) for x in e.get('raw') or [])
+            if not FROM <= e['d'] <= last: continue
+            wd = re.search('철회|미발행|취소 ?결정', t)
+            if y == 'cbback' and not re.search('재매각|철회', t): K.append('cbuy')
+            if re.match('벌금', t): K.append('fine')
+            if y == 'law' and not re.match('벌금', t):
+                if '특허' in t + raw: K.append('lawpat')
+                w = re.sub(r'\(주\)|㈜|주식회사|\s', '', e.get('who') or '')
+                if w and NM.get(c): K.append('suer' if NM[c] in w else 'sued')
+            if y == 'guar' and re.match('금전 ?대여', t): K.append('lend')
+            if y == 'guar' and '담보' in t: K.append('coll')
+            if wd and y == 'paid': K.append('wdpaid')
+            if wd and y == 'cb': K.append('wdcb')
+            if wd and y == 'merge' and '합병' in t: K.append('wdmg')
+            if y == 'inv' and re.search('물류|창고', t) and not wd and not re.search('자동화 ?(?:설비|시스템)$', t): K.append('ware')
+            if y == 'inv' and not wd: K.append('land' if re.search('유형 ?자산|토지|건물|부동산|빌딩|부지|사옥|대지', t) and not re.search('시설 ?투자|신축|증축|설비|건설', t) else 'capx')
+            if y == 'merge' and '회사 분할' in t and not wd and '합병' not in t: K += (['spinp'] if '물적' in t + raw else ['spini'] if '인적' in t + raw else [])
+            if y == 'stop' and '취소된' not in t: K.append('stopb') if t.startswith('영업정지') else K.append('stopp') if t.startswith('생산중단') else K.append('stopc') if t.startswith('거래처') else None
+            if y == 'reorg' and '원리금' in t: K.append('dflt')
+            if y == 'etc' and re.search('기술 ?(?:이전|수출|도입)|라이[선센]스', t) and re.search('계약', t) and not re.search('해지|종료|변경|반환|양해각서', t): K.append('techi' if re.search('도입|확보|연구개발을 위한|라이[선센]스 ?인', t) else 'techo')
+            for k in K: E.setdefault(c, {}).setdefault(k, []).append([e['d'], e['no']] + ([1] if e.get('sub') else []) if k not in ('capx', 'land', 'ware', 'lend', 'coll', 'cbuy', 'fine') else [e['d'], e['no'], 1 if e.get('sub') else 0, round(e['amt'] / 1e8, 1) if e.get('amt') else None, e.get('pct') if k in ('capx', 'land') else None]); n[k] += 1
+    for c in E:
+        for k in SIDES:
+            if k in E[c]: E[c][k] = sorted({z[1]: z for z in E[c][k]}.values(), reverse=True)[:12]
+    print('방향을 가른 공시', dict(n), {k: sum(k in v for v in E.values()) for k in SIDES})
+def js2(p): t = open(p, encoding='utf-8').read(); return json.loads(t[t.index('{'):].rstrip().rstrip(';'))
+def raws():
+    """사 오는 재료: 회사가 매입 표에 적은 이름만. 파는 물건(findp)과 섞지 않는다. 표의 비고에 적힌 재료 이름도 넣는다"""
+    o = {}; bad = re.compile(r'^(?:기타|원재료|원료|부재료|상품|제품|재료|외주.*|합계|소계|계|매입|국내|수입|[\W\d]*)$')
+    for f in os.listdir(PUB + 'fact'):
+        L = []
+        for b in js(PUB + 'fact/' + f).get('buy') or []:
+            q = (b.get('q') or '').split(' | '); m = q[-1].strip() if len(q) > 4 and not re.search(r'\d{3}|%|\(주\)|㈜|^-?$', q[-1]) and not any(z[0] in q[-1] for z in b.get('s') or []) else ''
+            for t in (b.get('i') or '', b.get('k') or '', m):
+                t = re.sub(r'\s+', ' ', t).strip()[:48]
+                if t and not bad.match(re.sub(r'\s*\((?:국내|수입|내수|해외)\)$', '', t)) and [t, b.get('p')] not in L and all(z[0] != t for z in L): L.append([t, round(b['p'], 1) if isinstance(b.get('p'), (int, float)) and 0 < b['p'] <= 100 and t == re.sub(r'\s+', ' ', b.get('i') or '').strip()[:48] else None])
+        if L: o[f[:-3]] = L[:40]
+    print('사 오는 재료', len(o), sum(map(len, o.values()))); return o
 def split_only():
     """공시 목록과 숫자는 그대로 두고 가른 것만 새로"""
-    p = PUB + 'find.js'; s = open(p, encoding='utf-8').read(); o = json.loads(s[s.index('=') + 1:].rstrip().rstrip(';')); o['px'] = parts(o['ev'])
+    p = PUB + 'find.js'; s = open(p, encoding='utf-8').read(); o = json.loads(s[s.index('=') + 1:].rstrip().rstrip(';')); o['px'] = parts(o['ev']); sides(o['ev'], o['asof']); o['rm'] = raws()
     open(p + '.new', 'w', encoding='utf-8').write('window.PROFIND=' + json.dumps(o, ensure_ascii=False, separators=(',', ':')) + ';'); os.replace(p + '.new', p)
 def main(src, repo):
     sq = lambda t: re.sub(r'\(.*?\)|[\s·ㆍ,.]', '', t); G = lambda *a: subprocess.run(['git', '-C', repo, *a], capture_output=True, check=True).stdout
@@ -372,8 +435,8 @@ def main(src, repo):
             elif not re.search('기업설명회|소유주식|주주총회|감사보고서|주주명부|기준가|안내공시|보고서|풍문|주식명의|추가상장|변경상장', z): un[z[:24]] += 1
     for c in E:
         for k in E[c]: E[c][k].sort(reverse=True); E[c][k] = E[c][k][:12]
-    putgoods(); F = facts(); reorgs(E); amounts(E, last); dates(E); px = parts(E)
-    out = {'asof': last, 'ev': E, 'f': F, 'cu': abroad(buyers()), 'su': sellers(), 'px': px}; s = 'window.PROFIND=' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';'; open(PUB + 'find.js', 'w', encoding='utf-8').write(s)
+    putgoods(); F = facts(); reorgs(E); amounts(E, last); dates(E); px = parts(E); sides(E, last)
+    out = {'asof': last, 'ev': E, 'f': F, 'cu': abroad(buyers()), 'su': sellers(), 'px': px, 'rm': raws()}; s = 'window.PROFIND=' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';'; open(PUB + 'find.js', 'w', encoding='utf-8').write(s)
     print('사건', len(E), {k: sum(k in v for v in E.values()) for k, _ in EV}, f'{len(s) / 1e6:.1f}MB', last); print('못 넣은 제목', un.most_common(25)); print('사실', {k: sum(k in v for v in F.values()) for k in ('rate', 'cust', 'ord', 'inv')})
     P = [re.compile('|'.join(ONE.get(p) or rx(p) for p in w)) for w in W]; ALL = re.compile('|'.join(f'(?:{p.pattern})' for p in P)); IX = [{} for _ in W]
     for f in sorted(os.listdir(src)):
@@ -435,7 +498,7 @@ def amounts(E, last):
 AMTS = ('cb', 'bw', 'eb', 'paid', 'both', 'buy', 'sell', 'acq', 'disp', 'fac', 'con', 'end', 'guar', 'law'); PCTS = ('con', 'end', 'fac', 'acq', 'disp')
 def again():
     """공시 목록은 그대로 두고 fact 에서 온 숫자만 새로"""
-    p = PUB + 'find.js'; s = open(p, encoding='utf-8').read(); o = json.loads(s[s.index('=') + 1:].rstrip().rstrip(';')); a = o['f']; o['f'] = b = facts(); o['cu'] = abroad(buyers()); o['su'] = sellers(); putgoods(); reorgs(o['ev']); amounts(o['ev'], o['asof']); dates(o['ev']); o['px'] = parts(o['ev'])
+    p = PUB + 'find.js'; s = open(p, encoding='utf-8').read(); o = json.loads(s[s.index('=') + 1:].rstrip().rstrip(';')); a = o['f']; o['f'] = b = facts(); o['cu'] = abroad(buyers()); o['su'] = sellers(); putgoods(); reorgs(o['ev']); amounts(o['ev'], o['asof']); dates(o['ev']); o['px'] = parts(o['ev']); sides(o['ev'], o['asof']); o['rm'] = raws()
     if len(b) < len(a) * .9: raise SystemExit(f'회사가 너무 줄었어요: {len(a)} -> {len(b)}')
     open(p + '.new', 'w', encoding='utf-8').write('window.PROFIND=' + json.dumps(o, ensure_ascii=False, separators=(',', ':')) + ';'); os.replace(p + '.new', p); print('회사 찾기의 사실', {k: (sum(k in v for v in a.values()), sum(k in v for v in b.values())) for k in ('rate', 'cust', 'ord', 'inv')})
 if __name__ == '__main__': split_only() if sys.argv[1:] == ['--split'] else cap_only(sys.argv[2]) if sys.argv[1:2] == ['--cap'] else again() if sys.argv[1:] == ['--fact'] else main(sys.argv[1], sys.argv[2])
