@@ -63,13 +63,13 @@ def tell(I, skip, lead):
             elif len(v) > 1: z['i'] = f"{z['i']}, {q}"   # 사 온 곳이 A사, B사처럼 가려진 줄
 caption = prochk.caption
 BIZ_ = re.compile(r'(?:사업|부문|사업부|본부)$')
-MIB = re.compile(r'^(?:당기 ?|\d+년 ?)?(?:매 ?입 ?(?:금 ?)?액|구 ?입 ?(?:금 ?)?액)(?: ?\(.*\))?$')
+MIB = re.compile(r'^(?:당기 ?|\d+년 ?|(?:주요 ?)?원 ?재 ?료 ?)?(?:매 ?입 ?(?:금 ?)?액|구 ?입 ?(?:금 ?)?액)(?: ?\(.*\))?$')
 def widen(R):
     """'매입액(비율)' 한 칸 아래에 금액과 비율이 두 칸인 표, 둘째 머리가 '금액 | 비율' 뿐인 표를 두 칸으로 펴요"""
     h = [n_(c) for c in R[0]]; a = next((i for i, c in enumerate(h) if MIB.match(c)), None)
     if a is None or len(R) < 3 or any(PCT.search(c) for i, c in enumerate(h) if i != a): return R
     two = [n_(c) for c in R[1]]; wide = h[:a] + ['매입액', '비율'] + h[a + 1:]
-    if len(two) == 2 and AMT.search(two[0]) and PCT.search(two[1]): return [wide, wide] + R[2:]
+    if len(two) == 2 and (AMT.search(two[0]) or re.fullmatch(r'(?:제? ?\d{1,3} ?기|20\d\d ?년?도?)(?: ?\(.*\))?', two[0])) and PCT.search(two[1]): return [wide, wide] + R[2:]
     if len(two) == 1 and re.search(r'20\d\d|\d{2}\.|기', two[0]) and num(two[0]) is None: return [R[0], R[0]] + R[2:]
     B = [r for r in R[1:] if len(r) == len(h) + 1]
     if B and sum(num(r[a]) is not None and bool(re.fullmatch(r'\(?[\d.]+ ?%?\)?', r[a + 1].strip())) for r in B) >= max(1, len(B) * .6) and max(len(r) for r in R) == len(h) + 1: return [wide] + R[1:]

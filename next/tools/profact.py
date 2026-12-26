@@ -184,10 +184,19 @@ def make(P, y, me=''):
     L = same2(tidy(L), str(y))
     L = whose(L, str(y), me)
     L = halves(L)
+    for r in L: r['t'] = ' > '.join(short(q) for q in r['t'].split(' > '))
     L = [r for r in L if not re.fullmatch(r'(?:.* > )?(?:소|합|총) ?계', r['t']) and not any(len(q) > 70 for q in r['t'].split(' > '))]
     for r in L: r.pop('sc', 0); r.pop('own', 0)
     return [r for r in L if not r['s'] or len(L) != 2 or all(q['s'] for q in L)]   # 줄이 하나뿐이고 합계도 같은 값이면 그 줄
 BULLET = re.compile(r'^(?:[-·ㆍ○●◦□■*]+\s*|\(?\d{1,2}[.,)]\s*(?=[가-힣A-Za-z])|[①-⑳]\s*)')
+def short(q):
+    """회사나 품목을 쉼표로 길게 늘어놓은 이름은 앞의 것과 '외 N'으로 줄여요. 예전에는 70자를 넘으면 줄을 통째로 버려 가장 큰 사업(코오롱인더 산업자재군)이 말없이 빠졌어요"""
+    if len(q) <= 70: return q
+    P = [w.strip() for w in re.split(r'[,/](?![^()]*\))(?!\s*(?:LTD|Ltd|INC|Inc|LLC)\b)', q) if w.strip()]
+    if len(P) < 3 or re.search(r'습니다|[가-힣]다\.', q): return q
+    k = 1
+    while k < len(P) and len(', '.join(P[:k + 1])) <= 34: k += 1
+    return ', '.join(P[:k]) + (f' 외 {len(P) - k}' if k < len(P) else '')
 def tidy(L):
     """줄 이름의 '1. 여객', '- 국내선' 의 번호와 줄표를 떼고, 나란한 품목인데 윗줄 품목이 부모로 붙은 이름을 풀어요"""
     for r in L: r['t'] = ' > '.join(BULLET.sub('', p.strip()) or p for p in r['t'].split(' > '))
@@ -417,6 +426,20 @@ def now9(M, Z, me):
         if len(P) > 1 and v == r['rate'].get('2025') and P[0] != v: continue   # 올해 칸이 아니라 지난해 칸을 읽었을 때
         if w and 0 <= v <= 300: r['q3'] = [v, q['cap'].get('2026'), q['out'].get('2026'), q['u'], w]; k += 1
     return k
+def inside(B, me):
+    """자회사가 본사나 다른 자회사에서 산 것: 바깥의 매입처가 아니라 따로 적어요 (own). 표에 산 회사로 나온 이름이거나 이 회사 자신"""
+    G = {norm(q) for b in B for q in [b.get('co') or '', *(b['g'].split(', ') if b['g'] else [])] if LAWISH.search(q)} - {''}; m = norm(me); k = 0
+    for b in B:
+        w = [x for x in b['s'] if len(norm(x[0])) > 2 and (norm(x[0]) == m or norm(x[0]) in G or len(norm(x[0])) >= 6 and any(g.startswith(norm(x[0])) for g in G))]
+        if w: b['s'] = [x for x in b['s'] if x not in w]; b['own'] = [x[0] for x in w]; k += len(w)
+    return k
+LAWISH = re.compile(r'\(주\)|㈜|주식회사|Ltd|LTD|Inc|INC|Corp|Co\b|CO\b|LLC|GmbH|인더스트리|지오센트릭|에너지|ELECTRIC')
+STEM = lambda t: [w for w in re.findall(r'[가-힣A-Za-z]{2,}', re.sub(r'(?:사업)?(?:부문|부|군|본부)\b|사업|제조업?|판매|제품|기타|서비스|및|등', ' ', t))]
+def unseen(R, M):
+    """가장 큰 부문의 이름이 생산 표에 없나. 다른 부문은 이름이 보이는데 이 부문만 안 보일 때만 말해요 (코오롱인더: 화학은 있고 산업자재는 없음)"""
+    if not M: return ''
+    T = re.sub(r'\s', '', ' '.join(r['t'] + ' ' + ' '.join(r.get('q') or []) for r in M)); hit = lambda n: any(w[:2] in T for w in STEM(n)); top = max(R, key=lambda r: r[1])[0]
+    return top if STEM(top) and not hit(top) and any(hit(r[0]) for r in R if r[0] != top) else ''
 def main(src):
     global NOW
     nf = os.path.join(H, '다른회사.json'); NOTCO = {(a, b) for a, b, *_ in json.load(open(nf, encoding='utf-8'))['p']} if os.path.exists(nf) else set()   # 이름만 같은 다른 회사
@@ -435,6 +458,7 @@ def main(src):
         if c in B: o['buy'] = buy(B[c]['b'])
         OLD = older(L.get(c, [])); n['고쳐서 다시 낸 계약 공시'] += len(OLD)
         for b in o.get('buy', []): b['s'] = [[n_, '' if (t, c) in NOTCO else t] for n_, t in b['s']]
+        k = inside(o.get('buy', []), me); n['같은 그룹 안에서 산 매입처 이름'] += k
         if c in C:
             for e in C[c].values(): e['d'] = [d for d in e['d'] if d[4] not in OLD]
             for e in C[c].values(): e['b'] = [] if (c, e['c']) in NOTCO else e['b']
@@ -449,6 +473,12 @@ def main(src):
         n['이름이 겹쳐 말을 붙인 매입 줄'] += apart(o.get('buy', []))
         ch = CH.get(c, {})
         if ch.get('top'): o['top'] = ch['top']
+        SU = set(ch.get('subs') or [])   # 종속기업 표에 있는 이름: 고객이지만 자회사라고 적어요
+        if SU:
+            for e in o.get('cust', []):
+                if norm(e[0]) in SU: e.append(1); n['자회사인 고객'] += 1
+            for x in (o.get('top') or {}).get('r', []):
+                if norm(x[0]) in SU: x.append(1); n['자회사인 고객'] += 1
         if ch.get('c'):   # 표로는 못 읽고 '주요 매출처' 글에서 찾은 고객
             K = {norm(e[0]) for e in o.get('cust', [])} | {e[1] for e in o.get('cust', []) if e[1]}; W = [[a, b, [['', None, q, '', 0]], [], []] for a, b, q in ch['c'] if norm(a) not in K and (not b or b not in K)]
             if W: o['cust'] = (o.get('cust') or []) + W; n['글에서 찾은 고객'] += len(W)
@@ -469,6 +499,10 @@ def main(src):
         so = SOLD.get(c, {})   # 공장이 없는 회사: 생산 대신 무엇을 팔아 버나 (tools/prosale.py)
         if so.get('sold') and so['sold']['y'] == o['y'] and not o.get('make'): o['sold'] = {k: v for k, v in so['sold'].items() if k != 'y'}; o['sold']['r'] = [[*r[:6], r[6][:260]] for r in o['sold']['r']]; n['매출 구성'] += 1
         if so.get('way') and not o.get('make'): o['way'] = so['way']; n['판매 경로'] += 1
+        dv = ch.get('div')   # 부문별 매출(3분기보고서 주석). 사업보고서 표가 회사 매출을 다 담으면 필요 없어요
+        if dv and not (o.get('sold') and abs((o['sold']['k'] or 0) - 1) < .012):
+            o['div'] = dict(dv); w = unseen(dv['r'], o.get('make') or []); n['부문 매출'] += 1
+            if w: o['div']['miss'] = w; n['가장 큰 부문이 생산 표에 없는 곳'] += 1
         if any(pt.values()): o['part'] = {k: v for k, v in pt.items() if v}; n['일부만 딱지'] += 1
         for k in ('make', 'buy', 'cust', 'comp', 'deal'): n[k] += bool(o.get(k))
         s = f'(window.PROFACT=window.PROFACT||{{}})["{c}"]=' + json.dumps(o, ensure_ascii=False, separators=(',', ':')); size += len(s.encode()); open(os.path.join(OUT, c + '.js'), 'w', encoding='utf-8').write(s); n['회사'] += 1

@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["377480"]={"k":"2","s":[["Agent AI",69.5],["Physical AI",27.1]],"q":["Agent AI | 내수 | 9,568 | 7,540 | 6,773","Physical AI | 내수 | - | 42 | 2,648","기타 | 내수 | 479 | 102 | 335"],"t":1,"r":""}

@@ -16,6 +16,8 @@ if __name__ == '__main__':
             if c not in FY and v['q'][-1][0] == '2026Q3' and c not in out['cur']:
                 z = Y.filing(t, v.get('fs') == '연결')[0].get('Q3', {}); near = lambda a, b: abs(a - b) <= max(.06, abs(b) * .002)
                 x = {k: z[k][0] for i, k in enumerate(Y.IS) if len(z.get(k) or []) >= 4 and None not in z[k][:2] and v['q'][-1][1 + i] is not None and near(v['q'][-1][1 + i] / 1e8, z[k][1]) and not near(z[k][0], z[k][1])}
+                a = {k: None if y is None else y / 1e8 for k, y in zip(Y.IS, v['q'][-1][1:7])}; b = {k: (z.get(k) or [None])[0] for k in Y.IS}   # 판관비만 다른 줄(대손상각비를 뺀 것)이 들어온 곳: 원문의 셈은 맞고 받은 자료의 셈은 안 맞을 때만 (SFA)
+                if not x and None not in (*[a[k] for k in ('gp', 'sga', 'op')], *[b[k] for k in ('gp', 'sga', 'op')]) and near(a['gp'], b['gp']) and near(a['op'], b['op']) and abs(b['gp'] - b['sga'] - b['op']) < .1 and abs(a['gp'] - a['sga'] - a['op']) > 1: x = {'sga': b['sga']}
                 if x: out['fx'][c] = x
             if c in FY or max(r[0] for r in v['q']) >= '2026Q3' or c in out['cur']: continue
             for fs in ('연결', '개별'):

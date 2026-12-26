@@ -5,7 +5,7 @@
 set -euo pipefail
 SRC=$(realpath "$1"); cd "$(dirname "$0")"; NOW=$PWD; PUB=$(realpath ../public); W=$(mktemp -d "$PUB/.fact.XXXX"); trap 'rm -rf "$W"' EXIT
 [ "$(ls "$SRC" | wc -l)" -gt 2000 ] || { echo "보고서가 2,000곳도 안 돼요: $SRC"; exit 1; }
-export PROKR=$PUB/prokr.js; mkdir "$W/t" "$W/fact"; cp ./*.py ./*.json.gz "$W/t/"; [ -f prorev.json ] && cp prorev.json "$W/t/"; cp 생산-고침.json 다른회사.json "$W/t/"; cd "$W/t"
+export PROKR=$PUB/prokr.js; mkdir "$W/t" "$W/fact"; cp ./*.py ./*.json.gz "$W/t/"; [ -f prorev.json ] && cp prorev.json "$W/t/"; cp 생산-고침.json 다른회사.json 큰고객-손.json "$W/t/"; cd "$W/t"
 python3 -B test_prochk.py
 python3 -B promake.py "$SRC" make.json.gz; python3 -B probuy.py "$SRC" deal.json.gz buy.json.gz
 python3 -B procust.py "$SRC" deal.json.gz cust.json.gz buy.json.gz; python3 -B procomp.py "$SRC" deal.json.gz cust.json.gz comp.json.gz

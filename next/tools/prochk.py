@@ -107,3 +107,13 @@ def bizbuy(name, lines, col=0, alone=True):
             T += [s for x in c for s in re.split(r'(?<=다)\.', x) if len(key) > 2 and key in s and len(s) > len(name or '') + 8]
             if len(c) > col + 1 and re.search('이유|방법|기술', c[0]): T.append(c[col + 1])
     t = ' | '.join(T); return bool(BIZT.search(t)) and not SHARE.search(t)
+TEN9 = re.compile(r'(?<!\d)10 ?(?:%|퍼센트) ?(?:를|을)? ?(?:이상|초과|상회|넘)|100분의 ?10'); CUS9 = re.compile(r'고 ?객|거래 ?처|매출 ?처|거래 ?상대방'); NOT9 = re.compile(r'종속 ?(?:회사|기업)[^.]{0,20}자산|의결권|신용 ?위험|매출 ?채권|수취 ?채권|시행 ?세칙|보통주|주주|지분율|원재료|매입|개정|발행|대출|성장|만기|펀드')
+def tenmiss(text, top):
+    """3분기보고서에 '매출의 10% 이상을 차지하는 고객'을 적은 줄이 있는데 화면 자료(top)가 비었으면 그 줄, 아니면 ''. 읽는 프로그램(prochsay, probig)과 따로, 낱말만 봐요"""
+    if top and any(top.get(k) for k in ('r', 'say', 'none')): return ''
+    L = text.split('\n'); e = next((i for i, l in enumerate(L[1:], 1) if l.startswith('=== ')), len(L))
+    for i in range(e):
+        for m in TEN9.finditer(L[i]):
+            w = L[i][max(0, m.start() - 70):m.end() + 60]
+            if CUS9.search(w) and re.search(r'매출|수익', w) and not NOT9.search(w): return re.sub(r'\s+', ' ', w).strip()
+    return ''

@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["139670"]={"k":"2","s":[["KineMaster, Spring",100.0]],"q":["동영상 편집앱(KineMaster 외) | KineMaster, Spring(Professional Mobile Video Editing App) | 12,259(100.00%) | 13,334(100.00%) | 16,774(100.00%)"],"t":1,"r":""}

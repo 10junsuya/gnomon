@@ -97,6 +97,29 @@ def said(m, G):
                 if A and not any(abs(a - abs(t)) <= max(1, abs(t) * .02) for a in A for t in (Y, D, Y - D)): continue   # 부문 이야기: 금액이 회사 전체와 안 맞음
                 o[k] = z
     return o
+GEN = re.compile(r'^(?:연결|별도|본사|제품|상품|용역|서비스|기타|그 ?외|제품 ?매출|상품 ?매출|용역 ?매출|서비스 ?매출|기타 ?매출|매출|공사|임대|수수료|제상품|제품 ?[및/·,] ?상품|상품 ?[및/·,] ?제품|완제품|수출|내수|국내|해외|순?매출액?|.{0,4}매출액|(?:제품|상품) ?판매|임대수익|투자수익)(?: ?(?:등|외))?$'); OUTN = re.compile(r'내부|연결 ?조정|조정|제거|상계(?!좌)|차감|합계|소계|총계')
+def etc_(n, L):
+    """원문이 '희석식소주외'처럼 '외, 등'을 붙였으면 이름에 '등'을 남긴다. 그것 하나만 판다는 말이 되지 않게"""
+    if re.search(r' 등$|기타', n): return n
+    k = r'\s*'.join(map(re.escape, re.sub(r'\s', '', n))); return n + ' 등' if any(re.search(r'(?:^|\| |[,/·] ?)' + k + r'\s*(?:\([^)]*\))?\s*(?:외|등)(?: ?\d+ ?[종건개]?)?\s*(?:\||$)', q) for q in L) else n
+def sold(z, own=''):
+    """제품 탭의 매출 표(prosale.py)가 회사 한 해 매출과 맞으면 그 표로 (introtab 이 못 읽은 곳). [[이름, 비중]], [원문 줄]"""
+    z = (z or {}).get('sold') or {}; R = z.get('r') or []
+    if not R or not .985 <= (z.get('k') or 0) <= 1.015 or any(r[4] is None for r in R): return None
+    pos = [r for r in R if not OUTN.search(re.sub(r'\s', '', r[1] or r[0])) and r[4] > 0]
+    if not pos or sum(r[4] for r in pos) > (160 if len(pos) < len(R) else 101.5): return None
+    tidy1 = lambda n: re.sub(r'(?<=[가-힣]) (?=[가-힣]$)', '', re.sub(r'(?<![가-힣])((?:[가-힣] )+[가-힣])(?![가-힣])', lambda m: m[1].replace(' ', ''), n)); it = [tidy1(clean(r[1])) for r in pos]; top = [r[0] or '' for r in pos]; o = collections.OrderedDict(); q = []
+    named = [bool(n) and not GEN.match(n) and not re.fullmatch(r'기타.{0,8}|그 ?[외밖].*', n) for n in it]
+    for k, (r, n) in enumerate(zip(pos, it)):   # 이름이 '상품'이거나 다른 묶음에도 있으면 묶음 이름으로. 그 묶음에 이름 있는 다른 줄이 있으면 '기타'
+        g = '기타' if ',' in top[k] else tidy1(clean(top[k])); far = any(m == n and top[j] != top[k] for j, m in enumerate(it))
+        if not named[k] or far: n = g if g and not GEN.match(g) and not re.fullmatch('기타.*', n) and not any(j != k and top[j] == top[k] and named[j] for j in range(len(pos))) else n if far and named[k] else '기타'
+        o[n] = o.get(n, 0) + r[4]; q.append((r[4], str(r[6]).split(' // ')[0]))
+    L = sorted(([n, round(p, 1)] for n, p in o.items() if n != '기타'), key=lambda x: -x[1])
+    if not L or L[0][1] < max(10, o.get('기타', 0)) or any(len(n) > 34 or BAD.search(n) or re.search('^(?:민간|관급|민수|관수|공공)|^[A-Z] ?사$', n) or re.search(r'20\d\d|\d{3,}|참조|당사|^\W|[|]', n) for n, _ in L[:3]): return None
+    if L[0][1] > 100 or sum(x[1] for x in L) < 50: return None
+    for n, _ in L[:4]:   # 줄바꿈이 지워져 이름 둘이 붙은 것, 괄호가 깨진 것, 회사 이름
+        if n.count('(') != n.count(')') or len(n) > 20 and not re.search(r'[,·/&]|\(', n) or len(n) > 13 and ' ' not in n and not re.search(r'[A-Za-z,·/()]', n) or len(re.findall('류', n)) > 1 or n in LIST or own and own in n: return None
+    L = [x for x in L if x[1] >= 1][:4]; return L, [x[1] for x in sorted(q, key=lambda x: -x[0])[:4]]
 def main():
     os.makedirs(OUT, exist_ok=True); [os.remove(f) for f in glob.glob(OUT + '/*.js')]; st = collections.Counter(); W = {}
     rt = {}; f = '/tmp/ai-j13/train/compare/data/companies.jsonl'
@@ -112,7 +135,7 @@ def main():
             z['y' + k] = (n or 0, b or 0)
             if b is not None and n is not None and abs(n - b) > max(1, abs(b) * .02): z[k] = (n / b - 1) * 100 if b > 0 and n > 0 else 1e9 * (1 if n > b else -1)
         return z
-    FY = J.get('fy', {}); NOW = J['Q'].index('2026Q3')
+    PY = json.load(open(H + '/prior-year.json')); SL = json.load(gzip.open(H + '/sale.json.gz')) if os.path.exists(H + '/sale.json.gz') else {}; FY = J.get('fy', {}); NOW = J['Q'].index('2026Q3')
     def full(c):
         """(사업보고서의 해, 그 한 해 매출). 결산 달이 다르면 그 달에 끝나는 네 분기"""
         x = P[c]; m = FY.get(c, {}).get('m', 12); e = (m + 2) // 3
@@ -126,7 +149,10 @@ def main():
         y, R = full(c); b = (json.load(gzip.open(f))['reports'].get(y, {}) if os.path.exists(f) else {}).get('biz')
         if b and R and not FIN:   # 읽은 표의 합이 회사의 한 해 매출과 맞는 곳만. 이름만 나열하거나 일부만 읽은 것은 말하지 않는다 (introtab.py)
             g = [(introtab.read(b[k], R, P[c][0]), k) for k in b if k[0] in '24']; g = [x for x in g if x[0]]
+            if not g and c not in FY and (PY.get(c, {}).get('2025', {}).get('rev') or [0])[0] > R * 1.02: g = [(introtab.read(b[k], PY[c]['2025']['rev'][0], P[c][0]), k) for k in b if k[0] in '24']; g = [x for x in g if x[0]]   # 부문끼리 판 것을 빼기 전 합과 맞는 표 (롯데웰푸드)
             if g: g, k = max(g, key=lambda z: z[0][0]); o = {'k': k, 's': [[SAY.get(c, {}).get(n, n), p] for n, p in g[1]], 'q': list(dict.fromkeys(g[2]))[:4]}; st['비중 ' + k[0]] += 1
+            if not o and sold(SL.get(c), P[c][0]): L, q = sold(SL[c], P[c][0]); o = {'k': '2', 's': L, 'q': q, 't': 1}; st['제품 탭 표로'] += 1
+            if o.get('s'): o['s'] = [[etc_(n, o['q']), p] for n, p in o['s']]
             if o and c in FY: o['y'] = f"{y}년 {FY[c]['m']}월까지 1년"
         w = said(r5['mdna'], G(c)) if r5.get('mdna') else {}
         if w: o['w'] = w; st['지난해 까닭'] += 1; [st.__setitem__('까닭 ' + k, st['까닭 ' + k] + 1) for k in w]

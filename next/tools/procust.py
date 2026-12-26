@@ -48,6 +48,7 @@ class Known:
         if re.fullmatch(r"[A-Z0-9][A-Za-z0-9 .&'\-]{2,40}", n) and re.search(r'[A-Z]', n) and not GEN.search(n) and (len(n) > 4 or n in OK3 or not n.isupper()) and len(re.sub(r'[^A-Za-z]', '', n)) >= 3 and not re.match(r'(?:OEM|ODM|END|User|Tier|Online|Offline|Agency|Local|Global|OTT|SI|IT|B2B|B2C|B2G|PC|TV|USA?|EU|CIS|UAE|Market|Total|Others?|ETC|App|Web|Direct|AS|NI)\b', n, re.I): return 'en'
         return ''
 def pieces(s):   # 괄호 밖 쉼표로 나눠요
+    s = re.sub(r'(?<=LG화학)(?=LX ?MMA)', ', ', s)   # 칸 안의 줄바꿈이 사라져 붙은 이름(LX하우시스)
     out, d, b = [], 0, ''
     for i, ch in enumerate(s):
         d += ch in '([（'; d -= ch in ')]）'
@@ -55,6 +56,7 @@ def pieces(s):   # 괄호 밖 쉼표로 나눠요
         else: b += ch
     return out + [b]
 def good(n):
+    if n.startswith('대한주정판매'): return 1   # 소주 회사가 주정을 사 오는 곳. '판매'가 붙어 일반 말로 걸렸어요
     if not (2 <= len(n) <= 45) or TOT.search(n) or NOT.search(n): return 0
     if ANON.search(n): return -1
     if re.search(r'^(?:Technology|Co|Ltd|Inc|Corp|Company|Limited|International)\b|원청|^경우|^전량|^통해|[가-힣](?:은|는|에게|에서)$|^각 |장비$|etcher', n, re.I): return 0
@@ -174,6 +176,16 @@ def buys(text):   # 이 회사가 사 오는 곳 (상대 회사에게는 이 회
     return out
 SHORT = set('기아 대상 풍산 농심 오뚜기 효성 포스코 삼양사 세방 대한전선 심텍 이녹스 한화 두산'.split())   # 두세 글자 이름은 다른 회사와 겹칠 수 있어서 아는 것만
 REV = lambda c, y: None
+DESC = re.compile(r'소재(?=[\s글제원바배의다]|$|\S{0,8}(?:업체|기업|선주|선사))|업체|관련|비공개|비밀|미공개|유보|기재|공시|고객사|발주처|발주자|거래처|경영상|(?:선주사?|선사|제약사|제조사|의료기관|금융기관|건설사|통신사|운영사|개발사|유통사|완성차)$|^(?:국내|해외|미국|유럽|북미|중남미|남미|중국|일본|중동|아시아|아프리카|오세아니아|글로벌|동남아|대만|인도|독일|러시아).{0,20}(?:기업|회사|지역|그룹|법인|정부|업|파트너|사)$|^\W*$|^[A-Z] ?(?:사|社)|상대방|계약 ?상|당사|해당|^개인|에이전트$')
+def dealwho(s):
+    """공급계약 공시의 '계약상대' 칸 → (이름, 조달청 뒤의 실제 기관). 공시가 상대라고 적은 칸이라 이름 모양을 따로 따지지 않고, '국내 반도체 기업'처럼 이름을 가린 말만 빼요"""
+    s = re.sub(r'\s+',' ',s or '').strip()
+    m = re.match(r'조달청\s*[(（\[]?\s*(?:(?:실 ?)?수요 ?(?:기관|처)\s*[:：]?\s*)?([^)\]）]{2,40})',s)
+    if m and len(s)>5: return '조달청',m[1].strip()
+    m = re.search(r'(?:도급인|시행자|수탁자|발주자)\s*[:：]\s*([^:：]{3,40})$',s); s=m[1] if m else s
+    s = re.sub(r'\s*\((?:이하|구|舊)[^)]*\)','',s); w = clean(s).rstrip(' ,.;') if not re.search(r'(?:Ltd|Inc|Co|Corp|LTD|INC|CO)\.[\s,;]*$',s) else re.sub(r'[\s,;]+$','',s)
+    if not 2<=len(w)<=90 or DESC.search(re.sub(r'\([^)]*\)','',w)) or not re.search(r'[가-힣A-Za-z]{2}',w): return '',''
+    return w,''
 def main(src, deals, dst):
     global REV
     if REV('', '') is None: REV = prochk.revenue(os.path.join(os.path.dirname(os.path.abspath(__file__)), os.environ.get('PROKR', '../public/prokr.js')))
@@ -225,11 +237,10 @@ def main(src, deals, dst):
             if z['why'] not in ('', 'self', 'anon'): put(c, z['n'], K.co.get(norm(z['n']), ''), 'r', [z['w'], z['s'], z['sec'], z['q'], z.get('b', '') if z['s'] is not None else '', z.get('m', 0) if z['s'] is not None else 0])
     for c, l in DL.items():
         for d in l:
-            w = clean(d.get('who') or '')
-            if d['kind'] != 'order' or d.get('cut') or not w or good(w) != 1 or not K.why(w): continue
+            w, g_ = dealwho(d.get('who'))
+            if d['kind'] != 'order' or d.get('cut') or not w: continue
             if not ((d.get('end') or '') >= '20250101' or (not d.get('end') and d['date'] >= '20240101')): continue
-            g_ = re.match(r'조달청 ?\((.{2,30})\)$', w); w = '조달청' if g_ else w   # '조달청(한국토지주택공사)': 상대는 조달청, 실제 기관은 계약마다
-            put(c, w, K.co.get(norm(w), ''), 'd', [d['name'][:60] + (f' ({g_[1]})' if g_ else ''), d['amt'], d['date'], d.get('end') or '', d['no']])
+            put(c, w, K.co.get(norm(w), ''), 'd', [d['name'][:60] + (f' ({g_})' if g_ else ''), d['amt'], d['date'], d.get('end') or '', d['no']])
     if len(sys.argv) > 4:   # probuy.py가 읽은 사 오는 곳
         P = json.load(gzip.open(sys.argv[4])); B = [{'n': q, 'buyer': c, 'bn': v['name'], 'w': z['i'], 'sec': '3. 원재료 및 생산설비', 'q': z['q'], 'no': v['no']} for c, v in P.items() for z in v['b'] for q in z['s']]
     for z in B:

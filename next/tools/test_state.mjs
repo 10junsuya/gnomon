@@ -8,4 +8,7 @@ ok(has('036420', 'audit') && /삼일회계법인.*의견거절/.test(stateOf('03
 for (const t of ['005930', '005380', '012630', '066970', '034230', '003000', '079940', '377300', '049630', '104480']) ok(!stateOf(t).some(x => x.live && ['reorg', 'list', 'halt', 'dish', 'broke'].includes(x.k)), t + ' 없는 일을 말함 ' + stateOf(t).map(x => x.s));
 ok(!stateOf('017040').some(x => x.k === 'reorg' && x.live), '광명전기: 거둬들인 신청'); ok(has('289010', 'halt', 1), '아이스크림에듀: 까닭 없이 이어진 정지');
 for (const t of Object.keys(J.co)) for (const x of stateOf(t)) { ok(x.no && /^\d{14}$/.test(x.no) && /^20\d{6}$/.test(x.d) && x.q, `${t} ${x.k} 원문 없음`); ok(/요[.)]?$|요\([^)]+\)\.$|요\. \([^]*\)$/.test(x.s) && !/습니다|undefined|NaN/.test(x.s) && /습니다|입니다/.test(x.say) && !/undefined|NaN/.test(x.say), `${t} ${x.k} 말투: ${x.s}`); ok(!/전망|오를|내릴|사세요|파세요/.test(x.s), t + ' 권유'); }
+// 보고서에 상장폐지 결정이 적힌 곳은 '심사 중', '될 수 있다'고 하지 않는다. 뒤에 다른 공시가 나와 처지가 바뀌면 이 줄을 고친다
+for (const [t, d] of Object.entries({'009440': '20260520', '308100': '20261022', '015260': '20261023', '035620': '20261023', '044380': '20260928'})) { const x = stateOf(t).find(z => z.k === 'list'); ok(x && x.live && x.t === '상장폐지' && x.d >= d && !/심사를 받고|될 수 있다/.test(x.s), t + ' 상장폐지 결정: ' + x?.s); }
+for (const t of ['009440', '009410', '119650']) ok(stateOf(t).some(x => x.k === 'bank' && x.d < '20241001'), t + ' 채권단 관리의 고친 공시를 새로 시작한 것으로 읽음');
 ok(Object.keys(J.co).filter(t => grave(t).length).length > 100, '너무 적음'); console.log(`처지 ${Object.keys(J.co).length}곳, 시험 ${n}개, 떨어짐 ${bad}`); process.exit(bad ? 1 : 0);

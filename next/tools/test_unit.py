@@ -19,4 +19,15 @@ for c, v in P['co'].items():
         if a is None or b is None: st[k + ' 못 견줌'] += 1; continue
         st[k] += 1
         if abs(a - b) > max(.06, abs(b) * .002, .6 if abs(b) >= 1000 else 0): bad.append([k, c, v[0], a, b, round(a / b, 5) if b else ''])
-json.dump(bad, open(H + '/test-unit.json', 'w'), ensure_ascii=False, indent=0); n = collections.Counter(b[0] for b in bad); print(dict(st)); [print('다름', *b) for b in bad[:40]]; print('다른 칸', dict(n)); sys.exit(1 if n['돈'] or n['연결이 있는데 별도를 씀'] or n['assets'] or n['rev'] else 0)
+# 설비투자: 올해 세 분기를 더하면 원문 현금흐름표의 1~9월 누적과 같아야 한다(부호까지). 원문의 누적이 앞 분기보다 줄면 그 분기는 마이너스다 (종근당)
+CX = re.compile(r'(?:\(\d+\)|[\dⅠⅡⅢⅣ.]*)?(?:투자활동으로분류된)?유형자산의?(?:취득|증가)(?:\(주.*)?$')
+for c, v in P['co'].items():
+    f = f'{FL}/{c}.txt.gz'; k = e - v[6]
+    if c in P.get('fy', {}) or c in P.get('cur', {}) or k < 2 or len(v[7]) <= k or not os.path.exists(f): st['capex 안 견줌'] += 1; continue
+    d = [(r or [None] * 18)[I['capex']] for r in v[7][k - 2:k + 1]]; t = gzip.open(f, 'rt', errors='replace').read(); own = c in P.get('own', []); m = re.search(rf'(?m)^## {"2" if v[3] == "연결" and not own else "4"}-\d+\. .*현금흐름표', t)
+    if None in d or not m: st['capex 못 견줌'] += 1; continue
+    b = t[m.end():].split('\n## ', 1)[0]; u = re.search(r'단위\s*[:：]?\s*([가-힣]+)', b[:600]); sc = Y.U.get(u[1] if u else '원'); w = next((Y.num(l.split(' | ')[1]) for l in b.split('\n') if ' | ' in l and CX.match(re.sub(r'\s', '', l.split(' | ')[0])) and Y.num(l.split(' | ')[1]) is not None), None)
+    if w is None or sc is None: st['capex 못 견줌'] += 1; continue
+    st['capex'] += 1
+    if abs(sum(d) - abs(w * sc)) > max(.3, .003 * abs(w * sc)): bad.append(['capex', c, v[0], d, round(abs(w * sc), 1), ''])
+json.dump(bad, open(H + '/test-unit.json', 'w'), ensure_ascii=False, indent=0); n = collections.Counter(b[0] for b in bad); print(dict(st)); [print('다름', *b) for b in bad[:40]]; print('다른 칸', dict(n)); sys.exit(1 if n['돈'] or n['연결이 있는데 별도를 씀'] or n['assets'] or n['rev'] or n['capex'] else 0)

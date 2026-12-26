@@ -5,11 +5,11 @@
 #   예: bash tools/다시만들기.sh /tmp/ai-j13/corpus/kr /tmp/filings-kr:/tmp/qkr/quarter-kr /tmp/ai30/t/raw
 # 차례 (앞의 것이 뒤의 바탕이라 바꾸면 안 돼요)
 #   ① evall   공시 → 계약(deal.json.gz), 회사마다 공시(evx), 오늘(today.js)
-#   ② fiscal  결산 달이 12월이 아닌 회사의 분기를 달력에 맞추기 → fy.json, last3 원문에서 채울 3분기와 다른 돈 → last3.json, consol 별도로 받았지만 연결이 있는 곳 → consol.json, prior 분기보고서에 다시 적은 1년 전 손익 → prior.json
+#   ② fiscal  결산 달이 12월이 아닌 회사의 분기를 달력에 맞추기 → fy.json, last3 원문에서 채울 3분기와 다른 돈 → last3.json, consol 별도로 받았지만 연결이 있는 곳 → consol.json, prosrc 원문의 누적 설비투자와 잔액 → prosrc.json, prior 분기보고서에 다시 적은 1년 전 손익 → prior.json
 #   ③ prokr ↔ prioryear   재무 → 앞 해 칸 → 재무. 둘이 서로의 답을 쓰므로 더 바뀌지 않을 때까지(많아야 여섯 번)
 #   ④ prosga  판관비를 견줄 수 없는 때, prointro 회사 소개
 #   ⑤ factall 생산, 매입, 고객, 점유율 (줄마다 원문과 맞추고, 걸린 줄은 감추고, 3%를 넘으면 멈춤)
-#   ⑥ projb   상황 장부
+#   ⑥ projb   상황 장부, proopw 영업이익이 어디서 움직였나(판관비 항목)
 #   ⑦ askev   질문의 증거 (새 분기 가동률과 부문 포함), probelow 영업이익 아래 줄, askfit 업종 말이 보고서와 맞나, segnet AI 질문의 부문 매출을 표와 같은 값으로
 #   ⑧ 시험
 # 어느 하나가 떨어지면 거기서 멈추고, 그 단계의 앞 판을 그대로 둬요. 중간부터 하려면: FROM=5 bash tools/다시만들기.sh …
@@ -29,7 +29,7 @@ open(f, 'w', encoding='utf-8').write(f"// {s}\nexport const {n} = new Set(('{' '
 P
 }
 if step 1 "공시와 계약" && [ $# -ge 3 ]; then bash tools/evall.sh "$3"; fi
-if step 2 "다시 적은 1년 전 손익"; then cp tools/prior.json "$W/prior0"; python3 -B tools/fiscal.py "$FILINGS" "$BK"; python3 -B tools/last3.py "$FILINGS"; python3 -B tools/consol.py "$FILINGS"; python3 -B tools/prokr.py > "$W/log"; python3 -B tools/prior.py "$FILINGS"; python3 - "$W/prior0" tools/prior.json <<'P' || { cp "$W/prior0" tools/prior.json; exit 1; }
+if step 2 "다시 적은 1년 전 손익"; then cp tools/prior.json "$W/prior0"; python3 -B tools/fiscal.py "$FILINGS" "$BK"; python3 -B tools/last3.py "$FILINGS"; python3 -B tools/consol.py "$FILINGS"; python3 -B tools/prosrc.py "$FILINGS"; python3 -B tools/prokr.py > "$W/log"; python3 -B tools/prior.py "$FILINGS"; python3 - "$W/prior0" tools/prior.json <<'P' || { cp "$W/prior0" tools/prior.json; exit 1; }
 import json, sys
 a, b = (len(json.load(open(p))) for p in sys.argv[1:]); print('읽힌 회사', a, '→', b); sys.exit(b < .95 * a and '줄어서 멈춤')
 P
@@ -50,7 +50,7 @@ fi
 if step 4 "판관비, 소개"; then python3 -B tools/prosga.py; python3 -B tools/prointro.py "$BK"; python3 -B tools/test_intro.py; python3 -B tools/ownsay.py "$FILINGS"; EVL=${3:-/tmp/ai30/t/raw}/events-kr/list; [ ! -d "$EVL" ] || { python3 -B tools/prostate.py "$FILINGS" "$EVL"; node tools/test_state.mjs; }; fi
 if step 5 "사업보고서의 표"; then bash tools/factall.sh "$BK"; fi
 if step 6 "상황 장부"; then
-  cp -r "$PUB/jb" "$W/jb"; JBOUT=$W/jb python3 -B tools/projb/make.py; python3 -B tools/projb/test.py; swap jb; python3 -B tools/proni.py "$FILINGS"; idx "$PUB/jb" src/jbidx.js JBED "tools/projb/make.py 가 만든다. 상황 장부가 있는 회사"
+  cp -r "$PUB/jb" "$W/jb"; JBOUT=$W/jb python3 -B tools/projb/make.py; python3 -B tools/projb/test.py; swap jb; python3 -B tools/proopw.py "$FILINGS"; node tools/test_opw.mjs | tail -2; python3 -B tools/proni.py "$FILINGS"; idx "$PUB/jb" src/jbidx.js JBED "tools/projb/make.py 가 만든다. 상황 장부가 있는 회사"
 fi
 if step 7 "질문의 증거"; then
   mkdir "$W/ask"; ASKOUT=$W/ask python3 -B tools/askev/build.py | tail -1; ASKOUT=$W/ask python3 -B tools/askev/test.py; ASKOUT=$W/ask python3 -B tools/askev/test_seg.py; swap ask; idx "$PUB/ask" src/askidx.js ASKED "tools/askev/build.py 가 만든다. 분기보고서까지 읽은 회사"

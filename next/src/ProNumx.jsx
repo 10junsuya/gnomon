@@ -43,8 +43,8 @@ function peers(P, t, k, q, m, tab, D) {
 }
 /* 셈이 안 맞아 고치거나 비운 칸의 까닭, 연결 숫자가 따로 있는 개별 회사 */
 export function Mark({P, t, q, k, of}) {
-  const i = P.Q.indexOf(q), L = (P.mark?.[t] || []).filter(x => x[0] === i).flatMap(([, w, fix, cut]) => (of || [k]).map(z => [z, P.cols.indexOf(z)]).filter(([, j]) => fix.includes(j) || cut.includes(j)).map(([z]) => [P.names[z], P.why?.[w]])), S = P.sep?.[t]?.find(x => x[0] === i), W = [...new Map(L.map(x => [x[1], x[0]]))];
-  return <>{W.map(([w, n]) => <p key={w} className="tno"><b>{n}</b> {w}</p>)}{S && ['rev', 'op', 'opm', 'assets', 'revg'].includes(k) && <p className="tno">이 표는 개별 재무제표예요. DART 주요 계정에는 같은 분기 {k === 'assets' ? `자산총계가 ${won(S[3])}` : `매출이 ${won(S[1] ?? 0)}`} 원으로 적혀 있어요(연결이 있으면 연결).</p>}</>;
+  const i = P.Q.indexOf(q), L = (P.mark?.[t] || []).filter(x => x[0] === i).flatMap(([, w, fix, cut]) => (of || [k]).map(z => [z, P.cols.indexOf(z)]).filter(([, j]) => fix.includes(j) || cut.includes(j)).map(([z]) => [P.names[z], P.why?.[w]])), S = P.sep?.[t]?.find(x => x[0] === i), W = [...new Map(L.map(x => [x[1], x[0]]))], row = P.co[t]?.[7]?.[i - P.co[t][6]], none = row ? (of || [k]).filter(z => P.cols.includes(z) && row[P.cols.indexOf(z)] == null && !L.some(x => x[0] === P.names[z])).map(z => P.names[z]) : [];
+  return <>{W.map(([w, n]) => <p key={w} className="tno"><b>{n}</b> {w}</p>)}{none.length > 0 && !P.fy?.[t]?.off && !P.cur?.[t] && <p className="tno">{none.join(', ')}: 이 분기 숫자를 받은 자료와 보고서의 표에서 찾지 못해 비웠어요. 0이라는 뜻은 아니에요.</p>}{S && ['rev', 'op', 'opm', 'assets', 'revg'].includes(k) && <p className="tno">이 표는 개별 재무제표예요. DART 주요 계정에는 같은 분기 {k === 'assets' ? `자산총계가 ${won(S[3])}` : `매출이 ${won(S[1] ?? 0)}`} 원으로 적혀 있어요(연결이 있으면 연결).</p>}</>;
 }
 
 /* 판관비를 1년 전과 바로 견줄 수 없는 때 (tools/prosga.py) */

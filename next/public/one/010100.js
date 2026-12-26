@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["010100"]={"k":"2","s":[["H/SHAFT",54.5],["승용(F/AXLE ASS'Y) 등",43.9]],"q":["북경서한, SEOHAN AUTO USA, SEOHAN AUTO MEXICO, 오토메탈글로벌㈜, SEOHAN AUTO GEORGIA, 디코어㈜ | 제품 | H/SHAFT | 제동,구동장치 | 591,083 | 35.0%","승용(F/AXLE ASS'Y)외 | 566,325 | 33.5%","차부품 | 한국무브넥스㈜ | 제품 | H/SHAFT | 제동,구동장치 | 329,529 | 19.5%","승용(F/AXLE ASS'Y)외 | 175,344 | 10.3%"],"t":1,"r":""}

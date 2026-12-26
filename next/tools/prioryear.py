@@ -116,6 +116,45 @@ def sure4(z, g):
         full5 = Y[0] if Y else None if None in n5 else sum(n5) + q4
         if full5 is not None and abs(full5 - b9 - q4) <= max(1, abs(q4) * .01): o[k] = round(a9 + q4, 1)
     return o
+def gross(Y, S1, S0, q3, n9):
+    """사업보고서 글의 매출이 부문끼리 판 것을 빼기 전 합인가: 두 해 모두 같은 비율로 크고, 이번 보고서의 지난해 아홉 달은 우리 값과 같다 (롯데웰푸드)"""
+    if not Y or None in (S1, S0) or None in n9 or not q3 or len(q3) < 4 or min(S1, S0) <= 0: return False
+    a, b = Y[0] / S1, Y[1] / S0; return a > 1.02 and b > 1.02 and abs(a / b - 1) < .03 and abs(q3[3] - sum(n9)) <= .005 * sum(n9)
+def fill4(co, Q, cols, path, re_, was):
+    """비어 있는 최근 1년(손익)을 보고서 숫자로 채운다: 지난해 한 해 - 지난해 1~9월(이번 보고서의 앞 해 칸) + 올해 1~9월. 답은 re 의 m.
+    지난해 한 해가 이번 보고서와 같은 기준임을 확인한 곳만. ① 지난해 4분기가 (한 해 - 아홉 달)과 같다 ② 아홉 달을 다시 적지 않았다
+    ③ 사업보고서가 이미 그 앞 해(2024년)를 같은 쪽으로 같은 만큼 다시 적었다: 새 기준이 사업보고서 때 들어왔다. 올해 들어 다시 적은 곳(한화, 카카오)은 한 해가 옛 기준이라 채우지 않는다"""
+    if not os.path.exists(path): return {}
+    C = {k: i for i, k in enumerate(cols)}; got = {}
+    for c, z in json.load(open(path)).items():
+        if c not in co or 'q3' not in z: continue
+        R, s0 = co[c][7], co[c][6]; g = lambda q, k: (lambda i: R[i][C[k]] if 0 <= i < len(R) and R[i] else None)(Q.index(q) - s0); r = re_.get(c, {}); W = was.get(c) or {}; T = z['q3']; Y = z.get('2025', {})
+        S = lambda y, k, n=4: (lambda v: None if None in v else sum(v))([g(f'{y}Q{i}', k) for i in range(1, n + 1)])
+        def dif(k):   # (사업보고서가 2024년을 바꾼 비율, 이번 보고서가 지난해 아홉 달을 바꾼 비율)
+            a, b = S(2024, k), S(2025, k, 3); return None if not a or not b or len(T.get(k) or []) < 4 or k not in Y else ((Y[k][1] - a) / abs(a), (T[k][3] - b) / abs(b))
+        D = {k: dif(k) for k in ('rev', 'op')}; same = lambda d: d and min(abs(d[0]), abs(d[1])) > .005 and .5 <= d[1] / d[0] <= 2; still = lambda d: not d or max(abs(d[0]), abs(d[1])) <= .01
+        rev = Y.get('rev') and T.get('rev'); lone = lambda k: S(2024, k) is not None and S(2025, k, 3) is not None
+        proof = same(D['rev']) or still(D['rev']) and same(D['op'])
+        if gross(Y.get('rev'), S(2025, 'rev'), S(2024, 'rev'), T.get('rev'), [g(f'2025Q{i}', 'rev') for i in (1, 2, 3)]): Y = {k: v for k, v in Y.items() if k != 'rev'}
+        for k in IS:
+            if k in r.get('m', {}) or len(T.get(k) or []) < 4: continue
+            a3, a9, b3, b9 = T[k][:4]; m3 = g('2026Q3', k); q4 = g('2025Q4', k); n9 = S(2025, k, 3); last = [g(q, k) for q in ('2025Q4', '2026Q1', '2026Q2', '2026Q3')]
+            blank = None in last or k in r.get('h', []) or k in r.get('l', []) or r.get('y', {}).get('2025', {}).get(k) is not None and not (W.get('y') or k in r.get('q4', []))
+            if not blank or m3 is None or abs(a3 - m3) > max(1, abs(m3) * .005): continue
+            y = Y.get(k); n4 = y[0] - b9 if y else None; v = why = None; tol = max(1, .005 * abs(b9))
+            if n4 is not None and q4 is not None and abs(n4 - q4) <= max(1, abs(q4) * .01): v, why = n4, 1
+            elif n4 is not None and n9 is not None and abs(b9 - n9) <= tol and (S(2024, k) is None or abs(y[1] - S(2024, k)) <= max(1, .005 * abs(y[1]))) and (q4 is None or abs(n4 - q4) <= max(1, .15 * abs(q4))): v, why = n4, 2
+            elif n4 is None and q4 is not None and n9 is not None and abs(b9 - n9) <= tol and None in last: v, why = q4, 2
+            elif n4 is not None and proof: v, why = n4, 3
+            if v is None or k == 'rev' and not .4 < v / (b9 / 3 or 1) < 2.5 or k in ('cogs', 'sga') and v < 0: continue
+            re_.setdefault(c, {}).setdefault('m', {})[k] = round(a9 + v, 1); got.setdefault(c, {})[k] = why
+        m = re_.get(c, {}).get('m', {}); ok = lambda a, b, d: None in (m.get(a), m.get(b), m.get(d)) or abs(m[a] - m[b] - m[d]) <= max(2, .003 * abs(m[a]))   # 셈이 안 맞으면 새로 채운 것을 거둔다
+        for tr in (('rev', 'cogs', 'gp'), ('gp', 'sga', 'op')):
+            if c in got and not ok(*tr): [(m.pop(k), got[c].pop(k)) for k in tr if k in got[c]]
+        if c in got and not got[c]: del got[c]
+        if c in re_ and not m: re_[c].pop('m', 0)
+        if c in re_ and not re_[c]: del re_[c]
+    return got
 def effects(co, Q, cols, path, was):
     """읽은 값을 화면이 쓸 모양으로. co 를 고친다(깨진 4분기를 비우고, 지난해 말 잔액을 다시 적은 값으로). 돌려주는 것 re[종목코드] =
     a: {해: {칸: 앞 해 값}} 연간 증감이 견줄 값, y: {해: {칸: 1년 값}} 분기를 더한 값과 다른 해의 보고서 값, b: {해: [칸]} 그해 분기를 1년 전과 견줄 수 없는 칸,
@@ -128,6 +167,7 @@ def effects(co, Q, cols, path, was):
         full = lambda y, k: (lambda v: None if None in v else sum(v))([g(f'{y}Q{i}', k) for i in (1, 2, 3, 4)]); o = {'a': {}, 'y': {}, 'b': {}, 'h': [], 'l': [], 'q4': [], 't3': [], 'e': {}}; W = was.get(c)
         for y in ('2023', '2024', '2025'):
             t = {k: v for k, v in z.get(y, {}).items() if k in IS}; p = str(int(y) - 1); a, b = {}, []
+            if gross(t.get('rev'), full(y, 'rev'), full(p, 'rev'), z.get('q3', {}).get('rev'), [g(f'2025Q{i}', 'rev') for i in (1, 2, 3)]): t = {k: v for k, v in t.items() if k != 'rev'}; z['2025'].pop('rev', 0); st['부문끼리 판 것이 든 매출이라 버림'] += 1
             for k, (v, w) in t.items():
                 S0, S1 = full(p, k), full(y, k); old = o['y'].get(p, {}).get(k)
                 if S1 is not None and far(v, S1, .005) or W and W.get('y') and W['q'][:4] == y: o['y'].setdefault(y, {})[k] = r1(v)

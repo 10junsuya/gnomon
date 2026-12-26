@@ -5,6 +5,7 @@ import fs from 'fs'; import path from 'path'; import {fileURLToPath} from 'url';
 globalThis.window = globalThis; globalThis.localStorage = {getItem() { return null; }, setItem() {}}; globalThis.sessionStorage = globalThis.localStorage; globalThis.location = {search: '', hash: '', href: 'http://x/'}; globalThis.document = {head: {append() {}}, createElement() { return {getContext() { return new Proxy({}, {get: () => () => ({width: 0, data: []})}); }, style: {}}; }, querySelector() { return null; }, addEventListener() {}, documentElement: {dataset: {}, classList: {add() {}}}}; globalThis.addEventListener = () => {};
 export const PB = path.join(path.dirname(fileURLToPath(import.meta.url)), '../public/'), run = f => (0, eval)(fs.readFileSync(PB + f, 'utf8')); run('prokr.js'); run('below.js'); if (fs.existsSync(PB + 'askfit.js')) run('askfit.js'); export const P = globalThis.PROKR, L = await import(path.resolve(process.argv[2]));
 export const ld = (d, g, c) => { const f = `${d}/${c}.js`; if (!fs.existsSync(PB + f)) return null; run(f); return globalThis[g][c]; };
+import {crossed} from './dirck.mjs'; const SEEN = {n: 0};
 const all = process.argv.length > 3 ? process.argv.slice(3) : Object.keys(P.co).filter(c => P.co[c][7]), Q = '2026Q3', ago = n => { const k = 2026 * 4 + 2 - n; return `${Math.floor(k / 4)}Q${k % 4 + 1}`; };
 const A = '(−?(?:[\\d,]+조(?: [\\d,]+억)?|[\\d,.]+억|[\\d,]+만))(?: 원)?', PC = '(−?[\\d,.]+)%', N = '(\\d+)', num = s => +s.replace(/,/g, '').replace('−', '-');
 /* '3조 6,376억' 을 [값, 반올림 폭] 으로, 억 원 단위 */
@@ -63,12 +64,13 @@ const R = [
   [`^1년 안에 갚을 유동부채는 ${A}인데 1년 안에 현금이 될 유동자산은 ${A}입니다\\.$`, (x, a, b) => is(a, x.q.cl) && is(b, x.q.ca) && x.q.cl > x.q.ca],
   [`^가진 현금(과 단기 금융상품)?은 ${A}입니다\\.$`, (x, m, a) => is(a, m ? x.Z.c[0] : x.q.cash)],
   [`^매출은 1년 전 ${A}에서 ${A}(?:으로|로) (늘었습니다|줄었습니다)\\.$`, (x, a, b, w) => is(a, x.y.rev) && is(b, x.q.rev) && dir(w, x.g)],
+  [`^(?:영업비용|판매비와 관리비) 안에서는 (.+)[이가] ${A}에서 ${A}(?:으로|로) 가장 많이 (늘었습니다|줄었습니다)\\.$`, (x, n, a, b, w) => x.Z?.i?.[0] === n && is(a, x.Z.i[2]) && is(b, x.Z.i[1]) && dir(w, x.Z.i[1] - x.Z.i[2]) && (x.Z.i[1] - x.Z.i[2]) * (x.q.op - x.y.op) < 0],
   ['^보고서에는 이름 없이 (잡\\S+?)으?로만 적었습니다\\.$', (x, n) => x.Z?.s?.[0] === n || !!x.J?.where.some(z => z.k.endsWith(n))],
   [`^이번 분기 매출은 ${A}입니다\\.$`, (x, a) => is(a, x.q.rev)],
   [`^올해 (.+?)(?:을|를| 같은 회사를) 새로 자회사로 넣었습니다\\.$`, (x, n) => x.Z.m[0] === n && x.Z.f.includes('m')],
   [`^지난해 말과 견주면 (.+)[이가] ${A}에서 ${A}(?:으로|로) 가장 많이 늘었습니다\\.$`, (x, n, a, b) => x.Z.g[0] === n && is(a, x.Z.g[2]) && is(b, x.Z.g[1]) && x.Z.g[1] > x.Z.g[2] && x.Z.g[1] <= x.q.liab * 1.01],
   [`^그 안에서는 (.+)[이가] ${A}(?:으로|로) 가장 큽니다\\.$`, (x, n, a) => { const v = Math.abs(x.bl?.[1]); return x.Z?.s?.[0] === n ? is(a, x.Z.s[1]) && x.Z.s[2] === x.bl[0] && x.Z.s[1] >= v * .49 && x.Z.s[1] <= v * 1.31 : !!x.J?.where.some(z => z.of === 'ni' && z.per === '석달' && z.k.replace(/\(.*?\)/g, '').trim().endsWith(n) && is(a, Math.abs(z.cur)) && z.cur * x.bl[1] > 0); }],
-  [`^그 안에서는 (.+)[이가] ${A}에서 ${A}(?:으로|로) 가장 많이 (늘었습니다|줄었습니다)\\.$`, (x, n, a, b, w) => !!x.A?.e.some(e => e[0] === 'sga' && e[1].replace(/\(.*?\)/g, '').trim() === n && is(a, e[3]) && is(b, e[2]) && dir(w, e[2] - e[3]) && dir(w, x.q.sga - x.y.sga))],
+  [`^그 안에서는 (.+)[이가] ${A}에서 ${A}(?:으로|로) 가장 많이 (늘었습니다|줄었습니다)\\.$`, (x, n, a, b, w) => !!(x.Z?.i && x.Z.i[0] === n && is(a, x.Z.i[2]) && is(b, x.Z.i[1]) && dir(w, x.Z.i[1] - x.Z.i[2])) || !!x.A?.e.some(e => e[0] === 'sga' && e[1].replace(/\(.*?\)/g, '').trim() === n && is(a, e[3]) && is(b, e[2]) && dir(w, e[2] - e[3]) && dir(w, x.q.sga - x.y.sga))],
   [`^가진 현금 ${A}은 최근 1년 매출의 ${PC}입니다\\.$`, (x, a, b) => is(a, x.q.cash) && pc(b, x.q.cash / x.S('rev') * 100)],
   [`^(.+) ${N}곳 가운데 매출은 (첫 |${N})번째인데 영업이익률은 ${N}번째입니다\\.$`, (x, g, n, w, r, o) => { const u = L.vsPlace(P, x.t, 'opm'), v = L.vsPlace(P, x.t, 'rev'); return u.g === g && u.n === +n && v.i === (r ? +r : 1) && u.i === +o; }],
   [`^순이익이 1년 전 ${A}에서 ${A}(?:으로|로) (?:거의 그대로입니다|${PC} (늘었습니다|줄었습니다))\\.$`, (x, a, b, c, w) => is(a, x.y.ni) && is(b, x.q.ni) && (w ? pc(c, Math.abs(x.q.ni / x.y.ni - 1) * 100) && dir(w, x.q.ni - x.y.ni) : Math.abs(x.q.ni / x.y.ni - 1) < .01)],
@@ -98,12 +100,12 @@ export const ctxOf = t => { const D = L.asAgo(L.table(P, t), Q), at = n => D[ago
   const x = {t, D, at, q: at(0), y: at(4), p: at(1), S, f, Q: Object.keys(D).filter(k => k <= Q), B: globalThis.BELOW?.co?.[t], Z: globalThis.ASKFIT?.co?.[t] || null, deals: k => (f?.deal || []).filter(d => d.k === k && (k !== 'inv' || !d.sub)), nameOk: (n, d) => { const a = squash(n), b = squash((d || '이름을 밝히지 않은 계약').replace(/^당사 /, '')); return !!a && (b.includes(a) || a.includes(b)); }}; x.g = (x.q.rev / x.y.rev - 1) * 100; return x; };
 export const facts = (x, s) => { const z = R.find(([r]) => r.test(s)); return z ? {ok: !!z[1](x, ...z[0].exec(s).slice(1)), r: String(z[0])} : null; };
 for (const t of all.filter(c => P.co[c])) {
-  const x = ctxOf(t); x.A = ld('ask', 'PROASK', t); x.J = ld('jb', 'PROJB', t); const list = L.askList({P, t, D: x.D, f: x.f || {}, C: null, LQ: Q}).filter(z => ['floor', 'gap'].includes(z.sec) && !/^(v|j|am):/.test(z.id)), seen = new Set();
+  const x = ctxOf(t); x.A = ld('ask', 'PROASK', t); x.J = ld('jb', 'PROJB', t); ld('askai', 'PROASKAI', t); for (const z of L.askList({P, t, D: x.D, f: x.f || {}, C: null, LQ: Q})) for (const w of crossed(z.q, SEEN)) bad.push([t, z.id, '앞뒤 값과 방향이 다름: ' + w]); const list = L.askList({P, t, D: x.D, f: x.f || {}, C: null, LQ: Q}).filter(z => ['floor', 'gap'].includes(z.sec) && !/^(v|j|am):/.test(z.id)), seen = new Set();
   for (const z of list) { nq++; const parts = z.q.split(/(?<=[.?]) (?=[^)])/); x.bl = null;
     for (const s of parts) {
       if (s.endsWith('?')) { for (const [r, f] of inQ) { const m = r.exec(s); if (m) { ns++; if (!f(x, ...m.slice(1))) bad.push([t, z.id, s]); } } continue; }
       const h = facts(x, s); ns++; if (!h) { odd[s.replace(/[\d,.]+/g, '#')] = [t, z.id, s]; continue; } tally[h.r] = (tally[h.r] || 0) + 1; if (!h.ok) bad.push([t, z.id, s]); }
     const last = parts.at(-1); if (!last.endsWith('?')) bad.push([t, z.id, '물음으로 끝나지 않음: ' + z.q]); if (seen.has(last)) bad.push([t, z.id, '한 회사에서 같은 물음: ' + last]); seen.add(last); if (/undefined|NaN|null|\[object|Infinity| {2}|…/.test(z.q.replace(/…/, ''))) bad.push([t, z.id, z.q]); }
 }
-if (all[0] !== '000000') console.log(`회사 ${all.length}곳, 질문 ${nq}개, 맞춰 본 문장 ${ns}개, 틀림 ${bad.length}, 모르는 꼴 ${Object.keys(odd).length}`); bad.slice(0, 40).forEach(b => console.log('  틀림', b.join(' | '))); Object.values(odd).slice(0, 30).forEach(b => console.log('  모르는 꼴', b.join(' | ')));
+if (all[0] !== '000000') console.log(`회사 ${all.length}곳, 질문 ${nq}개, 맞춰 본 문장 ${ns}개, 방향을 다시 본 것 ${SEEN.n}개, 틀림 ${bad.length}, 모르는 꼴 ${Object.keys(odd).length}`); bad.slice(0, 40).forEach(b => console.log('  틀림', b.join(' | '))); Object.values(odd).slice(0, 30).forEach(b => console.log('  모르는 꼴', b.join(' | ')));
 if (bad.length || Object.keys(odd).length) process.exitCode = 1;

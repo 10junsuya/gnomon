@@ -1,6 +1,6 @@
 // 업종 말을 회사 보고서에 맞추고, 질문이 기대는 사실을 줄여 public/askfit.js 에 적는다. 먼저 python3 tools/askfit.py, 그리고 tools/irtest 묶음이 있어야 한다.
 // node tools/askfit.mjs [묶음 파일]   {w: [업종, 자리 여섯의 수, 늘 묻는 것의 수], f: 표시, m: 새 자회사, c: [바로 쓸 돈, 1년 안에 갚을 빚], n: [1~9월 영업현금, 1년 전, 유형자산, 1년 전], g: [가장 많이 는 부채, 지금, 지난해 말], s: 순이익 아래 가장 큰 줄 안의 것 [말, 억 원, 묶음]}
-// 표시 f: a 매출채권에 다른 받을 돈이 섞임 / m 올해 다른 회사를 사들임 / o 만드는 일을 밖에 맡김 / e 매출에 투자한 회사의 이익이 듦 / b 금융 자회사 / r 주문을 받아 두지 않음 / k 바로 쓸 돈을 다 가려내지 못함 / t 지난해 가장 많이 산 재료가 올해도 1위
+// 표시 f: a 매출채권에 다른 받을 돈이 섞임 / m 올해 다른 회사를 사들임 / o 만드는 일을 밖에 맡김 / e 매출에 투자한 회사의 이익이 듦 / b 금융 자회사 / r 주문을 받아 두지 않음 / k 바로 쓸 돈을 다 가려내지 못함 / u 올해 다른 회사를 사기로 공시함 / t 지난해 가장 많이 산 재료가 올해도 1위
 import fs from 'fs'; import readline from 'readline'; import zlib from 'zlib'; import path from 'path';
 const F = path.resolve(process.argv[2] || `${process.env.IROUT || '/tmp/irtest'}/entry.js`); process.argv = [process.argv[0], process.argv[1], F, '000000']; const {ctxOf, L, P} = await import('./test_ir.mjs'); const {lexName, topMat} = L.ask, {lexOf, keysOf, usualOf, SLOT} = L.lex;
 const DIR = process.env.FILINGS || '/tmp/ai30/g/fil', esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), count = (s, re) => (s.match(new RegExp(re, 'g')) || []).length, out = {}, r1 = v => (v == null ? null : +(+v).toFixed(1));
@@ -9,6 +9,7 @@ const SAME = {'칩': '칩|메모리', '웨이퍼': '웨이퍼|[Ww]afer', '메모
 /* 주석의 항목을 같은 뜻끼리 더한다: 환율, 이자, 손상, 판 것, 값을 다시 매긴 것. [말, 이익이면 +] */
 const THEME = [['fx', /외환|외화|환산/], ['int', /이자/], ['imp', /손상/], ['sell', /처분|매각/], ['val', /평가|파생|공정가치/]], SAYT = {fx: ['환율로 난 손실', '환율로 난 이익'], int: ['낸 이자', '받은 이자'], imp: ['자산 손상으로 깎은 몫', '손상을 되돌린 몫'], sell: ['자산을 판 손실', '자산을 팔아 남긴 이익'], val: ['투자자산과 파생상품의 값이 내린 몫', '투자자산과 파생상품의 값이 오른 몫']};
 const themes = E => { const T = {}, seen = new Set(); for (const [n, v, p] of E) { const k = THEME.find(([, r]) => r.test(n))?.[0], sg = /환입/.test(n) || /(이익|수익|차익|이득)(\(.*\))?$/.test(n) ? 1 : /(손실|비용|차손|손상차손|차손실|원가)(\(.*\))?$/.test(n) ? -1 : 0, id = n + v + p; if (!k || !sg || seen.has(id)) continue; seen.add(id); const z = T[k] ??= [0, 0]; z[0] += sg * v; z[1] += sg * p; } return T; };
+const EVX = t => { try { return JSON.parse(/\]=(\{.*\});?\s*$/s.exec(fs.readFileSync(`public/evx/${t}.js`, 'utf8'))[1]).i; } catch { return []; } };
 const has = {det: 0, s: 0, n: 0, ok: 0, m: 0}, rl = readline.createInterface({input: fs.createReadStream('/tmp/askfit.jsonl')});
 for await (const l of rl) {
   const o = JSON.parse(l), t = o.c; if (!P.co[t]?.[7] || o.err) continue; const x = ctxOf(t), near = L.vsNear(P, t, 1).n, nm = lexName(near, x.f, x.q), X = lexOf(nm), biz = o.biz, all = zlib.gunzipSync(fs.readFileSync(`${DIR}/${t}.txt.gz`)).toString(), f = [];
@@ -28,7 +29,10 @@ for await (const l of rl) {
   const d = x.q.op != null && x.q.ni != null ? x.q.ni - x.q.op : null, z = d && (globalThis.BELOW?.co?.[t]?.b || []).filter(z => z[1] * d > 0).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))[0];
   if (z && !['법인세', '중단영업', '지분법과 관계기업'].includes(z[0])) { const DE = z[3].flatMap(n => (o.D?.[n.replace(/\s*\(주.*?\)/g, '').trim()] || []).map(([a, b]) => [a, b, 0])); if (DE.length) { o.E = DE; has.det++; } const v = Math.abs(z[1]), s = Object.entries(themes(o.E || [])).filter(([, [a]]) => a * d > 0 && Math.abs(a) >= v * .5 && Math.abs(a) <= v * 1.3).sort((a, b) => Math.abs(b[1][0]) - Math.abs(a[1][0]))[0]; if (s) { r.s = [SAYT[s[0]][+(d > 0)], r1(Math.abs(s[1][0])), z[0]]; has.s++; }
     /* 뜻으로 묶이지 않으면 항목 하나가 절반을 넘을 때 그 이름으로(잡손실, 소송충당부채전입액 …). 줄 이름의 부호는 비용이면 빼는 쪽 */
-    else { const G = z[3].flatMap(n => (o.D?.[n.replace(/\s*\(주.*?\)/g, '').trim()] || []).map(([a, b]) => [a.replace(/\(.*?\)/g, ''), (/비용|원가|손실/.test(n) ? -1 : 1) * b])).filter(([a, b]) => b * d > 0 && Math.abs(b) >= v * .5 && Math.abs(b) <= v * 1.3 && a.length > 1 && a.length <= 16 && !/^기타(금융|수익|비용|손실|이익|$)|합계|소계/.test(a)).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))[0]; if (G) { r.s = [G[0], r1(Math.abs(G[1])), z[0]]; has.one = (has.one || 0) + 1; } } }
+    else { const G = z[3].flatMap(n => (o.D?.[n.replace(/\s*\(주.*?\)/g, '').trim()] || []).map(([a, b]) => [a.replace(/\(.*?\)/g, ''), (/비용|원가|손실/.test(n) ? -1 : 1) * b])).filter(([a, b]) => b * d > 0 && Math.abs(b) >= v * .5 && Math.abs(b) <= v * 1.3 && a.length > 1 && a.length <= 16 && /(이익|수익|손실|비용|차손|차익|전입액?|환입액?|기부금|이자|배당금|보험금|벌과금|과징금)$/.test(a) && !/^기타(금융|수익|비용|손실|이익|$)|합계|소계/.test(a)).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))[0]; if (G) { r.s = [G[0], r1(Math.abs(G[1])), z[0]]; has.one = (has.one || 0) + 1; } } }
+  /* 비용에서 가장 크게 움직인 항목 [이름, 석 달, 1년 전, 합계의 이름]. 되돌린 돈이라 마이너스인 항목은 말하지 않는다 */
+  if (o.V) { const [n, A, a, b] = o.V, m = A.filter(([x, u, v]) => u >= 0 && v >= .1 && x.length > 1 && x.length <= 18 && !/^기타|합계|소계|총계|퇴직|주식보상|판매비|관리비$/.test(x) && (u - v) * (a - b) > 0 && Math.abs(u - v) >= Math.abs(a - b) * .3).sort((p, q) => Math.abs(q[1] - q[2]) - Math.abs(p[1] - p[2]))[0]; if (m && Math.abs(a - b) > 1) { r.i = [m[0].replace(/\(.*?\)/g, ''), r1(m[1]), r1(m[2]), /영업비용/.test(n) ? '영업비용' : '판매비와 관리비']; has.item = (has.item || 0) + 1; } }
+  const ev = EVX(t); if (ev.some(e => e.d >= '20260301' && (e.ty === 'ma' && !e.sub || /공개매수|지분 취득|영업양수|합병/.test(e.t)) && !/정정|철회|자기/.test(e.t))) r.f = (r.f || '') + 'u';
   out[t] = r; has.n++; has.ok += w.slice(0, 4).filter(Boolean).length;
 }
 fs.writeFileSync('public/askfit.js', `(window.ASKFIT=window.ASKFIT||{}).co=${JSON.stringify(out)};ASKFIT.q="2026Q3";`); console.log(has, fs.statSync('public/askfit.js').size);

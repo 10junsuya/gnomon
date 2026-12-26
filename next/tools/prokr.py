@@ -47,7 +47,7 @@ for g in sorted(glob.glob(f'{D}/detail-*.json')):
         if not z: mend[c] = x3 + guard.clean(raw, two.get(c), ind(i['k'] or ''), 'fix') + guard.source(raw, src.get(c, {}).get(v.get('fs') or i['f'], {})) if c not in USD else []   # 셈이 맞는 값으로 고치기. 까닭은 proguard.py
         if c in CS:
             raw, BAS[c] = consol.merge(raw, two.get(c, {}), CS[c], z['m'] if z else 12, cols); by = {q: [q, *(None,) * 17, 0] for q in raw if q in Q}; s, e = Q.index(min(by)), Q.index(max(by))
-            mend[c] = [x for x in mend.get(c, []) if x[0] < BAS[c]]; mend[c] += [] if z else guard.clean(raw, two.get(c), ind(i['k'] or ''), 'fix')
+            mend[c] = [x for x in mend.get(c, []) if x[0] < BAS[c]]; mend[c] += [] if z else guard.clean(raw, two.get(c), ind(i['k'] or ''), 'fix') + (guard.source(raw, {'capex': {k: x for k, x in src.get(c, {}).get('연결', {}).get('capex', {}).items() if k == '2026N'}}) if BAS[c] <= '2026Q1' else [])
         by = {q: [q, *(raw[q][k] for k in cols), *r[18:]] for q, r in by.items()}
         rows = [[r1(x) for x in by[q][1:18]] + [by[q][18] if len(by[q]) > 18 else 0] if q in by else None for q in Q[s:e + 1]]
         co[c] = [i['n'], {'유가증권': '코스피'}.get(i['m'], i['m']), ind(i['k'] or ''), '연결' if c in CS else v.get('fs') or i['f'], f"{z['m']:02d}" if z else i['fy'], rcp.get(c), s, rows]
@@ -106,6 +106,7 @@ for c, v in co.items():
         if q in Q: m.setdefault((Q.index(q), w), {})[k] = n is None
     if m: mark[c] = [[q, w, [C[k] for k in x if not x[k]], [C[k] for k in x if x[k]]] for (q, w), x in sorted(m.items())]
 prioryear.fill(co, Q, cols, HERE + '/prior-year.json', redo)
+got4 = prioryear.fill4(co, Q, cols, HERE + '/prior-year.json', redo, was); print('보고서로 채운 최근 1년', len(got4), '까닭', [sum(w in x.values() for x in got4.values()) for w in (1, 2, 3)]); json.dump({c: [co[c][0], x, redo[c]['m']] for c, x in got4.items()}, open(HERE + '/ltm-채움.json', 'w'), ensure_ascii=False, indent=0)
 json.dump(bad, open(HERE + '/prokr-비운칸.json', 'w'), ensure_ascii=False, indent=0)
 # 개별 재무제표로 받은 회사 가운데, 같은 분기의 DART 주요 계정(연결이 있으면 연결)이 5% 넘게 다른 곳. 숫자는 섞지 않고 화면에 알리기만 한다: sep[종목코드] = [[분기 번호, 매출, 영업이익, 자산총계]]
 sep = {}

@@ -30,7 +30,7 @@ D = copy.deepcopy(D0); D['2024Q4']['capex'] += 2 * sum(D0[f'2024Q{i}']['capex'] 
 c = [0]; [c.append(c[-1] + D0[f'2025Q{i}']['capex']) for i in (1, 2, 3, 4)]; sg = [1, 1, -1, 1, -1]; D = copy.deepcopy(D0)
 for i in (1, 2, 3, 4): D[f'2025Q{i}']['capex'] = abs(sg[i] * c[i] - sg[i - 1] * c[i - 1]) if i > 1 else c[1]
 A = {'capex': {'2025': c[4]}}; G.source(D, A); ok(all(same(D, D0, 'capex', f'2025Q{i}') for i in (1, 2, 3, 4)), '원문: 부호'); ok(not G.source(D, A), '원문: 두 번째')
-D = copy.deepcopy(D0); L = G.source(D, {'capex': {'2025': c[4] - 2 * D0['2025Q3']['capex']}}); ok([(x[1], x[3]) for x in L] == [('capex', None)] and L[0][0] == '2025Q3', '원문: 줄어든 누적')
+D = copy.deepcopy(D0); L = G.source(D, {'capex': {'2025': c[4] - 2 * D0['2025Q3']['capex']}}); ok([(x[1], x[3]) for x in L] == [('capex', -D0['2025Q3']['capex'])] and L[0][0] == '2025Q3', '원문: 줄어든 누적')
 D = copy.deepcopy(D0); D['2025Q4']['ar'] *= 5; G.source(D, {'ar': {'2025Q4': D0['2025Q4']['ar']}}); ok(D == D0, '원문: 매출채권'); ok(not G.source(D, {'ar': {'2025Q4': D0['2025Q4']['ar'] * 4}}), '원문 줄이 다른 줄이면 그대로')
 D = copy.deepcopy(D0)
 for q in ('2024Q1', '2024Q2', '2024Q3'): D[q]['ar'] = 3 * E

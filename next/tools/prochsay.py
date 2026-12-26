@@ -5,7 +5,7 @@
 ③ no    회사가 이름을 밝히지 않는다고 적은 문장"""
 import collections, gzip, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import prochk
+import probig, prochk, prodiv
 from procust import Known, clean, good, norm, pieces, LAW
 FI = os.environ.get('FILINGS', '/tmp/filings-kr'); n_ = lambda s: re.sub(r'\s+', ' ', s).strip()
 U = {'원': 1e-8, '천원': 1e-5, '백만원': 1e-2, '억원': 1.0}
@@ -102,17 +102,46 @@ def sent(l):
     """'… 거래처는 A이며, 매출액 782,128백만원(전분기: …)으로 총매출액의 34.27%' 문장만 잘라요"""
     m = TEN.search(l); a = max([x.end() for x in re.finditer(r'다\.\s*|\)\s*(?=당분기|당기|연결)|정보\s*(?=당)', l[:m.start()])] or [0]); a = a if m.start() - a < 160 else m.start(); z = re.search(r'다\.|음\.|함\.|\.\s|$', l[m.end():]); return n_(l[a:m.end() + z.end()])[:300]
 LAST = [None]   # 지난해 1~9월 매출
+def when(L):
+    """12월에 끝나지 않는 회사: 화면이 '1~9월'과 '3분기보고서' 대신 말할 기간의 첫 달(m)과 보고서 이름(rp)"""
+    q = re.search(r'(분기|반기|사업)보고서', L[0])[1]; D = {(int(y), int(k)) for y, k in re.findall(r'(20\d\d)[.년] ?(\d\d?)[.월] ?\d\d?[.일]? ?부터 ?2026[.년] ?0?9[.월] ?30', '\n'.join(L)) if (2025, 10) <= (int(y), int(k)) <= (2026, 7)}
+    b = None if not D or (2026, 1) in D else min(D); return {**({'m': [*b]} if b else {}), **({'rp': q + '보고서'} if q != '분기' or b else {})}
 def top(text, rev, kind='연결'):
     """연결 주석을 먼저 읽어요. 거기에 아무 말이 없을 때만 별도 주석을 읽고, 별도의 금액은 연결 매출로 나누지 않아요 (sep)"""
     L = text.split('\n'); st = [i for i, l in enumerate(L) if l.startswith('=== ')]; L = L[st[0] if st else 0:st[1] if len(st) > 1 else len(L)]; m = re.search(r'rcpNo=(\d{14})', L[0] if L else '')
-    if not m or '분기보고서 (2026.09)' not in L[0]: return None
+    if not m or '보고서 (2026.09)' not in L[0]: return None
+    z = top_(L, m, rev, kind)
+    for x in (z or {}).get('r', []): x[0] = re.sub(r'\s*\(매출액?의 10%[^)]*\)$|(?<=[사社])\s*매출액?$', '', x[0])
+    if z and 'r' in z and rev and not z.get('sep') and all(x[1] and x[2] for x in z['r']) and sum(x[2] for x in z['r']) > 101 >= sum(x[1] for x in z['r']) / rev * 100:   # 회사가 적은 비중을 더하면 100%를 넘는 곳(에이스토리): 매출로 다시 나눠요
+        for x in z['r']: x[2] = round(x[1] / rev * 100, 1)
+    if z: z.update(when(L))
+    return z
+def top_(L, m, rev, kind):
     two = next((i for i, l in enumerate(L) if re.match(r'## \d+\. ?재무제표 ?주석', l)), None); con = any(re.match(r'## \d+\. ?연결 ?재무제표 ?주석', l) for l in L)
     if rev: LAST[0] = cum(L, kind, 3); a = cum(L, kind); rev = a if a and abs(a / rev - 1) > .01 else rev
-    if kind != '연결' or not con or two is None: return top1(L, m[1], rev)
-    o = top1(L[:two], m[1], rev)
+    else: rev = cum(L, kind) or rev   # 1~9월 매출이 앱 자료에 없는 회사(새로 상장, 6월·3월 결산)
+    if kind != '연결' or not con or two is None: return byhand(L, m[1]) or best(top1(L, m[1], rev), lambda: probig.big(L, rev, cum(L, kind, 3)), m[1])
+    own = cum(L, '별도'); o = byhand(L, m[1]) or best(top1(L[:two], m[1], rev), lambda: probig.big(L[:two], rev, cum(L, kind, 3), own), m[1])
     if o: return o
-    own = cum(L, '별도'); o = own and rev and top1(L[two:], m[1], own); o = o if o and 'r' in o else top1(L[two:], m[1], None, rev)
+    o = own and rev and top1(L[two:], m[1], own); o = o if o and 'r' in o else top1(L[two:], m[1], None, rev); o = best(o, lambda: probig.big(L[two:], own, cum(L, '별도', 3)), m[1])
     return {**o, 'sep': 1} if o else None
+DIF = {}   # 두 읽는 법이 엇갈려 바꾼 곳 (살펴보기용)
+def best(o, f, no):
+    """먼저 읽은 것(o)과 표를 넓게 읽는 probig 의 결과를 합쳐요. 둘이 같은 표를 읽었는데 줄이나 금액이 다르면 머리 줄까지 맞춰 보는 probig 쪽을 써요"""
+    if o and 'r' in o and len(o['r']) == 1 and (o['r'][0][2] or 0) > 99 and re.fullmatch(r'(?:외부|주요|단일)? ?고객|공시 ?금액|10%.*', o['r'][0][0]): o = None   # 회사 매출 전부를 고객으로 읽은 것(에어부산, PI첨단소재)
+    z = f()
+    if o and 'r' in o:
+        if z and 'r' in z and not z.get('sep') and all(r[1] is not None for r in z['r']) and any(a[3][:60] == b[3][:60] for a in o['r'] for b in z['r']) and sorted(r[1] or 0 for r in o['r']) != sorted(r[1] for r in z['r']) and not any((r[2] or 0) > 99 or r[0].startswith('10%를') or re.search(r'국내|해외', r[0]) for r in z['r']): DIF[no] = (o['r'], z['r']); return {'no': no, **z}
+        return o
+    return o or z and {'no': no, **z}
+HAND = {}
+def byhand(L, no):
+    """규칙으로 못 읽는 꼴의 표는 원문을 보고 tools/큰고객-손.json 에 적어 뒀어요. 보고서 번호가 같고, 적은 줄이 원문에 그대로 있을 때만 써요"""
+    if not HAND: p = os.path.join(os.path.dirname(os.path.abspath(__file__)), '큰고객-손.json'); HAND.update(json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {'_': 0})
+    v = HAND.get(no)
+    if not v: return None
+    J = n_(' '.join(L)); Q = [r[3] for r in v['r']] if 'r' in v else [v.get('say') or v['none']]
+    return {'no': no, **{k: x for k, x in v.items() if k in ('r', 'say', 'none', 'sep')}} if all(n_(q) in J for q in Q) else None
 LASTNO = re.compile(r'당 ?(?:3 ?)?분?기[^.]{0,80}(?:다음과 같|아래와 같|있)[^.]{0,12},? ?전 ?(?:3 ?)?분?기[^.]{0,80}(?:없|존재하지)')
 def top1(L, no, rev, big=None):
     """rev 가 없으면(별도 주석) 원문에 비중이 적힌 것만 숫자로 써요"""
@@ -205,12 +234,43 @@ def cols(sec, K, me):
             j += 1
         i = j
     return list(N.values())[:12], mask
+def subs(text):
+    """3분기보고서의 종속기업 표에 있는 회사 이름(norm). 가진 몫이 반을 넘는 줄만"""
+    L = text.split('\n'); e = next((i for i, l in enumerate(L[1:], 1) if l.startswith('=== ')), len(L)); O = set(); i = next((i for i, l in enumerate(L[:e]) if re.match(r'## \d+\. ?(?:연결 ?)?재무제표 ?주석', l)), e)
+    while i < e:
+        if re.search(r'종속 ?(?:기업|회사)[^|]{0,30}(?:현황|내역|개요|정보|공시|세부|같습니다|다음)', L[i][-120:]) and not re.search(r'투자|참조|상세표|지배기업', L[i][-60:]):
+            j = i + 1; k = 0
+            while j < e and k < 60 and not L[j].startswith('## '):
+                if '|' in L[j]:
+                    k += 1; c = [n_(x) for x in L[j].split('|')]; P = [float(m[1]) * (100 if '%' not in x and float(m[1]) <= 1 and '.' in x else 1) for x in c[1:] for m in [re.fullmatch(r'(\d{1,3}\.\d+|100|\d{1,3}(?= ?%)) ?%?', x)] if m]
+                    if any(50 < p <= 100 for p in P) and not re.search(r'특수 ?관계|주주|계열|지배기업|최상위', L[j]) and not any(0 < p < 50 and not p.is_integer() for p in P) and not re.match(r'20\d\d', c[0]):
+                        for x in c[:3]:
+                            x = re.sub(r'\s*\((?:\*|주)[^)]*\)$', '', x)
+                            if LAW.search(x) and len(norm(x)) >= 4: O.add(norm(x))
+                elif len(L[j].strip()) > 60 and k > 3: break
+                j += 1
+            i = j; continue
+        i += 1
+    return sorted(O)[:200]
+ASK = os.path.join(os.path.dirname(os.environ.get('PROKR') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '../public/prokr.js')), 'ask')
+def divide(text, rev, kind, ask=''):
+    """부문별 매출: 주석 표의 합이 회사 매출과 맞는 것 먼저, 없으면 예상 질문이 읽은 것"""
+    F = text.split('\n'); st = [i for i, l in enumerate(F) if l.startswith('=== ')]; L = F[st[0] if st else 0:st[1] if len(st) > 1 else len(F)]; m = re.search(r'(분기|반기|사업)보고서 \(2026\.09\).*rcpNo=(\d{14})', L[0] if L else '')
+    if not m: return None
+    two = next((i for i, l in enumerate(L) if re.match(r'## \d+\. ?재무제표 ?주석', l)), None); con = any(re.match(r'## \d+\. ?연결 ?재무제표 ?주석', l) for l in L); rev = cum(L, kind) or rev
+    r = prodiv.read(L[:two] if kind == '연결' and con and two else L, rev); z = {'r': r} if r else None
+    if not z and ask and os.path.exists(ask): z = prodiv.fromask(json.loads(open(ask, encoding='utf-8').read().split(']=', 1)[1].rstrip().rstrip(';')), F, rev)
+    return z and {'no': m[2], 't': round(rev, 1), **z, **when(L)}
 def main(src, deals, dst):
     t = open(os.environ.get('PROKR') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '../public/prokr.js'), encoding='utf-8').read(); P = json.loads(re.sub(r';?\s*$', '', t.split('window.PROKR=', 1)[1].split('\n')[0])); R9 = nine(P); K = Known(src, deals); globals()['KN'] = K; O = {}; n = collections.Counter()
     for f in sorted(os.listdir(src)):
         c = f[:6]; x = json.load(gzip.open(os.path.join(src, f), 'rt', encoding='utf-8')); o = {}; ys = [k for k, r in x['reports'].items() if r.get('biz')]; q = f'{FI}/{c}.txt.gz'
         if os.path.exists(q):
-            z = top(gzip.open(q, 'rt', encoding='utf-8').read(), R9(c), (P['co'].get(c) or [0] * 4)[3])
+            t0 = gzip.open(q, 'rt', encoding='utf-8').read(); z = top(t0, R9(c), (P['co'].get(c) or [0] * 4)[3])
+            v = divide(t0, R9(c), (P['co'].get(c) or [0] * 4)[3], f'{ASK}/{c}.js')
+            u = subs(t0)
+            if u: o['subs'] = u
+            if v: o['div'] = v; n['부문 매출'] += 1
             if z: o['top'] = z; n['10% 고객 숫자' if 'r' in z else '10% 고객 문장' if 'say' in z else '10% 고객 없음']  += 1
         if ys:
             for t, s in x['reports'][max(ys)]['biz'].items():

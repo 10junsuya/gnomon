@@ -176,7 +176,7 @@ def make(D, r, y):
         if not got: return f'{m} 값이 줄에 없음'
         if not ok: out.append(f'{m} 지난해 칸' if late else f'{m} 제목에 그 말이 없음')
     if r.get('fx'): return out[0] if out else ''   # 이름과 단위를 사람이 원문과 맞춰 고친 줄(생산-고침.json): 값만 봐요
-    i, c = Q[0]; miss = [w for w in re.split(r' > |, ', r['t']) if w != '모두' and all(above(D, cc, ii, [w], 80) for ii, cc in Q)]
+    i, c = Q[0]; miss = [w for w in re.split(r' > |, ', re.sub(r' 외 \d+(?= > |$)', '', r['t'])) if w != '모두' and all(above(D, cc, ii, [w], 80) for ii, cc in Q)]
     if miss: out.append(f'이름이 표에 없음 {miss[:2]}')
     u = r['u'] or ''
     if u and not any(sq(u) in sq(c['unit'] + ' '.join(D.L[max(0, c['a'] - 1):c['b'] + 6]) + ' '.join(c['title'])) for _, c in Q): out.append('단위가 표에 없음')
@@ -317,6 +317,11 @@ def main(src, fact, ask, fil, ev=None, read=0, seed=1):
             for r in e[2]: put('고객', cust(e[0], r, raw), c, f'{e[0]} | {r[1]}% | 기준 {r[3:]}', r[2])
         for z in o.get('comp') or []:
             for t in z.get('r', []): put('점유율', share(z, t), c, f"{z['t'][:50]} | {t[1]} {t[2]} {t[3]} | {z['y']}", t[4])
+    for f in sorted(os.listdir(fact)):   # 원문에 '매출의 10% 이상 고객'이 있는데 화면이 비었나
+        c = f[:6]; p = f'{fil}/{c}.txt.gz'
+        if not os.path.exists(p): continue
+        t = gzip.open(p, 'rt', encoding='utf-8').read(); q = prochk.tenmiss(t, None)
+        if q: w = prochk.tenmiss(t, J(f'{fact}/{f}').get('top')); put('큰 고객', '원문에는 있는데 화면에 없음' if w else '', c, '고객사', w or q)
     for f in sorted(os.listdir(ask)):
         c = f[:6]; o = J(f'{ask}/{f}'); p = f'{fil}/{c}.txt.gz'
         if not os.path.exists(p): continue

@@ -5,7 +5,7 @@
 import os, sys, json; from concurrent.futures import ProcessPoolExecutor
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H + '/askev'); os.environ.setdefault('FILINGS', '/tmp/ai30/g/fil'); import rawfs as R, graph as G
 num = lambda z: (lambda t: None if not R.re.fullmatch(r'\d+(\.\d+)?', t) else (-1 if R.re.match(r'[(△▲−-]', z.strip()) else 1) * float(t))(R.re.sub(r'[,\s()△▲−-]', '', z))
-def inside(L):
+def inside(L, pat=r'(기타|금융|영업외)[가-힣]{0,6}(수익|비용|원가|이익|손실)$', col=1):
     """금융수익, 금융비용, 기타수익, 기타비용의 석 달 합계와 똑같은 숫자가 주석 표의 '합계' 자리에 있고, 그 칸의 위 줄들을 더하면 합계가 될 때만 → {줄 이름: [[항목, 억 원] …]}. 셈으로 맞춘 것이라 어느 칸이 석 달인지 짐작하지 않는다"""
     con = any('연결' in l and '손익계산서' in l and l.startswith('## ') for l in L); on = -1; O = {}
     for i, l in enumerate(L):
@@ -17,8 +17,8 @@ def inside(L):
     if '3개월' not in head: return O
     for l in L[on:end]:
         z = l.split('|'); n = R.re.sub(r'\s*\(주.*?\)|^[\sIVXⅠ-Ⅻ\d]+\.\s*', '', z[0]).strip()
-        if len(z) > 2 and R.re.match(r'(기타|금융|영업외)[가-힣]{0,6}(수익|비용|원가|이익|손실)$', n):
-            v = num(z[1]) if z[1].strip() else None
+        if len(z) > max(2, col) and R.re.match(pat, n):
+            v = num(z[col]) if z[col].strip() else None
             if v: T.append((n, v * u))
     rows = [(i, [x.strip() for x in L[i].split('|')]) for i in range(end, len(L)) if '|' in L[i] or L[i].startswith('## ')]
     for n, v in T:
@@ -30,7 +30,7 @@ def inside(L):
                 m = next((m for m in (1, 1e3, 1e6) if abs(abs(x) * m - abs(v)) <= m * 1.01), None)
                 if m is None or x < 100: continue
                 A = []; k2 = k - 1
-                while k2 >= 0 and k - k2 < 26 and rows[k2][0] == i - (k - k2) and len(rows[k2][1]) >= j:
+                while k2 >= 0 and k - k2 < 45 and rows[k2][0] == i - (k - k2) and len(rows[k2][1]) >= j:
                     w = rows[k2][1]
                     if len(w) > j and w[0] and num(w[0]) is None and num(w[j]) is not None: A.append([w[0], num(w[j]) * m / 1e8])
                     elif len(w) > j and w[0] and w[j] in ('', '-'): pass
@@ -50,7 +50,11 @@ def one(c):
     except Exception: E = []
     try: D = inside(L[:next((i for i, l in enumerate(L) if i and l.startswith('=== ')), len(L))])
     except Exception: D = {}
-    return dict(c=c, E=E, D=D, no=no[1] if no and '분기보고서' in L[0] else '', biz=biz, mat=mat, **{k: o.get(k) for k in ('fs', 'chg', 'newsub', 'cfo9', 'capex9', 'outs', 'eqin', 'finsub', 'noord', 'buy', 'sep')}, **{k: b.get(k) for k in ('cash', 'debt', 'murk', 'arn', 'grow')})
+    # 판매비와 관리비(또는 영업비용)의 항목: 올해 석 달과 1년 전 석 달의 합계가 둘 다 손익계산서와 똑같은 표만
+    Q = r'(판매비와(일반)?관리비|판매비및(일반)?관리비|판매관리비|판매비와 관리비|영업비용)$'; M = L[:next((i for i, l in enumerate(L) if i and l.startswith('=== ')), len(L))]
+    try: a, b = inside(M, Q), inside(M, Q, 3); n = next((n for n in a if n in b), None); Y = dict((x, y) for x, y in b[n]) if n else {}; V = [n, [[x, y, Y[x]] for x, y in a[n] if x in Y], sum(y for _, y in a[n]), sum(Y.values())] if n else None
+    except Exception: V = None
+    return dict(c=c, E=E, D=D, V=V, no=no[1] if no and '분기보고서' in L[0] else '', biz=biz, mat=mat, **{k: o.get(k) for k in ('fs', 'chg', 'newsub', 'cfo9', 'capex9', 'outs', 'eqin', 'finsub', 'noord', 'buy', 'sep')}, **{k: b.get(k) for k in ('cash', 'debt', 'murk', 'arn', 'grow')})
 if __name__ == '__main__':
     C = sys.argv[1:] or sorted(f[:6] for f in os.listdir(os.environ['FILINGS']))
     with ProcessPoolExecutor(3) as P, open('/tmp/askfit.jsonl', 'w') as f:

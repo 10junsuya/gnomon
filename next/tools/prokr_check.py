@@ -14,7 +14,7 @@ for c, v in C.items():
         if None not in (g('rev'), g('cogs'), g('gp')) and far(g('rev') - g('cogs'), g('gp')): A(HARD, '매출−원가≠총이익', 'gp')
         if g('rev') is not None and g('rev') < 0: A(SOFT if ind in FIN or v[2] in FIN else HARD, '매출이 음수', 'rev')
         for k in ('cogs', 'assets', 'ca', 'cash', 'ar', 'inv', 'ppe', 'cl', 'liab', 'capex'):
-            if g(k) is not None and g(k) < 0: A(HARD, '음수일 수 없는 칸', k)
+            if g(k) is not None and g(k) < 0 and not (k == 'capex' and any(m[0] == Q.index(q) and m[1] == 19 and I[k] in m[2] for m in P['mark'].get(c, []))): A(HARD, '음수일 수 없는 칸', k)   # 19: 원문의 누적이 줄어든 설비투자는 마이너스가 맞다
         if g('sga') is not None and g('sga') < 0: A(SOFT if None not in (g('gp'), g('op')) and not far(g('gp') - g('sga'), g('op')) else HARD, '판관비가 음수', 'sga')
         for a, b in (('ca', 'assets'), ('cl', 'liab'), ('cash', 'ca'), ('inv', 'ca'), ('ar', 'ca'), ('ppe', 'assets')):
             if None not in (g(a), g(b)) and g(a) > g(b) + max(2, .003 * abs(g(b))): A(HARD, '부분이 전체보다 큼', a, g(b))

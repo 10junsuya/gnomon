@@ -12,6 +12,7 @@ export function evLine(i) {
   if (!i) return ''; const r = k => (i.raw || []).find(x => x[0] === k)?.[1] || '', any = (...k) => k.map(r).find(Boolean) || '', why = (i.fix || []).map(f => f[3]).filter(Boolean).at(-1), A = i.amt > 0 ? money(i.amt) : i.won ? `${i.won} 원` : '', P = PER(i), kin = KIN.test(r('회사와의 관계')) ? `${r('회사와의 관계').replace(/^해외 ?/, '')} ` : '', W = i.who ? (['ma', 'sell', 'inv'].includes(i.ty) ? '' : kin) + i.who : '', by = i.sub ? `${i.sub === '자회사' ? '자회사' : `자회사 ${i.sub}`}의 일. ` : '', goal = k => (k ? `. ${cut(k)}` : '');
   const say = s => (s ? (by + s).replace(/\.\. /g, '. ').replace(/\.\s*$/, '').replace(/\s{2,}/g, ' ') : '');
   if (i.u) return why ? `고친 까닭: ${cut(why)}` : '';
+  if (i.off && r('정한 날') && (r('까닭') || r('거둬들인 금액') || r('처음 정한 날'))) { const d = r('처음 정한 날').replace(/\D/g, ''), a = +r('거둬들인 금액').replace(/\D/g, ''); return say(`${d ? `${day(d)}에 정한 ` : '앞서 정한 '}${a ? `${money(a)}짜리 ` : ''}일을 거둬들임${r('까닭') ? goal(cut(r('까닭'), 90)) : ''}`); }
   if (r('내용') && r('정한 날') && !['etc', 'plan'].includes(i.ty)) return say(cut(r('내용'), 110));   // 철회 알림처럼 글로만 적은 것
   switch (i.ty) {
     case 'guar': if (/^채무보증/.test(i.t)) return say(join([A ? `${W ? `${W}의` : '남의'} 빚 ${eul(A)} 대신 갚겠다고 약속` : W ? `${W}의 빚을 대신 갚겠다고 약속` : '', P, i.end && `${ym(i.end)}까지`]));
@@ -44,7 +45,7 @@ export function evLine(i) {
     case 'mkt': return say(/거래정지/.test(i.t) ? join([r('멈춘 때') && `${r('멈춘 때').replace(/:\d\d$/, '').replace(/^(\d+)-0?(\d+)-0?(\d+)/, '$1년 $2월 $3일')}부터 멈춤`, r('풀리는 때') && `풀리는 때: ${r('풀리는 때')}`]) : cut(r('내용'), 100));
     case 'etc': return say(r('회사의 답') ? `회사의 답: ${cut(r('회사의 답').replace(/^본 공시는.*?(?:해명 ?공시|답변|재공시|공시)(?:입니다|사항임|임)?\.?\s*(?:-\s*)?/, ''), 110)}` : /^주식 (?:분할|병합)/.test(i.t) ? join([r('주식 수'), r('새 주식 상장') && `새 주식 상장 ${r('새 주식 상장')}`]) : cut(r('내용'), 110));
     case 'plan': return say(cut(any('내용', '목적'), 110));
-    case 'reorg': return say(cut(any('사유', '내용'), 110));
+    case 'reorg': if (/^채권은행 관리/.test(i.t) && r('기간')) return say(`관리 기간 ${r('기간').replace(/(\d{4})년 0?(\d+)월 0?(\d+)일/g, '$1년 $2월 $3일')}${r('사유') ? goal(cut(r('사유'), 70)) : ''}`); return say(cut(any('사유', '내용'), 110));
     default: return '';
   }
 }

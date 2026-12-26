@@ -83,6 +83,19 @@ def split(x):
     return R[h + 1:e], R[e:], tidy(why, 60), first
 
 
+def back_(x, put):
+    """거둬들인 알림의 글에서 처음 정한 날, 거둬들인 금액, 까닭. 칸 이름이 또렷할 때만"""
+    x = re.sub(r'\s+', ' ', x or ''); z = re.search(r'(20\d\d) ?[년.] ?0?(\d{1,2}) ?[월.] ?0?(\d{1,2}) ?[일.]?(?: ?자)?[^.]{0,30}이사회', x)
+    if z: put('처음 정한 날', f'{z[1]}-{int(z[2]):02d}-{int(z[3]):02d}')
+    m = re.findall(r'(?:발행 ?예정 ?금액|발행 ?금액|투자 ?금액|양수 ?금액|양도 ?금액|취득 ?금액|처분 ?금액|권면 ?총액|사채의 권면\(전자등록\)총액|합병 ?대가)(?: ?\(원\))? ?[:：] ?(?:금 ?)?([\d,]{9,}) ?원?', x)
+    if len(set(m)) == 1: put('거둬들인 금액', m[0] + '원')
+    w = re.search(r'(?:철회|취소) ?(?:결정 ?)?(?:사유|이유|배경) ?[:：.)]? ?(?:[-·*] ?|[가1][.)] ?)?(.{8,900})', x)
+    if w:   # 처음 정한 이야기('…결의하고 증권신고서를 제출하였습니다')는 까닭이 아니다. 그다음 문장으로
+        for q in re.split(r'(?<=[다함음임])\.\s*|\s(?=[2-9]\. ?[가-힣])', w[1])[:5]:
+            q = re.sub(r'^(?:그러나|이에|다만|하지만)[, ]*', '', q.strip(' -·'))
+            if len(q) > 7 and not re.search(r'(?:제출|공시|결의|결정|진행|체결)(?:하였습니다|했습니다|한 바)|추진하고자|아래|다음과', q): put('까닭', q, 140); break
+
+
 def quarter(c):
     """('22.4Q), 2022년 4분기, 2025.07.01~2025.09.30 → '2022년 4분기'. 모르면 빈칸"""
     c = c.strip('() '); m = re.search(r"(?:20)?(\d\d)\s*[년.\-/'’]?\s*\.?\s*([1-4])\s*(?:Q|분기|/4)", c, re.I)
@@ -137,7 +150,7 @@ def from_doc(ty, title, x):
     row = lambda *a: next((r for r in R if len(r) > 1 and all(any(lab(c).startswith(sq(z)) for c in r[:-1]) for z in a)), None)   # 한 줄을 통째로 (값이 여럿인 줄)
     one = lambda r: [c for i, c in enumerate(r) if not i or c != r[i - 1]]
     if '기타주요경영사항' in s or '기타경영사항' in s:   # 철회 알림처럼 제목과 글만 있는 꼴. 무슨 일인지는 제목, 자세한 것은 글
-        d['t'] = tidy(F.any('제출사유', '제목'), 90); put('내용', F.any('주요내용'), 200); put('정한 날', F.any('결정(발생)일자', '결정(확인)일자', '이사회결의일(결정일)또는사실확인일')); key = d['t']
+        d['t'] = tidy(F.any('제출사유', '제목'), 90); put('내용', F.any('주요내용'), 200); put('정한 날', F.any('결정(발생)일자', '결정(확인)일자', '이사회결의일(결정일)또는사실확인일')); back_(F.any('주요내용'), put); key = d['t']
     elif ty == 'perf' and '손익구조' in s:
         u = {'천원': 1e3, '백만원': 1e6, '억원': 1e8, '원': 1}.get((re.search(r'단위\s*:?\s*(천원|백만원|억원|원)', x or '') or [0, ''])[1]); n1 = lambda c: None if nil(c) else num(c.replace('△', '-'))
         ds = [day(c) for c in one(row('종료일') or [''])[1:]]; bas = F.any('재무제표의종류'); d['t'] = '실적이 크게 달라짐' + (f', {ds[0][:4]}년 {int(ds[0][4:6])}월 결산' if ds and ds[0] else '') + (f' ({bas})' if bas in ('연결', '별도', '개별') else '')
@@ -299,7 +312,7 @@ def from_det(api, x):
     elif api == 'lwstLg': d.update(t='소송, ' + tidy(re.sub(r'^\d{4}\s*[가-힣]{1,3}\s*\d+\s*', '', g('icnm')), 50), who=corp(g('ac_ap'))); put('청구 내용', g('rq_cn'), 160); put('관할 법원', g('cpct')); put('제기한 날', dot('lgd')); put('회사 대응', g('ft_ctp'), 120); key = g('icnm')
     elif api == 'dfOcr': d.update(amt=n('df_amt'), t='부도 발생'); put('내용', g('df_cn'), 120); put('사유', g('df_rs'), 120); key = g('df_cn')
     elif api == 'ctrcvsBgrq': d.update(t='회생절차 개시 신청', who=corp(g('apcnt'))); put('사유', g('rq_rs'), 120); put('법원', g('cpct')); key = g('rq_rs') or g('apcnt')
-    elif api in ('bnkMngtPcbg', 'bnkMngtPcsp'): d.update(t='채권은행 관리 ' + ('시작' if api.endswith('bg') else '중단')); put('기관', g('mngt_int')); put('사유', g('mngt_rs') or g('sp_rs'), 120); put('기간', g('mngt_pd')); key = raw
+    elif api in ('bnkMngtPcbg', 'bnkMngtPcsp'): d.update(t='채권은행 관리 절차 ' + ('개시' if api.endswith('bg') else '중단')); put('기관', g('mngt_int')); put('사유', g('mngt_rs') or g('sp_rs'), 120); put('기간', g('mngt_pd')); key = raw
     else: return None
     if not key: return None
     d['t'] = d['t'].strip(' ,')   # 상대 이름이 비면 '합병, ' 처럼 끝나지 않게
@@ -384,6 +397,8 @@ def plain(title):
     return nice(tidy(re.sub(r'\((자회사|종속회사)[^)]*\)|\((자율공시|안내공시|공정공시)\)|\(일정금액[^)]*\)', '', n).replace('ㆍ', '·'), 70))
 
 
+# 원문과 견준 표본이 20건이 안 돼 아직 켜지 않은 종류. 원문을 읽어도 '원문 보기'로 두고, 전자공시가 칸으로 준 자료(from_det)만 쓴다. 표본 20건을 읽어 틀림이 없으면 여기서 지운다
+HOLD = ('free', 'red', 'loan', 'ceo', 'plan'); HOLDT = re.compile('주식배당결정')
 def company(L, doc, det, per=None):
     """L: 목록 줄 [종목, 날, 번호, 제목], doc: 번호 → [날, 제목, 글], det: 번호 → (주소, 칸)"""
     out, drop, st = [], 0, collections.Counter()
@@ -393,6 +408,7 @@ def company(L, doc, det, per=None):
         x = doc.get(no, ['', '', ''])[2]; r = None
         try:
             if len(x) > 100: r = from_doc(ty, title, x)
+            if r and (ty in HOLD or HOLDT.search(sq(title))): r = None; st['표본이 모자라 안 켬 ' + (ty if ty in HOLD else HOLDT.search(sq(title))[0])] += 1
             if not r and no in det: r = from_det(*det[no])
         except (IndexError, KeyError, TypeError, ValueError): st['깨진 자료'] += 1; r = None
         rs, _, why, first = split(x) if len(x) > 100 else ([], [], '', [])

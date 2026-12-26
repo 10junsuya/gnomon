@@ -45,7 +45,7 @@ def read(E, now):
             if e and not o: break   # 시작을 못 본 일의 끝은 말하지 않는다
             if g == 'list' and live and s in ('심사 사유가 생김', '상장폐지 우려 안내') and o[0] != s and o[0] != '상장폐지 우려 안내': break   # 사유가 하나 더 붙은 것이지 앞 단계로 돌아간 것이 아니다
             if g == 'reorg' and live and s == '개시 신청' and o[0] != s: break
-            if g in ('reorg', 'broke', 'dish', 'miss') and live and o[0] == s: break   # 정정, 되풀이
+            if g in ('reorg', 'broke', 'dish', 'miss', 'bank') and live and o[0] == s: break   # 정정, 되풀이
             S[g] = [s, d, no, e, o[4] if live or e else d, o[5] if live or e else no, t]; break
     # 상장폐지 심사가 끝나지 않았는데 거래만 풀린 것은 그대로. 상장 유지로 끝났으면 지정 사유도 그 일로 본다
     old = (datetime.date(int(now[:4]), int(now[4:6]), int(now[6:])) - datetime.timedelta(days=365)).strftime('%Y%m%d')
@@ -63,6 +63,34 @@ def named(L):
             D = [f'{x[1]}{int(x[2]):02d}{int(x[3]):02d}' for x in DAY.finditer(q)] or [f'{x[1]}{int(x[2]):02d}{int(x[3]):02d}' for x in DAY.finditer(b[:60])]
             if D and D[-1] >= '20250701' and (best is None or D[-1] > best[0]): best = [D[-1], i + 1, l[max(0, m.start() - 200):m.end() + 60].strip()]
     return best
+WHO = re.compile(r'거래소|공시위원회|시장위원회|기업심사위원회|채무자가?')
+def delist(L):
+    """보고서 글에 적힌 상장폐지 결정: [단계, 날짜, 줄, 글]. 공시 목록에는 결정이 '기타시장안내' 같은 제목으로만 있거나 아예 없다 (KC그린홀딩스, 에이엔피). 결정한 날을 쓰고, 그 날이 없으면 효력정지 가처분을 신청한 날"""
+    best = None; stop = None
+    for i, l in enumerate(L):
+        if '상장폐지' not in l or l.count(' | ') > 5 and not re.search('가처분', l): continue
+        for x in re.split(r'(?<=다)\.|(?<=\))\. ', l):
+            if '상장폐지' not in x or re.search(r'자회사|종속회사|관계회사|투자회사|우선주|이전 ?상장|다른 상장법인|유사 ?(?:사건|한)|신탁|수익증권|해외|나스닥|룩셈부르크|싱가포르|결정할 예정|결정될 예정|여부(?:를|가) ?결정|(?:될|할) 수 있', x): continue
+            D = [(m.start(), f'{m[1]}{int(m[2]):02d}{int(m[3]):02d}') for m in DAY.finditer(x)]
+            if not D: continue
+            m = re.search(r'상장 ?폐지(?:를|로|하기로|를 하기로|기준에? ?해당(?:한다고|된다고|하는 것으로))? ?(?:최종 ?)?(?:결정|의결|심의)(?:을 ?|를 ?)?(?:하였|했|되었|됐|하고|하였으며|통보|받은|한다고)|상장 ?폐지 ?(?:를|하기로) ?결정|한 상장폐지 ?결정의', x)
+            m2 = re.search(r'(?:당사|지배기업|지배회사|회사)(?:는|은)[^|]{0,40}상장 ?폐지 ?결정을 ?(?:받|통보)', x)
+            if m2 and not re.search('이의신청', x): m = m2 if not m else m
+            if m and (WHO.search(x) or m2):
+                a = [d for p, d in D if p < (x.find('상장폐지', m.start()) if m is m2 else m.start())]
+                if a and a[-1] >= '20250701' and (best is None or a[-1] > best[1]): best = ['상장폐지 결정', a[-1], i + 1, x.strip()]
+            elif re.search(r'상장 ?폐지 ?결정.{0,40}효력 ?정지 ?가처분.{0,20}(?:신청|제기|제출)', x) and not re.search('승인의 건|금지 가처분', x):
+                d = D[-1][1] if len(D) == 1 else D[0][1]
+                if d >= '20250701' and (stop is None or d > stop[1]): stop = ['상장폐지 결정', d, i + 1, x.strip()]
+    b = best or stop
+    if stop and best and stop[1] > best[1] and (int(stop[1][:4]) * 12 + int(stop[1][4:6])) - (int(best[1][:4]) * 12 + int(best[1][4:6])) > 3: b = stop
+    if not b: return None
+    # 정리매매를 멈췄다고 그 뒤에 적었으면
+    t = ' '.join(L[max(0, b[2] - 3):b[2] + 4]); after = t[t.find(b[3][:40]):][:900]
+    if any('가처분' in l and '상장폐지' in l and not re.search(r'다른 상장법인|유사 ?(?:사건|한)|관리종목 ?지정', l) and re.search(r'(?:상장폐지|신청)[^.]{0,60}(?:인용하였|인용되|인용함|인용 결정)', l) for l in L): b[0] = '상장폐지 결정의 효력이 멈춤'
+    elif b is stop: b[0] = '상장폐지 결정에 가처분 신청'
+    if b[0] != '상장폐지 결정의 효력이 멈춤' and re.search(r'(?:정리매매|상장폐지) ?절차[^.]{0,60}(?:보류|유예|멈)', after): b[0] = '상장폐지가 정해졌지만 정리매매는 멈춤'
+    return b
 def audit(L):
     """[의견, 어느 기, 감사인, 사유, 줄, 글], [계속기업 불확실성을 적은 줄]"""
     for i, l in enumerate(L):
@@ -104,6 +132,8 @@ def main(src, ev):
             L = gzip.open(p, 'rt', encoding='utf8', errors='replace').read().split('\n'); h = L[0].strip('= ').split(' | '); no = (re.search(r'rcpNo=(\d{14})', L[0]) or ['', ''])[1]; d = (re.search(r'접수 (\d{8})', L[0]) or ['', ''])[1]; op, gc = audit(L)
             k = named(L)
             if k and not (o.get('mgmt') and o['mgmt'][3]): o['mgmt'] = ['지정', k[0], no, 0, k[0], no, k[2][:260], k[1]]
+            z = o.get('list') and not o['list'][3] and '정해' not in o['list'][0] and '결정' != o['list'][0][-2:] and '정리매매' not in o['list'][0] and delist(L)   # 심사 중이라고 알고 있는데 보고서에는 그 뒤에 상장폐지를 결정했다고 적은 곳
+            if z and z[1] > o['list'][1]: o['list'] = [z[0], z[1], no, 0, *o['list'][4:6], z[3][:300], z[2]]
             if op and op[0] != '적정': o['audit'] = [*op[:4], d, no, h[0].strip(), op[4], op[5]]
             if gc: o['gc'] = [*gc[:3], d, no, h[0].strip(), gc[3], gc[4]]
         if o: out[c] = o; n.update(o.keys())

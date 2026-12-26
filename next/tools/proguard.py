@@ -16,6 +16,9 @@ WHY = {
     13: '한동안 다른 줄의 숫자가 들어온 것으로 보여 비웠어요. 앞뒤 분기와 세 배 넘게 다른데 자산 합계는 그만큼 움직이지 않았어요.',
     14: '받은 자료에 다른 줄의 숫자가 들어 있어 보고서 원문의 숫자로 바꿨어요.',
     15: '받은 자료를 더하면 보고서 원문의 누적 설비투자와 달라, 원문과 맞게 고치거나 비웠어요.',
+    19: '보고서에 1월부터 쌓인 설비투자가 앞 분기까지 쌓인 숫자보다 작아졌어요. 그래서 빼면 마이너스예요. 회사가 앞 분기 숫자를 고쳐 적은 것으로 보이고, 이 석 달에 쓴 돈은 따로 적혀 있지 않아요.',
+    20: '받은 자료에는 이 칸이 비어 있어 보고서 원문의 숫자를 넣었어요.',
+    21: '받은 자료에는 이 석 달이 비어 있어, 보고서 원문의 1~9월 설비투자에서 앞 두 분기를 뺐어요.',
     16: '한 분기 설비투자가 유형자산의 절반을 넘는데 유형자산은 늘지 않아서, 다른 숫자가 들어온 것으로 보고 비웠어요.',
     11: '재무상태표가 앞 분기 말과 1원까지 똑같아, 앞 분기 것이 다시 들어온 것으로 보고 비웠어요.',
     10: '앞뒤 분기 말과 견줘 한 번만 20분의 1 아래로 꺼져, 다른 줄이 들어온 것으로 보고 비웠어요.',
@@ -38,22 +41,30 @@ def source(rows, src, E8=1e8):
     def put(q, k, v, w): o = g(q, k); rows[q][k] = v; log.append((q, k, o, v, w))
     for p, A in (src.get('capex') or {}).items():
         y = p[:4]; L = [f'{y}Q{i}' for i in ((1, 2, 3) if p[4:] else (1, 2, 3, 4))]; d = [g(q, 'capex') for q in L]
-        if None in d or min(d) < 0 or abs(sum(d) - A) <= max(2 * E8, .01 * A): continue
+        if p == '2026N' and d[2] is None and None not in d[:2] and L[2] in rows and min(d[:2]) >= 0: v = A - d[0] - d[1]; put(L[2], 'capex', round(v), 21 if v >= 0 else 19); continue   # 석 달 칸만 비었다: 원문의 1~9월에서 앞 두 분기를 뺀다
+        off = abs(sum(d) - A) if None not in d else 0
+        if not off or min(d) < 0 or off <= max(.06 * E8, .002 * A): continue
+        big = off > max(2 * E8, .01 * A); tol = E8 if big else max(.03 * E8, .0005 * A)   # 작은 어긋남은 1원 가까이 맞는 풀이만
         S = {}   # c = 누적, s = 적은 부호. 받은 값 d = |s·c - s'·c'|
         def go(i, c, s, z):
-            if i == len(d): abs(c - A) <= E8 and S.setdefault(tuple(round(x / E8, 1) for x in z), z); return
+            if i == len(d): abs(c - A) <= tol and S.setdefault(tuple(round(x / E8, 1) for x in z), z); return
             for s2 in (1, -1):
                 for t in (s * c + d[i], s * c - d[i]):
                     if t * s2 >= 0: go(i + 1, abs(t), s2, z + [abs(t) - c])
         go(1, d[0], 1, [d[0]]); up = [z for z in S.values() if min(z) >= 0]; dn = [z for z in S.values() if sum(x < 0 for x in z) == 1 and all(abs(abs(x) - w) < 1 for x, w in zip(z, d))]
+        if not big and len(up) + len(dn) != 1: up = dn = []
         if len(up) == 1 and A > 0:
             for q, v, o in zip(L, up[0], d):
                 if abs(v - o) >= 1: put(q, 'capex', round(v), 15)
-        elif len(dn) == 1: put(L[next(i for i, x in enumerate(dn[0]) if x < 0)], 'capex', None, 15)
-        elif y >= '2025' and abs(sum(d) - A) > .1 * A: put(L[-1], 'capex', None, 15)   # 앞 해는 다시 적은 숫자일 수 있다
+        elif len(dn) == 1: i = next(i for i, x in enumerate(dn[0]) if x < 0); put(L[i], 'capex', -d[i], 19)   # 원문의 누적이 앞 분기보다 줄었다: 빼면 마이너스. 부호를 원문대로 둔다
+        elif p == '2026N' and off > max(E8, .02 * A) or y >= '2025' and big and off > .1 * A: put(L[-1], 'capex', None, 15)   # 앞 해는 다시 적은 숫자일 수 있다
     for k in ('ar', 'inv', 'ppe'):
         for q, v in (src.get(k) or {}).items():
             x = g(q, k); a = g(q, 'assets')
+            if x is None and q in rows and a and 0 < v <= a:   # 받은 자료에 이 줄이 없다. 여태 쓰던 줄과 크기가 이어질 때만 원문으로 채운다
+                z = [abs(g(y, k)) for y in rows if g(y, k)]; m = st.median(z) if z else v
+                if .4 * m <= v <= 2.5 * m: put(q, k, v, 20)
+                continue
             if x is None or v <= 0 or not a or v > a or .4 * v <= x <= 2.5 * v or abs(x - v) < .01 * a: continue
             z = [abs(g(y, k)) for y in rows if g(y, k)]; m = st.median(z) if z else v; far = lambda y: max(y / m, m / y) if y else 1e9
             if far(v) >= far(abs(x)): continue   # 원문 줄이 이 회사가 여태 쓰던 줄과 다른 것이다

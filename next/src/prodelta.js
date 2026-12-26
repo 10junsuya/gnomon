@@ -1,13 +1,14 @@
 // 개요의 '이번 분기에 달라진 것'과 회사 소개 한 줄. 상황 장부(projb)가 없는 회사도 우리 자료만으로 만든다: 재무, 공시 제목과 금액, 업종 견주기, 계절.
 // 셈으로 나온 사실만 적고 까닭은 적지 않는다. 회사가 적은 까닭은 원문 줄이 있을 때만(지난해 사업보고서) 따로 붙인다. 시험: node tools/test_delta.mjs
-import {drive, season, among, back} from './prodrive.js';
+import {season, among, back} from './prodrive.js';
 import {BIZ} from './prohold.js';
 import {enough} from './projb.js';
 import NIB from './nibelow.js';
 import {agoOf, agoRaw, noAgo, mix, prevOf, reOf, y0} from './prowas.js';
+import {opWhere} from './proopw.js';
 
 export const LQ = '2026Q3';
-const FIN = /은행|증권|보험|금융|투자·신탁/, NM = {rev: '매출', op: '영업이익', ni: '순이익', inv: '재고자산', ar: '매출채권', cash: '현금성자산', liab: '부채', capex: '설비투자(CAPEX)', cfo: '영업현금흐름', sga: '판관비'};
+export const FIN = /은행|증권|보험|금융|투자·신탁/, NM = {rev: '매출', op: '영업이익', ni: '순이익', inv: '재고자산', ar: '매출채권', cash: '현금성자산', liab: '부채', capex: '설비투자(CAPEX)', cfo: '영업현금흐름', sga: '판관비'};
 const bat = s => { const c = s.replace(/\([^)]*\)$|[^가-힣A-Za-z0-9]+$/g, '').trim().at(-1)?.charCodeAt(0); return c >= 0xac00 && c <= 0xd7a3 ? (c - 0xac00) % 28 : /[lmnr136780]$/i.test(s) ? 1 : 0; };
 export const iga = s => s + (bat(s) ? '이' : '가'), eun = s => s + (bat(s) ? '은' : '는'), ro = s => { const b = bat(s); return s + (b && b !== 8 ? '으로' : '로'); };
 export const won = v => { const a = Math.abs(v), n = Math.round(a), j = Math.floor(n / 1e4), r = n % 1e4; return `${v < 0 && a >= .05 ? '−' : ''}${a < 10 ? a.toFixed(1) : j >= 10 ? `${(a / 1e4).toFixed(1)}조` : j ? `${j}조${r ? ` ${r.toLocaleString('ko-KR')}` : ''}` : n.toLocaleString('ko-KR')}${j && (j >= 10 || !r) ? '' : '억'} 원`; };
@@ -53,6 +54,7 @@ export function bigEv(I, {from = '20260701', sales = null} = {}) {
 const cutT = s => (s.length > 40 ? s.slice(0, 38) + '…' : s), am = v => (v < 1 ? `${Math.round(v * 1e4).toLocaleString('ko-KR')}만 원` : won(v));
 export function evSay(o) {
   if (o.fix) return `${md(o.d)}, ${o.d0 ? `${o.d0.slice(0, 4)}년 ${+o.d0.slice(4, 6)}월에 처음 낸` : '앞서 낸'} ${o.src.sub ? (o.src.sub === '자회사' ? '자회사의 ' : `자회사 ${o.src.sub}의 `) : ''}‘${cutT(o.t)}’의 금액이 ${am(o.a)}에서 ${ro(am(o.b))} 바뀌었어요. 새 ${o.ty === 'con' ? '계약' : '일'}이 아니라 고친 공시예요.`;
+  if (o.src?.old && !o.src.u) { const p = (o.src.raw || []).find(x => x[0] === '기간')?.[1], y = String(o.src.old).length === 8 ? `${String(o.src.old).slice(0, 4)}년 ${+String(o.src.old).slice(4, 6)}월에 처음` : '앞서'; return `${md(o.d)}, ${y} 낸 ${o.sub ? (o.sub === '자회사' ? '자회사의 ' : `자회사 ${o.sub}의 `) : ''}‘${cutT(o.t).replace(/\.$/, '')}’ 공시를 고쳐 냈어요. 새 일이 아니에요.${o.a ? ` 금액은 ${am(o.a)}이에요.` : ''}${p && o.ty === 'reorg' ? ` 관리 기간은 ${p}이에요.` : ''}`; }
   const w = WORD[o.ty], t = cutT(o.t).replace(/\.$/, ''), nm = o.src.u || !o.a || w.split(', ').some(x => o.t.replace(/\s/g, '').includes(x.replace(/\s/g, ''))) ? t : `${w} ‘${t}’`; const who = o.sub ? (o.sub === '자회사' ? '자회사의 ' : `자회사 ${o.sub}의 `) : ''; return `${md(o.d)}, ${who}${nm}${o.a ? `, ${am(o.a)}` : ''}${o.pct && o.of ? ` (${o.of}의 ${o.pct}%)` : ''}.${o.all > 1 ? ` 7월 뒤 ${who ? '자회사 ' : ''}${w} 공시가 모두 ${o.all}건이에요.` : ''}`;
 }
 
@@ -66,22 +68,15 @@ export function indRev(P, t) {
 /* 두 값의 말. 앞 숫자가 아주 작으면 %를 쓰지 않는다 */
 const move = (k, a, b, when = '1년 전') => { const n = NM[k], up = a > b; if (b > 0 && a > 0) { const g = (a / b - 1) * 100; return Math.abs(g) < .5 ? `${eun(n)} ${won(a)}으로 ${when}과 거의 같아요.` : `${iga(n)} ${when} ${won(b)}에서 ${won(a)}으로 ${b < 5 || g > 900 ? '' : `${pc(g)} `}${up ? '늘었어요' : '줄었어요'}.`; } if (k === 'cfo') return `${iga(n)} ${when} ${won(b)}에서 ${won(a)}으로 바뀌었어요.`; if (b <= 0 && a > 0) return `${iga(n)} ${when} ${won(b)}에서 ${won(a)}으로 흑자가 됐어요.`; if (b > 0) return `${iga(n)} ${when} ${won(b)}에서 ${won(a)}으로 적자가 됐어요.`; const L = n.replace('이익', '손실'); return Math.abs(a - b) < Math.max(.5, Math.abs(b) * .005) ? `${iga(L)} ${won(-a)}으로 ${when}과 거의 같아요.` : `${iga(L)} ${when} ${won(-b)}에서 ${won(-a)}으로 ${a < b ? '커졌어요' : '줄었어요'}.`; };
 export {move as moveSay};
-/* 적자가 낀 때: 이익률로 나누면 '매출이 준 몫이 +'처럼 거꾸로 읽힌다. 매출과 비용이 얼마씩 늘고 줄었는지 금액으로만 말한다 */
-function costs(r, y, T) {
-  const ok = (...a) => a.every(v => v != null && isFinite(v)); if (Math.abs(T) < 1 || !ok(r.rev, y.rev)) return ''; const L = [['매출', r.rev - y.rev]], c = ok(r.cogs, y.cogs) ? r.cogs - y.cogs : null, g = ok(r.sga, y.sga) ? r.sga - y.sga : null;
-  if (c != null && g != null) { const o = L[0][1] - c - g - T; L.push(['매출원가', c], ['판관비', g]); if (Math.abs(o) >= Math.max(1, Math.abs(T) * .1)) L.push(['그 밖의 영업비용', o]); } else L.push(['영업비용', L[0][1] - T]);
-  const Z = L.filter(x => Math.abs(x[1]) >= Math.max(.5, Math.abs(T) * .05)), w = d => Z.filter(x => x[1] * d > 0).map(x => `${iga(x[0])} ${won(Math.abs(x[1]))}`).join(', '), u = w(1), n = w(-1); return u && n ? ` ${u} 늘었고, ${n} 줄었어요.` : u || n ? ` ${u || n} ${u ? '늘었어요' : '줄었어요'}.` : '';
-}
-
 /* 모두 모으기. D 분기 표(ProCo table), X evx 줄, o 소개 재료. → [{h, a: [{id, s, big, dim, k: 재무 칸, no: 공시 번호, drv, it}]}] */
-export function delta({P, t, D, X, one}) {
+export function delta({P, t, D, X, one, W}) {
   const r = D?.[LQ], out = []; if (!r) return out; const y = agoOf(D, LQ), put = (h, a) => a.length && out.push({h, a}), ok = (...a) => a.every(v => v != null && isFinite(v)), fin = FIN.test(P.co[t][2]), bs = D[y0(LQ)] || {};
   const A = [], main = ['rev', 'op', 'ni'].filter(k => ok(r[k])), lone = main.filter(k => !ok(y?.[k]));
   for (const k of main) {
     if (!ok(y?.[k])) continue; const a = r[k], b = y[k]; let s = move(k, a, b);
-    if (k === 'op' && ok(r.rev, y.rev) && r.rev > 0 && y.rev > 0) { const g = drive('op', r, y).find(x => x.h === '매출과 이익률로 나누면'); if (g) { const z = g.r.filter(x => Math.abs(x[1]) >= Math.max(.5, Math.abs(g.T) * .1)).sort((p, q) => Math.sign(g.T) * (q[1] - p[1])), f = z.filter(x => x[1] * g.T > 0), rv = z.filter(x => x[1] * g.T < 0), W = x => { const d = x[0] === '매출 규모' ? `매출이 ${r.rev > y.rev ? '는' : '준'} 몫` : x[0] === '원가율' ? `원가율이 ${x[1] < 0 ? '오른' : '내린'} 몫` : x[0] === '판관비율' ? `판관비율이 ${x[1] < 0 ? '오른' : '내린'} 몫` : '그 밖의 비용 몫'; return `${d}이 ${sg(x[1])}`; }; if (f.length && Math.abs(g.T) >= 1) s += ` ${g.T > 0 ? '늘린' : '줄인'} 쪽은 ${f.slice(0, 2).map(W).join(', ')}이에요.${rv.length ? ` 거꾸로 ${W(rv.at(-1))}이에요.` : ''}`.replace(/원이에요/g, '원이에요'); } else s += costs(r, y, a - b); }
+const ow = k === 'op' && !fin ? opWhere(r, y, W) : [];
     if (k === 'ni' && ok(r.op, y.op)) { const d = a - b, o = r.op - y.op, e = d - o; if (Math.abs(e) >= Math.max(1, Math.abs(d) * .5) && Math.abs(e) >= Math.abs(o)) s += ` 영업이익보다 영업 밖 손익과 세금이 더 크게 움직였어요(${sg(e)}).`; }
-    A.push({id: k, k, s, big: 1});
+    A.push({id: k, k, s, big: 1}, ...ow);
     /* 영업이익과 순이익 사이의 줄 (tools/proni.py). 1년 전 숫자가 화면과 같을 때만, 순이익 변화가 설명될 때까지 */
     const N = k === 'ni' && NIB[t], near = (u, v) => ok(u, v) && Math.abs(u - v) <= Math.max(1, Math.abs(v) * .005);
     if (N && near(N.p[1], b) && near(N.p[0], y.op)) enough(N.b.map(([n, p, q]) => ({n, p, q, d: p - q})).filter(x => Math.abs(x.d) >= Math.max(1, Math.abs(a - b) * .05)).sort((p, q) => Math.abs(q.d) - Math.abs(p.d)), a - b, ok(r.op) ? r.op - y.op : 0).forEach((x, i) => { const minus = /비용|손실|원가/.test(x.n) && !/이익|수익|손익/.test(x.n), m = minus ? -1 : 1; A.push({id: `ni${i}`, k: 'ni', s: `${eun(x.n)} ${won(m * x.q)}에서 ${ro(won(m * x.p))} 바뀌어 순이익을 ${won(Math.abs(x.d))} ${x.d > 0 ? '늘렸어요' : '줄였어요'}.`}); });
@@ -89,7 +84,7 @@ export function delta({P, t, D, X, one}) {
   if (lone.length) A.push({id: 'lone', dim: 1, s: reOf(P, t)?.b?.['2026'] || P.was?.[t] ? `회사가 지난해 숫자를 다시 적어 ${lone.map(k => NM[k]).join(', ')}은 1년 전과 견주지 않았어요.` : `1년 전 같은 분기의 ${lone.map(k => NM[k]).join(', ')} 숫자가 없어 견주지 못했어요.`});
   put('실적', A);
   /* 그 밖에 크게 움직인 것: 1년 전과의 차이가 큰 순서로 셋. 석 달 매출의 5%(없으면 자산의 1%)도 안 되면 적지 않는다 */
-  const floor = Math.max(1, r.rev > 0 ? r.rev * .05 : (r.assets || 0) * .01), L = (fin ? ['cash', 'liab', 'cfo'] : ['inv', 'ar', 'cash', 'liab', 'capex', 'cfo', 'sga']).filter(k => ok(r[k]) && ok((['inv', 'ar', 'cash', 'liab', 'capex', 'cfo'].includes(k) ? bs : y || {})[k])).map(k => { const b = (k === 'sga' ? y : bs)[k]; return {k, a: r[k], b, d: r[k] - b}; }).filter(x => Math.abs(x.d) >= floor && !(x.b === 0 || x.a === 0 && x.b < 1)).sort((p, q) => Math.abs(q.d) - Math.abs(p.d)).slice(0, 3);
+  const floor = Math.max(1, r.rev > 0 ? r.rev * .05 : (r.assets || 0) * .01), L = (fin ? ['cash', 'liab', 'cfo'] : ['inv', 'ar', 'cash', 'liab', 'capex', 'cfo', 'sga']).filter(k => ok(r[k]) && ok((['inv', 'ar', 'cash', 'liab', 'capex', 'cfo'].includes(k) ? bs : y || {})[k])).map(k => { const b = (k === 'sga' ? y : bs)[k]; return {k, a: r[k], b, d: r[k] - b}; }).filter(x => Math.abs(x.d) >= floor && !(x.b === 0 || x.a === 0 && x.b < 1 || x.k === 'capex' && (x.a < 0 || x.b < 0))).sort((p, q) => Math.abs(q.d) - Math.abs(p.d)).slice(0, 3);
   put('그 밖에 크게 움직인 것', L.map(x => { let s = move(x.k, x.a, x.b, ['inv', 'ar', 'cash', 'liab'].includes(x.k) ? '1년 전' : '1년 전'); if (x.k === 'inv' && r.rev > 0 && y?.rev > 0) { const g = (x.a / x.b - 1) * 100, v = (r.rev / y.rev - 1) * 100; if (g > 5 && g > v + 10) s += ` 매출${v >= 0 ? `이 ${pc(v)} 늘어난 것보다 빨라요` : `은 ${pc(v)} 줄었어요`}.`; } if (x.k === 'ar' && r.rev > 0 && y?.rev > 0) { const g = (x.a / x.b - 1) * 100, v = (r.rev / y.rev - 1) * 100; if (g > 5 && g > v + 10) s += ` 매출${v >= 0 ? `이 ${pc(v)} 늘어난 것보다 빨라요` : `은 ${pc(v)} 줄었어요`}.`; } return {id: x.k, k: x.k, s}; }));
   /* 계절과 업종 */
   const B = [], S = reOf(P, t)?.b && Object.values(reOf(P, t).b).some(b => b.includes('rev')) ? null : season(D, LQ, 'rev'), p = prevOf(P, t, D, LQ, back(LQ, 1));

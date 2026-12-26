@@ -7,8 +7,8 @@ def raw(f):
     b = open(f, 'rb').read(); return zlib.decompressobj(31).decompress(b).decode('utf8', 'ignore').split('\n') if b[:2] == b'\x1f\x8b' else []
 def num(z):
     z = z.replace(',', '').strip(); n = z[:1] in '(-△'; z = z.strip('()-△ '); return (-1 if n else 1) * float(z) if re.fullmatch(r'\d+(\.\d+)?', z) else None
-BS = {'ar': ('유동매출채권', '매출채권', '매출채권및기타채권', '매출채권및기타유동채권'), 'inv': ('재고자산', '유동재고자산'), 'ppe': ('유형자산',)}; CX = ('유형자산의취득', '유형자산취득')
-name = lambda x: re.sub(r'\(주[^)]*\)|\s|^[ⅠⅡⅢⅣⅤⅥIVX\d]+\.', '', x)
+BS = {'ar': ('유동매출채권', '매출채권', '매출채권및기타채권', '매출채권및기타유동채권'), 'inv': ('재고자산', '유동재고자산'), 'ppe': ('유형자산',)}; CX = ('유형자산의취득', '유형자산취득', '투자활동으로분류된유형자산의취득', '유형자산의증가', '유형자산증가')
+name = lambda x: re.sub(r'\(주[^)]*\)|\s|^[ⅠⅡⅢⅣⅤⅥIVX\d]+\.|^\(\d+\)', '', x)
 if __name__ == '__main__':
     out = {}
     for f in sorted(os.listdir(D)):

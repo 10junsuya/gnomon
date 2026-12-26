@@ -1,6 +1,7 @@
 // 대본의 문장이 "그 줄이 그 말을 하나" 시험. 나온 글만 보고 문장마다 재무 자료, 공시, 분기보고서에서 읽은 줄로 다시 맞춘다. 모르는 꼴의 문장, 잘린 이름, 같은 이름 두 번, 130% 넘는 가동률, 견준 기준이 없는 가격은 틀림으로 친다.
 // node tools/test_say.mjs 묶은파일 [회사코드 ...]
 const file = process.argv[2], only = process.argv.slice(3); process.argv = [process.argv[0], process.argv[1], file, '000000']; const {ctxOf, L, P, ld} = await import('./test_ir.mjs');
+import {crossed} from './dirck.mjs'; const SEEN = {n: 0};
 const all = only.length ? only : Object.keys(P.co).filter(c => P.co[c][7]), num = s => +s.replace(/,/g, '');
 const M = '((?:약 [\\d,]+조(?: [\\d,]+(?:천)?억)?|[\\d,]+조(?: [\\d,]+억)?|[\\d,]+억(?: [\\d,]+(?:천)?만)?|[\\d,]+(?:천)?만|0)) 원', PC = '([\\d,.]+)%';
 /* '약 1조 2,300억' 은 10조 원 밑이면 100억, 그 위면 1천억 원 단위로 끊은 값 */
@@ -21,6 +22,8 @@ function said(x, s, id) {
 /* 회사의 지금 상황: 공시와 보고서로 만든 처지 자료(prostate.json)의 문장과 글자가 같아야 한다 */
 const saidState = (t, s) => L.ask.statesOf(t).some(x => L.ask.spoken(x).includes(s));
 const R = [
+  [/^사업끼리 주고받은 매출이 들어 있어, 모두 더하면 회사 매출보다 큽니다\.$/, x => { const S = x.A.e.filter(e => e[0] === 'seg_rev' && e[2] > 0 && e[3] > 0), T = x.per === '3분기' ? x.q.rev : x.q.rev + x.D['2026Q2'].rev + x.D['2026Q1'].rev; return S.reduce((s, e) => s + e[2], 0) > T * 1.02; }],
+  [`^(판매비와 관리비|영업비용) 가운데서는 (.+?)[이가] ${M}에서 ${M}(?:으로|로) (늘었습니다|줄었습니다)\\.$`, (x, l, n, a, b, w) => { const z = globalThis.ASKFIT?.co?.[x.t]?.i, y = z && [0, z[0], z[1], z[2]], es = [...x.A.e.filter(e => e[0] === 'sga').map(e => [0, e[1], e[2], e[3]]), ...(y ? [y] : [])]; return es.some(e => e[1] === n && e[2] >= 0 && e[3] >= 0 && is(a, e[3]) && is(b, e[2]) && dir(w, e[2] - e[3])); }],
   [/^숫자보다 먼저 회사의 지금 상황을 말씀드리겠습니다\.$/, x => L.ask.statesOf(x.t).length > 0],
   [/실적 발표를 시작하겠습니다\.$|^오늘 말씀드리는|^앞으로에 대한|^이상으로|^이제 질문을|^먼저 매출입니다|^다음은 (이익|현금)입니다|^안녕하십니까/, () => true],
   [`^(?:\\d분기|이번 석 달) 매출은 ${M}, (영업|순)(이익|손실)은 ${M}입니다\\.$`, (x, a, k, w, b) => is(a, x.q.rev) && is(b, x.q[F[k]]) && neg(w) === x.q[F[k]] < 0],
@@ -40,7 +43,6 @@ const R = [
   [`^1년 전에는 ${M} (영업|순)이익이었는데, 이번에는 (영업|순)손실 ${M}을 냈습니다\\.$`, (x, a, k, k2, b) => k === k2 && is(a, x.y[F[k]]) && is(b, x.q[F[k]]) && x.y[F[k]] >= 0 && x.q[F[k]] < 0],
   [`^(영업이익률은 .+)\\.$`, (x, t) => margin(x, t)],
   [`^(이익률이 (?:높아진|낮아진)|손실이 (?:줄어든|늘어난)|[흑적]자로 돌아선) 데는 매출에서 (원가|판매비와 관리비)가 차지하는 몫이 ([\\d.]+)%포인트 (커진|작아진) 영향이 가장 큽니다\\.$`, (x, h, k, a, w) => { if (Math.abs(rest(x.q) - rest(x.y)) > .0065) return false; const c = sh(x.q, 'cogs') - sh(x.y, 'cogs'), s = sh(x.q, 'sga') - sh(x.y, 'sga'), d = k === '원가' ? c : s, dm = x.q.opm - x.y.opm, up = /높아진|줄어든|흑자/.test(h); return pc(a, d) && dir(w, d) && Math.abs(d) >= Math.max(Math.abs(c), Math.abs(s)) - 1e-9 && d * dm < 0 && (/이익률/.test(h) ? x.q.op > 0 && x.y.op > 0 && up === dm > 0 : up === x.q.op > x.y.op && (/손실/.test(h) ? x.q.op < 0 && x.y.op < 0 : (x.q.op < 0) !== (x.y.op < 0))); }],
-  [`^판매비와 관리비 가운데서는 (.+?)[이가] ${M}에서 ${M}(?:으로|로) (늘었습니다|줄었습니다)\\.$`, (x, n, a, b, w) => x.A.e.some(e => e[0] === 'sga' && e[1] === n && is(a, e[3]) && is(b, e[2]) && dir(w, e[2] - e[3])) && dir(w, x.q.sga - x.y.sga)],
   [`^영업(이익|손실)과 차이가 나는 것은 (.+?)(에서)? ${M}이 (빠진|더해진) 영향이 가장 큽니다\\.$`, (x, w, n, e, a, z) => { const b = B(x, n); return neg(w) === x.q.op < 0 && (z === '더해진') === x.q.ni > x.q.op && (b && is(a, b[1]) && (z === '더해진') === b[1] > 0 || W(x, n, 'cur', a)); }],
   [`^영업이익과 방향이 다른 것은 (.+?)[이가] 1년 전보다 이익을 ${M} 더 (줄인|늘린) 영향이 가장 큽니다\\.$`, (x, n, a, z) => { const b = B(x, n); return (x.q.op - x.y.op) * (x.q.ni - x.y.ni) < 0 && (z === '늘린') === x.q.ni > x.y.ni && (b && is(a, b[1] - b[2]) || W(x, n, 'd', a)); }],
   [`^여기에는 (.+) (이익|손실) ${M}이 들어 있습니다\\.$`, (x, n, w, a) => (x.Y?.b || []).some(b => b.per === '3' && is(a, b.v) && (b.d < 0) === neg(w))],
@@ -71,8 +73,9 @@ for (const t of all) {
   const x = ctxOf(t); x.A = ld('ask', 'PROASK', t) || {e: [], r: []}; const J = ld('jb', 'PROJB', t); x.J = J; const Y0 = ld('whyai', 'WHYAI9', t); x.Y = Y0?.q === '2026Q3' ? Y0 : null; x.d0 = x.D['2026Q2'] || {}; const S = L.script({P, t, D: x.D, f: x.f || {}, LQ: '2026Q3', J: L.jbOf(t, '2026Q3')}); if (!S.length) continue; k++;
   for (const z of S) {
     const txt = z.s.join(' '); if (/…|평균 판매가격|쓸 계획|undefined|NaN|null|%p|  |○/.test(txt)) bad.push([t, z.h, '읽을 수 없는 글자: ' + txt.slice(0, 160)]);
+    for (const w of crossed(txt, SEEN)) bad.push([t, z.h, '앞뒤 값과 방향이 다름: ' + w]);
     if (z.blank && !/(을|를) 적어 주세요\. .+(요|다)\. 보기: “.*○.*\.”$/.test(z.blank)) bad.push([t, z.h, '빈칸 말: ' + z.blank]); if (z.blank && /\d/.test(z.blank.replace('1년 전', ''))) bad.push([t, z.h, '보기에 숫자: ' + z.blank]);
     for (const s of z.s.flatMap(v => (said(x, v, z.id) ? [v] : v.split(/(?<=다\.) /)))) { n++; const h = R.find(([r]) => r.test(s)); if (z.id === 'state' && saidState(t, s)) continue; if (!h ? !said(x, s, z.id) : !h[1](x, ...h[0].exec(s).slice(1)) && !said(x, s, z.id)) bad.push([t, z.h, (h ? '' : '모르는 꼴: ') + s]); }
   }
 }
-console.log(`대본 ${k}곳, 맞춰 본 문장 ${n}개, 틀림 ${bad.length}`); bad.slice(0, 40).forEach(b => console.log('  틀림', b.join(' | '))); process.exitCode = bad.length ? 1 : 0;
+console.log(`대본 ${k}곳, 맞춰 본 문장 ${n}개, 앞뒤 값으로 방향을 다시 본 것 ${SEEN.n}개, 틀림 ${bad.length}`); bad.slice(0, 40).forEach(b => console.log('  틀림', b.join(' | '))); process.exitCode = bad.length ? 1 : 0;
