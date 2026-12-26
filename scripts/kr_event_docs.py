@@ -29,10 +29,13 @@ def main():
     here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data"); deep = set(open(os.path.join(here, "kr_event_doc_codes.txt")).read().split())
     codes = sorted(deep | set(open(os.path.join(here, "kr_event_wide_codes.txt")).read().split()))
     old = {c: (json.load(gzip.open(p)) if os.path.exists(p := os.path.join(OUT, c + ".json.gz")) else {}) for c in codes}
+    first = {}   # 먼저 받을 접수번호(위에서부터). 갈래에 없는 공시도 여기 있으면 받아요
+    if os.path.exists(q := os.path.join(here, "kr_event_first.txt")):
+        first = {x: i for i, x in enumerate(open(q).read().split())}
     todo = []
     for f in glob.glob(os.path.join(LIST, "list", "[BI]-*.json.gz")):
-        todo += [(r[0], r[1], r[2], r[3]) for r in json.load(gzip.open(f)) if r[0] in old and r[2] not in old[r[0]] and (wanted(r[3]) if r[0] in deep else WIDE.search(t := re.sub(r"\s", "", r[3])) or r[1] >= "2025" and MORE.search(t) and not SKIP.search(t))]
-    todo = sorted(todo, key=lambda r: (bool(WIDE.search(re.sub(r"\s", "", r[3]))) or r[0] in deep, r[1]), reverse=True); print("남은 공시", len(todo), "이번에", min(MAX, len(todo)), flush=True); todo = todo[:MAX]
+        todo += [(r[0], r[1], r[2], r[3]) for r in json.load(gzip.open(f)) if r[0] in old and r[2] not in old[r[0]] and (r[2] in first or wanted(r[3]) if r[0] in deep else WIDE.search(t := re.sub(r"\s", "", r[3])) or r[1] >= "2025" and MORE.search(t) and not SKIP.search(t))]
+    todo = sorted(todo, key=lambda r: (-first.get(r[2], 1 << 30), bool(WIDE.search(re.sub(r"\s", "", r[3]))) or r[0] in deep, r[1]), reverse=True); print("남은 공시", len(todo), "이번에", min(MAX, len(todo)), flush=True); todo = todo[:MAX]
     n = {}; full = []
 
     def one(r):
