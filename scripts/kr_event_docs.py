@@ -34,7 +34,7 @@ def main():
         first = {x: i for i, x in enumerate(open(q).read().split())}
     todo = []
     for f in glob.glob(os.path.join(LIST, "list", "[BI]-*.json.gz")):
-        todo += [(r[0], r[1], r[2], r[3]) for r in json.load(gzip.open(f)) if r[0] in old and r[2] not in old[r[0]] and (r[2] in first or wanted(r[3]) if r[0] in deep else WIDE.search(t := re.sub(r"\s", "", r[3])) or r[1] >= "2025" and MORE.search(t) and not SKIP.search(t))]
+        todo += [(r[0], r[1], r[2], r[3]) for r in json.load(gzip.open(f)) if r[0] in old and r[2] not in old[r[0]] and (r[2] in first or (wanted(r[3]) if r[0] in deep else WIDE.search(t := re.sub(r"\s", "", r[3])) or r[1] >= "2025" and MORE.search(t) and not SKIP.search(t)))]
     todo = sorted(todo, key=lambda r: (-first.get(r[2], 1 << 30), bool(WIDE.search(re.sub(r"\s", "", r[3]))) or r[0] in deep, r[1]), reverse=True); print("남은 공시", len(todo), "이번에", min(MAX, len(todo)), flush=True); todo = todo[:MAX]
     n = {}; full = []
 
