@@ -236,7 +236,7 @@ def from_doc(ty, title, x):
         money(['차입금액(원)', '단기차입금증가금액(원)', '차입금액'], (['자기자본(원)'], ['자기자본대비(%)']), '자기자본'); d['t'] = '단기차입금 증가'; put('차입 목적', F.any('차입목적')); put('차입 형태', F.any('차입형태')); key = d['amt']
     elif ty == 'law':
         nm = next((c for L, r in F.r if '사건의명칭' in L[0] for c in r[1:] if lab(c) != '사건의명칭'), ''); money(['청구금액(원)', '판결결정금액(원)', '부과금액(원)', '청구금액'], (['자기자본(원)'], ['자기자본대비(%)']), '자기자본')
-        d.update(t=('벌금·과징금' if '벌금' in s else '판결' if '판결' in s else '소송 제기') + (', ' + tidy(nm, 50) if nm else ''), who=corp(F.any('원고(신청인)', '원고', '부과기관', '처벌부과기관'))); put('판결 내용', F.any('판결결정내용'), 160); put('청구 내용', F.any('청구내용'), 160); put('관할 법원', F.any('관할법원')); put('확인한 날', F.any('확인일자')); key = nm or d['amt']
+        d.update(t=('벌금·과징금' if '벌금' in s else '판결' if '판결' in s else '소송 제기') + (' (경영권 분쟁)' if '경영권분쟁' in s else '') + (', ' + tidy(nm, 50) if nm else ''), who=corp(F.any('원고(신청인)', '원고', '부과기관', '처벌부과기관'))); put('판결 내용', F.any('판결결정내용'), 160); put('청구 내용', F.any('청구내용'), 160); put('관할 법원', F.any('관할법원')); put('확인한 날', F.any('확인일자')); key = nm or d['amt']
     elif ty == 'stop' and '중대재해' in s: d.update(t='중대재해 발생'); put('무슨 일', F.any('재해발생내용', '중대재해개요', '재해내용', '발생재해내용', ('중대재해내용', '발생재해내용')), 140); put('다치거나 숨진 사람', ', '.join(f'{b} {v}명' for a, b in (('사망자수', '사망'), ('부상자수', '부상')) for v in [F.any(a, ('중대재해내용', a))] if num(v))); put('일어난 곳', F.any('발생장소', ('중대재해내용', '발생장소'))); put('일어난 날', F.any('재해발생일자', '중대재해발생일자', '발생일자')); key = raw
     elif ty == 'stop':
         money(['생산중단분야의매출액(원)', '영업정지금액(원)', '영업정지분야의매출액(원)', '거래중단금액(원)', '거래중단금액', '해당거래처에대한매출액(원)'], (['최근매출액(원)', '최근매출총액(원)', '최근매출총액'], ['매출액대비(%)', '매출액대비']), '최근 매출')
@@ -290,7 +290,7 @@ def from_det(api, x):
     elif api in ('tgastInhDecsn', 'tgastTrfDecsn'):
         i = 'Inh' in api; a = 'inhdtl_' if i else 'trfdtl_'; am, b, q = n(a + ('inhprc' if i else 'trfprc')), n(a + 'tast'), n(a + 'tast_vs'); ok = check(am, b, q)
         d.update(amt=am, t=f"{tidy(g('ast_sen'), 30)} {'취득' if i else '처분'}", who=corp(g('dlptn_cmpnm')), end=day(g('inh_prd_inh_std') or g('trf_prd_trf_std')), **({'pct': q, 'of': '자산'} if q and ok is not False else {})); put('무엇을', g('ast_nm')); put('목적', g('inh_pp') or g('trf_pp'), 120); put('거래 상대와의 관계', g('dlptn_rl_cmpn')); key = am
-    elif api in ('bsnInhDecsn', 'bsnTrfDecsn'): i = 'Inh' in api; d.update(amt=n('inh_prc', 'trf_prc'), t=f"{tidy(g('inh_bsn') or g('trf_bsn'), 50)} {'양수' if i else '양도'}", who=corp(g('dlptn_cmpnm')), end=day(g('inh_prd_inh_std') or g('trf_prd_trf_std')), pct=n('sl_rt'), of='매출'); put('목적', g('inh_pp') or g('trf_pp'), 120); key = d['amt']
+    elif api in ('bsnInhDecsn', 'bsnTrfDecsn'): i = 'Inh' in api; d.update(amt=n('inh_prc', 'trf_prc'), t=(lambda n, w: n if n.endswith(w) else f'{n} {w}')(tidy(g('inh_bsn') or g('trf_bsn'), 50), '양수' if i else '양도'), who=corp(g('dlptn_cmpnm')), end=day(g('inh_prd_inh_std') or g('trf_prd_trf_std')), pct=n('sl_rt'), of='매출'); put('목적', g('inh_pp') or g('trf_pp'), 120); key = d['amt']
     elif api == 'cmpMgDecsn': d.update(t='합병, ' + corp(g('mgptncmp_cmpnm'), 40), who=corp(g('mgptncmp_cmpnm')), end=day(g('mgsc_mgdt'))); put('방식', g('mg_mth'), 120); put('합병 비율', g('mg_rt'), 100); put('목적', g('mg_pp'), 120); put('상대와의 관계', g('mgptncmp_rl_cmpn')); put('상대 회사 매출', won(n('rbsnfdtl_sl'))); put('합병 기일', dot('mgsc_mgdt')); key = g('mgptncmp_cmpnm') and g('mg_mth')
     elif api == 'cmpDvDecsn': d.update(t='회사 분할, ' + corp(g('dvfcmp_cmpnm'), 40), end=day(g('dvdt'))); put('새 회사가 할 일', g('dvfcmp_mbsn')); put('나뉘는 부문 매출', won(n('dvfcmp_nbsn_rsl'))); put('분할 비율', g('dv_rt'), 100); put('새 회사 재상장', g('dvfcmp_rlst_atn')); put('분할 기일', dot('dvdt')); key = g('dvfcmp_cmpnm')
     elif api == 'cmpDvmgDecsn': d.update(t='분할합병, ' + corp(g('mgptncmp_cmpnm'), 40), who=corp(g('mgptncmp_cmpnm')), end=day(g('dvmgsc_dvmgdt'))); put('비율', g('dvmg_rt'), 100); key = g('mgptncmp_cmpnm')
@@ -396,7 +396,8 @@ def company(L, doc, det, per=None):
             if not r and no in det: r = from_det(*det[no])
         except (IndexError, KeyError, TypeError, ValueError): st['깨진 자료'] += 1; r = None
         rs, _, why, first = split(x) if len(x) > 100 else ([], [], '', [])
-        i = dict(d=d, no=no, ty=ty, **(r or {'u': 1})); i['t'] = i.get('t') or plain(title); i['b'] = re.sub(r'\(.*', '', base(title)); fx = isfix(title); i['off'] = bool(re.search('철회|취소', sq(title)) or (fx and (re.search('철회|취소|해제(합의|$)|무산', sq(why)) or any(re.search('(취소|철회)$', q[2]) for q in fixes(rs)))))
+        i = dict(d=d, no=no, ty=ty, **(r or {'u': 1})); i['t'] = i.get('t') or plain(title); i['b'] = re.sub(r'\(.*', '', base(title)); fx = isfix(title); i['off'] = bool(re.search('철회|결정취소', sq(title))   # '주주총회 결의 취소의 소' 같은 소송 이름은 거둬들인 공시가 아니다
+                         or (fx and (re.search('철회|취소|해제(합의|$)|무산', sq(why)) or any(re.search('(취소|철회)$', q[2]) for q in fixes(rs)))))
         if issub(title): i.setdefault('sub', '자회사')
         if fx:
             first = [z for z in first if z < d or z == d]; bd = i.get('bd'); same = [j for j in out if j['ty'] == ty and j['b'] == i['b'] and bool(j.get('sub')) == bool(i.get('sub'))]

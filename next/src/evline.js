@@ -1,6 +1,6 @@
 // 공시 한 건이 무슨 일인지 한 줄. 원문에서 읽은 칸(tools/proevx.py)만 쓰고, 못 읽은 칸은 말하지 않는다. 시험: node tools/test_evline.mjs
 const bat = s => { const c = String(s).replace(/\([^)]*\)$|[^가-힣A-Za-z0-9]+$/g, '').trim().at(-1)?.charCodeAt(0); return c >= 0xac00 && c <= 0xd7a3 ? (c - 0xac00) % 28 : /[lmnr136780]$/i.test(s) ? 1 : 0; };
-const iga = s => s + (bat(s) ? '이' : '가'), eul = s => s + (bat(s) ? '을' : '를'), wa = s => s + (bat(s) ? '과' : '와');
+const iga = s => s + (bat(s) ? '이' : '가'), ro = s => s + ((n => n && n !== 8)(bat(s)) && !/%$/.test(s) ? '으로' : '로'), eul = s => s + (bat(s) ? '을' : '를'), wa = s => s + (bat(s) ? '과' : '와');
 export const money = v => { const e = Math.round(v / 1e8), j = Math.floor(e / 1e4), r = e % 1e4; return v < 1e6 ? `${Math.round(v).toLocaleString('ko-KR')}원` : v < 1e8 ? `${Math.round(v / 1e4).toLocaleString('ko-KR')}만 원` : `${j ? `${j.toLocaleString('ko-KR')}조` : ''}${j && r ? ' ' : ''}${r || !j ? `${r.toLocaleString('ko-KR')}억` : ''} 원`; };
 const ym = d => `${d.slice(0, 4)}년 ${+d.slice(4, 6)}월`, day = d => `${ym(d)} ${+d.slice(6)}일`, KIN = /^(?:해외 ?)?(?:종속회사|종속기업|자회사|계열회사|계열사|손자회사)$/;
 /* 원문의 긴 글을 뜻이 끊기지 않게 줄인다 */
@@ -9,37 +9,37 @@ const join = a => a.filter(Boolean).join(', ');
 const PER = i => (i.pct && i.of ? `${i.of}의 ${i.pct.toLocaleString('ko-KR')}%` : '');
 
 export function evLine(i) {
-  if (!i) return ''; const r = k => (i.raw || []).find(x => x[0] === k)?.[1] || '', any = (...k) => k.map(r).find(Boolean) || '', why = (i.fix || []).map(f => f[3]).filter(Boolean).at(-1), A = i.amt > 0 ? money(i.amt) : i.won ? `${i.won} 원` : '', P = PER(i), kin = KIN.test(r('회사와의 관계')) ? `${r('회사와의 관계').replace(/^해외 ?/, '')} ` : '', W = i.who ? kin + i.who : '', by = i.sub ? `${i.sub === '자회사' ? '자회사' : `자회사 ${i.sub}`}의 일. ` : '', goal = k => (k ? `. ${cut(k)}` : '');
-  const say = s => (s ? (by + s).replace(/\.\s*$/, '').replace(/\s{2,}/g, ' ') : '');
+  if (!i) return ''; const r = k => (i.raw || []).find(x => x[0] === k)?.[1] || '', any = (...k) => k.map(r).find(Boolean) || '', why = (i.fix || []).map(f => f[3]).filter(Boolean).at(-1), A = i.amt > 0 ? money(i.amt) : i.won ? `${i.won} 원` : '', P = PER(i), kin = KIN.test(r('회사와의 관계')) ? `${r('회사와의 관계').replace(/^해외 ?/, '')} ` : '', W = i.who ? (['ma', 'sell', 'inv'].includes(i.ty) ? '' : kin) + i.who : '', by = i.sub ? `${i.sub === '자회사' ? '자회사' : `자회사 ${i.sub}`}의 일. ` : '', goal = k => (k ? `. ${cut(k)}` : '');
+  const say = s => (s ? (by + s).replace(/\.\. /g, '. ').replace(/\.\s*$/, '').replace(/\s{2,}/g, ' ') : '');
   if (i.u) return why ? `고친 까닭: ${cut(why)}` : '';
   if (r('내용') && r('정한 날') && !['etc', 'plan'].includes(i.ty)) return say(cut(r('내용'), 110));   // 철회 알림처럼 글로만 적은 것
   switch (i.ty) {
     case 'guar': if (/^채무보증/.test(i.t)) return say(join([A ? `${W ? `${W}의` : '남의'} 빚 ${eul(A)} 대신 갚겠다고 약속` : W ? `${W}의 빚을 대신 갚겠다고 약속` : '', P, i.end && `${ym(i.end)}까지`]));
-      if (/^담보/.test(i.t)) return say(join([`${W ? `${W}의` : '남의'} 빚에 ${A ? `${A}어치 ` : ''}담보를 대 줌`, P, i.end && `${ym(i.end)}까지`]));
-      if (/^금전/.test(i.t)) return say(join([A && `${W ? `${W}에 ` : ''}${eul(A)} 빌려줌`, P, i.end && `${ym(i.end)}까지`]) + goal(r('대여 목적')));
-      return say(join([A && `${W ? `${W}의 ` : ''}빚 ${eul(A)} 떠안음`, P]));
+      if (/^담보/.test(i.t)) return say(join([`${W ? `${W}의` : '남의'} 빚에 ${A ? `${A}어치 ` : ''}담보를 대 주기로 함`, P, i.end && `${ym(i.end)}까지`]));
+      if (/^금전/.test(i.t)) return say(join([A && `${W ? `${W}에 ` : ''}${eul(A)} 빌려주기로 함`, P, i.end && `${ym(i.end)}까지`]) + goal(r('대여 목적')));
+      return say(join([A && `${W ? `${W}의 ` : ''}빚 ${eul(A)} 떠안기로 함`, P]));
     case 'con': return say(join([`${W ? `${wa(W)} ` : ''}${A ? `${A}짜리 계약` : '맺은 계약'}`, P, i.end && `${ym(i.end)}까지`]));
     case 'end': return say(join([`${W ? `${wa(W)} 맺은 ` : ''}${A ? `${A}짜리 ` : ''}계약이 끊김`, P]) + goal(r('해지 사유')));
     case 'inv': return say(join([A && (/시설투자/.test(i.b || '') || r('투자 목적') || r('투자 구분') ? `${eul(A)} 들이는 투자` : `${W ? `${W}에게서 ` : ''}${A}에 사기로 함`), P, i.end && `${ym(i.end)}까지`]) + goal(any('투자 목적', '취득 목적', '목적')));
     case 'ma': return say(join([A ? `${W ? `${W}에게서 ` : ''}${A}에 사기로 함` : '사기로 함', P, r('거래 뒤 지분율') && `거래 뒤 지분율 ${r('거래 뒤 지분율')}`]) + goal(any('취득 목적', '목적')));
     case 'sell': return say(join([A ? `${W ? `${W}에 ` : ''}${A}에 팔기로 함` : '팔기로 함', P, r('거래 뒤 지분율') && `거래 뒤 지분율 ${r('거래 뒤 지분율')}`]) + goal(any('처분 목적', '목적')));
     case 'merge': return say(cut(any('방식', '새 회사가 할 일', '비율', '합병 비율'), 100) + goal(cut(r('목적'), 60)));
-    case 'div': return say(join([A && `모두 ${eul(A)} 나눠 줌`, r('나눠 줄 보통주') && `보통주 ${eul(r('나눠 줄 보통주'))} 나눠 줌`, r('시가배당률') && `주가의 ${r('시가배당률')}`, i.end && `${day(i.end)}에 지급`]));
-    case 'burn': return say(join([r('소각할 보통주') ? `보통주 ${eul(r('소각할 보통주'))} 없앰` : '자기주식을 없앰', A && `${A}어치`, P]));
-    case 'buy': return say(join([A ? `${A}어치 자기 주식을 삼` : `자기 주식 ${eul(r('살 보통주'))} 삼`, i.end && `${ym(i.end)}까지`]) + goal(r('목적')));
-    case 'unbuy': return say(join([`${A ? `${A}짜리 ` : ''}자기주식 신탁을 끝냄`]) + goal(any('사유')));
-    case 'give': return say(join([`${r('누구에게') && r('누구에게').length < 40 ? `${r('누구에게')}에게 ` : ''}${A ? `${A}어치 ` : ''}자기 주식을 팔거나 줌`]) + goal(r('목적')));
-    case 'paid': return say(join([A ? `새 주식을 찍어 ${eul(A)} 받음` : '새 주식을 찍음', P && `새 보통주가 ${P}`]) + (r('자금 용도') ? `. 쓸 곳: ${r('자금 용도').replace(/ ?[\d,]+원/g, '')}` : ''));
-    case 'cb': return say(join([`주식으로 바꿀 수 있는 빚 ${eul(A)} 냄`, P && `모두 바꾸면 새 주식이 ${P}`]) + (r('자금 용도') ? `. 쓸 곳: ${r('자금 용도').replace(/ ?[\d,]+원/g, '')}` : '')).replace('주식으로 바꿀 수 있는 빚', /^신주인수권/.test(i.t) ? '새 주식을 살 권리가 붙은 빚' : /^교환/.test(i.t) ? '갖고 있는 주식과 바꿀 수 있는 빚' : '주식으로 바꿀 수 있는 빚').replace('새 주식이', /^교환/.test(i.t) ? '그 주식이' : '새 주식이');
-    case 'coco': return say(`${A} 규모의 조건부자본증권을 냄`);
-    case 'free': return say(join([r('배정 (한 주에)') || r('무상 배정 (한 주에)') ? `한 주에 ${r('배정 (한 주에)') || r('무상 배정 (한 주에)')}씩 공짜로 나눠 줌` : '새 주식을 공짜로 나눠 줌', P && `새 보통주가 ${P}`]));
-    case 'red': return say(join([P ? `주식 수나 자본금을 줄임, ${P}` : '자본금을 줄임', r('방법') && cut(r('방법'), 50)]) + goal(r('사유')));
+    case 'div': return say(join([A && `모두 ${eul(A)} 나눠 주기로 함`, r('나눠 줄 보통주') && `보통주 ${eul(r('나눠 줄 보통주'))} 나눠 주기로 함`, r('시가배당률') && `주가의 ${r('시가배당률')}`, i.end && `${day(i.end)}에 지급`]));
+    case 'burn': return say(join([r('소각할 보통주') ? `보통주 ${eul(r('소각할 보통주'))} 없애기로 함` : '자기주식을 없애기로 함', A && `${A}어치`, P]));
+    case 'buy': return say(join([A ? `${A}어치 자기 주식을 사기로 함` : `자기 주식 ${eul(r('살 보통주'))} 사기로 함`, i.end && `${ym(i.end)}까지`]) + goal(r('목적')));
+    case 'unbuy': return say(join([`${A ? `${A}짜리 ` : ''}자기주식 신탁을 끝내기로 함`]) + goal(any('사유')));
+    case 'give': return say(join([`${r('누구에게') && r('누구에게').length < 40 ? `${r('누구에게')}에게 ` : ''}${A ? `${A}어치 ` : ''}자기 주식을 팔거나 주기로 함`]) + goal(r('목적')));
+    case 'paid': return say(join([A ? `새 주식을 찍어 ${eul(A)} 받기로 함` : '새 주식을 찍기로 함', P && `새 보통주가 ${P}`]) + (r('자금 용도') ? `. 쓸 곳: ${r('자금 용도').replace(/ ?[\d,]+원/g, '')}` : ''));
+    case 'cb': return say(join([`주식으로 바꿀 수 있는 빚 ${eul(A)} 내기로 함`, P && `모두 바꾸면 새 주식이 ${P}`]) + (r('자금 용도') ? `. 쓸 곳: ${r('자금 용도').replace(/ ?[\d,]+원/g, '')}` : '')).replace('주식으로 바꿀 수 있는 빚', /^신주인수권/.test(i.t) ? '새 주식을 살 권리가 붙은 빚' : /^교환/.test(i.t) ? '갖고 있는 주식과 바꿀 수 있는 빚' : '주식으로 바꿀 수 있는 빚').replace('새 주식이', /^교환/.test(i.t) ? '그 주식이' : '새 주식이');
+    case 'coco': return say(`${A} 규모의 조건부자본증권을 내기로 함`);
+    case 'free': return say(join([r('배정 (한 주에)') || r('무상 배정 (한 주에)') ? `한 주에 ${r('배정 (한 주에)') || r('무상 배정 (한 주에)')}씩 공짜로 나눠 주기로 함` : '새 주식을 공짜로 나눠 주기로 함', P && `새 보통주가 ${P}`]));
+    case 'red': return say(join([P ? `주식 수나 자본금을 줄이기로 함, ${P}` : '자본금을 줄이기로 함', r('방법') && cut(r('방법'), 50)]) + goal(r('사유')));
     case 'loan': return say(join([A && `짧게 빌린 돈이 ${A} 늘어남`, P]) + goal(r('차입 목적')));
     case 'law': return say(/^벌금/.test(i.t) ? join([`${W ? `${iga(W)} ` : ''}${A ? `${eul(A)} 물림` : '벌금이나 과징금을 물림'}`, P]) : join([W && `소송을 낸 쪽 ${W}`, A && (/^판결/.test(i.t) ? `판결 금액 ${A}` : `청구 금액 ${A}`), P]) + goal(cut(any('판결 내용', '청구 내용'), 70)));
-    case 'own': return /주식 계약/.test(i.t) ? say(join([r('파는 쪽') && r('사는 쪽') && `${iga(r('파는 쪽'))} ${r('사는 쪽')}에 ${A ? `${A}어치 ` : ''}주식을 넘기기로 함`, r('바뀐 뒤 지분율') && `새 최대주주 지분율 ${r('바뀐 뒤 지분율')}`])) : say(join([r('바뀌기 전') && r('바뀐 뒤') && `${r('바뀌기 전')}에서 ${r('바뀐 뒤')}로`, !r('바뀐 뒤') && r('바뀌기 전') && `앞 최대주주 ${r('바뀌기 전')}`]) + goal(r('사유')));
+    case 'own': return /주식 계약/.test(i.t) ? say(join([r('파는 쪽') && r('사는 쪽') && `${iga(r('파는 쪽'))} ${r('사는 쪽')}에 ${A ? `${A}어치 ` : ''}주식을 넘기기로 함`, r('바뀐 뒤 지분율') && `새 최대주주 지분율 ${r('바뀐 뒤 지분율')}`])) : say(join([r('바뀌기 전') && r('바뀐 뒤') && `${r('바뀌기 전')}에서 ${ro(r('바뀐 뒤'))}`, !r('바뀐 뒤') && r('바뀌기 전') && `앞 최대주주 ${r('바뀌기 전')}`]) + goal(r('사유')));
     case 'pledge': return say(join([r('담보로 맡긴 주식') && `최대주주가 주식 ${eul(r('담보로 맡긴 주식'))} 담보로 맡김`, i.who && `맡은 곳 ${i.who}`, r('빌린 돈') && `빌린 돈 ${money(+r('빌린 돈').replace(/\D/g, ''))}`, r('담보를 다 잃으면 지분율') && `다 잃으면 지분율 ${r('담보를 다 잃으면 지분율')}`]));
     case 'stop': return say(/중대재해/.test(i.t) ? join([r('다치거나 숨진 사람'), cut(r('무슨 일'), 80)]) : join([A && `관련 매출 ${A}`, P]) + goal(cut(any('내용', '무슨 정지') || r('사유'), 80)));
-    case 'ceo': return say(join([r('바뀌기 전') && r('바뀐 뒤') && `${r('바뀌기 전')}에서 ${r('바뀐 뒤')}로`]) + goal(r('사유')));
+    case 'ceo': return say(join([r('바뀌기 전') && r('바뀐 뒤') && `${r('바뀌기 전')}에서 ${ro(r('바뀐 뒤'))}`]) + goal(r('사유')));
     case 'perf': return say(join(['매출', '영업이익', '순이익'].map(k => r(k) && `${k} ${r(k)}`)) + (r('까닭') ? goal(cut(r('까닭'), 60)) : ''));
     case 'mkt': return say(/거래정지/.test(i.t) ? join([r('멈춘 때') && `${r('멈춘 때').replace(/:\d\d$/, '').replace(/^(\d+)-0?(\d+)-0?(\d+)/, '$1년 $2월 $3일')}부터 멈춤`, r('풀리는 때') && `풀리는 때: ${r('풀리는 때')}`]) : cut(r('내용'), 100));
     case 'etc': return say(r('회사의 답') ? `회사의 답: ${cut(r('회사의 답').replace(/^본 공시는.*?(?:해명 ?공시|답변|재공시|공시)(?:입니다|사항임|임)?\.?\s*(?:-\s*)?/, ''), 110)}` : /^주식 (?:분할|병합)/.test(i.t) ? join([r('주식 수'), r('새 주식 상장') && `새 주식 상장 ${r('새 주식 상장')}`]) : cut(r('내용'), 110));

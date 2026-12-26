@@ -8,3 +8,6 @@
 .oline.txs { margin: 10px 0; }
 .term .txs + .tno { margin-bottom: 10px; }
 .tsrc dl.chg { display: block; padding: 0; border: 0; }
+
+/* 목록의 둘째 줄: 무슨 일인지 */
+.eh td, .eh th { vertical-align: baseline; } .eh .evl { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-weight: 400; font-size: 12.5px; line-height: 1.5; margin-top: 1px; color: var(--color-ink-2); }

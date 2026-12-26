@@ -13,6 +13,7 @@ python3 -B prodeal.py "$SRC/events-doc-kr" "$W/deal.json.gz"
 python3 -B proevx.py "$SRC/events-kr" "$SRC/events-doc-kr" "$W/evx"
 python3 -B protoday.py "$SRC" "$W/deal.json.gz" "$W/today.js"
 [ -z "$TX" ] || python3 -B prodiff.py "$TX" - "$W/txd"
+node test_evline.mjs "$W/evx" | tail -2
 python3 -B proevgate.py "$PUB" "$W" || { echo "지금 자료를 그대로 뒀어요"; exit 1; }
 swap() { [ -e "$W/$1" ] || return 0; rm -rf "$W/old"; [ ! -e "$PUB/$1" ] || mv "$PUB/$1" "$W/old"; mv "$W/$1" "$PUB/$1"; }
 swap evx; swap txd; swap today.js; mv "$W/deal.json.gz" deal.json.gz; python3 -B todaysub.py deal.json.gz; echo "바꿔 끼웠어요"

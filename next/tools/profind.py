@@ -279,7 +279,7 @@ def amounts(E, last):
         for e in o['i']:
             if e.get('amt') or e.get('pct') is not None:
                 for no in [e['no'], *[x[1] for x in e.get('fix') or []]]: A[no] = (round(e['amt'] / 1e8, 1) if e.get('amt') else None, e.get('pct'), e.get('of'))
-            t = e.get('t') or ''; kk = 'acci' if t == '중대재해 발생' else 'ctrl' if '경영권분쟁' in t and '제기' in t else 'pat' if re.search(r'특허권? ?취득', t) else 'join' if t == '주식 병합 결정' else 'spl' if t == '주식 분할 결정' else 'vup' if t.startswith('기업가치 제고 계획') and '이행현황' not in t else 'ppes' if re.match(r'유형자산 (?:처분|양도) 결정', t) else 'mdiv' if re.search(r'\((?:중간|분기)배당\)', t) else None   # 제목 묶음에 없는 사건
+            t = e.get('t') or ''; kk = 'acci' if t == '중대재해 발생' else 'ctrl' if re.search('경영권 ?분쟁', t) and '제기' in t else 'pat' if re.search(r'특허권? ?취득', t) else 'join' if re.match('주식 병합( 결정$|,|$)', t) else 'spl' if re.match('주식 분할( 결정$|,|$)', t) else 'vup' if t.startswith('기업가치 제고 계획') and '이행현황' not in t else 'ppes' if re.match(r'유형자산 (?:처분|양도) 결정', t) or e['ty'] == 'sell' and e.get('of') == '자산' else 'mdiv' if re.search(r'\((?:중간|분기)배당\)', t) else None   # 제목 묶음에 없는 사건
             if kk and FROM <= e['d'] <= last and not any(z[1] == e['no'] for z in E.get(c, {}).get(kk, [])): E.setdefault(c, {}).setdefault(kk, []).append([e['d'], e['no']] + ([1] if e.get('sub') else []))
         for k, L in E.get(c, {}).items():
             if k in ('acci', 'ctrl', 'pat', 'join', 'spl', 'vup', 'ppes', 'mdiv'): L.sort(reverse=True); continue
