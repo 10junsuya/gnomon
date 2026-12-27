@@ -192,7 +192,7 @@ def nine(co, Q, cols, path, re_, was):
     """1년 전과 견주는 값은 이번 보고서의 앞 해 칸이 자다. ① 1년 전 석 달이 화면의 견줄 값과 다르면 was 를 보고서 값으로 ② 1~9월 누적(올해, 지난해)이 분기 셋을 더한 값과 다르면 n9[종목] = {칸: [올해, 지난해]}
     ③ 올해 상반기도 옛 기준이면 새 기준은 3분기부터라, 표시(cut)를 2분기 뒤로 옮긴다"""
     if not os.path.exists(path): return {}, 0
-    C = {k: i for i, k in enumerate(cols)}; out, fixed = {}, 0; r1 = lambda v: (lambda z: z if abs(z * 10) % 10 != 5 else round(v, 3))(round(v, 1)) if abs(v) < 1000 else int(v + (.5 if v > 0 else -.5)); see = lambda x: round(x, 1) if abs(x) < 10 else int(x + (.5 if x > 0 else -.5))
+    C = {k: i for i, k in enumerate(cols)}; out, fixed = {}, 0; r1 = lambda v: round(v, 3) if abs(v) < 10 else (lambda z: z if abs(z * 10) % 10 != 5 else round(v, 3))(round(v, 1)) if abs(v) < 1000 else int(v + (.5 if v > 0 else -.5)); see = lambda x: round(x, 1) if abs(x) < 10 else int(x + (.5 if x > 0 else -.5))
     for c, z in json.load(open(path)).items():
         if c not in co or 'q3' not in z: continue
         R, s0 = co[c][7], co[c][6]; g = lambda q, k: (lambda i: R[i][C[k]] if 0 <= i < len(R) and R[i] else None)(Q.index(q) - s0); w = was.get(c); b = re_.get(c, {})
@@ -218,7 +218,7 @@ def effects(co, Q, cols, path, was):
     a: {해: {칸: 앞 해 값}} 연간 증감이 견줄 값, y: {해: {칸: 1년 값}} 분기를 더한 값과 다른 해의 보고서 값, b: {해: [칸]} 그해 분기를 1년 전과 견줄 수 없는 칸,
     h: [칸] 올해 상반기를 다시 적어 2분기와 3분기, 최근 1년의 합이 이어지지 않는 칸, l: [칸] 지난해 아홉 달을 다시 적어 지난해 4분기의 기준을 모르는 칸(최근 1년을 비움), q4: [칸] 지난해 4분기가 새 기준임을 확인한 칸, t3: [칸] 우리가 가진 지난해 3분기가 다시 적은 값과 같음을 확인한 칸, e: {분기: {칸: 옛 값}} 바꾼 잔액"""
     if not os.path.exists(path): return {}, collections.Counter()
-    Z = json.load(open(path)); C = {k: i for i, k in enumerate(cols)}; re_, st = {}, collections.Counter(); far = lambda a, b, r=.003: abs(a - b) > max(1, abs(b) * r); r1 = lambda v: round(v, 1) if abs(v) < 1000 else round(v)
+    Z = json.load(open(path)); C = {k: i for i, k in enumerate(cols)}; re_, st = {}, collections.Counter(); far = lambda a, b, r=.003: abs(a - b) > max(1, abs(b) * r); r1 = lambda v: round(v, 3) if abs(v) < 10 else round(v, 1) if abs(v) < 1000 else round(v)
     for c, z in Z.items():
         if c not in co: continue
         R, s0 = co[c][7], co[c][6]; at = lambda q: (lambda i: R[i] if 0 <= i < len(R) else None)(Q.index(q) - s0) if q in Q else None; g = lambda q, k: (at(q) or [None] * 18)[C[k]]

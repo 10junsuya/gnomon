@@ -30,6 +30,10 @@ WHY = {
     10: '앞뒤 분기 말과 견줘 한 번만 20분의 1 아래로 꺼져, 다른 줄이 들어온 것으로 보고 비웠어요.',
     17: '보고서의 석 달 칸은 비어 있고 1월부터 쌓인 숫자만 있어, 이 석 달은 0으로 바로잡았어요.',
     18: '원가가 매출에서 영업이익을 뺀 것보다 커서 있을 수 없는 숫자라 비웠어요.',
+    28: '받은 자료의 영업이익 칸과 매출 칸에 같은 숫자가 들어 있어, 틀린 쪽을 비웠어요.',
+    29: '회사가 영업비용을 한 줄로 적는 분기와 나눠 적는 분기가 섞여 있어, 원가의 뜻이 같은 분기만 남겼어요.',
+    30: '받은 자료의 부호가 손익계산서의 셈과 거꾸로라 바로잡았어요.',
+    31: '회사가 뒤에 1~9월을 다시 적었지만 한 해 숫자는 처음 낸 기준이라, 처음 낸 1~9월을 빼서 셈했어요. 잠정실적 공시나 3분기 보고서의 요약재무정보로 확인했어요.',
     9: '매출총이익 칸에 다른 숫자가 들어 있어 매출에서 원가를 뺀 값으로 바꿨어요.',
 }
 IS = ('rev', 'cogs', 'gp', 'sga', 'op', 'ni'); BS = ('assets', 'ca', 'cash', 'ar', 'inv', 'ppe', 'liab', 'cl', 'eq')
@@ -109,6 +113,15 @@ def switched(rows, E8=1):
         hit += [j for j in odd if j not in hit and any(near(md[j], md[i]) for i in hit)]   # 비운 토막과 같은 크기면 같은 줄이다
         out += [(q, k) for j in hit for q in S[j]]
     return out
+
+
+def oneline(rows, put, E8=1):
+    Q = sorted(rows); g = lambda q, k: (rows.get(q) or {}).get(k)
+    # 29 원가 칸이 어떤 분기만 영업비용 전부(매출 - 영업이익): 뜻이 다른 분기끼리 원가율을 견주게 된다 (글로벌텍스프리). 최근 아홉 분기
+    R9 = [q for q in Q[-9:] if None not in (g(q, 'rev'), g(q, 'cogs'), g(q, 'op')) and g(q, 'rev') > E8]; al = [q for q in R9 if not g(q, 'sga') and abs(g(q, 'rev') - g(q, 'cogs') - g(q, 'op')) <= max(.3 * E8, .005 * g(q, 'rev'))]; no = [q for q in R9 if q not in al]
+    if al and no:
+        if len(no) == 1 and len(al) >= 4: q = no[0]; put(q, 'cogs', g(q, 'rev') - g(q, 'op'), 29); g(q, 'gp') is not None and put(q, 'gp', g(q, 'op'), 29); put(q, 'sga', None, 29)
+        else: [put(q, k, None, 29) for q in Q if q <= al[-1] and not g(q, 'sga') for k in ('cogs', 'gp')]
 
 
 def clean(rows, two=None, ind='', step='all', E8=1e8):
@@ -227,6 +240,17 @@ def clean(rows, two=None, ind='', step='all', E8=1e8):
             r, c, p, s, o = (g(q, k) for k in ('rev', 'cogs', 'gp', 'sga', 'op'))
             if None not in (r, c, p, s, o) and not near(r - c, p) and near(r - c - s, o, .01): put(q, 'gp', r - c, 9)
 
+        # 28 영업이익 칸에 매출(또는 매출 칸에 영업이익)이 1원까지 같게 들어간 것 (롯데렌탈, 현대차증권). 앞뒤와 크기가 안 맞는 쪽을 비운다. 그해 4분기는 그것을 빼서 만든 값이라 함께 비운다
+        eqs = [q for q in Q if g(q, 'rev') and g(q, 'rev') == g(q, 'op') and abs(g(q, 'rev')) > 5 * E8]
+        for q in eqs:
+            m = [abs(g(x, 'rev')) for x in Q if x not in eqs and g(x, 'rev')]; k = 'rev' if m and g(q, 'rev') < .3 * st.median(m) else 'op'
+            if q[5] != '4' and f'{q[:4]}Q4' in rows and f'{q[:4]}Q4' not in eqs: put(f'{q[:4]}Q4', k, None, 28)
+            put(q, k, None, 28)
+        # 30 부호만 거꾸로인 칸: DART 주요 계정에는 크기가 같고 부호가 반대이고, 손익계산서의 셈도 그쪽일 때만 (아이톡시 영업손실, 다보링크 순손실)
+        for q in Q:
+            z = two.get(q) or {}; p, s, o, n = (g(q, k) for k in ('gp', 'sga', 'op', 'ni')); a, b = z.get('op'), z.get('ni'); flip = lambda x, y: x is not None and y is not None and x * y < 0 and abs(x + y) <= max(.1 * E8, .01 * abs(y))
+            if flip(o, a) and None not in (p, s) and near(p - s, a, .01, .2 * E8): put(q, 'op', a, 30); o = a
+            if flip(n, b) and o is not None and o * b > 0 and abs(b) > .5 * E8: put(q, 'ni', b, 30)
         # 5 재무상태표: 셈이 어긋나면 다른 갈래에서 셈이 맞는 세 숫자로
         for q in Q:
             a, l, e = g(q, 'assets'), g(q, 'liab'), g(q, 'eq')
@@ -236,6 +260,8 @@ def clean(rows, two=None, ind='', step='all', E8=1e8):
             if None not in (A, L, E) and A > 0 and near(L + E, A, .002) and sum(near(x, y, .01) for x, y in ((a, A), (l, L), (e, E))) >= (2 if a > 0 else 1):
                 for k, v in (('assets', A), ('liab', L), ('eq', E)):
                     if not near(g(q, k), v, .0001, 1): put(q, k, v, 5)
+
+    oneline(rows, put, E8)
 
     if step != 'fix':
         # 4 한 해에서 뺀 4분기의 기준이 앞 세 분기와 다르다

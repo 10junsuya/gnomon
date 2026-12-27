@@ -131,6 +131,32 @@ def one(f):
             for y in L:
                 z = next((z.strip() for z in re.split(r'(?<=다\.)', y) if re.search(q, z) and re.search(w, z) and re.search(r'당분기|당기|2026|보고기간|(?:연결실체|연결회사|회사|당사|지배기업)는', z) and 20 < len(z) < 170 and '|' not in z and not re.search('순확정|퇴직|확정급여|예상됩|전환하면서', z) and not re.search(r'기준서|경우에|할 수 있', z)), None)
                 if z: r = ['say', re.sub(r'\s+', ' ', re.sub(r'^\(?[①-⑩\d]+[).]?\s*|^\(\*\d*\)\s*', '', z))]; break
+        # 이름이 똑같은 줄 하나로는 폭이 안 맞는 빚: 빌린 돈과 갚은 돈을 함께 (넥스틴 차입금의 차입 874억, 상환 373억). 이익잉여금: 재무 표의 1~9월 순이익. 이연법인세부채: 재평가
+        if not r and x['z'] == 'bs' and re.search(r'차입금|차입부채', k) and '사채' not in k:
+            short = bool(re.search(r'단기|유동|1년안', k)); W = [(cq(n), v) for i, n, v in CF if re.search('차입금|차입부채', cq(n)) and ACT.search(cq(n)) and not re.search('이자|손익|환산|비용|상각|자산', cq(n))]; W = [(n, v) for n, v in W if not (short and '장기' in n and '유동성' not in n or not short and '장기' in k and re.search('단기', n))]
+            O_ = sum(abs(v) for n, v in W if re.search('상환|감소|유출', n) and not re.search('증가', n)); I_ = sum(abs(v) for n, v in W if not re.search('상환|감소|유출', n) and re.search('차입$|차입에|증가|유입|차입금의차입', n))
+            if (I_ or O_) and (I_ - O_) * d > 0 and .35 <= abs(I_ - O_) / abs(d) <= 3: r = ['net', '', I_, O_]
+        if not r and x['z'] == 'bs' and re.search(r'이익잉여금|결손금', k) and NI9.get(t) is not None and ok(NI9[t], .6, 1.6) and (NI9[t] > 0) == ((d > 0) if '결손' not in k or x['b'] < 0 or x['a'] < 0 else d < 0): r = ['ni', '', NI9[t]]
+        if not r and x['z'] == 'bs' and re.search('이연법인세부채', k) and d > 0 and (z := next((y for y in OC if '재평가' in y['k'] and y['b'] > 0 and .1 <= d / y['b'] <= .45), None)): r = ['dt', '', z['b']]
+        if not r and x['z'] == 'bs' and re.search(r'유형자산|무형자산|영업권|투자부동산|사용권자산|관계기업|공동기업', k):   # 그 자산의 주석 표에서 폭의 절반 넘게를 말해 주는 줄 하나
+            w = next(q for q in ('투자부동산', '사용권자산', '무형자산', '영업권', '유형자산', '관계기업', '공동기업') if q in k); w = '무형자산|영업권' if w in ('무형자산', '영업권') else w; best = None
+            for hi, hx in H1:
+                hn = hx.replace(' ', '')
+                if not re.search(rf'^#+\d*[\d.\-]*(?:{w})(?!.*손상차손만)', hn) or ('연결' in hn) != con and re.search('연결|별도', hn): continue
+                old, un, he = False, None, next((i for i, _ in H1 if i > hi), len(L))
+                for q in range(hi, min(he, hi + 160)):
+                    m = re.search(r'단위\s*[:：]?\s*(백만|천)?\s*원', L[q]); un = {'백만': .01, '천': 1e-5, None: 1e-8}[m[1]] if m else un
+                    if re.match(r'\W*(?:\(?\d*\)?\s*)?(?:전분기|전기|전반기|2025)', L[q]) and len(L[q]) < 60: old = True
+                    elif re.match(r'\W*(?:\(?\d*\)?\s*)?(?:당분기|당기|당반기|2026)', L[q]) and len(L[q]) < 60: old = False
+                    if old: continue   # 지난해 표는 보지 않는다
+                    c = [z.strip() for z in L[q].split('|')]
+                    if len(c) < 2 or not re.search(r'사업결합|연결범위|종속기업.*(?:취득|처분|변동)|재평가|매각예정|투자부동산.*(?:대체|재분류|전환)|유형자산.*(?:대체|재분류|전환)|대체|재분류|취득|처분|손상차손|신규', c[0]) or len(c[0]) > 40 or re.search('원가|장부|기말|기초|누계', c[0]): continue
+                    N_ = [num(z) for z in c[1:]]; N_ = [z for z in N_ if z]
+                    if not N_ or not un: continue
+                    vv = N_[-1] * un
+                    if vv * d > 0 and .5 <= abs(vv) / abs(d) <= 1.4 and (len(N_) < 2 or abs(vv) >= .6 * max(abs(z * un) for z in N_)) and (best is None or abs(abs(vv) - abs(d)) < abs(abs(best[1]) - abs(d))): best = (re.sub(r'\s+', ' ', re.sub(r'\((?:주|\*)[^)]*\)|^\(?\d+[).]\s*|,\s*(?:유형|무형)자산.*$', '', c[0])).strip(), vv)
+                if best: break
+            if best: r = ['note', best[0], best[1]]
         if not r and x['z'] == 'bs':
             key = re.sub(r'\((?:유동|비유동)\)|^유동|^비유동|^단기|^장기', '', k)
             if len(key) >= 3:
@@ -138,16 +164,17 @@ def one(f):
                     if '|' in y or key not in y.replace(' ', ''): continue
                     z = next((z.strip() for z in re.split(r'(?<=다\.)', y) if key in z.replace(' ', '') and re.search(r'증가|감소' if 1 else '', z) and re.search(r'인하여|인해|인한|따라|따른|영향|기인|때문', z) and re.search(r'증가' if d > 0 else r'감소', z) and 20 < len(z) < 150 and not re.search(r'기준서|경우|할 ?수|위험|변동성|가정|예상|전년 ?동기|매출은|판매|공정가치 ?서열|이자율', z)), None)
                     if z and (re.match(r'(?:\(\*\d*\)|\[?주\d\]?\)?)?\s*당(?:분)?기 중', z) and not re.search('포함|각각', z) or any(abs(float(a.replace(',', '')) * {'억': 1, '백만': .01, '천': 1e-5, '': 1e-8}[w] - abs(d)) <= abs(d) * .1 for a, w in re.findall(r'(\d[\d,]*(?:\.\d+)?)\s?(억|백만|천|)(?=\s?원|\s)', z))): r = ['say', re.sub(r'\s+', ' ', re.sub(r'^(?:\(\*\d*\)|\[?주\d\]?\)?)\s*', '', z))]; break
-        if r: x['r'] = [z if not isinstance(z, float) else round(z, 1) for z in r]
+        if r: x['r'] = [z if not isinstance(z, (int, float)) else round(z, 1) for z in r]
     M = [{'k': x['k'], 'z': x['z'], 'a': None if x['a'] is None else round(x['a'], 1), 'b': round(x['b'], 1), 'p': round(abs(x['_']) / base * 100, 1), 'l': x['l'], **({'r': x['r']} if 'r' in x else {})} for x in out]
     return t, {'no': no, 'u': '연결' if con else '별도', **W0, 'eq': round(eq, 1), 'm': M}
-PEQ, CFO, CON, NI = {}, {}, {}, {}; FINC = set()   # 은행, 보험, 증권: 수익과 비용을 따로 떼어 까닭이라고 하지 않는다
+PEQ, CFO, CON, NI, NI9 = {}, {}, {}, {}, {}; FINC = set()   # 은행, 보험, 증권: 수익과 비용을 따로 떼어 까닭이라고 하지 않는다
 def peq():
     s = open(H + '/../public/prokr.js', encoding='utf8').read(); P = json.JSONDecoder().raw_decode(s[s.index('{'):])[0]; q = P['Q'].index('2026Q3'); e = P['cols'].index('eq')
     for t, c in P['co'].items():
         if re.search('은행|보험|증권|금융|캐피탈|저축', str(c[2] or '') + c[0]): FINC.add(t)
         n = q - c[6]
         k = P['cols'].index('cfo'); g = lambda y: (lambda L: sum(L) if None not in L else None)([c[7][z][k] if 0 <= z < len(c[7]) and c[7][z] else None for z in (P['Q'].index(y + x) - c[6] for x in ('Q1', 'Q2', 'Q3'))]); CFO[t] = (g('2026'), g('2025')); CON[t] = c[3]; w = P['cols'].index('ni'); h = lambda y: (lambda z: c[7][z][w] if 0 <= z < len(c[7]) and c[7][z] else None)(P['Q'].index(y + 'Q3') - c[6]); NI[t] = (h('2026'), (P.get('was') or {}).get(t, {}).get('ni', h('2025')) if isinstance((P.get('was') or {}).get(t, {}), dict) else h('2025'))
+        L9 = [c[7][z][w] if 0 <= z < len(c[7]) and c[7][z] else None for z in (P['Q'].index('2026' + x) - c[6] for x in ('Q1', 'Q2', 'Q3'))]; v9 = (P.get('n9') or {}).get(t, {}).get('ni'); NI9[t] = v9[0] if v9 else None if None in L9 or c[4] != '12' else sum(L9)
         if 0 <= n < len(c[7]) and c[7][n] and c[7][n][e] is not None: PEQ[t] = c[7][n][e]
 def main(d):
     peq()

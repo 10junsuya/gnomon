@@ -1,1 +1,0 @@
-(window.PROONE=window.PROONE||{})["179880"]={"s":[["THC-EUV",67.5],["GlobalService",19.0],["XPS",11.3]],"q":["제품 | THC-EUV | 수 출 | 745 | 6,366 | 1,054","용역 및 기타 | GlobalService | 수 출 | 719 | 1,340 | 1,080","XPS | 수 출 | - | - | 1,396"],"t":2,"r":""}

@@ -18,7 +18,28 @@ def sign(n):
     return 1
 GRP = [('법인세', r'법인세'), ('지분법과 관계기업', r'지분법|관계기업|공동기업|종속기업'), ('중단영업', r'중단'), ('금융손익', r'금융|이자|외환|외화|파생'), ('기타손익', r'.')]
 def bridge(rows):
-    return strict(rows) or bridge1(rows, True)   # 먼저 표를 그대로 읽고, 안 맞으면 빈칸을 0 으로, 귀속 줄과 다시 적은 아래 줄을 빼고 다시 맞춘다. 믿는 조건은 같다
+    return tree(rows) or strict(rows) or bridge1(rows, True)   # 먼저 표를 그대로 읽고, 안 맞으면 빈칸을 0 으로, 귀속 줄과 다시 적은 아래 줄을 빼고 다시 맞춘다. 믿는 조건은 같다
+def tree(rows):
+    """소계가 있는 표: 아래 줄들을 더하고 뺀 것이 윗줄과 모든 칸에서 같으면 윗줄로 접고(여러 겹), 접힌 줄만으로 순이익까지 맞을 때만. '금융수익' 아래의 '2. 기타'가 기타손익으로 가던 것을 막는다(롯데렌탈)
+    갈래는 윗줄의 이름을 따르고, 윗줄이 바로 아래의 수익과 비용 둘을 더한 것이면 그 둘의 이름을 남긴다"""
+    a = [(name(r[0]), [0 if z in ('', '-', '−') else num(z) for z in r[1:]]) for r in rows if r and r[0]]; a = [(n, z) for n, z in a if len(z) == 4 and None not in z]
+    i = next((j for j, (n, z) in enumerate(a) if re.fullmatch(r'영업이익\s*(\(손실\))?|영업손익|영업손실\s*(\(이익\))?', n) and any(z)), None)
+    e = next((j for j in range((i or 0) + 1, len(a)) if re.fullmatch(r'(연결)?\s*(당기|분기|반기|당분기)?\s*순(이익|손익|손실)\s*(\((손실|이익)\))?', a[j][0])), None)
+    if i is None or not e or e - i > 40: return None
+    op, ni, L = a[i][1], a[e][1], [(n, z) for n, z in a[i + 1:e] if any(z) and not re.search(r'차감전|계속영업\s*(당기|분기)?\s*순?(이익|손익)|계속사업', n)]; out, hit = [], 0
+    for n, z in reversed(L):
+        for k in range(min(5, len(out)), 1, -1):
+            kid = out[:k]; same = lambda S: all(abs(z[c] - sum(s_ * o[1][c] for s_, o in zip(S, kid))) <= max(3, 1e-6 * abs(z[c])) for c in range(4))
+            S = [sign(o[0]) for o in kid]; S = next((S_ for S_ in (S, [1] * k, *itertools.product((1, -1), repeat=k)) if same(S_)), None)
+            if S and max(abs(x) for x in z) > 3:
+                hit += 1; g_ = lambda x: next(q for q, p in GRP if re.search(p, x))
+                if g_(n) == '기타손익' and any(g_(o[0]) != '기타손익' for o in kid) or re.search('및.*손익', n): break   # '영업외손익'처럼 갈래가 섞인 윗줄은 버리고 아래 줄을 그대로 쓴다
+                out = [(n, z, [x for o in kid for x in o[2]] if k == 2 and re.search('손익|이익', n) and len({g_(o[0]) for o in kid} | {g_(n)}) == 1 else [n])] + out[k:]; break
+        else: out.insert(0, (n, z, [n]))
+    if not hit or len(out) > 12: return None
+    r = solve([(n, z) for n, z, _ in out], op, ni, 4)
+    if not r: return None
+    nm = {(n, tuple(z)): q for n, z, q in out}; return [(n, t, z, nm[(n, tuple(z))]) for n, t, z in r[0]], op, ni
 def strict(rows):
     """'영업외손익' 은 줄 하나일 때도, 아래 줄들을 더한 소계일 때도 있다. 넣고 안 맞으면 빼고 다시 맞춘다"""
     z = bridge1(rows); return z or bridge1([r for r in rows if not (r and re.fullmatch(r'영업외\s*손익(\s*합계)?', name(r[0] or '')))]) if any(r and re.fullmatch(r'영업외\s*손익(\s*합계)?', name(r[0] or '')) for r in rows) else z
@@ -89,8 +110,8 @@ if __name__ == '__main__':
             L, op, ni = g
             if len(op) != 4 or r[I['op']] is None or r[I['ni']] is None or abs(op[0] / u - r[I['op']]) > max(1, abs(r[I['op']]) * .002) or abs(ni[0] / u - r[I['ni']]) > max(1, abs(r[I['ni']]) * .002): continue
             m = {}
-            for n, s0, z in L:
-                k = next(x for x, p in GRP if re.search(p, n)); e = m.setdefault(k, [0, 0, []]); e[0] += s0 * z[0] / u; e[1] += s0 * z[2] / u; e[2].append(n)
+            for n, s0, z, *kid in L:
+                k = next(x for x, p in GRP if re.search(p, n)); e = m.setdefault(k, [0, 0, []]); e[0] += s0 * z[0] / u; e[1] += s0 * z[2] / u; e[2] += kid[0] if kid else [n]
             o['b'] = [[k, round(x[0], 2), round(x[1], 2), x[2]] for k, x in m.items()]; o['p'] = [round(op[2] / u, 2), round(ni[2] / u, 2)]; T['아래'] += 1
         note = [i for i in H2[:-1] if re.match(rf'## (3|5)\. (연결)?재무제표 주석', t[i])]; a, b = (0, end)
         sec = [i for i in H2[:-1] if re.search(r'\(연결\)$' if lab == '2' else r'\(별도\)$', t[i])] or None
@@ -98,4 +119,4 @@ if __name__ == '__main__':
         rv = max(abs(r[I['rev']] or 0), 100); x = ones(t, a, b); x = sorted(((n, r1(z[0]), r1(z[1]), z[2]) for n, z in x.items() if abs(z[0]) >= max(1, rv * .003) or abs(z[1]) >= max(1, rv * .003)), key=lambda z: -max(abs(z[1]), abs(z[2])))[:6]
         if x: o['o'] = x; T['주석'] += 1
         if 'b' in o or 'o' in o: R[c] = o
-    out = 'window.BELOW=' + json.dumps({'q': '2026Q3', 'co': R}, ensure_ascii=False, separators=(',', ':')); open(H + '/../public/below.js', 'w').write(out); print(T, len(out) // 1000, 'KB')
+    out = 'window.BELOW=' + json.dumps({'q': '2026Q3', 'co': R}, ensure_ascii=False, separators=(',', ':')); open(os.environ.get('BELOWOUT', H + '/../public/below.js'), 'w').write(out); print(T, len(out) // 1000, 'KB')

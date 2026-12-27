@@ -103,6 +103,18 @@ def whyfix(d):
         c = [x.strip() for x in l.split('|')]
         if re.match(r'\d\. ?정정사유$', c[0]) and len(c) > 1: z = tidy(c[-1]); return z if GOOD.search(z) and not BAN.search(z) and 4 < len(z) <= 70 and not re.search('유보|오기|누락|상호', z) else ''
     return ''
+def missall(ST):
+    """사채를 갚지 못했다는 공시가 고쳐졌거나 여러 번이면 고친 금액과 뒤에 알린 금액을 함께 (하나기술: 75억 → 140억, 뒤에 네 번 더)"""
+    W = lambda v: f"{round(v / 1e8):,}" if v >= 1e9 else f"{v / 1e8:.1f}".replace('.0', '')
+    for f in sorted(os.listdir(PUB + 'evx')):
+        x = open(PUB + 'evx/' + f, encoding='utf8').read()
+        if '원리금 미지급' not in x: continue
+        L = sorted((i for i in json.JSONDecoder().raw_decode(x[x.index(']=') + 2:])[0]['i'] if '원리금 미지급' in i['t'] and i.get('amt') and not i.get('off')), key=lambda i: i['no'])
+        for n, i in enumerate(L):
+            k = i.get('no0') if i.get('no0') in ST else i['no']
+            if k not in ST: continue
+            more = L[n + 1:]; d = more[-1]['d'] if more else ''
+            ST[k] = [o for o in ST[k] if not (isinstance(o, str) and o.startswith('못 갚은 원금과'))] + [f"못 갚은 원금과 이자는 {W(i['amt'])}억 원입니다." + (f" 그 뒤 {int(d[4:6])}월 {int(d[6:])}일까지 {len(more)}번 더 알렸고, 금액은 차례로 {', '.join(W(z['amt']) + '억' for z in more)} 원입니다." if more else '')]
 def main(dc):
     s = open(PUB + 'bigev.js', encoding='utf8').read(); B = {'co': json.JSONDecoder().raw_decode(s[s.index('.co=') + 4:])[0]}; A = json.load(open(S + 'bigafter.json', encoding='utf8')); W = {}
     for t, v in B['co'].items(): W.setdefault(t, set()).update(e['no'] for e in v.get('e', []) if e.get('no'))
@@ -135,6 +147,7 @@ def main(dc):
         D = json.loads(gzip.open(f'{dc}/{t}.json.gz').read())
         for no in N & set(D):
             if not re.search('분기보고서|반기보고서|사업보고서', D[no][1]) and (o := state(D[no][2])) and not (no in SAY and isinstance(o[0], str) and '거래일' in o[0]): ST[no] = o
+    missall(ST)
     json.dump({'st': ST, 'asof': A['asof'], 'no': O, 'etc': ET, 'fix': FX}, open(S + 'asktold.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     from collections import Counter
     print('고친 까닭', sum(map(len, FX.values())), '경영사항', len(ET), Counter(z[2] for v in ET.values() for z in v));  print(len(O), Counter(k for o in O.values() for k in o))

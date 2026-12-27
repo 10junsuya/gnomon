@@ -38,6 +38,8 @@ def main(rp):
                         if c0: hit = (a[-2], c0)
                 if hit: break
             if hit: seen += 1
+            q9 = next((m['q3'] for m in F.get('make') or [] if m.get('q3') and m['q3'][0] is not None and abs(m['q3'][0] - now) < .06 and m['q3'][1] and m['q3'][2]), None)
+            if q9 and abs(q9[2] / q9[1] * 100 - now) > 1.5: hit = None   # 능력 칸은 한 해 치지만 가동률은 아홉 달 치 능력으로 셈해 적은 회사 (제이씨케미칼 103,700 ÷ 165,000 = 62.8%인데 83.8%)
             if hit and hit[0] >= hit[1] * .93 and hit[0] <= hit[1] * 1.07: O.setdefault(t, []).append([now, was, hit[0], hit[1], re.sub(r'\s+', ' ', L[i])[:120]])
     json.dump(O, open(H + '/../src/ratecap.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':')); print('생산능력을 견준 줄', seen, '한 해 치 그대로인 회사', len(O), '줄', sum(map(len, O.values())))
 if __name__ == '__main__': main(sys.argv[1].rstrip('/'))

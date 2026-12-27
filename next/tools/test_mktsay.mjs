@@ -1,0 +1,4 @@
+// 거래소 안내 제목 → 한 문장: 아는 갈래가 비지 않는가, 우선주를 회사 전체라고 하지 않는가.   node tools/test_mktsay.mjs
+import fs from 'fs'; import {mktSay} from '../src/mktsay.js'; const D = new URL('../public/evx/', import.meta.url); let n = 0, none = {}, bad = 0; globalThis.window = globalThis;
+for (const f of fs.readdirSync(D)) { (0, eval)(fs.readFileSync(new URL(f, D), 'utf8')); const t = f.slice(0, 6); for (const i of window.PROEVX[t]?.i || []) if (i.ty === 'mkt' && i.d >= '20260701') { n++; const z = mktSay(i); if (!z && !/병합|무상증자|변경상장|유예|안 함|미지정|공급계약|영업정지|영업양수도|분할|주식배당|우회상장|자본감소|중요한|이익소각|철회|취소|여부|합병|주식교환/.test(i.t)) none[i.t] = (none[i.t] || 0) + 1; if (z && /우선주/.test(i.t) && !/우선주/.test(z.s)) bad++; } delete window.PROEVX[t]; }
+const k = Object.keys(none).length; console.log(`거래소 안내 ${n}건, 말로 못 옮긴 제목 ${k}, 우선주를 잘못 말한 것 ${bad}`); Object.entries(none).slice(0, 12).forEach(x => console.log(...x)); process.exitCode = k > 0 || bad ? 1 : 0;

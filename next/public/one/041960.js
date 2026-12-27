@@ -1,1 +1,0 @@
-(window.PROONE=window.PROONE||{})["041960"]={"s":[["PRO-VACFMD(백신)",18.2],["PRO-VACCIRCOMASTER원샷",1.5],["PRO-VACCIRCOMASTER",1.4],["기타",75.8]],"q":["제조업 | 제품 | PRO-VACFMD(백신) | 수 출 | - | - | -","PRO-VACCIRCOMASTER원샷 (백신) | 수 출 | 768,231 | 890,479 | 761,773","PRO-VACCIRCOMASTER(백신) | 수 출 | 766,867 | 912,392 | 1,145,528"],"t":2,"r":"20260318001653"}

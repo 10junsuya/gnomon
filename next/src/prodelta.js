@@ -26,8 +26,9 @@ const same = (a, b) => { const f = s => s.replace(/[\s·,()/]/g, ''); return f(a
 /* 공장 자리나 나라 이름은 물건이 아니다. 물건과 섞여 있으면 뺀다 */
 const SPOT = /(?:캠퍼스|공장|사업장|본사|법인)$|^(?:서울|부산|대구|인천|대전|울산|세종|경기|강원|제주|수원|용인|안산|안양|시흥|시화|반월|평택|화성|이천|안성|김포|파주|오산|군포|광양|여수|포항|구미|경주|경산|김해|창원|마산|진주|양산|거제|천안|아산|당진|서산|청주|진천|음성|충주|군산|익산|전주|완주|김천|칠곡|온산|오창|오송|향남|발안|남동|송도|부평)(?:시|군|구|읍)?\d*$/, LAND = /^(?:국내|해외|내수|수출|한국|대한민국|미국|중국|일본|베트남|인도|인도네시아|유럽|북미|미주|아메리카|아시아|동남아|남미|중남미|중동|러시아|독일|영국|프랑스|태국|대만|멕시코|브라질|폴란드|체코|슬로바키아|헝가리|터키|튀르키예|말레이시아|싱가포르|필리핀|호주|캐나다|아프리카|오세아니아|홍콩)(?: ?(?:지역|등|외))?$/;
 export const spot = x => SPOT.test(x.trim()) || LAND.test(x.trim());
+import {addGloss, addEtc} from './gloss.js';
 export function intro(P, t, o0) {
-  const z = intro0(P, t, o0), e = z && splitOf(P, t).find(e => e.d >= '20260101' && e.d <= NOWD && (away(e) || e.k === 'born' || ['in', 'buy'].includes(e.k) && e.eff && (e.rv || e.a))); if (!e) return z;
+  const z = (x => (x?.s ? {...x, s: addGloss(t, addEtc(x.now ? globalThis.PROFACT?.[t]?.now : globalThis.PROFACT?.[t]?.sold, x.s))} : x))(intro0(P, t, o0)), e = z && splitOf(P, t).find(e => e.d >= '20260101' && e.d <= NOWD && (away(e) || e.k === 'born' || ['in', 'buy'].includes(e.k) && e.eff && (e.rv || e.a))); if (!e) return z;
   return {...z, s: `${z.s.replace(/ 제품별 매출 비중은 사업보고서에서 확실하게 읽지 못해 적지 않았어요\./, e.k === 'born' ? '' : '$&')} ${splitSay(e)}${z.k === 's' && !z.now && away(e) ? ' 이 비중은 떼어 내기 전이에요.' : ''}`, sp: e};
 }
 /* 소개 자료에는 비중이 없는데 제품 탭에는 매출 표가 있는 곳(fact 의 sold): 같은 표를 쓴다. k 는 표의 합 ÷ 회사 전체 매출. 1에 가까울 때만 비중을 말하고, 아니면 제품 탭에 있다고만 한다 */

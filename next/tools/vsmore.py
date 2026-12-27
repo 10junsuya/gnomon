@@ -44,5 +44,13 @@ def main():
         if not s or s <= 0: continue
         L = sorted((c for c in L if .1 <= size(c) / s <= 10), key=lambda c: (abs(math.log(size(c) / s)), c))[:4]
         if len(L) >= 2: fill[t] = L
+    # 제 모회사나 제 자회사와는 견주지 않는다: 매일홀딩스의 숫자에는 매일유업이 이미 들어 있다 (tools/parent.json)
+    PA = {c: v[0] for c, v in json.load(open(H + '/parent.json')).items()}; k9 = 0
+    for c, q in PA.items():
+        for a, b in ((c, q), (q, c), *(((c, PA[q]), (PA[q], c)) if q in PA else ())):
+            if b not in drop.setdefault(a, []): drop[a].append(b); k9 += 1
+            for D9 in (fill, near):
+                if isinstance(D9.get(a), list) and b in D9[a]: D9[a].remove(b)
+    print('모회사와 자회사라 뺀 짝', k9)
     json.dump({'drop': drop, 'fill': fill, 'near': near}, open(H + '/../src/vsmore.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':')); print('크기가 너무 달라 뺀 짝', n[0], ', 장사하는 법이 다른 짝', n[1], ', 손댄 회사', len(drop), ', 업종에서 채운 회사', len(fill), ', 하는 일이 가까운 곳이 있는 회사', len(near))
 if __name__ == '__main__': main()

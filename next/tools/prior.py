@@ -47,5 +47,5 @@ if __name__ == '__main__':
         n += 1; h = re.search(r'(?:분기|반기)보고서 \(2026\.09\).*?rcpNo=(\d{14})', t[:400])
         if not h: continue
         head += 1; r = read(c, t)
-        if 'rev' in r or 'op' in r: R[c] = {'q': '2025Q3', 'no': h[1], 'v': {k: [round(x, 2) for x in v] for k, v in r.items()}}
+        if 'rev' in r or 'op' in r: R[c] = {'q': '2025Q3', 'no': h[1], 'v': {k: [round(x, 4 if abs(x) < 10 else 2) for x in v] for k, v in r.items()}}
     json.dump(R, open(H + '/prior.json', 'w'), ensure_ascii=False, separators=(',', ':')); print('보고서', n, '3분기보고서', head, '읽힌 회사', len(R), '칸', sum(len(r['v']) for r in R.values()))

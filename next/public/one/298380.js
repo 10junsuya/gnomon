@@ -1,1 +1,0 @@
-(window.PROONE=window.PROONE||{})["298380"]={"s":[["에이비엘바이오, ABL Bio USA 등",99.5]],"q":["기술이전수익 | 수 출 | 에이비엘바이오(주),ABL Bio USA, Inc.,NEOK Bio, Inc. | 78,949,848 | 33,103,030 | 63,551,324"],"t":2,"r":""}

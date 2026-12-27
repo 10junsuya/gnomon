@@ -22,7 +22,8 @@ for f in glob.glob(f'{D}/q-*.json'):
     d = json.load(open(f))
     for c, r in d['co'].items(): two[c] = {x[0]: dict(zip(d['cols'], x[1:])) for x in r}
 USD = {**{c: '2021Q1' for c in L3['cur']}, '241560': '2023Q4'}   # 두산밥캣: 2024년부터 천 달러로 적는다. 2023년 4분기는 두 통화를 뺀 값이라 함께 비운다
-r1 = lambda v: None if v is None else (lambda z: z if abs(z * 10) % 10 != 5 else round(v / 1e8, 3))(round(v / 1e8, 1)) if abs(v) < 1e11 else round(v / 1e8)   # 580.45 를 580.5 로 적으면 화면이 581 로 올린다. 반올림을 두 번 하지 않게 이 꼴만 자세히
+r1 = lambda v: None if v is None else (lambda z: z if abs(z * 10) % 10 != 5 else round(v / 1e8, 3))(round(v / 1e8, 1 if abs(v) >= 1e9 else 3)) if abs(v) < 1e11 else round(v / 1e8)   # 10억이 안 되는 값은 백만 원 밑까지 남긴다: 0.3 으로 줄인 값으로 나누면 증감률이 틀린다(HLB제약 영업이익 2,384%가 2,723%로)
+#   # 580.45 를 580.5 로 적으면 화면이 581 로 올린다. 반올림을 두 번 하지 않게 이 꼴만 자세히
 for g in sorted(glob.glob(f'{D}/detail-*.json')):
     d = json.load(open(g)); asof = max(asof, d.get('asof', ''))
     if d.get('cols'): cols, names = d['cols'], d['names']
@@ -69,18 +70,19 @@ def prior(co, path):
         if c not in co: continue
         R = co[c][7]; at = lambda q: (lambda i: R[i] if 0 <= i < len(R) else None)(Q.index(q) - co[c][6]); y = r['q'][:4]; o3, o4 = at(r['q']), at(y + 'Q4'); n1 = at(f'{int(y) + 1}Q1')
         if not o3 and n1 is not None:   # 올해 상장해 지난해 3분기 보고서가 없는 곳: 이번 보고서에 적힌 1년 전 석 달을 그대로 쓴다 (리센스메디컬 순손실 24.98억)
-            was[c] = {'q': r['q'], 'v': [round(r['v'][k][0], 1) if k in r['v'] and k in IS else None for k in cols], 'no': r['no'], 'say': 0, 'cut': y + 'Q4'}
+            was[c] = {'q': r['q'], 'v': [round(r['v'][k][0], 3 if abs(r['v'][k][0]) < 10 else 1) if k in r['v'] and k in IS else None for k in cols], 'no': r['no'], 'say': 0, 'cut': y + 'Q4'}
         if not o3: continue
         dif = {k: (v[0], o3[C[k]]) for k, v in r['v'].items() if o3[C[k]] is not None and abs(v[0] - o3[C[k]]) > max(.3, abs(o3[C[k]]) * .002)}
         if not dif: continue
-        w = {'q': r['q'], 'v': [r['v'][k][0] if k in r['v'] and k in IS else None for k in cols], 'no': r['no']}; w['v'] = [None if x is None else round(x, 1) if abs(x) < 1000 else round(x) for x in w['v']]
+        w = {'q': r['q'], 'v': [r['v'][k][0] if k in r['v'] and k in IS else None for k in cols], 'no': r['no']}; w['v'] = [None if x is None else round(x, 3) if abs(x) < 10 else round(x, 1) if abs(x) < 1000 else round(x) for x in w['v']]
         if c in FY: w['cut'] = r['q']
         w['say'] = int(any(k in ('rev', 'op', 'ni') and abs(a - b) >= max(1, abs(b) * .01) for k, (a, b) in dif.items())); w['cut'] = y + 'Q4'
         # 4분기 = 1년 - 9개월. 1년 보고서가 이미 새 기준이면 옛 9개월을 빼서 틀린 값이 된다 (삼성바이오로직스 3,086억). 새 9개월을 빼면 앞뒤 분기와 훨씬 잘 이어질 때만 고친다
         nine = [at(f'{y}Q{i}') for i in (1, 2, 3)]; k = 'rev'
         if c not in FY and o4 and n1 and all(nine) and k in r['v'] and None not in [x[C[k]] for x in nine + [o4, n1]]:
             old9, new9 = sum(x[C[k]] for x in nine), r['v'][k][1]; ref = (r['v'][k][0] + n1[C[k]]) / 2; e0, e1 = abs(o4[C[k]] / ref - 1), abs((old9 + o4[C[k]] - new9) / ref - 1)
-            if ref > 0 and abs(new9 / old9 - 1) > .005 and e1 < e0 / 2:
+            b = QB.get(c, {}).get('rev', {}).get('b')   # 원문으로 정한 곳은 그대로 (q4basis.py). 정하지 못한 곳만 앞뒤로 짐작하되, 다시 적은 1년 전 석 달 하나와 견줘도 그쪽일 때만
+            if b == '새' or not b and ref > 0 and abs(new9 / old9 - 1) > .005 and e1 < e0 / 2 and (QB.get(c, {}).get('same') or abs((old9 + o4[C[k]] - new9) / r['v'][k][0] - 1) < abs(o4[C[k]] / r['v'][k][0] - 1)):
                 w['cut'] = r['q']; w['y'] = [None] * len(cols)
                 for k in IS:
                     if k in r['v'] and None not in [x[C[k]] for x in nine + [o4]]:
@@ -88,7 +90,8 @@ def prior(co, path):
                     elif k != 'ni' and o4[C[k]] is not None: fix.append([c, co[c][0], y + 'Q4', k, o4[C[k]], None]); o4[C[k]] = None   # 9개월 값을 못 읽은 칸은 비운다
         was[c] = w
     return was, fix
-HERE = os.path.dirname(os.path.abspath(__file__)); was, fix = prior(co, HERE + '/prior.json'); json.dump(fix, open(HERE + '/prior-고친4분기.json', 'w'), ensure_ascii=False, indent=0)
+HERE = os.path.dirname(os.path.abspath(__file__)); QB = json.load(open(HERE + '/q4basis.json')) if os.path.exists(HERE + '/q4basis.json') else {}; ORG4 = {c: list(v[7][Q.index('2025Q4') - v[6]] or []) for c, v in co.items() if 0 <= Q.index('2025Q4') - v[6] < len(v[7])}
+was, fix = prior(co, HERE + '/prior.json'); json.dump(fix, open(HERE + '/prior-고친4분기.json', 'w'), ensure_ascii=False, indent=0)
 print('지난해 값을 다시 적은 곳', len(was), '화면에 알릴 곳', sum(w['say'] for w in was.values()), '4분기를 고친 칸', len(fix), sorted({f[1] for f in fix}))
 # 사업보고서와 이번 분기보고서의 앞 해 칸 (prioryear.py): 연간 증감의 바탕, 견줄 수 없는 분기, 다시 적은 지난해 말 잔액
 import prioryear
@@ -114,6 +117,37 @@ for c, q, k, o, n, w in Q4:
     L = mark.setdefault(c, []); e = next((x for x in L if x[0] == Q.index(q) and x[1] == w), None)
     if not e: L.append(e := [Q.index(q), w, [], []]); L.sort(key=lambda x: x[:2])
     e[2 if n is not None else 3].append(C[k]); (bad if n is None else mend.setdefault(c, [])).append([c, co[c][0], q, k, o, guard.WHY[w]] if n is None else (q, k, None if o is None else o * 1e8, n * 1e8, w))
+def basis(co, redo, was):
+    """원문으로 정한 4분기(q4basis.py)를 넣고, 어디부터 새 기준인지와 최근 1년을 맞춘다"""
+    n = 0; r0 = lambda v: round(v, 3) if abs(v) < 10 else round(v, 1) if abs(v) < 1000 else round(v)
+    for c, K in QB.items():
+        if c not in co or not ORG4.get(c) or not set(K) - {'same'}: continue
+        r = co[c][7][Q.index('2025Q4') - co[c][6]]; z = redo.setdefault(c, {}); w = was.get(c); K = {k: e for k, e in K.items() if k != 'same'}; old = lambda k: K.get(k, {}).get('b') not in (None, '새'); moved = []
+        for k, e in K.items():
+            o = r[C[k]]
+            if o is None or abs(o - e['q4']) > max(.6, .003 * abs(e['q4'])): r[C[k]] = r0(e['q4']); moved.append(k)
+            tot = [(co[c][7][Q.index(f'2025Q{i}') - co[c][6]] or [None] * 18)[C[k]] for i in (1, 2, 3, 4)]; yy = json_y[c]['2025'][k][0]; fits = None not in tot and abs(sum(tot) - yy) <= max(1, .005 * abs(yy))   # '사이': 한 해와 넷의 합이 다르면 한 해 값은 사업보고서의 것 (카카오)
+            z.get('y', {}).get('2025', {}).pop(k, 0) if old(k) and fits else z.setdefault('y', {}).setdefault('2025', {}).setdefault(k, r0(json_y[c]['2025'][k][0])); z['q4'] = [x for x in z.get('q4', []) if x != k] + ([] if old(k) else [k])
+            z['l'] = [x for x in z.get('l', []) if x != k] + ([k] if 'm' not in e and old(k) else []); z.get('m', {}).pop(k, 0)
+            if 'm' in e: z.setdefault('m', {})[k] = r0(e['m'])
+        if 'rev' in moved:
+            for k in ('cogs', 'gp', 'sga'): r[C[k]] = ORG4[c][C[k]] if old('rev') else None
+            if old('rev'): [z.get(x, {}).get('2025', {}).pop(k, 0) for x in ('y',) for k in ('cogs', 'gp', 'sga')]
+        if w and w['q'] == '2025Q3' and ('rev' in K or 'op' in K) and w['cut'] in ('2025Q3', '2025Q4'): w['cut'] = '2025Q4' if old('rev' if 'rev' in K else 'op') else '2025Q3'; old('rev') and w.pop('y', 0)
+        if moved: n += len(moved); mark.setdefault(c, []).append([Q.index('2025Q4'), 31 if all(old(k) for k in moved) else 22, [C[k] for k in moved], []]); mark[c].sort(key=lambda x: x[:2])
+        for x in ('y', 'm', 'l', 'q4'):
+            if x == 'y' and not z.get('y', {}).get('2025', 1): z['y'].pop('2025')
+            if x in z and not z[x]: del z[x]
+        if not z: del redo[c]
+    return n
+json_y = json.load(open(HERE + '/prior-year.json')); print('원문으로 정한 4분기 칸', basis(co, redo, was))
+for c, v in co.items():   # 4분기의 기준을 맞춘 뒤 원가의 뜻을 한 번 더
+    rows = {Q[v[6] + i]: dict(zip(cols, r)) for i, r in enumerate(v[7]) if r}; L = []
+    guard.oneline(rows, lambda q, k, x, w: x != rows[q][k] and (L.append((q, k, x, w)), rows[q].__setitem__(k, x)))
+    for q, k, x, w in L:
+        v[7][Q.index(q) - v[6]][C[k]] = x if x is None else round(x, 1); M = mark.setdefault(c, []); m = next((m for m in M if m[0] == Q.index(q) and m[1] == w), None)
+        if not m: M.append(m := [Q.index(q), w, [], []]); M.sort(key=lambda m: m[:2])
+        m[3 if x is None else 2].append(C[k])
 n9, n_ = prioryear.nine(co, Q, cols, HERE + '/prior-year.json', redo, was); print('1~9월을 보고서 값으로', len(n9), '1년 전 석 달을 보고서 값으로', n_)
 # 받은 자료에 없던 영업이익과 매출(증권사 따위)은 손익계산서에서, 보험사의 매출 자리에는 보험수익을 (finop.py, insrev.py). 까닭 20, 25
 for c, z in [*json.load(open(HERE + '/finop.json')).items(), *((c, {'rev': [*o['r'][1:], None], 'ins': 1}) for c, o in json.load(open(HERE + '/insrev.json')).items() if 'r' in o)]:
@@ -142,7 +176,7 @@ for c, L in (json.load(open(HERE + '/acctfill.json')) if os.path.exists(HERE + '
             if w['q'] == '2025Q3' and w['v'][C[k]] is None: w['v'][C[k]] = r1(e['v'] * 1e8); acct.setdefault(c, []).append([i, C[k], e['nm'], e['t']]); continue
         if r is None or r[C[k]] is not None: skip['이미 있음' if r else '분기 없음'] += 1; continue
         if any(i == m[0] and C[k] in m[3] for m in mark.get(c, [])): skip['까닭이 있어 비운 칸'] += 1; continue
-        if any((at(q) or [None] * 18)[C[k]] != x for q, x in e.get('less', {}).items()): skip['앞 분기 값이 바뀜'] += 1; continue
+        if any((lambda y: y is None or x is None or abs(y - x) > .06)((at(q) or [None] * 18)[C[k]]) for q, x in e.get('less', {}).items()): skip['앞 분기 값이 바뀜'] += 1; continue
         r[C[k]] = r1(e['v'] * 1e8) + 0; w = {'capex': 21, 'cfo': 26}[k] if e.get('less') else 20; M = mark.setdefault(c, []); m = next((m for m in M if m[0] == i and m[1] == w), None)
         if not m: M.append(m := [i, w, [], []]); M.sort(key=lambda m: m[:2])
         m[2].append(C[k]); acct.setdefault(c, []).append([i, C[k], e['nm'], e['t']])

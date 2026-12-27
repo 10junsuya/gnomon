@@ -102,15 +102,19 @@ def nib(t, con, B, FT=None):
         if nm in ('법인세',) or not V or len(V) != len(lines) or len(V) > 5: continue
         sg = next((z for z in itertools.product((1, -1), repeat=len(V)) if all(abs(sum(q * v[1][j] for q, v in zip(z, V)) - (now, was)[j]) <= .05 for j in (0, 1))), None)
         if not sg: continue
-        own = []; s0 = list(seen)
+        own = []; s0 = list(seen); lack = 0
         for s_, (n, (a, b)) in zip(sg, V):
             if abs(a - b) < 1: continue
             seen[0] += 1
             if T_ is None: T_ = [(q, [r for r in r_ if len(r[2]) == collections.Counter(len(x[2]) for x in r_).most_common(1)[0][0]]) for q, r_ in ((q, rows(z)) for q, z in blocks(L) if len(z) < 90 and nocash(q, z, CF_) and re.search('기타|영업외|금융|재무|외환|이자', ' '.join(L[max(0, q - 4):q]) + ' '.join(c[0] + (c[1] if len(c) > 1 else '') for _, c in z))) if 1 < len(r_) < 60 and any(ITEM.search(r[1]) for r in r_)]
             hit = deep(T_, a, b, L)
-            if not hit or wrong(hit, s_, L): continue
-            seen[1] += 1; own += [[q[0], round(s_ * q[1], 2), round(s_ * q[2], 2), q[3], *q[4:]] for q in hit]
-        own = [x for x in own if not fxtab.isfx(x[0])]; z = ((FT or {}).get('g') or {}).get(nm)   # 환율은 표 하나(fxtab.py)에서. 속을 못 읽은 묶음이면 말하지 않는다
+            if not hit or wrong(hit, s_, L): lack = 1; continue
+            seen[1] += 1; own += [[re.sub(r'^(?:\d+|[가-하])[.)] ?', '', q[0]), round(s_ * q[1], 2), round(s_ * q[2], 2), q[3], *q[4:]] for q in hit]
+        z = ((FT or {}).get('g') or {}).get(nm); fd = 0 if z else abs(sum(x[1] - x[2] for x in own if fxtab.isfx(x[0]))); own = [x for x in own if not fxtab.isfx(x[0])]
+        # 짝(평가이익과 평가손실)의 한쪽 줄만 읽었으면 그 항목이 얼마나 움직였는지 모른다. 말하지 않기로 한 환율이 더 크게 움직였으면 '크게 움직인 항목'이 아니다 (펄어비스 환율 +78억 → −423억)
+        st = lambda n: re.sub(r'\([^)]*\)|\s|(?:이익|손실|차익|차손|손익)$', '', re.sub(r'\([^)]*\)$', '', n)); two_ = collections.Counter(st(x[0]) for x in own)   # 이익 줄과 손실 줄을 다 읽은 것은 그대로 쓴다
+        own = [x for x in own if not (lack and two_[st(x[0])] < 2 and re.search('평가|처분|거래|환산|정산|파생', x[0])) and abs(x[1] - x[2]) > fd]
+        # 환율은 표 하나(fxtab.py)에서. 속을 못 읽은 묶음이면 말하지 않는다
         if z: own.append([f'{nm} 안의 환율 이익과 손실', z[0], z[1], 0, *[q[3] for q in sorted(z[2], key=lambda q: -abs(q[1] - q[2]))[:4]]])
         items += own
     two = (FT or {}).get('g') or {}; both = {}

@@ -17,5 +17,5 @@ for c, v in P['co'].items():
         if not g or not u or '3개월' not in head: continue
         L, op, ni = g
         if len(op) != 4 or any(r[I[k]] is None or abs(z / u - r[I[k]]) > max(1, abs(r[I[k]]) * .002) for k, z in (('op', op[0]), ('ni', ni[0]))): continue
-        R[c] = {'p': [round(op[2] / u, 2), round(ni[2] / u, 2)], 'b': [[re.sub(r'\s*\((?:손실|이익|비용|수익)\)$', '', m), round(s * z[0] / u, 2), round(s * z[2] / u, 2)] for m, s, z in L]}; break
+        R[c] = {'p': [round(op[2] / u, 2), round(ni[2] / u, 2)], 'b': [[re.sub(r'\s*\((?:손실|이익|비용|수익)\)$', '', m), round(s * z[0] / u, 2), round(s * z[2] / u, 2)] for m, s, z, *_ in L]}; break
 open(H + '/../src/nibelow.js', 'w').write('// tools/proni.py 가 만든다\nexport default ' + json.dumps(R, ensure_ascii=False, separators=(',', ':')) + ';\n'); print('장부 없는 회사', n, '줄까지 읽은 곳', len(R), [P['co'][c][0] for c in R][:30])

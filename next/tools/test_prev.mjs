@@ -12,6 +12,6 @@ for (const t of all) {
   if (R.length !== Q.length) bad.push([t, '질문을 잘못 나눔', R.length, Q.length]);
   R.forEach((r, i) => { n++; if (r.kept) return; const k = Q[i].includes('매출이') ? 0 : Q[i].includes('영업이익이') ? 1 : Q[i].includes('이익률') ? 2 : 3, s = r.q;
     if (k === 0) { if (!s.startsWith(`3분기 매출이 ${won(x.q.rev)}으로 1년 전보다 ${Math.abs(g3).toFixed(1)}% `) || (Math.abs(g3) >= .05 && !s.includes(g3 > 0 ? '늘었는데' : '줄었는데'))) bad.push([t, Q[i], s]); }
-    else if (k === 1) { if (s !== `3분기 영업이익이 ${won(x.q.op)}이었는데 4분기에도 이어집니까?`) bad.push([t, Q[i], s]); } else if (k === 2) { if (s !== `영업이익률이 ${x.q.opm.toFixed(1)}%였는데 유지됩니까?`) bad.push([t, Q[i], s]); } else if (s !== `재고가 ${won(x.q.inv)}인데 평가손실 가능성은 없습니까?`) bad.push([t, Q[i], s]); });
+    else if (k === 1) { if (s !== `3분기 영업이익이 ${won(x.q.op)}이었는데 4분기에도 이어집니까?`) bad.push([t, Q[i], s]); } else if (k === 2) { if (s !== `영업이익률이 ${x.q.opm.toFixed(1)}%였는데 유지됩니까?`) bad.push([t, Q[i], s]); } else if (s !== `재고가 ${x.q.inv < .005 ? `${Math.round(x.q.inv * 1e4)}만 원` : won(x.q.inv)}인데 평가손실 가능성은 없습니까?`) bad.push([t, Q[i], s]); });
 }
 console.log(`회사 ${all.length}곳, 질문 ${n}개, 틀림 ${bad.length}, 바꿀 수 있는 것 가운데 바꾼 것 ${hit}/${ask}`); bad.slice(0, 20).forEach(b => console.log('  틀림', b.join(' | '))); process.exitCode = bad.length ? 1 : 0;

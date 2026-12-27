@@ -20,6 +20,7 @@ import {afterAsks, afterOf, capAsk, newLineAsk, nowOf} from './proafter';
 import {alive} from './live';
 import {fresh, manyOf} from './dealfix';
 import {bigAfter} from './bigafter';
+import {leftTop} from './evtop';
 import {costOf, niGap, niQ, opTop, plainTax} from './proniask';
 import {newIn, buyLead, heads} from './probuyin';
 import {refit, etcAsks, stFact} from './asktold';
@@ -441,6 +442,8 @@ export function asks({P, t, D, f, LQ = '2026Q3', A = null, J = null, below = glo
   { const sg = out.filter(x => x.seg).map(x => x.seg.replace(/\s/g, '').slice(0, 6)), less = (bigOfCo(t)?.e || []).filter(e => e.k === 'less').map(e => String(e.no).slice(-6)), keep = out.filter(x => !(/^(segmove|segop|prodmove|j:seg)$/.test(x.id) && sg.some(n => x.q.replace(/\s/g, '').includes(n))) && !(/^v:(amt|slow)/.test(x.id) && less.some(n => x.id.replace(/\D/g, '') === n))); out.splice(0, out.length, ...keep); }
   /* 투자판단 관련 주요경영사항, 그리고 공시와 보고서에 이미 적힌 답 (asktold.js) */
   if (LQ >= '2026Q3') { const had = out.flatMap(x => (x.docs || []).map(d => d[1])), own = out.some(x => /^b:(own|sale)/.test(x.id)); etcAsks(t, had).filter(x => !(own && /hold/.test(x.id)) && !(x.id === 'e:coco' && out.some(z => /^(a:coco|b:fund)/.test(z.id)))).forEach(x => out.push({...x, who: /^e:(due|coco|fill)/.test(x.id) ? CFO : /^e:bigcon/.test(x.id) ? BIZ : CEO})); out.splice(0, out.length, ...refit(out, t)); }
+  /* 개요가 크다고 한 공시인데 위의 규칙이 묻지 않은 것 (evtop.js) */
+  if (LQ === '2026Q3') for (const z of leftTop(t)) if (!out.some(x => (x.docs || []).some(d => d[1] === z.no))) out.push({id: `x:${z.ty}`, k: `x:${z.ty}`, sec: 'big', g: '공시', who: ['con', 'end', 'stop', 'inv'].includes(z.ty) ? BIZ : ['cbback', 'loan', 'guar', 'paid', 'cb', 'loss'].includes(z.ty) ? CFO : CEO, w: 2.5, big: 0, tp: [`no${z.no}`], q: `${z.s} ${z.q}`, ev: [['공시', `${z.no.slice(0, 4)}년 ${+z.no.slice(4, 6)}월 ${+z.no.slice(6, 8)}일`, '']], docs: [['공시', z.no]], n: []});
   if (out.some(x => x.id === 'b:stay')) { const i = ST.findIndex(x => x.id === 'st:list'); if (i >= 0 && statesOf(t).some(x => delistOf(t, x))) out.splice(out.findIndex(x => x.id === 'b:stay'), 1); else if (i >= 0) ST.splice(i, 1); }
   out.forEach(x => { x.q = x.q.replace(/1년 전에는 (영업|순)(이익|손실) (?:0|0만) 원이었는데/, '1년 전에는 $1$2이 거의 없었는데').replace(/^영업(이익|손실) (\S+(?: \S+억)? 원), 순(이익|손실) 0만 원으로 .+? 차이가 납니다\./, '영업$1은 $2인데 순$3은 거의 없습니다.').replace(/최근 1년 영업으로 현금 0만 원이 (?:나갔|들어왔)습니다\./, '최근 1년 영업으로 오간 현금은 거의 없습니다.'); });
   const seen = new Set(), last = new Set(), uniq = answered(J, out).sort((a, b) => (b.big || 0) - (a.big || 0) || (b.src && b.docs?.length ? 1.5 : 0) + b.w - (a.src && a.docs?.length ? 1.5 : 0) - a.w || (a.id < b.id ? -1 : 1)).filter(x => { const l = x.q.split(/(?<=[.?]) /).at(-1).replace(/[\d,.]+/g, '#'); if (x.tp?.some(z => seen.has(z))) return false; if (last.has(l)) { if (!/^a:/.test(x.id) || last.has(x.n[0])) return false; [x.q, x.n] = [`${x.q.slice(0, x.q.length - x.q.split(/(?<=[.?]) /).at(-1).length)}${x.n[0]}`, []]; } x.tp?.forEach(z => seen.add(z)); last.add(l); return true; });
