@@ -1,0 +1,4 @@
+/* 내 숫자: 글자는 14px 아래로 내려가지 않는다 */
+.term .mn :is(th, td, p, select, .xlf, .xdf, .tlink, .xls span), .term .mn tr.g th, .term .mn thead th, .term .mn .tseg button, .term .mns :is(th, td, p, li, small, h3, .open, .aka button) { font-size: 14px; }
+.mn header { flex-wrap: wrap; row-gap: 6px; } .mn .xls + p, .mn .xls ~ p { padding-top: 8px; } .mns .mnw { margin: 0 0 6px; line-height: 1.5; word-break: keep-all; }
+.term .mn .xlf { margin: 0; }

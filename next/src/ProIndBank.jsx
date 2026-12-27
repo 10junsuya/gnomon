@@ -5,7 +5,7 @@ import {saveXlsx} from './proxlout';
 import Wrong from './ProWrong';
 import IndMenu from './indmenu';
 import {hilo, moved, qmoved} from './proindsay';
-import {bankNow, nonint, ccr, share, room, yoy, OPEN} from './proindnow';
+import {bankNow, whyCount, nonint, ccr, share, room, yoy, OPEN} from './proindnow';
 import {useEffect, useMemo, useRef, useState} from 'react';
 import './proco.css';
 import './proind.css';
@@ -51,13 +51,13 @@ const uniq = a => a.filter((x, i) => a.findIndex(y => y[1][1] === x[1][1]) === i
 /* ECharts 한 칸. opt(C, w) 가 설정을 만들고, 누르면 pick(이름표 번호) */
 let lib; const load = () => (lib ??= js('./lib/chart-desk.js', () => window.NomonDesk).catch(() => { lib = null; }));
 const cv = document.createElement('canvas').getContext('2d', {willReadFrequently: true}), rgb = (el, n) => { cv.fillStyle = getComputedStyle(el).getPropertyValue(n); cv.fillRect(0, 0, 1, 1); const [r, g, b] = cv.getImageData(0, 0, 1, 1).data; return `rgb(${r},${g},${b})`; };
-function EC({h, opt, dep, pick, label, after}) {
+export function EC({h, opt, dep, pick, label, after}) {
   const box = useRef(null), ch = useRef(null), pk = useRef(pick), [w, setW] = useState(0); pk.current = pick;
   useEffect(() => { let c, ro, off = false; load().then(E => { if (off || !E || !box.current) return; c = ch.current = E.init(box.current, null, {renderer: 'svg'}); setW(box.current.clientWidth); ro = new ResizeObserver(() => { c.resize(); setW(box.current?.clientWidth || 0); }); ro.observe(box.current); c.on('click', e => pk.current?.(e)); }); return () => { off = true; ro?.disconnect(); c?.dispose(); ch.current = null; }; }, []);
   useEffect(() => { if (!w || !ch.current) return; const el = box.current, C = Object.fromEntries(['ink', 'ink-2', 'muted', 'rule', 'rule-2', 'paper', 'accent', 'accent-deep', 'glyph-1', 'glyph-2', 'glyph-3', 'error'].map(n => [n, rgb(el, `--color-${n}`)])), font = getComputedStyle(el).fontFamily, tx = {color: C.muted, fontSize: 14, fontFamily: font}; ch.current.setOption({animation: false, textStyle: {fontFamily: font}, ...opt(C, tx, w)}, true); after?.(ch.current, w); }, [w, h, dep]);
   return <div ref={box} className="bkc" style={{height: h}} role="img" aria-label={label} />;
 }
-const yAx = (C, tx, o) => ({type: 'value', splitLine: {lineStyle: {color: C.rule}}, axisLabel: {...tx, formatter: v => `${+v.toFixed(2)}`.replace('-', '−') + (o.u || '')}, ...o.x});
+export const yAx = (C, tx, o) => ({type: 'value', splitLine: {lineStyle: {color: C.rule}}, axisLabel: {...tx, formatter: v => `${+v.toFixed(2)}`.replace('-', '−') + (o.u || '')}, ...o.x});
 /* 끝 이름이 겹치지 않게 위아래로 벌린다 */
 const spread = (names, last, lo, hi, at) => (c, w) => { const a = last.map((v, j) => ({j, y: v == null ? null : c.convertToPixel({yAxisIndex: 0}, v)})).filter(o => o.y != null).sort((p, q) => p.y - q.y), out = []; a.forEach((o, k) => { o.y = Math.max(o.y, k ? a[k - 1].y + 16 : lo); }); for (let k = a.length - 1, mx = hi; k >= 0; k--, mx -= 16) if (a[k].y > mx) a[k].y = mx; else mx = a[k].y; a.forEach(o => { out[o.j] = o.y; }); c.setOption({series: names.map((_, j) => ({labelLayout: out[j] == null ? {} : {x: w - 112, y: out[j]}}))}); const el = c.getDom(); el.querySelector('.bkl2')?.remove(); const NS = 'http://www.w3.org/2000/svg', v = document.createElementNS(NS, 'svg'); v.setAttribute('class', 'bkl2'); v.setAttribute('aria-hidden', 'true'); at.forEach((q, j) => { if (out[j] == null || q == null) return; const [x0, y0] = c.convertToPixel({xAxisIndex: 0, yAxisIndex: 0}, [q, last[j]]), x1 = w - 115, p = document.createElementNS(NS, 'path'); p.setAttribute('d', `M${x0 + 6} ${y0}H${Math.max(x0 + 8, x1 - 24)}L${x1 - 5} ${out[j]}H${x1}`); if (x1 - x0 > 60) p.setAttribute('stroke-dasharray', '2 3'); v.append(p); }); el.append(v); };
 
@@ -247,19 +247,19 @@ const NW = {
 };
 const nv = (k, v) => (NW[k].u === '억' ? won(v) : `${f2(v)}%`), Pc = ({x, y}) => { const v = yoy(x, y); return v == null ? null : <small className="bkd">{dl(v, 1)}%</small>; };
 function Now({D, I, s, set, tab}) {
-  const N = useMemo(() => bankNow(D), [D]), X = I.map(t => [t, D.G[t]]), k = s.k in NW || s.k === 'rm' ? s.k : 'nic', on = (t, c) => ({className: t === s.t && c === k ? 'cell' : '', onClick: () => set({t, k: c})});
+  const N = useMemo(() => bankNow(D), [D]), wc = useMemo(() => whyCount(D, HOLD), [D]), X = I.map(t => [t, D.G[t]]), k = s.k in NW || s.k === 'rm' ? s.k : 'nic', on = (t, c) => ({className: t === s.t && c === k ? 'cell' : '', onClick: () => set({t, k: c})});
   return <><div className="nwh"><h2>그래서 지금 무엇이 바뀌었나 <small>2026년 1~9월을 1년 전, 2025년 말과 견주면</small></h2><p>{N.head}</p></div>
     <table className="tt nwq"><tbody>{N.rows.map(([q, a, v]) => <tr key={q} onClick={() => tab(v)}><th scope="row"><button type="button">{q}</button></th><td className="l">{a}</td></tr>)}</tbody></table>
     <div className="tch"><div className="chd"><h2>순이익<small>조 원, 지배주주 몫</small></h2><span className="cs"><i className="bx on" />2026년 1~9월</span><span className="cs"><i className="bx o" />2025년 1~9월</span></div>
       <EC h={236} dep={JSON.stringify([I, s.t])} label={X.map(([, m]) => `${m._} ${won(g0(m, 'nic', 'a'))}`).join(', ')} pick={e => set({t: I[e.dataIndex], k: 'nic'})} opt={(C, tx) => ({grid: {left: 52, right: 16, top: 24, bottom: 30}, xAxis: {type: 'category', data: X.map(([, m]) => m._.replace(/금융지주$|지주$|금융$/, '')), axisTick: {show: false}, axisLine: {lineStyle: {color: C['ink-2']}}, axisLabel: {...tx, color: C['ink-2'], interval: 0}}, yAxis: yAx(C, tx, {u: '조', x: {min: 0}}), series: [['p', 14], ['a', 26]].map(([p, w]) => ({type: 'bar', barWidth: w, barGap: '15%', cursor: 'pointer', itemStyle: p === 'p' ? {color: C.paper, borderColor: C.muted, borderWidth: 1} : undefined, data: X.map(([t, m]) => { const v = g0(m, 'nic', p) / 1e4; return p === 'p' ? v : {value: v, itemStyle: {color: t === s.t ? C.accent : C['glyph-3']}, label: {show: true, position: 'top', color: C.ink, fontWeight: 600, fontSize: 14, fontFamily: tx.fontFamily, formatter: () => v.toFixed(2)}}; })}))})} /></div>
-    <h2 className="nwt">같은 잣대로 견주기 <small>상장 은행지주와 은행, 연결 기준. 숫자를 누르면 원문</small></h2>
-    <table className="tt bkt two nwx"><thead><tr><th>회사</th>{[['nic', '순이익, 조'], ['nii', '순이자이익, 조'], ['non', '비이자이익, 조'], ['shr', '비이자이익의 몫'], ['ccr', '대손비용률'], ['npl', '고정이하여신'], ['cet', 'CET1'], ['rm', '회사 기준 위 자본, 조']].map(([c, t]) => <th key={c} className={c === k ? 'on' : ''}>{t}</th>)}</tr></thead>
+    <h2 className="nwt">같은 잣대로 견주기 <small>상장 은행지주와 은행, 연결 기준. 숫자를 누르면 원문</small></h2>{wc && <p className="tno nwc">{wc}</p>}
+    <table className="tt bkt two nwx"><thead><tr><th>회사</th>{[['nic', '순이익, 조'], ['nii', '순이자이익, 조'], ['non', '비이자이익, 조'], ['shr', '비이자이익의 몫'], ['ccr', '대손비용률'], ['npl', '고정이하여신'], ['cet', 'CET1'], ['rm', '회사 기준 위 자본, 조']].map(([c, t]) => <th key={c} className={c === k ? 'on' : ''}>{t}<small className="bkd nwb">{c === 'rm' ? '기준 비율' : NW[c].e ? '작년 말과' : '1년 전과'}</small></th>)}</tr></thead>
       <tbody>{TY.map(([ty, n]) => { const R = X.filter(x => GT[x[0]] === ty); return R.length > 0 && [<Grp key={ty} n={ty === 'si' || ty === 'ji' ? `은행지주, ${n} 계열` : n} c={9} />, ...R.map(([t, m]) => { const rm = room(m, D.TGT[t]); return <tr key={t} className={t === s.t ? 'on' : ''}><th scope="row"><button type="button" onClick={() => set({t})}>{m._}</button></th>
         {['nic', 'nii', 'non'].map(c => <td key={c} {...on(t, c)}>{(z => (z == null ? '–' : `${z < 0 ? '−' : ''}${(Math.abs(z) / 1e4).toFixed(2)}`))(NW[c].f(m, 'a'))}<Pc x={NW[c].f(m, 'a')} y={NW[c].f(m, 'p')} /></td>)}
         <td {...on(t, 'shr')}>{f1(share(m, 'a'))}%<Dv v={df(share(m, 'a'), share(m, 'p'), 1)} n={1} /></td><td {...on(t, 'ccr')}>{f2(ccr(m, 'a'))}%<Dv v={df(ccr(m, 'a'), ccr(m, 'p'))} /></td>
         {['npl', 'cet'].map(c => { const a = g0(m, c, 'a'), b = g0(m, c, 'b'); return <td key={c} {...on(t, c)}>{a == null ? (b == null ? '–' : `${f2(b)}%`) : `${f2(a)}%`}{a == null ? b != null && <small className="bkd">25년 말</small> : <Dv v={df(a, b)} />}</td>; })}
         <td {...on(t, 'rm')}>{rm ? `${rm.v < 0 ? '−' : ''}${(Math.abs(rm.v) / 1e4).toFixed(2)}` : '–'}{D.TGT[t] && <small className="bkd">{D.TGT[t][0]}% 기준</small>}</td></tr>; })]; })}</tbody></table>
-    <p className="tno iun">작은 숫자는 순이익부터 대손비용률까지 1년 전 같은 기간과의 차이(%, %p), 고정이하여신비율과 CET1은 2025년 말과의 차이(%p)예요. "25년 말"이라고 적힌 칸은 3분기보고서에 9월 말 값이 없는 곳이에요. 마지막 칸은 회사가 주주환원의 기준으로 적은 비율보다 위에 있는 자본이고, 배당을 얼마나 할지를 뜻하지 않아요. 우리금융지주와 케이뱅크는 이런 비율을 적지 않았고, 카카오뱅크는 시중은행 평균을 기준으로 써서 비웠어요.</p></>;
+    <p className="tno iun">작은 숫자는 칸 머리에 적은 때와의 차이예요. 금액은 %, 비율은 %p예요. "25년 말"이라고 적힌 칸은 3분기보고서에 9월 말 값이 없는 곳이에요. 마지막 칸은 회사가 주주환원의 기준으로 적은 비율보다 위에 있는 자본이고, 배당을 얼마나 할지를 뜻하지 않아요. 우리금융지주와 케이뱅크는 이런 비율을 적지 않았고, 카카오뱅크는 시중은행 평균을 기준으로 써서 비웠어요.</p></>;
 }
 function NowSide({D, t, k}) {
   const m = D.G[t], why = D.WHY[t] != null && <><h3>회사가 적은 설명</h3><Line D={D} x={[0, D.WHY[t]]} /></>;

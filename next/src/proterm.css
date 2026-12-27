@@ -1,0 +1,7 @@
+/* 용어 풀이: 점선 밑줄 하나. 누르는 링크의 실선과 갈라 보이게 점선으로, 색은 옅은 글자색 */
+::highlight(lex) { text-decoration: underline dotted 1px oklch(50% 0.018 258); text-underline-offset: 3px; }
+.lexh, .lexh .term * { cursor: pointer !important; }
+.tright[data-lex] > :not(.lexs) { display: none !important; } .tright[data-lex] { overflow-y: auto; } .tright:not([data-lex]) > .lexs { display: none; }
+.lexs h2:focus { outline: none; } .term .lexs .lexd { margin: 6px 0 0; font-size: 15px; line-height: 1.6; color: var(--color-ink); word-break: keep-all; text-wrap: pretty; }
+.lexs .how { word-break: keep-all; } .lexw { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 16px; } .lexw li { padding: 5px 0; break-inside: avoid; } .term .lexw .open { text-align: left; }
+.tfoot .r { order: 2; } .term .tfoot .lexb { order: 1; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-rule-2); }

@@ -1,9 +1,12 @@
 // 공시 한 건이 무슨 일인지 한 줄. 원문에서 읽은 칸(tools/proevx.py)만 쓰고, 못 읽은 칸은 말하지 않는다. 시험: node tools/test_evline.mjs
+import {saidOf} from './mktday.js';
 const bat = s => { const c = String(s).replace(/\([^)]*\)$|[^가-힣A-Za-z0-9]+$/g, '').trim().at(-1)?.charCodeAt(0); return c >= 0xac00 && c <= 0xd7a3 ? (c - 0xac00) % 28 : /[lmnr136780]$/i.test(s) ? 1 : 0; };
 const iga = s => s + (bat(s) ? '이' : '가'), ro = s => s + ((n => n && n !== 8)(bat(s)) && !/%$/.test(s) ? '으로' : '로'), eul = s => s + (bat(s) ? '을' : '를'), wa = s => s + (bat(s) ? '과' : '와');
 export const money = v => { const e = Math.round(v / 1e8), j = Math.floor(e / 1e4), r = e % 1e4; return v < 1e6 ? `${Math.round(v).toLocaleString('ko-KR')}원` : v < 1e8 ? `${Math.round(v / 1e4).toLocaleString('ko-KR')}만 원` : `${j ? `${j.toLocaleString('ko-KR')}조` : ''}${j && r ? ' ' : ''}${r || !j ? `${r.toLocaleString('ko-KR')}억` : ''} 원`; };
 const ym = d => `${d.slice(0, 4)}년 ${+d.slice(4, 6)}월`, day = d => `${ym(d)} ${+d.slice(6)}일`, KIN = /^(?:해외 ?)?(?:종속회사|종속기업|자회사|계열회사|계열사|손자회사)$/;
 /* 원문의 긴 글을 뜻이 끊기지 않게 줄인다 */
+/* 옆 칸에 보일 원문 칸. 시가배당률은 주가를 넣은 값이라 보이지 않는다 (주가 값은 쓰지 않는다) */
+export const rawOf = i => (i?.raw || []).filter(([a]) => !/시가 ?배당/.test(a));
 const cut = (s, n = 90) => { const x = String(s || '').replace(/^\s*(?:[-*·]|\d+[.)]|[가-하][.)])\s*/, '').trim(); if (x.length <= n) return x.replace(/[.…]+$/, ''); const m = x.slice(0, n).search(/[.;,]\s[^.;,]*$/); return m > n * .45 ? x.slice(0, m) : x.slice(0, n).replace(/\s\S*$/, '') + '…'; };
 const join = a => a.filter(Boolean).join(', ');
 /* '증자 전 주식의 17667.15%'처럼 뜻 없는 비율은 말하지 않는다. 자회사의 증자 비율은 3배가 넘으면 빼고, 나머지는 10배가 넘으면 몇 배로 */
@@ -25,7 +28,9 @@ export const guess = i => { const w = i.ty === 'mkt' && !i.off ? WHYT.find(([k])
 export function evLine(i) {
   if (!i) return ''; const r = k => (i.raw || []).find(x => x[0] === k)?.[1] || '', any = (...k) => k.map(r).find(Boolean) || '', why = (i.fix || []).map(f => f[3]).filter(Boolean).at(-1), A = i.amt > 0 ? money(i.amt) : i.won ? `${i.won} 원` : '', P = PER(i), kin = KIN.test(r('회사와의 관계')) ? `${r('회사와의 관계').replace(/^해외 ?/, '')} ` : '', W = i.who ? (['ma', 'sell', 'inv'].includes(i.ty) ? '' : kin) + i.who : '', by = i.sub ? `${i.sub === '자회사' ? '자회사' : `자회사 ${i.sub}`}의 일. ` : '', goal = k => (k ? `. ${cut(k)}` : '');
   const say = s => (s ? (by + s).replace(/\.\. /g, '. ').replace(/\.\s*$/, '').replace(/\s{2,}/g, ' ') : '');
+  if (i.u && i.ty === 'mkt' && saidOf(i.no)) return say(saidOf(i.no));
   if (i.u) return [guess(i), why && `고친 까닭: ${cut(why)}`].filter(Boolean).join('. ');
+  if (i.ty === 'mkt' && saidOf(i.no)) return say(saidOf(i.no));
   if (i.ln && !i.off) return say(i.ln.replace('{A}', A || '돈'));
   if (i.off && r('정한 날') && (r('까닭') || r('거둬들인 금액') || r('처음 정한 날'))) { const d = r('처음 정한 날').replace(/\D/g, ''), a = +r('거둬들인 금액').replace(/\D/g, ''); return say(`${d ? `${day(d)}에 정한 ` : '앞서 정한 '}${a ? `${money(a)}짜리 ` : ''}일을 거둬들임${r('까닭') ? goal(cut(r('까닭'), 90)) : ''}`); }
   if (r('내용') && r('정한 날') && !['etc', 'plan'].includes(i.ty)) return say(cut(r('내용'), 110));   // 철회 알림처럼 글로만 적은 것
@@ -42,7 +47,7 @@ export function evLine(i) {
     case 'ma': return say(join([A ? `${W ? `${W}에게서 ` : ''}${A}에 사기로 함` : '사기로 함', P, r('거래 뒤 지분율') && `거래 뒤 지분율 ${r('거래 뒤 지분율')}`]) + goal(any('취득 목적', '목적')));
     case 'sell': return say(join([A ? `${W ? `${W}에 ` : ''}${A}에 팔기로 함` : '팔기로 함', P, r('거래 뒤 지분율') && `거래 뒤 지분율 ${r('거래 뒤 지분율')}`]) + goal(any('처분 목적', '목적')));
     case 'merge': return say(cut(any('방식', '새 회사가 할 일', '비율', '합병 비율'), 100) + goal(cut(r('목적'), 60)));
-    case 'div': return say(join([A && `모두 ${eul(A)} 나눠 주기로 함`, r('나눠 줄 보통주') && `보통주 ${eul(r('나눠 줄 보통주'))} 나눠 주기로 함`, r('시가배당률') && `주가의 ${r('시가배당률')}`, i.end && `${day(i.end)}에 지급`]));
+    case 'div': return say(join([A && `모두 ${eul(A)} 나눠 주기로 함`, r('나눠 줄 보통주') && `보통주 ${eul(r('나눠 줄 보통주'))} 나눠 주기로 함`, r('한 주에 (보통주)') && `보통주 한 주에 ${r('한 주에 (보통주)').replace(/ ?원$/, '')}원`, i.end && `${day(i.end)}에 지급`]));
     case 'burn': return say(join([r('소각할 보통주') ? `보통주 ${eul(r('소각할 보통주'))} 없애기로 함` : '자기주식을 없애기로 함', A && `${A}어치`, P]));
     case 'buy': return say(join([A ? `${A}어치 자기 주식을 사기로 함` : `자기 주식 ${eul(r('살 보통주'))} 사기로 함`, i.end && `${ym(i.end)}까지`]) + goal(r('목적')));
     case 'unbuy': return say(join([`${A ? `${A}짜리 ` : ''}자기주식 신탁을 끝내기로 함`]) + goal(any('사유')));

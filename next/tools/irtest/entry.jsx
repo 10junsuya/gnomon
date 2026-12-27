@@ -5,6 +5,10 @@ export {parse, run} from '../../src/proseek'; export * as was from '../../src/pr
 export * as lex from '../../src/prolex';
 export {KN, NIP} from '../../src/proknown'; export {KICS} from '../../src/prokics';
 export * as nc from '../../src/newco'; export * as bi from '../../src/probuyin';
+export {headOf} from '../../src/proaskhead';
+export * as nic from '../../src/nicname';
+export {delistOf} from '../../src/delist';
 export * as nb from '../../src/nowbig'; export {haltSay} from '../../src/bigev';
 export * as bev from '../../src/bigev';
 export {atSign} from '../../src/proai';
+export {gapOf, pid} from '../../src/ProAsk';

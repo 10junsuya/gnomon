@@ -171,7 +171,7 @@ for (const t of all.filter(c => P.co[c])) {
   for (const z of list) { nq++; const parts = z.q.split(/(?<=[.?]) (?=[^)])/); x.bl = null;
     for (const s of parts) {
       if (s.endsWith('?')) { for (const [r, f] of inQ) { const m = r.exec(s); if (m) { ns++; if (!f(x, ...m.slice(1))) bad.push([t, z.id, s]); } } continue; }
-      if (L.nc.bigBuys(t).some(b => b.say.includes(s)) || (m => !!m && [m.revSay, m.invSay].some(v => v.includes(s)))(L.nc.mixOf(t, {rev: x.q.rev, was: x.y.rev}))) { ns++; continue; }
+      if ([...L.nc.bigBuys(t), ...L.nc.lastYear(t)].some(b => b.say.includes(s)) || (m => !!m && [m.revSay, m.invSay].some(v => v.includes(s)))(L.nc.mixOf(t, {rev: x.q.rev, was: x.y.rev}))) { ns++; continue; }
       const h = facts(x, P.co[t][4] === '12' ? s : s.replace('가동률이 지난 회계연도', '가동률이 지난해').replace(/이번 회계연도 들어 [789]월까지/, '올해 1~9월')); ns++; if (!h) { odd[s.replace(/[\d,.]+/g, '#')] = [t, z.id, s]; continue; } tally[h.r] = (tally[h.r] || 0) + 1; if (!h.ok) bad.push([t, z.id, s]); }
     const last = parts.at(-1); if (!last.endsWith('?')) bad.push([t, z.id, '물음으로 끝나지 않음: ' + z.q]); if (seen.has(last)) bad.push([t, z.id, '한 회사에서 같은 물음: ' + last]); seen.add(last); if (/undefined|NaN|null|\[object|Infinity| {2}|…/.test(z.q.replace(/…/, ''))) bad.push([t, z.id, z.q]); }
 }

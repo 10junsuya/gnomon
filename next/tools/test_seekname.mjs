@@ -1,0 +1,7 @@
+// findName 시험: 들은 말 그대로의 물건 이름 → 품목, 넓힘, 글, 없음. node tools/test_seekname.mjs
+import {X} from './seek_load.mjs';import {findName, useNames} from '../src/proseekname.js';import {run} from '../src/proseek.js';
+let bad = 0;const ok = (n, z, d = '') => { if (!z) bad++; console.log(z ? '통과' : '실패', n, d); };useNames(X);
+for (const [w, f, used] of [['치매약', 'goods', '치매치료제'], ['탈모약', 'goods', '탈모치료제'], ['돼지고기', 'goods', '돈육'], ['에어백', 'goods'], ['낚싯대', 'text'], ['캡슐커피', 'wide'], ['가스계량기', 'wide'], ['비행기 부품', 'none'], ['쿠르릉', 'none'], ['은행', 'goods'], ['라면을 만드는 회사', 'goods']]) { const r = findName(w); ok(w, r.found === f && (!used || r.used.includes(used)), `${r.found} ${r.goods.length}/${r.text.length}/${r.wide?.list.length ?? '-'} ${r.say}`); }
+{ const A = ['치매약', '안테나', '캡슐커피', '돈육', '고양이 사료'].map(w => findName(w)), off = A.filter(r => { const h = new Set(run([r.c], X).hit.map(z => z.code)); return [...(r.found === 'wide' ? r.wide.list : [...r.goods, ...r.text])].some(z => !h.has(z.code)); }); ok('돌려준 조건으로 찾으면 그 회사들이 나온다', !off.length, off.map(r => r.name).join()); }
+{ const r = findName('휴대폰 케이스'); ok('끝말을 버리고 넓히지 않는다', r.wide === null && r.goods.length < 10, `${r.goods.map(z => z.n)}`); const t = findName('치매약'); ok('근거가 있다', [...t.goods, ...t.text].every(z => z.code && z.n && z.why)); ok('빈 이름과 이상한 이름', ['', null, '???', '가'.repeat(99), '⟪글:3⟫'].every(w => findName(w).found === 'none')); }
+process.exitCode = bad ? 1 : 0;

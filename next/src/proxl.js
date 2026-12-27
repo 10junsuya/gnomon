@@ -59,14 +59,15 @@ export function signOf(k, line, {past = null, mul = 0, col = -1, want = null, op
 export const allow = (k, raw) => { const {b, qual} = tidy(raw); return !!b && !BARE.test(b) && !qual && !PART.test(b) && !NOT[k]?.test(b); };
 
 /* 머리 이름을 [해, 분기, 누적인가, 예산인가] 로. 해: 두 자리, 이번(당기)이면 'now', 앞(전기, 전년)이면 'old' */
+const GOAL = /예산|목표|계획|컨센서스|budget|plan|target|consensus/i;   // 추정(4Q26E)과 달리 스스로 고르지 않는 열
 export function period(h) {
   const x = String(h).normalize('NFKC').replace(/[’‘`´]/g, "'").replace(/\s+/g, ' '), z = x.replace(/\s/g, ''); let m, y = null, q = null;
-  const plan = /예산|목표|계획|전망|추정|컨센서스|budget|plan|forecast|target|estimate|\(E\)|\dE$/i.test(x), diff = /증감|차이|대비|달성|yoy|qoq|비율|구성비|비중|%/i.test(x);
-  if ((m = /20(\d\d)/.exec(z)) || (m = /'(\d\d)/.exec(z)) || (m = /FY(\d\d)/i.exec(z)) || (m = /(?<!\d)(\d\d)(?:년|\.[1-4]Q|[.\/][01]\d)/i.exec(z)) || (m = /[1-4]Q(\d\d)(?!\d)/i.exec(z)) || (m = /Q[1-4]'?(\d\d)(?!\d)/i.exec(z)) || (m = /\((\d\d)\)/.exec(z))) y = +m[1];
+  const plan = /예산|목표|계획|전망|추정|컨센서스|budget|plan|forecast|target|estimate|\(E\)|\dQ?[EF](?![a-z])/i.test(x), est = plan && !GOAL.test(x), diff = /증감|차이|대비|달성|yoy|qoq|비율|구성비|비중|%/i.test(x);
+  if ((m = /20(\d\d)/.exec(z)) || (m = /'(\d\d)/.exec(z)) || (m = /FY(\d\d)/i.exec(z)) || (m = /(?<!\d)(\d\d)(?:년|[.\/-][1-4]Q|[.\/][01]\d)/i.exec(z)) || (m = /[1-4]Q(\d\d)(?!\d)/i.exec(z)) || (m = /Q[1-4]'?(\d\d)(?!\d)/i.exec(z)) || (m = /\((\d\d)\)/.exec(z))) y = +m[1];
   if ((m = /([1-4])(?:\/4)?(?:분기|Q)/i.exec(z)) || (m = /Q([1-4])/i.exec(z))) q = +m[1]; else if (/(?<!\d)10월?[~\-–]12월?/.test(z)) q = 4; else if (/(?<!\d)0?7월?[~\-–]0?9월?/.test(z)) q = 3; else if (/(?:년|[.\/-])12(?:월|[.\/-]3[01]|$|말|\D)/.test(z) && !/[~–]|1월?-/.test(z)) q = 'end';
   const cum = /누적|누계|연간|YTD|당해|한해|1년|FY/i.test(z) || /(?<!\d)0?1월?[~\-–](12|0?[69])월?/.test(z) || (y != null && q == null && !/\d월/.test(z)), mon = q == null && (m = /(?<!\d)(\d{1,2})월/.exec(z)) ? +m[1] : null;
   if (y == null) y = /전년|전기|전분기|전반기|작년|지난해|직전|previous|prior|last/i.test(z) ? 'old' : /당기|당분기|당반기|당해|당월|이번|금년|올해|금기|current|this/i.test(z) ? 'now' : null;
-  return {y, q, cum, plan, diff, mon, sep: /별도|개별|separate|단독/i.test(z), con: /연결|consolidated/i.test(z)};
+  return {y, q, cum, plan, est, diff, mon, sep: /별도|개별|separate|단독/i.test(z), con: /연결|consolidated/i.test(z)};
 }
 const ISPER = v => { const p = period(v); return typeof v === 'string' && v.trim().length < 24 && (p.q != null || p.y === 'now' || p.y === 'old' || (p.y != null && p.cum) || p.mon != null); };
 /* 분기가 줄로 선 표(항목이 머리에 있음)면 눕힌다 */
@@ -100,6 +101,9 @@ export function colOf(S, {year = 26, quarter = 4, fs = ''} = {}) {
   fs = fsOf(fs);
   const no = {i: -1, cum: false}, X = S.heads.map((h, i) => ({i, h, ...period(h)})), old = new RegExp(`([1-4])\\s*분기|([1-4])Q`, 'i').exec((S.top || '').replace(/\d{2,4}\s*년/g, '')), tq = old ? +(old[1] || old[2]) : null, say = X.some(x => x.y != null);
   let A = X.filter(x => !x.plan && !x.diff && x.y !== 'old' && (x.y == null || x.y === 'now' || x.y === year)); if (A.some(x => x.con) && A.some(x => x.sep)) A = A.filter(x => (fs === '별도' ? x.sep : x.con)); if (say && A.some(x => x.y === year || x.y === 'now')) { if (A.some(x => x.y == null && x.q === quarter && !x.cum) && !A.some(x => x.y != null && x.q === quarter && !x.cum)) return no; A = A.filter(x => x.y != null); }
+  /* 아직 발표하지 않은 분기는 모델에 추정(4Q26E, 2026년 4분기 추정)으로만 적힌다. 그 분기의 실적 열이 하나도 없고, 해와 분기가 맞는 추정 열이 하나뿐일 때만 고르고 est 로 알린다. 예산, 목표, 계획, 컨센서스는 고르지 않는다 */
+  const real = X.some(x => !x.plan && !x.diff && x.q === quarter && (x.y === year || x.y === 'now' || x.y == null)), F = real ? [] : X.filter(x => x.est && !x.diff && !x.cum && x.y === year && x.q === quarter), F1 = F.some(x => x.con) && F.some(x => x.sep) ? F.filter(x => (fs === '별도' ? x.sep : x.con)) : F;
+  if (F1.length === 1) return {i: F1[0].i, cum: false, est: true};
   if (S.heads.length === 1) { const x = X[0]; if (x.plan || (typeof x.y === 'number' && x.y !== year) || (typeof x.q === 'number' && x.q !== quarter) || (x.q == null && tq && tq !== quarter)) return no; return {i: 0, cum: x.cum}; }
   const one = f => { const a = A.filter(f); return a.length === 1 ? a[0] : null; }, a = one(x => x.q === quarter && !x.cum) || (A.some(x => x.q === quarter && !x.cum) ? null : one(x => x.q === 'end') || (tq && tq !== quarter ? null : one(x => x.y === 'now' && x.q == null && !x.cum && x.mon == null)) || one(x => x.cum && x.y != null && (x.q == null || x.q === quarter) && x.mon == null)); if (a) return {i: a.i, cum: a.cum && a.q !== 'end' || (a.cum && a.q === quarter)};
   if (!X.some(x => x.y != null || x.q != null)) { const n = S.heads.map(x => +(x.replace(/\s/g, '').match(/제?(\d{1,3})\(?[당전]?\)?기/) || [])[1] || 0), mx = Math.max(...n); if (mx > 0 && n.every(Boolean) && n.filter(x => x === mx).length === 1) return {i: n.indexOf(mx), cum: false}; const r = A.filter(x => /실적|actual/i.test(x.h) && x.mon == null); if (r.length === 1 && X.length > 1 && !(tq && tq !== quarter)) return {i: r[0].i, cum: false}; }
@@ -142,7 +146,7 @@ export function readBook(sheets, {fs = '', past = null, year = 26, quarter = 4} 
   const L = sheets.map(s => { const S = shape(s.rows), P = S.lines.length > 1 && S.cols.length ? solve(S) : {}, u = unitOf(s.rows), c = S.cols.length ? colOf(S, {year, quarter, fs}) : {i: -1, cum: false}, mul = u.cur && u.cur !== 'KRW' ? 'fx' : u.mul || (c.i >= 0 && scaleOf(P, c.i, past)) || 0; /* 손실 줄의 부호: 매출과 원가, 판관비로 셈이 맞았으면 그 부호, 아니면 앞 분기 값과 견줘 정한다 */
     const want = ['rev', 'cogs', 'sga'].every(k => P[k] && P[k].st !== 'ask') ? P.rev.v.map((v, i) => (v == null || P.cogs.v[i] == null || P.sga.v[i] == null ? null : v - P.cogs.v[i] - P.sga.v[i])) : null;
     for (const k of SIGNED) { const x = P[k]; if (!x) continue; const l = S.lines.find(z => z.i === x.i), g = signOf(k, l, {past, mul: typeof mul === 'number' ? mul : 0, col: c.i, want: k === 'op' ? want : null, op: k === 'ni' && P.op && P.op.st !== 'ask' && P.op.sg !== 0 && c.i >= 0 ? P.op.v[c.i] : null}); x.sg = x.st === 'sum' ? (g === 0 && !lossOnly(l.name) ? 0 : x.flip ? -1 : 1) : g; x.v = x.sg < 0 ? l.v.map(v => (v == null ? null : -v)) : l.v; }
-    return {name: s.name, S, u, kind: kindOf(s.name, S), P, basis: basisOf(s.name, S.top), col: c.i, cum: c.cum, mul, guessed: !u.mul && mul > 0}; }).filter(x => Object.keys(x.P).length), pick = {};
+    return {name: s.name, S, u, kind: kindOf(s.name, S), P, basis: basisOf(s.name, S.top), col: c.i, cum: c.cum, est: !!c.est, mul, guessed: !u.mul && mul > 0}; }).filter(x => Object.keys(x.P).length), pick = {};
   const other = fs === '연결' ? '별도' : fs === '별도' ? '연결' : '', good = L.filter(x => !other || x.basis !== other), use = good.length ? good : L, apart = !good.length && !!other && L.length > 0;
   for (const k in SLOT) { const c = use.map(x => [L.indexOf(x), x.P[k], x.kind.includes(SHEET(k)), fs && x.basis === fs ? 1 : 0]).filter(x => x[1]).sort((a, b) => b[3] * 4 + (RANK[b[1].st] || 0) + b[2] * 2 - (RANK[a[1].st] || 0) - a[2] * 2 - a[3] * 4 || a[0] - b[0]); if (c.length) { const [i, p] = c[0], clash = c.slice(1).some(([, q, z]) => z === c[0][2] && q.st === p.st && p.st !== 'ask' && L[c[0][0]].S.heads.join() !== '' && q.name !== p.name); pick[k] = {s: i, i: p.i, st: clash ? 'ask' : p.st, alt: p.alt, sg: p.sg ?? 1}; } }
   /* 같은 항목이 두 시트에 다른 값으로 있는데 어느 쪽이 연결인지 적히지 않았으면 고르지 않고 묻는다 */
@@ -154,14 +158,14 @@ export function tooFar(vals, past, cum) { const out = []; for (const [k, n] of [
 /* 원가 줄이 없으면 매출에서 매출총이익을 뺀 값. 둘 다 있고 0보다 크지 않은 원가는 나오지 않을 때만 */
 export const cogsBy = (rev, gp) => (rev == null || gp == null || !(rev > 0) || gp > rev ? null : rev - gp);
 /* 파일에 같이 적힌 지난 분기 값이 앱의 값과 다른 칸: [항목, 분기, 파일, 앱]. 석 달 열만 본다(누적, 예산, 다른 기준의 열은 뺀다). 누적 값을 분기 이름만으로 적은 열은 1~9월 합(n9)과 같으면 뺀다.
-   1%와 1.5억 원 가운데 큰 쪽보다 많이 다를 때만 말한다 (반올림한 표) */
+   1%와 1.5억 원 가운데 큰 쪽보다 많이 다를 때만 말한다 (반올림한 표). 돌려주는 배열의 same 은 같다고 본 칸 수 */
 export function pastDiff(X, D, {fs = '', skip = '2026Q4'} = {}) {
   fs = fsOf(fs);
-  const out = [], ABSK = ['cogs', 'sga', 'capex'];
+  const out = [], ABSK = ['cogs', 'sga', 'capex'], hit = {n: 0, q: new Set()};
   for (const [k, p] of Object.entries(X.pick)) { if (!p || p.st === 'ask' || !SLOT[k]) continue; const T = X.L[p.s], m = X.mul?.[p.s] ?? T.mul, l = T.S.lines.find(z => z.i === p.i); if (!(m > 0) || !l) continue;
     T.S.heads.forEach((h, c) => { const z = period(h); if (typeof z.y !== 'number' || z.plan || z.diff || z.cum || z.mon != null || !(z.q >= 1 && z.q <= 4) && z.q !== 'end' || z.q === 'end' && SHEET(k) !== 'BS' || z.sep && fs !== '별도' || z.con && fs === '별도') return; const q = `20${String(z.y).padStart(2, '0')}Q${z.q === 'end' ? 4 : z.q}`, a = D[q]?.[k], v0 = l.v[c]; if (q === skip || a == null || v0 == null) return;
-      const v = (ABSK.includes(k) ? Math.abs(v0) : v0 * (p.sg || 1)) * m / 1e8, b = ABSK.includes(k) ? Math.abs(a) : a; if (Math.abs(v - b) <= Math.max(1.5, Math.abs(b) * .01)) return; const n9 = q === '2026Q3' ? D.n9?.[k]?.[0] : null; if (n9 != null && Math.abs(v - n9) <= Math.max(1.5, Math.abs(n9) * .01)) return; out.push([k, q, v, b]); }); }
-  return out.sort((x, y) => (x[1] < y[1] ? 1 : x[1] > y[1] ? -1 : 0));
+      const v = (ABSK.includes(k) ? Math.abs(v0) : v0 * (p.sg || 1)) * m / 1e8, b = ABSK.includes(k) ? Math.abs(a) : a; if (Math.abs(v - b) <= Math.max(1.5, Math.abs(b) * .01)) { hit.n++; hit.q.add(q); return; } const n9 = q === '2026Q3' ? D.n9?.[k]?.[0] : null; if (n9 != null && Math.abs(v - n9) <= Math.max(1.5, Math.abs(n9) * .01)) return; out.push([k, q, v, b]); }); }
+  out.sort((x, y) => (x[1] < y[1] ? 1 : x[1] > y[1] ? -1 : 0)); out.same = {n: hit.n, q: hit.q.size}; return out;   // same: 앱과 같은 칸 수와 분기 수
 }
 /* 이름만으로도, 셈으로도 못 고른 줄이 남았나: 남았을 때만 AI 를 부른다 */
 export const need = (S, P) => { const miss = Object.keys(SLOT).filter(k => !P[k] || P[k].st === 'ask'); if (!miss.length) return []; return S.lines.filter(l => !guess(l.name) && !Object.values(P).some(x => x.i === l.i)).slice(0, 400); };

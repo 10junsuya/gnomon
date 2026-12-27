@@ -4,7 +4,7 @@ import {agoOf} from './prowas';
 
 const H = 184, T = 20, MH = 112, SY = 146, SH = 34, U = {pct: '%', pct2: '%', day: '일', yr: '년'};
 const ticks = (lo, hi, n) => { const raw = (hi - lo || Math.abs(hi) || 1) / n, p = 10 ** Math.floor(Math.log10(raw)), s = [1, 2, 2.5, 5, 10].map(v => v * p).find(v => v >= raw), a = []; for (let v = Math.floor(lo / s + 1e-9) * s; v < hi + s * 0.999; v += s) a.push(+v.toFixed(8)); return a; };
-const short = (v, u) => (u ? `${+v.toFixed(u === 'pct2' ? 2 : 1)}${U[u]}` : v.toLocaleString('ko-KR'));
+const short = (v, u) => (u ? `${+v.toFixed(u === 'pct2' ? 2 : 1)}${U[u]}` : v.toLocaleString('ko-KR').replace('-', '−'));
 const ql = q => `${q.slice(0, 4)}년 ${q.slice(5)}분기`;
 
 export default function ProChart({ctl, Q, sets, m, sub, at, onAt, fmt, tableRef, marks = {}, all, setAll, lab, pn, fix, cut, n = 12}) {
@@ -24,13 +24,13 @@ export default function ProChart({ctl, Q, sets, m, sub, at, onAt, fmt, tableRef,
       {!fix && !ctl && <span className="crange" role="group" aria-label="기간">{[[false, '3년'], [true, `${Q[0].slice(0, 4)}년부터`]].map(([a, n]) => <button key={n} type="button" aria-pressed={all === a} onClick={() => setAll(a)}>{n}</button>)}</span>}</div>);
   let svg = null;
   if (g && vals.length && (all || g.c.length >= qs.length)) {
-    const L = g.c[0][0], R = g.w, bw = all ? (R - L) / qs.length : 0, X = i => Math.round(all ? L + bw * (i + 0.5) : g.c[i][0] + g.c[i][1] / 2) + 0.5, cw = all ? bw : g.c[0][1], col = one && !u && !m.bs;
+    const L = g.c[0][0], R = g.w, bw = all ? (R - L) / qs.length : 0, X = i => Math.round(all ? L + bw * (i + 0.5) : g.c[i][0] + g.c[i][1] / 2) + 0.5, cw = all ? bw : g.c[0][1], col = one && !u && (!m.bs || m.dt != null);
     let lo = Math.min(...vals), hi = Math.max(...vals); if (col || lo < 0) { lo = Math.min(0, lo); hi = Math.max(0, hi); }
     const tk = ticks(lo, hi, 3), a = tk[0], b = tk.at(-1), Y = z => T + (b - z) / (b - a) * MH, bar = Math.min(26, Math.round(cw * 0.42));
     const avg = one && u && vals.length > 7 ? vals.reduce((x, z) => x + z, 0) / vals.length : null;
     const off = a => Math.min(...a.map(q => get(sets[0], q)).filter(z => z != null).map(z => Math.abs(Y(z) - Y(avg))), 99), avl = avg != null && off(qs.slice(0, 2)) > off(qs.slice(-2));// 평균 글자는 선과 먼 쪽에. 그 자리에서 선이 평균보다 위면 글자는 아래에
     const avS = avg == null ? [] : (avl ? qs.slice(0, 2) : qs.slice(-2)).map(q => get(sets[0], q)).filter(z => z != null), avu = avg != null && Y(avg) > T + 16 && (Y(avg) + 16 > SY - 8 || avS.reduce((n, z) => n + z, 0) / (avS.length || 1) <= avg);
-    const sv = qs.map(q => d0[q]?.[sub.k] ?? null), sn = sv.filter(z => z != null), slo = Math.min(0, ...sn), shi = Math.max(0, ...sn), SYv = z => SY + (shi - z) / (shi - slo || 1) * SH, near = z => v != null && Math.abs(Y(z) - Y(v)) < 17, tg = v == null ? '' : `${fmt(v, u)}${U[u] || ''}`, tw = Math.max(50, [...tg].reduce((n, c) => n + (/\d/.test(c) ? 7.9 : /[,.]/.test(c) ? 4 : /[()−]/.test(c) ? 6 : 12.5), 0) + 9);
+    const sv = qs.map(q => d0[q]?.[sub.k] ?? null), sn = sv.filter(z => z != null), slo = Math.min(0, ...sn), shi = Math.max(0, ...sn), SYv = z => SY + (shi - z) / (shi - slo || 1) * SH, near = z => v != null && Math.abs(Y(z) - Y(v)) < 17, tg = v == null ? '' : `${fmt(v, u)}${U[u] || ''}`, tw = Math.max(50, [...tg].reduce((n, c) => n + (/\d/.test(c) ? 8.5 : /[,.]/.test(c) ? 4.4 : /[()−]/.test(c) ? 6.5 : 13.5), 0) + 9);
     const rect = (i, y1, y2, c) => <rect key={i} x={X(i) - 0.5 - bar / 2} width={bar} y={Math.min(y1, y2)} height={Math.max(1, Math.abs(y1 - y2))} className={c + (i === ci ? ' on' : '')} />;
     svg = (
       <svg className="pch" width={R} height={H} role="img" aria-label={`${sets.map(s => s.n).join(', ')} ${m.t}`} onMouseLeave={() => setHov(null)}>

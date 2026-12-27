@@ -12,9 +12,15 @@ export const equitySay = (P, t) => { const z = P?.kind?.[t]?.rev; return z ? `1~
 export const oldSay = (P, t, qs) => { const c = P?.was?.[t]?.cut; if (!c || !P.was[t].say) return ''; const L = qs.filter(q => /^\d{4}Q\d$/.test(q) && q <= c); return L.length && qs.some(q => q > c) ? `표에서 ${+c.slice(0, 4)}년 ${c[5]}분기까지의 매출과 이익 칸은 옛 기준, 그 뒤는 새 기준이라 바로 이어 보면 안 맞아요.` : ''; };
 /* 이익을 크게 흔든 한 번짜리 일 (P.big, tools/bigitem.py). had 는 이미 적은 줄. 석 달 몫을 알면 석 달로, 모르면 1~9월(9월 결산은 한 해)이라고 밝힌다 */
 const pt = s => { const c = s.at(-1).charCodeAt(0) - 0xac00; return s + (c >= 0 && c % 28 ? '을' : '를'); }, ig = s => { const c = s.at(-1).charCodeAt(0) - 0xac00; return s + (c >= 0 && c % 28 ? '이' : '가'); };
-export function bigSay(P, t, had = []) {
-  const T = had.map(x => x.s).join(' '), m = P?.fy?.[t]?.m, yr = m ? `2025년 ${m % 12 + 1}월부터 2026년 ${m}월까지 한 해` : '한 해';
-  return (P?.big?.[t] || []).filter(o => !T.includes(o.n.slice(0, 6))).slice(0, 2).map(o => {
+/* 1~9월 값만 아는 일(o)의 석 달 몫이 주석 표(I, 장부의 niw.i)에 있나: 이름이 이어지고, 그 줄의 원문에 같은 1~9월 값이 있을 때만. [이번 석 달, 1년 전 석 달] (억 원) */
+const core = n => n.replace(/\([^)]*\)|및|투자|주식|차손|손실|이익|[\s/,]/g, '');
+export function quarterOf(o, I) {
+  const hit = (I || []).filter(z => { const a = core(z[0]), b = core(o.n); return a.length > 3 && b.length > 3 && (a.includes(b) || b.includes(a)); }).find(z => { const v = (String(z[4] || '').split('|').slice(1).map(x => +x.replace(/[^\d.]/g, ''))).filter(x => x > 0), q = Math.abs(z[1]); if (q < .05 && v.length < 1) return false; const u = q >= .05 ? v.map(x => q / x).find(k => [1, .01, 1e-5, 1e-8].some(m => Math.abs(k / m - 1) < .02)) : 0, m = u ? [1, .01, 1e-5, 1e-8].find(m => Math.abs(u / m - 1) < .02) : 0; return m ? v.some(x => Math.abs(x * m - o.c) <= Math.max(.6, o.c * .01)) : false; });
+  return hit ? [Math.abs(hit[1]), Math.abs(hit[2])] : null;
+}
+export function bigSay(P, t, had = [], I = null) {
+  const T = had.map(x => x.l || x.s).join(' '), m = P?.fy?.[t]?.m, yr = m ? `2025년 ${m % 12 + 1}월부터 2026년 ${m}월까지 한 해` : '한 해';
+  return (P?.big?.[t] || []).map(o => { const z = o.q == null && !o.y ? quarterOf(o, I) : null; return z ? {...o, q: z[0], q0: z[1]} : o; }).filter(o => !T.includes(o.n.slice(0, 6)) && !(I && had.some(x => x.I && quarterOf(o, x.I) && x.I.some(z => T.includes(z[0]) && quarterOf(o, [z]))))).slice(0, 2).map(o => {
     const q = o.q, per = o.y ? yr : '1~9월', side = o.d > 0 ? '이익' : '손실', old = o.c0 > 0 ? ` 1년 전 같은 기간은 ${w(o.c0)}이었어요.` : '';
     if (o.n === '과징금') return {o, s: `올해 과징금 ${pt(w(o.c)).replace(/원[을를]$/, '원을')} 부과받았어요${o.ex ? '. 1~9월 비용에 들어 있어요' : ''}.${o.k ? ` ${o.k[0]}번에 나눠 ${o.k[1] ? `${o.k[1].slice(0, 4)}년 ${+o.k[1].slice(4, 6)}월까지 ` : ''}내요.` : ''}`};
     if (q > 1 && q >= o.c * .5) return {o, s: `3분기 순이익에 ${o.n} ${w(q)}이 ${o.d > 0 ? '들어 있어요' : '비용으로 들어 있어요'}.${o.q0 > 1 ? ` 1년 전은 ${w(o.q0)}이었어요.` : ''}`};

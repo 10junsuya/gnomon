@@ -13,7 +13,9 @@ const ask = q => (obj(q) && Array.isArray(q.c) && q.c.length ? {n: String(q.n ||
 export const KIND = {
   watch: {up: 1, list: 1, old: {'nomon.watch': codes, 'gnomon.watch': codes, 'gnomon-today': o => (obj(o) ? codes(o.w) : null)}},   // 관심 기업. 메인, 옛 Aleph, 데스크가 따로 두던 것
   find: {up: 1, list: 1, pick: ask, id: q => hash(q.n + J(q.c)), old: {'gnomon-find': a => (Array.isArray(a) ? a.map(ask).filter(Boolean) : null)}},   // 저장한 질문
-  today: {up: 0, old: {'gnomon-today': o => (obj(o) ? {seen: o.seen, by: o.by} : null)}, pick: o => ({seen: typeof o?.seen === 'string' && /^(\d{12,20})?$/.test(o.seen) ? o.seen : '', ...(o?.by === 'd' ? {by: 'd'} : {})})},   // 오늘 화면에서 어디까지 봤나, 줄 세우는 차례
+  today: {up: 0, old: {'gnomon-today': o => (obj(o) ? {seen: o.seen, by: o.by} : null)}, pick: o => ({seen: typeof o?.seen === 'string' && /^(\d{12,20})?$/.test(o.seen) ? o.seen : '', ...(o?.by === 'd' ? {by: 'd'} : {}), ...(typeof o?.was === 'string' && /^\d{0,20}$/.test(o.was) ? {was: o.was} : {}), ...(Array.isArray(o?.ok) ? {ok: o.ok.filter(x => typeof x === 'string' && /^\d{14}[0-9A-Z]{6}$/.test(x)).slice(-400)} : {})})},   // 오늘 화면에서 어디까지 봤나, 줄 세우는 차례
+  evseen: {up: 0, old: {}, pick: o => Object.fromEntries(Object.entries(obj(o) ? o : {}).filter(([k, v]) => KR.test(k) && typeof v === 'string' && /^\d{8}$/.test(v)).slice(-300))},   // 공시 탭에서 회사마다 마지막으로 본 공시의 날
+  pick: {up: 0, old: {}, pick: o => Object.fromEntries(Object.entries(obj(o) ? o : {}).filter(([k, a]) => /^[\dA-Z]{6}\|\d{4}Q\d$/.test(k) && Array.isArray(a)).map(([k, a]) => [k, [...new Set(a.filter(x => typeof x === 'string' && /^[\w:~.|-]{1,60}$/.test(x)))].slice(0, 60)]).filter(([, a]) => a.length).slice(-300))},   // 실적 발표 준비에서 고른 질문. {'종목|분기': [질문 번호]}. 질문 글은 두지 않고, 계정으로 올리지 않는다
   here: {up: 0, old: {}, pick: o => (o?.y ? {y: 1} : {})}};   // 로그인하지 않고 이 브라우저에만 넣겠다고 고른 적이 있나
 /* 실적 발표 준비에서 넣은 공시 전 숫자, 그 메모와 대본, 그것으로 AI 가 쓴 질문. 이 컴퓨터를 떠나면 안 된다. prostore.js 와 proai.js 가 맡고 여기서는 읽지도 쓰지도 않는다 */
 export const PRIVATE = ['gnomon-mine', 'gnomon-ask', 'gnomon-ask-ai'];

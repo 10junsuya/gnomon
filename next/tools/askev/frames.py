@@ -186,15 +186,19 @@ def between(c,I,pb,tx,op,ni,d):
     c.add('v:mid','gap','순이익',CFO,1.5+min(abs(v)/max(abs(op),1),2),q,[['영업이익',won(op),won(c.y['op']) if c.y.get('op') is not None else ''],['순이익',won(ni),won(c.y['ni']) if c.y.get('ni') is not None else ''],[m['s']+', 이익에 준 영향',won(v),won(p)]]+([[t['s'],won(t['v']),won(t['p'])]] if t else []),[('되풀이되는 이자나 관계 회사 몫','다음 분기에도 이어져요',[],[]),('자산을 다시 매기거나 판 것','한 번으로 끝날 수 있어요',[t and re.search('손상|처분|평가',t['s']) and f"{j(t['s'],'이','가')} 가장 커요"],[])],[],[m,t,pb])
 def f_ni(c):
     op,ni=c.op,c.f.get('ni'); I=c.k('is'); I=[e for e in I if e.get('three')]
-    pb=next((e for e in I if re.search('차감 ?전|세전',e['s'])),None); tx=next((e for e in I if re.search('^법인세',e['s']) and '차감' not in e['s']),None)
+    pb=next((e for e in I if re.search('차감 ?전|세전',e['s']) and not re.search('포괄|재분류',e['s'])),None); tx=next((e for e in I if re.search('^법인세',e['s']) and '차감' not in e['s']),None)
     if isf(c) and not c.f.get('cogs'):
         f,y=c.f,c.y; z=max([e for e in I if re.search('영업외|관계기업|지분법|매각|처분',e['s']) and not re.search('자본변동|포괄|재분류|재측정|평가손익',e['s'])],key=lambda e:abs(e['v']-e['p']),default=None)
         if op and y.get('op') and ni and y.get('ni') and abs(ni/y['ni']-op/y['op'])>.08 and z and abs(z['v']-z['p'])>abs((ni-y['ni'])-(op-y['op']))*.4:
             c.add('v:fgap','gap','순이익',CFO,2.2,f"3분기 영업이익은 {mv(op,y['op'])}, 순이익은 {mv(ni,y['ni'])} 움직였습니다. 그 사이에서 {j(z['s'],'이','가')} {mv(z['v'],z['p'])} 바뀐 것이 가장 큽니다. 한 번뿐인 몫은 얼마이고, 배당을 셈할 때도 넣습니까?",[['영업이익',won(op),won(y['op'])],['순이익',won(ni),won(y['ni'])],[z['s'],won(z['v']),won(z['p'])]],[('건물이나 지분을 판 이익처럼 한 번뿐인 것','다음 해에는 없어요',[],[]),('관계 회사 이익처럼 이어지는 것','다음 해에도 남아요',[],[])],[],[z]); return
         return
     if op is None or ni is None or not pb or op<30: return
+    # 세금 줄을 더하기로 적는 회사도 있고(법인세수익) 빼기로 적는 회사도 있다. 순이익과 맞는 쪽이 진짜 방향이다. 돌려받은 것이면 '더 많습니다'가 아니다
+    back=bool(tx) and abs(pb['v']+abs(tx['v'])-ni)<abs(pb['v']-abs(tx['v'])-ni) and abs(pb['v']+abs(tx['v'])-ni)<=max(2,abs(ni)*.02)
+    if back and abs(tx['v'])>max(20,abs(ni)*.15):
+        T=abs(tx['v']); return c.add('v:tax','gap','순이익',CFO,1.6,f"세금 내기 전 이익은 {won(pb['v'])}인데, 세금 {won(T)}을 돌려받는 것으로 잡아 순이익은 {j(won(ni),'이','가')} 됐습니다. 이번에 세금을 돌려받는 것으로 잡은 까닭은 무엇이고, 다음 분기에도 있습니까?",[['돌려받는 것으로 잡은 세금',won(T),''],['세금 내기 전 이익',won(pb['v']),won(pb['p'])],['순이익',won(ni),'']],[('이번에만 잡힌 것','다음 분기에는 평소로 돌아와요',[],[]),('앞으로 줄일 수 있는 세금을 미리 잡은 것','앞으로 이익이 나야 실제로 줄어요',[],[])],[],[tx,pb])
     X=c.k('oth','fin'); S=sum(SG(e)*e['v'] for e in X); d=pb['v']-op
-    if tx and pb['v']>0 and tx['v']>pb['v']*.42 and tx['v']-pb['v']*.25>max(20,abs(ni-op)*.15) and tx['v']<pb['v']*4:
+    if tx and not back and pb['v']>0 and tx['v']>pb['v']*.42 and tx['v']-pb['v']*.25>max(20,abs(ni-op)*.15) and tx['v']<pb['v']*4:
         ls=[e for e in c.k('seg_op') if e['v']<0]; l=min(ls,key=lambda e:e['v']) if ls else None
         c.add('v:tax','gap','순이익',CFO,1.6,(f"세금 내기 전 이익은 {won(pb['v'])}인데 법인세비용이 {won(tx['v'])}으로 더 많습니다. " if tx['v']>pb['v'] else f"세금 내기 전 이익 {won(pb['v'])}에서 법인세비용이 {won(tx['v'])}으로 {tx['v']/pb['v']*100:.0f}%를 차지합니다. ")+(f"{l['s']}에서 1~9월에 {won(-l['v'])} 손실이 났는데, 그 손실로는 세금을 줄이지 못한 것입니까, 이번에만 잡힌 세금이 있습니까?" if l else '이번에만 잡힌 세금은 얼마이고, 평소에는 이익의 몇 %입니까?'),[['법인세비용',won(tx['v']),won(tx['p'])],['세금 내기 전 이익',won(pb['v']),won(pb['p'])]],[('이번에만 잡힌 세금','다음 분기에는 평소로 돌아와요',[],[]),('손실이 난 회사가 있어 줄지 않는 세금','손실이 이어지는 동안 계속 높아요',[l and f"{l['s']}에서 손실이 났어요"],[])],[],[tx,pb,l])
     if not(ni<op*.55 or ni>op*1.15): return

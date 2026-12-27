@@ -43,7 +43,9 @@ export function news(J, page) {
   const st = ['inv', 'ar'].flatMap(of => [...J.why.filter(x => x.kind === 'cause' && x.of === of).slice(0, 1).map(x => ({id: x.id, s: `${x.t}이 있어요. ${x.pro[0]}`})), ...at('where', of).slice(0, 1).map(L), ...at('tie', of).filter(x => x.k === 'clash').slice(0, 1).map(L)].slice(0, 2)); put('재고와 외상', st);
   put('어긋난 곳', J.tie.filter(x => x.k === 'clash' && !['inv', 'ar'].includes(x.of)).slice(0, 3).map(L));
   const Y = ['rev', 'op'].filter(k => J.head[k]).flatMap(k => { const a = reasons(J, k); return a.length ? a.map(y => [k, y]) : [[k, null]]; }), no = Y.filter(([, y]) => !y).map(([k]) => k), up = k => how(k, J.head[k]);
-  if (Y.length) put('까닭', [...Y.filter(([, y]) => y).map(([k, y]) => ({id: y.id, s: y.said ? `${eul(`${up(k)} 까닭`)} 회사가 이렇게 적었어요${y.span && y.span !== '이번 석 달' ? ` (${y.span} 이야기)` : ''}. “${y.text}”` : `${up(k)} 데 닿은 것이에요. ${y.text}`})), ...(no.length ? [{id: `n:${no.join('.')}`, dim: 1, s: page ? `${no.map(k => NM[k]).join('과 ')}이 움직인 까닭은 금액까지 맞는 문장을 보고서에서 찾지 못했어요. 회사가 말한 배경은 아래 ‘투자자가 묻는 것’에 있어요.` : no.length === Y.length ? '금액까지 맞는 까닭 문장을 보고서에서 찾지 못했어요. 어디서 움직였는지까지만 알 수 있어요.' : `${up(no[0])} 까닭은 보고서에서 찾지 못했어요.`}] : [])]);
+  const bare = Y.length && no.length === Y.length && !page;   // 까닭 문장을 못 찾은 회사(열에 여덟 넘게)는 줄을 따로 두지 않고 영업이익 줄 끝에
+  if (Y.length && !bare) put('까닭', [...Y.filter(([, y]) => y).map(([k, y]) => ({id: y.id, s: y.said ? `${eul(`${up(k)} 까닭`)} 회사가 이렇게 적었어요${y.span && y.span !== '이번 석 달' ? ` (${y.span} 이야기)` : ''}. “${y.text}”` : `${up(k)} 데 닿은 것이에요. ${y.text}`})), ...(no.length ? [{id: `n:${no.join('.')}`, dim: 1, s: page ? `${no.map(k => NM[k]).join('과 ')}이 움직인 까닭은 금액까지 맞는 문장을 보고서에서 찾지 못했어요. 회사가 말한 배경은 아래 ‘투자자가 묻는 것’에 있어요.` : `${up(no[0])} 까닭은 보고서에서 찾지 못했어요.`}] : [])]);
+  if (bare) { const x = ['영업이익', '매출'].map(h => out.find(g => g.h === h)?.a[0]).find(Boolean); if (x) x.s += '. 회사가 적은 까닭은 찾지 못했어요.'; }
   return out;
 }
 

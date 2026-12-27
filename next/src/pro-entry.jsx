@@ -11,5 +11,6 @@ import Safe from './Safe';
 import ProCo from './ProCo';
 import ProInd from './ProInd';
 import ProIndShip from './ProIndShip';
+import ProTerm from './ProTerm';
 const q = new URLSearchParams(location.search);   // i=ship 은 조선 시안. 고르는 자리에는 아직 없다
-createRoot(document.getElementById('root')).render(<div className="app"><Safe>{q.get('p') !== 'ind' ? <ProCo /> : q.get('i') === 'ship' ? <ProIndShip /> : <ProInd />}</Safe></div>);
+createRoot(document.getElementById('root')).render(<div className="app"><Safe>{q.get('p') !== 'ind' ? <ProCo /> : q.get('i') === 'ship' ? <ProIndShip /> : <ProInd />}</Safe><ProTerm /></div>);

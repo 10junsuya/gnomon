@@ -10,7 +10,7 @@ for (const t of show.length ? show : Object.keys(P.co)) {
   if (show.length) { console.log('\n##', t, P.co[t][0], '\n ', I?.s); G.forEach(g => { console.log(' [' + g.h + ']'); g.a.forEach(a => console.log('   ', a.s)); }); continue; }
   const T = (w, c) => { n++; if (!c) bad.push([t, P.co[t][0], w]); };
   if (!D[LQ]) { st.noq = (st.noq || 0) + 1; continue; }
-  T('묶음이 없음', G.length > 1); T('소개 없음', !!I); L.forEach(a => { len++; if (!/^w/.test(a.id)) T('이상한 글자: ' + a.s, !BAD.test(a.s)); if (!/^[we]/.test(a.id)) T('권유, 전망: ' + a.s, !NO.test(a.s.replace('염가매수', ''))); }); T('되풀이', new Set(L.map(a => a.id)).size === L.length);
+  const num = ['rev', 'op', 'ni'].filter(k => D[LQ][k] != null); if (num.length) T('묶음이 없음', G.length > 1); else { st.숫자없음 = (st.숫자없음 || 0) + 1; T('숫자가 없는데 숫자 줄이 있음', !G.some(g => g.h === '실적')); } T('소개 없음', !!I); L.forEach(a => { len++; if (!/^w/.test(a.id)) T('이상한 글자: ' + a.s, !BAD.test(a.s)); if (!/^[we]/.test(a.id)) T('권유, 전망: ' + a.s, !NO.test(a.s.replace('염가매수', ''))); }); T('되풀이', new Set(L.map(a => a.id)).size === L.length);
   if (I) T('소개 ' + I.s, !BAD.test(I.s) && I.s.length < (I.sp ? 330 : 190));
   for (const g of G) st[g.h] = (st[g.h] || 0) + (g.a.some(a => !a.dim) ? 1 : 0);
   /* 방향: '늘었어요'면 이번이 크고, 문장의 두 금액이 그 칸의 값 */

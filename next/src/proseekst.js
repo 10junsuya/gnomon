@@ -7,5 +7,6 @@ export function stateMap(P, stateOf) {
     if (x.k === 'list') { on('risk'); if (x.t === '상장폐지 심사') on('exam'); if (x.t === '상장폐지') on('delist'); }
     if (x.k === 'mgmt') on(x.t === '관리종목' ? 'mgmt' : 'warn'); if (x.k === 'warn') on('warn'); if (x.k === 'reorg' && /신청|중/.test(x.t)) on('reorg'); if (x.k === 'bank') on('bank'); if (x.k === 'miss') on('miss'); if (x.k === 'dish') on('dish'); if (x.k === 'gc') on('gc');
     if (x.k === 'audit') on('opin', /거절/.test(x.t) ? 'refuse' : 'limit'); }); if (Object.keys(m).length) o[c] = m; });
+  /* 1년 안에 갚을 빌린 돈이 바로 쓸 돈보다 많은 곳. 값은 재무 화면과 같은 owe.js(P.dt): [바로 쓸 돈, 갚을 돈, …, 접수번호] */ const W = v => (v >= 1e4 ? `${(v / 1e4).toFixed(1)}조` : `${Math.round(v).toLocaleString('ko-KR')}억`); Object.entries(P.dt || {}).forEach(([c, z]) => { if (P.co[c] && z[1] > z[0]) (o[c] ||= {}).short = [`${W(z[1])} > ${W(z[0])}`, '', z[4] || '', `2026년 9월 말에 1년 안에 갚을 빌린 돈이 ${W(z[1])} 원, 바로 쓸 돈이 ${W(z[0])} 원이에요.`]; });
   return o;
 }

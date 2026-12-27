@@ -6,7 +6,7 @@ import collections, difflib, gzip, json, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 from procust import norm
 import prorev
-import promake, prothin
+import promake, prothin, buyago
 from promake import when, whens, PLACE
 PL = lambda s: s.replace('+', '플러스')
 key = lambda z: re.sub(r'\W|공장|사업장|사업소|사업부문?|부문', '', re.sub(r'\((?:\*+\d*|주 ?\d*\)?|대수|수량|금액|단위[^)]*|천?톤|천?개|백만개|억개|천?대|EA|㎡|천㎡)\)', '', ''.join(re.sub(r'(?<=\S) ?등$', '', PL(a)) for a in z['t']))).lower()
@@ -733,7 +733,7 @@ def main(src):
                 for w9, g9 in GLUE.get(c, {}).items():
                     for j9 in (0, 1):
                         if re.sub(r'\s', '', z[j9]).startswith(w9) and re.fullmatch(r'(?:등|외)?', re.sub(r'\s', '', z[j9])[len(w9):]): z[j9] = g9 + (' 등' if re.search(r'(?:등|외)$', z[j9]) else ''); n['붙은 품목 이름을 나눈 줄'] += 1
-            sd = o['sold']; Q_ = PRC.get(c, [''] * 8)[7] or []; IX = {q: i for i, q in enumerate(PRQ)}; rv = lambda q: (Q_[IX[q]] or [None])[0] if q in IX and IX[q] < len(Q_) and Q_[IX[q]] else None
+            sd = o['sold']; Q_ = PRC.get(c, [''] * 8)[7] or []; IX = {q: i for i, q in enumerate(PRQ)}; o6 = PRC[c][6] if c in PRC else 0; rv = lambda q: (Q_[IX[q] - o6] or [None])[0] if q in IX and 0 <= IX[q] - o6 < len(Q_) and Q_[IX[q] - o6] else None
             if sd.get('k') is None and not sd.get('gp') and sd.get('t') and abs(sum(r9[4] or 0 for r9 in sd['r']) - 100) < 1.5:   # 4분기 매출이 비어 회사 전체와 못 견준 표: 앞 해 합계가 앞 해 매출과 같거나, 석 분기 매출을 빼면 남는 넉 달째가 그럴듯할 때
                 p4 = [rv(f'{y9}Q{i}') for y9 in (int(y[:4]) - 1,) for i in (1, 2, 3, 4)]; c3 = [rv(f'{y[:4]}Q{i}') for i in (1, 2, 3)]
                 ok9 = bool(all(p4) and sd.get('t1') and abs(sd['t1'] / sum(p4) - 1) < .015); ok9 |= all(c3) and .5 < (sd['t'] - sum(c3)) / (sum(c3) / 3) < 1.8
@@ -743,10 +743,12 @@ def main(src):
                 elif re.fullmatch(r'[\d,]{5,}', z[1]): z[1] = z[0] or '제품'; z[0] = ''
             if sum(bool(re.fullmatch(r'\d{1,2}', z[1])) for z in o['sold']['r']) >= 3: del o['sold']; n['순위 표라 뺀 매출 표'] += 1
         if so.get('way') and not o.get('make'): o['way'] = so['way']; n['판매 경로'] += 1
-        dv = ch.get('div')   # 부문별 매출(3분기보고서 주석). 사업보고서 표가 회사 매출을 다 담으면 필요 없어요
-        if dv and not (not o.get('make') and o.get('sold') and abs((o['sold']['k'] or 0) - 1) < .012):
-            o['div'] = dict(dv); w = unseen(dv['r'], o.get('make') or []); n['부문 매출'] += 1
+        dv = ch.get('div')   # 부문별 매출(3분기보고서 주석). 사업보고서 표가 회사 매출을 다 담으면 full 1: 화면에서 그 표 다음에 보여요
+        if dv:
+            o['div'] = dict(dv); o['div'].update({'full': 1} if not o.get('make') and o.get('sold') and abs((o['sold']['k'] or 0) - 1) < .012 else {}); w = unseen(dv['r'], o.get('make') or []); n['부문 매출'] += 1
             if w: o['div']['miss'] = w; n['가장 큰 부문이 생산 표에 없는 곳'] += 1
+        p4 = [(PRC.get(c, [''] * 8)[7] or [])[PRQ.index(q) - PRC[c][6]:][:1] if c in PRC and q in PRQ and PRQ.index(q) >= PRC[c][6] else [] for q in (f'{int(y[:4]) - 1}Q{i}' for i in (1, 2, 3, 4))]; p4 = [z[0][0] if z and z[0] else None for z in p4]
+        k, st = buyago.fill(o, r['biz'], int(y[:4]), sum(p4) if all(z is not None for z in p4) else None); n['앞 해 금액을 붙인 매입 줄'] += k; n['앞 해를 채운 매출 표'] += st
         if any(pt.values()): o['part'] = {k: v for k, v in pt.items() if v}; n['일부만 딱지'] += 1
         for k in ('make', 'buy', 'cust', 'comp', 'deal'): n[k] += bool(o.get(k))
         s = f'(window.PROFACT=window.PROFACT||{{}})["{c}"]=' + json.dumps(o, ensure_ascii=False, separators=(',', ':')); size += len(s.encode()); open(os.path.join(OUT, c + '.js'), 'w', encoding='utf-8').write(s); n['회사'] += 1

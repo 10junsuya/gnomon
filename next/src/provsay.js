@@ -13,3 +13,14 @@ export function vsSay(L, get, ALL, m, show, cut) {
   const far = ALL.filter(x => KEY.includes(x[0]) && x[0] !== m[0] && !(cut && x[0] === 'revg')).map(x => rankOf(L, get, x)).filter(r => r && pos(r) && (r.up === 1 || r.up === r.n) && (L.length < 3 || r.n >= 3)).map(r => { const w = med(r.o.map(x => Math.abs(x - r.md))) || 0; return [Math.abs(r.a - r.md) / Math.max(w, Math.abs(r.md) * .15, 1), r]; }).sort((x, y) => y[0] - x[0])[0];
   if (far) out.push(line(far[1])); return out.join(' ');
 }
+
+/* 영업이익률이 가장 높은 곳(지금 회사가 가장 높으면 둘째로 높은 곳)과의 차이가 원가율인지 판관비율인지. 원가를 안 나눠 적는 회사는 말하지 않는다. get(회사, 'opm' | 'gpm' | 'sgam'), name(회사) */
+export function vsWhy(L, get, name) {
+  const V = L.map(c => ({c, o: get(c, 'opm'), g: get(c, 'gpm'), s: get(c, 'sgam')})).filter(x => x.o != null && isFinite(x.o)).sort((a, b) => b.o - a.o), me = V.find(x => x.c === L[0]); if (!me || V.length < 2) return '';
+  const top = V[0] === me ? V[1] : V[0], hi = V[0] === me ? me : top, lo = hi === me ? top : me; if ([hi.g, hi.s, lo.g, lo.s].some(v => v == null || !isFinite(v))) return '';
+  const r1 = v => Math.round(v * 10) / 10, d = r1(hi.o) - r1(lo.o), S = r1(lo.s - hi.s), rest = (hi.o - lo.o) - (hi.g - lo.g) - (lo.s - hi.s), far = Math.abs(rest) >= .3, C = r1(far ? hi.g - lo.g : d - S), R = far ? r1(d - C - S) : 0; if (d < .15) return '';
+  const p = v => `${Math.abs(v).toFixed(1)}%p`, A = [['원가율', C], ['판관비율', S], ...(R ? [['그 밖의 비용', R]] : [])].filter(x => Math.abs(x[1]) >= .05), up = A.filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]), dn = A.filter(x => x[1] < 0), n = name(top.c), k = n.charCodeAt(n.length - 1), wa = k >= 0xac00 && k <= 0xd7a3 ? ((k - 0xac00) % 28 ? '과' : '와') : '와'; if (!up.length) return '';
+  const h = `${top === hi ? '가장' : '둘째로'} 높은 ${n}(${top.o < 0 ? '−' : ''}${Math.abs(top.o).toFixed(1)}%)${wa}의 영업이익률 차이 ${p(d)}`;
+  if (!dn.length) return up.length === 1 ? `${h}는 ${up[0][0]}에서 났어요.` : `${h} 가운데 ${up.map(x => `${p(x[1])}는 ${x[0]}`).join(', ')}에서 났어요.`;
+  return `${h}는 ${up.map(x => `${x[0]}에서 ${p(x[1])}`).join(', ')} 벌어지고 ${dn.map(x => `${x[0]}에서 ${p(x[1])}`).join(', ')} 좁혀진 결과예요.`;
+}

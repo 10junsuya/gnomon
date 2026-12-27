@@ -1,6 +1,9 @@
 // Pro 공시: 2026년 것(손으로 확인한 사실)과 다른 화면에 붙이는 조각. 6년 표는 ProEvh.jsx
 import DATA from './proev.json';
-import {evLive, evRows, won, useEvx, EvhLeft, EvhTabs, EvhMid, EvhSide, TxtSide, evNow} from './ProEvh';
+import {evLive, evRows, won, useEvx, EvhLeft, EvhTabs, EvhMid, EvhSide, TxtSide, evNow, evEvery, evFind} from './ProEvh';
+import {big3} from './prodelta';
+import {ASOF} from './mktday';
+import './projb.css';
 
 export const hasEv = () => true, evItems = t => DATA[t]?.items || [];
 export const firstEv = {v: 'list', k: 'all', y: '2026', w: '', g: '', by: 'd', up: false, fk: 'all', id: null, noise: false};
@@ -9,10 +12,14 @@ const D = d => `${+d.slice(4, 6)}월 ${+d.slice(6)}일`, NOW = '20261223';
 export function EvLeft({t, sel, setSel}) { return useEvx(t) ? <EvhLeft t={t} sel={sel} setSel={setSel} noise={DATA[t]?.noise.length} /> : null; }
 /* 목록 위의 세 칸: 2026년에 가장 큰 것. 누르면 그 건이나 그 갈래 */
 const Sum = ({c, sel, setSel, now}) => { const one = x => /^\d{14}$/.test(x[4]), KY = {mile: 'recv'}, on = x => (one(x) ? now?.no === x[4] : sel.k === (KY[x[4]] || x[4])); return <section className="evs">{c.sum.map(x => <button key={x[1]} type="button" aria-pressed={!!on(x)} onClick={() => setSel(s => (one(x) ? {...s, k: 'all', y: '2026', w: '', id: x[4]} : {...s, k: s.k === (KY[x[4]] || x[4]) ? 'all' : KY[x[4]] || x[4], y: '2026', w: '', id: null}))}><span>{x[1]}</span><b>{x[2]}<small>원</small></b><small>{x[3]}</small></button>)}</section>; };
-export function EvMid({t, sel, setSel}) {
+/* 목록 위의 세 줄: 지난 석 달의 큰일. 실적과 해명, 고친 공시는 빼고 개요의 큰 공시와 같은 차례로 고른다 */
+function Big({t, P, D, sel, setSel}) {
+  const L = big3(P, t, D, evEvery(t), ASOF); return <section className="jb top3 ev3"><h2>지난 석 달의 큰일</h2>{L.length ? L.map(x => { const m = /^(\d+월 \d+일), (.*)$/s.exec(x.s), no = x.no && evFind(t, x.no)?.no; return <div key={x.id}><h3>{m ? m[1] : ''}</h3><ul><li><button type="button" disabled={!no} aria-pressed={sel.id === no && !!no} onClick={() => setSel(s => ({...s, k: 'all', y: 'all', w: '', id: no}))}>{m ? m[2] : x.s}</button></li></ul></div>; }) : <p>석 달 사이에는 잠정 실적과 해명, 알림 말고 큰 공시가 없어요.</p>}</section>;
+}
+export function EvMid({t, P, D, sel, setSel}) {
   const c = DATA[t], on = useEvx(t); if (!on) return <p className="tnone">불러오는 중이에요.</p>; if (on < 0) return <p className="tnone">받아 둔 2021년 뒤 공시 가운데 이 회사의 주요 공시는 없어요.</p>;
   return <div className="evm"><EvhTabs t={t} sel={sel} setSel={setSel} />{sel.noise && c ? <><p className="lead">설명회 안내, 주주총회, 매달 나오는 지분 신고예요. {c.noise.length}건.</p><ol className="evl">{c.noise.map(([d, ti, no]) => <li key={no} className="nz"><a href={`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${no}`} target="_blank" rel="noopener noreferrer"><time>{D(d)}</time><span>{ti}</span></a></li>)}</ol></>
-    : <>{sel.v === 'list' && sel.y === '2026' && !sel.w && c && <Sum c={c} sel={sel} setSel={setSel} now={evNow(t, sel)} />}<EvhMid t={t} sel={sel} setSel={setSel} /></>}</div>;
+    : <>{sel.v === 'list' && sel.k === 'all' && !sel.w && P && <Big t={t} P={P} D={D} sel={sel} setSel={setSel} />}{sel.v === 'list' && sel.y === '2026' && !sel.w && c && <Sum c={c} sel={sel} setSel={setSel} now={evNow(t, sel)} />}<EvhMid t={t} sel={sel} setSel={setSel} /></>}</div>;
 }
 
 /* 공시를 그 공시가 바꾸는 자리에 붙인다: 숫자 항목마다 이어지는 갈래 */

@@ -8,16 +8,18 @@ const of = c => COS[c.t] ? {mix: COS[c.t].mix, facts: COS[c.t].facts, files: COS
 const Q = c => c.inv.sec.filter(s => s.a);
 const Open = ({y = 0, c}) => { const FILES = of(c).files; return <a className="open" href={`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${FILES[y][0]}`} target="_blank" rel="noopener noreferrer">{FILES[y][1]} 열기</a>; };
 
-export function SumMid({c, kpi, sel, setSel, on}) {
+export function SumMid({c, kpi, sel, setSel, on, top, end}) {
   const {mix, facts} = of(c), when = !COS[c.t];
   return <>
     <section className="sh"><Art c={c} k={c.cats[0].items[0].art} /><div><p className="s1">{c.one}</p>
       <div className="mix">{mix.map(([t, a], n) => <button key={t} type="button" aria-pressed={sel === 'mix' + n} onClick={() => setSel('mix' + n)}><b>{t}</b><span className="mbar">{a.map(([x, v], i) => <span key={x} className={'m' + i} title={`${x} ${v}%`} style={{width: v + '%'}}>{v > (when ? 0 : x.length * 2.2 + 6) && <><em>{x}</em> {v.toFixed(0)}%</>}</span>)}</span></button>)}{when && <small>2026년 1~9월</small>}</div></div></section>
+    {top}
     <section className="skpi">{kpi.map(k => <button key={k.k} type="button" aria-pressed={sel === k.k} onClick={() => (k.go ? k.go() : setSel(k.k))}><span>{k.t}</span><b>{k.now}</b><small>{k.was}</small></button>)}</section>
     {on}
     <div className="s2"><section><h2>투자자가 묻는 것</h2><ol className="sq">{Q(c).map((s, i) => <li key={s.h}><button type="button" aria-pressed={sel === 'q' + i} onClick={() => setSel('q' + i)}><b>{s.h}</b><span>{s.a}</span></button></li>)}</ol></section>
       <section className="sf">{facts.map(g => <table key={g.h}><thead><tr><th colSpan={g.cols ? 1 : 4}>{g.h}</th>{g.cols?.map(x => <th key={x}>{x}</th>)}</tr></thead><tbody>{g.r.map(r => <tr key={r.k} className={sel === r.k ? 'on' : ''} onClick={() => setSel(r.k)}><th scope="row" colSpan={g.cols ? 1 : 3}><button type="button">{r.t}</button></th>{r.v.map((v, i) => <td key={i} className={i === r.v.length - 1 ? 'now' : ''}>{v}</td>)}</tr>)}</tbody></table>)}</section></div>
     <section className="srail">{c.inv.rail.map(([h, a]) => <div key={h}><h2>{h}</h2>{a.map(([n, t, d]) => <p key={n}><b>{n}</b> {d}</p>)}</div>)}</section>
+    {end}
   </>;
 }
 

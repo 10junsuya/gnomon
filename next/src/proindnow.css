@@ -1,14 +1,24 @@
-/* 산업 화면의 첫 칸(proindnow.js): 답이 먼저, 그 아래 물음마다 한 줄. 은행과 조선이 함께 쓴다 */
+/* 산업 화면의 첫 칸(proindnow.js): 답이 먼저, 그 아래 물음마다 한 줄. 은행, 조선, 반도체가 함께 쓴다 */
 .nwh { padding: 18px 16px 14px; } .nwh h2 { font-size: 15px; font-weight: 600; color: var(--color-ink-2); margin: 0 0 6px; } .nwh h2 small { font-size: 14px; font-weight: 400; color: var(--color-muted); margin-left: 6px; } .nwh p { margin: 0; max-width: 62ch; font-size: 21px; line-height: 1.5; font-weight: 600; color: var(--color-ink); word-break: keep-all; text-wrap: pretty; }
 .nwq { table-layout: auto; } .term .nwq th { width: 1%; min-width: 172px; padding-right: 20px; white-space: nowrap; } .nwq td.l { text-align: left !important; white-space: normal; line-height: 1.5; padding-block: 7px; word-break: keep-all; } .nwq tr { cursor: pointer; } .nwq tr > * { border-bottom: 1px solid var(--color-rule); }
 .term .nwt { padding: 20px 16px 8px; margin: 0; font-size: 16px; font-weight: 600; } .term .nwt small { font-size: 14px; font-weight: 400; color: var(--color-muted); margin-left: 6px; }
 .nwx .nwd { display: block; min-height: 1.2em; font-size: 14px; color: var(--color-muted); font-weight: 400; } .nwx td { line-height: 1.3; } .nwx td.l { white-space: normal; }
 .nwp td, .nwn td { white-space: nowrap; } .nwn th { white-space: normal; word-break: keep-all; font-weight: 400; }
 /* 이 두 화면의 글자는 14px 아래로 내려가지 않는다 (시험: tools/test_indnow.mjs) */
-.term.ind:is(.bank, .ship) { font-size: 14px; }
-.term.ind:is(.bank, .ship) :is(.tt, small, .bkt .bkd, .bkq, .mk0.one :is(th, td), .chd :is(.cq, .cs), .oline p, .tfoot, .tt td small, .mk0 thead th, .tt .grp th, .shl th small, .tsrc h3, .bkf text, .shco small, .bko, .indl, .chd h2, .chd h2 small, .tleft h2, .ilf h2 small, .tsrc h2, .tsrc .big small, .tleft :is(.tnx, p), .ith tbody th small, .ihd h2, .shv thead th, .ih2, .ih2 small, .ohd, .shks, .shbr, .shbr small, .tsrc .how.num, .bkp, .ien) { font-size: 14px !important; }
+.term.ind:is(.bank, .ship, .semi) { font-size: 14px; }
+.term.ind:is(.bank, .ship, .semi) :is(.tt, small, .bkt .bkd, .bkq, .mk0.one :is(th, td), .chd :is(.cq, .cs), .oline p, .tfoot, .tt td small, .mk0 thead th, .tt .grp th, .shl th small, .tsrc h3, .bkf text, .shco small, .bko, .indl, .chd h2, .chd h2 small, .tleft h2, .ilf h2 small, .tsrc h2, .tsrc .big small, .tleft :is(.tnx, p), .ith tbody th small, .ihd h2, .shv thead th, .ih2, .ih2 small, .ohd, .shks, .shbr, .shbr small, .tsrc .how.num, .bkp, .ien) { font-size: 14px !important; }
 /* 칸 이름이 열 개가 넘어, 고르기 단추가 있는 칸에서는 두 줄로 접는다 */
-.term.ind:is(.bank, .ship) { grid-template-rows: 44px auto minmax(0, 1fr) 28px; } .ind:is(.bank, .ship) .tco { flex-wrap: wrap; min-height: 48px; row-gap: 0; } .ind:is(.bank, .ship) .tnav button { height: 47px; } .ind:is(.bank, .ship) .tco > :is(.tseg, .tlink) { margin-block: 5px; }
-.ship.ind .shfig .shsv .sht0 text { font-size: 15px; } .bank .chd h2 { white-space: nowrap; } .ship .shl th small, .ship .mk0 th small { overflow-wrap: normal; letter-spacing: -.02em; } .ind:is(.bank, .ship) .mk0 thead th { white-space: nowrap; letter-spacing: -.03em; } .ship .mk0.one :is(td, thead th) { letter-spacing: -.05em; padding-left: 0; } .ship .shb tbody th button { letter-spacing: -.03em; }
+.term.ind:is(.bank, .ship, .semi) { grid-template-rows: 44px auto minmax(0, 1fr) 28px; } .ind:is(.bank, .ship, .semi) .tco { flex-wrap: wrap; min-height: 48px; row-gap: 0; } .ind:is(.bank, .ship, .semi) .tnav button { height: 47px; } .ind:is(.bank, .ship, .semi) .tco > :is(.tseg, .tlink) { margin-block: 5px; }
+.ship.ind .shfig .shsv .sht0 text { font-size: 15px; } .bank .chd h2 { white-space: nowrap; } .ship .shl th small, .ship .mk0 th small { overflow-wrap: normal; letter-spacing: -.02em; } .ind:is(.bank, .ship, .semi) .mk0 thead th { white-space: nowrap; letter-spacing: -.03em; } .ship .mk0.one :is(td, thead th) { letter-spacing: -.05em; padding-left: 0; } .ship .shb tbody th button { letter-spacing: -.03em; }
 @media (max-width: 1360px) { .bank .chd { flex-wrap: wrap; overflow: visible; height: auto; min-height: 34px; } .bank .bkt.two td .bkd { letter-spacing: -.03em; white-space: nowrap; } .ship.ind .shfig .shsv .sht0 text { font-size: 18px !important; } }
 .ship .shpt td.l small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* 칸 머리의 작은 글: 작은 숫자가 언제와 견준 것인지. 표 위의 한 줄: 은행 수가 다른 까닭 */
+.nwx thead th { vertical-align: bottom; } .nwx thead small { display: block; min-height: 1.2em; font-weight: 400; color: var(--color-muted); } .term .tno.nwc { padding: 0 16px 10px; margin: 0; }
+/* 반도체 첫 칸의 그래프와 표 */
+.semi .chd .bx { width: 10px; height: 10px; border: 1px solid transparent; vertical-align: -1px; } .semi .bx.on { background: var(--color-glyph-3); } .semi .bx.o { background: var(--color-paper); border-color: var(--color-ink-2); }
+.nws tbody td, .nws tbody th { border-bottom: 1px solid var(--color-rule); padding-block: 5px; } .term .nws thead th { white-space: normal; word-break: keep-all; } .term .nws thead th:first-child { width: 150px; } .term .nwx td.cell :is(.nwd, .bkd) { color: inherit; }
+.semi .ionly { margin-bottom: 12px; } .term.semi .ihw thead th:first-child { width: 112px; } .semi .ihw tbody th { padding-right: 8px; }
+.semi .ioth, .term.semi svg:is(.pch, .dots, .ifg) text { font-size: 14px; } .semi .dots { max-width: 100%; }
+@media (max-width: 1360px) { .term .nws thead th:first-child { width: 118px; } .term .nws :is(th, td) { padding-left: 4px; } }
+.term.semi .igb td.l { font-size: 14px; }
+@media (max-width: 1360px) { .term .iut thead th:nth-child(n) { width: 76px; white-space: normal; word-break: keep-all; } .term .iut thead th:first-child { width: 122px !important; } .term .iut thead th:nth-child(2) { width: auto; } .term .iut :is(td.b, thead th.b) { width: 92px; padding: 0 6px; } .term .iut thead th:nth-child(7) { width: 70px; } .term .iut tbody td.l { white-space: normal; } .term .iut td small { display: block; } }

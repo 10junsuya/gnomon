@@ -3,7 +3,8 @@
 //   k 갈래: reorg 회생, dish 부도, miss 원리금 미지급, broke 파산 신청, list 상장폐지 심사, audit 감사인 의견, bank 채권단 관리, halt 거래정지(코스피는 보고서에 회사가 적은 말로), blind 코스피라 거래정지를 알 수 없음, mgmt 관리종목 사유, gc 계속기업 불확실성, warn 관리종목 우려
 //   live 1 이면 지금도 그런 것, 0 이면 끝난 것(종결). t 짧은 이름, s 화면 문장(~해요), say 대본 문장(~습니다), d 날짜, no 접수번호, q 원문 줄이나 공시 제목
 // 대본과 질문은 grave(t) 를 쓴다: 첫머리에서 꼭 말해야 하는 것(회생, 부도, 미지급, 파산, 상장폐지 심사, 의견거절과 한정, 거래정지)만, 끝난 회생도 최근 1년이면 들어 있다.
-import S from './prostate.json';
+import S from './prostate.json' with {type: 'json'};
+import {liqOf, saidOf} from './mktday.js';
 export const STATE_ASOF = S.asof;
 const day = d => `${d.slice(0, 4)}년 ${+d.slice(4, 6)}월 ${+d.slice(6)}일`;
 const yo = t => t.replace(/입니다/g, '이에요').replace(/습니다/g, '어요');
@@ -33,7 +34,8 @@ function one(k, v) {
 }
 export function stateOf(t) {
   const c = S.co[t]; if (!c) return [];
-  let L = ORDER.filter(k => c[k]).map(k => one(k, c[k])); const has = k => L.some(x => x.k === k && x.live);
+  const out = c.list && !c.list[3] && /정해|결정|정리매매/.test(c.list[0]) && !/심사 대상/.test(c.list[0]), O = out ? ['list', ...ORDER.filter(k => k !== 'list')] : ORDER;   // 상장폐지가 정해졌으면 회생보다 먼저
+  let L = O.filter(k => c[k]).map(k => one(k, c[k])); { const z = liqOf(t), i = L.findIndex(x => x.k === 'list' && x.live); if (z && i >= 0) { const s = saidOf(z.no); L[i] = {...L[i], t: '상장폐지', s, say: s.replace(/예요\./g, '입니다.').replace(/시작해요\./, '시작합니다.'), d: z.on, no: z.no, liq: [z.d, z.z]}; } } const has = k => L.some(x => x.k === k && x.live);
   if (has('list')) L = L.filter(x => !(x.k === 'warn' || x.k === 'mgmt' && x.t !== '관리종목') && !(x.k === 'halt' && !x.live)); if (has('mgmt')) L = L.filter(x => x.k !== 'warn'); if (has('audit')) L = L.filter(x => x.k !== 'gc');
   if (c.blind) { const v = c.list; L.push({k: 'blind', live: true, t: '거래정지는 못 봄', say: '코스피는 거래정지를 아직 못 봅니다. 거래소가 까닭 있는 거래정지를 공시 목록에 따로 싣지 않고, 이 회사의 3분기보고서에서도 찾지 못했습니다.', s: '코스피는 거래정지를 아직 못 봐요. 지금 거래되는지는 거래소에서 확인하세요.', d: v[1], no: v[2], q: v[6]}); }
   return [...L.filter(x => x.live), ...L.filter(x => !x.live)];

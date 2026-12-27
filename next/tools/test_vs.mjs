@@ -1,5 +1,5 @@
 /* 비교 표 위 한 줄과 떼어 낸 사업으로 묶인 회사 빼기, 산업 표의 한 줄. node tools/test_vs.mjs */
-import fs from 'fs'; import {vsSay, rankOf, med} from '../src/provsay.js'; import {hilo, moved, span, iga, ro} from '../src/proindsay.js';
+import fs from 'fs'; import {vsSay, vsWhy, rankOf, med} from '../src/provsay.js'; import {hilo, moved, span, iga, ro} from '../src/proindsay.js';
 let n = 0; const ok = (x, w) => { n++; if (!x) { console.error('틀림', w); process.exit(1); } }, eq = (a, b, w) => ok(a === b, `${w}\n  나옴 ${a}\n  바람 ${b}`);
 const pc = (v, u) => (u ? `${v.toFixed(1)}%` : `${v}억`), M = [['opm', '영업이익률', 'pct'], ['sgam', '판관비율', 'pct'], ['revg', '매출 YoY', 'pct'], ['rev', '매출', '']], V = {A: {opm: 14.2, sgam: 6.2, revg: 1, rev: 300}, B: {opm: 25.3, sgam: 2.3, revg: 2, rev: 100}, C: {opm: 17.5, sgam: 4.8, revg: 3, rev: 500}, D: {opm: 10.7, sgam: 4.7, revg: 4, rev: null}}, get = (c, m) => V[c][m[0]];
 eq(vsSay(['A', 'B', 'C', 'D'], get, M, M[0], pc), '영업이익률은 14.2%로 4곳 가운데 높은 쪽에서 셋째예요 (다른 3곳의 중앙값 17.5%). 매출 YoY는 1.0%로 4곳 가운데 가장 낮아요 (다른 3곳의 중앙값 3.0%).', '넷');
@@ -7,6 +7,10 @@ eq(vsSay(['A', 'B', 'C', 'D'], get, M, M[0], pc, true).includes('YoY'), false, '
 ok(rankOf(['D', 'A'], get, M[3]) === null && med([3, 1, 2, 4]) === 2.5, '빈 값');
 const F = v => `${v.toFixed(1)}%`; eq(hilo([['가', 1], ['나', 3], ['다', 3.04], ['라', null], ['마', 2]], F, '비율'), '비율은 다, 나가 3.0%로 가장 높고, 가가 1.0%로 가장 낮아요. 4곳의 중앙값은 2.5%예요.', '같은 값은 함께'); eq(hilo([['가', 1]], F, 'x'), '', '한 곳');
 eq(moved([['가', 1, 2], ['나', 3, 1], ['다', null, 1]], F, '몫', '2025년'), '몫은 2025년보다 1곳에서 늘고 1곳에서 줄었어요.', '오르내림'); eq(span('값', '2021년', '2026년', 1, 2, F), '값은 2021년 1.0%에서 2026년 2.0%로 바뀌었어요.', '처음과 끝'); eq(iga('삼성') + ro('3조') + ro('5억'), '삼성이3조로5억으로', '조사');
+/* 이익률 차이를 원가율과 판관비율로 */
+{ const W = {가: {opm: .43, gpm: 7.52, sgam: 7.12}, 나: {opm: 7.12, gpm: 14.98, sgam: 7.9}, 다: {opm: 2.2, gpm: 7.3, sgam: null}, 라: {opm: 5.1, gpm: 12, sgam: 6.9}}, G = (c, k) => W[c][k], N = c => c;
+  eq(vsWhy(['가', '나', '다'], G, N), '가장 높은 나(7.1%)와의 영업이익률 차이 6.7%p는 원가율에서 7.5%p 벌어지고 판관비율에서 0.8%p 좁혀진 결과예요.', '거꾸로 간 몫'); eq(vsWhy(['나', '라'], G, N), '둘째로 높은 라(5.1%)와의 영업이익률 차이 2.0%p는 원가율에서 3.0%p 벌어지고 판관비율에서 1.0%p 좁혀진 결과예요.', '우리가 가장 높을 때'); eq(vsWhy(['다', '나'], G, N), '', '판관비를 안 적은 곳'); eq(vsWhy(['가'], G, N), '', '한 곳뿐');
+  for (let i = 0; i < 3000; i++) { const z = (a, b) => a + (b - a) * ((Math.sin(i * 91.7 + a * 13 + b) + 1) / 2), A = {g: z(5, 40), s: z(1, 30)}, B = {g: z(4, 41), s: z(2, 31)}, X = {A: {opm: A.g - A.s, gpm: A.g, sgam: A.s}, B: {opm: B.g - B.s, gpm: B.g, sgam: B.s}}, t = vsWhy(['A', 'B'], (c, k) => X[c][k], N); if (!t) continue; const m = [...t.replace(/\(.*?\)/, '').matchAll(/(\d+\.\d)%p(는 원가율에서 났| (?:벌어|좁)|는 (?:원가율|판관비율)(?:,|에서 났))?/g)], d = +m[0][1], sum = m.slice(1).reduce((s, x) => s + (/좁/.test(x[2]) ? -1 : 1) * +x[1], 0); ok(m.length < 2 || Math.abs(sum - d) < .051, `더하면 차이와 같음 ${t}`); } }
 /* 떼어 낸 사업 때문에 묶였던 회사 */
 const s = fs.readFileSync(new URL('../public/prokr.js', import.meta.url), 'utf8'), P = JSON.parse(s.slice(s.indexOf('{'), s.lastIndexOf('}') + 1)), X = Object.entries(P.spl).flatMap(([c, L]) => L.filter(e => e.x).map(e => [c, e])); ok(X.some(([c, e]) => c === '051360' && e.x.includes('336680')), '토비스와 탑런토탈솔루션'); ok(X.every(([, e]) => e.eff === 1 && e.d <= '20261224' && ['spin', 'sell', 'out'].includes(e.k)), '이미 떼어 낸 것만');
 ok(!/좋|나쁘|우수|부진|매수|추천|전망|기대/.test(fs.readFileSync(new URL('../src/provsay.js', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')), '판단하는 말'); console.log('시험', n, '개 모두 맞음');

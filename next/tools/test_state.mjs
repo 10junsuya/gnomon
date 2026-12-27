@@ -1,6 +1,5 @@
 // 회사의 처지(회생, 의견거절 …) 시험.  node tools/test_state.mjs
-import fs from 'fs'; const H = new URL('.', import.meta.url).pathname, J = JSON.parse(fs.readFileSync(H + '../src/prostate.json')), src = fs.readFileSync(H + '../src/prostate.js', 'utf8').replace(/import S from '[^']+';/, `const S = ${JSON.stringify(J)};`);
-const {stateOf, grave} = await import('data:text/javascript;base64,' + Buffer.from(src).toString('base64')); let bad = 0, n = 0; const ok = (x, m) => { n++; if (!x) { bad++; console.log('떨어짐', m); } }, has = (t, k, live) => stateOf(t).some(x => x.k === k && (live == null || x.live === !!live));
+import fs from 'fs'; const {stateOf, grave} = await import('../src/prostate.js'), J = JSON.parse(fs.readFileSync(new URL('../src/prostate.json', import.meta.url))); let bad = 0, n = 0; const ok = (x, m) => { n++; if (!x) { bad++; console.log('떨어짐', m); } }, has = (t, k, live) => stateOf(t).some(x => x.k === k && (live == null || x.live === !!live));
 // 회생, 부도 공시가 난 16곳. 끝난 곳은 '종결'이라고 말한다
 for (const [t, live] of Object.entries({'011810': 0, '002210': 0, '001470': 0, '044180': 1, '002410': 1, '068240': 1, '000490': 1, '348370': 1, '340930': 1, '065570': 1, '263050': 1, '276040': 1, '412540': 1, '352770': 1, '036420': 1, '299030': 1})) { ok(has(t, 'reorg', live), t + ' 회생'); ok(grave(t).some(x => x.k === 'reorg' && /회생/.test(x.say) && (live || /종결/.test(x.say))), t + ' 대본 말'); }
 ok(has('036420', 'audit') && /삼일회계법인.*의견거절/.test(stateOf('036420').find(x => x.k === 'audit').s), '콘텐트리중앙 의견거절');

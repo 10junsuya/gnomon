@@ -197,6 +197,63 @@ def note(L, C, B, K, others, solo):
             if u and s is not None and 's' not in o and okm and -s <= len(c) and val(c[s]) is not None: o['s'] = val(c[s]) * u; o['zs'] = L[i][:170] + ' ' + marks[0][:70]
             break
     return o
+SUMH = {'s': re.compile(r'(?:총)?(?:매출|영업수익|수익)(?:액|합계)?(?:\(.*\))?$'), 'a': re.compile(r'(?:총)?자산(?:총액|총계|합계)?$'), 'g': re.compile(r'(?:당|분|반)?(?:기|분기|반기|당분기|당기)?(?:순이익|순손익|순손실|손익|이익)')}
+def summ(L, C, K, self_=frozenset()):
+    """종속기업 요약 재무정보 표에서 이 회사의 줄: (올해 9월까지 매출, 순이익, 자산, 원문 줄). 표의 매출 칸이 '-' 이면 0. 1년 전 표, 관계기업 표, 비지배지분 표는 쓰지 않는다. 연결 주석에 없으면 별도 주석의 종속기업 표"""
+    S = set(C)
+    def scan(idx):
+        for i in idx:
+            c = cells(L[i])
+            if len(c) < 4 or '%' in L[i]: continue
+            nm = [q for q, x in enumerate(c) if re.search(r'[가-힣A-Za-z]{2}', x)]; hit = next((q for q in nm[:3] if (kk := keys(re.sub(r'\((?:\*|주)[^)]*\)', '', c[q]))) & K or any(k in y and len(y) <= len(k) * 1.6 for k in K if len(k) > 5 for y in kk)), None)
+            if hit is None or any(q > hit for q in nm): continue
+            v = c[hit + 1:]
+            if any(not re.fullmatch(r'[-–―]|\s*', x) and val(x) is None for x in v): continue
+            hd = None
+            for j in range(i - 1, max(-1, i - 80), -1):
+                if L[j].startswith('## '): break
+                h = [sq(x) for x in cells(L[j])]
+                if len(h) > 2 and any(SUMH['s'].match(x) for x in h) and any(SUMH['a'].match(x) for x in h) and sum(val(x) is not None for x in h) == 0: hd = j; break
+            if hd is None: continue
+            h = [sq(x) for x in cells(L[hd])]; h = h[next((q for q, x in enumerate(h) if SUMH['a'].match(x)), 0):]
+            if len(h) != len(v): continue
+            top = ' '.join(L[max(0, hd - 14):hd]); near = [m for m in re.finditer(r'전 ?(?:분기|기|반기)말?|당 ?(?:분기|기|반기)말?|2025년|2026년', ' '.join(L[max(0, hd - 5):i]))]
+            if re.search(r'관계기업|공동기업|피투자', ' '.join(L[max(0, hd - 4):hd])) and not re.search(r'종속', ' '.join(L[max(0, hd - 4):hd])): continue
+            j = next((j for j in range(i - 1, max(-1, hd - 14), -1) if re.match(r'\s*(?:[(\[<①-⑳\d.) ]{0,5})?(?:당|전) ?(?:분기|기|반기)', L[j]) and '|' not in L[j][:8]), None)
+            if j is not None and re.match(r'[^가-힣]*전', L[j]): continue
+            u = unit(L, i, 90)
+            if not u: continue
+            g = lambda k: next((q for q, x in enumerate(h) if SUMH[k].match(x)), None); a, s_, n_ = g('a'), g('s'), g('g'); z = lambda q: None if q is None else 0.0 if re.fullmatch(r'[-–―]|\s*', v[q]) else round(val(v[q]) * u, 2)
+            if not z(a) or z(s_) is None or z(s_) < 0: continue
+            return z(s_), z(n_), z(a), L[i][:140]
+        return None
+    r = scan([i for i in C])
+    return r or scan([i for i in range(len(L)) if i not in S and has_(L[i][:120], K)])
+def last(name, ev, L, D):
+    """지난해 10~12월에 새로 합친 회사: 1년 전 3분기에는 없고 올해 3분기에는 있다. 매출은 종속기업 요약표의 1~9월 값(한 해 내내 합쳐 있었으니 그대로 이 회사의 매출이다). 그 표에서 매출을 읽은 곳만"""
+    if not L: return []
+    C = conn(L); G = []; self_ = keys(name); lo, hi = str(int(YR) - 1) + '1001', str(int(YR) - 1) + '1231'
+    for i in ev:
+        e = i.get('end') or ''
+        if i.get('off') or i['ty'] != 'ma' or not lo <= e <= hi: continue
+        n = re.sub(r' (?:외 ?)?(?:지분|영업|주식|사업) ?(?:취득|양수).*$', '', i['t']).strip(); K = keys(n) - self_; x = D.get(i['no'], ['', '', ''])[2]; F = form(x, i) if x else {}
+        raw = dict(r[:2] for r in i.get('raw', []) if len(r) > 1); pp = F.get('p') if F.get('p') is not None else num(re.sub('%', '', raw.get('거래 뒤 지분율', '')) or '')
+        if not K or not re.search(r'지분|주식', i['t'][len(n):]) or (pp or 0) < 50 or (F.get('b') or 0) >= 50 or re.search(r'종속|자회사|계열', sq(F.get('rel') or '')) or SPC.search(n) or re.search(r'신규 ?설립|법인 ?설립|설립 ?자본|설립 ?출자', (raw.get('취득 목적') or '') + F.get('T', '')[:300]): continue
+        G.append(dict(n=short(n), K=K, p=pp, a=round(i['amt'] / 1e8, 1) if i.get('amt') else None, e=e, no=i['no'], z=''))
+    PD = re.compile(r"(?:" + str(int(YR) - 1) + r"|'" + str(int(YR) - 1)[2:] + r")\s*[년.\-/]\s*(1[0-2])\s*[월.\-/]\s*(\d{1,2})")
+    for i in C:
+        for z in re.split(r'(?<=[가-힣])\.\s*', L[i]):
+            m = PD.search(z)
+            if len(z) > 500 or not m or not re.search(r'지배력|종속기업|종속회사|지분', z) or not re.search(r'취득|인수|양수|편입', z) or re.search(r'처분|매각|상실|설립|잔여|비지배|계약을 체결|합병|발생한 매출|말 ?기준|현재|예정', z): continue
+            for n in before(z):
+                K = keys(n)
+                if K & self_ or SPC.search(n) or any(K & o['K'] for o in G): continue
+                G.append(dict(n=short(n), K=K, e=f"{int(YR) - 1}{int(m[1]):02d}{int(m[2]):02d}", z=re.sub(r'\s+', ' ', z).strip()[:140]))
+    out = []
+    for o in G:
+        q = summ(L, C, o['K'], self_)
+        if q and q[0] > 0 and not any(y['n'] == o['n'] for y in out): out.append({k: v for k, v in dict(n=o['n'], p=o.get('p'), a=o.get('a'), f=o['e'], no=o.get('no'), tv=q[0], tn=q[1], tz=q[3], z=o['z']).items() if v not in (None, '')})
+    return out
 def form(x, i):
     """취득결정 공시의 칸: 뒤 지분율, 앞 지분율, 회사와 관계, 산 회사의 지난해 자산과 매출"""
     R = V.split(x)[1]; o = {}; g = lambda r_, k: next((r for r in R if any(re.match(k, sq(z)) for z in r[:-1]) and re.search(r_, sq(r[0]))), None)
@@ -207,6 +264,11 @@ def form(x, i):
     if p is not None and p <= 100.5: o['p'] = p
     if got and aft and p and got <= aft * 1.001: o['b'] = round(p * (1 - got / aft), 2) if got < aft * .999 else 0
     r = next((r for r in R if any(sq(z) == '회사와관계' for z in r)), None); o['rel'] = r[[sq(z) for z in r].index('회사와관계') + 1] if r and [sq(z) for z in r].index('회사와관계') + 1 < len(r) else ''
+    TX = re.sub(r'최근 ?6월 ?이내[^|]{0,14}제3자 ?배정에 ?의한 ?신주 ?취득 ?여부|제3자 ?배정 ?증자 등 ?계획', '', ' '.join(' '.join(dict.fromkeys(r)) for r in R)); way = ' '.join(' '.join(r[1:]) for r in R if re.search(r'^\d+\.(?:취득|양수)방법', sq(r[0])))
+    if o.get('b'):   # 뒤 주식수에서 이번 주식수를 뺀 것이 '전부터 가진 것'이 아닐 때: 구주와 신주를 함께 사면서 한쪽만 적었다 (DN오토모티브의 Heller, 에이피알의 브랜드501)
+        if re.search(r'구주[^.]{0,60}(?:같은 ?날|별도로)[^.]{0,80}(?:신주|유상증자)|(?:신주|유상증자)[^.]{0,60}(?:같은 ?날|별도로)[^.]{0,80}구주', TX): o['b'] = 0; o['half'] = 1
+        elif re.search(r'신주|유상증자|출자전환|신규출자', way + TX[:0]) or re.search(r'주식수는[^.]{0,80}신주', TX): o['bn'] = 1   # 새 주식을 받으면 앞 지분율은 셈으로 알 수 없다
+        elif o['b'] < 5 and not re.search(r'기존 ?(?:보유|지분|주식)|기보유|보유하고 ?있|추가 ?취득|관계기업', TX): o['b'] = None
     j = next((j for j, r in enumerate(R) if '자산총계' in map(sq, r) and '매출액' in map(sq, r)), None)
     if j is not None:
         h = [sq(z) for z in R[j]]; un = next((UNIT.get(sq(m[1])) for q in range(j, max(0, j - 4), -1) for m in [UN.search(' '.join(R[q]))] if m), None)
@@ -227,7 +289,7 @@ def one(a):
         if not K or re.search(r'지분 취득$', n) or not re.search(r'지분|주식', i['t'][len(n):]): continue
         x = D.get(i['no'], ['', '', ''])[2]; F = form(x, i) if x else {'T': '', 'rel': ''}; raw = dict(r[:2] for r in i.get('raw', []) if len(r) > 1)
         pp = F.get('p') if F.get('p') is not None else num(re.sub('%', '', raw.get('거래 뒤 지분율', '')) or ''); aim = raw.get('취득 목적') or raw.get('목적') or ''; goal = aim + ' ' + F['T']
-        o = dict(n=short(n), K=K, p=pp, b=F.get('b'), a=round(i['amt'] / 1e8, 1) if i.get('amt') else None, r=i.get('pct') if i.get('of') == '자기자본' else None, d=d0, e=e, no=i['no'], sub=i.get('sub', ''), w=raw.get('하는 일') or raw.get('대상 회사가 하는 일') or '', y=F.get('y'), rel=F['rel'], goal=goal[:400], aim=aim, spc=bool(SPC.search(n)))
+        o = dict(n=short(n), K=K, p=pp, b=F.get('b'), bn=F.get('bn'), half=F.get('half'), a=round(i['amt'] / 1e8, 1) if i.get('amt') else None, r=i.get('pct') if i.get('of') == '자기자본' else None, d=d0, e=e, no=i['no'], sub=i.get('sub', ''), w=raw.get('하는 일') or raw.get('대상 회사가 하는 일') or '', y=F.get('y'), rel=F['rel'], goal=goal[:400], aim=aim, spc=bool(SPC.search(n)))
         G.append(o)
     for o in G:
         for h in hand(c, o['K']): o['K'] |= {k for k in keys(h.get('also', '')) if k}
@@ -272,7 +334,12 @@ def one(a):
                 o['two'] = 'in' if any(x in '-–' for x in z) else 'old'; break
     for m, n, w in T:
         if m == 'out' and not SPC.search(n): out.append([short(n), next((k for k, r in OUTK if re.search(r, w)), ''), re.sub(r'\s+', ' ', w)[:90]])
-    return c, G, out, len(T)
+    if L:
+        C = conn(L)
+        for o in G:
+            if not o['spc'] and (q := summ(L, C, o['K'], self_)): o['sm'] = q
+    was = last(name, ev, L, D or (V.docs(dc, c) if ev else {}))
+    return c, G, out, len(T), was
 def judge(o):
     """남의 회사를 산 것인가, 이미 자회사인 곳인가, 새로 세운 것인가"""
     if o.get('only') == 2: return 'buy'
@@ -301,7 +368,7 @@ def main(src, dc):
         A.append((c, v[0], [i for i in X['i'] if i['ty'] == 'ma'], src, dc))
     with mp.Pool(6) as pool: R = pool.map(one, A, chunksize=20)
     O = {}; n = collections.Counter(); dbg = []
-    for c, G, out, t in R:
+    for c, G, out, t, was in R:
         n['표 있는 곳'] += t > 0; M = []
         for o in G:
             if o['spc']: continue
@@ -316,8 +383,9 @@ def main(src, dc):
             if k == 'buy' and o.get('d') and o['d'] < '20250101' and o.get('two') == 'old': k = 'more'
             if k == 'buy' and o.get('b') == 0 and (o.get('p') or 0) >= 99 and not (o.get('y') or [0, 0])[1] and o.get('a') and (tab is None or not BUY.search(tab)) and (q := nt.get('as') or nt.get('at')) and .97 < q / o['a'] < 1.03: k = 'new'
             c1 = tab is not None or o.get('only') == 2 or o.get('two') == 'in' and (not e or e <= QE) or k == 'buy' and bool(f) and o.get('seen') and (not e or e <= QE)
-            z = dict(n=o.get('n2') or o['n'], k=k, p=o.get('p') if o.get('p') is not None else nt.get('np'), b=o.get('b'), a=o.get('a') or (round(nt['pr'], 1) if nt.get('pr') else None), an=int(not o.get('a') and bool(nt.get('pr'))), r=o.get('r'), d=o.get('d'), e=e, no=o.get('no'), sub=o.get('sub'), w=(o.get('w') or '')[:60], y=o.get('y'), c=int(c1))
+            z = dict(n=o.get('n2') or o['n'], k=k, p=o.get('p') if o.get('p') is not None else nt.get('np'), b=o.get('b'), bn=o.get('bn'), half=o.get('half'), a=o.get('a') or (round(nt['pr'], 1) if nt.get('pr') else None), an=int(not o.get('a') and bool(nt.get('pr'))), r=o.get('r'), d=o.get('d'), e=e, no=o.get('no'), sub=o.get('sub'), w=(o.get('w') or '')[:60], y=o.get('y'), c=int(c1))
             if k == 'buy' and c1: z.update(f=f if f <= QE else '', s=nt.get('s'), g=nt.get('g'), iv=nt.get('iv'), **{'as': nt.get('as') or nt.get('at')}, z=nt.get('zs') or nt.get('z') or tab, zf=nt.get('z') if os.environ.get('NEWCO') else None)
+            if k == 'buy' and c1 and (q := o.get('sm')) and not (o.get('y') and o['y'][0] and not .15 < q[2] / o['y'][0] < 6) and not (o.get('y') and o['y'][1] > 1 and q[0] > o['y'][1] * 2.5): z.update(tv=q[0], tn=q[1], tz=q[3])
             if nt.get('f') and o.get('d') and o.get('b') and o['d'] > nt['f'] and (o['d'][:6] > nt['f'][:6]) and tab is not None and o['b'] >= 20 and nt.get('pr'): z['an'] = 1; z['a'], z['r'], z['mo'] = round(nt['pr'], 1), None, [[o['d'], o['a'], o['p'], o['e']]]; z['d'] = z['no'] = None; z['e'] = ''
             if z.get('as') and z.get('a') and z['as'] < z['a'] * .05: z['as'] = None
             for q in ('s', 'g', 'iv', 'as'):
@@ -328,7 +396,7 @@ def main(src, dc):
         F = []; sen = set()
         for z in sorted(M, key=lambda z: (z['d'] or '9', z['no'] or '')):
             if not z['d'] and z['k'] == 'buy' and z.get('a') and (w := next((y for y in F if y['k'] == 'buy' and y['d'] and y['a'] and abs(y['a'] / z['a'] - 1) < .006), None)):
-                for q in ('f', 's', 'g', 'iv', 'as', 'z'): w[q] = w.get(q) or z.get(q)
+                for q in ('f', 's', 'g', 'iv', 'as', 'z', 'tv', 'tn', 'tz'): w[q] = w.get(q) if w.get(q) is not None else z.get(q)
                 w['c'] = max(w['c'], z['c']); w['n'] = z['n']; w['K'] |= z['K']; continue
             if not z['d'] and z['k'] == 'buy' and z.get('z') and len(z['z']) > 60 and z['z'][:200] in sen: continue
             sen.add((z.get('z') or '')[:200])
@@ -342,6 +410,8 @@ def main(src, dc):
             for h in hand(c, z['K']):
                 if h.get('drop'): F = [y for y in F if y is not z]
                 for q, x in h.get('set', {}).items(): z[q] = x; z['an'] = 0 if q == 'a' else z.get('an', 0)
+        OK_ = [keys(x[0]) for x in out if x[1] == 'sell']
+        for z in F: z['gone'] = int(z['k'] == 'buy' and bool(z['c']) and any(z['K'] & q for q in OK_))
         F = [z for z in F if z['a'] or not any(y is not z and y['K'] & z['K'] and y['a'] for y in F)]
         for z in F:
             if z.get('y') and z['y'][0]:
@@ -359,14 +429,23 @@ def main(src, dc):
         for z in F:   # 싣는 꼴: 가볍게
             if not z.get('an'): z.pop('an', None)
             if not z.get('y1'): z.pop('y1', None)
+            if not z.get('gone'): z.pop('gone', None)
+            if z.pop('half', None) and not any(z['n'] == h['n'] for h in HAND.get(c, [])):   # 값도 한쪽 것뿐이다: 다른 쪽 공시가 있으면 더하고 없으면 비운다
+                y = next((y for y in F if y is not z and y['n'] == z['n'] and y.get('a')), None)
+                if y and z.get('a'): z['a'] = round(z['a'] + y['a'], 1); z['r'] = round(z['r'] + y['r'], 2) if z.get('r') and y.get('r') else None
+                else: z.pop('a', None); z.pop('r', None)
+                if z.get('r') is None: z.pop('r', None)
             if 's' in z: z['rv'] = z.pop('s')
             if 'g' in z: z['np'] = z.pop('g')
             if not os.environ.get('NEWCO'): z.pop('zf', None); z.pop('why_', None)
-            if not z.get('m'): [z.pop(q, None) for q in ('z', 'y', 'w', 'mo', 'zf')]
+            if not z.get('m'): [z.pop(q, None) for q in ('z', 'y', 'w', 'mo', 'zf', 'tv', 'tn', 'tz')]
             elif z.get('z'): z['z'] = z['z'][:140]
-            if z['k'] != 'buy': [z.pop(q, None) for q in ('y', 'w', 'mo', 'c', 'b')]
+            if z['k'] != 'buy': [z.pop(q, None) for q in ('y', 'w', 'mo', 'c', 'b', 'bn', 'half')]
         out = [[a, k_, '' if k_ else w_[:50]] for a, k_, w_ in out[:15]]
-        if F or out: O[c] = {**({'in': F} if F else {}), **({'out': out} if out else {})}
+        S9 = sum((q[jr] or 0) for q in q4[:3]) if all(q[jr] for q in q4[:3]) else None; was = [z for z in was if not any(keys(z['n']) & keys(y['n']) for y in F)]
+        for z in was: n['지난해 끝에 합친 곳'] += 1; z['m'] = 1 if S9 and .05 * S9 <= z['tv'] <= S9 * 1.3 else 0
+        was = [z for z in was if z['m']]; n['그 가운데 매출의 5% 넘는 곳'] += len(was)
+        if F or out or was: O[c] = {**({'in': F} if F else {}), **({'out': out} if out else {}), **({'was': was} if was else {})}
     same = {}   # 산 회사가 같으면(어미와 자회사가 함께 상장) 들어온 재고도 같다: KG케미칼 주석의 재고를 KG스틸에도
     for o in O.values():
         for z in o.get('in', []):
