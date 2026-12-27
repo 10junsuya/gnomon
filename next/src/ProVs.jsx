@@ -37,9 +37,9 @@ const WHY = {p: '제품', c: '같은 고객', m: '같은 원재료'}, whyOf = x 
 /* 추천이 비었을 때 까닭 (tools/propeer.py 의 여섯째 칸) */
 const NOPE = {1: '가까운 상장사를 찾지 못했어요. 견줄 사업보고서 내용이 아직 없어요.', 2: '가까운 상장사를 찾지 못했어요. 국내 상장사 가운데 담배를 만드는 곳은 이 회사뿐이에요.', 3: '가까운 상장사를 찾지 못했어요. 제품과 매출 구성이 뚜렷이 겹치는 곳이 없어요.'};
 const rec0 = (P, t) => { const a = PRE[t] || aiOf(P, t); return a.length || PRE[t] ? a : (P.peer?.[t]?.[4] || '').split(' ').filter(okOf(P, t)); };
-const fillOf = (P, t) => (rec0(P, t).length || PRE[t] ? [] : (VM.fill[t] || []).filter(x => P.co[x])), recOf = (P, t) => { const a = rec0(P, t); return a.length ? a : fillOf(P, t); };
+const nr9 = (P, t) => (rec0(P, t).length || PRE[t] ? [] : (VM.near?.[t] || []).filter(x => P.co[x])), fillOf = (P, t) => (rec0(P, t).length || PRE[t] ? [] : nr9(P, t).length ? nr9(P, t) : (VM.fill[t] || []).filter(x => P.co[x])), recOf = (P, t) => { const a = rec0(P, t); return a.length ? a : fillOf(P, t); };
 /* 추천이 없어 같은 업종에서 크기로 고른 회사들임을 밝히는 말 */
-const fillSay = (P, t, s) => (!s.cos && fillOf(P, t).length ? `같은 사업으로 볼 만한 상장사를 찾지 못해서, 같은 업종(${P.co[t][2]})에서 ${/은행|보험|증권|금융|투자·신탁|리츠/.test(P.co[t][2]) ? '자산' : '매출'}이 가장 비슷한 ${fillOf(P, t).length}곳과 견줬어요. 하는 일은 다를 수 있어요.` : '');
+const fillSay = (P, t, s) => (!s.cos && nr9(P, t).length ? `같은 사업으로 볼 만한 상장사를 찾지 못해서, 하는 일이 가까운 ${nr9(P, t).length}곳과 견줬어요. 파는 것과 크기는 다를 수 있어요.` : !s.cos && listOf(P, t, s).length < 2 ? '견줄 만한 상장사를 찾지 못해 이 회사만 보여 줘요. 왼쪽에서 회사를 찾아 더할 수 있어요.' : !s.cos && fillOf(P, t).length ? `같은 사업으로 볼 만한 상장사를 찾지 못해서, 같은 업종(${P.co[t][2]})에서 ${/은행|보험|증권|금융|투자·신탁|리츠/.test(P.co[t][2]) ? '자산' : '매출'}이 가장 비슷한 ${fillOf(P, t).length}곳과 견줬어요. 하는 일은 다를 수 있어요.` : '');
 const listOf = (P, t, s) => [t, ...(s.cos || recOf(P, t)).filter(x => x !== t && P.co[x])];
 const metOf = (t, s) => ALL.find(m => m[0] === s.k && !HIDE[t]?.includes(m[0])) || ALL.find(m => m[0] === ({'105560': 'roe', '196170': 'op'}[t] || (/은행|보험|증권|금융/.test(globalThis.window?.PROKR?.co?.[t]?.[2] || '') ? 'roe' : 'opm')));   // 금융회사는 영업이익률이 비어 있어 ROE 로 연다
 
@@ -119,7 +119,7 @@ function Flow({P, t, L: L0, m, sel, setSel, Q: QA}) {
     }
   }
   return <section className="vf" ref={box}><header><h2>{m[1]}</h2><span>{sel.n === 4 ? `${ql(cq)}까지 1년` : ql(cq)}</span><div className="vo2">{can && seg([[false, '금액'], [true, `${qn(Q[0])}를 100으로`]], !!sel.idx, idx2 => setSel(s => ({...s, idx: idx2})), '그래프 자')}{seg([[false, '3년'], [true, '2021년부터']], !!sel.all, all => setSel(s => ({...s, all})), '그래프 기간')}{seg([[false, '겹쳐 보기'], [true, '따로 보기']], !!sel.one, one => setSel(s => ({...s, one})), '그래프 모양')}</div></header>
-    {body || <div style={{height: 300}}>{w > 0 && <p className="tnone">이 항목을 공시한 회사가 없어요.</p>}</div>}{(mb || cutN > 0) && <p className="tno">{mb && `점선은 ${g.n} ${g.list.length}곳의 중앙값이에요.`}{cutN > 0 && ` 너무 튀는 값 ${cutN}개는 그래프 끝에 붙여 그렸어요. 정확한 값은 꼬리표에 나와요.`}</p>}{(z => z.length > 0 && <p className="tno">{z.map(x => `${P.co[x.c][0]}: ${ql(x.w.endsWith('Q4') ? `${+x.w.slice(0, 4) + 1}Q1` : `${x.w.slice(0, 5)}${+x.w[5] + 1}`)}`).join(', ')}부터 회사가 다시 적은 기준이에요. 그 앞과 바로 잇대어 보지 마세요.</p>)(L.map(c => ({c, w: cutOf(P, c)})).filter(x => x.c && x.w && x.w < cq && !P.own?.includes(x.c) && !P.fy?.[x.c] && !P.bas?.[x.c]))}</section>;
+    {body || <div style={{height: 300}}>{w > 0 && <p className="tnone">이 항목의 값을 찾지 못했어요.</p>}</div>}{(mb || cutN > 0) && <p className="tno">{mb && (k => `점선은 ${g.n} ${g.list.length}곳${k < g.list.length ? ` 가운데 ${qn(Q.at(-1))}에 이 값이 있는 ${k}곳` : ''}의 중앙값이에요.`)(g.list.filter(c => { const v = val(P, c, Q.at(-1), sel.n, m); return v != null && isFinite(v); }).length)}{cutN > 0 && ` 너무 튀는 값 ${cutN}개는 그래프 끝에 붙여 그렸어요. 정확한 값은 꼬리표에 나와요.`}</p>}{(z => z.length > 0 && <p className="tno">{z.map(x => `${P.co[x.c][0]}: ${ql(x.w.endsWith('Q4') ? `${+x.w.slice(0, 4) + 1}Q1` : `${x.w.slice(0, 5)}${+x.w[5] + 1}`)}`).join(', ')}부터 회사가 다시 적은 기준이에요. 그 앞과 바로 잇대어 보지 마세요.</p>)(L.map(c => ({c, w: cutOf(P, c)})).filter(x => x.c && x.w && x.w < cq && !P.own?.includes(x.c) && !P.fy?.[x.c] && !P.bas?.[x.c]))}</section>;
 }
 
 /* 아래: 항목 x 회사. 항목을 누르면 그 항목이 큰 회사부터 서고 위 그래프가 바뀐다 */

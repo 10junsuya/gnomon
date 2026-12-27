@@ -8,6 +8,7 @@ import gzip, json, os, re, sys, glob
 H = os.path.dirname(os.path.abspath(__file__)); PATH = H + '/fy.json'
 IS = ['rev', 'cogs', 'gp', 'sga', 'op', 'ni']; FLOW = IS + ['cfo', 'capex']
 HALF = '이 회사는 결산을 1년에 두 번이나 네 번 해서, 받은 자료만으로는 석 달씩 나눈 숫자를 만들 수 없어요. 그래서 매출과 이익을 비우고, 다른 회사와 견주지 않아요.'
+HALF3 = '이 회사는 결산을 1년에 두 번이나 네 번 해요. 이번 석 달(7~9월)의 매출과 이익은 보고서에 적혀 있어 넣었어요. 앞 분기는 석 달씩 나눈 값이 받은 자료에 없어 비웠고, 1년 전과 견주지 않아요.'
 load = lambda: json.load(open(PATH, encoding='utf8')) if os.path.exists(PATH) else {}
 wrap = lambda e: (e - 1) % 12 + 1                       # 달 1~12
 end = lambda m, n: wrap(m + 3 * n)                      # 결산 달이 m 인 회사의 n째 분기가 끝나는 달
@@ -80,8 +81,8 @@ def more(t, con):
 
 
 def once(z, cols):
-    """못 맞추는 회사: 2026년 9월 말 잔액만 한 줄로. 석 달 손익은 1년 전과 견줄 수 없어 넣지 않는다. 돌려주는 것: {칸: 원}"""
-    return {k: (z['now'][k][0] * 1e8 if k in z.get('now', {}) and k not in IS else None) for k in cols}
+    """못 맞추는 회사: 2026년 9월 말 잔액만 한 줄로. 석 달 손익은 보고서에 7~9월 석 달 칸이 있을 때만(롯데리츠). 돌려주는 것: {칸: 원}"""
+    return {k: (z['now'][k][0] * 1e8 if k in z.get('now', {}) else None) for k in cols}
 cal_of_year = lambda y, m: f'{y}Q{(m + 2) // 3}'
 
 
@@ -112,6 +113,7 @@ def main(FL, BK):
             for k, a in more(t, raw[c].get('fs') == '연결').items(): v.setdefault(k, a)   # (1)현금및현금성자산처럼 번호가 붙은 줄, 매출채권및기타채권, 누적 현금흐름
             z['now'] = {k: a[:4] for k, a in v.items() if a}
             if h and not h[1] and span == 12: z['full'] = 1
+            if z.get('off') and h and (h[1] or span == 3) and (int(h[4]), int(h[5])) == (2026, 9) and any(k in IS for k in z['now']): z['off'] = HALF3
             if z.get('off') and h and not h[1] and span != 3: z['now'] = {k: a for k, a in z['now'].items() if k not in IS}   # 여섯 달치 손익은 석 달 칸에 넣지 않는다
         if 'off' not in z and os.path.exists(f'{BK}/{c}.json.gz'):   # 해를 넘는 사업연도: 마지막 한 해 값은 사업보고서 글에서. 앞 해 칸이 우리 값과 같은 표만 믿는다
             F = align({r[0]: r[1:] for r in raw[c]['q']}, cols, m); full = lambda y, k: (lambda v: None if None in v else sum(v) / 1e8)([(F.get(f'{y}Q{j}') or {}).get(k) for j in (1, 2, 3, 4)])

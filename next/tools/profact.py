@@ -676,7 +676,7 @@ def volun(c, cust, KW, since='20250701'):
         if e.get('ty') != 'etc' or e['d'] < since or not re.search('공급|수주|납품|판매 ?계약', t) or re.search('해지|해명|종속|자회사|변경|변동|우선협상|유지', t): continue
         q = ' '.join(r[1] for r in e.get('raw', []) if r[0] == '내용'); m = VOLN.search(q); w = m and re.sub(r'\s+', ' ', m[1]).strip(' .,-')
         if not w or len(w) < 2: continue
-        b = re.sub(r'\s*\([^)]*\)$', '', w).strip() or w; y = re.findall(r'(20\d\d) ?년 ?(?:(\d{1,2}) ?월)?', q[m.end():]); a = max(y) if y else None; end = f"{a[0]}{int(a[1] or 12):02d}{30 if int(a[1] or 12) != 2 else 28}" if a and a[0] >= e['d'][:4] else ''
+        b = re.sub(r'\s*\([^)]*\)$', '', w).strip() or w; y = re.findall(r'(20\d\d) ?년 ?(?:(\d{1,2}) ?월)?', q[m.end():]); a = max(y) if y else None; end = f"{a[0]}{int(a[1] or 12):02d}{30 if int(a[1] or 12) != 2 else 28}" if a and f"{a[0]}{int(a[1] or 12):02d}" > e['d'][:6] else ''
         d = [t[:60], None, e['d'], end, e['no']]; x = next((z for z in cust if norm(z[0]) == norm(b) or z[1] and z[1] == KW.co.get(norm(b))), None)
         if x is None: x = [b, KW.co.get(norm(b), ''), [], [], []]; cust.append(x)
         if all(z[4] != e['no'] for z in x[3]): x[3].append(d); x[3].sort(key=lambda z: z[2], reverse=True); k += 1
@@ -721,7 +721,7 @@ def main(src):
         """올해 1~9월 가동률을 하나도 못 읽은 회사: 분기보고서의 시간 표와 세 줄 표를 한 번 더 (prorate9.py). 사업보고서가 없는 새 상장사도 (이에스티 45%)"""
         f9 = f"{os.environ.get('FILINGS', '/tmp/filings-kr')}/{c}.txt.gz"
         had = any(z.get('q3') for z in o.get('make') or [])
-        if had: n['같은 공장의 지난해 줄과 올해 줄을 하나로'] += prorate9.same(o['make'], yr); n['지난해 줄을 그대로 다시 실은 가동률'] += prorate9.stale(o['make'])
+        if had: n['같은 공장의 지난해 줄과 올해 줄을 하나로'] += prorate9.same(o['make'], yr)
         if not o.get('n9o') and os.path.exists(f9) and (not had or any(not z.get('q3') and z['rate'].get(yr) is not None for z in o['make'])):
             t9_ = gzip.open(f9, 'rt', encoding='utf-8', errors='replace').read(); m9_ = re.search(r'rcpNo=(\d{14})', t9_[:400]); Z9 = prorate9.read(t9_[t9_.find('## II. '):t9_.find('## III. ')].split('\n'), r'2026|3 ?분기|당 ?(?:3 ?)?분기|반기|당기', r'2025|전 ?기') if m9_ else []
             Q9_ = {re.sub(r'\s', '', q) for z in o.get('make') or [] for q in z['q']}
@@ -904,6 +904,7 @@ def main(src):
         if any(pt.values()): o['part'] = {k: v for k, v in pt.items() if v}; n['일부만 딱지'] += 1
         for k in ('make', 'buy', 'cust', 'comp', 'deal'): n[k] += bool(o.get(k))
         fromq(o, int(y[:4]))
+        if o.get('make'): n['지난해 줄을 그대로 다시 실은 가동률'] += prorate9.stale(o['make'], str(o['y']))
         if RCAP.get(c) and o.get('make'): o['rc'] = [x[0] for x in RCAP[c]]   # 아홉 달 실적을 한 해 능력으로 나눈 가동률 (tools/ratecap.py)
         s = f'(window.PROFACT=window.PROFACT||{{}})["{c}"]=' + json.dumps(o, ensure_ascii=False, separators=(',', ':')); size += len(s.encode()); open(os.path.join(OUT, c + '.js'), 'w', encoding='utf-8').write(s); n['회사'] += 1
     dead = [(c, e['q'][:50]) for c, v in FX.items() if c != '_' for e in v if not FIXED[id(e)]]; n['손으로 고친 줄'] = sum(FIXED.values())

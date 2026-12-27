@@ -37,14 +37,14 @@ def put(M, Z, y, q3):
         M.append({**n, **({'q3': [z['v'], None, None, '', z['q'].split(' // ')[-1]]} if q3 else {})})
     return k
 GENS = r'(?:사업)?부문|사업부?|공장|부품|제품|류|등|외|㈜|주식회사|유한공사|유한회사'
-def stale(M):
+def stale(M, y):
     """분기보고서가 지난해 줄을 그대로 다시 실은 것(능력, 실적, 가동률이 모두 같은 숫자): 올해 값이 아니다 (KG케미칼 염화칼슘, 성우테크론) → 뺀 수"""
     N = lambda s: re.findall(r'\d[\d,]*(?:\.\d+)?', re.sub(r'^[^|]*\|', '', str(s))); k = 0
     for r in list(M):
-        if not r.get('q3'): continue
+        if not r.get('q3') or r['rate'].get(y) is None: continue   # 올해 줄뿐인 것은 q 가 그 줄 자신이다
         z = N(r['q3'][4])
-        if 3 <= len(z) <= 4 and any(N(q) == z for q in r.get('q') or []) and len(set(z)) > 1:
-            r.pop('q3'); k += 1
+        if 3 <= len(z) <= 4 and any(N(q) == z for q in r.get('q') or []) and (lambda a, b, c: a > 0 and abs(b / a * 100 - c) < 1.1)(*[float(v.replace(',', '')) for v in z[:3]]):   # 능력 | 실적 | 가동률인 줄만. '39.8% | 53.2% | 65.5%'처럼 해를 늘어놓은 줄은 올해 줄이다
+            r.pop('q3'); r.pop('n9', None); k += 1
             if not r['rate'] and not r['cap'] and not r['out']: M.remove(r)
     return k
 def same(M, y):
@@ -58,7 +58,7 @@ def same(M, y):
     mid = lambda r: [norm(z) for z in r['t'].split(' > ')[1:-1]]; PLACE = re.compile(r'(?:한국|국내|중국|베트남|미국|헝가리|인도|멕시코|본사|제?\d)?(?:공장|법인)?|국내|해외|공장전체|모두')
     def fit2(a, b):   # 끝 이름이 '한국공장'처럼 어디에나 있는 말이면 가운데 이름(품목)도 이어져야 한다 (한화솔루션 태양광모듈과 태양광셀)
         if not fit(a, b): return False
-        x, z = mid(a), mid(b); head = lambda r: norm(r['q3'][4] if r.get('q3') else r['q'][-1]); return not PLACE.fullmatch(last(b)) or x == z and bool(x) or any(p in q or q in p for p in x for q in z if len(p) > 2 < len(q)) or not x and not z
+        x, z = mid(a), mid(b); head = lambda r: norm(r['q3'][4] if r.get('q3') else r['q'][-1]); return not (PLACE.fullmatch(last(b)) or len(last(b)) <= 6 and bool(x) != bool(z)) or x == z or bool(x and z) and (x[-1] in z[-1] or z[-1] in x[-1])
     for b in B:
         F = [a for a in A if fit2(a, b)]
         if len(F) != 1 or sum(fit2(F[0], z) for z in B) != 1: continue

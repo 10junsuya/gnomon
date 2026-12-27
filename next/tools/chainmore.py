@@ -49,16 +49,25 @@ def says(L, real):
         if K and len(K) * 3 >= len(W):
             a = max(l.rfind('다.', 0, m.start()) + 2, l.rfind(') ', 0, m.start()) + 1, 0) if '다.' in l[:m.start()] else max(0, m.start() - 60); b = l.find('다.', m.end() - 3); q = re.sub(r'\s+', ' ', l[a:b + 2 if b > 0 else m.end() + 60]).strip(); return q if len(q) < 260 else q[:240] + '…'
     return ''
+NOTE = {'071670': r'주요 고객사인 현대모비스의 SZ1e차종 옵티컬 모듈 양산 중단에 따라[^.\n|]{0,160}'}   # 큰 고객의 일이 끝났다는 문장 (모든 분기보고서에서 고객과 양산·공급 중단이 한 문장에 있는 곳을 찾아 손으로 고름)
+def notes():
+    O = {}
+    for t, p in NOTE.items():
+        f = f'{FI}/{t}.txt.gz'
+        if not os.path.exists(f): continue
+        s = gzip.open(f, 'rt', encoding='utf8', errors='replace').read(); m = re.search(p, s); n = re.search(r'rcpNo=(\d{14})', s[:400])
+        if m: O[t] = {'q': re.sub(r'\s+', ' ', m[0]).strip() + '.', 'no': n and n[1]}
+    return O
 def hand(P, k2):
     D = json.load(open(H + '/chaintop.json', encoding='utf8')); O = {}; num = lambda c: float(re.sub(r'[^\d.]', '', c)) if re.search(r'\d', c) else None
     for t, z in D.items():
         f = f'{FI}/{t}.txt.gz'
         if t == '_' or not os.path.exists(f): continue
-        L = gzip.open(f, 'rt', encoding='utf8', errors='replace').read().split('\n'); no = re.search(r'rcpNo=(\d{14})', L[0]); o = {'no': no and no[1], 'r': [], 'y': []}; bad = 0
+        L = gzip.open(f, 'rt', encoding='utf8', errors='replace').read().split('\n'); no = re.search(r'rcpNo=(\d{14})', L[0]); o = {'no': no and no[1], 'r': [], 'y': [], **{k: z[k] for k in ('m', 'rp') if z.get(k)}}; bad = 0
         if '2026.09' not in L[0]: continue
         if z.get('none'):
             l = next((l for l in L if z['none'] in l), None)
-            if l: i = l.index(z['none']); a = max(l.rfind('다.', 0, i) + 2, 0) if '다.' in l[:i] else max(0, i - 60); O[t] = {'no': o['no'], 'none': re.sub(r'\s+', ' ', l[a:i + 90]).strip()}
+            if l: i = l.index(z['none']); a = max(l.rfind('다.', 0, i) + 2, 0) if '다.' in l[:i] else max(0, i - 60); O[t] = {'no': o['no'], 'none': re.sub(r'\s+', ' ', re.match(r'.*?다\.|.*', l[max(a, 0):i + 200], re.S)[0] if '다.' in l[a:i + 200] else l[a:i + 90]).strip()}
             continue
         for i, x in enumerate(z.get('r') or z['raw']):
             rx = x[1] if 'r' in z else x[4]; l = next((l for l in L if (re.match if 'r' in z else re.search)(rx, re.sub(r'\s+', ' ', l).strip())), None)
@@ -112,5 +121,5 @@ def main():
             w = prochsay.spend(text, P, t).get('rel'); w2 = [] if w else wide(text.split('\n')); w = w or w2 and {'no': re.search(r'rcpNo=(\d{14})', text[:400])[1], 'r': w2}; v = P['co'][t]; R = [v[7][j][K] if 0 <= j < len(v[7]) and v[7][j] else None for j in range(q3 - 2 - v[6], q3 + 1 - v[6])]; rv = sum(R) if None not in R else 0
             z = [r for r in (w or {}).get('r', []) if r[1] >= max(10, rv * .01)]
             if z: rel[t] = {**w, 'r': z}
-    json.dump({'nm': nm, 'rel': rel, 'say': say, 'top': (hd := hand(P, K))}, open(H + '/../src/chainmore.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':')); print('이름을 찾은 가린 고객', sum(len(z['r']) for z in nm.values()), '줄', len(nm), '곳, 특수관계자 매입', sum(len(z['r']) for z in rel.values()), '줄', len(rel), '곳, 글에 적힌 큰 고객', len(say), '곳, 손으로 읽은 큰 고객', len(hd), '곳')
+    json.dump({'nm': nm, 'rel': rel, 'say': say, 'note': notes(), 'top': (hd := hand(P, K))}, open(H + '/../src/chainmore.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':')); print('이름을 찾은 가린 고객', sum(len(z['r']) for z in nm.values()), '줄', len(nm), '곳, 특수관계자 매입', sum(len(z['r']) for z in rel.values()), '줄', len(rel), '곳, 글에 적힌 큰 고객', len(say), '곳, 손으로 읽은 큰 고객', len(hd), '곳')
 if __name__ == '__main__': main()
