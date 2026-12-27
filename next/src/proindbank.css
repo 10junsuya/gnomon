@@ -16,3 +16,4 @@
 @media (max-width: 1360px) { .bank .bkt th:first-child { width: 96px !important; } .bank .tnav button { padding: 0 7px; } .bank .tco { gap: 8px; } .bank .tseg button { padding: 3px 7px; } .bank .bkt td.l, .bank .bkt th.l { width: 128px; padding-left: 8px; } .bank .chd { gap: 12px; } .bank .mk0.one :is(td, th) { letter-spacing: -.04em; padding-left: 0; } .bank .mk0.one.bkw th:first-child { width: 52px; } .bank .mk0.one:not(.bkw) th:first-child { width: 40px; } .bank .bkt th .bkd { display: block; margin: 0; } }
 /* 선 끝과 이름표를 잇는 가는 선 */
 .bkc { position: relative; } .bkl2 { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } .bkl2 path { fill: none; stroke: var(--color-glyph-2); stroke-width: 1; }
+

@@ -30,3 +30,5 @@ export const inNi = (P, t, n, a) => { const z = amt(a), f = s => s.replace(/\s/g
 export const hasItem = (t, n) => ['기타손익', '금융손익'].some(g => RAW[t]?.[g]?.i.some(i => flat(i[0]) === flat(n)));
 /* 환율로 난 손익: g 묶음의 것, g 가 없으면 두 묶음을 더한 것 */
 export const fxIn = (t, w, a, g) => { const f = g => sum(t, g, '환율로 난 손실')?.v[0] ?? null, v = g ? f(g) : f('금융손익') + f('기타손익'), z = amt(a); return v != null && !!z && Math.abs(z[0] - Math.abs(v)) <= z[1] + .011 && (w === '손실') === v < 0; };
+/* '거꾸로 깎은 항목도 있어, 모두 더하면 그보다 작습니다': 어느 갈래 하나가 그 묶음 전체보다 큰 곳이 있나 */
+export const overOk = (t, w) => ['기타손익', '금융손익'].some(g => { const z = RAW[t]?.[g]; if (!z) return false; const S = {}; for (const i of z.i) S[kind(i[0])] = (S[kind(i[0])] || 0) + i[1]; const a = z.t[0]; return (w === '깎은') === a > 0 && Object.values(S).some(v => v * a > 0 && Math.abs(v) > Math.abs(a) * 1.09); });

@@ -495,6 +495,43 @@ def samespot(a, b, tight=False, own=''):
     if tight: return not la and not lb and near(A[-1], B) and near(B[-1], A) if A[-1] != B[-1] else not la and not lb
     if A[-1] == B[-1]: la, lb = [x for x in la if x != own], [x for x in lb if x != own]   # 묶음 자리에 온 이 회사 이름
     return not (la and lb)
+def loose(t): return ' > '.join(re.sub(r'\([^()]*\)', '', p).strip() or p for p in t.split(' > '))
+def merge2(M, p, q, y, w):
+    """두 줄을 하나로. 이름은 갈래가 더 자세한 쪽, w 는 가동률이나 실적을 준 줄"""
+    d = p if len(p['t'].split(' > ')) >= len(q['t'].split(' > ')) else q; e = q if d is p else p; n = {**e, **{k: v for k, v in d.items() if v not in (None, '', [])}, 's': min(p.get('s') or 0, q.get('s') or 0), 'ok': w['ok'], 'q': list(dict.fromkeys(p['q'] + q['q'])), 'al': w['t'] if w is not d else e['t']}
+    for f in ('cap', 'out', 'rate'): n[f] = {**e[f], **d[f]}
+    i = min(next(i for i, r in enumerate(M) if r is x) for x in (p, q)); M[:] = [r for r in M if r is not p and r is not q]; M.insert(i, n); return n
+WEAK = re.compile(r'^(?:제\d)?공장$|^본사$|^국내$|^해외$|^한국$|시스템$|^의약품등?$|^제품$|^기타.{0,3}$|^전체$'); ONEOF = re.compile(r'^(?:캡슐|정제|기타.*|.{1,5}제)$')
+def sameline(a, b, own, raw=0):
+    """samespot 보다 깐깐하게. 겹친 말이 '의약품', '본사'처럼 어디에나 있는 말뿐이거나, 갈래 말끼리 뜻이 다르거나(LED 제조 / LED용 부품 제조), 한쪽이 여러 품목을 붙여 적은 이름이면 아니에요"""
+    if not raw: a, b = loose(a), loose(b)
+    A, B = parts(a), parts(b); site = bool(A and B) and A[-1] == B[-1] and (bool(re.search(r'.(?:캠퍼스|공장|센터)$', A[-1])) or raw and any(len(z) == 2 and re.search(r'(?:업|부문|사업)$', z[0]) for z in (A, B)))   # 맨 끝의 공장 이름이 같으면 앞의 갈래 말이 달라도 돼요 (DB하이텍, 무학)
+    if not site and not samespot(a, b, own=own): return False
+    near = lambda x, y: x == y or min(len(x), len(y)) * 2 >= max(len(x), len(y)) and (x.startswith(y) or y.startswith(x) or difflib.SequenceMatcher(None, x, y).ratio() >= .8 and re.sub(r'\D', '', x) == re.sub(r'\D', '', y))
+    hit = [x for x in A if any(near(x, y) for y in B)]
+    if A == B: return True
+    if not site and not any(not WEAK.search(x) for x in hit): return False
+    la, lb = [x for x in A if x not in hit and x != own], [x for x in B if not any(near(x, y) for y in A) and x != own]; core = lambda L: [w for w in (re.sub(r'제조외?|제품|상품|사업|부문|산업|생산|운영|판매|업$|부$|등$|외$|및', '', x) for x in L) if len(w) > 1]
+    if core(la) and core(lb) and not site: return False
+    BR = re.compile(r'시스템$|^의약품등?$|^제품$|^전체$')
+    if (la and BR.search(B[-1]) or lb and BR.search(A[-1])) and not site: return False   # '시스템' 전체의 가동률을 한 품목에 붙이지 않게
+    return not any(ONEOF.match(x) for x in la + lb)
+def splitrows(M, y, me):
+    """능력, 실적, 가동률 표가 따로라 같은 것이 두세 줄로 갈린 것(영보화학, 진양폴리우레탄). 서로 하나씩만 맞을 때만 합쳐요. → 합친 수"""
+    own = (parts(me) or [''])[0]; k = 0; has = lambda r, f: r[f].get(y) is not None; ex = lambda r: r['t'] == '모두' or r.get('gl') or r.get('s')
+    opn = lambda t: re.sub(r' ?\(([^()]{2,})\)', r' > \1', t); fit = lambda a, b, raw=0: (sameline(opn(a['t']), opn(b['t']), own, 1) if raw else sameline(a['t'], b['t'], own)) and not (re.findall(r'\d+(?=라인|공장|호기|캠)', a['t']) != re.findall(r'\d+(?=라인|공장|호기|캠)', b['t']))
+    def pairs(A, B, ok):
+        nonlocal k
+        for a in [r for r in M if A(r)]:
+            if not any(r is a for r in M): continue
+            only = lambda r: has(r, 'rate') and not has(r, 'cap') and not has(r, 'out')
+            near = lambda raw: [r for r in M if r is not a and not ex(r) and not only(r) and fit(a, r, raw)]; c = near(0); raw = not c; c = c or near(1)   # 느슨한 견주기는 깐깐한 것으로 하나도 안 맞을 때만 (영보화학의 두 품목이 같은 청주공장)
+            if len(c) != 1 or not B(c[0]) or not ok(a, c[0]) or sum(r is not c[0] and not ex(r) and (A(r) or not only(r)) and fit(c[0], r, raw) for r in M) != 1: continue
+            merge2(M, a, c[0], y, a); k += 1
+    same = lambda a, b: bool(a['u']) and un_(a['u']) == un_(b['u'])
+    pairs(lambda r: not ex(r) and has(r, 'out') and not has(r, 'cap') and not has(r, 'rate'), lambda r: has(r, 'cap') and not has(r, 'out') and not has(r, 'rate'), lambda a, b: same(a, b) and b['cap'][y] and .02 < a['out'][y] / b['cap'][y] < 2)
+    pairs(lambda r: not ex(r) and has(r, 'rate') and not has(r, 'cap') and not has(r, 'out'), lambda r: not has(r, 'rate') and not r.get('h') and (has(r, 'cap') or has(r, 'out')), lambda a, b: True)
+    return k
 def twice(M, y, me):
     """생산능력 표와 가동률 표의 갈래 이름이 달라 같은 공장이 두 줄이 된 것을 하나로. 능력이 똑같은 줄이 딱 둘이고, 한쪽에 없는 것을 다른 쪽이 가지고 있고, 값이 어긋나지 않을 때만"""
     own = (parts(me) or [''])[0]; G = collections.defaultdict(list); k = 0
@@ -509,7 +546,9 @@ def twice(M, y, me):
         p, q = a
         if v(p, 'out') and v(q, 'out') and v(p, 'out') != v(q, 'out'): continue
         g = 'out' if v(p, 'rate') is None and v(q, 'rate') is None else 'rate'
-        if not (v(p, g) is None) ^ (v(q, g) is None) or not samespot(p['t'], q['t'], own=own): continue
+        eq2 = v(p, 'out') and v(p, 'out') == v(q, 'out') and v(p, 'out') > 99   # 능력도 실적도 똑같은 두 줄
+        if not ((v(p, g) is None) ^ (v(q, g) is None) or eq2) or not samespot(loose(p['t']), loose(q['t']), own=own) and not (eq2 and set(parts(loose(p['t']))) & set(parts(loose(q['t'])))): continue
+        if v(p, 'rate') and v(q, 'rate') and abs(v(p, 'rate') - v(q, 'rate')) > .15: continue
         d = p if len(p['t'].split(' > ')) >= len(q['t'].split(' > ')) else q; e = q if d is p else p; w = p if v(p, g) is not None else q
         n = {**d, 's': min(p.get('s') or 0, q.get('s') or 0), 'ok': w['ok'], 'q': list(dict.fromkeys(p['q'] + q['q'])), 'al': e['t']}
         for f in ('cap', 'out', 'rate'): n[f] = {**e[f], **d[f]}
@@ -576,6 +615,7 @@ def onerow(R):
 def main(src):
     CO_ = json.loads(re.sub(r';?\s*$', '', open(os.environ.get('PROKR') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '../public/prokr.js'), encoding='utf-8').read().split('window.PROKR=', 1)[1].split('\n')[0]))['co']
     global NOW
+    PJ = json.loads(re.sub(r';?\s*$', '', open(os.environ.get('PROKR') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '../public/prokr.js'), encoding='utf-8').read().split('window.PROKR=', 1)[1].split('\n')[0])); PRC, PRQ = PJ['co'], PJ['Q']; gf = os.path.join(H, '붙은이름.json'); GLUE = json.load(open(gf, encoding='utf-8')) if os.path.exists(gf) else {}
     nf = os.path.join(H, '다른회사.json'); NOTCO = {(a, b) for a, b, *_ in json.load(open(nf, encoding='utf-8'))['p']} if os.path.exists(nf) else set()   # 이름만 같은 다른 회사
     fx = os.path.join(H, '생산-고침.json'); FX = json.load(open(fx, encoding='utf-8')) if os.path.exists(fx) else {}
     LOG = {}; M, B, C, V, L = G('make'), G('buy'), (CU_ := G('cust'))['cust'], G('comp'), G('deal'); NOW = max([d['date'] for l in L.values() for d in l if d.get('date')] + [NOW]); os.makedirs(OUT, exist_ok=True); n = collections.Counter(); size = 0
@@ -591,7 +631,10 @@ def main(src):
         y = max(ys); r = x['reports'][y]; o = {'y': int(y[:4]), 'r': r['r'], 'd': r['d']}
         HID.clear()
         if c in M: o['make'] = make(M[c]['p'], int(y[:4]), me); n['가동률을 한 번 더 읽어 넣은 줄'] += addrate(o['make'], M[c].get('r2') or [], y[:4]); o = {k: v for k, v in o.items() if k != 'make' or v}
-        if o.get('make'): n['같은 공장 두 줄을 하나로'] += twice(o['make'], y[:4], me)
+        for z8 in o.get('make') or []:   # '168 | 61,320 | 168×365일 = 61,320': 실적이 아니라 능력을 셈한 식이에요 (태경비케이)
+            if any(re.search(r'\d ?[×xX*] ?36[56] ?일 ?=', q) for q in z8['q']) and z8['out'].get(y[:4]) is not None and not z8['rate'].get(y[:4]):
+                z8['cap'].setdefault(y[:4], z8['out'].pop(y[:4])); n['능력을 셈한 식을 실적으로 읽은 줄'] += 1; z8['out'].pop(y[:4], None)
+        if o.get('make'): n['같은 공장 두 줄을 하나로'] += twice(o['make'], y[:4], me); n['능력과 가동률이 딴 줄이던 것'] += splitrows(o['make'], y[:4], me)
         if c in B: o['buy'] = buy(B[c]['b'])
         if o.get('buy'): o['buy'] = onerow(o['buy'])
         OLD = older(L.get(c, [])); n['고쳐서 다시 낸 계약 공시'] += len(OLD)
@@ -686,6 +729,15 @@ def main(src):
         if so.get('sold') and so['sold']['y'] == o['y']: o['sold'] = {k: v for k, v in so['sold'].items() if k != 'y'}; o['sold']['r'] = [[*r[:6], r[6][:260]] for r in o['sold']['r']]; n['매출 구성'] += 1
         if o.get('sold'): n['고객 이름을 품목으로 읽은 매출 줄'] += whom(o['sold']['r'])
         if o.get('sold'):   # '연결'은 자회사 매출, 숫자뿐인 이름은 순위나 금액이 품목 칸에 들어온 것
+            for z in o['sold']['r']:
+                for w9, g9 in GLUE.get(c, {}).items():
+                    for j9 in (0, 1):
+                        if re.sub(r'\s', '', z[j9]).startswith(w9) and re.fullmatch(r'(?:등|외)?', re.sub(r'\s', '', z[j9])[len(w9):]): z[j9] = g9 + (' 등' if re.search(r'(?:등|외)$', z[j9]) else ''); n['붙은 품목 이름을 나눈 줄'] += 1
+            sd = o['sold']; Q_ = PRC.get(c, [''] * 8)[7] or []; IX = {q: i for i, q in enumerate(PRQ)}; rv = lambda q: (Q_[IX[q]] or [None])[0] if q in IX and IX[q] < len(Q_) and Q_[IX[q]] else None
+            if sd.get('k') is None and not sd.get('gp') and sd.get('t') and abs(sum(r9[4] or 0 for r9 in sd['r']) - 100) < 1.5:   # 4분기 매출이 비어 회사 전체와 못 견준 표: 앞 해 합계가 앞 해 매출과 같거나, 석 분기 매출을 빼면 남는 넉 달째가 그럴듯할 때
+                p4 = [rv(f'{y9}Q{i}') for y9 in (int(y[:4]) - 1,) for i in (1, 2, 3, 4)]; c3 = [rv(f'{y[:4]}Q{i}') for i in (1, 2, 3)]
+                ok9 = bool(all(p4) and sd.get('t1') and abs(sd['t1'] / sum(p4) - 1) < .015); ok9 |= all(c3) and .5 < (sd['t'] - sum(c3)) / (sum(c3) / 3) < 1.8
+                if ok9: sd['k'] = 1.0; n['4분기가 비어도 매출과 맞춘 표'] += 1
             for z in o['sold']['r']:
                 if re.fullmatch(r'연 ?결', z[1]): z[1] = '연결 자회사'
                 elif re.fullmatch(r'[\d,]{5,}', z[1]): z[1] = z[0] or '제품'; z[0] = ''

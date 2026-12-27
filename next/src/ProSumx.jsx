@@ -1,6 +1,7 @@
 // Pro 개요의 앞부분: 핵심 숫자 12개 분기와 이번에 달라진 것. 다른 탭의 자료를 규칙으로 모은다 (사람이 쓴 문장이 아니라 셈으로 나온 것만)
 import {vsPlace, vsYear} from './ProVs';
 import {evAfter, evFixed, won} from './ProEvh';
+import {roQ} from './ProFact';
 import {chNews} from './ProChx';
 import {cutNow, splitNote} from './prosplit.js';
 import {agoOf, prevOf, reOf, eqSay, fySay, noNum, reSay, wasOf} from './prowas';
@@ -41,7 +42,7 @@ export function sumNews({P, t, D, Q, items}) {
     if (m.u) { let k = 1; const up = z[n - 1] > z[n - 2]; while (n - 1 - k > 0 && (z[n - 1 - k] > z[n - 2 - k]) === up && z[n - 1 - k] !== z[n - 2 - k]) k++; if (k >= 4) out.push({g: '숫자', s: `${nm}, ${k}개 분기 내리 ${up ? '올랐어요' : '내렸어요'}`, v: `${say(m, z[n - 1 - k])} → ${say(m, v)}`, go: ['num', m.k], w: 1}); }
   });
   const nums = out.splice(0).sort((a, b) => b.w - a.w).slice(0, 6);
-  const rank = ['opm', 'roe', 'invd', 'ard', 'revg', 'cfom', 'debt'].map(k => [k, vsPlace(P, t, k)]).filter(([, r]) => r && r.was && r.n > 7 && Math.abs(r.move) >= .12).sort((a, b) => Math.abs(b[1].move) - Math.abs(a[1].move)).slice(0, 2).map(([k, r]) => ({g: '업종', s: `${r.t}, ${r.g === P.co[t][2] ? r.g : `‘${r.g}’로 묶은`} ${r.n}곳에서 큰 순서로 ${r.i}번째`, v: `전년 동기 ${r.was}번째`, go: ['vs', k]}));
+  const rank = ['opm', 'roe', 'invd', 'ard', 'revg', 'cfom', 'debt'].map(k => [k, vsPlace(P, t, k)]).filter(([, r]) => r && r.was && r.n > 7 && Math.abs(r.move) >= .12).sort((a, b) => Math.abs(b[1].move) - Math.abs(a[1].move)).slice(0, 2).map(([k, r]) => ({g: '업종', s: `${r.t}, ${r.g === P.co[t][2] ? r.g : `‘${r.g}’${roQ(r.g)} 묶은`} ${r.n}곳에서 큰 순서로 ${r.i}번째`, v: `전년 동기 ${r.was}번째`, go: ['vs', k]}));
   const ch = chNews(t), chain = [...ch.filter(x => x.up).map(x => ({g: '공급망', s: `${x.row} 줄에 ${x.n} 새로 적힘`, v: '이번 보고서부터', go: ['chain', x.d]})), ...ch.filter(x => x.off).map(x => ({g: '공급망', s: `${x.row} 줄에서 ${x.n} 빠짐`, v: '지난 보고서까지', go: ['chain', x.d]}))].slice(0, 4);
   const fx = evFixed(t, QE).filter(x => ['perf', 'con', 'inv', 'ma', 'guar', 'law'].includes(x.i.ty)).sort((a, b) => (b.i.ty === 'perf') - (a.i.ty === 'perf')).slice(0, 2).map(x => ({g: '고친 공시', s: `${x.i.t}, ${x.f.replace(/\(당해실적\)/, '').replace(/\(누계실적\)/, ', 쌓인 숫자')}`, v: x.gp, go: ['fix', x.i.no], d: x.d}));
   const one = {}, ev = evAfter(t, QE).reduce((a, i) => { if (!['raise', 'coco'].includes(i.ty)) return [...a, i]; if (one[i.t]) { one[i.t].n++; one[i.t].sum += i.amt; return a; } a.push(one[i.t] = {...i, n: 1, sum: i.amt}); return a; }, []).sort((a, b) => (b.sum || b.amt) - (a.sum || a.amt)).filter(i => !fx.some(x => x.go[1] === i.no)).slice(0, 4).map(i => ({g: '공시', s: i.n > 1 ? `${i.t} ${i.n}건` : i.t, v: i.n > 1 ? `${won(i.sum)} 원` : `${i.most ? '최대 ' : ''}${i.won} 원`, go: ['ev', i.no], d: i.d}));

@@ -58,7 +58,7 @@ export function evLine(i) {
     case 'pledge': return say(join([r('담보로 맡긴 주식') && `최대주주가 주식 ${eul(r('담보로 맡긴 주식'))} 담보로 맡김`, i.who && `맡은 곳 ${i.who}`, r('빌린 돈') && `빌린 돈 ${money(+r('빌린 돈').replace(/\D/g, ''))}`, r('담보를 다 잃으면 지분율') && `다 잃으면 지분율 ${r('담보를 다 잃으면 지분율')}`]));
     case 'stop': if (/^거래중단/.test(i.t) && bidSay(`${r('내용')} ${r('사유')}`)) return say(join([bidSay('입찰참가자격'), A && `관련 매출 ${A}`, P])); return say(/중대재해/.test(i.t) ? join([r('다치거나 숨진 사람'), cut(r('무슨 일'), 80)]) : join([A && `관련 매출 ${A}`, P]) + goal(cut(any('내용', '무슨 정지') || r('사유'), 80)));
     case 'ceo': return say(join([r('바뀌기 전') && r('바뀐 뒤') && `${r('바뀌기 전')}에서 ${ro(r('바뀐 뒤'))}`]) + goal(r('사유')));
-    case 'perf': return say(join(['매출', '영업이익', '순이익'].map(k => r(k) && `${k} ${r(k)}`)) + (r('까닭') ? goal(cut(r('까닭'), 60)) : ''));
+    case 'perf': return say(join([...['매출', '영업이익', '순이익'].map(k => r(k) && `${k} ${r(k)}`), r('이달')]) + (r('까닭') ? goal(cut(r('까닭'), 60)) : ''));
     case 'mkt': return say(/거래정지/.test(i.t) ? join([r('멈춘 때') && `${r('멈춘 때').replace(/:\d\d$/, '').replace(/^(\d+)-0?(\d+)-0?(\d+)/, '$1년 $2월 $3일')}부터 멈춤`, r('풀리는 때') && !i.nx && `풀리는 때: ${r('풀리는 때')}`, i.nx && guess({...i, t: ''})]) : cut(r('내용'), 100));
     case 'etc': return say(r('회사의 답') ? `회사의 답: ${cut(r('회사의 답').replace(/^본 공시는.*?(?:해명 ?공시|답변|재공시|공시)(?:입니다|사항임|임)?\.?\s*(?:-\s*)?/, ''), 110)}` : /^주식 (?:분할|병합)/.test(i.t) ? join([r('주식 수'), r('새 주식 상장') && `새 주식 상장 ${r('새 주식 상장')}`]) : cut(r('내용'), 110));
     case 'plan': return say(cut(any('내용', '목적'), 110));

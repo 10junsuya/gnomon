@@ -1,0 +1,42 @@
+// 개요의 되풀이를 줄이고 첫 줄을 만든다. 숫자를 새로 만들지 않는다: 이미 적은 금액을 빼거나, 같은 문장을 한 번만 남기거나, 방향만 말한다. 시험: node tools/test_tidy.mjs
+const ok = (...a) => a.every(v => v != null && isFinite(v)), bat = s => { const c = String(s).replace(/\([^)]*\)$|[^가-힣A-Za-z0-9]+$/g, '').trim().at(-1)?.charCodeAt(0); return c >= 0xac00 && c <= 0xd7a3 ? (c - 0xac00) % 28 : 0; };
+const eun = s => s + (bat(s) ? '은' : '는'), iga = s => s + (bat(s) ? '이' : '가'), yeyo = s => s + (bat(s) ? '이에요' : '예요'), sq = s => String(s).replace(/[^가-힣A-Za-z0-9.%−]/g, '');
+const AM = '(?:−?(?:\\d+조 ?)?[\\d,]+(?:\\.\\d+)?억|−?[\\d.]+조|\\d+조) 원', PAIR = new RegExp(`(${AM})(?: (?:이익|손실))?에서 (${AM})(?: (?:이익|손실))?(?:으로|로) (늘어|줄어|바뀌어)(?= [\\d−]| )`, 'g'), cut = a => a.replace(/[−\s]/g, '');
+/* 줄 묶음 G: [{h, a: [{id, s}]}]. ① 똑같은 문장은 처음 것만 ② 앞에서 이미 적은 '얼마에서 얼마로'는 뒤에서 되풀이하지 않는다 (영업이익이 8,396억 원에서 4,520억 원으로 줄어 → 영업이익이 줄어) ③ 순이익 묶음에서 셈으로 나눈 줄이 이미 말한 몫이나 항목을 또 말하는 줄은 뺀다 */
+const num = s => { const t = s.replace(/[−\s원]/g, ''), j = /([\d.]+)조/.exec(t), e = /([\d,.]+)억/.exec(t); return (j ? +j[1] * 1e4 : 0) + (e ? +e[1].replace(/,/g, '') : 0); };
+const wn = v => { const n = Math.round(Math.abs(v)); return `${n >= 1e4 ? `${Math.floor(n / 1e4)}조${n % 1e4 ? ' ' : ''}` : ''}${n < 1e4 || n % 1e4 ? `${(n % 1e4).toLocaleString('ko-KR')}억` : ''} 원`; };
+/* 순이익 묶음: 영업이익에 이미 든 줄(매출, 매출원가, 급여)은 빼고, 어긋난 금액을 남은 줄로 다시 셈한다. 셈으로 나눈 줄이 있으면 그 속의 총액 줄(기타비용, 금융수익)도 뺀다 */
+const EF = new RegExp(`순이익을 (${AM}) (줄였|늘렸)어요`), OPS = /^(?:수익|매출액?|영업수익|매출원가|영업비용|판매비와 ?관리비|판관비|급여|원재료|종업원급여|감가상각비|경상연구개발비|연구개발비)(?:\([^)]*\))?(?: 가운데 [^ ]+)?(?:은|는) /, SUB = /^(?:기타|금융|영업외)(?:영업외)?(?:수익|비용|원가|이익|손실)(?:은|는) /;
+function net(a, r, y) {
+  const w = a.some(x => /셈으로 나누면/.test(x.s)), op = a.op, cutn = a.filter(x => EF.test(x.s) && (op && OPS.test(x.s) || w && SUB.test(x.s))); if (!cutn.length) return a; let b = a.filter(x => !cutn.includes(x)); const k = b.findIndex(x => /순이익이 움직인 금액과 .* 어긋나요/.test(x.s)); if (k < 0 || !ok(r?.ni, y?.ni, r?.op, y?.op)) return b;
+  const T = r.ni - y.ni, left = T - (r.op - y.op) - b.reduce((s, x) => { const m = EF.exec(x.s); return s + (m ? num(m[1]) * (m[2] === '늘렸' ? 1 : -1) : 0); }, 0), any = b.some(x => EF.test(x.s)); if (Math.abs(left) > Math.max(10, Math.abs(T) * .5)) b[k] = {...b[k], s: `영업이익${any ? '과 위 항목' : ''}을 더해도 순이익이 움직인 금액과 ${wn(left)} 어긋나요. 나머지 줄은 보고서의 표에서 확실하게 읽지 못했어요.`.replace('영업이익을 더해도', '영업이익이 움직인 것만으로는')}; else b = b.filter((_, i) => i !== k); return b; }
+export function tidy(G, r, y) {
+  const seen = new Set(), had = new Set(), out = [];
+  for (const g of G) {
+    const a = []; for (const x of g.a) {
+      const parts = (/[“”]/.test(x.s) ? [String(x.s)] : String(x.s).split(/(?<=[요다]\.) /)).filter(z => { const k = sq(z); if (k.length > 14 && seen.has(k)) return false; seen.add(k); return true; }); if (!parts.length) continue;
+      let s = parts.join(' '); if (/셈으로 나누면/.test(s)) s = s.replace(PAIR, (m, p, q, v) => (had.has(cut(p) + '|' + cut(q)) ? (v === '바뀌어' ? m : v) : m));
+      for (const m of s.matchAll(new RegExp(`(${AM})(?: (?:이익|손실))?에서 (${AM})`, 'g'))) had.add(cut(m[1]) + '|' + cut(m[2]));
+      a.push(s === x.s ? x : {...x, s});
+    }
+    if (g.h === '순이익') { a.op = G.some(q => q.a.some(x => /opw$/.test(x.id))); const b = net(a, r, y); if (b !== a) a.splice(0, a.length, ...b); if (!a.some(x => /어긋나요/.test(x.s))) { let k = 0; for (let i = 0; i < a.length; i++) if (EF.test(a[i].s) && !/셈으로 나누면/.test(a[i].s) && ++k > 3) a.splice(i--, 1); } const w = a.find(x => /셈으로 나누면/.test(x.s)); if (w) for (let i = a.length - 1; i > 0; i--) { const x = a[i], e = x !== w && new RegExp(`순이익을 (${AM}) (?:줄였|늘렸)어요\\.$`).exec(x.s); if (e && w.s.includes(e[1])) { a.splice(i, 1); continue; } const m = /big\d$/.test(x.id) && /^(?:3분기|올해|한 해|1~9월)[^.]*?순이익에 (.+?) (?:[\d,]+조 ?)?[\d,.]+억 원/.exec(x.s); if (m && a.some((y, j) => j !== i && y.s.includes(m[1]) && /크게 움직인/.test(y.s))) a.splice(i, 1); } }
+    if (a.length) out.push(a.length === g.a.length && a.every((x, i) => x === g.a[i]) ? g : {...g, a});
+  }
+  return out;
+}
+/* ── 첫 줄 ── 그래서 무엇이 바뀌었나. 금액은 바로 아래에 있으므로 방향과 가장 큰 까닭만 */
+const dir = (a, b) => (!ok(a, b) ? '' : b > 0 && a > 0 ? (Math.abs(a / b - 1) < .03 ? 'eq' : a > b ? (a >= b * 1.5 ? 'up2' : 'up') : a <= b * .5 ? 'dn2' : 'dn') : b > 0 ? 'red' : a > 0 ? 'blk' : Math.abs(a - b) < Math.max(.5, Math.abs(b) * .03) ? 'los' : a < b ? 'los+' : 'los-');
+const MID = {eq: n => `${eun(n)} 거의 그대로고`, up: n => `${eun(n)} 늘고`, up2: n => `${eun(n)} 크게 늘고`, dn: n => `${eun(n)} 줄고`, dn2: n => `${eun(n)} 절반 넘게 줄고`, red: n => `${eun(n)} 적자로 바뀌고`, blk: n => `${eun(n)} 흑자로 바뀌고`, los: n => `${eun(n)} 비슷한 적자고`, 'los+': n => `${eun(n)} 적자가 커지고`, 'los-': n => `${eun(n)} 적자가 줄고`};
+const FIN = {eq: n => `${eun(n)} 거의 그대로예요`, up: n => `${eun(n)} 늘었어요`, up2: n => `${eun(n)} 크게 늘었어요`, dn: n => `${eun(n)} 줄었어요`, dn2: n => `${eun(n)} 절반 넘게 줄었어요`, red: n => `${eun(n)} 적자로 바뀌었어요`, blk: n => `${eun(n)} 흑자로 바뀌었어요`, los: n => `${eun(n)} 비슷한 적자예요`, 'los+': n => `${eun(n)} 적자가 커졌어요`, 'los-': n => `${eun(n)} 적자가 줄었어요`};
+const good = d => /^(?:up|blk|los-)/.test(d), poor = d => /^(?:dn|red|los\+)/.test(d);
+const top = x => { if (!x?.L?.length || !ok(x.T) || Math.abs(x.T) < 1) return null; const z = x.L.filter(q => ok(q.d) && q.d < 0 === x.T < 0).sort((a, b) => Math.abs(b.d) - Math.abs(a.d))[0]; return z && Math.abs(z.d) >= Math.abs(x.T) * .35 ? z : null; };
+const NAME = {vol: '매출', rev: '매출', rate: '원가율(매출에서 원가가 차지하는 몫)', cogs: '매출원가', sga: '판관비', cost: '영업비용', op: '영업이익'};
+const cause = (n, x) => { const z = top(x); if (!z) return ''; const w = NAME[z.k] || z.n; if (!w || w.length > 34) return ''; const up = z.a > z.b, v = z.k === 'rate' ? (up ? '오른' : '내린') : ['vol', 'rev', 'cogs', 'sga', 'cost'].includes(z.k) || z.k === 'etc' && !z.mix ? (up ? '늘어난' : '줄어든') : ''; return `${iga(n)} ${x.T > 0 ? '늘어난' : '줄어든'} 가장 큰 까닭은, 셈으로는 ${v ? `${w}${bat(w.replace(/\([^)]*\)$/, '')) ? '이' : '가'} ${v} 것이에요` : yeyo(w)}.`; };
+/* r 이번, y 1년 전, G 줄 묶음(opw, niw 의 L 을 쓴다), mix 새로 합친 회사 */
+export function gist(r, y, G, mix) {
+  if (!r || !y) return ''; const R = dir(r.rev, y.rev), O = dir(r.op, y.op), N = dir(r.ni, y.ni), all = G.flatMap(g => g.a), A = [];
+  if (R && O) A.push(good(R) && good(O) && R[0] === 'u' && O[0] === 'u' ? `매출과 영업이익이 모두 늘었어요.` : /^dn/.test(R) && /^dn/.test(O) ? `매출과 영업이익이 모두 줄었어요.` : `${MID[R]('매출')}, ${FIN[O]('영업이익')}.`); else if (R) A.push(`${FIN[R]('매출')}.`); else if (O) A.push(`${FIN[O]('영업이익')}.`);
+  const ow = all.find(x => /opw$/.test(x.id)), nw = all.find(x => /niw$/.test(x.id)); if (N && (N !== O || !O)) A.push(`${FIN[N]('순이익')}.`); else if (N && N === O && A.length) A[A.length - 1] = A[A.length - 1].replace('매출과 영업이익이', '매출, 영업이익, 순이익이').replace(/영업이익은/, '영업이익과 순이익은');
+  if (!A.length) return ''; const c1 = O !== 'eq' ? cause('영업이익', ow) : '', tn = top(nw), c2 = N && N !== 'eq' && tn && tn.k !== 'op' ? cause('순이익', nw) : ''; if (c1 && !(c2 && N !== O && poor(N) !== poor(O))) A.push(c1); if (c2 && (!c1 || N !== O)) A.push(c2);
+  if (mix) A.push(`올해 새로 합친 ${iga(mix.n)} 섞인 숫자예요.`); return A.join(' ');
+}

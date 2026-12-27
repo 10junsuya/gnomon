@@ -3,7 +3,7 @@
 못 맞춘 줄은 화면에 '원문 확인'이라고 적힌다. 결과는 ship.js 의 bad = {접수번호: 1 금액 | 2 넘기는 날 | 4 원문을 못 열음 (더한 값)}
 쓰는 법: shipcheck.py <보고서 폴더> <공시 폴더 events-doc-kr> <사업보고서 폴더>, 또는 --test. tools/proindship.py 를 돌린 뒤 같은 폴더로 돌린다"""
 import re, sys, os, json, collections
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); F = f'{HERE}/../public/ind/ship.js'
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); F = os.environ.get('SHIPOUT') or f'{HERE}/../public/ind/ship.js'
 T = {'hhi': '329180', 'shi': '010140', 'hwo': '042660', 'dhs': '439260', 'sam': '009540', 'kso': '009540', 'hj': '097230'}
 
 

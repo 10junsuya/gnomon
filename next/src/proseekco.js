@@ -34,6 +34,9 @@ function cut(t, X, more) {
     for (const [k, v, w, n] of next) { const r = go(i + n, [...out, {k, v, w, i}], k); if (r) return r; } bad.add(key); return null; };
   return go(0, [], '');
 }
+/** 회사를 부르는 문장의 한 낱말이 아는 조각인가: 조각 하나에 조사나 말끝이 붙은 것까지만. 두 글자 조각을 이어 붙여 '두바이' 같은 말을 삼키지 않게 */
+const TL9 = new RegExp(`^(?:${JOSA0}|[가-힣]{0,2}(?:어요|아요|습니다|세요|까요|나요|네요|는지|은지|인지|어|아|요|죠|지|나|냐|니|네|까|고|야|줘|했|이|가)|요|야|냐|치|간|째|별|률|율|액|들)?$`);
+export const bit = w => KINDS.some(([k,, re]) => { if (k === 's' || k === 'j' || k === 'x') return false; re.lastIndex = 0; const r = re.exec(w); return r?.[0] && TL9.test(w.slice(r[0].length)); });
 const KN9 = {한: 1, 두: 2, 세: 3, 네: 4, 다섯: 5, 몇: 3};
 /* 때 → 표에 넣을 해. '3년치'는 2023, 2024, 2025 */
 function whenOf(L) {

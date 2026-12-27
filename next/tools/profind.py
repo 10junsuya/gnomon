@@ -296,6 +296,11 @@ def abroad(cu):
                 if p.search(e[0]): B[n].add(f[:-3])
     for n, v in B.items(): cu[n] = sorted(v)
     return cu
+def same9(t, m):
+    """돈육, 비육돈, 생돈은 돼지고기, 육계와 도계육은 닭고기. 같은 것을 다른 말로 적은 회사도 함께 찾게 뒤에 붙여요. 사료, 백신, 돼지고기가 아닌 '포크'(부품)는 빼요"""
+    if re.search(r'사료|백신|양돈용|양계용|기자재|비료|약$', t): return m
+    a = [w for p, w in ((r'돈육|돈지육|비육돈|생돈|육돈|돼지|양돈|하이포크|선진포크|포크빌', '돼지고기 돈육 양돈'), (r'육계|생계|도계|토종닭|통닭|닭고기|삼계', '닭고기'), (r'한우|우육|쇠고기|소고기', '소고기')) if re.search(p, t)]
+    return ' '.join(x for x in [m, *a] if x)
 def goods():
     """매출 품목: 회사마다 [이름, 매출에서 차지하는 %, 같은 줄의 다른 말]. '우유 만드는 회사'처럼 사전에 없는 제품을 찾는 데 쓴다"""
     o = {}; bad = re.compile(r'^(?:[\d,.()%\s\-–△+~]*|내 ?수|수 ?출|합 ?계|소 ?계|제품|상품|제품상품|제품 및 ?상품|기타|용역|매출액?|국내|해외|천원|백만원|원|수익|계|총계|외 ?부|기타매출|-)$')
@@ -304,10 +309,11 @@ def goods():
         for x in (d.get('sold') or {}).get('r') or []:
             nm = [z.strip() for z in [*(x[0] or '').split(','), x[1] or ''] if z and not bad.match(z.strip())]; more = [z.strip() for z in re.split(r' \| | // ', x[6] if len(x) > 6 and x[6] else '') if not bad.match(z.strip()) and not re.search(r'\d{3}', z)]
             t = nm[-1] if nm else ''; m = ' '.join(dict.fromkeys(z for z in nm[:-1] + more if z != t))[:90]
+            m = same9(t + ' ' + m, m)
             if t or m: L.append([t[:40], round(x[4], 1) if isinstance(x[4], (int, float)) else None, m]); seen.add(t)
         for x in d.get('make') or []:
             t = ' '.join(z.strip() for z in x['t'].split('>') if not bad.match(z.strip()))[:60]
-            if t and t not in seen: L.append([t, None, '']); seen.add(t)
+            if t and t not in seen: L.append([t, None, same9(t, '')]); seen.add(t)
         if L: o[f[:-3]] = L[:24]
     return o
 def putgoods():

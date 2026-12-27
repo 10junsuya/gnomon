@@ -4,4 +4,7 @@ export * as ask from '../../src/proask'; export * as sc from '../../src/proscrip
 export {parse, run} from '../../src/proseek'; export * as was from '../../src/prowas'; export * as delta from '../../src/prodelta'; export * as vsm from '../../src/ProVs';
 export * as lex from '../../src/prolex';
 export {KN, NIP} from '../../src/proknown'; export {KICS} from '../../src/prokics';
+export * as nc from '../../src/newco'; export * as bi from '../../src/probuyin';
 export * as nb from '../../src/nowbig'; export {haltSay} from '../../src/bigev';
+export * as bev from '../../src/bigev';
+export {atSign} from '../../src/proai';

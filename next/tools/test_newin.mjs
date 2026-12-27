@@ -1,0 +1,9 @@
+// 올해 새로 합친 회사(newco.json)를 질문과 대본이 말하나. 크게 섞인 곳은 이름이 질문과 대본 모두에 있어야 하고, 그 회사에는 섞인 원가율이나 재고 일수를 1년 전과 견주어 묻지 않는다
+// node tools/test_newin.mjs <묶음 파일>
+const file = process.argv[2]; process.argv = [process.argv[0], process.argv[1], file, '000000']; const {ctxOf, L, P, ld} = await import('./test_ir.mjs'); const bad = [], n = {heavy: 0, light: 0, out: 0};
+for (const t of Object.keys(P.co).filter(c => P.co[c][7] && L.nc.bigBuys(c).length)) { const x = ctxOf(t); for (const [d, g] of [['ask', 'PROASK'], ['jb', 'PROJB'], ['whyai', 'WHYAI9'], ['askai', 'PROASKAI']]) try { ld(d, g, t); } catch {}
+  const m = L.bi.newIn(t, '2026Q3', x.q, x.y); if (!m) continue; const Q = L.askList({P, t, D: x.D, f: x.f || {}, C: null, LQ: '2026Q3'}), S = L.script({P, t, D: x.D, f: x.f || {}, LQ: '2026Q3', J: L.jbOf(t, '2026Q3')}), q = Q.map(z => z.q).join(' '), s = S.flatMap(z => z.s).join(' '), has = (T, z) => L.bi.heads(z).some(h => T.includes(h) || T.replace(/\s/g, '').includes(h.replace(/\s/g, '').slice(0, 8)));
+  if (m.heavy) n.heavy++; else if (m.in.length) n.light++; if (m.out.length) n.out++; if (Q.some(z => z.id === 'split')) continue;   // 나뉘거나 합친 일로 따로 말하는 회사
+  const top = m.heavy ? [m.in[0]] : [...m.in, ...m.out].slice(0, 1); for (const z of top) { if (!has(q, z)) bad.push([t, P.co[t][0], '질문에 없음', m.heavy ? '크게 섞임' : z.st, z.name]); if (S.length && (m.heavy || z.st !== 'in') && !has(s, z)) bad.push([t, P.co[t][0], '대본에 없음', z.st, z.name]); }
+  if (m.heavy && x.q.op != null) for (const z of Q) if (/^(opm|leap|cross|invd|ard|sgaup|cash)$/.test(z.id) && !z.chk) bad.push([t, P.co[t][0], '섞인 숫자를 그대로 견줌', z.id, z.q.slice(0, 80)]); }
+console.log(`새로 합친 회사: 크게 섞임 ${n.heavy}곳, 조금 섞임 ${n.light}곳, 아직 안 합쳐짐 ${n.out}곳, 틀림 ${bad.length}`); bad.slice(0, 40).forEach(b => console.log('  틀림', b.join(' | '))); if (bad.length || n.heavy < 20) process.exitCode = 1;

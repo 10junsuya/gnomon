@@ -54,7 +54,8 @@ def put(m, k, per, v, l, calc=None):
     if v is None or (k == 'atotR' and v > 50): return   # 기업은행 3분기보고서는 이 칸에 100.00을 잘못 적었다
     o = m.setdefault(k, {}); v = round(v, 4)
     if per in o:
-        if abs(o[per][0] - v) > max(.0051, abs(v) * .0006): WARN.append(f'{m["_"]} {k} {per}: {o[per][0]} (나중 보고서) ↔ {v}')
+        if k in ('sga', 'prov'): v = abs(v)   # 비용은 보고서마다 괄호가 있거나 없다
+        if abs(abs(o[per][0]) - v if k in ('sga', 'prov') else o[per][0] - v) > max(.0051, abs(v) * .0006): WARN.append(f'{m["_"]} {k} {per}: {o[per][0]} (나중 보고서) ↔ {v}')
         return
     o[per] = [v, l] + ([calc] if calc else [])
 def amt(m, f, k, after, row, cols, stride=1, pos=0, off=0, mul=None, raw=False, sign=1):
@@ -346,11 +347,103 @@ def rets():
             z = re.search(r, x)
             if z: RET[t]['pol'] = [re.sub(r'(?<=\S)- ', ' - ', z[0]), T[t + f][0]]; break
         else: raise SystemExit(f'계획을 못 찾음 {t}')
+
+# 해마다의 손익(이자, 수수료, 관리비, 충당금, 영업이익): 비이자이익과 대손비용률의 흐름을 보려고 사업보고서에서 세 해를 더 읽는다
+NB, IND, TGT, WHY = {}, {}, {}, {}
+LN23 = [('105560', r'^상각후원가측정 대출채권 \| 491,978', r'^상각후원가측정대출채권', .01), ('055550', r'^Ⅵ\. ?상각후원가측정대출채권 \| 464,773', r'^Ⅵ\.상각후원가측정대출채권', .01), ('086790', r'^상각후원가측정 대출채권 \| 434,222', r'^상각후원가측정대출채권', .01), ('316140', r'^대출채권 \| 대출채권 \| 401,952', r'^대출채권\|대출채권', .01), ('138930', r'^V\. 대출채권및수취채권 \| 119,564', r'^V\.대출채권및수취채권', 1e-8), ('175330', r'^상각후원가측정대출채권 \| 56,458', r'^상각후원가측정대출채권', .01), ('323410', r'^상각후원가측정대출채권 \| 51,745', r'^상각후원가측정대출채권', .01), ('024110', r'^상각후원가대출채권 \| 357,806', r'^상각후원가대출채권', .01), ('139130', r'^대출채권 \| 660,621', r'^대출채권', 1)]
+def years():
+    I = {'105560': (r'^순이자손익 \| 13,073,093', {'nii': r'^순이자손익', 'fee': r'^순수수료손익', 'sga': r'^일반관리비', 'prov': r'^신용손실충당금전입액', 'op': r'^영업이익\|'}, .01),
+     '055550': (r'^\(1\)순이자손익 \| 11,694,456', {'nii': r'^\(1\)순이자손익', 'fee': r'^\(2\)순수수료손익', 'prov': r'^\(11\)신용손실', 'sga': r'^\(12\)일반관리비'}, .01),
+     '086790': (r'^순이자이익 \| 9,163,436', {'nii': r'^순이자이익', 'fee': r'^순수수료이익', 'prov': r'^신용손실충당금전입액', 'sga': r'^일반관리비', 'op': r'^영업이익\|'}, .01),
+     '316140': (r'^I\. 영업이익 \| 3,674,808', {'op': r'^I\.영업이익', 'nii': r'^1\.순이자이익', 'fee': r'^2\.순수수료이익', 'prov': r'^9\.신용손실', 'sga': r'^10\.일반관리비'}, .01),
+     '138930': (r'^Ⅰ\. 순이자손익 \| 2,953,076', {'nii': r'^Ⅰ\.순이자손익', 'fee': r'^Ⅱ\.순수수료손익', 'sga': r'^Ⅶ\.일반관리비', 'op': r'^Ⅸ\.영업이익'}, 1e-8),
+     '175330': (r'^영업이익\(손실\) \| 952,314', {'op': r'^영업이익', 'nii': r'^순이자손익', 'fee': r'^순수수료손익', 'prov': r'^신용손실충당금전입액', 'sga': r'^판매비및일반관리비총계'}, .01),
+     '323410': (r'^경비차감전영업이익 \| 14,106', {'nii': r'^이자이익', 'fee': r'^수수료이익', 'sga': r'^판매비와관리비', 'prov': r'^금융자산신용손실충당금전입액', 'op': r'^영업이익'}, 1),
+     '024110': (r'^I\. 순이자손익 \| 7,749,425', {'nii': r'^I\.순이자손익', 'fee': r'^II\.순수수료손익', 'prov': r'^XI\.금융자산손상차손', 'sga': r'^XIII\.일반관리비', 'op': r'^XVI\.영업이익'}, .01)}
+    for t, (a, rs, mu) in I.items():
+        for k, r in rs.items(): amt(G[t], t + 'y', k, [a], r, Y3, mul=mu, sign=1)
+    amt(G['055550'], '055550y', 'op', [r'^Ⅰ\.영업이익 \| 7,023,357'], r'^Ⅰ\.영업이익', Y3, mul=.01); amt(G['138930'], '138930y', 'prov', [r'^신용손실충당금 전입액 \| 776'], r'^신용손실충당금전입액', Y3, mul=1e-8)
+    m = G['139130']; A = [r'^총영업이익 \| 20,518']
+    for k, r in (('nii', r'^이자부문이익'), ('sga', r'^판매비와관리비'), ('prov', r'^충당금전입액'), ('op', r'^영업이익\|')): amt(m, '139130y', k, A, r, ['b', 'c', '_', 'd'], mul=1); m[k].pop('_')
+    for t, m in G.items():   # 비용은 늘 양수로 둔다
+        for k in ('sga', 'prov'):
+            for p in m.get(k, {}): m[k][p][0] = abs(m[k][p][0])
+    # 2023년 말 대출채권: 2024년의 대손비용률을 셈하는 분모
+    for t, a, r, mu in LN23: amt(G[t], t + 'y', 'ln', [a], r, Y3 if t != '139130' else ['b', 'c', '_', 'd'], mul=mu); G[t]['ln'].pop('_', None)
+    # 셈이 맞나: 9개월은 한 해보다 작고, 비이자이익(영업이익 + 관리비 + 충당금 − 이자이익)은 수수료와 같은 자릿수다
+    for t, m in G.items():
+        for k in ('nii', 'sga', 'prov'):
+            if 'p' in m[k] and 'b' in m[k]: assert .5 < m[k]['p'][0] / m[k]['b'][0] < .95, (t, k, m[k])
+def nonint():
+    """비이자이익의 속: 연결 손익계산서에서 이자이익, 관리비, 충당금을 뺀 줄들을 이름 그대로. 더하면 비이자이익과 맞아야 한다"""
+    R = {'105560': (r'^순이자손익 \| 9,985,349', 'ap', ['순수수료손익', '보험서비스결과', '당기손익-공정가치측정금융상품순손익', '기타보험금융손익', '기타영업손익'], .01),
+     '055550': (r'^\(1\)순이자손익 \| 3,190,813', 'xayp', ['순수수료손익', '순보험손익', '보험금융손익', '배당수익', '당기손익-공정가치측정금융상품관련손익', '당기손익-공정가치측정지정금융상품관련손익', '외환거래손익', '기타포괄손익-공정가치측정유가증권처분손익', '상각후원가측정유가증권처분손익', '기타영업손익'], .01),
+     '086790': (r'^순이자이익 \| 2,674,944', 'xayp', ['순수수료이익', '당기손익-공정가치측정금융상품관련순손익', '기타포괄손익-공정가치측정금융자산관련순손익', '상각후원가측정금융자산처분손익', '위험회피회계파생상품관련손익', '외환거래손익', '순보험손익', '보험및재보험금융손익', '기타영업수익', '기타영업비용'], .01),
+     '316140': (r'^순이자이익 \| 2,376,284', 'xayp', ['순수수료이익', '배당수익', '순보험손익', '기타보험금융손익', '당기손익-공정가치측정금융상품관련손익', '기타포괄손익-공정가치측정금융자산관련손익', '상각후원가측정금융자산매매손익', '기타영업손익'], .01),
+     '139130': (r'^순이자이익 \| 452,668', 'xayp', ['보험및재보험금융이익(손실)', '순수수료이익', '순보험이익(손실)', '당기손익-공정가치측정금융상품관련순이익(손실)', '당기손익-공정가치지정금융상품관련순이익(손실)', '기타포괄손익-공정가치측정금융자산순이익(손실)', '외환거래순이익', '기타영업순이익(손실)'], .01),
+     '138930': (r'^Ⅰ\. 순이자손익 \| 2,287,215', 'ap', ['순수수료손익', '당기손익-공정가치측정금융자산관련순손익', '기타포괄손익-공정가치측정금융자산관련순손익', '상각후원가측정금융자산관련순손익', '기타영업손익'], 1e-8),
+     '175330': (r'^Ⅰ\.영업이익\(손실\) \| 290,950', 'xayp', ['순수수료손익', '순리스손익', '당기손익-공정가치측정금융상품관련손익', '기타포괄손익-공정가치측정금융상품관련손익', '기타영업손익'], .01),
+     '323410': (r'^1\. 이자수익 \| 739,586', 'xayp', ['수수료수익', '당기손익-공정가치측정금융상품관련이익', '기타포괄손익-공정가치측정금융자산관련이익', '기타의영업수익', '수수료비용', '당기손익-공정가치측정금융상품관련손실', '기타포괄손익-공정가치측정금융자산관련손실', '기타의영업비용'], .01),
+     '279570': (r'^Ⅰ\. 순이자손익 \| 383,148', 'ap', ['순수수료손익', '당기손익-공정가치측정금융자산관련이익', '기타영업손익'], .01),
+     '024110': (r'^순이자손익 \| 2,089,017', 'xayp', ['순수수료손익', '당기손익금융상품관련순손익', '당기손익인식지정금융상품관련순손익', '위험회피회계관련순손익', '상각후원가금융자산처분손익', '기타포괄손익금융자산관련순손익', '보험손익', '외환거래손익', '기타영업수익', '기타영업비용'], .01)}
+    for t, (a, cs, names, mu) in R.items():
+        f = t + 'q'; X = T[f][1]; i0 = next(i for i, x in enumerate(X) if re.search(a, re.sub(r'\s+', ' ', x))); out = NB[t] = []; at = i0; m = G[t]
+        for n in names:
+            nm = lambda x: re.sub(r'\(주[\d,]+\)$', '', re.sub(r'^(\(\d+\)|\d+\.|[IVXⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ]+\.)', '', sq(x.split('|')[0])))
+            j = next((j for j in range(at + (0 if n == names[0] and 0 else 1), i0 + 42) if nm(X[j]) == n), None); assert j, (t, n)
+            at = j; c = [x.strip() for x in X[j].split('|')]; v = tail(X[j], 4 if cs != 'ap' or t in ('105560', '138930', '279570') else 2, (t, n)); v = dict(zip(cs if cs != 'ap' else 'apbc', v)); neg = -1 if t == '323410' and n[-2:] in ('비용', '손실') else 1
+            out.append([re.sub(r'^(\(\d+\)|\d+\.|[IVXⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ]+\.)\s*|\s*\(주[\d,]+\)$', '', re.sub(r'\s+', ' ', c[0])).strip(), round((v['a'] or 0) * mu * neg, 2), round((v['p'] or 0) * mu * neg, 2), line(f, j)])
+        for i, p in ((1, 'a'), (2, 'p')):
+            want = m['op'][p][0] + m['sga'][p][0] + m['prov'][p][0] - m['nii'][p][0]; got = sum(o[i] for o in out)
+            if t == '138930': assert 0 < want - got < 1000, (t, p, want, got)   # BNK 는 손익계산서의 '전입액 등'에 대출채권매각손익이 섞여 있어 그만큼 다르다
+            else: assert abs(want - got) < 3, (t, p, want, got)
+def cells(f, j, a, n, names, lead):
+    """넓은 표에서 한 묶음의 칸만: 이름과 값을 짝지어 원문 줄로 남긴다"""
+    c = [x.strip() for x in T[f][1][j].split('|')][a:a + n]; assert len(c) == n == len(names), (f, j); v = [num(x) for x in c]; return v, line(f, j, f'{lead} | ' + ' | '.join(c), '산업의 분류 | ' + ' | '.join(names))
+def industries():
+    """부동산업과 건설업에 빌려준 돈. 회사마다 나누는 법이 달라, 부동산업을 따로 적은 곳만 부동산을 채운다. 합계 줄로 칸 자리를 확인한다"""
+    def put2(t, p, k, v, l): IND.setdefault(t, {}).setdefault(k, {})[p] = [round(v, 2), l]
+    for f, p in (('105560q', 'a'), ('105560y', 'b')):
+        A = [r'산업별 총여신 현황']; _ = [put2('105560', p, k, tail(T[f][1][j], 2)[0] * 10, line(f, j, None, '산업명 | 총여신 | 비중')) for k, r in (('re', r'^부동산업\|'), ('con', r'^건설업\|')) for j in [find(f, A, r)]]
+    for f, p in (('086790q', 'a'), ('086790y', 'b')):
+        A = [r'산업별 여신 구성내역']; _ = [put2('086790', p, k, tail(T[f][1][j], 2)[0], line(f, j, None, '구분 | 신용공여액 | 비중')) for k, r in (('re', r'^부동산업및임대업\|'), ('con', r'^건설업\|')) for j in [find(f, A, r)]]
+    f = '138930y'; X = T[f][1]; J = [j for j, x in enumerate(X) if x.startswith('건설업 |') and len(x.split('|')) == 5]; assert len(J) == 2, J
+    for p, j in zip('bc', J):
+        r = next(q for q in range(j, j + 9) if X[q].startswith('부동산업 및 임대업 |')); e = next(q for q in range(j, j + 14) if sq(X[q]).startswith('합계|')); s0 = next(q for q in range(j, j - 6, -1) if X[q].startswith('산업별:'))
+        assert abs(sum(tail(X[q], 4)[0] for q in range(s0 + 1, e)) - tail(X[e], 4)[0]) < 5; H = '대출채권 | 채무증권(기타포괄손익) | 채무증권(상각후원가) | 채무증권 소계'
+        put2('138930', p, 're', tail(X[r], 4)[0] * .01, line(f, r, None, H)); put2('138930', p, 'con', tail(X[j], 4)[0] * .01, line(f, j, None, H))
+    def wide(t, title, row, a, names, lead, chk):
+        f = t + 'q'; X = T[f][1]; i = next(i for i, x in enumerate(X) if re.search(title, x)); J = [j for j in range(i, i + 40) if X[j].startswith(row + ' |')][:2]; assert len(J) == 2, (t, J)
+        for p, j in zip('ab', J): v, l = cells(f, j, a, len(names), names, lead); chk(v, p); yield p, v, l
+    def sum9(v, p): assert abs(sum(v[:-1]) - v[-1]) < 3, v
+    for p, v, l in wide('055550', r'^신용위험의 집중도\(산업별\), 예치금 및 대출채권$', '금융자산', 28, ['금융 및 보험업', '제조업', '도소매업', '부동산 및 서비스업', '건설업', '숙박 및 음식점업', '기타 산업', '개인고객', '합계'], '상각후원가 대출채권, 기업', sum9): put2('055550', p, 'res', v[3] * .01, l); put2('055550', p, 'con', v[4] * .01, l)
+    f = '316140q'; X = T[f][1]; i = next(i for i, x in enumerate(X) if x.startswith('신용위험의 집중도(산업별)') and '서비스업 | 제조업 | 금융 및 보험업 | 건설업' in X[i + 3]); J = [j for j in range(i, i + 20) if X[j].startswith('금융자산 |')][:2]
+    for p, j in zip('ab', J): c = [x.strip() for x in X[j].split('|')][1:]; v = [num(c[q * 6]) for q in range(6)]; k = {'a': 1, 'b': 1}[p]; put2('316140', p, 'con', v[3] * .01, line(f, j, '상각후원가 대출채권과 기타금융자산 | ' + ' | '.join(c[q * 6] for q in range(6)), '산업의 분류 | 서비스업 | 제조업 | 금융 및 보험업 | 건설업 | 개인 | 기타'))
+    f = '139130q'; X = T[f][1]; i = next(i for i, x in enumerate(X) if x.startswith('신용위험의 집중도(산업별), 총장부금액')); J = [j for j in range(i, i + 30) if X[j].startswith('금융자산 |')][:2]
+    for p, j in zip('ab', J):
+        c = [x.strip() for x in X[j].split('|')]; K = [q for q in range(1, len(c) - 5) if all(isn(x) and num(x) is not None for x in c[q:q + 6]) and num(c[q + 5]) > 3e7 and abs(sum(num(x) for x in c[q:q + 5]) - num(c[q + 5])) < 3]; assert len(K) == 1, K
+        v, l = cells(f, j, K[0], 6, ['제조업', '건설업', '도소매업', '금융 및 보험업', '기타', '합계'], '상각후원가 대출채권, 기업'); put2('139130', p, 'con', v[1] * .01, l)
+    f = '175330q'; X = T[f][1]; i = next(i for i, x in enumerate(X) if x.startswith('신용위험의 집중도(산업별)')); J = [j for j in range(i, i + 24) if X[j].startswith('신용위험에 대한 최대 노출정도 |')][:2]; N7 = ['건설업', '금융 및 보험업', '제조업', '도소매업', '부동산업', '가계', '정부, 공공기관']; assert ' | '.join(N7) in re.sub(r'\s+', ' ', X[i + 3])
+    for p, j in zip('ab', J):
+        c = [num(x) or 0 for x in X[j].split('|')[1:]]; assert len(c) == 71, len(c); assert all(abs(sum(c[q * 10:q * 10 + 9]) - c[q * 10 + 9]) < 3 for q in range(7)); v = [c[q * 10 + 2] for q in range(7)]
+        assert abs(sum(v) * .01 - G['175330']['ln'][p][0]) < 3, (p, sum(v), G['175330']['ln'][p]); l = line(f, j, '상각후원가 대출채권 | ' + ' | '.join(f'{int(x):,}' for x in v), '산업의 분류 | ' + ' | '.join(N7)); put2('175330', p, 're', v[4] * .01, l); put2('175330', p, 'con', v[0] * .01, l)
+def says():
+    """회사가 적은 보통주자본비율 목표와, 숫자가 바뀐 까닭을 적은 문장을 그대로"""
+    def cut(f, r, h=''):
+        for j, x in enumerate(T[f][1]):
+            z = re.search(r, x)
+            if z: return z, line(f, j, re.sub(r'\s+', ' ', z[0]).strip(), h)
+        raise SystemExit(f'글을 못 찾음 {f} {r}')
+    for t, f, r, how in (('105560', 'q', r'1차 주주환원 결정 : 연말 CET1비율 ([\d.]+)%를 초과하는 자본.*?활용', '넘는 몫을 주주환원에 써요'), ('055550', 'q', r'③ CET1비율 ([\d.]+)%\+\(규제,시장 환경을 고려한 안정적 관리\)', '이 비율 위로 지켜요'), ('086790', 'q', r'보통주자본비율은 ([\d.]+)% 이상을 유지하는 것을 목표로 합니다', '이 비율 위로 지켜요'), ('138930', 'q', r'보통주자본\(CET1\)비율 ([\d.]+)% 이상', '이 비율 위가 목표예요'), ('175330', 'q', r'중장기적으로 CET1 비율 ([\d.]+)% 초과시 총주주환원율 상향을 검토하고 있습니다', '넘으면 환원율을 올릴지 살펴요')):
+        z, l = cut(t + f, r); TGT[t] = [float(z[1]), l, how]
+    f = '139130q'; j = find(f, [], r'^보통주자본비율\|~11\.5%'); TGT['139130'] = [12.3, line(f, j, f'{T[f][1][j].strip()} | {T[f][1][j + 1].strip()}', ''), '이 비율을 넘으면 환원율이 50%까지로 올라가요']
+    f = '024110y'; j = find(f, [], r'^CET1비율\|~11\.0%\|~12\.0%'); TGT['024110'] = [12.0, line(f, j, f'{T[f][1][j].strip()} | {T[f][1][j + 1].strip()}', ''), '이 비율을 넘으면 배당성향이 40%까지로 올라가요']
+    for t, r in (('105560', r'2026년 3분기 KB금융그룹은.*?시현하였습니다\.'), ('055550', r'그룹의 이자이익은 은행 NIM이 전분기 대비.*?대손비용률은.*?있습니다\.'), ('086790', r'2026년 3분기 하나금융그룹은.*?시현하였습니다\.'), ('316140', r'3분기 누적 당기순이익은 2조.*?기록하였습니다\.'), ('024110', r'고정이하여신비율은 1\.31%로.*?기록하였습니다\.')): WHY[t] = cut(t + 'q', r)[1]
 def main():
-    load(); banks(); grp(); series(); segs(); rets()
+    load(); banks(); grp(); years(); nonint(); industries(); says(); series(); segs(); rets()
     A = json.loads(re.search(r'=\s*(\{.*\});?\s*$', open('public/prokr.js').read(), re.S)[1]) if False else None
     for b in B: b['m'].pop('_')
-    out = {'at': '2026-12-26', 'F': F, 'L': L, 'B': B, 'G': G, 'S': SER, 'SEG': SEG, 'RET': RET}
-    open('public/ind/bank.js', 'w').write('(window.PROIND=window.PROIND||{}).bank=' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';')
+    out = {'at': '2026-12-26', 'F': F, 'L': L, 'B': B, 'G': G, 'S': SER, 'SEG': SEG, 'RET': RET, 'NB': NB, 'IND': IND, 'TGT': TGT, 'WHY': WHY}
+    open(sys.argv[4] if len(sys.argv) > 4 else 'public/ind/bank.js', 'w').write('(window.PROIND=window.PROIND||{}).bank=' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';')
     print('은행', len(B), '그룹', len(G), '원문 줄', len(L)); print('\n'.join('  다름 ' + w for w in WARN))
 if __name__ == '__main__': main()

@@ -84,15 +84,30 @@ def improve(L, no, st, asof, extra):
     S = re.split(r'(?<=다)\.|\||(?<=\.)\s', best[3])[::-1]; y = None
     for s in S:
         if '별도로' not in s and re.search(r'상장 ?폐지|상장 ?적격성|실질 ?심사|거래 ?정지|의견 ?거절', s) and (c := next((c for c in CAUSE if re.search(c[0], s)), None)) and re.search(r'인하여|인한|인해|사유|해당|따라|에 의|공시', s): y = [c[1], re.sub(r'\s+', ' ', s).strip()[:220]]; break
+    if not y:   # 개선기간 글 앞에 까닭이 없으면(삼부토건, KC코트렐) 보고서의 '의견거절로 상장폐지 사유가 생겼다', '의견거절로 거래가 멈췄다'는 문장에서
+        for l in L:
+            for s in re.split(r'(?<=다)\.|\|', l):
+                if re.search(r"의견 ?거절(?:이|로|을|에|'|\s|표명|[^.]{0,12})[^.]{0,90}(?:상장 ?폐지 ?사유|거래 ?정지|시장 ?조치)", s) and not re.search(r'해소|해제|예방|배임', s) and len(s) < 600: y = ['감사인의 의견거절', re.sub(r'\s+', ' ', s).strip()[:220]]; break
+            if y: break
     return dict(e=best[0], no=best[1], q=best[2][:300], **({'y': y} if y else {}))
 # ── 판결 ──
 def verdict(x, name):
-    """주문을 읽어 [갈래, 낸 쪽이 이 회사인가]. 갈래: back 거둬들임, out 각하, no 받아들이지 않음, part 일부만, yes 받아들임, keep 앞 판결 그대로(항소, 상고, 항고 기각), turn 앞 판결을 뒤집음. 모르면 None"""
-    F = V.Form(V.split(x)[1]); who = F.any('원고(신청인)', '원고', '신청인'); w = F.any('판결결정내용', '판결ㆍ결정내용', '판결·결정내용', '주문'); c = re.sub(r'\[?별지[^가-힣]*목록.*', '', w); s = re.sub(r'\s+', '', c)
-    s = re.sub(r'소송(?:총)?비용.*?(?:부담한다|부담하라)', '', s); s = s.split('주문]')[-1]
+    """주문을 읽어 [갈래, 낸 쪽이 이 회사인가]. 갈래: back 거둬들임, out 각하, no 받아들이지 않음, part 일부만, yes 받아들임, keep 앞 판결 그대로(항소, 상고, 항고 기각), turn 앞 판결을 뒤집음, settle 화해나 조정, seize 채권 압류와 추심, xpay 서로 낸 소송에서 이 회사가 물어 줌, xget 거꾸로. 셋째는 이 회사가 물 돈(억, 이자 빼고). 모르면 None"""
+    F = V.Form(V.split(x)[1]); who = F.any('원고(신청인)', '원고', '신청인', '원고(소제기ㆍ신청인)', '원고(소제기신청인)', '원고(소제기·신청인)'); w = F.any('판결결정내용', '판결ㆍ결정내용', '판결·결정내용', '결정ㆍ판결내용', '결정판결내용', '결정·판결내용', '주문'); c = re.split(r'\[ ?별지', w)[0]; s = re.sub(r'\s+', '', c)
+    s = re.sub(r'(?:소송|신청|항소|조정|중재)(?:총)?비용(?:및조정비용)?.*?(?:부담한다|부담하라)', '', s); s = s.split('주문]')[-1]; t = sq(' '.join(x.split('\n')[:3])); n = re.sub(r'\W|주식회사', '', name); a = re.sub(r'\W|주식회사', '', re.split(r'피고|채무자|피신청인', who)[0]); mine = int(len(n) > 1 and (a.startswith(n) or a.startswith('원고' + n)))
     if not s: return None
-    lose = re.search(r'(?:청구|신청|소|항소|상고|항고)[^.]{0,30}(?:기각|각하)', s); give = re.search(r'지급하라|취소한다|파기|허용하여야|허용하라|정지한다|아니된다|안된다|금지한다|허가한다|선임한다|무효임을확인|확인한다|인도하라|이행하라|제출하라|추심할수|압류한다|인낙', s); back = '취하' in s
-    if '반소' in s: return None   # 서로 낸 소송은 한 마디로 못 줄인다
+    plain = re.sub(r'\W|주식회사', '', w); m = re.search(rf'피고{re.escape(n)}은?는?원고[^.]{{0,14}}?에게((?:\d+조)?(?:\d+억)?(?:\d+만)?\d*)원', plain) if len(n) > 1 else None; owe = None
+    if m: q = re.fullmatch(r'(?:(\d+)조)?(?:(\d+)억)?(?:(\d+)만)?(\d*)', m[1]); owe = round((int(q[1] or 0) * 1e12 + int(q[2] or 0) * 1e8 + int(q[3] or 0) * 1e4 + int(q[4] or 0)) / 1e8, 1) or None
+    if '압류한다' in s and '추심' in s: return ['seize', int(bool(re.search(rf'채권자(?:주식회사)?{re.escape(n)}', re.sub(r'\W|주식회사', '', w))) or mine)]
+    if '합의금' in s and re.search('소취하|dismissal', s): return ['settle', mine]
+    if re.search('화해권고|조정을갈음|조정에갈음', sq(x[:900]) + s) or re.search(r'지급한다|지급하되', s) and re.search(r'(?:청구|신청)를?을?(?:모두|각)?포기한다', s): return ['back', mine] if re.fullmatch(r'\D{0,3}\d?\.?원고들?은피고들?에대한이사건청구를각?포기한다\.?\d?\.?', s) else ['settle', mine]
+    lose = re.search(r'(?:청구|신청|소|항소|상고|항고)[^.]{0,30}(?:기각|각하)', s); give = re.search(r'지급하라|취소한다|파기|허용하여야|허용하라|허용한다|정지한다|아니된다|안된다|금지한다|허가한다|선임한다|무효임을확인|무효로한다|확인한다|인도하라|이행하라|제출하라|추심할수|압류한다|인낙|상정하여야|인가한다', s); back = '취하' in s
+    if '반소' in s:   # 서로 낸 소송: 누가 누구에게 물어 주라고 했는지까지만
+        R0 = V.split(x)[1]; hd = next((sq(' '.join(r[1:])) for r in R0 if '원고' in sq(r[0])), '') + s; side = '원고' if mine else '피고' if n and re.search(rf'피고(?:\(반소원고\)|[:：]|\(반소원고,)?(?:㈜|주식회사|\(주\))?{re.escape(n)}', hd) or n and n not in a else ''
+        g = re.search(r'(원고|피고)\(반소(?:피고|원고)[^)]*\)[은는][^.]{0,400}?에게[^.]{0,400}?지급하라', re.sub(r'(?<=\d)\.(?=\d)', '', s)); both = re.search(r'항소를모두기각', s)
+        if both: return ['keep', mine]
+        if not g or not side: return None
+        return ['xpay' if g[1] == side else 'xget', mine]
     if re.search(r'(?:가압류|가처분)결정을?취소한다', s) and re.search('신청을(?:모두)?기각', s): return ['no', 0]
     if '나머지' in s and lose and re.search(r'하여야한다|인정하|인정되|일부인용', s): give = True
     if back and not lose and not give: k = 'back'
@@ -103,7 +118,7 @@ def verdict(x, name):
     elif re.search('기각', s): k = 'no'
     elif re.search('각하', s): k = 'out'
     else: return None
-    n = re.sub(r'\W|주식회사', '', name); a = re.sub(r'\W|주식회사', '', re.split(r'피고|채무자|피신청인', who)[0]); return [k, int(len(n) > 1 and (a.startswith(n) or a.startswith('원고' + n)))]
+    return [k, mine] + ([owe] if owe and k in ('yes', 'part') and not mine else [])
 def main(src, dc, ev):
     s = open(H + '/../public/prokr.js', encoding='utf8').read(); P = json.JSONDecoder().raw_decode(s[s.index('{'):])[0]; j = P['cols'].index('rev'); st = json.load(open(H + '/../src/prostate.json', encoding='utf8'))['co']; by, _ = V.load(ev, dc); O = {}; n = collections.Counter(); asof = ''
     for c, v in P['co'].items():

@@ -1,1 +1,1 @@
-(window.PROONE=window.PROONE||{})["389680"]={"s":[["OPTRA Black-box",20.3],["OPTRA Tracker",12.7],["UXIM Analyzer",5.9],["기타",61.1]],"q":["OPTRA Black-box | 수출 | - | - | -","전사 | 제품 | OPTRA Tracker | 수출 | 1,404,754 | 712,062 | 20,868","UXIM Analyzer | 수출 | - | - | -"],"t":2,"r":""}
+(window.PROONE=window.PROONE||{})["389680"]={"r":"","s":[["용역",25.0],["OPTRA Black-box",20.3],["OPTRA Tracker",12.7],["기타",36.1]],"q":["용역 | 수출 | - | - | -","OPTRA Black-box | 수출 | - | - | -","전사 | 제품 | OPTRA Tracker | 수출 | 1,404,754 | 712,062 | 20,868"],"t":2}

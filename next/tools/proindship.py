@@ -253,6 +253,7 @@ def build():
     Y['hwo'] = dict(n='한화오션', t='042660', bk=[g('hwo.bk0', '042660', 'y', tot, 1, nth=1), b1, b], add=round(b + r_ - b1, 2), rev=r_, ca=[g('hwo.ca', '042660', 'q', '계약자산 |', i, 1e8) for i in (2, 1)], cl=[g('hwo.cl', '042660', 'q', '계약부채 |', i, 1e8) for i in (2, 1)], loss=[g('hwo.loss1', '042660', 'q', '공사손실충당부채 | 18,434', 4), g('hwo.loss', '042660', 'q', '공사손실충당부채 | 13,927', 4)], hd=[[g('hwo.hd1', '042660', 'y', 'USD 매도 | 1,408.54', 3, 1e4), g('hwo.hd1', '042660', 'y', 'USD 매도 | 1,408.54', 5)], [g('hwo.hd', '042660', 'q', 'USD 매도 | 1,471.09', 3, 1e4), g('hwo.hd', '042660', 'q', 'USD 매도 | 1,471.09', 5)]], rg=[round(sum(num(x) for x in cell('042660', 'q', '실보증잔액, USD')[0][1:4]) / 1e4, 2), '이행보증 실보증잔액'])
     Q['hwo.rg'] = ['042660', 'q', cell('042660', 'q', '실보증잔액, USD')[1]]
     Y['dhs'] = dict(n='대한조선', t='439260', bk=[g('dhs.bk0', '439260', 'y', '선박 | 25년 12월 31일까지', 4), g('dhs.bk1', '439260', 'q', '선박 | 26년 9월 30일까지', 4), g('dhs.bk', '439260', 'q', '선박 | 26년 9월 30일까지', 10)], add=g('dhs.add', '439260', 'q', '선박 | 26년 9월 30일까지', 6), rev=g('dhs.rev', '439260', 'q', '선박 | 26년 9월 30일까지', 8), norg=g('dhs.norg', '439260', 'q', '나머지 수행의무에 배분된 거래가격(R/G미발급)', 4, 1e5), ca=[g('dhs.ca', '439260', 'q', '유동 계약자산', i, 1e8) for i in (2, 1)], cl=[g('dhs.cl', '439260', 'q', '계약부채 |', i, 1e8) for i in (2, 1)], hd=[[g('dhs.hd1', '439260', 'y', '계약금액(USD)', 1, 1e5), 0], [g('dhs.hd', '439260', 'q', '계약금액(USD)', 1, 1e5), 0]])
+    Y['dhs']['sch0'] = [g('dhs.sch0', '439260', 'y', '수익인식 | 1,247,686,183', i, 1e5) for i in (1, 2, 3)]; assert abs(sum(Y['dhs']['sch0']) - Y['dhs']['bk'][1]) < 1   # 2025년 말 잔고가 언제 매출이 되나: 1년 이내, 1~2년, 3년 초과. 3분기보고서에는 이 표가 없다
     Y['dhs']['hr'] = [float(cell('439260', 'q', '만기시점 가중평균 선도환율(USD)')[0][i].replace(',', '')) for i in (2, 1)]
     Y['hwo']['hr'] = [float(cell('042660', 'y', 'USD 매도 | 1,408.54')[0][1].replace(',', '')), float(cell('042660', 'q', 'USD 매도 | 1,471.09')[0][1].replace(',', ''))]
     for k in ('hhi', 'shi', 'kso'): Y[k]['hr'] = [round(h[1] / h[0], 1) if h else None for h in Y[k]['hd']]
@@ -288,7 +289,7 @@ def build():
 
 
 if __name__ == '__main__':
-    O = build(); F = f'{HERE}/../public/ind/ship.js'
+    O = build(); F = os.environ.get('SHIPOUT') or f'{HERE}/../public/ind/ship.js'
     open(F, 'w').write('(window.PROIND=window.PROIND||{}).ship=' + json.dumps(O, ensure_ascii=False, separators=(',', ':')))
     print(os.path.getsize(F), {k: len(v) for k, v in O.items() if hasattr(v, '__len__')})
     for k in ('vint', 'tail', 'lead', 'steel', 'mat', 'kr', 'sup', 'U'): print(k, O[k])

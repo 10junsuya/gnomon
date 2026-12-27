@@ -4,3 +4,4 @@
 .asr small.jf { margin-left: 0; }
 
 .one { border-bottom: 1px solid var(--color-rule-2); } .term .one button { display: block; width: 100%; padding: 12px 16px 13px; font-size: 14px; line-height: 1.55; text-align: left; word-break: keep-all; color: var(--color-ink); } .term .one button:disabled { cursor: default; } @media (hover: hover) { .one button:not(:disabled):hover { background: var(--color-paper-3); } } .term .one button[aria-pressed=true] { background: var(--color-accent-wash); }
+.term .jb > p.gst { padding: 2px 16px 9px; font-size: 14px; line-height: 1.55; color: var(--color-ink); word-break: keep-all; }

@@ -1,3 +1,4 @@
+import {ltm} from './prowas';
 // 누를 때 새로 묻는 예상 질문. 진짜 숫자는 이 브라우저에 두고, 자리표와 방향과 크기 묶음만 노몬 서버로 보낸다. 돌아온 답의 자리표는 여기서 채운다.
 // 서버 주소가 비어 있으면 화면에 아무것도 나오지 않는다. 시험할 때만 window.GNOMON_AI_URL 로 바꿔 넣는다
 import {won} from './ProFact';
@@ -90,7 +91,11 @@ export function sound(x, now) {
 const MAN = x => (/환율|파생|순이익|순손실|현금|차입|빚|부채|전환사채|유상증자|매출채권|평가손실|원가율|이익률|재고자산/.test(x.q) ? '재무 책임자' : /가동|공장|임상|고객|입점|제품|증설|출시|요금제|수주|주문|양산|개발|납품|생산/.test(x.q) ? '사업 책임자' : WHO[x.k]);
 /* 회사 전체의 금액이 지금 표와 다른 질문도 버린다. 1년 안에 갚을 빚은 개요가 쓰는 값(P.owe)과 견준다 */
 const tableOf = (t, D, P) => { const o = P?.owe?.[t]; return D && {now: {...D['2026Q3'], due: o?.[1], ready: o?.[0]}, ago: D['2026Q3']?.ago || D['2025Q3'], ye: {...D['2025Q4'], due: o?.[2] || null}}; };
-export const ready = (t, now, D, P) => { const T = tableOf(t, D, P); const F = globalThis.PROASKAI?.[t]; if (!F || (F.lq && F.lq !== '2026Q3')) return []; const seen = new Set(); return (F.q || []).map((x, i) => [x, i]).filter(([x]) => sound(x, now) && !(T && off(x.q, T).length) && !seen.has(x.q) && seen.add(x.q)).map(([x, i]) => ({id: `am:${i}`, sec: x.k === GAP ? 'gap' : 'floor', g: x.k, who: MAN(x), q: x.q, why: x.why, ev: x.ev, pg: x.pg, chk: !!(x.chk || F.by), ...(x.txt ? {txt: x.txt, docs: [['분기보고서 (2026.09)', x.txt.n]], src: []} : {})})); };
+/* 계약이 매출의 몇 %인지는 공시에 적힌 값이라 맺을 때의 매출이 기준이다. 지금 최근 1년 매출로 셈한 것이 다섯에 하나 넘게 다르면 그것도 말한다. 시험: tools/test_askai.mjs */
+export function atSign(q, r4) {
+  return q.replace(/최근 1년 매출의 ([\d.]+)%에 맞먹고 /, (z, p, i) => { const m = /(?:([\d,]+)조 ?)?(?:([\d,.]+)억)? ?원에 [^.]*맺었다고 알렸습니다\. $/.exec(q.slice(0, i)), n = x => +String(x || 0).replace(/,/g, ''), a = m ? n(m[1]) * 1e4 + n(m[2]) : 0, c = a > 0 && r4 > 0 ? a / r4 * 100 : 0, f = v => (v >= 10 ? Math.round(v) : +v.toFixed(1)); return c && Math.abs(c / p - 1) >= .2 ? `맺을 때 매출의 ${p}%이고, 지금 최근 1년 매출로 셈하면 ${f(c)}%입니다. ` : `맺을 때 매출의 ${p}%이고 `; });
+}
+export const ready = (t, now, D, P) => { const r4 = P && D ? ltm(P, t, D, '2026Q3', 'rev') : null; const T = tableOf(t, D, P); const F = globalThis.PROASKAI?.[t]; if (!F || (F.lq && F.lq !== '2026Q3')) return []; const seen = new Set(); return (F.q || []).map((x, i) => [x, i]).filter(([x]) => sound(x, now) && !(T && off(x.q, T).length) && !seen.has(x.q) && seen.add(x.q)).map(([x, i]) => ({id: `am:${i}`, sec: x.k === GAP ? 'gap' : 'floor', g: x.k, who: MAN(x), q: atSign(x.q, r4), why: x.why, ev: x.ev, pg: x.pg, chk: !!(x.chk || F.by), ...(x.txt ? {txt: x.txt, docs: [['분기보고서 (2026.09)', x.txt.n]], src: []} : {})})); };
 /* 질문이 무엇을 묻나: 이익, 순이익, 재고, 외상, 현금, 투자, 빚, 가동률, 부문 하나. AI 질문이 물은 것은 규칙이 다시 묻지 않게 견준다 */
 const ONE = l => {
   l = String(l).replace(/\([^)]*\)|,.*$/g, '').trim();
@@ -106,10 +111,10 @@ const SAY = [[/재고(?!를 줄인)/, 'inv'], [/매출채권/, 'ar'], [/현금�
 const first = q => q.replace(/[^.?]*\?/g, '');   // 사실을 말한 문장만. 묻는 말에 든 낱말은 주제가 아니다
 export function about(x, rule) { const T = new Set((x.ev || []).map(e => ONE(e[0])).filter(Boolean)); if (rule) { (x.tp || []).forEach(z => TPS[z] && T.add(TPS[z])); } else SAY.forEach(([r, k]) => r.test(first(x.q)) && T.add(k)); return T; }
 /* AI 질문이 있는 회사: 규칙 질문은 '보고서에서 어긋난 곳'을 앞에 두고, AI 가 이미 물은 일·부문·계약이면 뺀다. 발표장 질문은 계약, 투자, 빚처럼 AI 가 놓친 것만 둘까지 */
-const PLUS = /^((cut|end|new|inv|debt|liqr|owe|imp|run|lossrun|kics)$|v:(inv(?!q)|lta|cust|bank)|j:)/, num = q => new Set(q.match(/\d[\d,.]*(?=조|억|%|일)/g) || []);
+const PLUS = /^((cut|end|new|inv|debt|liqr|owe|imp|run|lossrun|kics|mna|b:buy)$|v:(inv(?!q)|lta|cust|bank)|j:)/, num = q => new Set(q.match(/\d[\d,.]*(?=조|억|%|일)/g) || []);
 export function apart(rules, ai) {
   if (!ai.length) return rules; const A = ai.map(x => ({t: about(x), n: num(x.q + ' ' + x.ev.map(e => e.slice(1).join(' ')).join(' ')), w: new Set(names(x.q + ' ' + x.ev.map(e => e[0]).join(' ')))})), all = new Set(A.flatMap(x => [...x.t]));
-  const hit = r => { if (r.id === 'kics') return ai.some(x => /지급여력/.test(x.q)); if (r.id === 'owe') return ai.some(x => /갚|만기/.test(x.q)); const T = [...about(r, true)], n = [...num(r.q)], w = names((r.ev || []).map(e => e[0]).join(' ')); if (T.some(k => all.has(k))) return true; return A.some(a => n.filter(z => a.n.has(z)).length >= Math.min(2, n.length || 9) || w.some(z => a.w.has(z))); };
-  const L = rules.filter(r => !hit(r)); const PQ = L.filter(x => x.sec !== 'gap' && PLUS.test(x.id)), two = new Set(PQ.filter(x => x.id !== 'owe' && x.id !== 'kics').slice(0, 2)); /* 1년 안에 갚을 빚은 개요가 경고하는 것이라 언제나 남긴다 */ return [...PQ.filter(x => x.id === 'owe' || x.id === 'kics' || two.has(x)), ...L.filter(x => x.sec === 'gap').slice(0, 5)];
+  const hit = r => { if (r.nm) return ai.some(x => r.nm.some(n => x.q.includes(n))); if (r.id === 'kics') return ai.some(x => /지급여력/.test(x.q)); if (r.id === 'owe') return ai.some(x => /갚|만기/.test(x.q)); const T = [...about(r, true)], n = [...num(r.q)], w = names((r.ev || []).map(e => e[0]).join(' ')); if (T.some(k => all.has(k))) return true; return A.some(a => n.filter(z => a.n.has(z)).length >= Math.min(2, n.length || 9) || w.some(z => a.w.has(z))); };
+  const L = rules.filter(r => !hit(r)); const PQ = L.filter(x => x.sec !== 'gap' && PLUS.test(x.id)), two = new Set(PQ.filter(x => !/^(owe|kics|mna|b:buy)/.test(x.id)).slice(0, 2)); /* 1년 안에 갚을 빚은 개요가 경고하는 것이라 언제나 남긴다 */ return [...PQ.filter(x => x.id === 'owe' || x.id === 'kics' || /^(mna|b:buy)/.test(x.id) || two.has(x)), ...L.filter(x => x.sec === 'gap').slice(0, 5)];
 }
 export {whyNot, mend};

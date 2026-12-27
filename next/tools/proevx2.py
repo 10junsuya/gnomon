@@ -19,6 +19,7 @@ def iga(s): return eul(s)[:-1] + ('이' if eul(s)[-1] == '을' else '가')
 
 def extra(V, ty, title, x):
     _, R, why, first = V.split(x); F = V.Form(R); s = V.base(title); raw = []; d = {}; num, corp, day, tidy, won, nil = V.num, V.corp, V.day, V.tidy, V.won, V.nil
+    sq = lambda t: re.sub(r'\s+', '', t or '')
     sub = re.search(r'(?:자회사|종속회사)인 \| ([^|\n]+)', x or '')
     def put(k, v, n=80):
         v = tidy(v, n)
@@ -50,6 +51,25 @@ def extra(V, ty, title, x):
                     if not back: back = w0
                     if w0 == back: put(nm, f'{V.eok(b * u)} → {V.eok(a * u)} 원'); got.append(nm)
                     break
+        if not got and per:   # 달마다 내는 판매 대수, 판매량, 수주, 부문 매출: 매출액 칸은 비고 아래에 따로 표가 있다 (기아, 한국가스공사, GKL, 오리온, 지역난방공사, HD한국조선해양)
+            STD = re.compile(r'매출액|영업이익|법인세비용|당기순이익|지배기업'); KU = r'대|천대|천톤|톤|백만원|억원|천원|원|백만불|억불|백만달러|천Gcal|GWh|MWh|명|건'
+            hi = next((i for i, r in enumerate(R) if len(r) in (8, 9) and sq(r[0]).startswith('구분') and not re.search('누계|누적', ' '.join(r[:3])) and (re.search(KU, sq(r[0])[2:]) or re.search('월', r[2]) or i + 1 < len(R) and not sq(R[i + 1][0]).startswith('구분') and not STD.match(sq(R[i + 1][0])))), None)
+            if hi is not None:
+                un0 = next(iter(re.findall(KU, sq(R[hi][0])[2:])), ''); B = []; grp = ''; out_ = []
+                for r in R[hi + 1:hi + 16]:
+                    if re.match(r'구분|2\.', sq(r[0])): break
+                    if len(r) not in (8, 9) or STD.match(sq(r[0])) and sq(r[1]) in ('당해실적', '누계실적'): continue
+                    if all(nil(c) for c in r[2:]):
+                        if B: break
+                        grp = tidy(r[0], 16); continue
+                    B.append(r)
+                tot = next((r for r in B if re.fullmatch(r'총합?계|합계|계|전체', sq(r[0]))), None); T_ = [tot] if tot else [r for r in B if not r[0].strip().startswith('-')][:4]
+                for r in T_:
+                    a, b, g = n1(r[2]), n1(r[6]), n1(r[7]); w = re.search(r'\(([^()]*)\)\s*$', re.sub(r'\([^()]*판매\)$', '', r[0].strip())); un = next(iter(re.findall(KU, sq(w[1]))), '') if w else ''; nm = tidy(re.sub(r'\s*\([^()]*\)', '', r[0]), 20) if un else tidy(r[0], 20); acc = '누계' in r[0]; un = un or un0
+                    if a is None or not b or not un or not (g is None or abs((a / b - 1) * 100 - g) <= max(.7, abs(g) * .02)): continue
+                    if tot: nm = '판매 대수' if '대' in un else '판매량' if '톤' in un else '합계'
+                    f_ = (lambda v: f'{V.eok(v * U[un])} 원') if un in U else (lambda v: f'{v:,.0f}{un}' if v == int(v) else f'{v:,}{un}'); out_.append(f"{nm}{'(올해 쌓인 것)' if acc else ''} {f_(b)} → {f_(a)}")
+                if out_: put('이달', (f'{grp}: ' if grp else '') + ', '.join(out_) + ' (1년 전과 견줌)', 170); got.append('이달'); back = '1년 전'
         d['t'] = ('연결 ' if '연결' in s else '') + '잠정 실적' + (f', {per}' if per else ''); key = got
         if got: ln = f"{', '.join(f'{k} {v}' for k, v in raw)} ({back}과 견줌)"
     elif ty in ('sell', 'ma') and re.search('영업양[도수]결정', s):

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """회사를 사고판 공시 원문에서 상대 회사의 형편을 읽는다 → tools/evdeal.json   (tools/bigev.mjs 가 읽어 질문과 대본에 쓴다)
 python3 tools/evdeal.py [공시 원문이 든 git 저장소]     원문은 events-doc-kr/<종목>.json.gz {접수번호: [날짜, 이름, 글]}
-{접수번호: {r 회사와의 관계, f [연도, 자산, 부채, 자본, 매출, 순이익 (억 원), 감사의견], rh 회생절차를 밟는 회사 1, cv 받을 돈을 주식으로 바꾸는 것 1, nw 새 돈을 넣는 것(증자) 1, ik 돈이 아니라 자산을 넘기는 것 1, pr 되팔 권리를 우리가 가짐 1, pd 되사 줄 의무를 우리가 짐 1}}
+{접수번호: {r 회사와의 관계, f [연도, 자산, 부채, 자본, 매출, 순이익 (억 원), 감사의견], rh 회생절차를 밟는 회사 1, cv 받을 돈을 주식으로 바꾸는 것 1, nw 새 돈을 넣는 것(증자) 1, es 새로 세우는 회사 1, gp 넣은 돈으로 다른 회사를 사는 것 1, sh [이번에 받는 주식 수, 그 뒤 가진 주식 수], ik 돈이 아니라 자산을 넘기는 것 1, pr 되팔 권리를 우리가 가짐 1, pd 되사 줄 의무를 우리가 짐 1}}
 없거나 단위를 모르면 넣지 않는다."""
 import glob, gzip, json, os, re, subprocess, sys
 H = os.path.dirname(os.path.abspath(__file__)); G = sys.argv[1] if len(sys.argv) > 1 else '/tmp/evk/events-doc-kr.git'
@@ -43,6 +43,11 @@ for f in sorted(glob.glob(H + '/../public/evx/*.js')):
             if re.search(r'출자 ?전환|상계|전환권', how): o['cv'] = 1
             elif re.search(r'증자|출자|신주|증액|신규설립|주금', how) and not re.search(r'구주', how): o['nw'] = 1
             elif re.search(r'종속|자회사', o.get('r', '')) and not re.search(r'구주|현물', how) and re.search(r'증액|운영 ?자금|시설 ?자금|시설 ?투자|자본금|자본 ?확충|재무구조|재무건전', raw.get('취득 목적', '')) and raw.get('거래 뒤 지분율', '').startswith('100'): o['nw'] = 1
+            elif re.search(r'종속|자회사', o.get('r', '')) and not e.get('who') and not re.search(r'구주|현물|양수도', how) and re.search(r'증자|출자|투자|인수 ?대금|운전 ?자본', raw.get('취득 목적', '')) or re.search(r'현금 ?납입', how): o['nw'] = 1
+            if re.search(r'신설법인|설립 ?출자|법인 ?설립|신규설립', how + o.get('r', '')) or '(가칭)' in e['t']: o['es'] = 1
+            if o.get('nw') and re.search(r'(?:인수|지분 ?취득)(?! ?후)', raw.get('취득 목적', '')) and re.search(r'지분', raw.get('취득 목적', '')): o['gp'] = 1
+            g = lambda k: next((int(z.replace(',', '')) for m in re.finditer(k + r'\(주\)([^\n]*)', s) for z in [m[1].split('|')[-1].strip()] if re.fullmatch(r'\d[\d,]*', z)), 0); q = (g(r'(?:취득|양수)주식수'), g(r'소유주식수'))
+            if q[0] > 0 and q[1] >= q[0]: o['sh'] = q
             if '현물' in how and not o.get('cv'): o['ik'] = 1
             if (p := put(s)): o[p] = 1; n['권리'] += 1; print(t, p, re.search(r'풋옵션[^\n]*?\| *예[^\n]*\n([^\n]{0,700})', s)[1][20:420])
             elif re.search(r'풋옵션[^\n]*?\| *예', s): print(t, '?', re.search(r'풋옵션[^\n]*?\| *예[^\n]*\n([^\n]{0,700})', s)[1][20:420])

@@ -20,15 +20,18 @@ function said(x, s, id) {
   const z = flat(s.replace(/^1월부터 9월까지를 놓고 보면, |^.{2,40}?의 경우, /, '')).replace(/\.$/, ''); return z.length > 15 && Q.some(([q, r]) => flat(q).includes(z) && (id === 'biz' ? !!r.who : r.of === id && !r.who && (!r.d || r.d * (x.q[id] - x.y[id]) > 0)));
 }
 /* 회사의 지금 상황: 공시와 보고서로 만든 처지 자료(prostate.json)의 문장과 글자가 같아야 한다 */
+/* 새로 합친 회사의 말: newco 의 문장 그대로여야 한다. 숫자는 tools/test_newco.mjs 가 원문과 맞춘다 */
+const newSaid = (x, s) => L.nc.bigBuys(x.t).some(z => z.say.includes(s)) || (m => !!m && ['revSay', 'invSay', 'costSay'].some(k => m[k].includes(s)))(L.nc.mixOf(x.t, {rev: x.q.rev, was: x.y.rev}));
 const saidState = (t, s) => (L.nb.impOf(t)?.say || '').includes(s) || L.ask.statesOf(t).some(x => L.ask.spoken(x).includes(s));
 const OW2 = x => x.J?.opw, nz = s => s.replace(/\([^)]*\)/g, '').trim();
-import {insideBad, goneOk, inNi, insAny, hasItem, fxIn} from './insideok.mjs';
+import {insideBad, goneOk, inNi, insAny, hasItem, overOk, fxIn} from './insideok.mjs';
 const R = [
   ['^(?:1월부터 9월까지를 놓고 보면, )?보고서에 적은 까닭은 (.+)입니다\\.$', (x, n) => { const k = L.KN[x.t], f = s => String(s).replace(/\\s/g, ''); return !!k && k[1] === n && ['whyai', 'jb'].some(d => { try { return f(readFileSync(`${PB}${d}/${x.t}.js`, 'utf8')).includes(f(k[2])); } catch { return false; } }); }],
   [`^1년 안에 갚을 차입금과 사채는 ${M}이고, 바로 쓸 돈은 ${M}입니다\\.$`, (x, a, b) => !!P.owe?.[x.t] && is(a, P.owe[x.t][1]) && is(b, P.owe[x.t][0])],
   [`^영업이익과 순이익이 모두 (적자로|흑자로) 돌아섰습니다\\.$`, (x, w) => ['op', 'ni'].every(k => (w[0] === '적') === x.q[k] < 0 && x.q[k] < 0 !== x.y[k] < 0)],
   /* "그 안에서", "여기에는": 앞에서 말한 줄의 속인지 원문 줄로 다시 더한다 (tools/insideok.mjs). 앞 글은 test_inside 가 함께 본다 */
   ['^(그 안에서는 .+ 가장 큽니다|(?:기타손익|금융손익)을 모두 더해 보면 .+|그 안에서 1년 전보다 .+|(?:여기|기타손익|금융손익)에(?:는|도) .+)\\.$', (x, s) => ['기타손익', '금융손익'].some(g => ['', '모르는'].includes(insideBad(x.t, s + '.', g).slice(0, 3)) || / 달라진 것은 [^0-9]+입니다$/.test(s) || / 달라진 것은 땅, 건물, 설비를 판 \\S+입니다$/.test(s))],
+  ['^거꾸로 (깎은|더한) 항목도 있어, 모두 더하면 그보다 작습니다\\.$', (x, w) => overOk(x.t, w)],
   ['^1년 전 (.+? 원)에서 이번 석 달 (.+? 원)(?:으로|로) 줄었습니다\\.$', (x, a, b) => insAny(x.t, a, b)],
   [`^환율로 난 (손실|이익) ${M}은 (금융손익|기타손익)에 들어 있습니다\\.$`, (x, w, a, g) => fxIn(x.t, w, a, g)],
   [`^환율로 난 (손실|이익)은 모두 ${M}으로, 금융손익에 ${M}, 기타손익에 ${M}입니다\\.$`, (x, w, a, b, c) => fxIn(x.t, w, a, null) && fxIn(x.t, w, b, '금융손익') && fxIn(x.t, w, c, '기타손익')],
@@ -99,7 +102,7 @@ for (const t of all) {
     for (const w of crossed(txt, SEEN)) bad.push([t, z.h, '앞뒤 값과 방향이 다름: ' + w]);
     if (z.blank && !/(을|를) 적어 주세요\. .+(요|다)\. 보기: “.*○.*\.”$/.test(z.blank)) bad.push([t, z.h, '빈칸 말: ' + z.blank]); if (z.blank && /\d/.test(z.blank.replace('1년 전', ''))) bad.push([t, z.h, '보기에 숫자: ' + z.blank]);
     if (P.co[t][4] !== '12' && /1월부터 9월|1~9월|9월 말/.test(txt) && !['03', '06', '09'].includes(P.co[t][4])) bad.push([t, z.h, '결산 달이 다른 회사에 9월: ' + txt.slice(0, 160)]);
-    for (const s of z.s.map(v => (P.co[t][4] === '12' ? v : v.replace(/이번 회계연도 들어 [789]월까지/, '올해 1월부터 9월까지'))).map(v => (P.ins?.[t]?.r ? v.replaceAll(P.ins[t].r[0], '매출') : v)).flatMap(v => (said(x, v, z.id) ? [v] : v.split(/(?<=다\.) /)))) { n++; const h = R.find(([r]) => r.test(s)); if (z.id === 'state' && saidState(t, s)) continue; if (z.id === 'big') continue; /* 큰 일의 문장은 test_big.mjs 가 공시 원문 칸과 맞춘다 */ if (!h ? !said(x, s, z.id) : !h[1](x, ...h[0].exec(s).slice(1)) && !said(x, s, z.id)) bad.push([t, z.h, (h ? '' : '모르는 꼴: ') + s]); }
+    for (const s of z.s.map(v => (P.co[t][4] === '12' ? v : v.replace(/이번 회계연도 들어 [789]월까지/, '올해 1월부터 9월까지'))).map(v => (P.ins?.[t]?.r ? v.replaceAll(P.ins[t].r[0], '매출') : v)).flatMap(v => (said(x, v, z.id) ? [v] : v.split(/(?<=다\.) /)))) { n++; const h = R.find(([r]) => r.test(s)); if (z.id === 'state' && saidState(t, s)) continue; if (z.id === 'big') continue; /* 큰 일의 문장은 test_big.mjs 가 공시 원문 칸과 맞춘다 */ if (newSaid(x, s)) continue; if (!h ? !said(x, s, z.id) : !h[1](x, ...h[0].exec(s).slice(1)) && !said(x, s, z.id)) bad.push([t, z.h, (h ? '' : '모르는 꼴: ') + s]); }
   }
 }
 console.log(`대본 ${k}곳, 맞춰 본 문장 ${n}개, 앞뒤 값으로 방향을 다시 본 것 ${SEEN.n}개, 틀림 ${bad.length}`); bad.slice(0, 40).forEach(b => console.log('  틀림', b.join(' | '))); process.exitCode = bad.length ? 1 : 0;
