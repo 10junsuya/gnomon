@@ -28,7 +28,7 @@ for p in fs:
 ok(big<60000,('크기',big))
 # 그 줄이 그 말을 하나: 가동률 칸, 부문 이름과 칸, 정정 전과 후 (tools/linecheck.py)
 import linecheck
-if fs: ok(linecheck.main('/없음',H+'/../../public/fact',OUT,os.path.dirname(kr_F),os.environ.get('EVDOC','/tmp/ai30/t/raw/events-doc-kr'))<=3,'그 줄이 그 말을 하지 않는 것이 3%를 넘음')
+if fs: ok(linecheck.main('/없음',H+'/../../public/fact',OUT,os.path.dirname(kr_F),linecheck.evdoc())<=3,'그 줄이 그 말을 하지 않는 것이 3%를 넘음')
 # 깨진 글, 빈 글, 표만 있는 글
 import kr
 with tempfile.TemporaryDirectory() as T:

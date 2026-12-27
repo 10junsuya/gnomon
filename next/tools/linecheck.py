@@ -11,6 +11,10 @@ sq = lambda s: re.sub(r'[\s·ㆍ.,\-_/()\[\]*†※"\'〃″]|주\d?\)', '', s o
 num = lambda c: (lambda m: float(m[1].replace(',', '')) if m else None)(re.match(r'^\(?\s*(?:약 ?)?([\d,]*\d(?:\.\d+)?)', c.strip()))
 W1 = {'원': 1e-8, '천원': 1e-5, '만원': 1e-4, '백만원': 1e-2, '억원': 1, '조원': 1e4}; YR = re.compile(r'(20\d\d)|제? ?(\d+) ?\(?당?\)? ?기')
 cells = lambda l: [c.strip() for c in l.split('|')]
+def evdoc():
+    """공시 원문 폴더. EVDOC 이 없으면 가장 새것. 옛 폴더(12월 24일, 1,100곳)를 기본으로 쓰다가 정정 공시를 못 찾아 '계약 금액'이 9.7% 걸린 적이 있어요 (2026-12-27)"""
+    e = os.environ.get('EVDOC') or next((d for d in ('/tmp/evk/src/events-doc-kr', '/tmp/ai30/t/raw/events-doc-kr') if os.path.isdir(d)), '')
+    return e
 class Doc:
     """장 하나의 글. 줄을 찾고 그 줄이 든 표의 제목, 단위, 머리를 줘요"""
     def __init__(s, text, join=True): s.L = prochk.join(text) if join else text.split('\n'); s.at = collections.defaultdict(list); [s.at[l.strip()[:200]].append(i) for i, l in enumerate(s.L)]
@@ -208,7 +212,9 @@ def hide(src, fact):
     for f in sorted(os.listdir(fact)):
         s = open(f'{fact}/{f}', encoding='utf-8').read(); a, b = s.split(']=', 1); o = json.loads(b.rstrip().rstrip(';')); p = f'{src}/{f[:6]}.json.gz'
         if not o.get('make') or not os.path.exists(p): continue
-        x = json.load(gzip.open(p, 'rt', encoding='utf-8')); y = max(q for q, r in x['reports'].items() if r.get('biz')); D = Doc('\n'.join(s for t, s in x['reports'][y]['biz'].items() if t.startswith('3.')), False); keep = []; ub = False; D9 = None
+        x = json.load(gzip.open(p, 'rt', encoding='utf-8'))
+        if not any(r.get('biz') for r in x['reports'].values()): continue   # 사업보고서가 없는 새 상장사: 올해 가동률은 prorate9 가 줄마다 셈으로 맞춘 것만
+        y = max(q for q, r in x['reports'].items() if r.get('biz')); D = Doc('\n'.join(s for t, s in x['reports'][y]['biz'].items() if t.startswith('3.')), False); keep = []; ub = False; D9 = None
         for r in o['make']:
             if r.get('n9') and D9 is None: q9 = f"{os.environ.get('FILINGS', '/tmp/filings-kr')}/{f[:6]}.txt.gz"; D9 = Doc(gzip.open(q9, 'rt', encoding='utf-8').read() if os.path.exists(q9) else '', False)
             w = make9(D9, r) if r.get('n9') else make(D, r, o['y'])
@@ -281,7 +287,7 @@ def deal(q, docs):
             if len(c) < 3 or not re.search('금액', ' '.join(c[:-2]) + c[-2][:14]): continue
             v = [int(m[0].replace(',', '')) / 1e8 if m else None for m in (re.search(r'\d{1,3}(?:,\d{3}){2,}', y) for y in c[-2:])]
             if v[0] and v[1] and v[0] != v[1]: seen.append((v[0], v[1], x[2]))
-    near = lambda a, b: abs(a - b) <= max(.6, b * 6e-4); F = [s for s in seen if near(s[0], old)]; n = sq(name[1])[:10] if name else ''
+    near = lambda a, b: abs(a - b) <= max(.6, b * 6e-4); F = [s for s in seen if near(s[0], old)]; n = sq(re.sub(r' ?공급 ?계약$', '', name[1]))[:10] if name else ''
     at = [s for s in F if n in sq(s[2])] or F
     if not at: return "앞 금액이 어느 정정표의 '정정 전'에도 없음"
     v = at[0][1]

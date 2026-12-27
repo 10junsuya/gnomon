@@ -67,7 +67,7 @@ const SEAS = new Set(['rev', 'cogs', 'sga', 'gp']);
 export function season(D, q, k) {
   const a = n => D[back(q, n)]?.[k], L = i => (a(i) > 0 && a(i + 1) > 0 ? Math.log(a(i) / a(i + 1)) : null), h = [], raw = [];
   for (let i = 4; i <= 20; i += 4) { const g = ok(a(i), a(i + 1)) && a(i + 1) !== 0 ? a(i) - a(i + 1) : null; if (g != null) raw.push([back(q, i).slice(0, 4), a(i + 1) > 0 && a(i) > 0 ? (a(i) / a(i + 1) - 1) * 100 : null, Math.sign(g)]); const w = [i + 2, i + 1, i, i - 1].map(L); if (!w.includes(null)) h.push(w[2] - w.reduce((s, v) => s + v, 0) / 4); }
-  const o = {raw, n: raw.length, up: raw.filter(r => r[2] > 0).length}; if (!SEAS.has(k) || h.length < 3 || !(a(0) > 0 && a(1) > 0)) return o;
+  const o = {raw, n: raw.length, up: raw.filter(r => r[2] > 0).length, dn: raw.filter(r => r[2] < 0).length, gap: raw.some((r, j) => +r[0] !== +back(q, 4).slice(0, 4) - j)}; if (!SEAS.has(k) || h.length < 3 || !(a(0) > 0 && a(1) > 0)) return o;
   const m = h.reduce((s, v) => s + v, 0) / h.length, sd = Math.sqrt(h.reduce((s, v) => s + (v - m) ** 2, 0) / (h.length - 1)) || 1e-9, t = Math.abs(m) / (sd / Math.sqrt(h.length)), z = m * Math.max(0, 1 - 1 / t ** 2);
   if (t <= 4 || new Set(h.map(v => v > 0)).size > 1 || Math.abs(z) <= .03) return o;
   const S = a(1) * (Math.exp(z) - 1), T = a(0) - a(1); return {...o, s: {r: [['지난 해들의 이 분기 움직임만큼', S], ['그걸 뺀 나머지', T - S]], T, pct: (Math.exp(z) - 1) * 100}};

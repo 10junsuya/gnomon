@@ -177,7 +177,7 @@ def from_doc(ty, title, x):
             if not (r and u and per): continue
             a, b, g, w = (r[2], r[5], r[6], r[6]) if len(r) == 7 else (r[2], r[6], r[7], r[8]); a, b, g = n1(a), n1(b), n1(g.replace('%', ''))
             if a is None or b is None: continue
-            if (b > 0 and g is not None and abs((a / b - 1) * 100 - g) <= max(.6, abs(g) * .02)) or (re.search('전환', w) and a * b < 0 and (a < 0) == ('적자' in w)) or (re.search('적자지속', sq(w)) and a < 0 and b < 0): put(nm, f'{eok(b * u)} → {eok(a * u)} 원'); got += 1   # 검산: 적힌 증감률이나 흑자, 적자 전환과 맞는 것만
+            if (b > 0 and g is not None and abs((a / b - 1) * 100 - g) <= max(.6, abs(g) * .02)) or (re.search('전환', w) and a * b < 0 and (a < 0) == ('적자' in w)) or (a < 0 and b < 0 and (re.search('적자지속', sq(w)) or g is not None and abs(abs((a / b - 1) * 100) - abs(g)) <= max(.6, abs(g) * .02))): put(nm, f'{eok(b * u)} → {eok(a * u)} 원'); got += 1   # 검산: 적힌 증감률이나 흑자, 적자 전환과 맞는 것만
         key = got
     elif ty == 'pledge':
         i0 = next((i for i, r in enumerate(R) if '개별담보제공계약에관한사항' in sq(r[0]) and len(r) == 1), None); who, q = [], []

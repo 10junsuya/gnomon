@@ -16,6 +16,6 @@ for (const t of show.length ? show : Object.keys(P.co)) {
   if (!J && num) for (const s of PY) T(t, `지난해 까닭이 화면에 없음: ${s}`.slice(0, 160), has(s));
   const said = R.length + A.length > 0; if (!num) { C.숫자없음++; if (!J && ['rev', 'op', 'ni'].every(k => r?.[k] == null)) { C.빈회사 = (C.빈회사 || 0) + 1; T(t, '숫자가 없는데 왜 비었는지 말하지 않음', /비웠어요|비우고|받지 못했어요/.test(S)); } T(t, `견줄 숫자가 없는데 까닭을 못 찾았다고 함 ${no}`, no === 0); continue; }
   if (said) { C.까닭보임++; T(t, `까닭을 보였는데 못 찾았다는 말이 ${no}번`, no <= 1); for (const k of ['rev', 'op']) if (R.some(x => x.of === k) || all.slice(0, 4).some(x => x.of === k)) T(t, `${k} 까닭을 보이고 못 찾았다고 함`, !new RegExp(`${K[k]}[^\\n]{0,20}까닭은 보고서에서 찾지 못했어요`).test(S)); }
-  else { C.못찾음한번++; T(t, `까닭이 없는데 못 찾았다는 말이 ${no}번`, no === 1); }
+  else { C.못찾음한번++; T(t, `까닭이 없을 때 '못 찾았어요'를 되풀이하지 않는다 (틀 검사에서 끔) ${no}번`, no === 0); }
 }
 if (!show.length) { console.log('회사가 적은 까닭', n, '떨어짐', bad.length, JSON.stringify(C)); const g = {}; bad.forEach(b => { const k = b[2].replace(/:.*|\d+번/s, ''); (g[k] ||= []).push(b); }); for (const k in g) { console.log('  ', k, g[k].length); g[k].slice(0, 6).forEach(b => console.log('      ', ...b)); } process.exit(bad.length ? 1 : 0); }

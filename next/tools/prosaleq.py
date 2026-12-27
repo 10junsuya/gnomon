@@ -104,7 +104,35 @@ def ungroup(R):
 def nowof(s, B):
     """올해의 기수: 표지에 없으면 '제57기 3분기', '제57기 당분기' 처럼 적힌 것 가운데 가장 큰 수"""
     a = [int(x) for x in re.findall(r'제 ?(\d{1,3}) ?\(?(?:당)?\)? ?기 ?\(?(?:당 ?)?(?:3 ?분기|분기|3Q)', ' '.join(B.values()))]; n = nowno(s); return n or (max(a) if a else 0)
-def one(s, V, P9=None):
+def when_ok(B, r, y):
+    """고른 칸이 올해 칸인지 머리로 다시 본다. True, False, 모르면 None. 합이 매출과 우연히 맞은 앞 해 칸을 막는다 (KBI메탈, LG, 씨피시스템)"""
+    x = max(r['r'], key=lambda z: z[3] or 0); Q = str(x[6]).split(' // '); cut = lambda q: [c.strip() for c in q.split('|')]; R = [cut(q) for q in Q]; num = lambda c: (lambda m: float(m[0].replace(',', '')) if m else 0)(re.match(r'\W*[\d,]*\d(?:\.\d+)?', re.sub(r'^\W+', '', c)))
+    if len(str(x[6])) >= 400 and len(R) > 1: R = R[:-1]
+    if not x[3]: return None
+    hit = [a for a in range(max(map(len, R))) if any(abs(sum(num(c[-1 - a]) for c in R if len(c) > a) * u / x[3] - 1) < .0015 for u in S.U.values())]
+    if not hit: return None
+    got = set(); seen = 0
+    for t, s in B.items():
+        L = s.split('\n'); i = next((i for i, l in enumerate(L) if sp(l) == sp(Q[0])), None)
+        if i is None: continue
+        j = i
+        while j > 0 and '|' in L[j - 1] and i - j < 80: j -= 1
+        for l in L[j:i]:
+            c = cut(l); w = [(k, int(m[1])) for k, z in enumerate(c) for m in [re.match(r'(20[012]\d)년', z)] if m]
+            if any(re.search(r'\d,\d{3}', z) for z in c) or not w: continue
+            seen = 1
+            if y not in [z for _, z in w]: return None   # 올해 칸 이름을 못 읽은 머리
+            if [k for k, _ in w] != list(range(w[0][0], w[0][0] + len(w))): return None
+            first = next((k for k, z in enumerate(R[0]) if re.fullmatch(r'\W*[\d,.]*\d[\d,.]*\s*%?\W*(?:\([^)]*\))?|-', z) and not re.fullmatch(r'(?:19|20)\d\d ?\. ?\d{1,2}(?: ?\. ?\d{1,2})?\.?', z)), None); tail = len(c) - 1 - w[-1][0]
+            if first is None: return None
+            n = len(R[0]) - first - tail
+            if n <= 0 or n % len(w): return None
+            for a in hit:
+                p = len(R[0]) - 1 - a - first
+                if 0 <= p < n: got.add(w[p // (n // len(w))][1] == y)
+            break
+    return True in got if got else None if seen else True   # 머리에 때가 없는 표(칸 하나)는 그대로
+def one(s, V, P9=None, deep=None):
     """한 회사 → (결과 또는 None, 까닭)"""
     B = body(s); N = nowof(s, B); I = income(s); R = I.get('연결') or I.get('별도')
     if P9 and (not R or abs(R[1] / P9 - 1) > .02): R = [None, P9, None, None]
@@ -113,7 +141,8 @@ def one(s, V, P9=None):
     for t, x in B.items():
         if t[:2] in ('1.', '2.', '4.', '7.'): b[t], k = heads(x, N); had += k * (t[:2] in ('2.', '4.')); cells += x.count('|') * (t[:2] in ('2.', '4.'))
     if cells < 12: return None, '표가 없음'
-    best = None; why = '합이 매출과 안 맞음'
+    if deep: b = deep
+    hold = None; best = None; why = '합이 매출과 안 맞음'
     for sep, R0 in ((0, R[1]), (1, (I.get('별도') or [None] * 4)[1] if I.get('연결') else None)):
         if not R0: continue
         for f in (lambda: S.read(b, str(Y), R0), lambda: prosale2.read(b, str(Y), R0), lambda: S.third(b, str(Y), R0, V, 0)):
@@ -121,6 +150,7 @@ def one(s, V, P9=None):
             except (IndexError, ValueError, TypeError, KeyError, ZeroDivisionError): r = None
             if not r or not r.get('k'): continue
             if not S.proof(r): why = '줄의 금액을 원문에서 다시 못 찾음'; continue
+            if when_ok(b, r, Y) is False or abs(r['k'] - 1) > .0025 and when_ok(b, r, Y) is None: why = '올해 칸이 아님'; continue
             n, bad = pcts(r)
             if n and bad > max(0, .1 * n): why = '원문 비중과 어긋남'; continue
             if abs(r['k'] - 1) > .012:
@@ -131,9 +161,18 @@ def one(s, V, P9=None):
             if q['t1'] is not None and not (prev and abs(q['t1'] / prev - 1) < .012): q['t1'] = None   # 지난해 1~9월 매출과 맞을 때만
             if q['t1'] is None: q['r'] = [[*x[:5], None, x[6]] for x in q['r']]
             for x in q['r']: x[0], x[1], x[2] = map(tidyname, x[:3])
+            for x in q['r']:
+                if re.search(r'(?:참조|참고|상동|위와 ?같음)$', x[1]): x[1] = x[2] or '제품'; x[2] = ''   # '주요제품현황 참조'는 이름이 아니다 (조흥)
             S.uncust(q); q['un'] = ungroup(q['r'])
             if len({(x[0], x[1], x[2]) for x in q['r']}) < len(q['r']): why = '이름이 겹치는 줄'; continue
+            if S.chan(q['r']):   # 파는 곳으로 나눈 표: 물건으로 나눈 표가 뒤에 있으면 그것을
+                q['ch'] = 1; hold = hold or q; continue
             return q, '읽음'
+    if hold: return hold, '읽음'
+    b3 = {t: (t[:2] in ('2.', '4.') and S.fold(x)) or x for t, x in b.items()} if not deep else b
+    if b3 != b:
+        q, w = one(s, V, P9, b3)
+        if q and not q.get('ch') and S.neat(q['r']): q['r'] = S.whole(q['r'], b); return q, '읽음'
     return None, why
 def test():
     N = 54
@@ -148,10 +187,16 @@ def main(src, dst):
     for f in F:
         c = f[:6]
         if c not in C: continue
-        if C[c][4] != '12': W[c] = '결산월이 12월이 아님'; n[W[c]] += 1; continue
+        if C[c][4] != '12':   # 3월, 6월, 9월에 끝나는 회사: 1~9월이 아니라 그 회사의 누적 기간. 화면은 m, rp 로 기간을 말해요 (fact 의 nowf). 새 보고서가 사업보고서면 한 해 표가 같은 것이라 넣지 않아요
+            import prochsay
+            s = rd(f); L = s.split('\n'); h = [i for i, l in enumerate(L) if l.startswith('=== ')]; L = L[h[0] if h else 0:h[1] if len(h) > 1 else len(L)]; s = '\n'.join(L); w = prochsay.when(L) if h and re.search(r'(분기|반기)보고서', L[0]) else {}
+            r, why = one(s, V) if w.get('m') else (None, '결산월이 12월이 아님'); W[c] = why; n['12월에 끝나지 않는 회사: ' + why] += 1
+            if r: r.pop('un', 0); m = re.search(r'rcpNo=(\d{14})', s[:400]); r['no'] = m and m[1]; O[c] = {**r, **w}
+            continue
         s = rd(f); z = P.get('n9', {}).get(c, {}).get('rev'); q = [((C[c][7][P['Q'].index(f'{Y}Q{i}') - C[c][6]]) or [None])[0] if 0 <= P['Q'].index(f'{Y}Q{i}') - C[c][6] < len(C[c][7]) else None for i in (1, 2, 3)]; p9 = z[0] if z else sum(q) if None not in q else None
         r, why = one(s, V, p9); W[c] = why; n[why] += 1
-        if r: n['묶음을 뗀 줄'] += r.pop('un', 0)
+        if r: n['묶음을 뗀 줄'] += r.pop('un', 0); n['회사가 적은 비중을 쓴 표'] += S.gross(r)
+        if r and not r.get('ch') and S.lands(r['r']): r['ch'] = 2; n['지역으로 나눈 표'] += 1
         if r: m = re.search(r'rcpNo=(\d{14})', s[:400]); r['no'] = m and m[1]; O[c] = r; n['별도와 맞음'] += r['sep']; n['1년 전도'] += r['t1'] is not None
     json.dump({'r': O, 'why': W}, gzip.open(dst, 'wt', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); print('올해 1~9월 제품별 매출', dict(n.most_common()))
 if __name__ == '__main__': test() if '--test' in sys.argv else main(*[a for a in sys.argv[1:] if a[0] != '-'][:2])

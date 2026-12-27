@@ -2,7 +2,7 @@
 import {Art} from './CoParts';
 import {shutAt} from './nowbig';
 import {shareOf, nameOf as shareName, market, NOMK} from './share';
-import {SumNums, SumNews} from './ProSumx';
+import {SumNums} from './ProSumx';
 import {SumSide} from './ProSum';
 import {JbNews, One, Three} from './ProJb';
 import {evEvery} from './ProEvh';
@@ -50,7 +50,7 @@ function On({f, sel, setSel}) {
 /* 개요의 끝: 이어서 볼 두 곳 */
 export const Onward = ({t, tab}) => <p className="sgo sgo2"><button type="button" className="open" onClick={() => tab('ask')}>이 회사에 물을 것</button><button type="button" className="open" onClick={() => tab('ev')}>공시{evEvery(t).length > 0 && ` ${evEvery(t).length.toLocaleString('ko-KR')}건`}</button></p>;
 export function GenSum({P, t, D, Q, c, f, ch, item, fmt, toNum, list, news, kpi, sel, setSel, tab}) {
-  const has = c?.inv?.sec?.some(s => s.a), gs = window.PROONE?.[t]?.gs, rows = f?.r ? factRows(f, ch, t, P.co[t]?.[2]).map(g => (gs && g.h === '시장 점유율' ? {...g, s: [g.s, gs].filter(Boolean).join(', ')} : g)) : [], half = Math.ceil(rows.reduce((n, g) => n + g.r.length + 2, 0) / 2), L = [], R = [];
+  const has = c?.inv?.sec?.some(s => s.a), gs = window.PROONE?.[t]?.gs, rows = f?.r ? factRows(f, ch, t, P.co[t]?.[2]).filter(g => g.h === '고객사').map(g => (gs && g.h === '시장 점유율' ? {...g, s: [g.s, gs].filter(Boolean).join(', ')} : g)) : [], half = Math.ceil(rows.reduce((n, g) => n + g.r.length + 2, 0) / 2), L = [], R = [];
   { let n = 0; rows.forEach(g => { (n < half ? L : R).push(g); n += g.r.length + 2; }); }
   const Tab = ({g}) => <table><thead><tr><th colSpan={g.cols.some(Boolean) ? 1 : 4}>{g.h}{g.s && <small>{g.s}</small>}</th>{g.cols.some(Boolean) && g.cols.map((x, i) => <th key={i}>{x}</th>)}</tr></thead><tbody>{g.r.map(r => <tr key={r.k} className={(sel === r.k ? 'on' : '') + (r.me ? ' me' : '')} onClick={() => setSel(r.k)}><th scope="row" colSpan={g.cols.some(Boolean) ? 1 : 3}><button type="button">{r.t}</button>{r.note && <small className="shut">{r.note}</small>}</th>{r.v.map((v, i) => <td key={i} className={(i === r.v.length - 1 ? 'now' : '') + (r.mk?.[i] ? ' cal' : '')}>{v}</td>)}</tr>)}{g.more && <tr className="mr"><td colSpan="4"><button type="button" onClick={e => { e.stopPropagation(); tab(g.more[0]); }}>{g.more[1]}</button></td></tr>}</tbody></table>;
   return <>
@@ -60,7 +60,6 @@ export function GenSum({P, t, D, Q, c, f, ch, item, fmt, toNum, list, news, kpi,
     <SumNums P={P} t={t} D={D} Q={Q} item={item} fmt={fmt} toNum={toNum} note={setSel} />
     <JbNews t={t} P={P} D={D} c={c} sel={sel} setSel={setSel} />
     {/* 답이 공시 목록과 계약 막대보다 먼저 */}{has && <section className="sqw"><h2>투자자가 묻는 것</h2><ol className="sq">{c.inv.sec.filter(s => s.a).map((s, i) => <li key={s.h}><button type="button" aria-pressed={sel === 'q' + i} onClick={() => setSel('q' + i)}><b>{s.h}</b><span>{s.a}</span></button></li>)}</ol></section>}
-    <SumNews list={list} go={news} />
     {f?.r && <On f={f} sel={sel} setSel={setSel} />}
     {rows.length > 0 && <div className={R.length ? 's2' : ''}><section className="sf">{L.map(g => <Tab key={g.h + g.r[0].k} g={g} />)}</section>{R.length > 0 && <section className="sf">{R.map(g => <Tab key={g.h + g.r[0].k} g={g} />)}</section>}</div>}
     {has && c.inv.rail?.length > 0 && <section className="srail">{c.inv.rail.map(([h, a]) => <div key={h}><h2>{h}</h2>{a.map(([n, , d]) => <p key={n}><b>{n}</b> {d}</p>)}</div>)}</section>}

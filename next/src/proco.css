@@ -290,7 +290,7 @@
 .sn td.eqn { text-align: left; color: var(--color-ink-2); white-space: normal; }
 .tdr .sub1 { font-style: normal; font-weight: 600; color: var(--color-ink); }
 /* 오늘: 내용을 두 줄까지. 갈래 칸을 줄이고 내용 칸을 넓힌다 */
-.td .tdr td.w { white-space: normal; } .td .tdr td.w > span:first-child { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; line-height: 1.45; }
+.td .tdr td.w { white-space: normal; } .td .tdr td.w > span:first-child { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; line-height: 1.45; }
 @media (min-width: 1301px) { .tdr td.k { width: 150px; white-space: normal; } .td .tdr td.n { width: 76px; } .td .tdr td.n.p { width: 122px; } .td .tdr th { width: 124px; } }
 @media (max-width: 1300px) { .tdr td.k { width: 108px; white-space: normal; } .td .tdr td.n { width: 72px; } .td .tdr td.n.p { width: 98px; white-space: normal; } }
 @media (max-width: 1300px) { .td .tdr td.d { width: 92px; } .tdr td.k { width: 104px; } .td .tdr.why2 td.n.p { width: 134px; } }

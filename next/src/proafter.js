@@ -33,7 +33,7 @@ export const afterAsks = L => { const used = new Set(); return L.map(x => { cons
 /* 올해 새 주식으로 받은 돈. 같은 증자를 위에서 이미 말했으면 뺀다 */
 export function capAsk(t, said) {
   const c = capOf(t); if (!c || !c.ipo && said.some(s => /유상증자|새 주식/.test(s))) return null;
-  return {id: 'a:cap', k: 'a:cap', sec: 'big', big: 13.45, w: 13.45, g: '큰 일', tp: ['cap'], tt: `${c.ipo ? '상장하며' : '올해'} 받은 돈 ${amtIn(c.say)} 원`, q: `${c.say} 지금까지 어디에 얼마를 썼고, 남은 돈은 무엇에 씁니까?`, ev: [['새 주식으로 받은 돈', `${amtIn(c.say)} 원`, '']], n: [c.ipo ? '처음에 밝힌 쓸 곳에서 바뀐 것이 있습니까?' : '새로 돈을 더 모을 계획이 있습니까?'], say: c.say};
+  return {id: 'a:cap', k: 'a:cap', sec: 'big', big: 13.45, w: 13.45, g: '큰 일', tp: ['cap'], tt: `${c.ipo ? '상장하며' : '올해'} 받은 돈 ${amtIn(c.say)} 원`, q: `${c.say} 아직 남은 돈으로 언제까지 쓸 수 있고, 새로 더 모을 계획이 있습니까?`, ev: [['새 주식으로 받은 돈', `${amtIn(c.say)} 원`, '']], n: [c.ipo ? '처음에 밝힌 쓸 곳에서 바뀐 것이 있습니까?' : '처음에 밝힌 쓸 곳에서 바뀐 것이 있습니까?'], say: c.say};
 }
 /* 이어서 물을 말: 앞 질문의 답을 들은 뒤에 숫자나 때를 못 박는 말. 질문이 이미 물은 것이면 다음 것을 쓴다 */
 const F = [[/^st:(warn|mgmt|list|miss|dish)/, ['채우지 못하면 거래는 언제 멈춥니까?', '거래소와 정한 다음 날짜는 언제입니까?']], [/^st:(audit|gc)/, ['다음 감사 의견은 언제 나옵니까?']], [/^st:(reorg|bank|broke)/, ['법원이나 채권단과 정한 다음 날짜는 언제입니까?']], [/^st:halt/, ['거래소는 언제 다시 판단합니까?']], [/^st:cons/, ['주주총회에서 정하는 날은 언제입니까?']], [/^a:(con|end)/, ['이 고객과 다음 계약도 이야기하고 있습니까?']], [/^a:(paid|cb|coco|loan)/, ['지금 가진 현금은 얼마입니까?']], [/^a:(inv|ma|sell|lend|guar|red|law|burn|buy)/, ['이사회에서 반대한 사람이 있었습니까?']],

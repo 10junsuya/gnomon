@@ -74,7 +74,7 @@ def bad(o):
     o['q']=[q for q in o['q'] if q['id'] not in {b[0] for b in B}]; return B
 def sure_late(c,o):
     """'세 번 바뀌어'는 처음 공시부터 정정 공시를 원문에서 하나하나 세어 같을 때만 말한다 (linecheck.late). 아니면 횟수만 빼고 앞뒤 때는 남긴다"""
-    A=[q for q in o['q'] if q['id'].startswith('v:late') and re.search(r'끝나는 때가 \S+ 번 바뀌어 ',q['q'])]; p=os.path.join(os.environ.get('EVDOC','/tmp/ai30/t/raw/events-doc-kr'),f'{c}.json.gz')
+    A=[q for q in o['q'] if q['id'].startswith('v:late') and re.search(r'끝나는 때가 \S+ 번 바뀌어 ',q['q'])]; p=os.path.join(LC.evdoc(),f'{c}.json.gz')
     if not A: return
     X=json.load(gzip.open(p)) if os.path.exists(p) else {}
     for q in A:

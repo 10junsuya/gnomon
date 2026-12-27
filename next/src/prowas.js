@@ -3,7 +3,9 @@
 // P.re[종목코드] = {a: {해: {칸: 앞 해 값}}, y: {해: {칸: 1년 값}}, b: {해: [1년 전과 견줄 수 없는 칸]}, h: [올해 상반기를 다시 적은 칸], l: [최근 1년을 비울 칸], q4: [지난해 4분기를 확인한 칸], t3: [지난해 3분기를 확인한 칸], e: {분기: {칸: 바꾸기 전 잔액}}} (tools/prioryear.py)
 export const y0 = q => `${+q.slice(0, 4) - 1}${q.slice(4)}`;
 const next = q => `${+q.slice(0, 4) + 1}${q.slice(4)}`, IS = ['rev', 'cogs', 'gp', 'sga', 'op', 'ni'], H = '2026Q3', yr = q => q.slice(0, 4);
-export const wasOf = (P, c) => P.was?.[c] || null;
+/* prior.py 가 놓친 곳. 케이바이오랩스는 인콘이 3분기부터 연결에서 빠져 별도로 적으면서 1년 전도 별도로 다시 적었다(매출 93.9억, 옛 연결 176억) */
+const MORE = {'038530': {q: '2025Q3', v: [93.9, 83, 10.9, 10.2, .6, -1.4, null, null, null, null, null, null, null, null, null, null, null], no: '20261113001239', say: 1, cut: '2026Q2'}};
+export const wasOf = (P, c) => { if (P.was && !P.was[c] && MORE[c]) P.was[c] = MORE[c]; return P.was?.[c] || null; };
 export const reOf = (P, c) => P.re?.[c] || null;
 /* 새 기준과 옛 기준이 섞이는 분기: cut 다음 분기부터 새 기준이다 */
 export const cutOf = (P, c) => { const w = wasOf(P, c); return w?.say ? w.cut : null; };
@@ -16,7 +18,8 @@ export function agoRaw(P, c, q) {
 /* 옛 줄 y 에 다시 적은 손익을 얹는다. 매출이나 원가가 5% 넘게 바뀌었거나 모르면 옛 재고, 외상과 짝이 안 맞으므로 그 비율은 비운다 */
 export function mix(y, a) { if (!a) return y; const o = {...y, ...a}, far = k => a[k] === null || a[k] != null && y?.[k] && Math.abs(a[k] / y[k] - 1) > .05; if (far('rev') || far('cogs')) { o.inv = o.ar = null; } return o; }
 /* 새 기준 분기인데 견줄 1년 전 값은 옛 기준뿐인 때: 증감을 비운다 */
-export const noAgo = (P, c, q) => { const w = wasOf(P, c); return !!w?.say && q > w.cut && q !== next(w.q) && y0(q) <= w.cut; };
+/* 별도에서 연결로 바뀐 뒤 첫 네 분기(P.bas): 1년 전은 별도라 견주지 않는다 (유니켐 25.3Q 연결 337억과 24.3Q 별도 161억). 이번 분기는 이번 보고서가 1년 전 칸을 스스로 적었고 그 값이 우리 값과 같은 것을 tools/test_prior.mjs 가 확인하므로 견준다 */
+export const noAgo = (P, c, q) => { const w = wasOf(P, c), b = P.bas?.[c]; return !!b && q !== H && b > P.Q[P.co[c]?.[6] || 0] && q >= b && y0(q) < b || !!w?.say && q > w.cut && q !== next(w.q) && y0(q) <= w.cut; };
 /* 바로 앞 분기: 올해 상반기를 다시 적었으면 2분기는 옛 기준이라 3분기와 견주지 않는다 */
 export function prevOf(P, c, D, q, p) { const r = D?.[p], h = q === H && p === '2026Q2' && reOf(P, c)?.h; if (!h || !r) return r; const o = {...r}; h.forEach(k => { o[k] = null; }); if (h.includes('rev') || h.includes('op')) ['opm', 'nir', 'gpm', 'sgam', 'cfom', 'revg'].forEach(k => { o[k] = null; }); if (h.includes('ni')) o.nir = o.roe = null; if (h.includes('rev')) o.ard = o.invd = null; return o; }
 /* 1~9월 누적. 회사가 앞 분기나 지난해를 다시 적었으면 분기 셋을 더하지 않고 이번 보고서에 적힌 누적을 쓴다(P.n9, tools/prioryear.py 의 nine). y 는 2026 또는 2025 */

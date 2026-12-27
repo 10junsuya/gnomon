@@ -199,7 +199,7 @@ def table(L, i, j, unit, title, y, R0):
             if r['a'] > 0 and near(s, r['a'], len(V)) and (r is TT[-1] or r['a'] >= max(q['a'] for q in TT) * .999): return r['a'], '합'
         if R0:
             for w in ([u] if u else []) + [z for z in U.values() if z != u]:
-                if abs(s * w / R0 - 1) < .006 and (len(V) > 1 or not TT): return s, '매출'
+                if abs(s * w / R0 - 1) < (.006 if w == u or not u else .0012) and (len(V) > 1 or not TT): return s, '매출'
         return None
     f = fits(V)
     if not f and R0:   # 합계 줄 아래에 '중단영업'처럼 합계 밖의 줄이 더 있는 표: 합계가 회사 매출과 맞고, 그 위의 줄을 더하면 합계일 때
@@ -219,7 +219,7 @@ def table(L, i, j, unit, title, y, R0):
     k = None
     if R0:
         if not u or abs(t * u / R0 - 1) > .02:   # 단위를 안 적었거나 잘못 적은 표: 회사 매출과 맞는 단위
-            w = next((z for z in U.values() if abs(t * z / R0 - 1) < .006), None)
+            w = next((z for z in U.values() if abs(t * z / R0 - 1) < (.0012 if u else .006)), None)   # 단위를 적은 표를 다르게 읽으려면 거의 꼭 맞아야 한다 (콜마홀딩스 3,824억을 382억으로, KPX홀딩스는 앞 해 칸이 열 배로 맞았다)
             if w and w != u: u = w
         if not u: return None
         k = t * u / R0
@@ -276,7 +276,7 @@ def wide(L, i, j, unit, y, R0):
         v = [0] + [num(c)[0] for c in r[1:]]
         if abs(sum(v[1:t]) - v[t]) > len(v) or v[t] <= 0: continue
         S = list(zip(h[1:t], v[1:t])); tot = v[t]
-        fit = lambda x: next((z for z in U.values() if R0 and abs(x * z / R0 - 1) < .006), None if R0 else U.get(unit)); w = fit(tot)
+        fit = lambda x: next((z for z in U.values() if R0 and abs(x * z / R0 - 1) < (.006 if U.get(unit, z) == z else .0012)), None if R0 else U.get(unit)); w = fit(tot)
         if not w and len(h) - t == 3 and abs(v[t] + v[t + 1] - v[t + 2]) <= 2: S.append((h[t + 1], v[t + 1])); tot = v[t + 2]; w = fit(tot)   # 합계 | 내부거래조정 | 조정후금액
         if not w or any(re.fullmatch(r'소 ?계|계', c) or LAND.match(c) for c, _ in S): continue
         return {'y': int(y), 'k': round(tot * w / R0, 4) if R0 else None, 't': round(tot * w, 2), 't1': None, 'r': [['', a, '', round(b * w, 4), round(b / tot * 100, 2), None, n_(q)[:400]] for a, b in S if b], 'how': '합', 'h': ''}
@@ -306,10 +306,36 @@ def scan(sec, y, R0, rank):
                 if r: r['s'] = rank; r['sub'] = bool(re.search(r'수주|거래처|매출처|고객명', hd)); r['geo'] = bool(NOT_T.search(last)); out.append(r)
         i = j; pre = []; unit = None
     return out
+CHAN = re.compile(r'(?:국내|해외|기타|일반|직접|자체|자사|외부|종합|전문|대형|온 ?/ ?오프라인|의약품|주요)?\s*(?:도 ?매(?:상|업체)?|소 ?매(?:점)?|도[·/, ]?소매|병 ?[·/, ]?의?원|의원|약 ?국|직 ?판|직 ?영 ?점?|직접 ?판매|직접 ?영업|대리점|가맹점|총판|특판|온라인|오프라인|홈 ?쇼핑|T ?V ?홈쇼핑|인터넷 ?쇼핑몰?|쇼핑몰|자사몰|자사 ?몰|백화점|면세점?|할인점|아울렛|복합쇼핑몰|(?:대형 ?)?마트|편의점|이커머스|e-?커머스|방문 ?판매|방판|통신 ?판매|위탁 ?판매|수탁 ?판매|간접 ?판매|B2B|B2C|B2G|B2G2C|고객센터|유통 ?(?:점|밴더|벤더|업체)|의료기상|채널 ?사업|법인 ?영업|팝업|로드 ?샵|로드 ?점|OEM|ODM|Global|Online|Offline)(?: ?(?:영업|판매|매출|채널|경로|외|등|기타))*(?: ?\(.*\))?', re.I)
+def chan(R):
+    """파는 물건이 아니라 파는 곳(도매, 약국, 온라인)으로 나눈 표인가: 이름이 그런 줄이 물건 이름 줄보다 많고 매출의 절반을 넘을 때 (명인제약, 에이치피오)"""
+    G = re.compile(r'기 ?타.*|.*(?:조정|제거|상계|내부).*|수 ?출|해 ?외|국 ?내|내 ?수|임 ?대.*|의약품|합계|환불.*'); Z = [x for x in R if (x[3] or 0) > 0]; nm = lambda x: [q.strip() for q in re.split(r' ?/ ?|, ?', x[1]) if q.strip()]
+    hit = [x for x in Z if nm(x) and all(CHAN.fullmatch(q) for q in nm(x)) or G.fullmatch(x[1]) and any(CHAN.fullmatch(c.strip()) for c in str(x[6]).split(' // ')[0].split('|')[1:4])]; own = [x for x in Z if x not in hit and not G.fullmatch(x[1])]
+    if len({x[0] for x in Z if x[0]}) > 1: return False   # 사업마다 나눈 표
+    return len(hit) > 1 and sum(x[3] for x in hit) > .45 * sum(x[3] for x in Z) and sum(x[3] for x in own) < .25 * sum(x[3] for x in Z)
+def lands(R):
+    """나라나 지역으로만 나눈 표 (서연이화): 무엇을 파는지가 아니다"""
+    Z = [x for x in R if (x[3] or 0) > 0]; hit = [x for x in Z if x[1].endswith(' 매출') and (LAND.match(x[1]) or GEO.fullmatch(x[1][:-3].strip())) or GEO.fullmatch(x[1]) or LAND.fullmatch(x[1])]; return len(hit) > 1 and sum(x[3] for x in hit) > .6 * sum(x[3] for x in Z)
+def neat(R):
+    """fold 로 읽은 표를 실어도 되나: 이름이 숫자이거나, 묶음과 이름이 같은 줄이 있거나, 물건 대신 법인만 적은 표는 싣지 않는다"""
+    return not any(re.fullmatch(r'[\d,.\s%-]+', x[1]) or GEO.fullmatch(x[1]) or re.search(r'차익|평가이익|^\(?\d\d\.\d\d', x[0] + ' ' + x[1]) for x in R) and len({(x[0], x[1], x[2]) for x in R}) == len(R) and sum(bool(re.search(r'\(주\)|㈜|주식회사|\b[A-Z]{4,} [A-Z]{4,}\b|Co\.|Ltd', x[1])) for x in R) < 2 and sum(bool(re.search(r'[가-힣A-Za-z]{2}', x[1])) for x in R) == len(R)
+def fold(sec):
+    """품목마다 '수출, 내수, 합계' 세 줄로 적은 표를 품목 한 줄로 (동화약품). 앞의 읽는 법이 모두 못 읽은 표에만"""
+    L = sec.split('\n'); O = []; i = 0; T3 = re.compile(r'합 ?계|소 ?계|계|총 ?계'); k = 0
+    c_ = lambda l: [z.strip() for z in l.split('|')]
+    while i < len(L):
+        c = c_(L[i]); g = next((j for j, z in enumerate(c[:5]) if GEO.fullmatch(z) and j), None)
+        if '|' in L[i] and g is not None and i + 2 < len(L):
+            a, b = c_(L[i + 1]), c_(L[i + 2]); m = len(c) - g
+            if GEO.fullmatch(a[0] or '-') and T3.fullmatch(b[0] or '-') and len(a) == len(b) == m: O.append(' | '.join(c[:g] + b[1:])); i += 3; k += 1; continue
+        j = next((j for j, z in enumerate(c[1:4], 1) if T3.fullmatch(z)), None)
+        if '|' in L[i] and k and j and num(c[j + 1] if j + 1 < len(c) else ''): c.pop(j); O.append(' | '.join(c)); i += 1; continue
+        O.append(L[i]); i += 1
+    return '\n'.join(O) if k > 2 else None
 def score(r):
     n = len(r['r']); k = r['k']; full = k is not None and abs(k - 1) < .012; nm = [x[1] for x in r['r']]
     gen = sum(bool(GENK.fullmatch(x) or GEO.fullmatch(x)) for x in nm) / n; land = sum(bool(re.search(r'^(?:국내|해외|한국|미국|중국|일본|유럽|아시아|북미|남미|미주|베트남|기타지역|내수|수출)', x)) for x in nm) / n
-    return (full, not r['sub'], land < .5, gen < .7, r['t1'] is not None, n > 1, -n if n > 25 else 0, round(k or 0, 2), min(n, 12), r['s'])
+    return (full, not r['sub'] and not chan(r['r']), land < .5, gen < .7, r['t1'] is not None, n > 1, -n if n > 25 else 0, round(k or 0, 2), min(n, 12), r['s'])
 WAY = re.compile(r'^\W*(?:\(?[\dA-Z가-하]{1,2}[.)]?\)?\s*)?(?:주요 ?)?판매 ?(?:경로|채널|조직 ?및 ?판매 ?경로)(?! ?별)[^|.]{0,24}$'); HEAD = re.compile(r'^\s*(?:\(?\d{1,2}[.)]|[가-하][.)]|[①-⑳]|\([가-하]\)|[■□◆◇]|\[)\s*\S')
 def way(sec):
     """'판매경로' 소제목 아래의 글이나 표 (다섯 줄까지). 소제목, 조직 인원 줄은 빼요"""
@@ -437,6 +463,46 @@ def third(biz, y, R0, V, k0):
             C.append((abs(k - 1) < .012, not r[0]['dup'] and not any(re.match(r'^매출', z['i']) for z in r), sum(not z['i'].endswith(' 매출') for z in r) > 0, -abs(k - 1), min(len(r), 14), {'y': int(y), 'k': round(k, 4), 't': m(S), 't1': m(sum(P1)) if len(P1) >= .7 * len(r) else None, 'r': [[FN.sub('', z['g']), FN.sub('', z['i']) + (f" ({z['o']})" if z['o'] else ''), z['k'], m(z['a']), round(z['a'] / S * 100, 2), m(z['a1']), z['q'][:300]] for z in r]}))
     return max(C, key=lambda c: c[:5])[5] if C else None
 CUSTN = re.compile(r'[A-Z] ?(?:사|社)(?: ?등)?')
+def gross(Z):
+    """회사끼리 사고판 것을 빼는 줄이 있는 표: 회사는 빼기 전 합계로 비중을 적는데 앱은 뺀 뒤 합계로 나눠 28.9%를 36.9%라고 말했다(지엠비코리아, 동국홀딩스 31.0%를 97.1%). 빼기 전 합계로 나눈 값이 원문 줄에 적힌 비중과 맞으면(금액의 80%) 그 바탕으로 바꾸고 gr 1"""
+    R = Z.get('r') or []
+    if Z.get('gp') or not any((x[3] or 0) < 0 for x in R): return 0
+    G = sum(x[3] for x in R if (x[3] or 0) > 0); N = [round((x[3] or 0) / G * 100, 2) for x in R]; hit = 0
+    def seen(x, p):
+        t = 0; Q = str(x[6]).split(' // ')
+        for q in Q:
+            c = [z.strip() for z in q.split('|')]; v = []
+            for z in c:
+                m = re.fullmatch(r'\(?(\d{1,3}(?:\.\d+)?) ?(%?)\)?|.*\((\d{1,3}(?:\.\d+)?) ?%\).*', z)
+                if m and (m[2] or m[3] or '.' in (m[1] or '')): v.append(float(m[1] or m[3]))
+            if len(Q) == 1: return any(abs(a - p) <= (.15 if a % 1 else .75) for a in v)
+            if not v: return False
+            t += v[0]
+        return abs(t - p) <= .3
+    for x, p in zip(R, N):
+        if x[3] > 0 and seen(x, p): hit += x[3]
+    if hit < .8 * G or max(abs(p - x[4]) for p, x in zip(N, R) if x[3] > 0) <= .5: return 0
+    for p, x in zip(N, R): x[4] = p
+    Z['gr'] = 1; return 1
+def stopped(Z, R0=None):
+    """'중단사업부문' 묶음의 줄은 계속하는 사업이 아니다 (아이톡시 픽업 트럭): 빼고 다시 나눈다"""
+    R = [x for x in Z['r'] if (x[3] or 0) <= 0 or re.search('조정|제거|차감|상계', x[0] + x[1]) or not re.search(r'중단 ?(?:사업|영업|부문)', x[0] + x[1])]
+    if len(R) == len(Z['r']): return 0
+    if not R or sum(x[3] for x in R) <= 0: Z['r'] = []; return 1
+    t = sum(x[3] for x in R)
+    if R0 and t / R0 < .9 and abs((Z.get('t') or 0) / R0 - 1) < .05: return 0   # 받은 매출이 중단 사업을 넣은 숫자면 그대로 둔다 (동진쎄미켐)
+    Z['r'] = R; Z['t'] = round(t, 2); Z['t1'] = round(sum(x[5] or 0 for x in R), 2) if Z.get('t1') is not None else None; Z['k'] = round(t / R0, 4) if R0 else Z.get('k')
+    for x in R: x[4] = round(x[3] / t * 100, 2)
+    return 1
+def whole(R, b):
+    """fold 로 만든 줄의 원문을 보고서에 있는 줄로 되돌린다: 금액이 든 '합 계' 줄과 품목 이름이 든 윗줄"""
+    L = [l for t, s in b.items() if t[:2] in ('2.', '4.') for l in s.split('\n')]; D = {}
+    for i, l in enumerate(L):
+        if i > 1 and re.match(r'(?:합 ?계|소 ?계|계) *\|', l): D.setdefault(re.sub(r'\s', '', l.split('|', 1)[1]), []).append(L[i - 2].strip() + ' // ' + l.strip())
+    out = []
+    for x in R:
+        c = [z.strip() for z in x[6].split('|')]; q = next((D[k][0] for j in range(1, len(c)) for k in [re.sub(r'\s', '', '|'.join(c[j:]))] if k in D and re.sub(r'\s', '', c[j - 1]) in re.sub(r'\s', '', D[k][0])), None); out.append([*x[:6], q or x[6]])
+    return out
 def uncust(r):
     """품목 자리에 고객을 가린 이름('D사 등')만 든 줄: 같은 줄의 다른 글 칸으로 바꾼다 (코스메카코리아). 바꾸면 이름이 겹치는 표는 그대로 둔다"""
     R = r.get('r') or []; new = []
@@ -444,10 +510,35 @@ def uncust(r):
         c = [z.strip() for z in str(x[6] or '').split(' // ')[0].split('|')] if CUSTN.fullmatch(x[1] or '') else []; t = next((z for z in c if len(z) > 2 and re.search('[가-힣]', z) and not CUSTN.fullmatch(z) and not re.search(r'\d{2}|^(?:제 ?품|상 ?품|용 ?역|기 ?타|국 ?내|해 ?외|내 ?수|수 ?출|임 ?대)$', z) and z != x[0]), None); new.append(t or x[1])
     if any(CUSTN.fullmatch(x[1] or '') for x in R) and len({(x[0], n, x[2]) for x, n in zip(R, new)}) == len(R):
         for x, n in zip(R, new): x[1] = n
+def oldcol(Z, biz):
+    """고른 칸의 머리가 앞 해면 참. 다보링크는 2024년 625억이 2025년 매출과 우연히 맞아 2025년으로 실렸다. 머리와 칸 수가 딱 나뉠 때만 말한다"""
+    if not Z or not Z.get('r'): return False
+    x = max(Z['r'], key=lambda z: z[3] or 0); Q = str(x[6]).split(' // '); cut = lambda q: [c.strip() for c in q.split('|')]; R = [cut(q) for q in Q[:-1] if len(str(x[6])) >= 400] or [cut(q) for q in Q]
+    v = lambda c: (lambda m: float(m[0].replace(',', '')) if m else 0)(re.match(r'\d[\d,]*(?:\.\d+)?', re.sub(r'^\W+', '', c)))
+    if not x[3]: return False
+    hit = [a for a in range(max(map(len, R))) if any(abs(sum(v(c[-1 - a]) for c in R if len(c) > a) * u / x[3] - 1) < .0015 for u in U.values())]
+    key = lambda z: next((int(m[1]) for g in (r'20(\d\d)', r'제 ?(\d{1,2}) ?(?:\(.{0,2}\))? ?기') for m in [re.search(g, z)] if m), None); got = set()
+    for t, s in biz.items():
+        L = s.split('\n'); i = next((i for i, l in enumerate(L) if s_(l) == s_(Q[0])), None)
+        if i is None or not hit: continue
+        j = i
+        while j > 0 and '|' in L[j - 1] and i - j < 80: j -= 1
+        if re.search(r'외부 ?고객과의 거래|10 ?% ?이상을? ?차지하는 (?:외부 ?)?고객', ' '.join(L[max(0, j - 3):j])[-220:]): return True   # 물건이 아니라 큰 고객의 표 (네이처셀)
+        for l in L[j:i]:
+            c = cut(l); w = [(k, key(z)) for k, z in enumerate(c) if len(z) < 40 and key(z) is not None]
+            if any(re.search(r'\d,\d{3}', z) for z in c): break
+            if len(w) < 2: continue
+            K = [b for _, b in w]; first = next((k for k, z in enumerate(R[0]) if re.fullmatch(r'\W*[\d,.]*\d[\d,.]*\s*%?\W*(?:\([^)]*\))?|-', z) and not re.fullmatch(r'(?:19|20)\d\d ?\. ?\d{1,2}(?: ?\. ?\d{1,2})?\.?', z)), None)
+            if len({bool(re.search(r'20\d\d', c[k])) for k, _ in w}) > 1: return False
+            if len(set(K)) < len(K) or K not in (sorted(K), sorted(K, reverse=True)) or [k for k, _ in w] != list(range(w[0][0], w[0][0] + len(w))) or first is None or R[0][first] == '-': return False
+            n = len(R[0]) - first - (len(c) - 1 - w[-1][0])
+            if n <= 0 or n % len(w): return False
+            got |= {K[(len(R[0]) - 1 - a - first) // (n // len(w))] == max(K) for a in hit if 0 <= len(R[0]) - 1 - a - first < n}; break
+    return bool(got) and True not in got
 def main(src, dst):
     import prosale2; global prosum, protidy
     import prosum, protidy; V = protidy.vocab([s for f in sorted(os.listdir(src))[::4] for x in [json.load(gzip.open(os.path.join(src, f), 'rt', encoding='utf-8'))] for y in [max([k for k, r in x['reports'].items() if r.get('biz')] or [''])] if y for t, s in x['reports'][y]['biz'].items() if t[:2] in ('2.', '4.')])
-    H = os.path.dirname(os.path.abspath(__file__)); REV = prochk.revenue(os.path.join(H, os.environ.get('PROKR', '../public/prokr.js'))); O = {}; n = collections.Counter()
+    H = os.path.dirname(os.path.abspath(__file__)); REV = prochk.revenue(os.path.join(H, os.environ.get('PROKR', '../public/prokr.js'))); O = {}; OLD = []; n = collections.Counter()
     for f in sorted(os.listdir(src)):
         x = json.load(gzip.open(os.path.join(src, f), 'rt', encoding='utf-8')); ys = [k for k, r in x['reports'].items() if r.get('biz')]
         if not ys: continue
@@ -456,15 +547,31 @@ def main(src, dst):
         if r and not proof(r): n['다시 재서 버린 표'] += 1; r = None
         if not r or (r['k'] or 1) < .5:   # 못 읽었거나 회사 매출의 절반이 안 되는 표뿐이면, 회사 매출과 꼭 맞는 칸을 한 번 더 찾아요
             r2 = prosale2.read(b, y[:4], R0) or (not r and prosale2.broker(b, y[:4]) or None); n['두 번째 읽는 법'] += bool(r2); r = r2 or r
+        if r and chan(r['r']):   # 파는 곳으로 나눈 표: 물건으로 나눈 표가 있으면 그것을
+            for g in (lambda: prosale2.read(b, y[:4], R0), lambda: third(b, y[:4], R0, V, 0)):
+                r2 = g()
+                if r2 and r2.get('k') and abs(r2['k'] - 1) < .012 and not chan(r2['r']) and proof(r2) and sum(bool(GENK.fullmatch(x[1]) or GEO.fullmatch(x[1]) or LAND.search(x[1]) or x[1].endswith(' 매출')) for x in r2['r']) < .5 * len(r2['r']): r = r2; n['파는 곳 대신 물건으로 나눈 표'] += 1; break
         if r: o['sold'] = {k: r[k] for k in ('y', 'k', 't', 't1', 'r', 'gp') if k in r}; n['표'] += 1; n['회사 매출과 같은 표'] += bool(r['k'] and abs(r['k'] - 1) < .012); n['앞 해도'] += bool(r['t1'])
         if not r or (r['k'] or 1) < .5:
             r3 = third(b, y[:4], R0, V, (r or {}).get('k') or 0)
             if r3: o['sold'] = r3; n['셋째 읽는 법'] += 1
+        z9 = o.get('sold')
+        if not z9 or z9.get('k') is None or z9['k'] < .97 and not z9.get('gp'):   # 품목마다 수출, 내수, 합계 세 줄인 표
+            b3 = {t: (t[:2] in ('2.', '4.') and fold(s)) or s for t, s in b.items()}
+            if b3 != b:
+                r2 = next((q for q in (read(b3, y[:4], R0), prosale2.read(b3, y[:4], R0)) if q and q.get('k') and abs(q['k'] - 1) < .012 and not chan(q['r']) and neat(q['r'])), None)
+                if r2: o['sold'] = {**{k: r2[k] for k in ('y', 'k', 't', 't1') if k in r2}, 'r': whole(r2['r'], b)}; n['세 줄을 한 줄로 읽은 표'] += 1
         h = hand(HAND.get(f[:6]), b, y[:4], R0)
         if h: o['sold'] = h; n['손으로 옮긴 표'] += 1
         w = next((w for t, s in b.items() if t[:2] == '4.' for w in [way(s)] if w), None)
         if w: o['way'] = w; n['판매경로'] += 1
+        if o.get('sold') and not h and oldcol(o['sold'], b): n['앞 해 칸이나 고객 표라 버린 표'] += 1; OLD.append(f[:6]); del o['sold']
         if o.get('sold'): uncust(o['sold'])
+        if o.get('sold'):
+            n['중단한 사업을 뺀 표'] += stopped(o['sold'], R0); n['회사가 적은 비중을 쓴 표'] += gross(o['sold'])
+            if not o['sold']['r']: del o['sold']
+        if o.get('sold') and chan(o['sold']['r']): o['sold']['ch'] = 1; n['파는 곳으로 나눈 표'] += 1
+        elif o.get('sold') and lands(o['sold']['r']): o['sold']['ch'] = 2; n['지역으로 나눈 표'] += 1
         if o: O[f[:6]] = o
-    json.dump(O, gzip.open(dst, 'wt', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); print(dict(n))
+    json.dump(O, gzip.open(dst, 'wt', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); print(dict(n), '버린 표', *OLD[:30])
 if __name__ == '__main__': main(*sys.argv[1:3])

@@ -10,7 +10,7 @@
 .tsrc dl.chg { display: block; padding: 0; border: 0; }
 
 /* 목록의 둘째 줄: 무슨 일인지 */
-.eh td, .eh th { vertical-align: baseline; } .eh .evl { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-weight: 400; font-size: 14px; line-height: 1.5; margin-top: 1px; color: var(--color-ink-2); }
+.eh td, .eh th { vertical-align: baseline; } .eh .evl { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 7; overflow: hidden; font-weight: 400; font-size: 14px; line-height: 1.5; margin-top: 1px; color: var(--color-ink-2); }
 /* 오늘의 공시 표: 금액 밑에 비율을 겹쳐 내용 칸을 넓힌다. 앞 규칙의 칸 너비를 여기서 한 번에 정한다 (1200 에서 내용 칸 85 → 260) */
 .td .tdr :is(td.n, td.n:not(.p)) { width: 122px; padding-right: 16px; white-space: normal; line-height: 1.35; } .tdr td.n small { display: block; color: var(--color-muted); font-size: 14px; }
 .td .tdr.why2 tr > * { padding-block: 8px; vertical-align: top; } .td .tdr td.w > span:first-child { line-height: 1.4; } .tdr .yy2 { display: block; margin-top: 2px; white-space: normal; line-height: 1.4; word-break: keep-all; } .term .tdr .etc2 { display: block; margin: 2px 0 0; padding: 2px 0; text-align: left; }

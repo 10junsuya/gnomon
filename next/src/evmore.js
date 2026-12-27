@@ -1,0 +1,25 @@
+// 공시 표의 칸에는 없고 본문에만 있는 것 (tools/evmore.py). termOf(i) 계약 기간을 달로, isGift(no) 돈을 내지 않고 받는 자기 주식, amOf(no) 본문에 적힌 금액(크기를 가르는 데만), recOf(i) 앞으로 올 배당 기준일
+import M from './evmore.json' with {type: 'json'};
+const D = d => Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6));
+export function termOf(i) {
+  const s = i.s || i.d, e = i.end; if (e && s && e > s && +e.slice(0, 4) < 2090) { const m = (D(e) - D(s)) / 864e5 / 30.44; return m > .5 ? {m, e} : null; }
+  const z = M.term[i.no]; if (!z || /첫 ?\d|초기|최초 ?\d/.test(z[1])) return null; return {m: z[0], q: z[1], after: /착공/.test(z[1]) ? '착공한 뒤 ' : /상업 ?운전/.test(z[1]) ? '상업운전을 시작한 뒤 ' : /공급 ?개시|개시일/.test(z[1]) ? '공급을 시작한 뒤 ' : ''};
+}
+export const isGift = no => !!M.gift[no];
+export const amOf = no => M.am[no] || null;
+export const recOf = i => { if (i.ty !== 'div' || i.off || i.sub) return ''; const m = /(\d{4})[-년.] ?(\d{1,2})[-월.] ?(\d{1,2})/.exec((i.raw || []).find(x => x[0] === '배당 기준일')?.[1] || ''); return m ? m[1] + m[2].padStart(2, '0') + m[3].padStart(2, '0') : ''; };
+/* 달 수를 말로: 240 → 20년, 30 → 2년 6개월, 9 → 9개월 */
+export const spanSay = m => { const n = Math.round(m), y = Math.floor(n / 12), r = n % 12; return y && r ? (y >= 5 && r <= 1 ? `${y}년` : `${y}년 ${r}개월`) : y ? `${y}년` : `${n}개월`; };
+const co = s => String(s || '').replace(/^[-·\s]+/, '').replace(/\((?:주|유)\)|㈜|주식회사|유한회사/g, ' ').replace(/\((?:이하|구)[^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
+/* 최대주주가 바뀌는 주식 계약: {w 새 최대주주가 될 곳, d 바뀌는 날, br 계약이 깨졌다는 정정사유} */
+export const buyerOf = no => { const z = M.own?.[no]; return z ? {w: co(z[0]), d: z[1], br: /일부|종결\)/.test(z[2]) ? '' : z[2]} : null; };
+/* 소송을 낸 쪽 */
+export const suerOf = no => { const A = co(M.suer?.[no]).split(/[,;]|(?:^|\s)\d+[.)]\s/).map(z => z.trim()).filter(Boolean), w = A.length > 1 ? `${A[0]} 외 ${A.length - 1}` : A[0] || ''; return w.length > 1 && w.length <= 40 ? w : ''; };
+/* 보통주가 아닌 주식(전환우선주 따위)만 새로 파는 유상증자 */
+export const isPref = no => !!M.pref?.[no];
+/* 고친 글에 없어졌다고 적은 보증 */
+export const goneOf = no => !!M.gone?.[no];
+/* 거래소 안내와 물음에 대한 답에서 이 회사 이야기만 */
+export const factOf = no => M.say?.[no] || '';
+/* 새 빚이 아니라 있던 빚의 기간을 늘리거나(1) 갈아타는(3) 보증과 대여. 늘린 몫과 새 몫이 섞인 것(2)은 넣지 않는다 */
+export const extOf = no => M.ext?.[no] || 0, isExt = no => extOf(no) % 2 === 1;

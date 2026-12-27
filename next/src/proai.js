@@ -95,7 +95,16 @@ const tableOf = (t, D, P) => { const o = P?.owe?.[t]; return D && {now: {...D['2
 export function atSign(q, r4) {
   return q.replace(/최근 1년 매출의 ([\d.]+)%에 맞먹고 /, (z, p, i) => { const m = /(?:([\d,]+)조 ?)?(?:([\d,.]+)억)? ?원에 [^.]*맺었다고 알렸습니다\. $/.exec(q.slice(0, i)), n = x => +String(x || 0).replace(/,/g, ''), a = m ? n(m[1]) * 1e4 + n(m[2]) : 0, c = a > 0 && r4 > 0 ? a / r4 * 100 : 0, f = v => (v >= 10 ? Math.round(v) : +v.toFixed(1)); return c && Math.abs(c / p - 1) >= .2 ? `맺을 때 매출의 ${p}%이고, 지금 최근 1년 매출로 셈하면 ${f(c)}%입니다. ` : `맺을 때 매출의 ${p}%이고 `; });
 }
-export const ready = (t, now, D, P) => { const r4 = P && D ? ltm(P, t, D, '2026Q3', 'rev') : null; const T = tableOf(t, D, P); const F = globalThis.PROASKAI?.[t]; if (!F || (F.lq && F.lq !== '2026Q3')) return []; const seen = new Set(); return (F.q || []).map((x, i) => [x, i]).filter(([x]) => sound(x, now) && !(T && off(x.q, T).length) && !seen.has(x.q) && seen.add(x.q)).map(([x, i]) => ({id: `am:${i}`, sec: x.k === GAP ? 'gap' : 'floor', g: x.k, who: MAN(x), q: atSign(x.q, r4), why: x.why, ev: x.ev, pg: x.pg, chk: !!(x.chk || F.by), ...(x.txt ? {txt: x.txt, docs: [['분기보고서 (2026.09)', x.txt.n]], src: []} : {})})); };
+/* AI 질문 가운데 보고서와 맞춰 보고 고친 것 [종목, 그 질문에만 있는 글, 바꿀 글(없으면 뺀다), 넣을 글]. 자료(public/askai)를 다시 만들어도 남게 여기 둔다 (2026-12-27) */
+export const AMFIX = [
+  ['138040', '투자에서 6,955억 원과 4,509억 원 손실이 났습니다'],   // 보험 쪽 한 줄씩이라 그룹 전체로는 손실이 아니다(금융상품투자손익 143억 이익)
+  ['014280', '회사는 수출과 국내 임대 물량이 늘고 단가가 올랐다고 적었습니다.', '회사는 수출과 국내 임대 물량이 줄었지만 단가가 올랐다고 적었습니다.'],   // 보고서: "수출, 내수 임대 물량 감소 및 단가 상승"
+  ['014280', '수출과 국내 임대 가운데 판넬부문을 이익으로 돌려놓은 쪽은 어디입니까?', ''],   // 사실이 없고 같은 부문을 앞에서 물음
+  ['138040', '영업 밖 이익은 무엇입니까?', '늘어난 영업 밖 이익은 이번 한 번뿐입니까, 다음 분기에도 이어집니까?'],
+  ['004020', '값을 깎아 적어야 할 재고가 있습니까?', '9월 말까지 제품 값을 깎아 적어 둔 돈은 454억 원입니다. 철강 값이 내리면 더 깎아야 합니까?'],   // 재고자산 평가충당금 (45,427,716)천원
+];
+const amfix = (t, L) => L.map(x => { const f = AMFIX.find(z => z[0] === t && x.q.includes(z[1])); return !f ? x : f[2] ? {...x, q: x.q.replace(f[1], f[2])} : null; }).map((x, i) => [x, i]).filter(([x]) => x);
+export const ready = (t, now, D, P) => { const r4 = P && D ? ltm(P, t, D, '2026Q3', 'rev') : null; const T = tableOf(t, D, P); const F = globalThis.PROASKAI?.[t]; if (!F || (F.lq && F.lq !== '2026Q3')) return []; const seen = new Set(); return amfix(t, F.q || []).filter(([x]) => sound(x, now) && !(T && off(x.q, T).length) && !seen.has(x.q) && seen.add(x.q)).map(([x, i]) => ({id: `am:${i}`, sec: x.k === GAP ? 'gap' : 'floor', g: x.k, who: MAN(x), q: atSign(x.q, r4), why: x.why, ev: x.ev, pg: x.pg, chk: !!(x.chk || F.by), ...(x.txt ? {txt: x.txt, docs: [['분기보고서 (2026.09)', x.txt.n]], src: []} : {})})); };
 /* 질문이 무엇을 묻나: 이익, 순이익, 재고, 외상, 현금, 투자, 빚, 가동률, 부문 하나. AI 질문이 물은 것은 규칙이 다시 묻지 않게 견준다 */
 const ONE = l => {
   l = String(l).replace(/\([^)]*\)|,.*$/g, '').trim();

@@ -11,12 +11,13 @@ export function topNow(z) {
   const m = new Map(); (z?.r || []).filter(x => x[3] > 0 && !CUT.test(x[1])).forEach(x => { const n = nameNow(x), k = sp(n), o = m.get(k); if (o) { o.a += x[3]; o.p += x[4]; o.a1 = o.a1 == null || x[5] == null ? null : o.a1 + x[5]; } else m.set(k, {n, a: x[3], p: x[4], a1: x[5]}); });
   return [...m.values()].sort((a, b) => b.a - a.a);
 }
-/* 이름만 읽어도 무엇을 파는지 아는 표인가: 뜻 없는 이름의 비중이 60%가 안 될 때. 첫 문장에는 이때만 쓴다 */
-export const clearNow = z => !!z && z.r.reduce((s, x) => s + (DULL.test(x[1]) && !x[0] || CUT.test(x[1]) ? Math.abs(x[4]) : 0), 0) < 60;
+/* 이름만 읽어도 무엇을 파는지 아는 표인가: 파는 곳(도매, 약국, 온라인)으로 나눈 표(ch 1)는 아니다. 뜻 없는 이름의 비중이 60%가 안 될 때. 첫 문장에는 이때만 쓴다 */
+export const clearNow = z => !!z && !z.ch && z.r.reduce((s, x) => s + (DULL.test(x[1]) && !x[0] || CUT.test(x[1]) ? Math.abs(x[4]) : 0), 0) < 60;
 /* 지난 한 해 표(sold)의 비중과 잇기: 이름이 같은 줄만. {이름열쇠: 지난해 비중}. 올해 새로 생긴 줄은 proafter.js 의 newLine */
 export const keyNow = x => sp(x[0].split(', ').at(-1)) + '|' + sp(x[1]);
 export function lastOf(z, sold) {
-  const o = {}, a = {}, w = {}, N = {}, k3 = x => keyNow(x) + '|' + sp(x[2]);
-  (z?.r || []).forEach(x => { N[keyNow(x)] = (N[keyNow(x)] || 0) + 1; }); (sold?.r || []).forEach(x => { o[keyNow(x)] = (o[keyNow(x)] || 0) + x[4]; w[k3(x)] = (w[k3(x)] || 0) + x[4]; a[sp(x[1])] = a[sp(x[1])] == null ? x[4] : NaN; });
-  return (z?.r || []).map(x => { const v = N[keyNow(x)] > 1 ? w[k3(x)] : o[keyNow(x)] ?? a[sp(x[1])]; return v == null || Number.isNaN(v) ? null : v; });   // 이름이 같은 줄이 둘(제품, 상품)이면 갈래까지 같은 줄의 비중만 (형지I&C)
+  if (z && sold && !!z.gr !== !!sold.gr) return z.r.map(() => null);   // 한쪽만 회사끼리 사고판 것을 빼기 전 합계로 나눈 비중이면 바탕이 달라 견주지 않는다
+  /* ① 묶음, 이름, 갈래가 모두 같은 줄이 양쪽에 하나씩이면 그 줄 ② 이름이 같은 줄이 여럿(제품, 상품)이면 갈래까지 같은 하나 ③ 이름만으로 하나뿐인 줄. 어느 줄인지 모르면 비운다 (대원미디어 방송 두 줄이 모두 7.9%였음) */
+  const fl = x => [sp(x[0]), sp(x[1]), sp(x[2])].join('|'), k3 = x => keyNow(x) + '|' + sp(x[2]), S = sold?.r || [], Z = z?.r || [], by = (L, f) => L.reduce((m, x) => ((m[f(x)] ??= []).push(x), m), {}), A = [fl, k3, keyNow, x => sp(x[1])].map(f => [f, by(S, f), by(Z, f)]);
+  return Z.map(x => { for (const [f, s, n] of A) { const L = s[f(x)]; if (L?.length === 1 && n[f(x)].length === 1) return L[0][4]; if (f !== fl && L && n[f(x)].length === 1) return f === A[3][0] ? null : L.reduce((v, q) => v + q[4], 0); } return null; });
 }

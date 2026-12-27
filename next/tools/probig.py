@@ -210,7 +210,7 @@ def table(L, i, ten, rev, last, need=0):
                 cn = next((b for b in D if re.search(r'(?:수|개수|개사)$', ' '.join(b[2]).strip())), None); am = next((b for b in D if b is not cn and re.search(r'매 ?출|금액|수익', ' '.join(b[2]))), None); k = cur[-1]
                 if cn and am and u and rev and 1 <= cn[3][k][1] <= 9 and am[3][k][0] == 'n':
                     a = am[3][k][1] * u; q = a / rev * 100
-                    if 9.4 <= q <= 100.5: return [['10%를 넘는 고객' + (f' {int(cn[3][k][1])}곳 합' if cn[3][k][1] > 1 else ''), round(a, 1), round(q, 1), L[am[0]][:260]]]
+                    if 9.4 <= q <= 100.5: return [['10%를 넘는 고객' + (f' {int(cn[3][k][1])}곳 합' if cn[3][k][1] > 1 else ''), round(a, 4), round(q, 1), L[am[0]][:260]]]
     for f in (side, tall):
             z = f(L, i, ten)
             if not z: continue
@@ -228,12 +228,12 @@ def table(L, i, ten, rev, last, need=0):
                 q = [r[1] * w / rev * 100 for r in R]
                 ok = 9.4 <= max(q) <= 100.5 and sum(q) <= 104 or w == u and ten and 1 <= max(q) < 9.4 and (all(P) or two)
                 if w != u and any(P): ok = ok and all(p is None or abs(p * k - x) < 1.5 for p, x in zip(P, q))
-                if ok and all(p is None or not p or .4 < p * k / x < 2.5 for p, x in zip(P, q) if x > 1): return [[r[0], round(r[1] * w, 1), round(x if p is None or not p or last and abs(r[1] * w / last * 100 - p * k) < .06 < 1 < abs(p * k - x) else p * k, 1), r[3]] for r, p, x in zip(R, P, q)]
+                if ok and all(p is None or not p or .4 < p * k / x < 2.5 for p, x in zip(P, q) if x > 1): return [[r[0], round(r[1] * w, 4), round(x if p is None or not p or last and abs(r[1] * w / last * 100 - p * k) < .06 < 1 < abs(p * k - x) else p * k, 1), r[3]] for r, p, x in zip(R, P, q)]
                 if u: break   # 단위가 적힌 표: 백 배를 넘게 어긋날 때만 다른 단위를 봐요
             if u and max(r[1] for r in R) * u / rev * 100 > 300:
                 for w in (1e-8, 1e-5):
                     q = [r[1] * w / rev * 100 for r in R]
-                    if ten and 9.4 <= max(q) <= 100.5 and sum(q) <= 104: return [[r[0], round(r[1] * w, 1), round(x, 1), r[3]] for r, x in zip(R, q)]
+                    if ten and 9.4 <= max(q) <= 100.5 and sum(q) <= 104: return [[r[0], round(r[1] * w, 4), round(x, 1), r[3]] for r, x in zip(R, q)]
     return None
 WHOIS = re.compile(r'(?:고객|거래처|매출처|주요거래처)(?:은|는) ?(?:카드부문의 ?)?["“]?((?:주식회사 |㈜|\(주\)|\(사\))?[A-Za-z가-힣][^"”|,]{1,42}?)["”]? ?(?:\(社\) ?)?(?:이며|가 있으며|이 있으며|로서|으로서|로 매출|으로 매출|로 [\d,]|으로[ 당]|가 있고|입니다|사이며|\d곳으로)')
 def said(z, rev):
@@ -248,7 +248,7 @@ def said(z, rev):
     pn = re.search(r'업체 ?\(([^()\d]{4,60})\)', t); pn = [x.strip() for x in pn[1].split(',')] if pn else []
     nm = lambda n: [f'{x}사' for x in N] if len(N) == n else pn if len(pn) == n else [f'고객 {x + 1}' for x in range(n)] if n > 1 else [W] if W and k < 2 else ['10%를 넘는 고객' + (f' {k}곳 합' if k > 1 else '')]
     if A:
-        if len(A) == 1 or len(A) == k: return ok([[n, round(a, 1), round(P[0] if len(A) == len(P) == 1 and P[0] >= 9.4 else a / rev * 100, 1), q] for n, a in zip(nm(len(A)), A)])
+        if len(A) == 1 or len(A) == k: return ok([[n, round(a, 4), round(P[0] if len(A) == len(P) == 1 and P[0] >= 9.4 else a / rev * 100, 1), q] for n, a in zip(nm(len(A)), A)])
         return z
     return ok([[n, None, round(p, 1), q] for n, p in zip(nm(len(P)), P)]) if len(P) == 1 or len(P) == k else z
 KRS = re.compile(r'(?:주요 ?고객|거래 ?처|고객)[은는이가] ?((?:주식회사|㈜|\(주\)) ?[가-힣A-Za-z&]{2,20}|[가-힣A-Za-z&]{2,20}(?:㈜|\(주\)| ?주식회사))(?=[^가-힣A-Za-z&]| 및| 그| 등|이며|입니다|이고)')
@@ -274,11 +274,11 @@ def polish(z, L, rev):
     if m: return {**{k: v for k, v in z.items() if k != 'r'}, 'none': n_(m[0])}   # 숫자는 지난해 것
     P = re.findall(r'([A-Z가-하](?:사|社)|고객 ?[A-Z]) ?([\d,]{5,}) ?(백만원|천원|원|억원)', D)
     if len(P) > 1 and r[1] and abs(sum(float(a.replace(',', '')) * U[u] for _, a, u in P) / r[1] - 1) < .02:
-        q = n_(next(l for l in dn if P[0][0] in l))[:260]; return {**z, 'r': [[n, round(float(a.replace(',', '')) * U[u], 1), round(float(a.replace(',', '')) * U[u] / rev * 100, 1) if rev else None, q] for n, a, u in P]}
+        q = n_(next(l for l in dn if P[0][0] in l))[:260]; return {**z, 'r': [[n, round(float(a.replace(',', '')) * U[u], 4), round(float(a.replace(',', '')) * U[u] / rev * 100, 1) if rev else None, q] for n, a, u in P]}
     X = [(m[1], n_(l)) for l in L[i:i + 4] for m in [re.search(r'(?:외부 ?고객|고객|거래처) ?([A-Z])(?= \|)', l)] if m]
     if len(X) > 1 and n_(L[i]) == X[0][1] and rev and r[1]:
         v = [val(n_(q.split('|')[-1])) for _, q in X]; k = r[1] / v[0][1] if v[0] and v[0][1] else 0
-        if k and all(v): return {**z, 'r': [[f'고객 {a}', round(b[1] * k, 1), round(b[1] * k / rev * 100, 1), q[:260]] for (a, q), b in zip(X, v)]}
+        if k and all(v): return {**z, 'r': [[f'고객 {a}', round(b[1] * k, 4), round(b[1] * k / rev * 100, 1), q[:260]] for (a, q), b in zip(X, v)]}
     m = KRS.search(T)
     if m: r[0] = m[1].strip() + ('와 그 계열' if re.search(r'지배력|계열|종속|그룹', T[m.end():m.end() + 40]) else ''); return z
     m = re.search(r'(?:거래 ?처 ?수|고객 ?수|거래처수)[^|]{0,12}\| *(\d) ?(?:개|곳|\|)|10 ?%[^.|]{0,40}(?:고객|거래처)[은는이가]? ?(\d) ?(?:개|곳)', T)

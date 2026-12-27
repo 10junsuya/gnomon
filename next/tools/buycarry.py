@@ -18,7 +18,7 @@ def carry(F, buy):
     for b in buy:
         if b.get('s') or b.get('own') or not b.get('q') or ' // ' in b['q']: continue
         I = at(b)
-        if not I: continue
+        if not I or re.search(r'㈜|\(주\)|주식회사', b['q'].split('|')[-1]): continue   # 제 줄의 끝 칸에 매입처를 따로 적은 줄
         own = {sp(x) for x in b['q'].split('|')}; hit = set()
         for i in I:
             for n, J in named:

@@ -47,7 +47,7 @@ def extra(V, ty, title, x):
                 a, b, g = n1(a), n1(b), n1(g)
                 if a is None or b is None or not b: continue
                 if per.endswith('년') and w0 == '바로 앞': w0 = '1년 전'
-                if b > 0 and a > 0 and g is not None and abs((a / b - 1) * 100 - g) <= max(.6, abs(g) * .02) or re.search('전환', w) and a * b < 0 and (a < 0) == ('적자' in w) or re.search('적자 ?지속', w) and a < 0 and b < 0:
+                if b > 0 and a > 0 and g is not None and abs((a / b - 1) * 100 - g) <= max(.6, abs(g) * .02) or re.search('전환', w) and a * b < 0 and (a < 0) == ('적자' in w) or a < 0 and b < 0 and (re.search('적자 ?지속', w) or g is not None and abs(abs((a / b - 1) * 100) - abs(g)) <= max(.6, abs(g) * .02)):   # 두 해 모두 적자면 회사마다 부호를 달리 적는다 (위메이드 −500%)
                     if not back: back = w0
                     if w0 == back: put(nm, f'{V.eok(b * u)} → {V.eok(a * u)} 원'); got.append(nm)
                     break

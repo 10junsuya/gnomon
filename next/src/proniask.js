@@ -28,7 +28,7 @@ export function niQ({N, q, y, W, item}) {
   /* 가장 큰 까닭은 아니어도 매출의 8%를 넘는 한 줄 */
   if (!(q.rev > 0) || !N?.i?.length) return null; const fam = N.i.filter(z => HEDGE.test(z[0])).reduce((s, z) => s + z[1], 0) + (N.fx ? Object.values(N.fx).reduce((s, z) => s + z[0], 0) : 0); const Z = tidyI(N.i, []).filter(z => Math.abs(z[1]) >= Math.max(10, q.rev * .08) && Math.abs(z[1] - z[2]) >= Math.abs(z[1]) * .5 && !/^(?:[IVX]+\. ?)?(?:기타(?!의 ?대손)|그 ?밖|차감|순금융|금융(?:수익|비용|원가|손익)$)|이자/.test(z[0]) && (!HEDGE.test(z[0]) || /환율 이익과 손실$/.test(z[0]) && fam * z[1] > 0 && Math.abs(fam) >= Math.abs(z[1]) * .5) && !(z[1] > 0 ? /손실$|비용$/ : /이익$|수익$/).test(z[0])).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))[0]; if (!Z) return null;
   const fx = /환율/.test(Z[0]), n = fx ? `환율로 난 ${Z[1] > 0 ? '이익' : '손실'}` : easy(Z[0], Z[1]); if (X?.raw === Z[0]) return null;
-  return {id: 'nibig', q: `이번 석 달 손익에는 ${iga(`${n} ${W(Math.abs(Z[1]))}`)} 들어 있습니다. 매출의 ${(Math.abs(Z[1]) / q.rev * 100).toFixed(1)}%입니다. ${item(Z[0], Z[1])}`, lead: `${n} ${W(Math.abs(Z[1]))}`, ev: [[n, W(Math.abs(Z[1])), Z[2] ? W(Math.abs(Z[2])) : ''], ['순이익', W(q.ni), W(y.ni), 'ni']], n: [NEXT.item], raw: Z[0], k: fx ? 'fx' : 'item'};
+  return {id: 'nibig', q: `이번 석 달 손익에는 ${iga(`${n} ${W(Math.abs(Z[1]))}`)} 들어 있습니다. 매출의 ${(Math.abs(Z[1]) / q.rev * 100).toFixed(1)}%입니다. ${item(Z[0], Z[1])}`, lead: `${n} ${W(Math.abs(Z[1]))}`, ev: [[n, W(Math.abs(Z[1])), Z[2] ? (Z[2] * Z[1] < 0 ? `${Z[2] > 0 ? '이익' : '손실'} ${W(Math.abs(Z[2]))}` : W(Math.abs(Z[2]))) : ''], ['순이익', W(q.ni), W(y.ni), 'ni']], n: [NEXT.item], raw: Z[0], k: fx ? 'fx' : 'item'};
 }
 /* 까닭의 이름은 모르지만, 영업이익 아래에서 크게 바뀐 것은 셈으로 안다: 순이익이 바뀐 돈에서 영업이익이 바뀐 돈을 뺀 것. 이름을 아는 물음이 하나도 없을 때만 */
 export function niGap({q, y, W, name = null}) {

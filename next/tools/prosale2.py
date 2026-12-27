@@ -90,7 +90,7 @@ def one_(T0, unit, R0, y, part, cut):
         if part:
             tt = [val(v[c]) for kd, l, v, q in R if kd == 't' and val(v[c])]; u = U.get(unit)
             if not u or not tt or abs(s / max(tt) - 1) > .002 or not .5 <= s * u / R0 <= 1.05: continue
-        else: u = next((w for w in ([U[unit]] if unit in U else []) + sorted(U.values()) if abs(s * w / R0 - 1) < .006), None)
+        else: u = next((w for w in ([U[unit]] if unit in U else []) + sorted(U.values()) if abs(s * w / R0 - 1) < (.006 if U.get(unit, w) == w else .0012)), None)   # 적힌 단위와 다르게 읽으려면 거의 꼭 맞아야 한다
         if not u: continue
         O = collections.OrderedDict()
         for l, x, q, kd in A:

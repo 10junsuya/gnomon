@@ -15,3 +15,4 @@ export {gapOf, pid} from '../../src/ProAsk';
 export * as after from '../../src/bigafter'; export * as live from '../../src/live'; export * as nia from '../../src/proniask';
 export {fresh} from '../../src/dealfix';
 export {newLine, newLineSay} from '../../src/proafter';
+export * as told from '../../src/asktold';

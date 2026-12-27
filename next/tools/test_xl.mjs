@@ -1,5 +1,5 @@
 // 엑셀 읽기 시험. node tools/test_xl.mjs
-import {num, unitOf, tidy, guess, shape, solve, kindOf, readBook, pastDiff, cogsBy} from '../src/proxl.js';
+import {colOf, period, num, unitOf, tidy, guess, shape, solve, kindOf, readBook, pastDiff, cogsBy} from '../src/proxl.js';
 let n = 0; const ok = (x, w) => { n++; if (!x) { console.error('틀림', w); process.exit(1); } }, P = r => solve(shape(r)), name = (r, k) => { const p = P(r)[k]; return p ? p.name + (p.st === 'ask' ? '?' : '') : null; };
 ok(num('(1,234)') === -1234 && num('△5') === -5 && num('-') === 0 && num('제 5기') === null && num('') === null, '숫자');
 ok(unitOf([['(단위 : 천, USD)']]).cur === 'USD' && unitOf([['(단위 : 천, USD)']]).mul === 1e3 && unitOf([['(단위: 백만원)']]).mul === 1e6 && unitOf([['매출', 1]]).mul === null, '단위');
@@ -16,4 +16,5 @@ const D9 = {'2026Q3': {rev: 8000, sga: 1929, op: 500, cogs: 5571}, '2025Q4': {re
 ok(JSON.stringify(pastDiff(book(H3, [['매출액', 7000, 8000, 8100], ['판매비와관리비', 1700, 1810, 1900], ['영업이익', 400, 500, 510]]), D9, {fs: '연결'})) === '[["sga","2026Q3",1810,1929]]', '지난 분기 값이 다름');
 ok(pastDiff(book(H3, [['매출액', 7000.4, 23500, 8100], ['판매비와관리비', 1701, 1929.4, 1900]]), D9).length === 0, '반올림과 누적은 다르다고 하지 않음'); ok(pastDiff(book(['2025년 누적', '2026년 3분기 예산', '2026년 4분기'], [['매출액', 1, 2, 8100], ['영업이익', 1, 2, 3]]), D9).length === 0, '누적과 예산 열은 보지 않음');
 ok(cogsBy(8100, 2100) === 6000 && cogsBy(null, 1) === null && cogsBy(100, 120) === null && cogsBy(100, -20) === 120, '매출총이익으로 원가');
+{ const S = H => ({heads: H, top: ''}), f = (...H) => colOf(S(H)); ok(f('2025/12', '2026/09', '2026/12(E)').i === 2 && f('2025/12', '2026/09', '2026/12(E)').est && !f('2025/12', '2026/09', '2026/12(E)').cum, '2026/12(E) 는 4분기 추정'); ok(f('2025/12', '2026/06', '2026/09').i === -1, '4분기 열이 없으면 묻기'); ok(f('2025/12', '2026/09', '2026/12').i === 2, '2026/12'); ok(f('2025', '2026').i === 1 && f('2025', '2026').cum, '해만 적힌 열은 누적'); ok(f("25.12", "26.09", "26.12E").i === 2, '26.12E'); ok(period('2026/09').mon === 9 && !period('2026/09').cum && period('2026.09.30').mon === 9, '2026/09'); }
 console.log('시험', n, '개 모두 맞음');

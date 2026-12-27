@@ -6,7 +6,7 @@
 import collections, gzip, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import probig, prochk, prodiv, procost, promatch, prorel
-import custsay, proago
+import custsay, proago, rowfix
 from procust import Known, clean, good, norm, pieces, LAW
 FI = os.environ.get('FILINGS', '/tmp/filings-kr'); n_ = lambda s: re.sub(r'\s+', ' ', s).strip()
 U = {'원': 1e-8, '천원': 1e-5, '백만원': 1e-2, '억원': 1.0}
@@ -37,6 +37,20 @@ def cum(L, kind, k=1):
         if '누적' in c and any(re.fullmatch('3 ?개월', x) for x in c): acc = True
         if u and len(c) > 2 and REV_.fullmatch(c[0]):
             v = [x for x in map(num, c[1:]) if x]; return v[k] * u if acc and len(v) in (2, 4) and k < len(v) else v[0] * u if k == 1 and v and not acc and len(v) <= 3 else None
+FIXLOG = []   # rowfix 가 바꾼 것 (살펴보기용)
+def cumfx(L, fx, i):
+    """외화로 적는 회사의 올해 매출(그 외화로). cum 과 같은 길에서 단위만 외화로 봐요"""
+    global unit
+    u0 = unit; unit = lambda l: 1.0 if rowfix.unitat([l], 0) == fx else None
+    con = any(re.match(r'## \d+\. ?연결 ?재무제표 ?주석', l) for l in L) and not any(re.match(r'## \d+\. ?재무제표 ?주석', l) for l in L[:i])   # 그 표가 연결 주석에 있으면 연결 매출로
+    try: v = cum(L, '연결' if con else '별도')
+    finally: unit = u0
+    if v: return v
+    for i, l in enumerate(L):   # 요약재무정보: 첫 칸이 올해 1월이나 7월부터 9월 30일까지인 표
+        if re.match(r'\s*구 ?분\s*\|\s*2026 ?년[^|]{0,30}2026 ?년 ?0?9 ?월 ?30 ?일', l):
+            for q in L[i + 1:i + 12]:
+                c = [n_(x) for x in q.split('|')]
+                if REV_.fullmatch(c[0]) and len(c) > 2 and num(c[1]): return num(c[1])
 def pc(x): m = re.fullmatch(r'(\d{1,3}(?:\.\d+)?) ?%', x.strip()); return float(m[1]) if m else None
 def inrow(L, i):
     """'고객사A | 당분기의 매출액의 10% 이상을 차지하는 … | 3,603,078,205': 설명 문장이 줄마다 되풀이되는 표. 올해 줄만"""
@@ -346,6 +360,15 @@ def spend(text, P, c):
     N = L[a:two] if v[3] == '연결' and con and two else L[a:]; r = dict(zip(P['Q'][v[6]:], v[7])); q = [r.get(f'2026Q{i}') for i in (1, 2, 3)]; ok = v[4] == '12' and None not in q
     g = lambda *K: sum(s * x[P['cols'].index(k)] for x in q for k, s in K) if ok and all(x[P['cols'].index(k)] is not None for x in q for k, _ in K) else None
     cost = g(('rev', 1), ('op', -1)); z = procost.read(N, cost, None, g(('sga', 1))) or procost.income(L); w = when(L); R = prorel.read(N, cost)
+    if z and not z.get('by'):   # 제목에 말이 없어도 판관비 주석인 것: 합이 판관비와 같거나 줄마다 판관비라고 적힘 (한국금융지주 급여 9,462억은 비용 모두가 아니라 판관비의 57.6%)
+        sg = g(('sga', 1))
+        if sg and abs(z['t'] / sg - 1) < .01 or sum(bool(re.search('판관비|판매비와 ?관리비', x[2])) for x in z['r']) * 2 > len(z['r']): z['by'] = 'sga'
+    if z and z.get('by') == 'sga' and re.search('은행|증권|보험|금융|카드|캐피탈', v[2]):   # 금융사: 판관비보다 큰 이자비용이 따로 있으면 먼저 말해요
+        y = next((x for x in (procost.income(L) or {}).get('r', []) if re.match(r'이자 ?비용', x[0])), None)
+        if not y:   # 영업비용 합이 안 맞는 손익계산서: '3개월 | 누적 | 3개월 | 누적'의 이자비용 줄 하나만
+            i9 = next((i for i, l in enumerate(L) if re.match(r'## \d+-\d+\. ?(?:연결 ?)?(?:포괄 ?)?손익 ?계산서', l)), None); S9 = L[i9:i9 + 90] if i9 is not None else []; u9 = next((unit(l) for l in S9 if unit(l)), None); l9 = next((l for l in S9 if re.match(r'\W*(?:\d+[.)])?\s*이자 ?비용', l)), ''); v9 = [num(x) for x in l9.split('|')[1:] if num(x) is not None]
+            if u9 and len(v9) == 4 and any('누적' in l and '3개월' in l for l in S9): y = ['이자비용', round(abs(v9[1]) * u9, 2), l9.strip()[:260]]
+        if y and y[1] > .2 * z['t']: z['int'] = y
     return {**({'cost': {'no': m[2], **z, **w}} if z else {}), **({'rel': {'no': m[2], 'r': R, **w}} if R else {})}
 PH = re.compile(r'(?:주요|주된|대형|상위|거래처별|고객별|매출처별|매출처|고객에 ?대한|주 ?고객).{0,14}(?:고객|매 ?출 ?처|거래 ?처|판매 ?처|정보|매출|현황)|(?:고객|매 ?출 ?처|거래 ?처)별 ?매출'); PC_ = re.compile(r'(\d{1,3}(?:\.\d+)?) ?%?')
 PNO = re.compile(r'채권|채무|매입|미수|신용|위험|수주|잔액|담보|특수 ?관계|계약 ?자산|대손|약정|선수|경로|수량|건수|계약일|계약기간|품질|인증')
@@ -409,6 +432,10 @@ def main(src, deals, dst):
             if not z:
                 z2 = plain(t0, R9(c), (P['co'].get(c) or [0] * 4)[3])
                 if z2: n['10%라는 말 없는 고객 표'] += 1; z = z2
+            if z and 'r' in z:   # 앞 해 칸을 올해로 읽은 것, 외화를 원으로 적은 것 (rowfix.py)
+                L8 = t0.split('\n'); s8 = [i for i, l in enumerate(L8) if l.startswith('=== ')]; L8 = L8[s8[0] if s8 else 0:s8[1] if len(s8) > 1 else len(L8)]
+                z, f8 = rowfix.top(L8, z, cumfx)
+                for q8 in f8: n['다시 맞춘 큰 고객: ' + q8[0]] += 1; FIXLOG.append([c, 'top', *q8])
             v = divide(t0, R9(c), (P['co'].get(c) or [0] * 4)[3], f'{ASK}/{c}.js')
             w = spend(t0, P, c)
             for k9 in w: o[k9] = w[k9]; n[{'cost': '많이 쓴 돈', 'rel': '특수관계자 매입'}[k9]] += 1
@@ -419,10 +446,10 @@ def main(src, deals, dst):
             if v: o['div'] = v; n['부문 매출'] += 1
             if z and 'r' in z:   # 1년 전 값과, 표나 글에 적힌 진짜 이름 (proago.py)
                 L9 = t0.split('\n'); s9 = [i for i, l in enumerate(L9) if l.startswith('=== ')]; L9 = L9[s9[0] if s9 else 0:s9[1] if len(s9) > 1 else len(L9)]
-                y9 = proago.ago(L9, z['r'], None if z.get('sep') else R8(c))
-                if y9: z['y'] = [[i, *v[:3]] for i, v in sorted(y9.items())]; n['고객의 1년 전 값'] += len(y9)
+                y9 = {} if z.get('fx') else proago.ago(L9, z['r'], None if z.get('sep') else R8(c))
+                if y9 and not z.get('fx'): z['y'] = [[i, *v[:3]] for i, v in sorted(y9.items())]; n['고객의 1년 전 값'] += len(y9)
                 for i, (w9, q9) in proago.names(L9, z['r']).items(): z['r'][i][0] = w9; z['r'][i][3] = (z['r'][i][3][:200] + (' / ' + q9 if q9 else ''))[:420]; n['원문에서 찾은 고객 이름'] += 1
-            if z and 'r' in z:   # 가린 고객과 금액이 똑같은 특수관계자
+            if z and 'r' in z and not z.get('fx'):   # 가린 고객과 금액이 똑같은 특수관계자
                 nm = [[i, q_, K.co.get(norm(q_), ''), l_] for i, q_, l_ in promatch.find(t0, z['r'], x['name'])]
                 if nm: z['nm'] = nm; n['가린 고객을 이은 회사'] += 1
             if z: o['top'] = z; n['10% 고객 숫자' if 'r' in z else '10% 고객 문장' if 'say' in z else '10% 고객 없음']  += 1
@@ -455,5 +482,6 @@ def main(src, deals, dst):
                 s9 = o.setdefault('subs' if k9 == 1 else 'affs', [])
                 if w9 not in s9 and not (k9 == 2 and w9 in (o.get('subs') or [])): s9.append(w9); n['지분율 표로 안 자회사' if k9 == 1 else '지분율 표로 안 관계기업'] += 1
         if o: O[c] = o
+    if os.environ.get('FIXLOG'): json.dump(FIXLOG, open(os.environ['FIXLOG'], 'w'), ensure_ascii=False)
     json.dump(O, gzip.open(dst, 'wt', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); print(dict(n))
 if __name__ == '__main__': main(*sys.argv[1:4])
