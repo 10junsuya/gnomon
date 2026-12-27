@@ -1,6 +1,6 @@
 // 회사 상황 장부(public/jb/<코드>.js, tools/projb/make.py)를 읽는 함수. 개요, 예상 질문, 대본, 오늘이 같이 쓴다.
 // 장부에 있는 줄만 고른다. 새 숫자나 까닭을 만들지 않는다. near(같은 때 난 일)는 까닭이 아니라서 여기서 내보내지 않는다.
-const won = v => { const a = Math.abs(v), s = v < 0 && a >= .05 ? '−' : ''; return s + (a >= 1e4 ? `${(a / 1e4).toFixed(2)}조` : a >= 10 || a < .05 ? `${Math.round(a).toLocaleString('ko-KR')}억` : `${a.toFixed(1)}억`) + ' 원'; };
+const won = v => { if (Math.abs(v) < .05) return '0원'; const a = Math.abs(v), s = v < 0 && a >= .05 ? '−' : ''; return s + (a >= 1e4 ? `${(a / 1e4).toFixed(2)}조` : a >= 10 || a < .05 ? `${Math.round(a).toLocaleString('ko-KR')}억` : `${a.toFixed(1)}억`) + ' 원'; };
 const bat = s => { const c = s.replace(/\([^)]*\)$|[^가-힣A-Za-z0-9]+$/g, '').trim().at(-1)?.charCodeAt(0); return c >= 0xac00 && c <= 0xd7a3 ? (c - 0xac00) % 28 : /[lmnr136780]$/i.test(s) ? 1 : 0; }, iga = s => s + (bat(s) ? '이' : '가'), eun = s => s + (bat(s) ? '은' : '는'), eul = s => s + (bat(s) ? '을' : '를');
 const NM = {rev: '매출', op: '영업이익', ni: '순이익', inv: '재고', ar: '매출채권'};
 /* 한 회사의 장부. 다른 분기의 장부면 없는 것으로 친다 */
@@ -20,7 +20,9 @@ export const because = (J, of) => reasons(J, of)[0] || null;
 export const before = (J, of) => { const x = (J?.past || []).find(z => z.of === of); return x ? {year: x.q, text: x.src[0].q, src: srcs(J, x)} : null; };
 
 /* 몇 %인지는 바로 위 핵심 지표에 있어서 되풀이하지 않는다 */
-const turn = ([a, b]) => { const f = `1년 전 ${won(b)}에서 ${won(a)}으로`; if (b > 0 && a > 0) { const g = a / b; return Math.abs(g - 1) < .005 ? `1년 전 ${won(b)}, 이번 ${won(a)}으로 거의 그대로예요` : g >= 3 && g < 30 && b >= 10 ? `${f} ${g.toFixed(1)}배가 됐어요` : `${f} ${g > 1 ? '늘었어요' : '줄었어요'}`; } return b <= 0 && a > 0 ? `${f} 바뀌어 흑자가 됐어요` : b > 0 && a <= 0 ? `${f} 바뀌어 적자가 됐어요` : `${f} 손실이 ${a < b ? '커졌어요' : '줄었어요'}`; };
+/* 반올림하면 같은 말이 되는 두 금액은 소수 한 자리까지 */
+export const pair = (a, b) => { const x = won(a), y = won(b); return x === y && a !== b && Math.abs(a) < 1e4 ? [a, b].map(v => `${v < 0 ? '−' : ''}${Math.abs(v).toLocaleString('ko-KR', {minimumFractionDigits: 1, maximumFractionDigits: 1})}억 원`) : [x, y]; };
+const turn = ([a, b]) => { const [A1, B1] = pair(a, b), f = `1년 전 ${B1}에서 ${A1}으로`; if (A1 === B1) return `1년 전 ${B1}, 이번 ${A1}으로 거의 그대로예요`; if (b > 0 && a > 0) { const g = a / b; return Math.abs(g - 1) < .005 ? `1년 전 ${won(b)}, 이번 ${won(a)}으로 거의 그대로예요` : g >= 3 && g < 30 && b >= 10 ? `${f} ${g.toFixed(1)}배가 됐어요` : `${f} ${g > 1 ? '늘었어요' : '줄었어요'}`; } return b <= 0 && a > 0 ? `${f} 바뀌어 흑자가 됐어요` : b > 0 && a <= 0 ? `${f} 바뀌어 적자가 됐어요` : `${f} 손실이 ${a < b ? '커졌어요' : '줄었어요'}`; };
 /* '매출이 는', '영업손실이 커진' */
 const how = (k, [a, b]) => (a < 0 && b < 0 ? `${NM[k].replace('이익', '손실')}이 ${a < b ? '커진' : '줄어든'}` : `${NM[k]}이 ${a >= b ? '늘어난' : '줄어든'}`);
 /* 화면 위 표(D)와 기준이 다른가: 표는 별도, 장부는 연결인 회사가 몇 곳 있다 */
@@ -30,11 +32,11 @@ const left = (w, T, op) => T - op - w.reduce((s, x) => s + (x.d || 0), 0);
 export const enough = (w, T, op = 0) => { let n = Math.min(2, w.length); while (n < w.length && n < 6 && Math.abs(left(w.slice(0, n), T, op)) > Math.abs(T) * .3) n++; return w.slice(0, n); };
 /* 개요의 '이번 분기에 달라진 것'. [{h: 묶음, a: [{id, s, big, dim}]}] */
 export function news(J, page) {
-  const out = [], put = (h, a) => a.length && out.push({h, a}), L = x => ({id: x.id, s: x.say}), at = (b, of) => J[b].filter(x => x.of === of);
+  const out = [], put = (h, a) => a.length && out.push({h, a}), L = x => ({id: x.id, s: x.say.replace(/(^|[^\d,.])[−-]?0(?:\.0)?억 원/g, '$10원')}), at = (b, of) => J[b].filter(x => x.of === of);
   /* 부문 숫자의 방향이 회사 전체의 석 달과 다르면 까닭처럼 읽히므로 적지 않는다 */
   const turnAway = x => x.k === '부문' && J.head[x.of] && (h => x.d * h < 0 || /늘어난 곳/.test(x.say) !== /줄어든 곳/.test(x.say) && /늘어난 곳/.test(x.say) !== h > 0)(J.head[x.of][0] - J.head[x.of][1]);
   for (const of of ['rev', 'op', 'ni']) {
-    if (!J.head[of]) continue; const w0 = at('where', of), w = w0.filter(x => !turnAway(x)), a = [{id: `h:${of}`, s: turn(J.head[of]), big: 1}];
+    if (!J.head[of]) continue; const w0 = at('where', of), w = w0.filter(x => !turnAway(x)), a = [{id: `h:${of}`, s: of === 'rev' && !(J.head.rev[1] > 0) && J.head.rev[0] > 0 ? `1년 전 ${won(J.head.rev[1])}에서 ${won(J.head.rev[0])}으로 늘었어요` : turn(J.head[of]), big: 1}];
     a.push(...J.move.filter(m => m.k === of && m.t.startsWith('고쳐')).map(m => ({id: m.id, s: J.own ? `이번 보고서에는 자회사를 뺀 회사 숫자만 있어요. 1년 전 숫자도 그 보고서의 ${won(m.cur)}이고, 그때 연결로 낸 ${won(m.prev)}과 달라요.` : J.bas ? `1년 전 숫자는 이번 보고서에 적힌 연결 숫자 ${won(m.cur)}이에요. 그때 자회사를 빼고 낸 숫자는 ${won(m.prev)}이었어요.` : `1년 전 숫자는 회사가 이번 보고서에서 ${won(m.prev)}을 ${won(m.cur)}으로 고쳐 적은 값이에요.`})));
     if (of === 'ni') { const T = J.head.ni[0] - J.head.ni[1], op = J.head.op ? J.head.op[0] - J.head.op[1] : 0, N = enough(w.filter(x => x.k !== '영업이익'), T, op), r = left(N, T, op); a.push(...N.map(L), ...(N.length && Math.abs(r) > Math.max(10, Math.abs(T) * .5) ? [{id: 'r:ni', dim: 1, s: `영업이익과 위 항목을 더해도 순이익이 움직인 금액과 ${won(Math.abs(r))} 어긋나요. 나머지 줄은 보고서의 표에서 확실하게 읽지 못했어요.`}] : []), ...(w.length < 3 ? J.unk.filter(x => x.of === 'ni' && x.t === 'half').slice(0, 1).map(x => ({...L(x), dim: 1})) : [])); }
     else a.push(...[...w.filter(x => x.k === '부문'), ...w.filter(x => x.k !== '부문')].slice(0, of === 'op' ? 2 : 1).map(L), ...(w.length < w0.length ? [{id: `p:${of}`, dim: 1, s: w0.find(turnAway).per === '누적' ? '석 달 부문 숫자는 보고서에 없어요. 1~9월 부문 숫자는 석 달과 방향이 달라 여기에 적지 않았어요.' : '보고서의 부문 숫자는 회사 전체와 방향이 달라 여기에 적지 않았어요. 부문끼리 뺀 금액이나 본사 비용이 따로 있어요.'}] : []));

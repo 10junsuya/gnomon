@@ -192,7 +192,7 @@ def nine(co, Q, cols, path, re_, was):
     """1년 전과 견주는 값은 이번 보고서의 앞 해 칸이 자다. ① 1년 전 석 달이 화면의 견줄 값과 다르면 was 를 보고서 값으로 ② 1~9월 누적(올해, 지난해)이 분기 셋을 더한 값과 다르면 n9[종목] = {칸: [올해, 지난해]}
     ③ 올해 상반기도 옛 기준이면 새 기준은 3분기부터라, 표시(cut)를 2분기 뒤로 옮긴다"""
     if not os.path.exists(path): return {}, 0
-    C = {k: i for i, k in enumerate(cols)}; out, fixed = {}, 0; r1 = lambda v: round(v, 1) if abs(v) < 1000 else round(v)
+    C = {k: i for i, k in enumerate(cols)}; out, fixed = {}, 0; r1 = lambda v: (lambda z: z if abs(z * 10) % 10 != 5 else round(v, 3))(round(v, 1)) if abs(v) < 1000 else int(v + (.5 if v > 0 else -.5)); see = lambda x: round(x, 1) if abs(x) < 10 else int(x + (.5 if x > 0 else -.5))
     for c, z in json.load(open(path)).items():
         if c not in co or 'q3' not in z: continue
         R, s0 = co[c][7], co[c][6]; g = lambda q, k: (lambda i: R[i][C[k]] if 0 <= i < len(R) and R[i] else None)(Q.index(q) - s0); w = was.get(c); b = re_.get(c, {})
@@ -200,7 +200,9 @@ def nine(co, Q, cols, path, re_, was):
             v = z['q3'].get(k)
             if not v or len(v) < 4 or g('2026Q3', k) is None or abs(g('2026Q3', k) - v[0]) > max(1, abs(v[0]) * .005): continue
             a3, a9, b3, b9 = v[:4]; hid = k in b.get('b', {}).get('2026', []) and k not in b.get('t3', []) and not (w and w['v'][C[k]] is not None); y = w['v'][C[k]] if w and w['q'] == '2025Q3' and w['v'][C[k]] is not None else g('2025Q3', k)
-            if hid or y is None or abs(y - b3) > max(.6, abs(b3) * .005):
+            i5 = Q.index('2025Q3') - s0
+            if not hid and y is not None and .06 < abs(y - b3) <= max(.6, abs(b3) * .005) and see(y) != see(b3) and not (w and (w['say'] or w['v'][C[k]] is not None)) and 0 <= i5 < len(R): R[i5][C[k]] = r1(b3); fixed += 1; y = R[i5][C[k]]   # 조금만 고쳐 적어 화면의 숫자만 1 다른 칸은 표의 칸을 이번 보고서 값으로
+            if hid or y is None or abs(y - b3) > max(.6, abs(b3) * .005) or abs(y - b3) > .06 and see(y) != see(b3):   # 뒤: 차이는 작아도 화면에 다른 숫자로 보이는 칸 (대산F&B 35억과 36억)
                 if not w: w = was[c] = {'q': '2025Q3', 'v': [None] * len(cols), 'no': z.get('no'), 'say': 0, 'cut': '2025Q4'}
                 if w['q'] == '2025Q3': w['v'][C[k]] = r1(b3); fixed += 1; w['say'] = int(w['say'] or k in ('rev', 'op', 'ni') and y is not None and abs(b3 - y) >= max(1, abs(y) * .01))
             far = lambda y, t: (lambda L: None in L or round(sum(L)) != round(t) or abs(sum(L) - t) > .06 and abs(t) < 10)([g(f'{y}Q{i}', k) for i in (1, 2, 3)])

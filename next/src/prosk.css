@@ -30,3 +30,6 @@
 .term .sc1:not(.sqa) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); } .term .sk .pks td.q span { display: block; max-width: 340px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .pks td.q b { font-weight: 600; color: var(--color-ink); }
 .term .sres { flex-wrap: wrap; gap: 2px 10px; } .term .sres h2 { flex: none; max-width: 100%; } .term .sk .pks td.l:not(.q):not(.pk) { max-width: 150px; overflow: hidden; text-overflow: ellipsis; } .term .sk .pks thead button { white-space: normal; word-break: keep-all; } .term .sk .pks thead th:nth-child(n + 4) button { max-width: 150px; text-align: right; } .term .sk .pks thead th.l button { text-align: left; max-width: none; } .term .sk .pks thead th { white-space: normal; }
 .term .tmid .sk p.shand { display: flex; justify-content: flex-start; } .term .tmid .sk p.shand > * { flex: 0 0 auto; margin: 0; } .term .sk .pks thead i { white-space: nowrap; }
+/* 숫자와 단위와 '이상'은 한 줄에, 쉼표는 앞말에 붙인다 */
+.term .sc1 .scw { display: inline-flex; align-items: center; gap: inherit; white-space: nowrap; } .term .sc1 .scw > span { white-space: nowrap; } .scm { white-space: nowrap; } .term .slost .scm, .term .snote .scm { text-decoration: none; }
+.term .sk .pks td.q2 span { max-width: 160px; }

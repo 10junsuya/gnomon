@@ -7,7 +7,7 @@ import gzip, json, os, re, sys, glob
 H = os.path.dirname(os.path.abspath(__file__)); SRC = sys.argv[1] if len(sys.argv) > 1 else '/tmp/filings-kr'
 s = open(H + '/../public/prokr.js').read(); J = json.loads(s[s.index('{'):s.rindex('}') + 1]); P, Q = J['co'], J['Q']; FY = J.get('fy', {}); ix = {k: i for i, k in enumerate(J['cols'])}
 PRE = r'^(?:[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩIVX\d]+ ?\.)? ?'
-PAT = {'rev': r'(?:매출액? ?(?:및|과) ?기타 ?(?:영업)?수익|매출액|수익 ?\(매출액\)|매출|영업수익|수익)', 'cogs': r'매출원가', 'gp': r'매출총이익', 'sga': r'판매비와 ?(?:일반)?관리비', 'op': r'영업이익', 'ni': r'(?:연결 ?)?(?:당기|분기|당분기) ?순이익'}
+PAT = {'rev': r'(?:매출액? ?(?:및|과) ?기타 ?(?:영업)?수익|매출액|수익 ?\(매출액\)|매출|영업수익|수익)', 'cogs': r'매출원가', 'gp': r'매출총이익', 'sga': r'판매비와 ?(?:일반)?관리비', 'op': r'영업 ?(?:이익|손실|손익)', 'ni': r'(?:연결 ?)?(?:당기|분기|당분기) ?(?:연결 ?)?순(?:이익|손실|손익)'}
 END = r'(?: ?\([^|)]*\))*(?: ?\(주[^|]*)? ?\|'
 def num(z):
     z = z.strip(); t = re.sub(r'[,\s()△▲−-]', '', z)

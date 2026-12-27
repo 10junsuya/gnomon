@@ -12,6 +12,7 @@ export function round(vals, total, dec) {
   const p = 10 ** dec, T = Math.round(total * p), z = vals.map(v => v * p), r = z.map(Math.round); let d = T - r.reduce((s, v) => s + v, 0);
   const o = z.map((v, i) => [i, v - r[i]]).sort((x, y) => (d > 0 ? y[1] - x[1] : x[1] - y[1])); for (let i = 0; d && o.length; i = (i + 1) % o.length) { r[o[i][0]] += Math.sign(d); d -= Math.sign(d); } return r.map(v => v / p + 0);
 }
+import {parts} from './proopw.js';
 const G = {rate: '매출과 이익률로 나누면', cost: '비용으로 나누면', part: '나누면', from: '어디서 왔나로 나누면', in: '무엇이 늘고 줄었나로 나누면'};
 const sum = (g, L) => (L.every(x => g(x) != null) ? L.reduce((s, x) => s + g(x), 0) : null);
 
@@ -28,12 +29,12 @@ export function drive(k, a, b, x = {}) {
   const oth = r => (ok(r.rev, r.cogs, r.sga, r.op) ? (r.rev - r.cogs - r.sga - r.op) / r.rev : null), other = ok(oth(a), oth(b)) && Math.max(Math.abs(oth(a) * a.rev), Math.abs(oth(b) * b.rev)) > 1.5;
   if (k === 'op') {
     if (ok(d('cogs'), d('sga'), d('rev'))) { put(G.cost, [['매출', d('rev'), 'rev'], ['매출원가', neg('cogs'), 'cogs'], ['판매비와관리비', neg('sga'), 'sga']], {rest: x.etc?.length ? `따로 적은 줄: ${x.etc.slice(0, 3).join(', ')}${x.etc.length > 3 ? ' 등' : ''}` : '그 밖의 영업비용', note: SG});
-      if (a.rev > 0 && b.rev > 0 && a.op > 0 && b.op > 0) sh(G.rate, ([r, c, s, o]) => r * (1 - c - s - o), [['매출 규모', 'rev', r => r.rev], ['원가율', 'gpm', dv('cogs', 'rev')], ['판관비율', 'sgam', dv('sga', 'rev')], ['그 밖의 비용률', null, oth]], {note: '매출 규모는 이익률이 그대로였다면 매출만으로 바뀌었을 금액이에요.'}); upside(); }
-    else put(G.cost, [['매출', d('rev'), 'rev'], ['모든 영업비용', ok(d('rev')) ? T - d('rev') : null]], {note: SG});
+      const p = parts(a, b, x.E); if (p && a.rev > 0 && b.rev > 0) put(G.rate, p.L.map(z => [{vol: '매출', rate: '원가율', sga: '판관비'}[z.k] || z.n, z.d, {vol: 'rev', rate: 'gpm', sga: 'sga'}[z.k] || null]), {rest: '반올림', note: '개요의 셈과 같아요. 매출은 원가율이 1년 전 그대로였다면 매출만으로 바뀌었을 금액이에요.'}); }
+    else { put(G.cost, [['매출', d('rev'), 'rev'], ['모든 영업비용', ok(d('rev')) ? T - d('rev') : null]], {note: SG}); const p = parts(a, b, x.E); if (p && !p.raw) put(G.rate, p.L.map(z => [z.n, z.d, z.k === 'vol' ? 'rev' : 'opm']), {rest: '반올림', note: '개요의 셈과 같아요. 매출은 영업비용률이 1년 전 그대로였다면 매출만으로 바뀌었을 금액이에요.'}); }
   }
   if (k === 'gp') { put(G.cost, [['매출', d('rev'), 'rev'], ['매출원가', neg('cogs'), 'cogs']], {note: SG}); if (a.rev > 0 && b.rev > 0) sh(G.rate, ([r, m]) => r * m, [['매출 규모', 'rev', r => r.rev], ['매출총이익률', 'gpm', dv('gp', 'rev')]]); upside(); }
   if ((k === 'cogs' || k === 'sga') && a.rev > 0 && b.rev > 0) sh('매출과 비율로 나누면', ([r, m]) => r * m, [['매출 규모', 'rev', r => r.rev], [k === 'cogs' ? '원가율' : '판관비율', k === 'cogs' ? 'gpm' : 'sgam', dv(k, 'rev')]], {note: '매출 규모는 비율이 그대로였다면 매출만으로 바뀌었을 금액이에요.'});
-  if (k === 'ni') { const bl = x.below, far = bl?.length && ok(d('op')) ? T - d('op') - bl.reduce((s, r) => s + r[1] - r[2], 0) : null; if (far != null && Math.abs(far) <= Math.max(2, Math.abs(a.ni) * .002)) put('영업이익 아래까지 나누면', [['영업이익', d('op'), 'op'], ...bl.map(([w, p, q]) => [w, p - q])], {rest: '반올림'}); else put(G.part, [['영업이익', d('op'), 'op'], ['영업 밖 손익과 세금', ok(d('op')) ? T - d('op') : null]]); }
+  if (k === 'ni') { const bl = x.below, far = bl?.length && ok(d('op')) ? T - d('op') - bl.reduce((s, r) => s + r[1] - r[2], 0) : null; if (far != null && Math.abs(far) <= Math.max(2, Math.abs(a.ni) * .002)) put('영업이익과 그 아래 항목으로 나누면', [['영업이익', d('op'), 'op'], ...bl.map(([w, p, q]) => [w, p - q])], {rest: '반올림'}); else put(G.part, [['영업이익', d('op'), 'op'], ['영업 밖 손익과 세금', ok(d('op')) ? T - d('op') : null]]); }
   if (k === 'gpm' && a.rev > 0 && b.rev > 0) sh(G.part, ([r, c]) => (r - c) / r * 100, [['매출', 'rev', r => r.rev], ['매출원가', 'cogs', r => (ok(r.rev, r.gp) ? r.rev - r.gp : null)]], {u: 'pct'});
   if (k === 'sgam' && a.rev > 0 && b.rev > 0) sh(G.part, ([s, r]) => s / r * 100, [['판매비와관리비', 'sga', r => r.sga], ['매출', 'rev', r => r.rev]], {u: 'pct'});
   if (k === 'opm') { const g = r => (ok(r.rev, r.cogs) && r.rev ? (r.rev - r.cogs) / r.rev * 100 : null), o1 = other ? [['그 밖의 비용률', -(oth(a) - oth(b)) * 100]] : []; if (ok(g(a), g(b), d('sgam'))) put('비용률로 나누면', [['원가율', g(a) - g(b), 'gpm'], ['판관비율', neg('sgam'), 'sgam'], ...o1], {u: 'pct', rest: '그 밖의 비용률', note: '비용률이 오르면 이익률이 낮아져서 −로 적어요.'}); else if (a.rev > 0 && b.rev > 0) sh(G.part, ([p, r]) => p / r * 100, [['영업이익', 'op', r => r.op], ['매출', 'rev', r => r.rev]], {u: 'pct'}); }

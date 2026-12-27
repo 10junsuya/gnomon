@@ -1,6 +1,7 @@
 // 앱이 이미 아는 까닭과 금액을 질문의 두루뭉술한 끝에 넣는다. 자료 차례: 회사가 보고서에 적은 까닭(아래 표) → 어느 부문이 움직였나(상황 장부의 where) → 매출, 원가, 판관비 가운데 무엇인가(셈).
 // 새 숫자나 까닭을 만들지 않는다. 시험: tools/test_ir.mjs
 import {won} from './ProFact';
+import {costOf} from './proniask';
 import {parts} from './proopw';
 import {whyOf} from './proai9';
 const W = v => `${v < 0 ? '−' : ''}${won(Math.abs(v))} 원`, bat = s => { const c = String(s).replace(/\([^)]*\)$|[^가-힣A-Za-z0-9]+$/g, '').trim().at(-1)?.charCodeAt(0); return c >= 0xac00 && c <= 0xd7a3 ? (c - 0xac00) % 28 : 0; }, eul = s => s + (bat(s) ? '을' : '를'), ro = s => { const b = bat(s); return s + (b && b !== 8 ? '으로' : '로'); }, iga = s => s + (bat(s) ? '이' : '가');
@@ -62,7 +63,7 @@ export function sharpen(x, {t, J, q, y, LQ, P, ask, near = ''}) {
   const z = segMove(J, of, d); if (z && !near.includes(z.n.replace(/\s/g, '').slice(0, 6))) return {...set(segSay(z, of, d > 0), of === 'rev' ? (d > 0 ? '이 매출은 다음 분기에도 이어집니까?' : '이 매출은 언제 돌아옵니까?') : d > 0 ? '무엇이 좋아졌고, 다음 분기에도 이만큼 납니까?' : '무엇이 나빠졌고, 언제 되돌아옵니까?'), seg: z.n};
   /* 매출, 원가율, 판관비, 따로 적은 비용 가운데 가장 큰 것 */
   if (of !== 'op' || !/한 번뿐인|가장 크게 깎은/.test(v[0].source)) return x; const p = parts(q, y, P?.etc?.[t]); if (!p) return x; const top = p.L.filter(z => z.d * p.T > 0).sort((a, b) => Math.abs(b.d) - Math.abs(a.d))[0]; if (!top || Math.abs(top.d) < Math.abs(p.T) * .4 || Math.abs(top.d) < 2) return x;
-  if (top.k === 'rate' && Math.abs(top.a - top.b) >= .3 && !/매출원가는/.test(x.q)) return set(`매출 100원에 드는 매출원가는 ${top.b.toFixed(1)}원에서 ${top.a.toFixed(1)}원이 됐습니다.`, d > 0 ? '많이 남는 제품이 더 팔린 것입니까, 드는 돈을 줄인 것입니까?' : '원가가 오른 까닭은 무엇이고, 언제 되돌아옵니까?');
+  if (top.k === 'rate' && Math.abs(top.a - top.b) >= .3 && !/매출원가는/.test(x.q)) return set(`매출 100원에 드는 매출원가는 ${costOf(y).toFixed(1)}원에서 ${costOf(q).toFixed(1)}원이 됐습니다.`, d > 0 ? '많이 남는 제품이 더 팔린 것입니까, 드는 돈을 줄인 것입니까?' : '원가가 오른 까닭은 무엇이고, 언제 되돌아옵니까?');
   if (top.k === 'sga' && !/판매비와 관리비/.test(x.q)) return set(`판매비와 관리비는 ${W(top.b)}에서 ${ro(W(top.a))} ${top.a > top.b ? '늘었습니다' : '줄었습니다'}.`, d > 0 ? '무엇을 줄였고, 계속 이만큼만 쓸 수 있습니까?' : '어디에 더 썼고, 다음 분기에도 이만큼 나갑니까?');
   if (top.k === 'etc' && !top.mix && !top.inc && top.n.length <= 16 && top.n !== '그 밖의 영업비용' && Math.abs(top.a - top.b) >= 2) return set(`${iga(top.n)} ${W(top.b)}에서 ${ro(W(top.a))} ${top.a > top.b ? '늘었습니다' : '줄었습니다'}.`, d > 0 ? '계속 이만큼만 쓸 수 있습니까, 다음 분기로 미룬 비용이 있습니까?' : '어디에 쓴 돈이고, 다음 분기에도 이만큼 나갑니까?');
   if (top.k === 'vol' && Math.abs(q.rev / y.rev - 1) >= .1) return {...x, q: x.q.replace(v[0], d > 0 ? '늘어난 매출은 어느 제품이나 고객에서 나왔고, 다음 분기에도 이어집니까?' : '줄어든 매출은 언제 돌아옵니까? 돌아오지 않으면 비용은 얼마나 줄입니까?')};

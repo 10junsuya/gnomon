@@ -11,6 +11,7 @@ fi
 python3 -B test_prodeal.py; python3 -B test_proev.py
 python3 -B prodeal.py "$SRC/events-doc-kr" "$W/deal.json.gz"
 python3 -B proevx.py "$SRC/events-kr" "$SRC/events-doc-kr" "$W/evx"
+python3 -B evdup.py "$W/evx" | cut -c1-200   # 한 일을 고쳐 낸 두 줄을 하나로
 python3 -B protoday.py "$SRC" "$W/deal.json.gz" "$W/today.js"
 [ -z "$TX" ] || python3 -B prodiff.py "$TX" - "$W/txd"
 node test_evline.mjs "$W/evx" | tail -2

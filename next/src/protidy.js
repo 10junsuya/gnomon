@@ -1,5 +1,6 @@
 // 개요의 되풀이를 줄이고 첫 줄을 만든다. 숫자를 새로 만들지 않는다: 이미 적은 금액을 빼거나, 같은 문장을 한 번만 남기거나, 방향만 말한다. 시험: node tools/test_tidy.mjs
 import {niName, niFrom} from './nicname.js';
+import {fair, hedged} from './proniask.js';
 import {won} from './proopw.js';
 const ok = (...a) => a.every(v => v != null && isFinite(v)), bat = s => { const c = String(s).replace(/\([^)]*\)$|[^가-힣A-Za-z0-9]+$/g, '').trim().at(-1)?.charCodeAt(0); return c >= 0xac00 && c <= 0xd7a3 ? (c - 0xac00) % 28 : 0; };
 const eun = s => s + (bat(s) ? '은' : '는'), iga = s => s + (bat(s) ? '이' : '가'), yeyo = s => s + (bat(s) ? '이에요' : '예요'), sq = s => String(s).replace(/[^가-힣A-Za-z0-9.%−]/g, '');
@@ -36,13 +37,13 @@ const good = d => /^(?:up|blk|los-)/.test(d), poor = d => /^(?:dn|red|los\+)/.te
 const top = x => { if (!x?.L?.length || !ok(x.T) || Math.abs(x.T) < 1) return null; const z = x.L.filter(q => ok(q.d) && q.d < 0 === x.T < 0).sort((a, b) => Math.abs(b.d) - Math.abs(a.d))[0]; return z && Math.abs(z.d) >= Math.abs(x.T) * .35 ? z : null; };
 const NAME = {vol: '매출', rev: '매출', rate: '원가율(매출에서 원가가 차지하는 몫)', cogs: '매출원가', sga: '판관비', cost: '영업비용', op: '영업이익'};
 /* 영업이익을 가장 크게 바꾼 것 하나와 그 금액 */
-const opSay = x => { const z = top(x); if (!z) return ''; const w = (NAME[z.k] || z.n || '').replace(/\(매출에서.*\)$/, ''); if (!w || w.length > 34) return ''; const los = x.los, up = z.a > z.b, adj = z.mix ? '' : z.k === 'rate' ? (up ? '오른 ' : '내린 ') : up ? '늘어난 ' : '줄어든 '; return `${los ? '영업손실' : '영업이익'}을 가장 크게 ${los ? (x.T > 0 ? '줄인' : '키운') : x.T > 0 ? '늘린' : '줄인'} 것은 ${adj}${yeyo(w)}(${won(Math.abs(z.d))}).`; };
+const opSay = x => { const z = top(x); if (!z || x.L.some(q => q.k === 'cost')) return '';   /* 매출과 비용만 아는 적자 회사는 매출 전체를 까닭이라고 하지 않는다 */ const w = (NAME[z.k] || z.n || '').replace(/\(매출에서.*\)$/, ''); if (!w || w.length > 34) return ''; const los = x.los, up = z.a > z.b, adj = z.mix ? '' : /rate$/.test(z.k) ? (up ? '오른 ' : '내린 ') : up ? '늘어난 ' : '줄어든 '; return `${los ? '영업손실' : '영업이익'}을 가장 크게 ${los ? (x.T > 0 ? '줄인' : '키운') : x.T > 0 ? '늘린' : '줄인'} 것은 ${adj}${yeyo(w)}(${won(Math.abs(z.d))}).`; };
 /* r 이번, y 1년 전, G 줄 묶음(opw 의 L 을 쓴다), mix 새로 합친 회사, N 상황 장부의 niw (순이익을 바꾼 것의 이름은 nicname.js) */
 const N0 = (r, y) => ok(r.ni, y.ni) && Math.abs(r.ni - y.ni) >= .1;
 export function gist(r, y, G, mix, W) {
   if (!r || !y) return ''; const R = dir(r.rev, y.rev), O = dir(r.op, y.op), N = dir(r.ni, y.ni), all = G.flatMap(g => g.a), A = [];
   if (R && O) A.push(good(R) && good(O) && R[0] === 'u' && O[0] === 'u' ? `매출과 영업이익이 모두 늘었어요.` : /^dn/.test(R) && /^dn/.test(O) ? `매출과 영업이익이 모두 줄었어요.` : `${MID[R]('매출')}, ${FIN[O]('영업이익')}.`); else if (R) A.push(`${FIN[R]('매출')}.`); else if (O) A.push(`${FIN[O]('영업이익')}.`);
-  const ow = all.find(x => /opw$/.test(x.id)), nn = niName(W, r, y); if (N0(r, y)) A.push(niFrom(r, y));
-  if (!A.length) return ''; if (nn) A.push(nn.say); if ((!nn || nn.k === 'op') && O && O !== 'eq' && !/1$/.test(O)) { const s = ow && opSay({...ow, los: r.op < 0 && y.op < 0}); if (s) { if (nn) A.pop(); A.push(s); } }
-  if (mix) A.push(`${iga(mix.head)} 섞인 숫자예요.`); return A.join(' ');
+  const ow = all.find(x => /opw$/.test(x.id)), n0 = niName(W, r, y), nn = fair(W, n0); if (N0(r, y)) A.push(niFrom(r, y));
+  if (!A.length) return ''; if (nn) A.push(nn.say); else if (n0) A.push(hedged(W, n0) ? '환율과 파생상품 손익은 서로 메우는 쪽으로 움직여서 하나만 까닭으로 꼽지 않았어요.' : n0.k === 'op' ? '' : '순이익을 크게 늘린 것과 줄인 것이 함께 있어 하나만 까닭으로 꼽지 않았어요.'); if (!A.at(-1)) A.pop(); if ((!nn || nn.k === 'op') && O && O !== 'eq' && !/1$/.test(O)) { const s = ow && opSay({...ow, los: r.op < 0 && y.op < 0}); if (s) { if (nn) A.pop(); A.push(s); } }
+  if (mix) A.push(`${iga(mix.head)} 섞인 숫자예요.`); return A.join(' ').replace(/매출(은|이) 적자로 바뀌/, '매출$1 마이너스로 바뀌').replace(/매출은 흑자로 바뀌고/, y.rev < 0 ? '매출은 플러스로 바뀌고' : '1년 전에는 거의 없던 매출이 생기고').replace(/매출은 흑자로 바뀌었어요/, y.rev < 0 ? '매출은 플러스로 바뀌었어요' : '1년 전에는 거의 없던 매출이 생겼어요');
 }

@@ -188,23 +188,38 @@ def make(D, r, y):
     if u and not any(sq(u) in sq(c['unit'] + ' '.join(D.L[max(0, c['a'] - 1):c['b'] + 6]) + ' '.join(c['title'])) for _, c in Q): out.append('단위가 표에 없음')
     if u and any(len({x for x in re.split(r'[,/]', re.sub(r'\s', '', c['unit'])) if re.search(r'원$|RMB|USD|위안|엔$', x)}) > 1 for _, c in Q) and re.search(r'RMB|USD|위안|엔$', u) and not re.search('중국|상해|미국|일본|베트남|해외', r['t']): out.append('돈 단위가 둘인데 외화로')
     return out[0] if out else ''
+def make9(D, r):
+    """3분기보고서에만 있는 가동률 줄(n9): 사업보고서가 아니라 그 3분기보고서의 줄과 맞춰요. 줄이 그대로 있고, 값이 가장 새 칸이고, 이름이 표에 있나"""
+    T_ = r['t'].split(' > '); v, q = r['q3'][0], r['q3'][4]; I = D.find(q)
+    if any(CORP.search(p) and CORP.search(z) for p, z in zip(T_, T_[1:])): return '회사 이름 아래 다른 회사'
+    if not I: return '원문 줄 없음'
+    bad = []
+    for i in I[:6]:
+        c = D.ctx(i); R = cells(D.L[i]); K = [k for k, x in enumerate(R) if num(x) is not None and abs(num(x) - v) < .051]; O = [order(D, c, i, k) for k in K]
+        if not K: bad.append('rate 값이 줄에 없음'); continue
+        if all(o not in (None, 0) for o in O): bad.append('rate 지난해 칸'); continue
+        miss = above(D, c, i, [p for p in T_ if p not in ('모두', '공장 전체')], 60)
+        bad.append(f'이름이 표에 없음 {miss[:2]}' if miss else '')
+        if not miss: return ''
+    return bad[0]
 def hide(src, fact):
     """생산: 시험에 걸린 줄은 화면 자료에서 빼요. 걸린 비율이 3%를 넘으면 읽는 프로그램이 망가진 것이라 멈춰요"""
-    n = k = 0; why = collections.Counter(); lp = fact.rstrip('/') + '-감춘줄.json'; LOG = json.load(open(lp)) if os.path.exists(lp) else {}
+    n = k = n9 = k9 = 0; why = collections.Counter(); lp = fact.rstrip('/') + '-감춘줄.json'; LOG = json.load(open(lp)) if os.path.exists(lp) else {}
     for f in sorted(os.listdir(fact)):
         s = open(f'{fact}/{f}', encoding='utf-8').read(); a, b = s.split(']=', 1); o = json.loads(b.rstrip().rstrip(';')); p = f'{src}/{f[:6]}.json.gz'
         if not o.get('make') or not os.path.exists(p): continue
-        x = json.load(gzip.open(p, 'rt', encoding='utf-8')); y = max(q for q, r in x['reports'].items() if r.get('biz')); D = Doc('\n'.join(s for t, s in x['reports'][y]['biz'].items() if t.startswith('3.')), False); keep = []; ub = False
+        x = json.load(gzip.open(p, 'rt', encoding='utf-8')); y = max(q for q, r in x['reports'].items() if r.get('biz')); D = Doc('\n'.join(s for t, s in x['reports'][y]['biz'].items() if t.startswith('3.')), False); keep = []; ub = False; D9 = None
         for r in o['make']:
-            w = make(D, r, o['y'])
+            if r.get('n9') and D9 is None: q9 = f"{os.environ.get('FILINGS', '/tmp/filings-kr')}/{f[:6]}.txt.gz"; D9 = Doc(gzip.open(q9, 'rt', encoding='utf-8').read() if os.path.exists(q9) else '', False)
+            w = make9(D9, r) if r.get('n9') else make(D, r, o['y'])
             if w == '단위가 표에 없음' and not make(D, {**r, 'u': ''}, o['y']): r['u'] = ''; w = ''; ub = True   # 단위만 못 맞춘 줄(풀무원 'ea, 시간, 만 병')은 단위를 비우고 남겨요
-            n += 1; k += bool(w); why[re.sub(r' \[.*', '', w)] += bool(w)
+            n += 1; k += bool(w); n9 += bool(r.get('n9')); k9 += bool(r.get('n9') and w); why[re.sub(r' \[.*', '', w)] += bool(w)
             if not w: keep.append(r)
             else: LOG.setdefault(f[:6], [x['name']]).append([r['t'], w])
         if len(keep) < len(o['make']): o['make'] = keep; o.setdefault('part', {}).setdefault('make', [['', None]]); ub = True
         if ub: open(f'{fact}/{f}', 'w', encoding='utf-8').write(a + ']=' + json.dumps(o, ensure_ascii=False, separators=(',', ':')))
     json.dump(LOG, open(lp, 'w'), ensure_ascii=False, indent=0)
-    print(f'생산 {n}줄 가운데 {k}줄을 감췄어요 ({k / max(1, n) * 100:.1f}%)', dict(why.most_common())); return k / max(1, n) * 100
+    print('3분기보고서에만 있는 줄', n9, '가운데 감춘 줄', k9); print(f'생산 {n}줄 가운데 {k}줄을 감췄어요 ({k / max(1, n) * 100:.1f}%)', dict(why.most_common())); return k / max(1, n) * 100
 def cust(n, r, raw):
     if r[1] is None: return None
     q = r[2]; p = f'{r[1]:g}'
@@ -315,7 +330,7 @@ def main(src, fact, ask, fil, ev=None, read=0, seed=1):
     for f in sorted(os.listdir(fact)):
         c = f[:6]; o = J(f'{fact}/{f}'); p = f'{src}/{c}.json.gz'
         if not os.path.exists(p): continue
-        x = json.load(gzip.open(p, 'rt', encoding='utf-8')); y = max(k for k, r in x['reports'].items() if r.get('biz')); biz = x['reports'][y]['biz']; sec = '\n'.join(s for t, s in biz.items() if t.startswith('3.')); D, D0 = Doc(sec), Doc(sec, False); raw = '\n'.join(biz.values()).split('\n')
+        x = json.load(gzip.open(p, 'rt', encoding='utf-8')); y = max((k for k, r in x['reports'].items() if r.get('biz')), default=None); biz = x['reports'][y]['biz'] if y else {}; sec = '\n'.join(s for t, s in biz.items() if t.startswith('3.')); D, D0 = Doc(sec), Doc(sec, False); raw = '\n'.join(biz.values()).split('\n')
         def near(D, q):
             i = (D.find(q) or [None])[0]
             if i is None: return ''
@@ -324,7 +339,7 @@ def main(src, fact, ask, fil, ev=None, read=0, seed=1):
         for r in o.get('make') or []:
             z = r.get('q3')
             if z: put('올해 가동률', '만든 양까지 지난해와 똑같음 (지난해 표)' if z[2] and z[2] == r['out'].get(str(o['y'])) and z[0] == r['rate'].get(str(o['y'])) else '', c, f"{r['t']} 올해 {z[0]} 지난해 {r['rate'].get(str(o['y']))}", z[4])
-        for r in o.get('make') or []: put('생산', make(D0, r, o['y']), c, f"{r['t']} | 단위 {r['u']} | 능력 {r['cap']} 실적 {r['out']} 가동률 {r['rate']}", r['q'][0], read and '\n'.join(near(D0, q) for q in r['q'][:3]))
+        for r in [r for r in o.get('make') or [] if not r.get('n9')]: put('생산', make(D0, r, o['y']), c, f"{r['t']} | 단위 {r['u']} | 능력 {r['cap']} 실적 {r['out']} 가동률 {r['rate']}", r['q'][0], read and '\n'.join(near(D0, q) for q in r['q'][:3]))
         for e in o.get('cust') or []:
             for r in e[2]: put('고객', cust(e[0], r, raw), c, f'{e[0]} | {r[1]}% | 기준 {r[3:]}', r[2])
         for z in o.get('comp') or []:

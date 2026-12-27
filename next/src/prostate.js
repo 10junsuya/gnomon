@@ -28,6 +28,7 @@ function one(k, v) {
   if (k === 'halt') return live ? o('거래정지', v[7] && !v[4] ? `주식 매매거래가 멈춰 있다고 회사가 ${d} 낸 보고서에 적었습니다.` : `주식 매매거래가 ${day(v[4])}부터 멈춰 있습니다.${v[7] ? ' 회사가 3분기보고서에 적은 말입니다.' : ''}`, v[7] ? {rep: 1} : {}) : o('거래정지 풀림', `멈췄던 주식 매매거래는 ${d} 풀렸습니다.`);
   if (k === 'mgmt') return live ? o(v[0] === '지정' ? '관리종목' : '관리종목 사유', v[0] === '지정' ? `${d} 관리종목으로 지정됐습니다.` : `${d} 관리종목으로 지정될 사유가 생겼다고 공시했습니다.`) : o('관리종목 사유 해소', `관리종목 지정 사유는 ${d} 없어졌습니다. 공시로 끝났습니다.`);
   if (k === 'warn') return o('관리종목 우려', `${d} 거래소가 관리종목이 될 수 있다고 알렸습니다${why(v[6]) ? ` (${why(v[6])})` : ''}.`.replace(/알렸습니다( \([^]*\))\.$/, (_, w) => `알렸습니다.${w}`));
+  if (k === 'cons') { const N = s => +s.replace(/,/g, ''), m = N(v[4]) / N(v[5]), r = Math.abs(m - Math.round(m)) < .02 ? `${Math.round(m)}주를 1주로` : '여러 주를 한 주로'; return o(v[0] === '합침' ? '주식 병합' : '주식 병합 예정', v[0] === '합침' ? `주식 ${r} 합쳐 ${day(v[6])}부터 다시 거래되고 있습니다. 주식 수가 ${v[4]}주에서 ${v[5]}주로 줄었고, 주주가 가진 비율은 바뀌지 않았습니다.` : `주식 ${r} 합치기로 했다고 ${d} 공시했습니다. 새 주식이 상장되는 날은 ${day(v[6])}로 적었습니다.`); }
   const who = v[k === 'audit' ? 2 : 1], X = {live: 1, d: v[k === 'audit' ? 4 : 3], no: v[k === 'audit' ? 5 : 4], doc: v[k === 'audit' ? 6 : 5], line: v[k === 'audit' ? 7 : 6], q: v[k === 'audit' ? 8 : 7]}, a = `감사인${who && who.length < 16 && /회계법인/.test(who) ? `(${who})` : ''}`;
   if (k === 'audit') return o(`감사인 ${v[0]}`, v[0] === '의견거절' ? `${a}이 ${term(v[1])} 의견을 내지 않았습니다(의견거절).` : `${a}이 ${term(v[1])} '${v[0]}' 의견을 냈습니다.`, X);
   return o('계속기업 불확실성', `${a}이 ${term(v[0])} 회사가 계속 사업을 이어 갈 수 있을지 중요한 불확실성이 있다고 적었습니다.`, X);
@@ -38,6 +39,7 @@ export function stateOf(t) {
   let L = O.filter(k => c[k]).map(k => one(k, c[k])); { const z = liqOf(t), i = L.findIndex(x => x.k === 'list' && x.live); if (z && i >= 0) { const s = saidOf(z.no); L[i] = {...L[i], t: '상장폐지', s, say: s.replace(/예요\./g, '입니다.').replace(/시작해요\./, '시작합니다.'), d: z.on, no: z.no, liq: [z.d, z.z]}; } } const has = k => L.some(x => x.k === k && x.live);
   if (has('list')) L = L.filter(x => !(x.k === 'warn' || x.k === 'mgmt' && x.t !== '관리종목') && !(x.k === 'halt' && !x.live)); if (has('mgmt')) L = L.filter(x => x.k !== 'warn'); if (has('audit')) L = L.filter(x => x.k !== 'gc');
   if (c.blind) { const v = c.list; L.push({k: 'blind', live: true, t: '거래정지는 못 봄', say: '코스피는 거래정지를 아직 못 봅니다. 거래소가 까닭 있는 거래정지를 공시 목록에 따로 싣지 않고, 이 회사의 3분기보고서에서도 찾지 못했습니다.', s: '코스피는 거래정지를 아직 못 봐요. 지금 거래되는지는 거래소에서 확인하세요.', d: v[1], no: v[2], q: v[6]}); }
-  return [...L.filter(x => x.live), ...L.filter(x => !x.live)];
+  /* 주식 병합은 다른 처지가 있거나 앞뒤 넉 달일 때만 */ const m = s => +s.slice(0, 4) * 365 + +s.slice(4, 6) * 30.4 + +s.slice(6), E9 = c.cons && (L.some(x => x.live) || Math.abs(m(c.cons[6]) - m(S.asof)) <= 122) ? [one('cons', c.cons)] : [];
+  return [...L.filter(x => x.live), ...E9, ...L.filter(x => !x.live)];
 }
 export const grave = t => stateOf(t).filter(x => ['reorg', 'dish', 'miss', 'broke', 'list', 'audit', 'halt', 'bank'].includes(x.k) && (x.live || x.k === 'reorg'));

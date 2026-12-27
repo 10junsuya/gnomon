@@ -22,7 +22,7 @@ for f in glob.glob(f'{D}/q-*.json'):
     d = json.load(open(f))
     for c, r in d['co'].items(): two[c] = {x[0]: dict(zip(d['cols'], x[1:])) for x in r}
 USD = {**{c: '2021Q1' for c in L3['cur']}, '241560': '2023Q4'}   # 두산밥캣: 2024년부터 천 달러로 적는다. 2023년 4분기는 두 통화를 뺀 값이라 함께 비운다
-r1 = lambda v: None if v is None else (round(v / 1e8, 1) if abs(v) < 1e11 else round(v / 1e8))
+r1 = lambda v: None if v is None else (lambda z: z if abs(z * 10) % 10 != 5 else round(v / 1e8, 3))(round(v / 1e8, 1)) if abs(v) < 1e11 else round(v / 1e8)   # 580.45 를 580.5 로 적으면 화면이 581 로 올린다. 반올림을 두 번 하지 않게 이 꼴만 자세히
 for g in sorted(glob.glob(f'{D}/detail-*.json')):
     d = json.load(open(g)); asof = max(asof, d.get('asof', ''))
     if d.get('cols'): cols, names = d['cols'], d['names']
@@ -68,6 +68,8 @@ def prior(co, path):
     for c, r in json.load(open(path)).items():
         if c not in co: continue
         R = co[c][7]; at = lambda q: (lambda i: R[i] if 0 <= i < len(R) else None)(Q.index(q) - co[c][6]); y = r['q'][:4]; o3, o4 = at(r['q']), at(y + 'Q4'); n1 = at(f'{int(y) + 1}Q1')
+        if not o3 and n1 is not None:   # 올해 상장해 지난해 3분기 보고서가 없는 곳: 이번 보고서에 적힌 1년 전 석 달을 그대로 쓴다 (리센스메디컬 순손실 24.98억)
+            was[c] = {'q': r['q'], 'v': [round(r['v'][k][0], 1) if k in r['v'] and k in IS else None for k in cols], 'no': r['no'], 'say': 0, 'cut': y + 'Q4'}
         if not o3: continue
         dif = {k: (v[0], o3[C[k]]) for k, v in r['v'].items() if o3[C[k]] is not None and abs(v[0] - o3[C[k]]) > max(.3, abs(o3[C[k]]) * .002)}
         if not dif: continue
@@ -117,14 +119,15 @@ n9, n_ = prioryear.nine(co, Q, cols, HERE + '/prior-year.json', redo, was); prin
 for c, z in [*json.load(open(HERE + '/finop.json')).items(), *((c, {'rev': [*o['r'][1:], None], 'ins': 1}) for c, o in json.load(open(HERE + '/insrev.json')).items() if 'r' in o)]:
     if c not in co: continue
     v = co[c]
-    for k in ('op', 'rev'):
+    for k in ('op', 'rev', 'ni'):
         if k not in z: continue
         a, a9, b, b9, y = z[k]; w = 25 if z.get('ins') else 20
-        for q, x in (('2026Q3', a), ('2025Q3', b), ('2025Q4', None if y is None else round(y - b9, 1))):
+        h_ = [(v[7][Q.index(q) - v[6]] or [None] * 18)[C[k]] if k == 'ni' and 0 <= Q.index(q) - v[6] < len(v[7]) else None for q in ('2026Q1', '2026Q2')]; one = [('2026Q1', '2026Q2')[h_.index(None)]] if h_.count(None) == 1 else []   # 상반기 가운데 한 분기만 비었으면 1~9월에서 나머지를 빼요
+        for q, x in (('2026Q3', a), ('2025Q3', b), ('2025Q4', None if y is None else round(y - b9, 1)), *((q, round(a9 - a - next(t for t in h_ if t is not None), 1)) for q in one)):
             r = v[7][Q.index(q) - v[6]] if 0 <= Q.index(q) - v[6] < len(v[7]) else None
             if r is None or x is None or r[C[k]] is not None: continue
-            r[C[k]] = x; L = mark.setdefault(c, []); e = next((m for m in L if m[0] == Q.index(q) and m[1] == w), None)
-            if not e: L.append(e := [Q.index(q), w, [], []]); L.sort(key=lambda m: m[:2])
+            r[C[k]] = x; w_ = 27 if q in one else w; L = mark.setdefault(c, []); e = next((m for m in L if m[0] == Q.index(q) and m[1] == w_), None)
+            if not e: L.append(e := [Q.index(q), w_, [], []]); L.sort(key=lambda m: m[:2])
             e[2].append(C[k])
         n9.setdefault(c, {}).setdefault(k, [a9, b9])
 # 두뇌가 줄 이름을 읽고 표의 합으로 검산한 원문 숫자로, 아직도 빈칸인 곳만 (acctfill.json. 만드는 법은 고침-빈칸.md). 있는 값은 건드리지 않는다. 현금흐름은 빼는 데 쓴 앞 분기 값이 그대로일 때만

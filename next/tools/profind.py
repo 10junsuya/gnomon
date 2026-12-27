@@ -296,6 +296,48 @@ def abroad(cu):
                 if p.search(e[0]): B[n].add(f[:-3])
     for n, v in B.items(): cu[n] = sorted(v)
     return cu
+# 큰 고객 표(top)와 글(tc)의 이름을 상장사와 잇기. 공급망 화면이 큰 고객으로 보이는 곳이 '삼성전자에 납품하는 곳'에서 빠지지 않게
+KIN9 = re.compile(r'^(?:(?:와|과|및)?그?(?:종속|계열|자회사|관계).*|(?:등|외)(?:\d.*|다수)?|(?:[가-힣]{0,6}(?:조선소|공장|사업장|캠퍼스|법인|지점|본사)))$')
+AKA9 = {'삼성에스디아이': '삼성sdi', 'kai': '한국항공우주', '한국항공우주산업': '한국항공우주', '에이치에스효성첨단소재': 'hs효성첨단소재', 'samsungelectronics': '삼성전자', 'skhynix': 'sk하이닉스', 'lgenergysolution': 'lg에너지솔루션', 'lgdisplay': 'lg디스플레이', 'lgelectronics': 'lg전자', 'samsungsdi': '삼성sdi', 'hyundaimotor': '현대자동차', 'hyundaimobis': '현대모비스'}
+def linker(co):
+    """이름 → 종목코드들. 이름이 통째로 같거나, 뒤에 '와 그 종속기업', '거제조선소'만 붙은 것. '현대기아차'는 두 회사. '삼성그룹'처럼 묶음만 적은 것은 어느 회사인지 몰라 잇지 않는다"""
+    from procust import norm
+    by = {}; [by.setdefault(norm(v[0]), []).append(c) for c, v in co.items()]; by = {k: v[0] for k, v in by.items() if len(v) == 1 and len(k) > 1}; S = sorted(by, key=len, reverse=True)
+    def f(n):
+        k = norm(n); k = AKA9.get(k, k)
+        if re.fullmatch(r'현대[ㆍ·/및와과]?기아(?:자동)?차?(?:그룹)?', k): return [by[x] for x in ('현대자동차', '기아') if x in by]
+        if k == '현대자동차그룹': return [by['현대자동차']]
+        if k in by: return [by[k]]
+        for z in S:
+            if k.startswith(z) and len(z) > 2 and KIN9.match(k[len(z):]): return [by[z]]
+        return []
+    return f
+def bigs(cu):
+    """큰 고객 표와 글, 공급계약의 상대를 cu 에 더하고, 몫을 적은 것은 cs 에 [매출의 %, 적힌 이름, 접수번호, 별도 1, 기간]. 자회사에 판 것은 뺀다"""
+    P = open(PUB + 'prokr.js', encoding='utf-8').read(); co = json.loads(re.sub(r';?\s*$', '', P.split('window.PROKR=', 1)[1].split('\n')[0]))['co']; f9 = linker(co); B = {k: set(v) for k, v in cu.items()}; cs = collections.defaultdict(dict); n = collections.Counter(); bare = lambda s: re.sub(r'\(주\)|㈜|주식회사|\s', '', s)
+    for f in sorted(os.listdir(PUB + 'fact')):
+        c = f[:-3]; d = js(PUB + 'fact/' + f); T = d.get('top') or {}; L = []
+        if c not in co: continue
+        nm = {z[0]: z for z in T.get('nm') or []}; per = f"{T['m'][0]}년 {int(T['m'][1])}월~2026년 9월" if T.get('m') else '2026년 1~9월'
+        for i, r in enumerate(T.get('r') or []):
+            if len(r) > 4 and r[4] == 1: continue
+            a = nm.get(i); L.append((a[1] if a else r[0], [a[2]] if a and a[2] else [] if a else f9(r[0]), r[2], T.get('no'), int(bool(T.get('sep'))), per, '큰 고객 표'))
+        for r in (d.get('tc') or {}).get('r') or []: L.append((r[0], [r[1]] if r[1] else f9(r[0]), None if r[5] or r[4] else r[2], d['tc'].get('no'), 0, r[3] or '', '글'))
+        for e in d.get('cust') or []:
+            if len(e) > 5 and e[5] == 1: continue
+            p = next((q[1] for q in e[2] if q[1] is not None and 0 < q[1] <= 100 and q[3:4] == ['전체'] and not (q[4:5] or [0])[0]), None); L.append((e[0], [e[1]] if e[1] else f9(e[0]), p, d.get('rc') or '', 0, f"{d.get('y')}년", '사업보고서'))
+        for x in d.get('deal') or []:
+            if x['k'] == 'con' and x.get('live') and x.get('w') and not x.get('sub'):
+                for w in re.split(r' ?, ?| 및 (?!그)| ?/ ?', x['w']): L.append((w, f9(w), None, x['no'], 0, '', '계약'))
+        for name, K, p, no, sep, per, src in L:
+            for k in K or ([bare(name)] if bare(name) in cu else []):
+                if k == c: continue
+                if c not in B.setdefault(k, set()): B[k].add(c); n[src] += 1
+                if p is not None and 0 < p <= 100.5 and c not in cs[k]: cs[k][c] = [round(p, 1), name[:40], no or '', sep, per]
+    print('큰 고객으로 더한 줄', dict(n), '몫이 있는 줄', sum(map(len, cs.values()))); return {k: sorted(v) for k, v in sorted(B.items()) if v}, {k: v for k, v in sorted(cs.items()) if v}
+def cu_only():
+    """고객 줄만 새로"""
+    p = PUB + 'find.js'; s = open(p, encoding='utf-8').read(); o = json.loads(s[s.index('=') + 1:].rstrip().rstrip(';')); o['cu'], o['cs'] = bigs(abroad(buyers())); open(p + '.new', 'w', encoding='utf-8').write('window.PROFIND=' + json.dumps(o, ensure_ascii=False, separators=(',', ':')) + ';'); os.replace(p + '.new', p)
 def same9(t, m):
     """돈육, 비육돈, 생돈은 돼지고기, 육계와 도계육은 닭고기. 같은 것을 다른 말로 적은 회사도 함께 찾게 뒤에 붙여요. 사료, 백신, 돼지고기가 아닌 '포크'(부품)는 빼요"""
     if re.search(r'사료|백신|양돈용|양계용|기자재|비료|약$', t): return m
@@ -442,7 +484,7 @@ def main(src, repo):
     for c in E:
         for k in E[c]: E[c][k].sort(reverse=True); E[c][k] = E[c][k][:12]
     putgoods(); F = facts(); reorgs(E); amounts(E, last); dates(E); px = parts(E); sides(E, last)
-    out = {'asof': last, 'ev': E, 'f': F, 'cu': abroad(buyers()), 'su': sellers(), 'px': px, 'rm': raws()}; s = 'window.PROFIND=' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';'; open(PUB + 'find.js', 'w', encoding='utf-8').write(s)
+    cu, cs = bigs(abroad(buyers())); out = {'asof': last, 'ev': E, 'f': F, 'cu': cu, 'cs': cs, 'su': sellers(), 'px': px, 'rm': raws()}; s = 'window.PROFIND=' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';'; open(PUB + 'find.js', 'w', encoding='utf-8').write(s)
     print('사건', len(E), {k: sum(k in v for v in E.values()) for k, _ in EV}, f'{len(s) / 1e6:.1f}MB', last); print('못 넣은 제목', un.most_common(25)); print('사실', {k: sum(k in v for v in F.values()) for k in ('rate', 'cust', 'ord', 'inv')})
     P = [re.compile('|'.join(ONE.get(p) or rx(p) for p in w)) for w in W]; ALL = re.compile('|'.join(f'(?:{p.pattern})' for p in P)); IX = [{} for _ in W]
     for f in sorted(os.listdir(src)):
@@ -504,7 +546,7 @@ def amounts(E, last):
 AMTS = ('cb', 'bw', 'eb', 'paid', 'both', 'buy', 'sell', 'acq', 'disp', 'fac', 'con', 'end', 'guar', 'law'); PCTS = ('con', 'end', 'fac', 'acq', 'disp')
 def again():
     """공시 목록은 그대로 두고 fact 에서 온 숫자만 새로"""
-    p = PUB + 'find.js'; s = open(p, encoding='utf-8').read(); o = json.loads(s[s.index('=') + 1:].rstrip().rstrip(';')); a = o['f']; o['f'] = b = facts(); o['cu'] = abroad(buyers()); o['su'] = sellers(); putgoods(); reorgs(o['ev']); amounts(o['ev'], o['asof']); dates(o['ev']); o['px'] = parts(o['ev']); sides(o['ev'], o['asof']); o['rm'] = raws()
+    p = PUB + 'find.js'; s = open(p, encoding='utf-8').read(); o = json.loads(s[s.index('=') + 1:].rstrip().rstrip(';')); a = o['f']; o['f'] = b = facts(); o['cu'], o['cs'] = bigs(abroad(buyers())); o['su'] = sellers(); putgoods(); reorgs(o['ev']); amounts(o['ev'], o['asof']); dates(o['ev']); o['px'] = parts(o['ev']); sides(o['ev'], o['asof']); o['rm'] = raws()
     if len(b) < len(a) * .9: raise SystemExit(f'회사가 너무 줄었어요: {len(a)} -> {len(b)}')
     open(p + '.new', 'w', encoding='utf-8').write('window.PROFIND=' + json.dumps(o, ensure_ascii=False, separators=(',', ':')) + ';'); os.replace(p + '.new', p); print('회사 찾기의 사실', {k: (sum(k in v for v in a.values()), sum(k in v for v in b.values())) for k in ('rate', 'cust', 'ord', 'inv')})
-if __name__ == '__main__': split_only() if sys.argv[1:] == ['--split'] else cap_only(sys.argv[2]) if sys.argv[1:2] == ['--cap'] else again() if sys.argv[1:] == ['--fact'] else main(sys.argv[1], sys.argv[2])
+if __name__ == '__main__': cu_only() if sys.argv[1:] == ['--cu'] else split_only() if sys.argv[1:] == ['--split'] else cap_only(sys.argv[2]) if sys.argv[1:2] == ['--cap'] else again() if sys.argv[1:] == ['--fact'] else main(sys.argv[1], sys.argv[2])

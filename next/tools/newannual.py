@@ -19,4 +19,11 @@ def main(src, fil, dst):
                     x['reports'][m[1]] = {'biz': b, 'r': m[4], 'd': m[3]}; json.dump(x, gzip.open(o, 'wt', encoding='utf-8', compresslevel=1), ensure_ascii=False); n.append(x['name']); continue
         os.path.lexists(o) or os.symlink(p, o)
     print('새 사업보고서', len(n), n)
-if __name__ == '__main__': main(*sys.argv[1:4])
+def stub(fil, dst):
+    """받아 둔 사업보고서가 없는 상장사(새로 상장): 빈 파일을 둬 분기보고서에서 읽은 것이라도 실리게"""
+    t = open(os.environ.get('PROKR') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '../public/prokr.js'), encoding='utf-8').read(); C = json.JSONDecoder().raw_decode(t[t.index('{'):])[0]['co']; n = 0
+    for c, v in C.items():
+        o = os.path.join(dst, c + '.json.gz')
+        if not os.path.lexists(o) and os.path.exists(os.path.join(fil, c + '.txt.gz')): json.dump({'code': c, 'k': '', 'name': v[0], 'reports': {}, 'src': ''}, gzip.open(o, 'wt', encoding='utf-8'), ensure_ascii=False); n += 1
+    print('사업보고서가 없는 회사', n)
+if __name__ == '__main__': stub(*sys.argv[2:4]) if sys.argv[1] == '--stub' else main(*sys.argv[1:4])

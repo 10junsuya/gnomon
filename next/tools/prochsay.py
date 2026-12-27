@@ -14,7 +14,7 @@ def num(s):
     s = s.replace(' ', ''); m = re.fullmatch(r'(\d[\d,]*(?:\.\d+)?)(?:원|천원|백만원|억원)?', s); return float(m[1].replace(',', '')) if m else 0.0 if s in ('-', '－', '') else None
 def unit(l):
     m = re.search(r'단위\s*[:：;]?\s*(백만원|천원|억원|원)', l.replace(' ', '')); return U[m[1]] if m else None
-TEN = re.compile(r'(?:10 ?%|10 ?퍼센트|100분의 ?10) ?(?:을|를|의)? ?(?:이상|초과|상회|넘).{0,60}(?:고객|거래처|매출처|거래 ?상대방|곳|개사)|(?:고객|거래처|매출처).{0,60}(?:10 ?%|10 ?퍼센트) ?(?:을|를|의)? ?(?:이상|초과|상회|넘)')
+TEN = re.compile(r'(?:10 ?%|10 ?퍼센트|100분의 ?10) ?(?:을|를|의)? ?(?:이상|초과|상회|넘).{0,60}(?:고객|거래처|매출처|거래 ?상대방|유통사|곳|개사)|(?:10 ?%|10 ?퍼센트) ?(?:을|를)? ?(?:이상|초과)(?:을|를)? 차지하는 [^.|]{2,40}(?:으로부터의|에 대한) ?(?:영업 ?수익|매출)|(?:고객|거래처|매출처).{0,60}(?:10 ?%|10 ?퍼센트) ?(?:을|를|의)? ?(?:이상|초과|상회|넘)')
 WHO_ = re.compile(r'고객|거래처|매출처|업체|회사|기업|그룹|^\W?[가-하A-Z]\W?$|^[A-Z]{1,2}\W?[사社]|[A-Z가-하] ?(?:사|社)$|은행|공사$|공단$|Ltd|Inc|Corp|Co\b', re.I); NOWHO = re.compile(r'자산|부채|매출$|수익$|이익|비용|부문|대한민국|한국$|중국$|미국$|베트남$|유럽$|일본$|아시아|기타|재화나|시점에|걸쳐|국가$|아프리카|아메리카|오세아니아|^국[내외]$|해외|^외국$|채권|관련 금액|사업부|지배기업$')
 NONE = re.compile(r'(?:고객|거래처|매출처|거래 ?상대방).{0,30}(?:없|존재하지|해당 ?사항)|해당 ?사항 ?(?:이 ?)?없')
 BADN = re.compile(r'^(?:합 ?계|소 ?계|계|기 ?타|총 ?.*|매출액?|수 ?익.*|비 ?율|비 ?중|구 ?분|부 ?문|고객 ?(?:유형|구분)|주요 ?고객.*합계|주요 ?고객(?:사|명)?|.*합계|당 ?분?기.*|전 ?분?기.*|3개월|누 ?적|누계|영업수익|외부 ?고객.*|.*부문|국내|해외|그 외.*|기업전체.*|\d.*)$')
@@ -164,7 +164,7 @@ def top1(L, no, rev, big=None):
             if q and LAST[0]: p = [b if z[3] and abs(z[1] / LAST[0] * 100 - x) < .06 < 1 < abs(b - x) else x for z, x, b in zip(R, p, q)]   # 회사가 지난해 매출로 잘못 나눈 비중(젬백스)
             if q and any(a and b and not .4 < a / b < 2.5 for a, b in zip(p, q)): continue   # 칸을 잘못 짚었을 수 있어요
             if None in p or 9.4 <= max(p) <= 100.5 and sum(p) <= 104 and len(R) <= 15:
-                o['r'] = [['10%를 넘는 고객 모두' if re.search(r'10 ?% ?(?:이상|초과)', n) else ('고객 ' if re.fullmatch(r'\W?[A-Z가-하]\W*(?:\(?\*?주?\d*\)?)?', n) else '') + re.sub(r'\s*\(?\*+\d*\)?$|\s*\(주 ?\d+\)$', '', re.sub(r'^주요 ?고객 ?매출 ?', '고객 ', n))[:40], round(a, 1), None if x is None else round(x, 1), t] for (n, a, t, _), x in zip(R, p)]; return o
+                o['r'] = [['10%를 넘는 고객 모두' if re.search(r'10 ?% ?(?:이상|초과)', n) else ('고객 ' if re.fullmatch(r'\W?[A-Z가-하]\W*(?:\(?\*?주?\d*\)?)?', n) else '') + re.sub(r'\s*\(?\*+\d*\)?$|\s*\(주 ?\d+\)$', '', re.sub(r'^주요 ?고객 ?매출 ?', '고객 ', n))[:40], round(a, 4), None if x is None else round(x, 1), t] for (n, a, t, _), x in zip(R, p)]; return o
         if LASTNO.search(s): seen = 1; continue   # '올해는 다음과 같으며, 지난해는 없습니다'
         if NONE.search(s) and '|' not in s and not (re.search('전 ?분?기', s) and not re.search('당|2026', s)): none = none or s
         elif re.search(r'[A-Z] ?사(?:와|로부터|에 대한|가|이)[^.]{0,30}발생', s) and '|' not in s: say = say or s
@@ -376,7 +376,7 @@ def plain(text, rev, kind='연결'):
         for v, sep in B:
             P_ = [a / v * 100 for _, a, *_ in R]; Z = [abs(b - x[3]) for b, x in zip(P_, R) if x[3] is not None]
             if Z and max(Z) <= 1.3 and max(P_) >= 9.4 and sum(P_) <= 101 or not Z and re.search(r'누 ?적', h2) is None and '3개월' not in h2 and 9.4 <= max(P_) and sum(P_) <= 100.5 and '주석' in next((x for x in reversed(L[:i]) if x.startswith('## ')), ''):
-                z = {'no': m[1], 'r': sorted([[('고객 ' if re.fullmatch(r'\W?[A-Z가-하]\W*', n) else '') + re.sub(r'\s*\(?\*+\d*\)?$|\s*\(주 ?\d+\)$', '', n), round(a, 1), round(x if x is not None else b, 1), t] for (n, a, t, x), b in zip(R, P_)], key=lambda r: -r[1])[:12], **({'sep': 1} if sep else {})}
+                z = {'no': m[1], 'r': sorted([[('고객 ' if re.fullmatch(r'\W?[A-Z가-하]\W*', n) else '') + re.sub(r'\s*\(?\*+\d*\)?$|\s*\(주 ?\d+\)$', '', n), round(a, 4), round(x if x is not None else b, 1), t] for (n, a, t, x), b in zip(R, P_)], key=lambda r: -r[1])[:12], **({'sep': 1} if sep else {})}
                 if not best_ or z['r'][0][2] > best_['r'][0][2] + .5 and bool(best_.get('sep')) >= sep: best_ = z
                 break
     if best_: best_.update(when(L))

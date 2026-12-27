@@ -4,6 +4,7 @@ import fs from 'fs'; import {intro, leftOut} from '../src/prodelta.js'; globalTh
 for (const t in P.co) { const one = js(`one/${t}.js`, '"]='); F[t] = js(`fact/${t}.js`, '"]='); if (!one) continue; const z = intro(P, t, one); if (!z) continue; n++; const s = z.s;
   if (/undefined|NaN|null/.test(s)) bad.push([t, s]); const m = / 비중은 (.*?)예요\./.exec(s); if (m && !/지역별/.test(s)) { const v = [...m[1].matchAll(/ (\d+(?:\.\d+)?)%/g)].map(x => +x[1]); if (v.some((x, i) => i && x > v[i - 1] + .01) && one.s?.every((x, i, a) => !i || x[1] <= a[i - 1][1])) bad.push([t, '큰 차례가 아님', s]); }
   if (/이 밖에 .*%도 있어요/.test(s)) { add++; if (k++ < show) console.log(P.co[t][0], '|', s); } delete F[t]; }
-const at = (c, r) => { F[c] = js(`fact/${c}.js`, '"]='); const s = intro(P, c, js(`one/${c}.js`, '"]=')).s; if (!r.test(s)) bad.push([c, P.co[c][0], s]); };
+/* 아래 셋은 사업보고서 표의 시험이라 올해 표(now)를 빼고 본다 */
+const at = (c, r) => { F[c] = js(`fact/${c}.js`, '"]='); if (F[c]) F[c].now = null; const s = intro(P, c, js(`one/${c}.js`, '"]=')).s; if (!r.test(s)) bad.push([c, P.co[c][0], s]); };
 at('017250', /45\.3%.*27\.6%.*용역 12\.4%.*8\.9%/); at('000150', /39\.4%/); at('016920', /상품 37\.7%/);
 console.log('첫 줄', n, '덧붙인 곳', add, '떨어짐', bad.length); bad.slice(0, 12).forEach(b => console.log(...b)); process.exit(bad.length ? 1 : 0);

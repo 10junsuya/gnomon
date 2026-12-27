@@ -1,7 +1,7 @@
 // 지난 질문 바꾸기 시험. ① 답을 아는 질문을 회사마다 만들어 바뀐 숫자가 맞나 ② 우리 자료에 없는 것을 물은 덫에서 아무것도 바꾸지 않나 ③ 다른 회사 이름, 비슷한 이름에 속지 않나
 // node tools/test_prev.mjs 묶은파일 (prev 를 내보내는 것)
 import fs from 'fs'; const file = process.argv[2]; process.argv = [process.argv[0], process.argv[1], file, '000000']; const {ctxOf, L, P, ld, PB} = await import('./test_ir.mjs'); (0, eval)(fs.readFileSync(PB + 'askback.js', 'utf8'));
-const won = v => { const a = Math.abs(v); return (a >= 1e4 ? `${Math.floor(a / 1e4)}조 ${Math.round(a % 1e4).toLocaleString('ko-KR')}억` : a >= 10 ? `${Math.round(a).toLocaleString('ko-KR')}억` : `${+a.toFixed(1)}억`) + ' 원'; };
+const won = v => { const a = Math.abs(v); return (a >= 1e4 ? `${Math.floor(a / 1e4)}조 ${Math.round(a % 1e4).toLocaleString('ko-KR')}억` : a >= 10 ? `${Math.round(a).toLocaleString('ko-KR')}억` : `${+a.toFixed(a >= 1 ? 1 : 2)}억`) + ' 원'; };
 const TRAP = ['환율이 50원 떨어지면 영업이익이 얼마나 줄어듭니까?', '비상상제품 가동률은 몇 %입니까?', '올해 배당은 얼마로 생각하십니까?', '광고비가 30억 원으로 늘었는데 계속 이렇게 쓰실 건가요?', '젤리빈 매출은 얼마입니까?', '남극 매출이 12% 줄었는데 언제 회복됩니까?', '가입자 한 사람 매출이 35,000원이었는데 하반기 전망은?', '우주엘리베이터 영업이익은 언제 흑자가 됩니까?', '판매가격은 언제 올립니까?', '시장 점유율이 20%였는데 늘어납니까?', '과징금이 나오면 얼마로 보십니까?'];
 let n = 0; const bad = [], all = Object.keys(P.co).filter(c => P.co[c][7]).filter((_, i) => i % 3 === 0); let hit = 0, ask = 0;
 for (const t of all) {

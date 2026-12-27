@@ -39,9 +39,10 @@ export function grave(k, flag, title) {
 }
 export const score = r => r[7]?.[0] ?? -3;
 /* 묶음마다 [차례 값, 보일 줄부터 세운 공시들, 급한 일인가]. byCo 면 회사마다 한 묶음, 아니면 갈래마다. 급한 일은 원문을 못 읽었어도 앞에 서고, 그 밖에는 원문을 읽은 줄을 앞에 보인다 */
+const ten = r => (r[6]?.[1] >= 10 && !['perf', 'rep', 'x'].includes(r[3]) ? 1 : 0);   // 한 회사에 여럿이면 10% 넘는 것이 앞에 (동원모빌리티: 보증 101억보다 483억)
 export function packs(L, byCo, T) {
   const m = new Map(), g = r => grave(r[3], r[4], T.T[r[5]]); L.forEach(r => { const k = byCo ? r[0] : r[0] + r[3] + (r[4] & 1 ? 's' : '') + (r[3] === 'x' ? r[5] : ''); m.has(k) ? m.get(k).push(r) : m.set(k, [r]); });
-  return [...m.values()].map(a => { const L = [...a].sort((x, y) => g(y) - g(x) || (g(x) && x[1] !== y[1] ? (x[1] < y[1] ? 1 : -1) : 0) || score(y) - score(x) || (x[2] < y[2] ? 1 : -1)), q = g(L[0]) || L[0][6]?.[2] ? 0 : Math.max(0, L.findIndex(r => r[6]?.[2])); return [Math.max(...a.map(score)), [L[q], ...L.filter((_, i) => i !== q)], g(L[0])]; }).sort((a, b) => (byCo ? 0 : b[2] - a[2]) || b[0] - a[0] || (a[1][0][2] < b[1][0][2] ? 1 : -1));
+  return [...m.values()].map(a => { const L = [...a].sort((x, y) => g(y) - g(x) || (g(x) && x[1] !== y[1] ? (x[1] < y[1] ? 1 : -1) : 0) || ten(y) - ten(x) || score(y) - score(x) || (x[2] < y[2] ? 1 : -1)), q = g(L[0]) || L[0][6]?.[2] ? 0 : Math.max(0, L.findIndex(r => r[6]?.[2])); return [Math.max(...a.map(score)), [L[q], ...L.filter((_, i) => i !== q)], g(L[0])]; }).sort((a, b) => (byCo ? 0 : b[2] - a[2]) || b[0] - a[0] || (a[1][0][2] < b[1][0][2] ? 1 : -1));
 }
 /* 고친 공급계약이 '바뀐' 것인지 '끝난' 것인지. 회사가 적은 까닭에 끝남, 만료, 정산이 있고 끝나는 날이 공시한 날 언저리이거나 지났을 때만 끝난 계약이라고 한다 (캐스텍코리아, 엑시큐어하이트론) */
 export function closed(r) {

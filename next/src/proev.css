@@ -20,3 +20,9 @@
 /* 60자가 넘는 원문 글은 왼쪽 맞춤, 보통 굵기로 칸 이름 아래에 */
 .term .erw > div.long { display: block; } .term .erw > div.long b { display: block; margin-top: 2px; font-weight: 400; text-align: left; line-height: 1.55; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
 .term .eh tr.gp { cursor: pointer; } .term .ev3 h2 { font-size: 14px; } .td .acts { display: flex; gap: 16px; } .td .tmid .tdu, .sk.td .tdu { padding: 0 16px; } .sk.td .tdu > li { font-size: 14px; }
+
+/* 날짜가 두 줄로 꺾이지 않게 */
+.term .eh .c1 { width: 98px; } .term .eh .c6 { width: 138px; } .term .eh .c7 { width: 86px; } .term .eh .c8 { width: 64px; } .term .eh tbody td:first-child:not(.r), .term .eh tbody td.dt:not(.r) { white-space: nowrap; } .term .eh td:first-child .evl { display: block; white-space: normal; } .term .eh .rp { display: none; font-size: 14px; font-weight: 400; color: var(--color-muted); } .term .eh td:first-child .evl { overflow-wrap: normal; word-break: keep-all; }
+@media (max-width: 1380px) { .term .eh .c6 { width: 0; } .term .eh .c1 { width: 92px; } .term .eh .c7 { width: 84px; } .term .eh .c8 { width: 60px; } .term .eh .rp { display: block; white-space: normal; line-height: 1.35; } }
+.gx > i { height: 20px; } .gx span { line-height: 20px; } .evo h2 { line-height: 1.5; margin-bottom: 2px; }
+.sn tbody td:not(.eqn):not(.sp) { white-space: nowrap; }

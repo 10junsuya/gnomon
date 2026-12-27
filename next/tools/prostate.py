@@ -158,7 +158,15 @@ def main(src, ev):
     for f in sorted(glob.glob(ev + '/*')):
         if re.search(r'(\d{6})\.json', f)[1] < '202401': continue
         for r in json.load(gzip.open(f, 'rt')): now = max(now, r[1]); E[r[0]].append((r[1], r[2], r[3]))
-    out = {}; n = collections.Counter()
+    out = {}; n = collections.Counter(); CON = {}
+    for f in glob.glob(H + '/../public/evx/*.js'):   # 주식 병합: [상태, 정한 날, 번호, 끝났나, 앞 주식 수, 뒤 주식 수, 새 주식이 다시 거래된 날이나 상장할 날, 제목]
+        s = open(f, encoding='utf8').read(); c = os.path.basename(f)[:-3]
+        if '병합' not in s: continue
+        for i in json.JSONDecoder().raw_decode(s[s.index(']=') + 2:])[0]['i']:
+            if i['ty'] != 'etc' or not re.match('주식 ?병합', i['t']) or i.get('off') or i['d'] < str(int(now[:4])) + '0101' or c in CON: continue
+            r = dict(z[:2] for z in i.get('raw', []) if len(z) > 1); w = re.findall(r'[\d,]{5,}', r.get('주식 수', '')); e = re.sub(r'\D', '', r.get('새 주식 상장', ''))
+            back = next((d for d, no, t in sorted(E.get(c, [])) if d > i['d'] and re.search('거래정지해제', sq(t)) and re.search('병합.*변경상장', sq(t))), ''); no_ = any(d > i['d'] and re.search('병합', t) and re.search('부결|철회|취소', t) for d, _, t in E.get(c, []))
+            if len(w) == 2 and not no_ and (back or e > now): CON[c] = ['합침' if back else '예정', i['d'], i['no'], 1, w[0], w[1], back or e, i['t']]
     for f in glob.glob(H + '/../public/evx/*.js'):   # 신청을 거둬들인 것은 제목이 아니라 '사유' 칸에 적힌다 (광명전기)
         s = open(f, encoding='utf8').read()
         if '취하' not in s: continue
@@ -180,6 +188,7 @@ def main(src, ev):
             if isinstance(z, str): z = None if o.get('halt') else o.__setitem__('halt', ['풀림', z, no, 1, z, no, '보고서에 적힌 거래정지 해제']) 
             if z and not (o.get('list') and o['list'][3] and o['list'][1] > (z[0] or d)): o['halt'] = ['정지', z[0] or d, no, 0, z[0], no, z[2], z[1]]
             elif 'halt' not in o and o.get('list') and not o['list'][3] and '우려' not in o['list'][0]: o['blind'] = 1   # 멈췄는지 이 자료로는 모른다
+        if c in CON: o['cons'] = CON[c]
         if o: out[c] = o; n.update(o.keys())
     json.dump({'asof': now, 'co': out}, open(H + '/../src/prostate.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     print(len(out), '곳', dict(n), '까지', now, os.path.getsize(H + '/../src/prostate.json') // 1024, 'KB')

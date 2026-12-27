@@ -3,14 +3,14 @@ import {useEffect, useState} from 'react';
 import {JBED} from './jbidx';
 import {jbOf, lineOf, srcs, news, apart, reasons, before, jbWon as won} from './projb';
 import {useEvx, useFile, evEvery as evAll} from './ProEvh';
-import {delta, ev, top4, intro, cut1, LQ, FIN} from './prodelta';
+import {delta, ev, top4, intro, cut1, LQ, FIN, evRank} from './prodelta';
 import {firstDay, saidOf} from './mktday';
 import {niName} from './nicname';
 import {rawOf} from './evline';
 import {NOTE} from './ProSumx';
 import {noNum, agoOf, stale4} from './prowas';
 import {opWhere, niWhere} from './proopw';
-import {insSay, landSay, equitySay, bigSay, oweSay} from './pronote';
+import {insSay, landSay, equitySay, bigSay, noOnce, oweSay} from './pronote';
 import {cutNow, again, away, splitNote, splitOf, splitSay} from './prosplit';
 import {mixOf} from './newco';
 import {tidy, gist} from './protidy';
@@ -43,20 +43,24 @@ function useNews(t, P, D, c) {
   const G0 = delta({P, t, D, X, one: window.PROONE?.[t], W: null}).map(g => ({...g, a: g.a.map(x => ({...x, id: `y:${x.id}`}))})), E = top4(ev(P, t, D, X)).map(x => ({...x, id: `y:${x.id}`})); return {J: null, G: noNum(P, t) ? [] : heard(G0.length ? addWhy(t, G0, LQ) : G0), E, X, N: null};
 }
 /* 소개 바로 아래 세 줄: 이익, 큰 공시, 다가오는 날. 아래 묶음에서 옮겨 온 것이라 거기서는 뺀다 */
-const headEv = E => E.find(x => !/more$/.test(x.id) && !/ 새 (?:일|계약)이 아니/.test(x.s));
-const topOf = ({J, G, N}, P, t, D) => { const r = D?.[LQ], y = agoOf(D, LQ), s = noNum(P, t) || J?.fs === '연결' && apart(J, r) ? '' : gist(P.ins?.[t] && r ? {...r, rev: null} : r, y, G, mixOf(t, {rev: r?.rev, was: y?.rev}), N); return [s, N && s ? niName(N, r, y) : null]; };
+const headEv = E => evRank(E.filter(x => !/more$/.test(x.id) && !/ 새 (?:일|계약)이 아니/.test(x.s)))[0];
+/* 장부에 더 잔 값이 있으면(−16.46과 −16.5) 그것으로. 첫 줄과 아래 줄이 1억씩 어긋나지 않는다 */
+const finer = (r, J, i) => (r && J?.head ? {...r, ...Object.fromEntries(['rev', 'op', 'ni'].filter(k => r[k] && J.head[k]?.[i] != null && Math.abs(J.head[k][i] - r[k]) <= .051 && String(J.head[k][i]).length > String(r[k]).length).map(k => [k, J.head[k][i]]))} : r);
+const topOf = ({J, G, N}, P, t, D) => { const r = finer(D?.[LQ], J, 0), y = finer(agoOf(D, LQ), J, 1), s = noNum(P, t) || J?.fs === '연결' && apart(J, r) ? '' : gist(P.ins?.[t] && r ? {...r, rev: null} : r, y, G, mixOf(t, {rev: r?.rev, was: y?.rev}), N); return [s, N && s ? niName(N, r, y) : null]; };
 export function Three({t, P, D, c, sel, setSel}) {
   const Z = useNews(t, P, D, c); if (!Z) return null; const {G, E, X} = Z, [s, nn] = topOf(Z, P, t, D), all = G.flatMap(g => g.a), to = ['item', 'fx', 'grp'].includes(nn?.k) ? all.find(x => (nn.k === 'fx' ? /nif$/ : /nis$/).test(x.id)) || all.find(x => /niw$/.test(x.id)) : nn && nn.k !== 'op' ? all.find(x => /niw$/.test(x.id)) : all.find(x => /opw$/.test(x.id)) || all.find(x => /^(?:h|r|y):?/.test(x.id) && /op$/.test(x.id));
   const e = headEv(E), d = firstDay(t, X, P.co[t], v => won(v / 1e8)), R = [s && {h: '이익', a: [{id: to?.id || 'y:gist', s}]}, X && {h: '큰 공시', a: [e || {id: 'y:noev', s: '7월 뒤에 난 큰 계약, 증자, 최대주주 변경, 거래소 조치 공시는 없어요.'}]}, d && {h: '다가오는 날', a: [{id: `y:${d.id}`, s: d.s}]}].filter(Boolean);
   return R.length > 0 && <section className="jb top3" aria-label="먼저 볼 세 가지"><Groups G={R} sel={sel} setSel={setSel} /></section>;
 }
+/* 순이익 묶음(없으면 실적 묶음) 끝에 한 번뿐인 돈이 있는지를 말한다 */
+const withOnce = (G, P, t) => { const g = G.find(x => x.h === '순이익') || G.find(x => x.h === '실적'), s = g && noOnce(P, t, G.filter(x => !/공시/.test(x.h)).flatMap(x => x.a).map(x => `${x.l || ''} ${x.s || ''}`).join(' ')); return s ? G.map(x => (x === g ? {...x, a: [...x.a, {id: 'y:noonce', dim: 1, s}]} : x)) : G; };
 /* 상황 장부가 있는 회사는 장부로, 없는 회사는 재무와 공시를 셈한 것으로. 어느 회사든 나온다 */
 export function JbNews({t, P, D, c, sel, setSel}) {
   const Z = useNews(t, P, D, c); if (!Z) return <section className="jb"><h2>이번 분기에 달라진 것</h2><p>불러오는 중이에요.</p></section>; const {J, E} = Z, e = headEv(E), [top, nn] = topOf(Z, P, t, D), said = x => /opw$/.test(x.id) && /영업(?:이익|손실)을 가장 크게/.test(top) || nn && (nn.k === 'item' && /nis$/.test(x.id) && new RegExp(`^그 안에서 크게 움직인 것은 [^→]*→[^→]*$`).test(x.s) && x.s.includes(nn.raw) || nn.k === 'fx' && /nif$/.test(x.id) || ['item', 'fx'].includes(nn.k) && /niw$/.test(x.id) && Math.abs(Math.max(...x.L.filter(z => z.d * x.T > 0).map(z => Math.abs(z.d))) - Math.abs(nn.d)) <= Math.abs(nn.d) * .05), /* 위의 세 줄이 이미 말한 항목 하나뿐인 줄은 뺀다. 원문은 위 줄을 누르면 나온다 */ G = Z.G.map(g => (g.h === '큰 공시' ? {h: '다른 큰 공시', a: g.a.filter(x => x.id !== e?.id && !/noev$/.test(x.id))} : {...g, a: g.a.filter(x => x.id !== e?.id && !said(x))})).filter(g => g.a.length);
-  if (J) { if (!G.length) return null; return <section className="jb"><h2>이번 분기에 달라진 것 <small>2026년 3분기와 1년 전 3분기, {J.fs} 기준. 줄을 누르면 원문이 나와요</small></h2>{J.fs === '연결' && apart(J, D?.[LQ]) && <p>위 표는 회사만의 별도 숫자이고, 여기는 자회사를 더한 {J.fs} 숫자라 값이 달라요.</p>}<Groups G={tidy(G, D?.[LQ], agoOf(D, LQ))} sel={sel} setSel={setSel} /></section>; }
+  if (J) { if (!G.length) return null; return <section className="jb"><h2>이번 분기에 달라진 것 <small>2026년 3분기와 1년 전 3분기, {J.fs} 기준. 줄을 누르면 원문이 나와요</small></h2>{J.fs === '연결' && apart(J, D?.[LQ]) && <p>위 표는 회사만의 별도 숫자이고, 여기는 자회사를 더한 {J.fs} 숫자라 값이 달라요.</p>}<Groups G={withOnce(tidy(G, D?.[LQ], agoOf(D, LQ)), P, t)} sel={sel} setSel={setSel} /></section>; }
   const none = ['rev', 'op', 'ni'].every(k => D?.[LQ]?.[k] == null), why = noNum(P, t) || (D?.[LQ] && none ? '이번 분기의 매출과 이익을 보고서에서 읽지 못해 비웠어요.' : '이 회사의 2026년 3분기 숫자를 아직 받지 못했어요.');   /* 숫자가 없으면 빈 제목만 두지 않고 까닭을 말한다 (신한서부티엔디리츠) */
   if (!Z.G.length || none) { const o = E.filter(x => x.id !== e?.id); return <section className="jb"><h2>이번 분기에 달라진 것</h2><p>{why}{/견주지 않아요\.$/.test(why) ? '' : ' 그래서 1년 전과 견주지 않았어요.'}</p>{o.length > 0 && <Groups G={[{h: '다른 큰 공시', a: o}]} sel={sel} setSel={setSel} />}</section>; }
-  return <section className="jb"><h2>이번 분기에 달라진 것 <small>2026년 3분기와 1년 전 3분기, {P.own?.includes(t) ? '이번 보고서의 별도' : P.co[t][3]} 기준. 재무와 공시를 셈한 사실이에요</small></h2><Groups G={tidy(G, D?.[LQ], agoOf(D, LQ))} sel={sel} setSel={setSel} /></section>;
+  return <section className="jb"><h2>이번 분기에 달라진 것 <small>2026년 3분기와 1년 전 3분기, {P.own?.includes(t) ? '이번 보고서의 별도' : P.co[t][3]} 기준. 재무와 공시를 셈한 사실이에요</small></h2><Groups G={withOnce(tidy(G, D?.[LQ], agoOf(D, LQ)), P, t)} sel={sel} setSel={setSel} /></section>;
 }
 const nt0 = (G, h, id, s) => { const g = G.find(x => x.h === h); if (g) g.a.splice(1, 0, {id, s}); };
 /* 소개에 적은 나누고 합친 일은 바로 아래 줄에 또 있으므로, 거기 적힐 것이면 소개에서는 짧게 */
@@ -73,7 +77,7 @@ function YSide({t, P, D, id, toNum, openEv}) {
   if (id === 'gist' || id === 'due' || id === 'noev') return <div className="tsrc aks"><h2>{{gist: '이익', due: '다가오는 날', noev: '큰 공시'}[id]}</h2><p className="pone">{{gist: '이번 3분기를 1년 전 3분기와 견준 말이에요. 숫자와 원문은 재무 탭에 있어요.', due: '정기보고서를 내야 하는 마지막 날이에요. 사업보고서는 결산 뒤 90일, 분기와 반기보고서는 45일이에요.', noev: '실적과 해명, 주주총회 알림은 큰 공시로 세지 않아요.'}[id]}</p>{id === 'gist' && <button type="button" className="open" onClick={() => toNum('ni')}>재무 탭에서 보기</button>}</div>;
   if (/^day\d{14}$/.test(id)) { const no = id.slice(3), i = X.find(z => z.no === no); return <div className="tsrc aks"><h2>{i?.t || '거래소 안내'}</h2>{saidOf(no) && <p className="pone">{saidOf(no)}</p>}{rawOf(i).length > 0 && <div className="oline erw">{rawOf(i).slice(0, 6).map(([a, b]) => <div key={a} className={String(b).length > 60 ? 'long' : ''}><span>{a}</span><b>{b}</b></div>)}</div>}<a className="open" href={dart(no)} target="_blank" rel="noopener noreferrer">공시 원문 열기</a><button type="button" className="open" onClick={() => openEv(no)}>공시 탭에서 보기</button><p className="tno">공시에 적힌 예정일이에요. 바뀌면 고친 공시가 나와요.</p></div>; }
   if (id === 'spn') return <div className="tsrc aks"><h2>1년 전과 견줄 때</h2><p className="pone">{splitNote(P, t)}</p></div>;
-  if (id === 'one') { const o = intro(P, t, one); return o && <div className="tsrc aks"><h2>무엇으로 매출을 올리나</h2><p className="pone">{o.s}</p><h3>원문<small>사업보고서{one?.y ? `, ${one.y.replace('까지 1년', '')}` : ' (2025.12)'}</small></h3><Lines a={(o.q || []).map(q => ({q: q.slice(0, 260), t: '사업보고서', no: o.r}))} />{o.k === 's' && <p className="tno">제품 이름은 보고서의 표에서 옮겨 짧게 줄였고, 비중은 그 줄의 숫자예요.</p>}</div>; }
+  if (id === 'one') { const o = intro(P, t, one); return o && <div className="tsrc aks"><h2>무엇으로 매출을 올리나</h2><p className="pone">{o.s}</p><h3>원문<small>{o.now ? '분기보고서 (2026.09)' : `사업보고서${one?.y ? `, ${one.y.replace('까지 1년', '')}` : ' (2025.12)'}`}</small></h3><Lines a={(o.q || []).map(q => ({q: q.slice(0, 260), t: o.now ? '분기보고서' : '사업보고서', no: o.r}))} />{o.k === 's' && <p className="tno">제품 이름은 보고서의 표에서 옮겨 짧게 줄였고, 비중은 그 줄의 숫자예요.</p>}</div>; }
   const x = delta({P, t, D, X, one, W: window.PROJB?.[t]?.opw, N: window.PROJB?.[t]?.niw}).flatMap(g => g.a).find(z => z.id === id) || top4(ev(P, t, D, X)).find(z => z.id === id); if (!x) return null;
   if (x.one || x.owe) { const o = x.one, L = o ? o.s : x.owe[4], no = o ? o.no : x.owe[3]; return <div className="tsrc aks"><h2>{o ? '한 번에 크게 들어온 손익' : '1년 안에 갚을 빚과 가진 돈'}</h2><p className="pone">{x.s}</p><h3>원문</h3><Lines a={L.map((q, i) => ({q, t: '보고서', no: i ? '' : no}))} />{!o && <p className="tno">가진 돈은 현금과 단기 금융자산, 갚을 빚은 재무상태표나 차입금 주석의 1년 안에 갚을 차입금과 사채예요. 만기를 늘리는 약속은 셈에 넣지 않았어요.</p>}</div>; }
   if (x.spl) return <div className="tsrc aks"><h2>나누고 합친 일</h2><p className="pone">{x.s}</p>{x.spl.q?.length > 0 && <><h3>원문</h3><Lines a={x.spl.q.map(q => ({q}))} /></>}<a className="open" href={dart(x.spl.no)} target="_blank" rel="noopener noreferrer">원문 열기</a>{x.spl.na > 0 && <p className="tno">순자산은 {x.spl.nad ? '3분기보고서의 자본변동표에 적힌 값' : '공시에 적힌 기준일의 값'}이에요.</p>}</div>;
