@@ -70,7 +70,7 @@ for c, d, no, t in R.values():
     if k not in ('x', 'rep') and ty:
         a0 = q.get('a'); a = e[0] if e else None; H_ = [x for x in hist.get((c, ty), []) if Y0 <= x < d]; B = [x for x in big.get((c, ty), [])]; top = len(B) if a and not fix and B and a >= max(x[0] for x in B) and no in (max(B)[1], max(B)[2]) else 0
         note = ('proc', -2.6) if re.search('병합|변경상장|무상증자|주식배당|액면', b) and ty == 'mkt' else ('delist', 1.2) if re.search('상장폐지|실질심사|개선기간', b) else ('fight', 1.2) if '경영권분쟁' in b else ('spare', -1.8) if '미지정' in b else ('worry', .2) if re.search('우려|예고', b) else ('ownc', .2) if k == 'ownc' and '양수도' in b else ''
-        sc, why = S.score(ty, sub, fix, off, len(H_), yrs[c], rate.get(ty, .1), e[1] if e else None, a / a0 if a and a0 else None, 1, top, note, a)
+        sc, why = S.score(ty, sub, fix, off, len(H_), yrs[c], rate.get(ty, .1), e[1] if e and not (sub and '주식' in str(e[9] or '')) else None, a / a0 if a and a0 else None, 1, top, note, a)
         if '미만의청구' in b: sc = round(sc - 1, 2)
         m = [sc, why or 0, q.get('root', no) if q.get('root', no) != no else 0]
     row = [c, d, no, k, (1 if sub else 0) | (2 if fix else 0) | (4 if off else 0) | (8 if att else 0), TI[n]]

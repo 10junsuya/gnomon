@@ -2,7 +2,7 @@
 """사업보고서에서 읽은 생산, 매입, 고객을 Pro 화면이 쓰는 모양으로 묶어요. 회사마다 public/fact/<코드>.js 하나.
 쓰기: python3 profact.py <보고서 폴더>   (make, buy, cust, deal.json.gz 는 이 폴더에 있어요)"""
 from pronames import keys
-import collections, gzip, json, os, re, sys
+import collections, difflib, gzip, json, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 from procust import norm
 import prorev
@@ -469,7 +469,7 @@ def comp(L):
     for z in L:
         if z['k'] == 'say': out.append({'k': 'say', 'n': z['n'][:10], 'q': z['z'], **({'pr': z['pr'][:10]} if z.get('pr') else {})})
         elif z['k'] == 'me': out.append({'k': 'me', 'v': z['v'], 'q': z['z'], 'who': z['who'], **{k: z[k] for k in ('mk', 'vs') if k in z}})
-        else: out.append({'k': z['k'], 't': z['t'], 'y': z['y'][:3], 'r': [[t[0], t[1], t[2], t[3][:3], t[4]] for t in z['r'][:16]], 'who': z['who'], 'src': z['src'][:160], 'ok': z['ok'], 'u': z.get('u', ''), **{k: z[k] for k in ('mk', 'vs') if k in z}})
+        else: out.append({'k': z['k'], 't': z['t'], 'y': z['y'][:8], 'r': [[t[0], t[1], t[2], t[3][:8], t[4]] for t in z['r'][:16]], 'who': z['who'], 'src': z['src'][:160], 'ok': z['ok'], 'u': z.get('u', ''), **{k: z[k] for k in ('mk', 'vs') if k in z}})
     return out
 def addrate(M, R2, y):
     """tools/prorate2.py 가 읽은 가동률 줄: 이름이 같은 줄이 있으면 빈 가동률만 채우고, 없으면 새 줄로"""
@@ -485,19 +485,57 @@ def addrate(M, R2, y):
         elif z['a'] and z['u']: r['out'] = {y: z['a']}; r['cap'] = {y: z['b']}
         M.append(r); k += 1
     return k
+GENP = re.compile(r'제조|제품|상품|사업|부문|산업|업$|생산|운영|판매')
+def parts(t): return [x for x in (re.sub(r'[^0-9a-z가-힣]', '', re.sub(r'\(?주 ?\d*\)|㈜|\(주\)|주식회사', '', p).lower()) for p in t.split(' > ')) if x]
+def samespot(a, b, tight=False, own=''):
+    """이름의 갈래만 다른 같은 공장인가: '알루미늄 휠 제조 > 알루미늄 휠 > 핸즈식스'와 '핸즈코퍼레이션 > 핸즈식스'. 서로 다른 공장이나 품목 이름이 하나씩 남으면 아니에요"""
+    A, B = parts(a), parts(b); near = lambda x, Y: any(x == y or min(len(x), len(y)) >= 4 and (x.startswith(y) or y.startswith(x) or difflib.SequenceMatcher(None, x, y).ratio() >= .8 and re.sub(r'\D', '', x) == re.sub(r'\D', '', y)) for y in Y)
+    if not any(near(x, B) for x in A): return False
+    la, lb = [x for x in A if not near(x, B) and not GENP.search(x)], [x for x in B if not near(x, A) and not GENP.search(x)]
+    if tight: return not la and not lb and near(A[-1], B) and near(B[-1], A) if A[-1] != B[-1] else not la and not lb
+    if A[-1] == B[-1]: la, lb = [x for x in la if x != own], [x for x in lb if x != own]   # 묶음 자리에 온 이 회사 이름
+    return not (la and lb)
+def twice(M, y, me):
+    """생산능력 표와 가동률 표의 갈래 이름이 달라 같은 공장이 두 줄이 된 것을 하나로. 능력이 똑같은 줄이 딱 둘이고, 한쪽에 없는 것을 다른 쪽이 가지고 있고, 값이 어긋나지 않을 때만"""
+    own = (parts(me) or [''])[0]; G = collections.defaultdict(list); k = 0
+    for r in M:
+        if r['cap'].get(y) and not r.get('h') and r['t'] != '모두': G[r['cap'][y], un_(r['u'])].append(r)
+    for a in G.values():
+        v = lambda r, w: r[w].get(y)
+        if len(a) == 3:   # 능력, 실적과 가동률, 설비마다의 능력 표까지 셋(태경산업): 가동률이 있는 한 줄에 셋 다 어긋나지 않을 때 능력만 있는 줄은 접어요
+            w = [r for r in a if v(r, 'rate') is not None]; z = [r for r in a if v(r, 'rate') is None and v(r, 'out') is None and len(r['cap']) == 1 and not r['out']]
+            if len(w) == 1 and len(z) == 1 and all(samespot(r['t'], x['t'], own=own) for r in a for x in a if r is not x): w[0]['q'] = list(dict.fromkeys(w[0]['q'] + z[0]['q'])); M.remove(z[0]); a = [r for r in a if r is not z[0]]; k += 1
+        if len(a) != 2: continue
+        p, q = a
+        if v(p, 'out') and v(q, 'out') and v(p, 'out') != v(q, 'out'): continue
+        g = 'out' if v(p, 'rate') is None and v(q, 'rate') is None else 'rate'
+        if not (v(p, g) is None) ^ (v(q, g) is None) or not samespot(p['t'], q['t'], own=own): continue
+        d = p if len(p['t'].split(' > ')) >= len(q['t'].split(' > ')) else q; e = q if d is p else p; w = p if v(p, g) is not None else q
+        n = {**d, 's': min(p.get('s') or 0, q.get('s') or 0), 'ok': w['ok'], 'q': list(dict.fromkeys(p['q'] + q['q'])), 'al': e['t']}
+        for f in ('cap', 'out', 'rate'): n[f] = {**e[f], **d[f]}
+        M[min(M.index(p), M.index(q))] = n; M.remove(q if M.count(q) else p); k += 1
+    return k
 def now9(M, Z, me):
     """올해 1~9월 가동률을 이름과 단위가 똑같은 줄에만 붙여요. 회사가 가동률을 적은 줄만"""
     f = lambda t: re.sub(r'[^0-9a-z가-힣]', '', re.sub(r'\(?주 ?\d*\)|\(\*?\d*\)|㈜|\(주\)', '', t).lower()); keep = list(HID); R = make([dict(z) for z in Z['p'] if not z.get('old')], 2026, me); HID[:] = keep; D = collections.defaultdict(list); [D[f(r['t'])].append(r) for r in R]; K = collections.Counter(f(r['t']) for r in M); k = 0
-    for r in M:
-        a = [q for q in D.get(f(r['t']), []) if q['rate'].get('2026') is not None and (not q['u'] or not r['u'] or un_(q['u']) == un_(r['u']))]
-        if len(a) != 1 or K[f(r['t'])] > 1 and not (a[0]['u'] and r['u']): continue
-        q = a[0]; v = q['rate']['2026']; w = next((w for w in q['q'] if any(abs(float(x) - v) < .051 for x in re.findall(r'\d+(?:\.\d+)?', w.replace(',', '')))), '')
+    def one(r, q):
+        nonlocal k
+        v = q['rate']['2026']; w = next((w for w in q['q'] if any(abs(float(x) - v) < .051 for x in re.findall(r'\d+(?:\.\d+)?', w.replace(',', '')))), '')
         P = [float(x) for x in re.findall(r'(\d+(?:\.\d+)?) ?%', w)]
-        if re.search(r'전 ?기\)?(?: ?\||$)|지난해', w.split('|')[0] + '|') and not re.search('당', w.split('|')[0]): continue   # 해마다 줄이 따로인 표의 지난해 줄
+        if re.search(r'전 ?기\)?(?: ?\||$)|지난해', w.split('|')[0] + '|') and not re.search('당', w.split('|')[0]): return   # 해마다 줄이 따로인 표의 지난해 줄
         F = [float(x) for x in re.findall(r'\d+(?:\.\d+)?', w.replace(',', ''))] if re.match(r'가 ?동 ?[률율]', w) else []; two = 0
         if len(F) == 3 and v == F[1] == r['rate'].get('2025') and F[0] != v and F[0] <= 300: v = F[0]; two = 1   # '가동률 | 60.19 | 60.43 | 51.80': 맨 앞이 올해
-        if len(P) > 1 and v == r['rate'].get('2025') and P[0] != v: continue   # 올해 칸이 아니라 지난해 칸을 읽었을 때
+        if len(P) > 1 and v == r['rate'].get('2025') and P[0] != v: return   # 올해 칸이 아니라 지난해 칸을 읽었을 때
         if w and 0 <= v <= 300: r['q3'] = [v, None if two else q['cap'].get('2026'), None if two else q['out'].get('2026'), q['u'], w]; k += 1
+    UQ = set()
+    for r in M:
+        a = [q for t in dict.fromkeys([r['t'], r.pop('al', r['t'])]) for q in D.get(f(t), []) if q['rate'].get('2026') is not None and (not q['u'] or not r['u'] or un_(q['u']) == un_(r['u']))]
+        if len(a) != 1 or K[f(r['t'])] > 1 and not (a[0]['u'] and r['u']): continue
+        UQ.add(id(a[0])); one(r, a[0])
+    X = [r for r in M if not r.get('q3') and r['rate'].get('2025') is not None]; Y = [q for q in R if id(q) not in UQ and q['rate'].get('2026') is not None and q['t'] != '모두']   # 표마다 갈래 이름이 달라 못 붙인 줄: 서로 하나씩만 맞을 때
+    for r in X:
+        fit = lambda r, q: bool(q['u']) and un_(q['u']) == un_(r['u']) and samespot(r['t'], q['t'], True); a = [q for q in Y if fit(r, q)]
+        if len(a) == 1 and sum(fit(x, a[0]) for x in X) == 1: one(r, a[0])
     N_ = lambda q: [x for x in re.findall(r'\d[\d,.]*', q)]
     A = [r for r in M if r.get('q3')]; S = [r for r in A if r['q3'][0] == r['rate'].get('2025') and (r['q3'][2] and r['q3'][2] == r['out'].get('2025') or len(set(N_(r['q3'][4]))) > 1 and len(N_(r['q3'][4])) > 2 and any(N_(r['q3'][4]) == N_(q) for q in r['q']))]   # 가동률도 양도(또는 줄의 숫자 모두) 지난해와 똑같은 줄: 지난해 표를 그대로 실은 것
     for r in A:
@@ -553,6 +591,7 @@ def main(src):
         y = max(ys); r = x['reports'][y]; o = {'y': int(y[:4]), 'r': r['r'], 'd': r['d']}
         HID.clear()
         if c in M: o['make'] = make(M[c]['p'], int(y[:4]), me); n['가동률을 한 번 더 읽어 넣은 줄'] += addrate(o['make'], M[c].get('r2') or [], y[:4]); o = {k: v for k, v in o.items() if k != 'make' or v}
+        if o.get('make'): n['같은 공장 두 줄을 하나로'] += twice(o['make'], y[:4], me)
         if c in B: o['buy'] = buy(B[c]['b'])
         if o.get('buy'): o['buy'] = onerow(o['buy'])
         OLD = older(L.get(c, [])); n['고쳐서 다시 낸 계약 공시'] += len(OLD)

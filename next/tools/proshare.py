@@ -22,12 +22,18 @@ def years(z, fy, q, dec):
     for k, h in enumerate(z.get('y') or []):
         m = re.search(r"20(\d\d)|(?<!\d)['’]?(\d\d)(?: ?년|[.] ?\d|년도)|FY ?(\d\d)(?!\d)", h); rg = re.search(r'1 ?[~∼-] ?(\d{1,2}) ?월|누계', h); p = re.search(r'([1-4]) ?분기|(?<!\d)([1-9]) ?월(?!~)|반기', h)
         w = '' if not p else f' {p[1]}분기' if p[1] and p[1] != '4' else f' {p[2]}월' if p[2] else ' 상반기' if '반기' in p[0] else ''
+        r6 = re.search(r'\.0?1(?:\.0?1)? ?[~∼-] ?[\'’]?(?:20)?\d\d\.(\d\d)', h)
+        if r6 and int(r6[1]) < 12: w = f' 1~{int(r6[1])}월'
+        if p and p[1] == '4' and sum('분기' in x for x in z['y']) > 1: w = ' 4분기'
+        if q and re.search('당 ?분기', h) and not p: w = ' 3분기'
         if rg and rg[1]: w = f' 1~{rg[1]}월'
         if m: O.append(f'{next(g for g in m.groups() if g)}년{w}'); continue
         g = re.search(r'제? ?(\d+) ?\(?(?:당|전|전전)?\)? ?기', h)
         if not g or not dec: return []
-        g0 = int(re.search(r'제? ?(\d+) ?\(?(?:당|전|전전)?\)? ?기', z['y'][0])[1]); top = fy + 1 if q and re.search('분기', z['y'][0]) else fy
+        g0 = int(re.search(r'제? ?(\d+) ?\(?(?:당|전|전전)?\)? ?기', z['y'][0])[1]); top = fy + 1 if q and re.search('분기', z['y'][0]) else fy - 1 if not q and re.search(r'\(전\)', z['y'][0]) else fy
         O.append(f'{(top - (g0 - int(g[1]))) % 100}년{w}')
+    if len(O) > 2 and O[0] in O[1:]:   # 같은 해가 두 번 되풀이되는 표(HMM: 가는 배와 오는 배): 앞의 묶음만
+        k = O.index(O[0], 1); O = O[:k]; z['y'] = z['y'][:k]; [r.__setitem__(3, r[3][:k]) for r in z['r']]
     return O if len(set(O)) == len(O) else []
 MKT = re.compile(r"((?:[가-힣A-Za-z0-9/·&,'()\-]+ ){0,4}?[가-힣A-Za-z0-9/·&'()\-]+?) ?시장(?: ?내)?(?:에서|의|은|에| |$|점유)")
 def market(t):
@@ -39,6 +45,18 @@ def market(t):
         if 2 <= len(x) <= 34 and not re.search(r'^(?:국내|세계|글로벌|내수|해외|국내외|전세계)$|규모|성장|경쟁|안정', x) and x.count('(') == x.count(')'): best = x
     return best
 GEO = re.compile(r'국내|내수|세계|글로벌|전국|중국|필리핀')
+YL = re.compile(r"20\d\d|(?<!\d)['’]?2\d ?년|제 ?\d+ ?\(?(?:당|전|전전)?\)? ?기|당기|전기|전전기")
+def yearfill(Z, text):
+    """칸 이름이 '시장점유율'뿐이고 해는 그 윗줄에 있는 표(녹십자웰빙, 클리오): 원문에서 해를 찾아 붙여요"""
+    L = None; w = lambda s: re.sub(r'[\s|]', '', s)
+    for z in Z:
+        if z.get('k') not in ('own', 'share') or not z.get('r') or any(YL.search(y) for y in z['y']): continue
+        if L is None: L = [l.strip() for l in text.split('\n')]; LW_ = [w(l) for l in L]
+        q = w(z['r'][0][4])[:70]; i = next((i for i, l in enumerate(LW_) if len(q) > 5 and l.startswith(q[:len(l)]) and len(l) > 5), -1); j = i
+        while j > 0 and i - j < 14 and '|' in L[j - 1]:
+            j -= 1; Y = [c.strip() for c in L[j].split('|') if YL.search(c) and len(c) < 34]
+            if len(Y) == len(z['y']) and len(set(Y)) == len(Y): z['y'] = Y; break
+    return Z
 def tidy(z, c, me, fy, q, dec, subs, K):
     """→ None(뺌, 까닭은 z['why']) 또는 고친 z"""
     def no(w): z['why'] = w; return None
@@ -49,7 +67,7 @@ def tidy(z, c, me, fy, q, dec, subs, K):
         m = re.search(rf"(?:약 ?|평균 ?)?(?:\d+(?:\.\d+)? ?[~∼-] ?)?{re.escape('%g' % z['v'])}(?:\.0)? ?%(?: ?(?:이상|내외|수준|정도|대(?=[ 를의로])|에 가까운|미만))?", z['q'])
         z['vs'] = z.get('vs') or (m[0].strip() if m else '')
         if re.search(r'고객사 내|미만', z['q'][max(0, (m or [0]) and m.start() - 30) if m else 0:(m.end() + 12) if m else 0]): return no('고객 안의 몫이거나 미만')
-        Y = [int(y) for y in re.findall(r'20(\d\d)년', z['q'])]
+        Y = [int(y) for y in re.findall(r'20(\d\d)년', z['q'][:m.start()] if m else z['q'])][-1:] or [int(y) for y in re.findall(r'20(\d\d)년', z['q'])]   # 숫자 바로 앞의 해
         if Y and max(Y) < 23: return no('오래됨')
         z['yl'] = [f'{max(Y)}년'] if Y else []; z['mk'] = h or market(z['q']); z['auto'] = not h; return z if z['mk'] else no('시장 이름 모름')
     if z['k'] == 'say' and not z.get('pr'): siblings(z, me, K, z.pop('all', None) or {norm(n) for n in z['n']})
@@ -96,6 +114,10 @@ def tidy(z, c, me, fy, q, dec, subs, K):
         if o != list(range(len(o))) and all(len(r[3]) == len(o) for r in R):
             z['yl'] = [z['yl'][i] for i in o]; z['y'] = [z['y'][i] for i in o]
             for r in R: r[3] = [r[3][i] for i in o]
+    while len(z['yl']) > 1 and all(r[3] and r[3][0] is None for r in R):   # 아직 오지 않은 칸
+        z['yl'].pop(0); z['y'].pop(0); [r[3].pop(0) for r in R]
+    z['y'], z['yl'] = z['y'][:3], z['yl'][:3]
+    for r in R: r[3] = r[3][:3]
     full = all(r[2] for r in R) if z['k'] == 'share' else all(r[1] for r in R)   # 줄마다 품목 이름이 있으면 시장 이름을 따로 안 찾아요
     if h or h == '' or full: z['mk'] = h or ''
     else:

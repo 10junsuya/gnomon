@@ -97,6 +97,7 @@ export function shape(rows0) {
 export const basisOf = (name, top) => { const f = s => { const a = /별도|개별|separate|stand-?alone|단독/i.test(s), b = /연결|consolidated|conso\b/i.test(s); return a && !b ? '별도' : b && !a ? '연결' : ''; }; return f(name) || f(top || ''); };
 /* 이번 기간의 열. 해와 분기로 하나만 가려질 때만 스스로 고른다. {i: 열, cum: 1년 누적인가}. 못 가리면 i = -1 */
 export function colOf(S, {year = 26, quarter = 4, fs = ''} = {}) {
+  fs = fsOf(fs);
   const no = {i: -1, cum: false}, X = S.heads.map((h, i) => ({i, h, ...period(h)})), old = new RegExp(`([1-4])\\s*분기|([1-4])Q`, 'i').exec((S.top || '').replace(/\d{2,4}\s*년/g, '')), tq = old ? +(old[1] || old[2]) : null, say = X.some(x => x.y != null);
   let A = X.filter(x => !x.plan && !x.diff && x.y !== 'old' && (x.y == null || x.y === 'now' || x.y === year)); if (A.some(x => x.con) && A.some(x => x.sep)) A = A.filter(x => (fs === '별도' ? x.sep : x.con)); if (say && A.some(x => x.y === year || x.y === 'now')) { if (A.some(x => x.y == null && x.q === quarter && !x.cum) && !A.some(x => x.y != null && x.q === quarter && !x.cum)) return no; A = A.filter(x => x.y != null); }
   if (S.heads.length === 1) { const x = X[0]; if (x.plan || (typeof x.y === 'number' && x.y !== year) || (typeof x.q === 'number' && x.q !== quarter) || (x.q == null && tq && tq !== quarter)) return no; return {i: 0, cum: x.cum}; }
@@ -134,7 +135,10 @@ export function solve(S, ai) {
 /* 책 한 권: 시트마다 풀고, 항목마다 가장 믿을 만한 시트의 줄을 쓴다. 셈이 맞은 줄 > 이름이 확실한 줄 > 물어볼 줄.
    fs: 이 회사가 공시하는 기준(연결, 별도). 다른 기준의 시트는 고르지 않고, 그것뿐이면 apart 로 알려 묻는다. past: 견줄 앞 분기 숫자 */
 const RANK = {sum: 3, name: 2, ask: 1};
+/* '개별'은 자회사가 없어 연결을 안 만드는 회사의 별도 재무제표다. 파일의 '별도', '개별'과 같은 기준이다 */
+export const fsOf = fs => (fs === '개별' ? '별도' : fs || '');
 export function readBook(sheets, {fs = '', past = null, year = 26, quarter = 4} = {}) {
+  fs = fsOf(fs);
   const L = sheets.map(s => { const S = shape(s.rows), P = S.lines.length > 1 && S.cols.length ? solve(S) : {}, u = unitOf(s.rows), c = S.cols.length ? colOf(S, {year, quarter, fs}) : {i: -1, cum: false}, mul = u.cur && u.cur !== 'KRW' ? 'fx' : u.mul || (c.i >= 0 && scaleOf(P, c.i, past)) || 0; /* 손실 줄의 부호: 매출과 원가, 판관비로 셈이 맞았으면 그 부호, 아니면 앞 분기 값과 견줘 정한다 */
     const want = ['rev', 'cogs', 'sga'].every(k => P[k] && P[k].st !== 'ask') ? P.rev.v.map((v, i) => (v == null || P.cogs.v[i] == null || P.sga.v[i] == null ? null : v - P.cogs.v[i] - P.sga.v[i])) : null;
     for (const k of SIGNED) { const x = P[k]; if (!x) continue; const l = S.lines.find(z => z.i === x.i), g = signOf(k, l, {past, mul: typeof mul === 'number' ? mul : 0, col: c.i, want: k === 'op' ? want : null, op: k === 'ni' && P.op && P.op.st !== 'ask' && P.op.sg !== 0 && c.i >= 0 ? P.op.v[c.i] : null}); x.sg = x.st === 'sum' ? (g === 0 && !lossOnly(l.name) ? 0 : x.flip ? -1 : 1) : g; x.v = x.sg < 0 ? l.v.map(v => (v == null ? null : -v)) : l.v; }
@@ -152,6 +156,7 @@ export const cogsBy = (rev, gp) => (rev == null || gp == null || !(rev > 0) || g
 /* 파일에 같이 적힌 지난 분기 값이 앱의 값과 다른 칸: [항목, 분기, 파일, 앱]. 석 달 열만 본다(누적, 예산, 다른 기준의 열은 뺀다). 누적 값을 분기 이름만으로 적은 열은 1~9월 합(n9)과 같으면 뺀다.
    1%와 1.5억 원 가운데 큰 쪽보다 많이 다를 때만 말한다 (반올림한 표) */
 export function pastDiff(X, D, {fs = '', skip = '2026Q4'} = {}) {
+  fs = fsOf(fs);
   const out = [], ABSK = ['cogs', 'sga', 'capex'];
   for (const [k, p] of Object.entries(X.pick)) { if (!p || p.st === 'ask' || !SLOT[k]) continue; const T = X.L[p.s], m = X.mul?.[p.s] ?? T.mul, l = T.S.lines.find(z => z.i === p.i); if (!(m > 0) || !l) continue;
     T.S.heads.forEach((h, c) => { const z = period(h); if (typeof z.y !== 'number' || z.plan || z.diff || z.cum || z.mon != null || !(z.q >= 1 && z.q <= 4) && z.q !== 'end' || z.q === 'end' && SHEET(k) !== 'BS' || z.sep && fs !== '별도' || z.con && fs === '별도') return; const q = `20${String(z.y).padStart(2, '0')}Q${z.q === 'end' ? 4 : z.q}`, a = D[q]?.[k], v0 = l.v[c]; if (q === skip || a == null || v0 == null) return;

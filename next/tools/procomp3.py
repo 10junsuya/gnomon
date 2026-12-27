@@ -8,9 +8,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import prochk, procomp
 from procomp import SHR, ETC, SUM, ME, EMP, num, who_is, source, n_, YR
 from procust import Known, clean, norm
+from proshare import yearfill
 from custsay import HOLD
 FI = os.environ.get('FILINGS', '/tmp/filings-kr')
-YC = re.compile(r"(?:제? ?\d{1,2} ?\(?(?:당|전|전전)?\)? ?기 ?(?:\d ?분기|반기)?|(?:20)?\d\d ?년(?:도|말)? ?(?:\d{1,2} ?월(?:말)?|[1-4] ?분기|[1-4]Q|상반기)?(?: ?누적| ?말)?|20\d\d(?:\.\d{1,2})?\.?|(?:20)?\d\d[.\-']? ?[1-4]Q|당 ?분기|전기|전전기)(?: ?\([^)]{1,14}\))?")
+YC = re.compile(r"(?:제? ?\d{1,2} ?\(?(?:당|전|전전)?\)? ?기 ?(?:\d ?분기|반기)?|(?:20)?\d\d ?년(?:도|말)? ?(?:\d{1,2} ?월(?:말)?|[1-4] ?분기|[1-4]Q|상반기|당 ?분기|현재)?(?: ?누적| ?말)?|20\d\d(?:\.\d{1,2})?\.?|(?:20)?\d\d[.\-']? ?[1-4]Q|당 ?분기|전기|전전기)(?: ?\([^)]{1,14}\))?")
 yc = lambda s: bool(YC.fullmatch(s.strip()))
 SC = lambda c: bool(SHR.search(re.sub(r'\s', '', c))) and not re.search('출 ?처|자 ?료', c)
 def fix(T):
@@ -148,7 +149,7 @@ def main(src, deals, cu, dst, ch=None):
         t = gzip.open(os.path.join(FI, f), 'rt', encoding='utf-8').read(); m = re.search(r'rcpNo=(\d{14})', t[:400])
         if not m or '보고서 (2026.09)' not in t[:200]: continue
         me = json.load(gzip.open(p, 'rt', encoding='utf-8'))['name']; R = [z for z in read(part2(t), K, me, {norm(e['n']) for e in C.get(c, {}).values()}) if z['k'] in ('share', 'own', 'say', 'me')]
-        R = keep(c, me, R, {norm(x) for x in (CS.get(c) or {}).get('subs') or []}, K) if R else R
+        yearfill(R, part2(t)); R = keep(c, me, R, {norm(x) for x in (CS.get(c) or {}).get('subs') or []}, K) if R else R
         for h in HP.get(c, []):   # 규칙으로 못 읽는 꼴은 원문을 보고 적어 뒀어요. 그 줄이 이번 보고서에 그대로 있을 때만
             if all(re.sub(r'\s', '', q) in re.sub(r'\s', '', t) for q in ([p for r in h['r'] for p in r[2].split(' // ')] if 'r' in h else [h['q']])):
                 R.append({'k': 'own', 't': h['mk'], 'y': h['y'], 'r': [['me', a, '', v, q] for a, v, q in h['r']], 'who': h['who'], 'src': h['src'], 'ok': 0, 'me': True, 'mk': h['mk']} if 'r' in h else {'k': 'me', 'z': h['q'], 'v': float(h['v']), 'who': h['who'], 'src': h['src'], 'mk': h['mk'], 'vs': h['vs']})

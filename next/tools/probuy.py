@@ -145,7 +145,7 @@ def table(R, pre, unit, tp=''):
         if bad: continue
         prev = row; S = []
         if sup and sup[0] >= d and not (d and sup[0] == d and len(r) > 1 and re.search(r'외$|外|\(주\)|㈜', r[1])):
-            for q in (e for q0 in pieces(re.sub(r'(?<=[가-힣A-Za-z)])(?:와|과) (?=[가-힣A-Z(㈜])| 및 ', ', ', re.sub(r'\(\*+\d*\)(?=\s*\S)', ', ', row[sup[0]]))) for e in (q0.split('/') if re.fullmatch(r'[^/]{5,}/[^/]{5,}', q0) else [q0])):
+            for q in (e for q0 in pieces(re.sub(r'(?<=[가-힣A-Za-z)])(?:와|과) (?=[가-힣A-Z(㈜])| 및 |(?<=[가-힣]㈜) (?=[가-힣]{2,}㈜|㈜[가-힣])', ', ', re.sub(r'\(\*+\d*\)(?=\s*\S)', ', ', row[sup[0]]))) for e in (q0.split('/') if re.fullmatch(r'[^/]{5,}/[^/]{5,}', q0) else [q0])):
                 q = clean(q); m = re.match(r'(?:국내|중국|일본|미국|독일|베트남|인도|태국|유럽|대만)(?=[가-힣A-Z(㈜])(.{3,})$', q)
                 if m and KN and KN.why(q)[:2] != 'co' and KN.why(m[1])[:3] == 'co:': q = m[1]   # '중국사조동아원'처럼 나라와 회사가 붙은 것
                 if q and (good(q) == 1 or KN and (KN.why(q)[:3] == 'co:' or KN.why(q) == 'law' and re.fullmatch(r'[가-힣]{2,10}(?:주식회사|㈜|\(주\))|(?:주식회사|㈜|\(주\)) ?[가-힣]{2,10}', q)) or re.fullmatch(r'[가-힣]{2,10}(?:\([가-힣]{2,4}\))? ?[가-힣]{0,12} ?유한(?:책임)?(?:회사|공사)', q)) and (LAW.search(q) or not NOSUP.search(q)) and not OGEN.search(q):
@@ -424,7 +424,26 @@ def late(z, me):
         if len(W) > 1 and ',' not in t and any(not LW.search(y) or re.search(r'지점$|(?:㈜|\(주\))\S+ \S', y) for y in W): continue   # '에이치엘비(주)헬스케어', '(주)드림텍 인탑스(주)수원지점': 어디서 끊을지 모름
         if any(norm(y) == norm(me) or norm(y) in own.split('|') or norm(y) and norm(y) in own for y in W): continue
         return W, m
+    e = re.fullmatch(r"([A-Z][A-Za-z.&\-' ]{2,44}?) ?(?:외|外|등)", c[-1])   # 'INVISTA 외': 법인 표시가 없는 영어 이름이 끝 칸에
+    if e and last < len(c) - 1 and good(e[1]) == 1 and not re.search(r'^(?:Bushing|OEM|ODM)', e[1]): return [e[1]], 1
     return [], 0
+def blankcell(a):
+    """표 글에는 합쳐진 칸과 빈 칸이 똑같이 '없는 칸'으로 나와요. 가르는 법: 앞뒤의 품목이 모두 제 매입처를 따로 적었는데 '기타' 줄에만 없으면 빈 칸이에요(금호건설).
+    같은 묶음에 이름 없는 품목이 '기타' 말고도 있으면 칸이 합쳐진 표예요(HD현대중공업의 강재와 의장재)."""
+    k = 0; own = lambda z: any(norm(re.sub(r'\(주\)|㈜|주식회사', '', s))[:4] in norm(z['q']) for s in z['s']); G = collections.defaultdict(list)
+    for z in a:
+        if z.get('q'): G[z['tb']].append(z)
+    for v in G.values():
+        v = sorted(v, key=lambda z: z['l']); i = 0
+        while i < len(v):
+            if not v[i]['s'] or not own(v[i]): i += 1; continue
+            j = i + 1
+            while j < len(v) and v[j]['s'] == v[i]['s'] and not own(v[j]): j += 1
+            w = v[i + 1:j]
+            if w and all(re.match(r'기 ?타|그 ?외|그 ?밖', z['i']) for z in w) and sum(bool(z['s']) and own(z) for z in v) >= 3 and not any(z['s'] and not own(z) and z not in w for z in v):
+                for z in w: z['s'], z['c'], z['m'] = [], [], 0; k += 1
+            i = j
+    return k
 def main(src, deals, dst):
     REV = prochk.revenue(os.path.join(os.path.dirname(os.path.abspath(__file__)), os.environ.get('PROKR', '../public/prokr.js')))
     global KN; KN = K = Known(src, deals); O = {}; ODD = []; DL = json.load(gzip.open(deals)); n = collections.Counter(); two = False
@@ -463,7 +482,7 @@ def main(src, deals, dst):
         if e: a = e; n['셋째 읽는 법을 쓴 회사'] += 1
         n['두 번째 읽는 법으로 읽은 회사'] += two and not w; n['줄을 고르게 펴서 더 읽은 회사'] += w % 2; two = False
         for z in a if e else ():   # 셋째로 읽으며 매입처 이름을 잃지 않게
-            if not z['s'] and z['i'] in SN: z['s'], z['c'] = SN[z['i']]
+            if not z['s'] and z['i'] in SN and sum(q['i'] == z['i'] for q in a) == 1: z['s'], z['c'] = SN[z['i']]   # 국내와 수입 두 줄로 갈린 품목(BGF에코머티리얼즈)은 어느 줄의 것인지 몰라요
         if f[:6] in HAND: a = hand(HAND[f[:6]], x['reports'][y]['biz'], a, K); n['손으로 옮긴 회사'] += any(z['tb'] == 90000 for z in a)
         W1 = {'원': 1, '천원': 1e3, '만원': 1e4, '백만원': 1e6, '억원': 1e8, '조원': 1e12}; rev = REV(f[:6], y[:4]) or max([d.get('base') or 0 for d in DL.get(f[:6], [])] or [0]); m = {}
         TS = collections.defaultdict(float); us = {}
@@ -515,6 +534,7 @@ def main(src, deals, dst):
         cv = prochk.cover([(z['tb'], z['a'], z['T']) for z in a])
         for z in a: z['cv'], z['cs'] = cv[z['tb']]; z.pop('T'); z.pop('n')
         for t, (p, w) in cv.items(): n['표 ' + w] += 1
+        n['빈 칸에 붙은 윗줄 매입처를 뗀 줄'] += blankcell(a)
         for z in a:   # 매입처 칸이 있는데 이름을 못 옮긴 줄, 이름이 붙어 버린 줄
             c0 = z['q'].split('|')[0].strip()
             if not z['s'] and re.search(r'사업부문?$', z['i']) and LW.search(c0) and good(c0) == 1 and norm(c0) != norm(x['name']): z['g'] = z['g'] or z['i']; z['i'] = '매입'; z['s'], z['c'] = [c0], [K.co.get(norm(c0), '')]   # 품목 칸이 없이 매입처만 적은 표(뉴온)

@@ -49,10 +49,10 @@ if step 3 "재무와 앞 해"; then
   python3 -B tools/test_acctfill.py "$FILINGS" | tail -5 || back   # 두뇌가 읽은 줄로 채운 칸(acctfill.json)이 원문과 같은지
   python3 -B tools/test_unit.py "$FILINGS" | tail -5 || back   # 화면의 3분기 숫자가 원문과 같은 돈, 같은 단위인지 모든 회사
 fi
-if step 4 "판관비, 소개"; then python3 -B tools/prosga.py; python3 -B tools/prointro.py "$BK"; python3 -B tools/test_intro.py; python3 -B tools/ownsay.py "$FILINGS"; EVL=${3:-/tmp/ai30/t/raw}/events-kr/list; [ ! -d "$EVL" ] || { python3 -B tools/prostate.py "$FILINGS" "$EVL"; node tools/test_state.mjs; }; fi
+if step 4 "판관비, 소개"; then python3 -B tools/prosga.py; python3 -B tools/prointro.py "$BK"; python3 -B tools/test_intro.py; python3 -B tools/ownsay.py "$FILINGS"; EVL=${3:-/tmp/ai30/t/raw}/events-kr/list; [ ! -d "$EVL" ] || { python3 -B tools/prostate.py "$FILINGS" "$EVL"; node tools/test_state.mjs; [ ! -d "${EVDOC:-}" ] || { python3 -B tools/nowbig.py "$FILINGS" "$EVDOC" "$(dirname "$EVL")"; node tools/test_nowbig.mjs; }; }; node tools/test_first.mjs | tail -1; fi
 if step 5 "사업보고서의 표"; then bash tools/factall.sh "$BK"; fi
 if step 6 "상황 장부"; then
-  cp -r "$PUB/jb" "$W/jb"; JBOUT=$W/jb python3 -B tools/projb/make.py; python3 -B tools/projb/test.py; swap jb; python3 -B tools/probelow.py "$FILINGS"; python3 -B tools/proopw.py "$FILINGS"; node tools/test_opw.mjs | tail -2; python3 -B tools/proni.py "$FILINGS"; idx "$PUB/jb" src/jbidx.js JBED "tools/projb/make.py 가 만든다. 상황 장부가 있는 회사"
+  cp -r "$PUB/jb" "$W/jb"; JBOUT=$W/jb python3 -B tools/projb/make.py; python3 -B tools/projb/test.py; swap jb; python3 -B tools/probelow.py "$FILINGS"; python3 -B tools/fxtab.py "$FILINGS" | tail -1; python3 -B tools/proopw.py "$FILINGS"; node tools/test_opw.mjs | tail -2; python3 -B tools/proni.py "$FILINGS"; python3 -B tools/inside.py "$FILINGS"; idx "$PUB/jb" src/jbidx.js JBED "tools/projb/make.py 가 만든다. 상황 장부가 있는 회사"
 fi
 if step 7 "질문의 증거"; then
   mkdir "$W/ask"; ASKOUT=$W/ask python3 -B tools/askev/build.py | tail -1; ASKOUT=$W/ask python3 -B tools/askev/test.py; ASKOUT=$W/ask python3 -B tools/askev/test_seg.py; swap ask; idx "$PUB/ask" src/askidx.js ASKED "tools/askev/build.py 가 만든다. 분기보고서까지 읽은 회사"

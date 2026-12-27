@@ -36,7 +36,8 @@ const amtFix = e => { const z = e?.[10]?.map(x => [x, amtIn(x[1]), amtIn(x[2])])
 /* 자회사가 한 일은 늘 '자회사 ○○'로 시작한다. 이름은 tools/todaysub.py */
 const subOf = (T, r) => (r[4] & 1 ? `자회사${T.sub?.[r[2] + r[0]] ? ` ${T.sub[r[2] + r[0]]}` : ''}` : '');
 /* 글 속의 긴 원 금액은 억으로 */
-const short = s => (s || '').replace(/(\d{1,3}(?:,\d{3}){2,}) ?원/g, (m, n) => `${eok(+n.replace(/,/g, ''))} 원`);
+const once = s => { const i = (s || '').indexOf('. '); if (i < 2) return s || ''; const a = s.slice(0, i), b = s.slice(i + 2); return b.startsWith(a) ? b : s; };   // '단기차입금 증가. 단기차입금 증가'
+const short = s => once(s).replace(/(\d{1,3}(?:,\d{3}){2,}) ?원/g, (m, n) => `${eok(+n.replace(/,/g, ''))} 원`);
 const What = ({r, T}) => { const e = r[6]; if (!e) { const n = T.T[r[5]], z = x => (x || '').replace(/[^가-힣]|결정|공시|발생/g, ''), same = z(n) === z(EVT[r[3]]); return r[3] === 'x' || r[3] === 'rep' ? subOf(T, r) : [subOf(T, r), same ? '' : n, r[4] & 2 ? '고친 내용은 원문에서' : ''].filter(Boolean).join(', '); } const h = change(e); return <span>{r[4] & 1 ? <><em className="sub1">{subOf(T, r)}</em> </> : ''}{h ? <><b>{r[3] === 'con' ? `${closed(r) || '바뀐 계약'}, ${h}` : h}</b> </> : ''}{r[3] === 'stop' && bidSay(e[2]) ? `거래중단. ${bidSay(e[2])}` : short(e[2])}{e[3] ? `, ${e[3]}` : ''}</span>; };
 const base = r => r[6]?.[9] ?? (OWN.includes(r[3]) ? '자기자본' : '매출');
 const whose = r => (r[4] & 1 && /증자 전 주식|발행주식|주식 총수/.test(base(r)) ? '그 자회사의 ' : '');   // 자회사가 새로 찍는 주식의 비율은 상장한 이 회사의 주식이 아니라 그 자회사의 주식이 기준이다 (쏘카)

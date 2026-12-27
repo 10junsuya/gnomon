@@ -3,6 +3,7 @@
 import {useState, useEffect} from 'react';
 import H from './prohev.json';
 import {evLine, rateOf} from './evline';
+import {verdict, stops} from './nowbig';
 import {perfSay, manyOf} from './perfsay';
 import {amtIn as amtOf} from './prodelta';
 import './proev.css';
@@ -62,7 +63,7 @@ export function EvhTabs({t, sel, setSel}) {
 const Head = ({c, x, sel, setSel, r, p}) => <th scope="col" className={(r ? 'r' : '') + (p ? ' hp' : '')} aria-sort={sel.by === c ? (sel.up ? 'ascending' : 'descending') : undefined}><button type="button" onClick={() => setSel(s => ({...s, by: c, up: s.by === c ? !s.up : c === 'end'}))}>{x}</button></th>;
 const Cut = ({v}) => <td className="w" title={v}>{v}</td>;
 /* 원문을 못 받은 실적 공시: 뒤에 나온 보고서의 숫자 */
-const lineOf = (t, i) => evLine(i) || (i.u && i.ty === 'perf' ? perfSay(window.PROKR, t, i.d, i.t, {sub: i.sub, many: manyOf(all(t), i.d)}) : '');
+const lineOf = (t, i) => (i.ty === 'stop' && stops(t).find(x => x.no === i.no)?.s) || (i.ty === 'law' && verdict(i.no, 1) ? `${verdict(i.no, 1)}. ` : '') + evLine(i) || (i.u && i.ty === 'perf' ? perfSay(window.PROKR, t, i.d, i.t, {sub: i.sub, many: manyOf(all(t), i.d)}) : '');
 function List({t, sel, setSel, now}) {
   const [m, more] = useState(200), a = evRows(t, sel), L = a.filter(i => !i.x && !i.off), sum = L.reduce((s, i) => s + (i.amt || 0), 0), old = a.filter(i => i.old).length, none = L.filter(i => i.u).length, one = sel.k !== 'all' && !['perf', 'etc', 'halt', 'plan', 'mkt', 'ceo'].includes(sel.k), C0 = (sel.k !== 'all' && COL[sel.k]) || [], fill = c => c && a.some(i => cell(i, c)), C = fill(C0[0]) || fill(C0[1]) ? (fill(C0[0]) ? [C0[0], fill(C0[1]) ? C0[1] : null] : [C0[1]]) : null, N = now0(t), wide = i => !C || !(C[1] ? cell(i, C[1]) : i.who || i.sub), at = Math.max(m, a.findIndex(i => i.no === now?.no) + 1);
   if (!a.length) return <p className="tnone">조건에 맞는 공시가 없어요. 기간이나 찾는 말을 바꿔 보세요.</p>;

@@ -106,10 +106,10 @@ const SAY = [[/재고(?!를 줄인)/, 'inv'], [/매출채권/, 'ar'], [/현금�
 const first = q => q.replace(/[^.?]*\?/g, '');   // 사실을 말한 문장만. 묻는 말에 든 낱말은 주제가 아니다
 export function about(x, rule) { const T = new Set((x.ev || []).map(e => ONE(e[0])).filter(Boolean)); if (rule) { (x.tp || []).forEach(z => TPS[z] && T.add(TPS[z])); } else SAY.forEach(([r, k]) => r.test(first(x.q)) && T.add(k)); return T; }
 /* AI 질문이 있는 회사: 규칙 질문은 '보고서에서 어긋난 곳'을 앞에 두고, AI 가 이미 물은 일·부문·계약이면 뺀다. 발표장 질문은 계약, 투자, 빚처럼 AI 가 놓친 것만 둘까지 */
-const PLUS = /^((cut|end|new|inv|debt|liqr|owe|imp|run|lossrun)$|v:(inv(?!q)|lta|cust|bank)|j:)/, num = q => new Set(q.match(/\d[\d,.]*(?=조|억|%|일)/g) || []);
+const PLUS = /^((cut|end|new|inv|debt|liqr|owe|imp|run|lossrun|kics)$|v:(inv(?!q)|lta|cust|bank)|j:)/, num = q => new Set(q.match(/\d[\d,.]*(?=조|억|%|일)/g) || []);
 export function apart(rules, ai) {
   if (!ai.length) return rules; const A = ai.map(x => ({t: about(x), n: num(x.q + ' ' + x.ev.map(e => e.slice(1).join(' ')).join(' ')), w: new Set(names(x.q + ' ' + x.ev.map(e => e[0]).join(' ')))})), all = new Set(A.flatMap(x => [...x.t]));
-  const hit = r => { if (r.id === 'owe') return ai.some(x => /갚|만기/.test(x.q)); const T = [...about(r, true)], n = [...num(r.q)], w = names((r.ev || []).map(e => e[0]).join(' ')); if (T.some(k => all.has(k))) return true; return A.some(a => n.filter(z => a.n.has(z)).length >= Math.min(2, n.length || 9) || w.some(z => a.w.has(z))); };
-  const L = rules.filter(r => !hit(r)); const PQ = L.filter(x => x.sec !== 'gap' && PLUS.test(x.id)), two = new Set(PQ.filter(x => x.id !== 'owe').slice(0, 2)); /* 1년 안에 갚을 빚은 개요가 경고하는 것이라 언제나 남긴다 */ return [...PQ.filter(x => x.id === 'owe' || two.has(x)), ...L.filter(x => x.sec === 'gap').slice(0, 5)];
+  const hit = r => { if (r.id === 'kics') return ai.some(x => /지급여력/.test(x.q)); if (r.id === 'owe') return ai.some(x => /갚|만기/.test(x.q)); const T = [...about(r, true)], n = [...num(r.q)], w = names((r.ev || []).map(e => e[0]).join(' ')); if (T.some(k => all.has(k))) return true; return A.some(a => n.filter(z => a.n.has(z)).length >= Math.min(2, n.length || 9) || w.some(z => a.w.has(z))); };
+  const L = rules.filter(r => !hit(r)); const PQ = L.filter(x => x.sec !== 'gap' && PLUS.test(x.id)), two = new Set(PQ.filter(x => x.id !== 'owe' && x.id !== 'kics').slice(0, 2)); /* 1년 안에 갚을 빚은 개요가 경고하는 것이라 언제나 남긴다 */ return [...PQ.filter(x => x.id === 'owe' || x.id === 'kics' || two.has(x)), ...L.filter(x => x.sec === 'gap').slice(0, 5)];
 }
 export {whyNot, mend};

@@ -101,6 +101,12 @@ def quit_(ty, title, x):
     """주요사항보고서의 정정표는 '항목 | 정정사유 | 정정 전 | 정정 후'라 사유가 줄마다 있다. 결정을 통째로 거둬들였으면 그 사유, 아니면 '' (시선AI: 취소한 되사기 10억 5,094만 원을 그대로 보였다)"""
     sq = lambda t: re.sub(r'\s+', '', t or ''); L = (x or '').split('\n')
     if ty in ('law', 'stop', 'reorg', 'con'): return ''
+    # 거래소 양식: 정정표에서 금액이나 주식 수가 숫자에서 '-'로 바뀌었고 정정사유나 그 줄이 해제, 철회, 취소, 미체결이라고 하면 통째로 없던 일이 된 것 (솔루스첨단소재 룩셈부르크 매각)
+    if ty != 'guar':
+        w = next((l.split(' | ')[-1].strip() for l in L[:14] if re.match(r'\W*\d*\.?\s*정정 ?사유', l)), ''); Z = [[c.strip() for c in l.split(' | ')] for l in L[:60]]; e = next((k for k, l in enumerate(L) if k > 8 and l.strip() in ('-', '') or l.startswith('## 주요사항보고서')), 60)
+        four = any(re.match(r'항목\|정정사유\|정정전', sq(l)) for l in L[:60]); gone_ = [r for r in Z[:e] if (len(r) == 4 if four else len(r) >= 3) and r[-1] == '-' and re.search(r'\d{1,3}(?:,\d{3}){2,}', r[-2]) and re.search(r'금액|주식수|총액|가액|주식\(주\)', sq(' '.join(r[:-2])))]
+        for z in [w] + [' '.join(r[1:-2]) for r in gone_]:
+            if gone_ and re.search(r'해제|철회|취소|미체결|무산|해지', z) and not re.search(r'일부[^.]{0,6}(?:해제|해지|철회|취소)|유보|감액', z): return re.sub(r'\s+', ' ', z).strip()
     h = next((k for k, l in enumerate(L) if re.match(r'항목\|정정사유\|정정전\|정정후', sq(l))), None)
     for l in L[h + 1:h + 12] if h is not None else []:
         r = [c.strip() for c in l.split(' | ')]
@@ -138,5 +144,6 @@ def test():
     follow(O, L); got = [o.get('nx', [''])[0] for o in O]; ok = got == ['풀림', '지정 안 함', '', '', '끝냄'] and month('(2026.11월)') == '2026년 11월' and month('(2025년)') == '2025년' and month("('26.3Q)") == ''
     T9 = [('유상증자 결정 | 유상증자 결정 철회', 1), ('전체 항목 | 사채권자(매도자)의 조기상환청구권(PutOption) 행사 취소에 따른 철회', 1), ('2. 양도내역 | 주식매매계약일부 해제 합의', 0), ('7. 취득 결정일 | 사채권자와의 협의에 따른 조기상환청구권(Put Option) 행사 취소 및 만기전 사채 취득 결정', 0), ('3. 양수목적 | 기존 사옥 신축 계획 철회로필지분할 등기 이후, 매각 예정', 0), ('18. 기타 투자판단과 관련한 중요사항 | 회사 합병 결정 철회에 따른 관련 모든 사항 철회', 1), ('16. 향후 회사구조개편에 관한 계획 | 두산로보틱스, 두산밥캣 포괄적 주식교환 철회에 따른 내용 정정', 0)]
     ok = ok and all(bool(quit_('paid', '', f'항 목 | 정정사유 | 정 정 전 | 정 정 후\n{a} | - | -')) == bool(b) for a, b in T9)
+    ok = ok and quit_('sell', '', '정정신고\n3. 정정사유 | 주식매매계약 해제에 따른 정정\n정정항목 | 정정전 | 정정후\n2. 처분내역 - 처분금액(원) | 278,401,986,690 | -') and not quit_('sell', '', '정정신고\n3. 정정사유 | 일정 변경\n정정항목 | 정정전 | 정정후\n2. 처분내역 - 처분금액(원) | 278,401,986,690 | -')
     print('시험', '통과' if ok else f'떨어짐 {got}'); return ok
 if __name__ == '__main__' and '--test' in sys.argv: sys.exit(not test())

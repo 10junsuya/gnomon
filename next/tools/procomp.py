@@ -6,6 +6,7 @@ who: org 바깥 기관, own 회사 스스로, calc 공시된 매출로 셈, none
 import collections, gzip, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import prochk
+from proshare import yearfill
 from procust import LAW, Known, clean, good, norm, pieces, list_after, END
 SHR = re.compile(r'점유[율률]|M ?/ ?S\b|시장 ?점유|점유 ?비율'); COMP = re.compile(r'경쟁 ?(?:사|업체|회사|기업|자|관계)|동종 ?업체|동업(?:사|체)|주요 ?업체|업체별|회사별|업계 ?현황|주요 ?(?:상장)?.{0,6}사 ?매출')
 YR = re.compile(r"20\d\d|['’]?\d\d년|제? ?\d+ ?\(?(?:당|전)?\)? ?기|FY ?\d\d|당기|전기|전전기"); SUM = re.compile(r'^(?:총|소|합|누)? ?계$|^합 ?계|^총 ?|^전 ?체|^소 ?계|^시장 ?(?:규모|전체)|^업계 ?(?:전체|계)|Total$|^\\d+개사', re.I)
@@ -256,7 +257,7 @@ def main(src, deals, cu, dst):
         y = max(ys); a = []; cust = {norm(e['n']) for e in C.get(f[:6], {}).values()}
         for t, s in x['reports'][y]['biz'].items():
             only = t.startswith(('3.', '5.', '6.')) and '금융' not in t
-            for z in read(s, K, x['name'], cust):
+            for z in yearfill(read(s, K, x['name'], cust), s):
                 if not only or z.get('pr'): z['sec'] = t; a.append(z)   # 연구개발 장에서는 '경쟁제품' 줄만
         N = {}
         for z in a:
