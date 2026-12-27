@@ -3,7 +3,7 @@
 //   etcAsks(종목) → '투자판단 관련 주요경영사항' 가운데 회사의 돈이나 사업이 바뀌는 것 [{no, d, k, say, q, sub}]    termSay(접수번호, 처음 날, 끝 날, 금액, 매출의 %) → 기간과 한 해 몫
 // 회사가 적은 말은 ‘ ’ 안에 글자 그대로 둔다. 시험: node tools/test_told.mjs <묶음 파일>
 import RELSUB from './relsub.json' with {type: 'json'};   // 보증, 담보, 대여의 상대가 자회사인 공시 (tools/relsub.py)
-import {inOf} from './kinev.js'; import {leftOf} from './live.js';
+import {inOf} from './kinev.js'; import {leftOf, partOf} from './live.js';
 import BURNK from './burnk.json' with {type: 'json'};   // 산 주식을 없앤다고 적은 공시 (tools/burnk.py)
 import T from './asktold.json' with {type: 'json'};
 import EK from './etcask.json' with {type: 'json'};
@@ -122,7 +122,10 @@ function refit0(x, t) {
   if (s === 'b') {
     if (k === 'fund') { F = more.some(z => /^쓸 곳은/.test(z)) ? F.replace(/ ?쓸 곳은 주로 [^.]*적었습니다\./, '') : F; Q = USEQ[z.u?.[0]?.[0]] || Q; }
     if (k === 'ma' && (z.w || z.W) && !/되팔|회생|주식으로 받는/.test(Q)) { const own = /자회사 /.test(F); Q = Q.replace(/^(?:이 회사의 )?(?:주식|지분)을 사는 까닭은 무엇이고, |^손실을 내는 회사를 사는 까닭은 무엇이고, |^지금 자회사로 만드는 까닭은 무엇이고, |^남은 지분을 지금 모두 사는 까닭은 무엇이고, |^지분을 더 사는 까닭은 무엇이고, |^이 회사의 (?:주식|지분)을 사는 까닭은 무엇이고, |^넣은 돈은 어디에 쓰고, /, ''); if (z.f) Q = Q.replace(/^돈은 어디에서 (?:냅니까|마련합니까)\?$/, own ? '이 자회사에 앞으로 더 넣을 돈이 있습니까?' : '산 뒤에 더 넣을 돈이 있습니까?').replace(/^돈은 어디에서 (?:내|마련하)고, /, ''); Q = Q.replace(/^언제부터 이익을 냅니까\?/, '이 회사는 언제부터 이익을 냅니까?'); }
+    if (k === 'ma') { Q = Q.replace(/^돈으로 돌려받지 않고 주식으로 받는 까닭은 무엇이고, /, ''); if (/청산(?:으로|에) ?|현물 ?분배|잔여 ?재산/.test(z.w || z.W || '')) return {...x, q: `${F.replace(/([\d,조 ]+억 원)에 사기로 공시했습니다/, '$1어치 나눠 받기로 공시했습니다')} 돈을 내고 사는 것이 아닙니다. 받은 주식은 언제까지 들고 갈 계획입니까?`, n: []}; }
+    if (k === 'ma' && (z.w || z.W) && !/투자 ?(?:수익|금)|회수|운용|차익/.test(`${z.w || ''} ${z.W || ''}`)) Q = Q.replace('언제 어떻게 돌려받을 계획입니까?', '산 뒤에 더 넣을 돈이 있습니까?');
     if (k === 'ma' && z.w) Q = Q.replace('값은 어떻게 매겼고, 왜 지금 이 회사를 삽니까?', '앞으로 더 넣을 돈이 있고, 그 돈은 어디에서 마련합니까?');
+    if (k === 'sell' && /출자금 ?(?:상환|회수)|유상 ?감자/.test(z.w || '')) Q = '돌려받은 돈은 어디에 씁니까?';
     if (k === 'sell' && /현물출자|출자전환|맞교환|주식교환/.test(z.w || '')) Q = '바꿔 받는 주식은 언제부터 팔 수 있고, 값이 내리면 손실은 얼마까지 봅니까?';
     if (k === 'buy' && z.w) Q = Q.replace(/^산 까닭은 무엇이고, /, '');
     if (k === 'own' && /어떻게 바꿀 계획/.test(Q)) Q = '이 변경으로 회사를 이끄는 사람이나 사업 계획이 달라집니까?';   // 같은 그룹이나 식구 안에서 옮긴 것이 섞여 있다(S-Oil, 큐로홀딩스)
@@ -170,6 +173,7 @@ export function kinSay(x) {
   }
   if (k === 'con' && inOf(no) === 'who') { const i = q.indexOf(q.split(/(?<=[.?]) /).find(z => z.endsWith('?')) || '\u0000'); if (i > 0) q = `${q.slice(0, i)}상대가 이 회사의 자회사라, 이 자회사가 밖에 팔아야 연결 매출로 잡힙니다. 이 자회사가 밖에 팔기로 맺은 계약은 얼마입니까?`; }
   const L = /^(cb|fund)$/.test(k) ? leftOf(no) : null; if (L != null) { const i = q.indexOf(q.split(/(?<=[.?]) /).find(z => z.endsWith('?')) || '\u0000'), v = L / 1e8; if (i > 0) q = `${q.slice(0, i)}이 가운데 9월 말까지 남은 사채는 ${v >= 10 ? Math.round(v).toLocaleString('ko-KR') : +v.toFixed(1)}억 원입니다. 남은 사채는 갚습니까, 주식으로 바뀝니까?`; }
+  if (/^(cb|fund)$/.test(k) && partOf(no)) { const i = q.indexOf(q.split(/(?<=[.?]) /).find(z => z.endsWith('?')) || '\u0000'); if (i > 0) q = `${q.slice(0, i)}3분기보고서에는 이 사채의 일부를 갚거나 주식으로 바꿨다고 적었습니다. 지금 남은 사채는 얼마이고, 무엇으로 갚습니까?`; }
   return q === x.q ? x : {...x, q};
 }
 export function refit(L, t) {

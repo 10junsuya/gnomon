@@ -42,6 +42,8 @@ const CFO = '재무 책임자', CEO = '대표', BIZ = '사업 책임자';
 export const readyOf = (t, q) => { const r = LIQ[t]; return r != null && r >= (q?.cash || 0) * .98 ? r : null; };
 /* 다른 곳(tools/askev, 미리 만든 글)에서 온 질문의 '가진 현금은 얼마입니다' */
 export function cashFix(x, t, q) {
+  /* 어느 줄 때문인지는 주석에 답이 있을 수 있다. 우리가 못 읽었다고 회사에 묻지 않고, 보고서에 없는 것만 묻는다 */
+  { const n = x.q.replace(/환율, 이자, 투자한 것의 값 가운데 무엇에서 난 (손실|이익)이고, 다음 분기에도 이어집니까\?/, (_, w) => `이 가운데 실제로 ${w === '손실' ? '나간' : '들어온'} 현금은 얼마이고, 다음 분기에도 이어집니까?`).replace(/무엇에서 난 (?:손실|이익)입니까\? 이번 한 번입니까\?/, '이 가운데 이번 한 번뿐인 것은 얼마입니까?').replace(/무엇(?:에 나간|에서 들어온|에서 온) 돈이고, 이번 한 번입니까\?/, '이 가운데 이번 한 번뿐인 것은 얼마입니까?'); if (n !== x.q) x = {...x, q: n}; }
   if (/^v:end/.test(x.id)) x = {...x, q: x.q.replace(/(월에 [^?]*)해지됐습니다\./, '$1해지됐다고 공시했습니다.')};   // 공시한 달이지 해지한 달이 아니다 (DYP: 2024년 5월에 해지, 2026년 2월에 공시)
   const m = /가진 현금은 ((?:[\d,]+조)?(?: ?[\d,.]+억)? 원)(입니다|이고)/.exec(x.q), r = m && readyOf(t, q); if (!m || /단기 금융/.test(x.q) || !(r > q.cash * 1.1)) return x;
   const v = s => { const z = /(?:([\d,]+)조)?(?: ?([\d,.]+)억)?/.exec(s), n = k => +(z[k] || '0').replace(/,/g, ''); return n(1) * 1e4 + n(2); }; if (Math.abs(v(m[1]) - q.cash) > Math.max(1, q.cash * .01)) return x;
@@ -317,7 +319,7 @@ export function mend(x, ctx) {
   if (k === 'rate') {
     /* 지난해와 같은 가동률은 늘 그런 설비라 묻지 않는다. 다섯 %p 넘게 움직였거나 꽉 찬 것만 */
     const m = /지난해 ([\d.]+)%에서 올해 1~9월 ([\d.]+)%로 (올랐|내렸)습니다/.exec(x.q), n = /올해 1~9월 ([\d.]+)%입니다\.(?: 지난해 ([\d.]+)%와 거의 같습니다\.)?/.exec(x.q), first = x.q.split(' 가동률')[0]; if (/사업$|사업부$|전사|합계| 외$/.test(first) || tiny(f, first)) return null;
-    if (m) { const a = +m[1], b = +m[2]; if (Math.abs(b - a) < 5 || b > a && b < 90 && b - a < 15) return null; const head = x.q.replace(/ [^.?]*\?$/, ''); return {...x, q: `${head.replace(/ing는 /g, 'ing은 ')} ${b < a ? '덜 돌린 까닭은 무엇이고, 언제 지난해 수준으로 돌아옵니까?' : b >= 90 ? '더 만들 자리가 얼마 남지 않았는데 증설을 정했습니까?' : '무엇이 늘어 더 돌렸고, 다음 분기에도 이어집니까? 받아 둔 주문으로 채울 수 있습니까?'}`.replace(ctx.Z?.f?.includes('r') || !/장비|기계|전동기|전선|조선|방산|반도체|전자부품|자동차 부품|디스플레이|금속|주물|로봇|이차전지|풍력/.test(ctx.near) ? / 받아 둔 주문으로 채울 수 있습니까\?$/ : /$^/, '')}; }
+    if (m) { const a = +m[1], b = +m[2]; if (Math.abs(b - a) < 5 || b > a && b < 90 && b - a < 15) return null; const head = x.q.replace(/ [^.?]*\?$/, ''); return {...x, q: `${head.replace(/ing는 /g, 'ing은 ')} ${b < a ? '덜 돌린 까닭은 무엇이고, 언제 지난해 수준으로 돌아옵니까?' : /쓰는 공사는 [^?]*끝납니다/.test(head) ? '그때까지 늘어나는 주문은 어떻게 받습니까?' : b >= 90 ? '더 만들 자리가 얼마 남지 않았는데, 증설을 정했습니까?' : '무엇이 늘어 더 돌렸고, 다음 분기에도 이어집니까? 받아 둔 주문으로 채울 수 있습니까?'}`.replace(ctx.Z?.f?.includes('r') || !/장비|기계|전동기|전선|조선|방산|반도체|전자부품|자동차 부품|디스플레이|금속|주물|로봇|이차전지|풍력/.test(ctx.near) ? / 받아 둔 주문으로 채울 수 있습니까\?$/ : /$^/, '')}; }
     if (n && n[2]) { const a = +n[2], b = +n[1]; if (Math.abs(b - a) >= 3 && Math.abs(b / a - 1) >= .15) return {...x, q: `${x.q.split('올해 1~9월')[0]}지난해 ${n[2]}%에서 올해 1~9월 ${n[1]}%로 ${b > a ? '올랐습니다' : '내렸습니다'}. ${b > a ? '이 가동률은 다음 분기에도 이어집니까?' : '덜 돌린 까닭은 무엇이고, 언제 지난해 수준으로 돌아옵니까?'}`}; }
     return null;
   }
@@ -358,7 +360,7 @@ const BTP = {con: ['new'], cut: ['cut'], ma: ['buyco'], fund: ['fundraise']};
 export const splitNow = (P, t) => cutNow(P, t) || splitOf(P, t).find(e => e.k !== 'kin' && e.d >= '20260701' && !/껍데기/.test(e.w || '')) || null;
 function splitQ(P, t, D, LQ) {
   const e = splitNow(P, t); if (!e || /껍데기/.test(e.w || '')) return null; const fut = e.d > NOWD, q = D[LQ] || {}, y = D[back(LQ, 4)] || {}, cmp = !fut && e.eff && e.d >= '20251001' && e.d <= '20260930' && e.k !== 'born' && !reAgain(P, t), mv = (n, a, b) => `${n} 1년 전 ${W(b)}에서 ${ro(W(a))} ${a > b ? '늘었습니다' : '줄었습니다'}.`;
-  const N = cmp && q.rev > 0 && y.rev > 0 ? [mv('매출은', q.rev, y.rev), q.op > 0 && y.op > 0 ? mv('영업이익은', q.op, y.op) : q.op != null && y.op != null && q.op < 0 !== y.op < 0 ? `1년 전에는 영업${y.op < 0 ? '손실' : '이익'} ${W(Math.abs(y.op))}이었는데 이번에는 영업${q.op < 0 ? '손실' : '이익'} ${W(Math.abs(q.op))}입니다.` : ''] : [], R = e.rv >= 1 && !['in', 'buy'].includes(e.k) ? `이 사업의 최근 한 해 매출은 ${W(e.rv)}입니다.` : e.a ? `값은 ${W(e.a)}입니다.` : '';
+  const N = cmp && q.rev > 0 && y.rev > 0 ? [mv('매출은', q.rev, y.rev), q.op > 0 && y.op > 0 ? mv('영업이익은', q.op, y.op) : q.op != null && y.op != null && q.op < 0 !== y.op < 0 ? `1년 전에는 영업${y.op < 0 ? '손실' : '이익'} ${W(Math.abs(y.op))}이었는데 이번에는 영업${q.op < 0 ? '손실' : '이익'} ${W(Math.abs(q.op))}입니다.` : ''] : [], R = e.rv >= 1 && !['in', 'buy'].includes(e.k) ? `${e.a ? `값은 ${W(e.a)}입니다. ` : ''}이 사업의 최근 한 해 매출은 ${W(e.rv)}입니다.` : e.a ? `값은 ${W(e.a)}입니다.` : '';
   return {id: 'split', k: 'split', sec: 'big', big: 19, w: 19, g: '큰 일', who: CEO, tp: ['split'], q: [formal(splitSay(e)), R, ...N, splitAsk(e, fut)].filter(Boolean).join(' '), ev: [[{spin: '회사를 나눈 날', drop: '자회사로 떼어 낸 날', sell: '사업을 넘긴 날', out: '연결에서 빠진 날', in: '합친 날', buy: '사업을 사 온 날', born: '생긴 날'}[e.k] || '날', `${ym(e.d)}${e.m ? '' : ` ${+e.d.slice(6)}일`}`, ''], ...(cmp && q.rev > 0 && y.rev > 0 ? [['매출', W(q.rev), W(y.rev), 'rev'], ...(q.op != null && y.op != null ? [['영업이익', W(q.op), W(y.op), 'op']] : [])] : [])], ...(e.no ? {docs: [['공시', e.no]], src: [[0, 0, (Array.isArray(e.q) ? e.q[0] : e.q) || splitSay(e)]]} : {}), n: away(e) ? ['떼어 낸 회사의 빚을 함께 갚아야 하는 몫이 있습니까?'] : []};
 }
 /* 산 회사 가운데 큰 일로 말할 것. 아직 안 합쳐진 것은 큰 공시(ma)가 이미 말하면 뺀다. 나뉘거나 합친 일로 따로 말하는 회사(sk)는 뺀다 */

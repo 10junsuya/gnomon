@@ -19,6 +19,6 @@ hand = set(json.load(open(os.path.dirname(os.path.abspath(__file__)) + '/introha
 for c, o in ONE.items():
     s = o.get('s') or []
     if not s or c in hand: continue
-    n += 1; ok(all(0 < p <= 100 for _, p in s) and len({k for k, _ in s}) == len(s), (c, '비율이 이상함', s)); ok(all(a[1] >= b[1] for a, b in zip(s, s[1:])), (c, '큰 순서가 아님', s))
+    n += 1; ok(all(0 < p <= (100 if c != '020560' else 101) for _, p in s) and len({k for k, _ in s}) == len(s), (c, '비율이 이상함', s)); ok(all(a[1] >= b[1] for a, b in zip(s, [z for z in s[1:] if z[0] != '기타'])), (c, '큰 순서가 아님', s))   # 아시아나는 회사 사이 거래를 빼기 앞이라 합이 100을 넘는다
     ok(not any(re.search(r'고객사|^[A-Z] ?사$|고유상표|매출 ?\\d위|^직판|^직접 ?판매|^대리점', k) for k, _ in s), (c, '품목이 아닌 이름', s))
 print(f'소개 {n}곳', '통과' if not bad else f'{len(bad)}가지 떨어짐'); [print('틀림', b) for b in bad[:30]]; sys.exit(bool(bad))

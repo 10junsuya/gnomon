@@ -14,6 +14,7 @@ export function overOf(no) {
   return {k, d, no: by, why, say, s: yo(say)};
 }
 export const alive = no => !overOf(no);
+const UNK = new Set(L.unk || []); export const unkOf = no => UNK.has(no);   // 9월 말에 얼마가 남았는지 보고서에서 확인하지 못한 사채. 금액은 처음 낸 것이라고 말한다 (미코 제16회)
 export const leftOf = no => L.left?.[no] || null, partOf = no => L.left?.[no] === 0;   // partOf: 일부는 갚았는데 남은 금액을 모름
 export function freeOf(t) { const z = L.free?.[t]; if (!z) return null; const say = `${z[0] ? `${md(z[0])}에 ` : ''}관리종목에서 풀렸다고 보고서에 적었습니다.`; return {d: z[0], q: z[1], say, s: yo(say)}; }
 export function courtOf(no) { const z = L.court?.[no]; if (!z) return null; const [r, n, d, q] = z, say = `처분을 거둬 달라고 낸 소송은 ${d ? `${md(d)} ` : ''}${n}심에서 ${r === 'lose' ? '졌' : '이겼'}습니다.`; return {r, n, d, q, say, s: yo(say)}; }

@@ -188,5 +188,6 @@ def main(src):
             if i.get('end', '') and i['end'] >= asof or i['d'] >= lo: O[k] = [*v[:3], (v[3] or '')[:60]] if v[3] else v[:3]; n[v[0]] += 1; n['앞날이던 것 ' + v[0]] += bool(i.get('end') and i['end'] >= asof)
         for k, v in w.items():
             if I[k]['d'] >= lo: W[k] = v; n['소송 ' + v[0]] += 1
-    CT = courts(src, F); n.update({'남은 사채': len(LF), '관리종목 해제': len(free), '처분 판결': len(CT)}); json.dump({'asof': asof, 'over': O, 'law': W, 'left': LF, 'free': free, 'court': CT}, open(os.environ.get('LIVE') or H + '/../src/live.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':')); print(asof, dict(sorted(n.items())))
+    UK = sorted({i['no'] for (c, X, *_) in A for i in X['i'] if i['ty'] == 'cb' and i.get('end', '') >= asof and max(i['d'], i['no'][:8]) < '20260930' and i['no'] not in LF and i['no'] not in O and c in F and not any(z[2] == i['end'] for z in F[c].get('cb', [])) and F[c].get('see', {}).get(i['end'], '?') == '?'}); n['남은 돈을 확인 못 한 사채'] = len(UK)
+    CT = courts(src, F); n.update({'남은 사채': len(LF), '관리종목 해제': len(free), '처분 판결': len(CT)}); json.dump({'asof': asof, 'over': O, 'law': W, 'left': LF, 'unk': UK, 'free': free, 'court': CT}, open(os.environ.get('LIVE') or H + '/../src/live.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':')); print(asof, dict(sorted(n.items())))
 if __name__ == '__main__': main(sys.argv[1].rstrip('/'))

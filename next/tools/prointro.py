@@ -167,7 +167,7 @@ def main():
         if w: o['w'] = w; st['지난해 까닭'] += 1; [st.__setitem__('까닭 ' + k, st['까닭 ' + k] + 1) for k in w]
         if not o: st['없음'] += 1; continue
         o['r'] = nw[0] if nw and o.get('s') else NO.get(c, [''])[0]; W[c] = o
-    W.update({c: o for c, o in json.load(open(H + '/introhand.json')).items() if c not in W})   # 금융 회사처럼 규칙이 못 읽는 곳. 사업보고서의 표에서 손으로 옮긴 줄
+    W.update({c: o for c, o in json.load(open(H + '/introhand.json')).items()})   # 금융 회사처럼 규칙이 못 읽는 곳. 사업보고서의 표에서 손으로 옮긴 줄
     for c, (g, gs) in GONE.items():
         if W.get(c, {}).get('s'): W[c]['g'] = g; W[c].update({'gs': gs} if gs else {})
     for c, o in W.items(): open(f'{OUT}/{c}.js', 'w').write(f'(window.PROONE=window.PROONE||{{}})["{c}"]={json.dumps(o, ensure_ascii=False, separators=(",", ":"))}')
