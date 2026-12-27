@@ -19,7 +19,7 @@ def read(IN, co, cols, i3):
     for c, v in co.items():
         r = v[7][i3 - v[6]] if v[7] and 0 <= i3 - v[6] < len(v[7]) else None; f = f'{IN}/{c}.txt.gz'
         if not r or r[k] is not None or v[4] != '12' or not os.path.exists(f): continue
-        s = gzip.open(f, 'rt', errors='replace').read(); j = s.find('\n=== ', 5); z = one(s[:j if j > 0 else None], v[3] == '연결')
+        s = gzip.open(f, 'rt', errors='replace').read(); j = s.find('\n=== ', 5); s = s[:j if j > 0 else None]; z = one(s, v[3] == '연결' and bool(re.search(r'(?m)^## 2-\d+\. ', s)))   # 이번에는 연결 재무제표를 안 낸 회사는 별도 (인지소프트)
         if z and '2026.09' in s[:300] and (r[a] is None or abs(z[0]) < r[a]): out[c] = z
     return out
 if __name__ == '__main__' and '--test' in sys.argv:

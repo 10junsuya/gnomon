@@ -8,6 +8,7 @@ import collections, gzip, itertools, json, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); import prioryear as Y
 PATH = H + '/fxtab.json'; load = lambda: json.load(open(PATH, encoding='utf8')) if os.path.exists(PATH) else {}
 FX = re.compile(r'외환|외화|환율|환차|(?<!전)환산(?:이익|손실|손익)'); OFF = re.compile(r'파생|사채|차입|평가손실충당|해외사업|선도|스왑|위험회피')
+SP = re.compile(r'(?m)(?<![가-힣])(?:[가-힣] ){2,}[가-힣](?![가-힣])')   # '외 환 차 익'처럼 벌려 쓴 줄 이름 (한일단조 등)
 isfx = lambda n: bool(FX.search(n)) and not OFF.search(n)
 CANT = re.compile(r'(?:.*(?:이자수익|이자비용)$)|^(?:이자|지분법|관계기업|공동기업|배당|종속기업|투자부동산|유형자산|무형자산|영업권|파생|기부금|잡|염가|.*손상차손|.*대손|.*(?:처분|매각|평가)(?:이익|손실|손익))')
 def tabs(L, O):
@@ -65,7 +66,7 @@ def main(FL):
     for c, B in BL.items():
         f = f'{FL}/{c}.txt.gz'
         if not B.get('b') or c not in P or not os.path.exists(f): continue
-        t = gzip.open(f, 'rt', errors='replace').read(); z = one(t, P[c][3] == '연결', B, O); st['회사'] += 1; st['모두 읽음'] += 'all' in z; st['환율이 있는 묶음'] += len(z['g']); st['못 읽은 묶음'] += len(z.get('no', []))
+        t = SP.sub(lambda m: m[0].replace(' ', ''), gzip.open(f, 'rt', errors='replace').read()); z = one(t, P[c][3] == '연결', B, O); st['회사'] += 1; st['모두 읽음'] += 'all' in z; st['환율이 있는 묶음'] += len(z['g']); st['못 읽은 묶음'] += len(z.get('no', []))
         w = ledger(c)      # 상황 장부가 따로 맞춘 합계와 다르면 둘 다 믿지 않는다
         if w and 'all' in z and any(abs(z['t'][j] - w[j]) > max(1, .02 * abs(w[j])) for j in (0, 1)): z = {'g': {}, 'no': ['장부와 다름']}; st['장부와 다름'] += 1
         out[c] = z

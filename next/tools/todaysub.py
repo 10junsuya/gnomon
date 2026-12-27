@@ -30,6 +30,18 @@ for r in R:
     else: S[k] = ''; n['이름 모름'] += 1
 T['sub'] = S
 D = {x['no'] + c: cl(x['sub']) for c, v in DEAL.items() for x in v if x.get('sub')}; T['ups'] = {u[7] + u[0]: D[u[7] + u[0]] for u in T['up'] if u[7] + u[0] in D}
+# 쓸 곳은 큰 돈부터 억으로. 표의 차례대로 적으면 가장 큰 것이 뒤에서 잘린다 (비트맥스 다른 회사 주식 317억)
+def eok(v): return f'{round(v / 1e8):,}억 원' if v >= 9.5e8 else f'{v / 1e8:.1f}억 원' if v >= 1e7 else f'{round(v / 1e4):,}만 원'
+def uses(c, no):
+    f = PUB + f'evx/{c}.js'
+    if not os.path.exists(f): return ''
+    s = open(f, encoding='utf8').read(); i = next((i for i in json.loads(s[s.index(']=') + 2:].rstrip().rstrip(';'))['i'] if i['no'] == no), None)
+    q = next((x[1] for x in (i or {}).get('raw', []) if x[0] == '자금 용도'), ''); L = [(m[1].strip(), int(m[2].replace(',', ''))) for m in re.finditer(r'([가-힣 ]+?) ([\d,]{6,})원', q)]
+    return '' if '…' in q or len(L) < 2 else ', '.join(f'{a} {eok(v)}' for a, v in sorted(L, key=lambda z: -z[1]))
+for r in T['r']:
+    if r[3] in ('paid', 'cb', 'bw', 'eb') and r[6] and re.search(r'자금 [\d,]{6,}', str(r[6][2])):
+        u = uses(r[0], r[2]); h = re.split(r'(?:^|(?<=[.,] ))(?=[가-힣 ]*자금 [\d,]{6,})', r[6][2], maxsplit=1)[0]
+        if u: r[6][2] = h + u; n['쓸 곳'] += 1
 bad = [r for r in R if r[2] + r[0] not in S]
 if bad: raise SystemExit(f'자회사 표시가 빠진 줄 {len(bad)}')
 open(PUB + 'today.js', 'w', encoding='utf8').write('window.PROTODAY=' + json.dumps(T, ensure_ascii=False, separators=(',', ':')))

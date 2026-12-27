@@ -23,3 +23,5 @@ export const goneOf = no => !!M.gone?.[no];
 export const factOf = no => M.say?.[no] || '';
 /* 새 빚이 아니라 있던 빚의 기간을 늘리거나(1) 갈아타는(3) 보증과 대여. 늘린 몫과 새 몫이 섞인 것(2)은 넣지 않는다 */
 export const extOf = no => M.ext?.[no] || 0, isExt = no => extOf(no) % 2 === 1;
+/* 자본준비금을 줄여 만든 돈으로 주는 배당(감액배당). 1 모두, 2 일부 */
+export const gamOf = no => M.gam?.[no] || 0, gamSay = no => ({1: '자본준비금을 줄여 만든 돈으로 줌(감액배당)', 2: '일부는 자본준비금을 줄여 만든 돈(감액배당)'}[gamOf(no)] || '');

@@ -2,6 +2,9 @@
 // 시험: node tools/test_after.mjs <묶음 파일>
 import {bigAfter, capOf, SOLID} from './bigafter';
 import {alive} from './live';
+import {inOf} from './kinev.js';
+import INK from './inkin.json' with {type: 'json'};   // 그룹 안에서만 오간 돈 (tools/inkin.py)
+const INKIN = {has: no => INK9.has(no) || !!inOf(no) && inOf(no) !== 'own'}, INK9 = new Set(INK);   // 공시 화면이 쓰는 표(kinev.js)와 같이
 import {CUT, DULL, topNow} from './pronow';
 const wn = v => (v >= 1e4 ? `${Math.floor(v / 1e4)}조 ${Math.round(v % 1e4).toLocaleString('ko-KR')}억` : v >= 10 ? `${Math.round(v).toLocaleString('ko-KR')}억` : `${v.toFixed(1)}억`) + ' 원', of = z => (z.sep ? '자회사를 뺀 매출' : '매출');
 /* 올해 새로 생긴 매출: 3분기보고서의 제품 표에서 올해 칸은 매출의 10%를 넘는데 바로 옆 지난해 칸들이 모두 '-'인 줄. 지난해 사업보고서와 이름을 견주면 이름만 바꾼 줄(HK이노엔 '제품' → '케이캡')까지 새 일로 읽히므로 이름은 보지 않는다
@@ -17,7 +20,7 @@ export const nowOf = (f, name) => { const c = s => s.replace(/\s|\([^)]*\)/g, ''
 const ORDER = {inv: 13.4, ma: 13.15, sell: 13.3, paid: 13.3, cb: 13.2, coco: 13.2, red: 13.2, end: 13.1, con: 13.1, law: 13, lend: 12.9, guar: 12.8, loan: 12.7, burn: 12, buy: 12};
 const land = x => /에 사기로 했습니다/.test(x.say);
 const ASK = {
-  inv: x => (/리스|임차/.test(x.t) ? '돈은 언제 나가고, 해마다 드는 비용은 얼마나 늘어납니까?' : land(x) ? '사는 까닭은 무엇이고, 돈은 어디에서 마련합니까?' : '돈은 어디에서 마련하고, 다 되면 매출은 얼마나 늘어납니까?'), ma: () => '사는 까닭은 무엇이고, 돈은 어디에서 마련합니까?', sell: () => '받은 돈은 어디에 쓰고, 팔고 나면 줄어드는 매출과 이익은 얼마입니까?',
+  inv: x => (/(?<!팰)리스|임차/.test(x.t) ? '돈은 언제 나가고, 해마다 드는 비용은 얼마나 늘어납니까?' : land(x) ? '사는 까닭은 무엇이고, 돈은 어디에서 마련합니까?' : '돈은 어디에서 마련하고, 다 되면 매출은 얼마나 늘어납니까?'), ma: () => '사는 까닭은 무엇이고, 돈은 어디에서 마련합니까?', sell: () => '받은 돈은 어디에 쓰고, 팔고 나면 줄어드는 매출과 이익은 얼마입니까?',
   paid: x => (x.sub ? '이 돈은 어디에 쓰고, 이 회사가 넣는 몫은 얼마입니까?' : '이 돈은 어디에 쓰고, 지금 주주의 몫은 얼마나 줄어듭니까?'), cb: () => '이 돈은 어디에 쓰고, 주식으로 바뀌면 지금 주주의 몫은 얼마나 줄어듭니까?', coco: () => '한 해 이자는 얼마이고, 언제 갚을 생각입니까?', red: () => '자본금을 줄이는 까닭은 무엇이고, 그다음에 새로 돈을 모을 계획이 있습니까?',
   end: () => '해지로 빠지는 매출은 얼마이고, 무엇으로 채웁니까?', con: () => '이 매출은 언제부터 얼마씩 잡히고, 이익률은 지금 하는 일보다 높습니까?', law: () => '졌을 때 낼 돈을 얼마나 쌓아 두었습니까?', lend: () => '빌려주는 까닭은 무엇이고, 언제 돌려받습니까?', guar: x => (x.g === 'pre' ? '분양이 덜 되면 대신 갚을 돈은 얼마까지입니까?' : '그 회사가 못 갚으면 대신 낼 돈은 어디에서 마련합니까?'), loan: () => '이 돈은 어디에 쓰고, 무엇으로 갚습니까?', burn: () => '앞으로도 주식을 사서 없앨 계획이 있습니까?', buy: () => '산 주식은 없앱니까, 들고 갑니까?'};
 const NEXT = {inv: '계획대로 안 되면 멈출 수 있는 돈은 얼마입니까?', ma: '이 회사의 매출과 이익은 언제부터 더해집니까?', sell: '더 팔 것이 남아 있습니까?', paid: '이 돈으로 언제까지 버틸 수 있습니까?', cb: '주식으로 바꿔 줄 값은 앞으로 더 내려갈 수 있습니까?', coco: '갚지 않으면 이자는 얼마나 오릅니까?', red: '주주총회는 언제입니까?', end: '이 계약에 이미 들인 돈은 얼마입니까?', con: '돈은 언제 받습니까?', law: '판결은 언제쯤 나옵니까?', lend: '담보를 받아 두었습니까?', guar: '그 회사는 지금 이익을 내고 있습니까?', loan: '이자는 한 해 얼마나 늘어납니까?', burn: '없애고 나면 남는 자기 주식은 얼마입니까?', buy: '더 살 돈이 남아 있습니까?'};
@@ -25,7 +28,7 @@ const WHAT = {inv: '투자', ma: '지분 취득', sell: '매각', paid: '유상�
 const amtIn = s => /((?:[\d,]+조)?(?: ?[\d,.]+억)?) 원/.exec(s)?.[1]?.trim();
 /* 이미 말한 공시(told: 접수번호)와 금액이 같은 것(near)은 뺀다. 자기자본이나 석 달 매출의 10%를 넘는 것만, 자기 주식은 자기자본의 5%부터 */
 export function afterOf(t, told, near = [], bought = []) {
-  const T = new Set(told), had = x => x.k === 'ma' && bought.some(z => z.no === x.no || z.a > 0 && Math.abs(z.a - x.a) <= Math.max(.6, x.a * .01) || String(x.t).replace(/\s/g, '').includes(String(z.name || '').replace(/\s|㈜|\(주\)|주식회사/g, '').slice(0, 6) || '\u0000')); return bigAfter(t).filter(x => !had(x) && ORDER[x.k] && !T.has(x.no) && alive(x.no) && ((x.pe || 0) >= 10 || (x.pq || 0) >= 10 || x.k === 'red') && !(/^(burn|buy)$/.test(x.k) && (x.pe || 0) < 5) && !near.some(a => x.a > 0 && Math.abs(a - x.a) <= Math.max(.6, x.a * .01)))
+  const T = new Set(told), had = x => x.k === 'ma' && bought.some(z => z.no === x.no || z.a > 0 && Math.abs(z.a - x.a) <= Math.max(.6, x.a * .01) || String(x.t).replace(/\s/g, '').includes(String(z.name || '').replace(/\s|㈜|\(주\)|주식회사/g, '').slice(0, 6) || '\u0000')); return bigAfter(t).filter(x => !had(x) && ORDER[x.k] && !T.has(x.no) && !(INKIN.has(x.no) && x.k !== 'con') && !(x.k === 'guar' && x.g === 'sub') && alive(x.no) && ((x.pe || 0) >= 10 || (x.pq || 0) >= 10 || x.k === 'red') && !(/^(burn|buy)$/.test(x.k) && (x.pe || 0) < 5) && !near.some(a => x.a > 0 && Math.abs(a - x.a) <= Math.max(.6, x.a * .01)))
     .sort((a, b) => (SOLID.has(b.k) - SOLID.has(a.k)) || (b.pe || b.pq / 4 || 0) - (a.pe || a.pq / 4 || 0)).filter((x, i, L) => L.findIndex(z => z.say.split('. ')[0] === x.say.split('. ')[0]) === i).slice(0, 4);
 }
 /* 같은 갈래가 둘이면 둘째는 이어서 물을 말로 묻는다 */

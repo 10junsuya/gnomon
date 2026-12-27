@@ -36,6 +36,36 @@ def put(M, Z, y, q3):
         if z['h'] and not q3: n['h'] = [z['out'], z['cap']]
         M.append({**n, **({'q3': [z['v'], None, None, '', z['q'].split(' // ')[-1]]} if q3 else {})})
     return k
+GENS = r'(?:사업)?부문|사업부?|공장|부품|제품|류|등|외|㈜|주식회사|유한공사|유한회사'
+def stale(M):
+    """분기보고서가 지난해 줄을 그대로 다시 실은 것(능력, 실적, 가동률이 모두 같은 숫자): 올해 값이 아니다 (KG케미칼 염화칼슘, 성우테크론) → 뺀 수"""
+    N = lambda s: re.findall(r'\d[\d,]*(?:\.\d+)?', re.sub(r'^[^|]*\|', '', str(s))); k = 0
+    for r in list(M):
+        if not r.get('q3'): continue
+        z = N(r['q3'][4])
+        if 3 <= len(z) <= 4 and any(N(q) == z for q in r.get('q') or []) and len(set(z)) > 1:
+            r.pop('q3'); k += 1
+            if not r['rate'] and not r['cap'] and not r['out']: M.remove(r)
+    return k
+def same(M, y):
+    """지난해 가동률만 있는 줄과 올해 것만 있는 줄이 같은 공장이면 한 줄로 (아세아제지 골판지부문 > 화성, 양산… 89%와 판지 > 화성, 양산… 84%). 마지막 이름이 같거나 '부문, 공장' 같은 말만 다르고, 양쪽에 하나씩일 때만 → 합친 수"""
+    norm = lambda t: re.sub(r'[^0-9a-z가-힣]', '', t.lower()); last = lambda r: norm(re.sub(r'^(?:모두|공장 ?전체)$', '모두', r['t'].split(' > ')[-1])); bare = lambda x: re.sub(rf'^(?:{GENS})+|(?:{GENS})+$', '', x)
+    A = [r for r in M if not r.get('q3') and r['rate'].get(y) is not None]; B = [r for r in M if r.get('q3') and r['rate'].get(y) is None and not r['cap'] and not r['out']]; k = 0
+    def fit(a, b):
+        x, z = last(a), last(b)
+        if x == z: return True
+        x, z = bare(x), bare(z); return len(x) > 1 and x == z or min(len(x), len(z)) >= 4 and (x.endswith(z) or z.endswith(x))
+    mid = lambda r: [norm(z) for z in r['t'].split(' > ')[1:-1]]; PLACE = re.compile(r'(?:한국|국내|중국|베트남|미국|헝가리|인도|멕시코|본사|제?\d)?(?:공장|법인)?|국내|해외|공장전체|모두')
+    def fit2(a, b):   # 끝 이름이 '한국공장'처럼 어디에나 있는 말이면 가운데 이름(품목)도 이어져야 한다 (한화솔루션 태양광모듈과 태양광셀)
+        if not fit(a, b): return False
+        x, z = mid(a), mid(b); head = lambda r: norm(r['q3'][4] if r.get('q3') else r['q'][-1]); return not PLACE.fullmatch(last(b)) or x == z and bool(x) or any(p in q or q in p for p in x for q in z if len(p) > 2 < len(q)) or not x and not z
+    for b in B:
+        F = [a for a in A if fit2(a, b)]
+        if len(F) != 1 or sum(fit2(F[0], z) for z in B) != 1: continue
+        ha, hb = (norm(r['t'].split(' > ')[0]) if ' > ' in r['t'] else '' for r in (F[0], b))
+        if ha and hb and len(set(ha) & set(hb)) < 2: continue   # 앞의 묶음이 아예 다른 이름
+        F[0]['q3'] = b['q3']; M.remove(b); A.remove(F[0]); k += 1
+    return k
 def one(T, pre, now, old):
     out = []; C = [cells(l) for l in T]
     # ① 머리에 가동률 칸

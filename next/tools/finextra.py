@@ -28,7 +28,7 @@ def cap(s, con):
         if re.match(r'투자활동', n): inv = True; continue
         if re.match(r'재무활동', n): inv = False
         v = [x for x in v if x is not None]
-        if inv and re.search(r'취득|증가|지출|구입|매입', n) and TAN.search(n) and not NOTC.search(n) and len(v) >= 2: O.append([re.sub(r'(?:의)?(?:취득|증가|지출|구입|매입)$', '', n), round(abs(v[0]) * u, 2), round(abs(v[1]) * u, 2)])
+        if inv and re.search(r'취득|증가|지출|구입|매입', n) and TAN.search(n) and (not NOTC.search(n) or re.match(r'(?:투자활동으로분류된)?유형자산(?:(?:및|과|,|·)투자부동산)?(?:의)?(?:취득|증가)$', n)) and len(v) >= 2: O.append([re.sub(r'^투자활동으로분류된|(?:의)?(?:취득|증가|지출|구입|매입)$', '', n), round(abs(v[0]) * u, 2), round(abs(v[1]) * u, 2)])
     O = [r for r in O if r[1] or r[2]]; return [round(sum(r[1] for r in O), 1), round(sum(r[2] for r in O), 1), O] if O and len({r[0] for r in O}) == len(O) else None
 def sga(s, con, op):
     R, u = rows(find(s, con, '손익')); O = []; gp = ov = None
@@ -52,7 +52,7 @@ def read(IN, C, cols, i3):
     for c, v in C.items():
         f = f'{IN}/{c}.txt.gz'; r = v[7][i3 - v[6]] if 0 <= i3 - v[6] < len(v[7]) else None
         if not r or not os.path.exists(f): continue
-        s = gzip.open(f, 'rt', errors='replace').read(); j = s.find('\n=== ', 10); s = s[:j] if j > 0 else s; con = v[3] == '연결'
+        s = gzip.open(f, 'rt', errors='replace').read(); j = s.find('\n=== ', 10); s = s[:j] if j > 0 else s; con = v[3] == '연결' and bool(re.search(r'(?m)^## 2-\d+\. ', s))   # 자회사가 없어져 이번에는 연결 재무제표를 안 낸 회사(대성에너지)는 4-
         if r[K['capex']] is None:
             z = cap(s, con)
             if z: O['cap'][c] = z

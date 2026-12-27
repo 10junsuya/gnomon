@@ -6,7 +6,7 @@
 {회사: {no, how(머리나 합계), sep(1이면 별도 매출과 맞는 표), k, t, t1, r: [[묶음, 이름, 유형, 억, 비중, 1년 전 억, 원문]]}}"""
 import collections, gzip, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import prosale as S, prochk, prosale2
+import prosale as S, prochk, prosale2, prosfix
 Y = 2026; sp = lambda s: re.sub(r'\s', '', s or '')
 Q3 = r'3 ?/ ?4 ?분기|(?:제 ?)?3 ?[분쿼] ?기|3 ?Q|Q ?3'; CUM = r'누 ?적|누 ?계|1 ?월? ?[~∼-] ?9 ?월|9 ?개월|(?:20\d\d[.년] ?)?0?1[.월] ?0?1[.일]? ?부?터? ?[~∼-] ?(?:20\d\d[.년] ?)?0?9[.월] ?30[.일]? ?까?지?'
 MON3 = re.compile(r'3 ?개월|7 ?월? ?[~∼-] ?9 ?월|당 ?분기 ?\(3개월\)')
@@ -196,7 +196,16 @@ def main(src, dst):
         s = rd(f); z = P.get('n9', {}).get(c, {}).get('rev'); q = [((C[c][7][P['Q'].index(f'{Y}Q{i}') - C[c][6]]) or [None])[0] if 0 <= P['Q'].index(f'{Y}Q{i}') - C[c][6] < len(C[c][7]) else None for i in (1, 2, 3)]; p9 = z[0] if z else sum(q) if None not in q else None
         r, why = one(s, V, p9); W[c] = why; n[why] += 1
         if r: n['묶음을 뗀 줄'] += r.pop('un', 0); n['회사가 적은 비중을 쓴 표'] += S.gross(r)
+        D_ = body(s); N_ = nowof(s, D_)
+        if r:
+            n['이름을 고친 줄'] += prosfix.tidy(r, prosfix.words([x for t, x in D_.items() if t[:2] in ('2.', '3.', '4.')])); g_ = prosfix.ago(r, {t: heads(x, N_)[0] for t, x in D_.items() if t[:2] in ('1.', '2.', '4.', '7.')}, r'(20[012]\d)년')
+            for y_, k_ in ((Y - 1, '2017'), (Y - 2, '2016')):   # heads 가 지난 한 해를 2017년, 그 앞을 2016년으로 바꿔 적는다 (Y - 8 - 몇 해 앞)
+                if k_ in g_ and not (y_ == Y - 2 and not r.get('l')): r.setdefault('l', []).append([y_, *g_[k_]])
+            n['같은 표의 지난 한 해 칸'] += bool(r.get('l'))
         if r and not r.get('ch') and S.lands(r['r']): r['ch'] = 2; n['지역으로 나눈 표'] += 1
+        if p9 and (not r or prosfix.dull(r)):   # 무엇을 파는지 모르는 표뿐이면 주석의 수익을 나눈 표에서 (HS애드)
+            z9 = prosfix.note(s, p9)
+            if z9: r = {'sep': 0, **z9, 'pn': 0}; n['주석의 수익 표'] += 1
         if r: m = re.search(r'rcpNo=(\d{14})', s[:400]); r['no'] = m and m[1]; O[c] = r; n['별도와 맞음'] += r['sep']; n['1년 전도'] += r['t1'] is not None
     json.dump({'r': O, 'why': W}, gzip.open(dst, 'wt', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); print('올해 1~9월 제품별 매출', dict(n.most_common()))
 if __name__ == '__main__': test() if '--test' in sys.argv else main(*[a for a in sys.argv[1:] if a[0] != '-'][:2])

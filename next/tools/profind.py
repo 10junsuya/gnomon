@@ -476,7 +476,7 @@ def main(src, repo):
             if d < FROM or no in seen: continue
             seen.add(no); last = max(last, d)
             if re.match(r'\s*\[(?!첨부추가)', t) or '철회' in t: continue
-            sub = int('자회사' in t or '종속회사' in t); z = sq(t); z = re.sub(r'^주요사항보고서', '', z) or sq(t.replace('주요사항보고서', '').strip('() '))
+            sub = int(bool(re.search(r'(?<!투)자회사|종속회사', t))); z = sq(t); z = re.sub(r'^주요사항보고서', '', z) or sq(t.replace('주요사항보고서', '').strip('() '))
             if t.startswith('주요사항보고서'): z = re.sub(r'[\s()·ㆍ]', '', t.replace('주요사항보고서', ''))
             k = next((k for k, p in R if p.search(z)), None)
             if k: E[c][k].append([d, no] + ([1] if sub else []))

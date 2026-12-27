@@ -71,7 +71,7 @@ export function GenSumSide({c, f, ch, sel, toNum, go, see, t = ''}) {
   const x = sel || '';
   if (/^q\d+$/.test(x) && c?.inv?.sec?.filter(s => s.a)[+x.slice(1)] || c?.inv?.m?.[x]) return <SumSide c={c} sel={x} toNum={toNum} />;
   if (/^[mb]\d+$/.test(x) && f?.r) return <FactSide f={f} sel={{k: x[0], i: +x.slice(1)}} go={see} />;
-  if (/^[01]\|/.test(x) && ch && chainPick(ch, x)) return <FactChainSide f={f} c={ch} sel={x} go={go} see={see} />;
+  if (/^[012]\|/.test(x) && ch && chainPick(ch, x)) return <FactChainSide f={f} c={ch} sel={x} go={go} see={see} />;
   const d = /^d\d+$/.test(x) && f?.deal?.[+x.slice(1)];
   if (d) return <div className="tsrc"><h2>{deal1(d.n) || '이름을 밝히지 않은 계약'}</h2><p className="big">{d.a ? won(d.a / 1e8) + ' 원' : '금액 비공개'}</p><dl className="psp">{[[d.k === 'inv' ? '종류' : '상대', d.k === 'inv' ? '시설이나 사업에 투자' : d.w || '밝히지 않음'], d.sub && ['맺은 자회사', d.sub], ['기간', d.e ? `${day(d.s)}부터 ${day(d.e)}까지` : ''], d.p && [d.k === 'inv' ? '자기자본의' : '최근 매출의', pc(d.p)], [d.fix ? '고친 공시' : '공시한 날', day(d.d)]].filter(q => q && q[1]).map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl><a className="open" href={`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${d.no}`} target="_blank" rel="noopener noreferrer">공시 원문 열기</a></div>;
   const m = x.match(/^c(\d+)\.(\d+)$/), z = m && [...(f?.comp || []), ...(f?.comp3 || [])][+m[1]];

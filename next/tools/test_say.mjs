@@ -1,6 +1,7 @@
 // 대본의 문장이 "그 줄이 그 말을 하나" 시험. 나온 글만 보고 문장마다 재무 자료, 공시, 분기보고서에서 읽은 줄로 다시 맞춘다. 모르는 꼴의 문장, 잘린 이름, 같은 이름 두 번, 130% 넘는 가동률, 견준 기준이 없는 가격은 틀림으로 친다.
 // node tools/test_say.mjs 묶은파일 [회사코드 ...]
 const file = process.argv[2], only = process.argv.slice(3); process.argv = [process.argv[0], process.argv[1], file, '000000']; const {readFileSync} = await import('fs'), {costRate, ctxOf, L, P, ld, nwOk, PB} = await import('./test_ir.mjs');
+import {outOk, borOk, ociOk, taxOk} from './bmok.mjs'; const RJ = f => JSON.parse(readFileSync(new URL(`../src/${f}.json`, import.meta.url), 'utf8')), LIQ9 = RJ('liq'), NROW9 = RJ('nirow');
 import {crossed} from './dirck.mjs'; const CH = JSON.parse(readFileSync(new URL('./custhand.json', import.meta.url), 'utf8'));   // 손으로 읽은 고객
  const SEEN = {n: 0};
 const all = only.length ? only : Object.keys(P.co).filter(c => P.co[c][7]), num = s => +s.replace(/,/g, '');
@@ -33,6 +34,21 @@ import {insideBad, goneOk, inNi, insAny, hasItem, overOk, fxIn} from './insideok
 const why3 = x => { const {q, y} = x, g = o => o.rev - o.cogs, T = q.op - y.op, L = [['vol', (q.rev - y.rev) * g(y) / y.rev], ['rate', q.rev * (g(q) / q.rev - g(y) / y.rev)], ['sga', y.sga - q.sga], ...(P.etc?.[x.t]?.[1] || []).map(z => ['etc', z[2] - z[1]])].filter(z => z[1] * T > 0).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])); return L[0] || ['']; };
 const nowOk = (x, n, a, p, sep) => { const z = x.f?.now, c = s => String(s || '').replace(/\s|\([^)]*\)/g, ''); if (!z || !!sep !== !!z.sep) return false; const L = z.r.filter(r => r[3] > 0 && (c(r[1]) === c(n) || c(r[0].split(', ')[0] + r[1]) === c(n))), v = L.reduce((s, r) => s + r[3], 0), q = L.reduce((s, r) => s + r[4], 0); return [[v, q], ...L.map(r => [r[3], r[4]])].some(([v, q]) => is(a, v) && Math.abs(q - parseFloat(p)) <= .06); };
 const R = [
+  /* 재무제표에서 크게 움직인 줄 (tools/bmok.mjs) */
+  ['^(올해 1월부터 9월까지 .+ 데 .+을 썼습니다\\. 9월 말 자기자본의 .+입니다\\.)$', (x, s) => outOk(ld('bm', 'PROBM', x.t), s, is)],
+  [`^같은 기간에 빚으로 새로 마련한 돈은 ${M}입니다\\.$`, (x, a) => borOk(ld('bm', 'PROBM', x.t), a, is)],
+  [`^올해 1월부터 9월까지 가진 땅이나 건물의 값을 다시 매겨 ${M}이 자본에 더해졌습니다\\. 9월 말 자기자본의 ([\\d.]+)%이고, 들어온 현금은 없습니다\\.$`, (x, a, p) => ociOk(ld('bm', 'PROBM', x.t), a, p, is)],
+  [`^올해 1월부터 9월까지 법인세는 비용이 아니라 이익 ${M}입니다\\. 9월 말 자기자본의 ([\\d.]+)%입니다\\.$`, (x, a, p) => taxOk(ld('bm', 'PROBM', x.t), a, p, is)],
+  /* 이익률의 몫으로 말하지 않은 영업이익: 재무 탭의 셈(why3)에서 가장 큰 것이어야 한다 */
+  ['^영업이익이 (늘어난|줄어든) 데는 (매출|판매비와 관리비)[이가] (늘어난|줄어든) 영향이 가장 큽니다\\.$', (x, h, k, w) => why3(x)[0] === (k === '매출' ? 'vol' : 'sga') && dir(w, k === '매출' ? x.q.rev - x.y.rev : x.q.sga - x.y.sga) && (h === '늘어난') === x.q.op > x.y.op && x.q.op > 0 && x.y.op > 0],
+  [`^영업이익이 (늘어난|줄어든) 데는 매출에서 원가가 차지하는 몫이 ([\\d.]+)%포인트 (커진|작아진) 영향이 가장 큽니다\\.$`, (x, h, a, w) => { const won = SHARE[x.t], d0 = sh(x.q, 'cogs') - sh(x.y, 'cogs'), d = won && Math.abs(won[0] - d0) < 1 ? won[0] : d0; return pc(a, d) && dir(w, d) && why3(x)[0] === 'rate' && (h === '늘어난') === d < 0 && (h === '늘어난') === x.q.op > x.y.op && x.q.op > 0 && x.y.op > 0; }],
+  [`^순손실이 (늘어난|줄어든) 것은 주로 영업손실이 ${M} (늘었기|줄었기) 때문입니다\\.$`, (x, w, a, v) => w[0] === v[0] && is(a, Math.abs(x.q.op - x.y.op)) && x.q.ni < 0 && x.y.ni < 0 && x.q.op < 0 && x.y.op < 0 && (w === '늘어난') === x.q.ni < x.y.ni && (v === '늘었기') === x.q.op < x.y.op && Math.abs(x.q.op - x.y.op) >= Math.abs(x.q.ni - x.y.ni) * .69],
+  [`^1년 전보다 매출은 ${M} (늘었|줄었)고, 영업비용은 ${M} (늘었|줄었)습니다\\.$`, (x, a, v, b, w) => { const r = x.q.rev - x.y.rev, c = r - x.q.op + x.y.op; return is(a, Math.abs(r)) && is(b, Math.abs(c)) && (v === '늘었') === r > 0 && (w === '늘었') === c > 0; }],
+  [`^영업이익은 (?:거의 같고|1년 전보다 ${M} (늘었|줄었)(고|지만)), 영업이익 아래\\(이자, 환율, 세금 등\\)에서 (?:1년 전보다 )?${M}이 더 (더해졌습니다|빠졌습니다)\\.$`, (x, a, v, j, b, w) => { const o = x.q.op - x.y.op, u = x.q.ni - x.y.ni - o; return (a ? is(a, Math.abs(o)) && (v === '늘었') === o > 0 && (j === '고') === o * u > 0 : Math.abs(o) < .5) && is(b, Math.abs(u)) && (w[0] === '더') === u > 0; }],
+  /* 손익계산서의 줄(src/nirow.json, tools/bigmove.py) */
+  [/^손익계산서에서 순이익을 (늘린|줄인) 쪽으로 가장 크게 움직인 줄은 ‘(.+)’입니다\.$/, (x, w, n) => { x.nr = NROW9[x.t]; return !!x.nr && x.nr[0] === n && (w === '늘린') === x.q.ni > x.y.ni && (w === '늘린') === x.nr[1] > x.nr[2]; }],
+  [`^1년 전 (손실 )?${M}에서 (손실 )?${M}(?:으로|로) 바뀌었습니다\\.$`, (x, l0, a, l1, b) => !!x.nr && is(a, x.nr[2]) && is(b, x.nr[1]) && !!l0 === x.nr[2] < 0 && !!l1 === x.nr[1] < 0],
+  [`^가진 현금에 단기 금융상품을 더하면 ${M}입니다\\.$`, (x, a) => is(a, LIQ9[x.t]) && LIQ9[x.t] > x.q.cash],
   /* 올해 1~9월 제품 표(fact now): 그 이름의 줄을 원문 자료에서 더해 다시 셈한다 */
   [`^올해 1월부터 9월까지 (자회사를 뺀 )?매출의 ${PC}, ${M}이 (.+)에서 나왔습니다\\.$`, (x, sep, p, a, n) => { x.nl = n; return nowOk(x, n, a, p, sep); }],
   /* 그 줄의 원문에서 마지막 이름 뒤의 칸을 다시 읽는다: 맨 앞 칸에만 숫자가 있고 나머지는 비어 있어야 한다 */
@@ -106,7 +122,7 @@ const R = [
   [`^10월 이후 공급계약 (\\d+)건, 모두 ${M}어치를 공시했습니다\\.$`, (x, n, a) => { const z = [...new Map(x.deals('con').filter(d => d.d > '20260930' && !d.fix && d.a > 0).map(d => [d.no, d])).values()]; return z.length === +n && is(a, z.reduce((s, d) => s + d.a, 0) / 1e8); }],
   [`^(?:가장 큰 것은|10월 이후 새로 공시한 공급계약은) (\\d+)월에 .*맺은 (.+?)(?:으로|로), 금액은 ${M}입니다\\.$`, (x, m, n, a) => (x.con = x.deals('con').filter(d => d.d > '20260930' && +d.d.slice(4, 6) === +m && is(a, d.a / 1e8))).length > 0],
   [`^계약 기간은 (\\d{4})년 (\\d+)월까지입니다\\.$`, (x, y, m) => x.con?.some(d => d.e?.startsWith(y + m.padStart(2, '0')))],
-  [`^(?:한편 )?(\\d+)월에는 (.+) ${M}어치가 해지됐습니다\\.$`, (x, m, n, a) => x.deals('end').some(d => +d.d.slice(4, 6) === +m && is(a, d.a / 1e8))],
+  [`^(?:한편 )?(\\d+)월에는 (.+) ${M}어치가 해지됐다고 공시했습니다\\.$`, (x, m, n, a) => x.deals('end').some(d => +d.d.slice(4, 6) === +m && is(a, d.a / 1e8))],
   [/^올해 1월부터 9월까지 (?:(.+) )?가동률은 ([\d.]+)%로, 지난해 ([\d.]+)%(?:와 비슷합니다|보다 (높아졌습니다|낮아졌습니다))\.$/, (x, n, a, b, w) => x.A?.r?.some(r => pc(a, r[1]) && pc(b, r[2]) && (w ? dir(w, r[1] - r[2]) : Math.abs(r[1] - r[2]) < 2))],
   [/^올해 1월부터 9월까지 (?:(.+) )?가동률은 (.+)입니다\.$/, (x, h, s) => { x.rt = [...s.matchAll(/(?:^|, )(.*?)([\d.]+)%(?=, |$)/g)].map(m => [m[1].trim(), m[2]]); return x.rt.length > 0 && x.rt.every(([, a]) => num(a) <= 130 && x.A?.r?.some(r => pc(a, r[1]))) && new Set(x.rt.map(r => r[0])).size === x.rt.length; }],
   [/^(.+?)[은는] 지난해 ([\d.]+)%보다 (높아졌습니다|낮아졌습니다)\.$/, (x, n, b, w) => { const z = x.rt?.find(r => (r[0] || '공장') === n); return !!z && x.A.r.some(r => pc(z[1], r[1]) && pc(b, r[2]) && dir(w, r[1] - r[2])); }],
@@ -118,13 +134,13 @@ const R = [
   [`^(.+) 영업(이익|손실)은 ${M}입니다\\.$`, (x, n, w, a) => x.A.e.some(e => e[0] === 'seg_op' && e[5] === x.per && is(a, e[2]) && neg(w) === e[2] < 0)],
 ].map(([r, f]) => [r instanceof RegExp ? r : new RegExp(r), f]), bad = []; let n = 0, k = 0;
 for (const t of all) {
-  const x = ctxOf(t); x.A = ld('ask', 'PROASK', t) || {e: [], r: []}; const J = ld('jb', 'PROJB', t); x.J = J; { const D = L.ask.withOp(x.D, L.jbOf(t, '2026Q3'), '2026Q3'); if (D !== x.D) { x.D = D; x.q = D['2026Q3']; x.y = D['2025Q3']; } } const Y0 = ld('whyai', 'WHYAI9', t); x.Y = Y0?.q === '2026Q3' ? Y0 : null; x.d0 = x.D['2026Q2'] || {}; const S = L.script({P, t, D: x.D, f: x.f || {}, LQ: '2026Q3', J: L.jbOf(t, '2026Q3')}); if (!S.length) continue; k++;
+  const x = ctxOf(t); x.A = ld('ask', 'PROASK', t) || {e: [], r: []}; const J = ld('jb', 'PROJB', t); x.J = J; ld('bm', 'PROBM', t); { const D = L.ask.withOp(x.D, L.jbOf(t, '2026Q3'), '2026Q3'); if (D !== x.D) { x.D = D; x.q = D['2026Q3']; x.y = D['2025Q3']; } } const Y0 = ld('whyai', 'WHYAI9', t); x.Y = Y0?.q === '2026Q3' ? Y0 : null; x.d0 = x.D['2026Q2'] || {}; const S = L.script({P, t, D: x.D, f: x.f || {}, LQ: '2026Q3', J: L.jbOf(t, '2026Q3')}); if (!S.length) continue; k++;
   for (const z of S) {
     const txt = z.s.join(' '); if (/…|평균 판매가격|쓸 계획|undefined|NaN|null|%p|  |○/.test(txt)) bad.push([t, z.h, '읽을 수 없는 글자: ' + txt.slice(0, 160)]);
     for (const w of crossed(txt, SEEN)) bad.push([t, z.h, '앞뒤 값과 방향이 다름: ' + w]);
     if (z.blank && !/(을|를) 적어 주세요\. .+(요|다)\. 보기: “.*○.*\.”$/.test(z.blank)) bad.push([t, z.h, '빈칸 말: ' + z.blank]); if (z.blank && /\d/.test(z.blank.replace('1년 전', ''))) bad.push([t, z.h, '보기에 숫자: ' + z.blank]);
     if (P.co[t][4] !== '12' && /1월부터 9월|1~9월|9월 말/.test(txt) && !['03', '06', '09'].includes(P.co[t][4])) bad.push([t, z.h, '결산 달이 다른 회사에 9월: ' + txt.slice(0, 160)]);
-    for (const s of z.s.map(v => (P.co[t][4] === '12' ? v : v.replace(/이번 회계연도 들어 [789]월까지/, '올해 1월부터 9월까지'))).map(v => (P.ins?.[t]?.r ? v.replaceAll(P.ins[t].r[0], '매출') : v)).flatMap(v => (said(x, v, z.id) ? [v] : v.split(/(?<=다\.) /)))) { n++; const h = R.find(([r]) => r.test(s)); if (z.id === 'state' && saidState(t, s)) continue; if (z.id === 'big') continue; /* 큰 일의 문장은 test_big.mjs 가 공시 원문 칸과 맞춘다 */ if (z.id === 'sum' && (glance(x, s) || (L.nic.niName(globalThis.PROJB?.[t]?.niw, x.q, x.y)?.da || '').includes(s))) continue; if (newSaid(x, s)) continue; if (!h ? !said(x, s, z.id) : !h[1](x, ...h[0].exec(s).slice(1)) && !said(x, s, z.id)) bad.push([t, z.h, (h ? '' : '모르는 꼴: ') + s]); }
+    for (const s of z.s.map(v => (P.co[t][4] === '12' ? v : v.replace(/이번 회계연도 들어 [789]월까지/, '올해 1월부터 9월까지'))).map(v => (P.ins?.[t]?.r ? v.replaceAll(P.ins[t].r[0], '매출') : v)).flatMap(v => (said(x, v, z.id) ? [v] : v.split(/(?<=다\.) (?!9월 말 자기자본의)/)))) { n++; const h = R.find(([r]) => r.test(s)); if (z.id === 'state' && saidState(t, s)) continue; if (z.id === 'big') continue; /* 큰 일의 문장은 test_big.mjs 가 공시 원문 칸과 맞춘다 */ if (z.id === 'sum' && (glance(x, s) || (L.nic.niName(globalThis.PROJB?.[t]?.niw, x.q, x.y)?.da || '').includes(s))) continue; if (newSaid(x, s)) continue; if (!h ? !said(x, s, z.id) : !h[1](x, ...h[0].exec(s).slice(1)) && !said(x, s, z.id)) bad.push([t, z.h, (h ? '' : '모르는 꼴: ') + s]); }
   }
 }
 console.log(`대본 ${k}곳, 맞춰 본 문장 ${n}개, 앞뒤 값으로 방향을 다시 본 것 ${SEEN.n}개, 틀림 ${bad.length}`); bad.slice(0, 40).forEach(b => console.log('  틀림', b.join(' | '))); process.exitCode = bad.length ? 1 : 0;

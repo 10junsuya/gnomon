@@ -2,6 +2,9 @@
 //   refit(질문들) → 고친 질문들. 끝난 지 오래된 취득은 빼고, 소송은 회사마다 하나만 남긴다    moreOf(접수번호, 갈래) → 대본에 이어 붙일 사실 문장들
 //   etcAsks(종목) → '투자판단 관련 주요경영사항' 가운데 회사의 돈이나 사업이 바뀌는 것 [{no, d, k, say, q, sub}]    termSay(접수번호, 처음 날, 끝 날, 금액, 매출의 %) → 기간과 한 해 몫
 // 회사가 적은 말은 ‘ ’ 안에 글자 그대로 둔다. 시험: node tools/test_told.mjs <묶음 파일>
+import RELSUB from './relsub.json' with {type: 'json'};   // 보증, 담보, 대여의 상대가 자회사인 공시 (tools/relsub.py)
+import {inOf} from './kinev.js'; import {leftOf} from './live.js';
+import BURNK from './burnk.json' with {type: 'json'};   // 산 주식을 없앤다고 적은 공시 (tools/burnk.py)
 import T from './asktold.json' with {type: 'json'};
 import EK from './etcask.json' with {type: 'json'};
 import CK from './cashk.json' with {type: 'json'};
@@ -58,7 +61,7 @@ export function moreOf(no, k, had = '') {
   return out;
 }
 const RUN = /단가 ?계약|대선 ?계약|(?<!시)운전|(?<!시운전)경상 ?정비|(?<!제작)위탁(?! ?생산)|콜센터|유지 ?보수|유지 ?관리|운영 ?관리|라이[선센]스, 서비스|독점 ?판매권|브랜드 제품|건강기능식품|헬스케어 ?제품|수출계약|MARKETING AGREEMENT|완제|독점 2차/, RUNZ = /자동 ?연장|연장 ?계약/;
-const DONE = d => d && d <= ASOF, LAND = /토지|건물|부동산|빌딩|사옥|필지|\d+-\d+|[가-힣]동 \d/, RENT = /임대차|갱신|임차|리스|빌리기로/;
+const DONE = d => d && d <= ASOF, LAND = /토지|건물|부동산|빌딩|사옥|필지|\d+-\d+|[가-힣]동 \d/, RENT = /임대차|갱신|임차|(?<!팰)리스|빌리기로/;
 /* 갈래마다 묻는 말. 공시에 답이 있는 것(까닭, 쓸 곳, 새 주식의 몫, 이자)은 묻지 않는다 */
 function askOf(k, x, q) {
   const f = q.split(/(?<=[.?]) /).filter(z => !z.endsWith('?')).join(' '), done = DONE(x.d), cash = x.f ? '' : done ? '돈은 가진 현금으로 냈습니까, 빌렸습니까?' : '돈은 가진 현금으로 냅니까, 새로 빌립니까?';
@@ -92,6 +95,7 @@ const factsOf = q => q.split(/(?<=[.?]) /).filter(z => !z.endsWith('?')).join(' 
 /* 질문 하나 */
 function refit0(x, t) {
   const m = /^([ab]):([a-z]+)/.exec(x.id), no = x.docs?.[0]?.[1] || ''; if (!m) return x; const [, s, k] = m, z = told(no) || {}; let F = factsOf(x.q), Q = qsOf(x.q);
+  if (s === 'a' && /현물 ?분배|잔여 ?재산 ?분배/.test(`${z.w || ''} ${z.W || ''} ${F}`)) return null;   // 펀드를 끝내며 가진 주식을 나눠 주는 것이라 사고판 돈이 없다 (유진기업)
   if (s === 'a' && /^(ma|inv)$/.test(k) && z.d && z.d < `${ASOF.slice(0, 4)}0101`) return null;   // 몇 해 전에 끝난 취득을 이제 공시한 것(신영와코루 2023년)
   if (/^(guar|lend)$/.test(k) && (z.z || z.x && z.x <= ASOF)) return null;   // 이미 갚았거나 기간이 끝난 보증과 빌려준 돈
   if (/^(law|verd)$/.test(k)) {
@@ -109,6 +113,7 @@ function refit0(x, t) {
     F = e ? F.replace(e, `${e} ${long ? s9.replace(/^계약 기간은 [^.]*입니다\. /, '') : ''}`.trim()) : `${F} ${s9}`;
     return {...x, q: `${F} ${long ? '해마다 고르게 매출로 잡힙니까, 뒤로 몰려 있습니까?' : Q}`};
   }
+  if (s === 'a' && k === 'buy') { const G = moreOf(no, k, F), all = `${F} ${G.join(' ')}`, sub = /자회사 /.test(F), burn = BURNK.includes(no); return {...x, q: `${all} ${burn ? `${/소각/.test(all) ? '' : '공시에는 산 주식을 없앨 예정이라고 적었습니다. '}언제까지 모두 사고, 언제 없앱니까?` : /보상|상여/.test(all) ? '이 보상으로 한 해 비용은 얼마나 늘어납니까?' : '산 주식은 언제 없앱니까, 다른 데 쓸 계획이 있습니까?'}`.replace(/\s+/g, ' '), n: ['더 살 돈이 남아 있습니까?']}; }
   const F0 = F; if (/^(guar|lend)$/.test(k)) {
     if (extOf(no) === 1) F = z.h ? swapDay(stretch(F)) : stretch(F); if (/^자회사 [^.]*(?:이|가) 계열회사/.test(F.replace(/^(?:\d{4}년 )?\d+월 \d+일,? /, ''))) Q = Q.replace(/^이 자회사는 스스로/, '빚을 진 회사는 스스로'); if (/수분양자의 빚/.test(F)) F = F.replace(/수분양자의 빚/, '를 분양받은 사람들의 빚').replace(/ 를 분양/, '를 분양');
     const H = LENDK[no]; if (H === null) return null; if (H) return {...x, q: `${H[0] || F} ${H[1]} ${H[2] || (s === 'a' ? askOf(k, {...z, i: extOf(no)}, x.q)?.[0] : 0) || Q}`.replace(/\s+/g, ' ').trim()};
@@ -155,8 +160,20 @@ function refix(x, t) {
 /* 다날: 기타영업외비용이 뛴 까닭이 소송에 대비해 쌓은 277억이라, 소송 질문과 따로 '한 번뿐인 몫'을 묻지 않는다 */
 /* 소송은 회사마다 하나: 걸린 돈이 큰 것, 같으면 판결이 난 것 */
 const amt = q => { const m = /((?:([\d,]+)조 ?)?(?:([\d,.]+)억)?) 원/.exec(q); return m ? (m[2] ? +m[2].replace(/,/g, '') * 1e4 : 0) + (m[3] ? +m[3].replace(/,/g, '') : 0) : 0; };
+const INSUB = new Set(RELSUB);
+/* 상대가 자회사인 보증, 대여, 계약은 '다른 회사'라고 하지 않는다. 일부만 남은 사채는 남은 돈을 말한다 */
+export function kinSay(x) {
+  const no = x.docs?.[0]?.[1], m = /^([ab]):([a-z]+)/.exec(x.id || ''); if (!m || !no) return x; const [, s, k] = m; let q = x.q;
+  if (INSUB.has(no)) {
+    if (k === 'aid') q = q.replace('회사가 다른 회사에 빌려준 돈은', '이 회사가 자회사나 다른 회사에 빌려준 돈은').replace(/ 이 회사는 언제부터 스스로/, ' 이 자회사는 언제부터 스스로');
+    if (s === 'a' && k === 'guar' && !/자회사 /.test(q)) q = q.replace(/^((?:\d{4}년 )?\d+월 \d+일, )/, '$1자회사 ').replace('그 회사가 못 갚으면 대신 낼 돈은 어디에서 마련합니까?', '이 자회사는 스스로 번 돈으로 이자를 내고 있습니까?');
+  }
+  if (k === 'con' && inOf(no) === 'who') { const i = q.indexOf(q.split(/(?<=[.?]) /).find(z => z.endsWith('?')) || '\u0000'); if (i > 0) q = `${q.slice(0, i)}상대가 이 회사의 자회사라, 이 자회사가 밖에 팔아야 연결 매출로 잡힙니다. 이 자회사가 밖에 팔기로 맺은 계약은 얼마입니까?`; }
+  const L = /^(cb|fund)$/.test(k) ? leftOf(no) : null; if (L != null) { const i = q.indexOf(q.split(/(?<=[.?]) /).find(z => z.endsWith('?')) || '\u0000'), v = L / 1e8; if (i > 0) q = `${q.slice(0, i)}이 가운데 9월 말까지 남은 사채는 ${v >= 10 ? Math.round(v).toLocaleString('ko-KR') : +v.toFixed(1)}억 원입니다. 남은 사채는 갚습니까, 주식으로 바뀝니까?`; }
+  return q === x.q ? x : {...x, q};
+}
 export function refit(L, t) {
-  const out = L.map(x => refix(refit1(x, t) || {}, t)).map(x => (/^(v:segb?|j:seg)$/.test(x.id || '') ? {...x, q: x.q.replace(/ 같은 때 (?:부문 ?간 ?)?(?:내부 ?거래|연결 ?조정|조정|제거|공통)[^.]*(?:\.\d[^.]*)*습니다\./, '').replace(/^알멕은 3분기에/, '자회사를 빼고 알멕 혼자서는 3분기에')} : x))   // 내부거래는 사업이 아니다(넥센타이어), 회사 이름과 같은 부문(알멕)
+  const out = L.map(x => kinSay(refix(refit1(x, t) || {}, t))).map(x => (/^(v:segb?|j:seg)$/.test(x.id || '') ? {...x, q: x.q.replace(/ 같은 때 (?:부문 ?간 ?)?(?:내부 ?거래|연결 ?조정|조정|제거|공통)[^.]*(?:\.\d[^.]*)*습니다\./, '').replace(/^알멕은 3분기에/, '자회사를 빼고 알멕 혼자서는 3분기에')} : x))   // 내부거래는 사업이 아니다(넥센타이어), 회사 이름과 같은 부문(알멕)
    .map(x => (/  /.test(x.q || '') ? {...x, q: x.q.replace(/\s+/g, ' ')} : x)).filter(x => x.id && !(t === '064260' && x.id === 'v:fgap')), W = out.filter(x => /^(b:law|b:verd|a:law)/.test(x.id)); if (W.length < 2) return out;
   const top = W.sort((a, b) => (LAWK[t]?.[0] === b.docs?.[0]?.[1]) - (LAWK[t]?.[0] === a.docs?.[0]?.[1]) || Math.round(amt(b.q)) - Math.round(amt(a.q)) || /^b:verd/.test(b.id) - /^b:verd/.test(a.id) || /^b:/.test(b.id) - /^b:/.test(a.id))[0]; return out.filter(x => x === top || !W.includes(x));
 }
@@ -178,5 +195,5 @@ export const etcAsks = (t, had = []) => etcOf(t).filter(x => !had.includes(x.no)
 export const gift = isGift;
 /* 대본: 같은 사실을 묻는 말 없이. 목적과 사건 이름은 회사가 스스로 읽기에 어색해 뺀다 */
 export function sayMore(id, no, F, t, term = null) {
-  if (!/^[ab]:(con|law|verd|paid|cb|fund|cut|end|coco|deriv|loan|guar|lend)$/.test(id)) return F; const z = refit1({id, docs: [['', no]], q: `${F.join(' ')} 끝?`, ...(term ? {term} : {})}, t); return z ? factsOf(z.q.replace(/ ?공시에는 목적을 ‘[^’]*’(?:이)?라고 적었습니다\./, '')).split(/(?<=[다요]\.) /) : [];
+  if (id === 'b:aid' && INSUB.has(no)) return F.map(z => z.replace('회사가 다른 회사에 빌려준 돈은', '이 회사가 자회사나 다른 회사에 빌려준 돈은')); if (!/^[ab]:(con|law|verd|paid|cb|fund|cut|end|coco|deriv|loan|guar|lend)$/.test(id)) return F; const z = refit1({id, docs: [['', no]], q: `${F.join(' ')} 끝?`, ...(term ? {term} : {})}, t); return z ? factsOf(kinSay({...z, id}).q.replace(/ ?공시에는 목적을 ‘[^’]*’(?:이)?라고 적었습니다\./, '')).split(/(?<=[다요]\.) /) : [];
 }

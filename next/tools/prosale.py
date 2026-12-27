@@ -428,7 +428,7 @@ def read(biz, y, R0):
             if t[:2] in ('1.', '7.'): C += [r for r in scan(s, y, R0, -1) if r['k'] and abs(r['k'] - 1) < .006]
     C = [r for r in C if sum(bool(LAND.search(x[1])) for x in r['r']) < .4 * len(r['r'])]   # 나라별로만 나눈 표는 무엇을 파는지 말해 주지 않아요
     if not C: return None
-    return max(C, key=score)
+    import prosfix; return prosfix.pick(C, score)
 HP = os.path.join(os.path.dirname(os.path.abspath(__file__)), '매출-손.json'); HAND = json.load(open(HP, encoding='utf-8')) if os.path.exists(HP) else {}
 def hand(e, biz, y, R0):
     """사람이 원문을 보고 옮긴 표(매출-손.json). 원문 조각이 보고서에 모두 글자 그대로 있고 더해서 합계와 맞을 때만"""
@@ -536,7 +536,7 @@ def oldcol(Z, biz):
             got |= {K[(len(R[0]) - 1 - a - first) // (n // len(w))] == max(K) for a in hit if 0 <= len(R[0]) - 1 - a - first < n}; break
     return bool(got) and True not in got
 def main(src, dst):
-    import prosale2; global prosum, protidy
+    import prosale2, prosfix; global prosum, protidy
     import prosum, protidy; V = protidy.vocab([s for f in sorted(os.listdir(src))[::4] for x in [json.load(gzip.open(os.path.join(src, f), 'rt', encoding='utf-8'))] for y in [max([k for k, r in x['reports'].items() if r.get('biz')] or [''])] if y for t, s in x['reports'][y]['biz'].items() if t[:2] in ('2.', '4.')])
     H = os.path.dirname(os.path.abspath(__file__)); REV = prochk.revenue(os.path.join(H, os.environ.get('PROKR', '../public/prokr.js'))); O = {}; OLD = []; n = collections.Counter()
     for f in sorted(os.listdir(src)):
@@ -570,6 +570,7 @@ def main(src, dst):
         if o.get('sold'):
             n['중단한 사업을 뺀 표'] += stopped(o['sold'], R0); n['회사가 적은 비중을 쓴 표'] += gross(o['sold'])
             if not o['sold']['r']: del o['sold']
+        if o.get('sold') and not o['sold'].get('gp'): n['이름을 고친 줄'] += prosfix.tidy(o['sold'], prosfix.words([s for t, s in b.items() if t[:2] in ('2.', '3.', '4.')]))
         if o.get('sold') and chan(o['sold']['r']): o['sold']['ch'] = 1; n['파는 곳으로 나눈 표'] += 1
         elif o.get('sold') and lands(o['sold']['r']): o['sold']['ch'] = 2; n['지역으로 나눈 표'] += 1
         if o: O[f[:6]] = o

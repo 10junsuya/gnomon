@@ -1,5 +1,6 @@
 // 개요의 '이번 분기에 달라진 것'과 회사 소개 한 줄. 상황 장부(projb)가 없는 회사도 우리 자료만으로 만든다: 재무, 공시 제목과 금액, 업종 견주기, 계절.
 // 셈으로 나온 사실만 적고 까닭은 적지 않는다. 회사가 적은 까닭은 원문 줄이 있을 때만(지난해 사업보고서) 따로 붙인다. 시험: node tools/test_delta.mjs
+import CFO0 from './cfo0.json' with {type: 'json'};   // 이번 보고서가 고쳐 적은 1년 전 1~9월 영업현금 (tools/bigmove.py)
 import {season, among, back} from './prodrive.js';
 import {BIZ} from './prohold.js';
 import {enough} from './projb.js';
@@ -96,7 +97,7 @@ export function indRev(P, t) {
 
 /* 두 값의 말. 앞 숫자가 아주 작으면 %를 쓰지 않는다 */
 const n1 = v => `${v.toLocaleString('ko-KR', {minimumFractionDigits: 1, maximumFractionDigits: 1})}억 원`;
-const move = (k, a, b, when = '1년 전') => { const n = NM[k], up = a > b; if (b > 0 && a > 0) { const g = (a / b - 1) * 100; return Math.abs(g) < .5 ? `${eun(n)} ${won(a)}으로 ${when}과 거의 같아요.` : `${iga(n)} ${when} ${won(a) === won(b) ? n1(b) : won(b)}에서 ${won(a) === won(b) ? n1(a) : won(a)}으로 ${b < 5 || g > 900 ? '' : `${pc(g)} `}${up ? '늘었어요' : '줄었어요'}.`; } if (k === 'cfo') return `${iga(n)} ${when} ${won(b)}에서 ${won(a)}으로 바뀌었어요.`; if (b <= 0 && a > 0) return `${iga(n)} ${when} ${won(b)}에서 ${won(a)}으로 ${k === 'rev' ? '늘었어요' : '흑자가 됐어요'}.`; if (b > 0) return `${iga(n)} ${when} ${won(b)}에서 ${won(a)}으로 적자가 됐어요.`; const L = n.replace('이익', '손실'); return Math.abs(a - b) < Math.max(.5, Math.abs(b) * .005) ? `${iga(L)} ${won(-a)}으로 ${when}과 거의 같아요.` : `${iga(L)} ${when} ${won(-b)}에서 ${won(-a)}으로 ${a < b ? '커졌어요' : '줄었어요'}.`; };
+const move = (k, a, b, when = '1년 전') => { const n = NM[k], up = a > b; /* 반올림해 0억이 되는 값은 흑자도 적자도 아니다 (흥국에프엔비 67만 원) */ if (k !== 'cfo' && Math.abs(a) < .05 && Math.abs(b) >= .05) return `${eun(n)} ${when} ${won(b)}에서 거의 0원이 됐어요.`; if (k !== 'cfo' && Math.abs(b) < .05 && Math.abs(a) >= .05) return `${eun(n)} ${when} 거의 0원이었고 이번에는 ${won(a)}이에요.`; if (b > 0 && a > 0) { const g = (a / b - 1) * 100; return Math.abs(g) < .5 ? `${eun(n)} ${won(a)}으로 ${when}과 거의 같아요.` : `${iga(n)} ${when} ${won(a) === won(b) ? n1(b) : won(b)}에서 ${won(a) === won(b) ? n1(a) : won(a)}으로 ${b < 5 || g > 900 ? '' : `${pc(g)} `}${up ? '늘었어요' : '줄었어요'}.`; } if (k === 'cfo') return `${iga(n)} ${when} ${won(b)}에서 ${won(a)}으로 바뀌었어요.`; if (b <= 0 && a > 0) return `${iga(n)} ${when} ${won(b)}에서 ${won(a)}으로 ${k === 'rev' ? '늘었어요' : '흑자가 됐어요'}.`; if (b > 0) return `${iga(n)} ${when} ${won(b)}에서 ${won(a)}으로 적자가 됐어요.`; const L = n.replace('이익', '손실'); return Math.abs(a - b) < Math.max(.5, Math.abs(b) * .005) ? `${iga(L)} ${won(-a)}으로 ${when}과 거의 같아요.` : `${iga(L)} ${when} ${won(-b)}에서 ${won(-a)}으로 ${a < b ? '커졌어요' : '줄었어요'}.`; };
 export {move as moveSay};
 /* 모두 모으기. D 분기 표(ProCo table), X evx 줄, o 소개 재료. → [{h, a: [{id, s, big, dim, k: 재무 칸, no: 공시 번호, drv, it}]}] */
 /* 까닭 문장을 못 찾은 회사(열에 여덟 넘게)는 줄을 따로 두지 않고 영업이익 줄 끝에 */
@@ -145,6 +146,6 @@ export const ev = (P, t, D, X, from) => topEv(P, t, X, from ? {from} : {});
 
 /* 올해 1~9월 영업으로 현금이 크게 나간 곳(자기자본의 10%, 10억 원 넘게). 빠진 것을 재니 마흔 곳 가운데 네 곳에서 이 말이 없었다 (필에너지 578억, 세미파이브 555억) */
 export function outflow(P, t, D) {
-  if (!D || P.fy?.[t] || FIN.test(P.co[t]?.[2] || '')) return null; const S = y => { const L = ['Q1', 'Q2', 'Q3'].map(q => D[y + q]?.cfo); return L.every(v => v != null) ? L.reduce((a, b) => a + b, 0) : null; }, a = S('2026'), b = S('2025'), e = D['2026Q3']?.eq; if (a == null || !(e > 0) || -a < Math.max(10, e * .1)) return null;
+  if (!D || P.fy?.[t] || FIN.test(P.co[t]?.[2] || '')) return null; const S = y => { const L = ['Q1', 'Q2', 'Q3'].map(q => D[y + q]?.cfo); return L.every(v => v != null) ? L.reduce((a, b) => a + b, 0) : null; }, a = S('2026'), b = CFO0[t] ?? S('2025'), e = D['2026Q3']?.eq; if (a == null || !(e > 0) || -a < Math.max(10, e * .1)) return null;
   return {id: 'y:out9', s: `올해 1~9월 영업으로 현금 ${won(-a)}이 나갔어요.${b == null || Math.abs(b) < 1 ? '' : ` 지난해 같은 기간에는 ${won(Math.abs(b))}이 ${b < 0 ? '나갔어요' : '들어왔어요'}.`}`};
 }

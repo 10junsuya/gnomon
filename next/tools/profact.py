@@ -645,6 +645,58 @@ def onerow(R):
         if not q['s'] and r['s']: q['s'] = r['s']; q['q'] = r['q']; q.update({'m': r['m']} if r.get('m') else {})
         if q.get('p') is None and r.get('p') is not None: q['p'] = r['p']; q.update({'pb': r['pb']} if r.get('pb') else {})
     return O
+# 줄바꿈이 사라져 붙은 회사 이름 (원문을 보고 적은 것)
+GLUECO = {'KATAMAN METAL엘에스전선': ['KATAMAN METAL', '엘에스전선'], 'INDORAMA도레이첨단소재': ['INDORAMA', '도레이첨단소재'], 'SCIENTEX. 대정화학공업': ['SCIENTEX', '대정화학공업'], '연암테크Hitachi Energy': ['연암테크', 'Hitachi Energy'], 'GEELYStellantis': ['GEELY', 'Stellantis'], '(주)국일INNTOT': ['(주)국일', 'INNTOT'], '(주)서울스탠다드Qorvo대흥사': ['(주)서울스탠다드', 'Qorvo', '대흥사']}
+SHORTCO = re.compile(r'(?:GM|BMW|AUDI|Audi|FCA|VW|PSA|GE|HP|IBM|AMD|TSMC|BYD|FORD|Ford|VOLVO|Volvo|TESLA|Tesla|HONDA|Honda|NISSAN|Nissan|TOYOTA|Toyota|BOE|AUO|KT|KCC|SKF|ZF)')
+def split9(L, KW): return [[m, KW.co.get(norm(m), '')] for a, t in L for m in GLUECO.get(a, [None]) if m] if any(a in GLUECO for a, t in L) else L
+def custfix(C, KW):
+    """붙은 고객 이름을 가르고, 같은 칸에 쉼표로 적힌 짧은 이름(GM, AUDI)을 더해요 (DYP)"""
+    k = 0
+    for e in list(C):
+        if e[0] in GLUECO:
+            i = C.index(e); have = {norm(x[0]) for x in C if x is not e}; C[i:i + 1] = [[m, KW.co.get(norm(m), ''), *json.loads(json.dumps(e[2:]))] for m in GLUECO[e[0]] if norm(m) not in have]; k += 1
+    for e in list(C):
+        for r in e[2]:
+            if r[1] is not None: continue
+            for cell in r[2].split(' | '):
+                T = [re.sub(r' ?(?:등|외)$', '', t.strip()) for t in re.split(r'[,/]', cell)]
+                if len(T) < 3 or e[0] not in cell: continue
+                for t in T:
+                    if SHORTCO.fullmatch(t) and norm(t) not in {norm(x[0]) for x in C}: C.append([t, KW.co.get(norm(t), ''), [list(r)], [], []]); k += 1
+    return k
+VOLN = re.compile(r'(?:공급처|납 ?품 ?처|계약 ?상대(?:방|자|처)?|고객사|발주처|수요처)\s*[:：]\s*([^:：]{2,60}?)(?=\s*(?:[(]?\d{1,2}[).]|[-ㆍ·※○①-⑩]|계약 ?기간|[가나다라]\.|$))')
+def volun(c, cust, KW, since='20250701'):
+    """거래소에 스스로 알린 공급계약(자율공시, 표가 없어 deal.json 에 안 든 것) → 고객에. 금액은 적히지 않은 것이 많아 비워요 (DYP 포드 스페인)"""
+    p = os.path.join(os.path.dirname(os.environ.get('PROKR') or os.path.join(H, '../public/prokr.js')), 'evx', c + '.js'); k = 0
+    if not os.path.exists(p): return 0
+    s = open(p, encoding='utf-8').read(); m = re.search(r'\]\s*=\s*', s); L = json.JSONDecoder().raw_decode(s[m.end():])[0] if m else []
+    if isinstance(L, dict): L = next((v for v in L.values() if isinstance(v, list)), [])
+    for e in L:
+        t = e.get('t', '')
+        if e.get('ty') != 'etc' or e['d'] < since or not re.search('공급|수주|납품|판매 ?계약', t) or re.search('해지|해명|종속|자회사|변경|변동|우선협상|유지', t): continue
+        q = ' '.join(r[1] for r in e.get('raw', []) if r[0] == '내용'); m = VOLN.search(q); w = m and re.sub(r'\s+', ' ', m[1]).strip(' .,-')
+        if not w or len(w) < 2: continue
+        b = re.sub(r'\s*\([^)]*\)$', '', w).strip() or w; y = re.findall(r'(20\d\d) ?년 ?(?:(\d{1,2}) ?월)?', q[m.end():]); a = max(y) if y else None; end = f"{a[0]}{int(a[1] or 12):02d}{30 if int(a[1] or 12) != 2 else 28}" if a and a[0] >= e['d'][:4] else ''
+        d = [t[:60], None, e['d'], end, e['no']]; x = next((z for z in cust if norm(z[0]) == norm(b) or z[1] and z[1] == KW.co.get(norm(b))), None)
+        if x is None: x = [b, KW.co.get(norm(b), ''), [], [], []]; cust.append(x)
+        if all(z[4] != e['no'] for z in x[3]): x[3].append(d); x[3].sort(key=lambda z: z[2], reverse=True); k += 1
+    return k
+def thisyear(B):
+    """'2026년(제22기) | …, 2025년(제21기) | …': 여러 해를 아래로 이어 적은 표에서 올해 줄만 (AK홀딩스)"""
+    old = lambda z: bool(re.search(r'(?<!\d)20(?:2[0-5]|1\d) ?년', z['g'] + z['k'] + z['i'])); return [z for z in B if not old(z)] if any(old(z) for z in B) else B
+def put_bq(o, e, W, P, Q, J, n):
+    """올해 1~9월 매입 (buyq.py) → o['bq'] = {r, no, big}. 지난해 표를 그대로 다시 실은 곳, 회사 매출보다 큰 합은 버리거나 금액을 비워요"""
+    W = [b for b in W if b.get('a') or b.get('a0') or b.get('p') or b['s']]
+    if not W or any(re.search('설비 ?투자|공장 ?증축|확장 ?공사', b['i'] + b['q']) for b in W): return   # 산 재료가 아니라 설비투자 표 (지엘팜텍)
+    Y0 = o.get('buy') or []; a0, a1 = (sum(b.get('a') or 0 for b in w) for w in (Y0, W))
+    if len(W) < len(Y0) and (a0 and a1 and a1 < .15 * a0 or len(W) == 1 and W[0].get('p') == 100): n['올해 매입 표를 일부만 읽어 버린 곳'] += 1; return   # 여러 부문 가운데 하나만 읽은 표 (한미사이언스, 삼부토건)
+    old = {round(b['a'], 2) for b in o.get('buy') or [] if (b.get('a') or 0) > 1}; now = [round(b['a'], 2) for b in W if (b.get('a') or 0) > 1]
+    if now and sum(a in old for a in now) * 2 > len(now): n['분기보고서에 지난해 매입 표를 그대로 실은 곳'] += 1; return
+    R = J['cols'].index('rev'); i = [Q.index(f'2026Q{k}') - P[6] for k in (1, 2, 3)] if P else []; v = [P[7][k][R] if 0 <= k < len(P[7]) and P[7][k] else None for k in i]; rev = sum(v) if v and None not in v else None
+    t = {}
+    for b in W: t[b.get('k') or ''] = t.get(b.get('k') or '', 0) + (b.get('a') or 0)
+    if rev and max(t.values()) > rev * 1.5: n['올해 매입 합이 매출보다 훨씬 커서 버린 곳'] += 1; FIXLOG.append([o['n'] if 'n' in o else '', 'bq', '매출보다 큼', round(max(t.values())), round(rev)]); return
+    pt, big = partbuy(e); o['bq'] = {'r': W, 'no': e.get('no') or '', **({'pt': pt} if pt else {}), **({'big': 1} if big else {})}; n['올해 1~9월 매입'] += 1
 FIXLOG = []   # rowfix 가 바꾼 것 (살펴보기용)
 def main(src):
     import probuy
@@ -653,16 +705,30 @@ def main(src):
     PJ = json.loads(re.sub(r';?\s*$', '', open(os.environ.get('PROKR') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '../public/prokr.js'), encoding='utf-8').read().split('window.PROKR=', 1)[1].split('\n')[0])); PRC, PRQ = PJ['co'], PJ['Q']; gf = os.path.join(H, '붙은이름.json'); GLUE = json.load(open(gf, encoding='utf-8')) if os.path.exists(gf) else {}
     nf = os.path.join(H, '다른회사.json'); NOTCO = {(a, b) for a, b, *_ in json.load(open(nf, encoding='utf-8'))['p']} if os.path.exists(nf) else set()   # 이름만 같은 다른 회사
     fx = os.path.join(H, '생산-고침.json'); FX = json.load(open(fx, encoding='utf-8')) if os.path.exists(fx) else {}
-    LOG = {}; M, B, C, V, L = G('make'), G('buy'), (CU_ := G('cust'))['cust'], G('comp'), G('deal'); NOW = max([d['date'] for l in L.values() for d in l if d.get('date')] + [NOW]); os.makedirs(OUT, exist_ok=True); n = collections.Counter(); size = 0
+    LOG = {}; M, B, C, V, L = G('make'), G('buy'), (CU_ := G('cust'))['cust'], G('comp'), G('deal'); KC = G('key') if os.path.exists(os.path.join(H, 'key.json.gz')) else {}; BQ = G('buyq') if os.path.exists(os.path.join(H, 'buyq.json.gz')) else {}; NOW = max([d['date'] for l in L.values() for d in l if d.get('date')] + [NOW]); os.makedirs(OUT, exist_ok=True); n = collections.Counter(); size = 0
     V3 = G('comp3') if os.path.exists(os.path.join(H, 'comp3.json.gz')) else {}
     CH, Q3 = ((G(k) if os.path.exists(os.path.join(H, k + '.json.gz')) else {}) for k in ('chsay', 'q3')); SQ = G('saleq')['r'] if os.path.exists(os.path.join(H, 'saleq.json.gz')) else {}; cf = os.path.join(H, '매입-이어.json'); CARRY = json.load(open(cf, encoding='utf-8')) if os.path.exists(cf) else {}; SOLD = G('sale') if os.path.exists(os.path.join(H, 'sale.json.gz')) else {}; CR = CU_['raw']; SALE = prorev.load()   # 꺼 두면 빈 것
     for f in os.listdir(OUT): os.remove(os.path.join(OUT, f))
+    rcp = os.path.join(H, '../src/ratecap.json'); rcp = rcp if os.path.exists(rcp) else '/tmp/wtpro/next/src/ratecap.json'; RCAP = json.load(open(rcp, encoding='utf-8')) if os.path.exists(rcp) else {}
+    def fromq(o, yr):
+        """한 해 표를 못 읽은 회사: 올해 표의 같은 줄에 적힌 지난해와 그 앞 해 칸으로 (와토스코리아). q3 1"""
+        W9 = o.get('now') or {}; l9 = {x[0]: x for x in W9.get('l') or []}; a = l9.get(yr); b = l9.get(yr - 1)
+        if o.get('sold') or not a or W9.get('ch'): return
+        g = sum(v for v in a[1] if v > 0) if W9.get('gr') else a[2]
+        R9 = [[r[0], r[1], r[2], v, round(v / g * 100, 2), b[1][i] if b else None, r[6]] for i, (r, v) in enumerate(zip(W9['r'], a[1])) if v or b and b[1][i]]
+        if R9 and g > 0: o['sold'] = {'y': yr, 'k': None if W9.get('sep') else 1.0, 't': a[2], 't1': b[2] if b else None, 'r': R9, 'q3': 1, **({'gr': 1} if W9.get('gr') else {})}; n['올해 표의 지난해 칸으로 채운 한 해 표'] += 1
     def again9(o, c, yr, FIXLOG):
         """올해 1~9월 가동률을 하나도 못 읽은 회사: 분기보고서의 시간 표와 세 줄 표를 한 번 더 (prorate9.py). 사업보고서가 없는 새 상장사도 (이에스티 45%)"""
         f9 = f"{os.environ.get('FILINGS', '/tmp/filings-kr')}/{c}.txt.gz"
-        if not o.get('n9o') and not any(z.get('q3') for z in o.get('make') or []) and os.path.exists(f9):
+        had = any(z.get('q3') for z in o.get('make') or [])
+        if had: n['같은 공장의 지난해 줄과 올해 줄을 하나로'] += prorate9.same(o['make'], yr); n['지난해 줄을 그대로 다시 실은 가동률'] += prorate9.stale(o['make'])
+        if not o.get('n9o') and os.path.exists(f9) and (not had or any(not z.get('q3') and z['rate'].get(yr) is not None for z in o['make'])):
             t9_ = gzip.open(f9, 'rt', encoding='utf-8', errors='replace').read(); m9_ = re.search(r'rcpNo=(\d{14})', t9_[:400]); Z9 = prorate9.read(t9_[t9_.find('## II. '):t9_.find('## III. ')].split('\n'), r'2026|3 ?분기|당 ?(?:3 ?)?분기|반기|당기', r'2025|전 ?기') if m9_ else []
             Q9_ = {re.sub(r'\s', '', q) for z in o.get('make') or [] for q in z['q']}
+            if had:   # 올해 줄이 일부만 있는 회사: 아직 안 쓴 줄이 지난해만 있는 공장과 이어질 때만 (아세아제지 제지 86%)
+                U9 = {re.sub(r'\s', '', str(z['q3'][4])) for z in o['make'] if z.get('q3')}; T9 = []; prorate9.put(T9, [z for z in Z9 if re.sub(r'\s', '', z['q'].split(' // ')[-1]) not in U9], yr, 1)
+                M9 = o['make'] + T9; k9 = prorate9.same(M9, yr); o['make'] = [z for z in M9 if not any(z is x for x in T9)]; n['남은 공장의 올해 가동률'] += k9
+                return
             if Z9 and not all(re.sub(r'\s', '', z['q'].split(' // ')[-1]) in Q9_ for z in Z9):
                 n['올해 가동률을 다시 찾아 읽은 줄'] += prorate9.put(o.setdefault('make', []), Z9, yr, 1); o['n9'] = m9_[1]; FIXLOG.append([c, 'q3', [[z['t'], z['v'], z['q']] for z in Z9]])
     import proshare, procust; KW, OFF = procust.Known(src, os.path.join(H, 'deal.json.gz')), []
@@ -673,6 +739,7 @@ def main(src):
         if not ys:   # 받아 둔 사업보고서가 없는 회사(새로 상장): 3분기보고서에서 읽은 것만
             ch = CH.get(c, {}); o = {'y': 2025, 'nb': 1, **{k: ch[k] for k in ('top', 'tc', 'tu', 'div') if ch.get(k)}, **({'tu': ch['u3']} if ch.get('u3') and not ch.get('tu') else {}), **({'nowf' if SQ[c].get('m') else 'now': SQ[c]} if c in SQ else {}), **({'deal': deals(L[c], me)} if c in L else {})}
             again9(o, c, '2025', FIXLOG)
+            fromq(o, 2025)
             if len(o) > 2: s = f'(window.PROFACT=window.PROFACT||{{}})["{c}"]=' + json.dumps(o, ensure_ascii=False, separators=(',', ':')); open(os.path.join(OUT, c + '.js'), 'w', encoding='utf-8').write(s); n['사업보고서 없이 분기보고서만'] += 1
             continue
         y = max(ys); r = x['reports'][y]; o = {'y': int(y[:4]), 'r': r['r'], 'd': r['d']}
@@ -682,32 +749,42 @@ def main(src):
             if any(re.search(r'\d ?[×xX*] ?36[56] ?일 ?=', q) for q in z8['q']) and z8['out'].get(y[:4]) is not None and not z8['rate'].get(y[:4]):
                 z8['cap'].setdefault(y[:4], z8['out'].pop(y[:4])); n['능력을 셈한 식을 실적으로 읽은 줄'] += 1; z8['out'].pop(y[:4], None)
         if o.get('make'): n['같은 공장 두 줄을 하나로'] += twice(o['make'], y[:4], me); n['능력과 가동률이 딴 줄이던 것'] += splitrows(o['make'], y[:4], me)
-        if c in B: o['buy'] = buy(B[c]['b'])
-        if o.get('buy'): o['buy'] = onerow(o['buy'])
         cr = {re.sub(r'\s', '', a): re.sub(r'\s', '', b) for a, b in CARRY.get(c, {}).items()}
-        for b in o.get('buy') or [] if cr else []:   # 합쳐진 매입처 칸을 아래 줄까지 (buycarry.py)
-            z8 = next((q for q in o['buy'] if q['s'] and re.sub(r'\s', '', q['q']) == cr.get(re.sub(r'\s', '', b['q']))), None) if not b['s'] else None
-            if z8: b['s'] = [list(q) for q in z8['s']]; b['mg'] = 1; b.update({'m': z8['m']} if z8.get('m') else {}); n['합친 칸의 매입처를 이어 읽은 줄'] += 1
-        for b in o.get('buy') or []:
-            w8 = [q for q in b['s'] if SUPDIV.match(q[0])]
-            if w8: b['s'] = [q for q in b['s'] if q not in w8]; b['own'] = (b.get('own') or []) + [q[0] for q in w8]; n['자기 부문을 매입처로 읽은 줄'] += 1
-        n['자릿수가 틀린 매입 금액'] += typo(o.get('buy') or [])
-        if o.get('buy'):   # 합계 줄, 윗줄에서 내려온 유형, 딴 칸의 이름, 매입처 칸을 원문 표와 다시 맞춰요 (rowfix.py)
-            sn = probuy.supn(KW, me, c)
-            for f9 in rowfix.buy(o['buy'], '\n'.join(r['biz'].values()).split('\n'), lambda t: [[w, KW.co.get(norm(w), '')] for w in sn(t)], me): n['다시 맞춘 매입 줄: ' + f9[0]] += 1; FIXLOG.append([c, 'buy', *f9])
-            L9 = '\n'.join(r['biz'].values()).split('\n'); n['주요 매입처 한 곳만 적은 품목 전체 금액'] += rowfix.main_only(o['buy'], L9)
-            q9 = PRQ.index(f'{y[:4]}Q4') - PRC[c][6] if c in PRC and f'{y[:4]}Q4' in PRQ else -1; r9 = PRC[c][7][q9] if c in PRC and 0 <= q9 < len(PRC[c][7]) else None; k = rowfix.leftover(o['buy'], L9, r9[PJ['cols'].index('inv')] if r9 else None)
-            if k: n['산 돈이 아니라 남은 재고를 적은 줄'] += k; FIXLOG.append([c, 'buy', '재고를 산 금액으로', k])
+        def buyfix(W, L9, yq):
+            """probuy 의 줄을 원문 표와 다시 맞춰요. 사업보고서(yq 2025Q4)와 올해 분기보고서(2026Q3)가 같이 써요"""
+            W = onerow(buy(W))
+            for b in W if cr else []:   # 합쳐진 매입처 칸을 아래 줄까지 (buycarry.py)
+                z8 = next((q for q in W if q['s'] and re.sub(r'\s', '', q['q']) == cr.get(re.sub(r'\s', '', b['q']))), None) if not b['s'] else None
+                if z8: b['s'] = [list(q) for q in z8['s']]; b['mg'] = 1; b.update({'m': z8['m']} if z8.get('m') else {}); n['합친 칸의 매입처를 이어 읽은 줄'] += 1
+            for b in W:
+                w8 = [q for q in b['s'] if SUPDIV.match(q[0])]
+                if w8: b['s'] = [q for q in b['s'] if q not in w8]; b['own'] = (b.get('own') or []) + [q[0] for q in w8]; n['자기 부문을 매입처로 읽은 줄'] += 1
+            n['자릿수가 틀린 매입 금액'] += typo(W)
+            if W:   # 합계 줄, 윗줄에서 내려온 유형, 딴 칸의 이름, 매입처 칸을 원문 표와 다시 맞춰요 (rowfix.py)
+                sn = probuy.supn(KW, me, c)
+                for f9 in rowfix.buy(W, L9, lambda t: [[w, KW.co.get(norm(w), '')] for w in sn(t)], me): n['다시 맞춘 매입 줄: ' + f9[0]] += 1; FIXLOG.append([c, 'buy', *f9])
+                n['주요 매입처 한 곳만 적은 품목 전체 금액'] += rowfix.main_only(W, L9)
+                q9 = PRQ.index(yq) - PRC[c][6] if c in PRC and yq in PRQ else -1; r9 = PRC[c][7][q9] if c in PRC and 0 <= q9 < len(PRC[c][7]) else None; k = rowfix.leftover(W, L9, r9[PJ['cols'].index('inv')] if r9 else None)
+                if k: n['산 돈이 아니라 남은 재고를 적은 줄'] += k; FIXLOG.append([c, 'buy', '재고를 산 금액으로', k])
+            return W
+        if c in B: o['buy'] = buyfix(B[c]['b'], '\n'.join(r['biz'].values()).split('\n'), f'{y[:4]}Q4')
+        if c in BQ and int(y[:4]) == 2025: put_bq(o, BQ[c], buyfix(thisyear(BQ[c]['b']), BQ[c]['t'].split('\n'), '2026Q3'), PRC.get(c), PRQ, PJ, n)
         py = partyear.years(json.dumps(x['reports'][y], ensure_ascii=False), int(y[:4])) or partyear.born('\n'.join(r['biz'].values()), int(y[:4]), PRQ[PRC[c][6]] if c in PRC else None)
         if py: o['py'] = {k: v[:2] for k, v in py.items()}; n['한 해가 아닌 해가 있는 회사'] += 1; FIXLOG.append([c, 'py', py])
         OLD = older(L.get(c, [])); n['고쳐서 다시 낸 계약 공시'] += len(OLD)
-        for b in o.get('buy', []): b['s'] = [[n_, '' if (t, c) in NOTCO else t] for n_, t in b['s']]
-        k = inside(o.get('buy', []), me); n['같은 그룹 안에서 산 매입처 이름'] += k
+        BB = [*o.get('buy', []), *(o.get('bq') or {}).get('r', [])]
+        for b in BB: b['s'] = split9(b['s'], KW)
+        for b in BB: b['s'] = [[n_, '' if (t, c) in NOTCO else t] for n_, t in b['s']]
+        k = inside(o.get('buy', []), me) + inside((o.get('bq') or {}).get('r', []), me); n['같은 그룹 안에서 산 매입처 이름'] += k
         if c in C:
             for e in C[c].values(): e['d'] = [d for d in e['d'] if d[4] not in OLD]
             for e in C[c].values(): e['b'] = [] if (c, e['c']) in NOTCO else e['b']
             C[c] = {k: e for k, e in C[c].items() if e['r'] or e['d'] or e['b']}
             o['cust'] = [[e['n'], e['c'], known(e['r'])[:3], [[d[0], d[1], d[2], d[3], d[4]] + ([SB[d[4]]] if SB.get(d[4]) else []) for d in sorted(once(e['d']), key=lambda d: d[2], reverse=True)][:60], [[b[0], b[2]] for b in e['b']][:3]] for e in join(C[c].values())]
+        n['스스로 알린 공급계약'] += volun(c, o.setdefault('cust', []), KW)
+        if not o['cust']: del o['cust']
+        if o.get('cust'): n['고객 이름을 가르고 더한 줄'] += custfix(o['cust'], KW)
+        if c in KC and int(y[:4]) == 2025: o['kc'] = {'no': KC[c]['no'], 'r': [[a, KW.co.get(norm(re.sub(r'\s*\(.*?\)|\s외\s?\d*(?:개사)?$', '', a)), ''), *z] for a, *z in KC[c]['r']]}; n['주요 계약의 상대'] += 1
         SU = {proshare.norm(q) for q in (CH.get(c) or {}).get('subs') or []}; tid = lambda Z, k: proshare.run({'y': o['y'], k: Z}, c, me, CO_.get(c, [''] * 5)[4] == '12', SU, KW, OFF).get(k, [])   # 남의 몫과 이름 모를 점유율은 빼요
         Z1 = tid(comp(V[c]['c']), 'comp') if c in V else []
         if c in V3:   # 3분기보고서에서 읽은 점유율과 경쟁사 (procomp3.py). 같은 시장을 두 보고서가 다 적었으면 새것으로, 아니면 사업보고서에 없는 갈래만
@@ -734,22 +811,22 @@ def main(src):
         for k, key in (('make', 't'), ('buy', 'i')):
             for t in byhand(o.get(k) or [], [e for e in FX.get(c, []) if e['k'] == k], key):
                 if k == 'make': HID.append((t, '원문과 맞춰 보고 감춘 줄'))
-        n['위 칸 이름이 잘못 내려온 매입 품목'] += samename(o.get('buy') or [])
+        BB = [*(o.get('buy') or []), *(o.get('bq') or {}).get('r', [])]; n['위 칸 이름이 잘못 내려온 매입 품목'] += samename(o.get('buy') or []) + samename((o.get('bq') or {}).get('r', []))
         TS_ = [z['t'] for z in o.get('make') or []]
         for z in o.get('make') or []:   # '제품 > 정수기 외 > 시흥사업장': 앞의 '제품'은 아무것도 말해 주지 않아요
             t = re.sub(r'^(?:제 ?품|품 ?목|생산 ?품목) > (?=\S)', '', z['t'])
             if t != z['t'] and t not in TS_: z['t'] = t; n['앞의 제품을 뗀 이름'] += 1
         TM = re.compile(r'^제? ?\d{1,3} ?기 ?(?:\(20\d\d ?년?\))?(?:, ?|$)|^20\d\d ?년(?: ?\d ?분기)?(?:, ?|$)')   # 해나 단위를 이름으로 읽은 줄
-        for z in o.get('buy') or []: z['g'] = re.sub(r'^매입액 (?=\S)', '', z['g']); z['i'] = re.sub(r'(?<=\S)\s*\(?주 ?\d\)(?=$| \()', '', z['i']).strip() or z['i']   # 머리 글과 각주 표시
-        for z in o.get('buy') or []: z['g'] = TM.sub('', z['g']); z['i'] = TM.sub('', z['i']).strip() or '매입'
+        for z in BB: z['g'] = re.sub(r'^매입액 (?=\S)', '', z['g']); z['i'] = re.sub(r'(?<=\S)\s*\(?주 ?\d\)(?=$| \()', '', z['i']).strip() or z['i']   # 머리 글과 각주 표시
+        for z in BB: z['g'] = TM.sub('', z['g']); z['i'] = TM.sub('', z['i']).strip() or '매입'
         if o.get('make'):
             for z in o['make']:
                 if re.fullmatch(r'[A-Za-z㎡㎥가-힣]{1,8} ?기준', z['t']): z['t'] = f"모든 제품 ({z['t']})"
             o['make'] = [z for z in o['make'] if not TM.fullmatch(z['t'].split(' > ')[-1])]
-        for z in o.get('buy') or []:   # '매입 (국내)', '매입액': 품목 이름이 아니라 표의 머리 말이에요
+        for z in BB:   # '매입 (국내)', '매입액': 품목 이름이 아니라 표의 머리 말이에요
             m = re.fullmatch(r'(원재료|상품)? ?매입 ?(?:액|비용|금액)?(?: ?\(?(국 ?내|내 ?수|수 ?입|해 ?외|국 ?외)\)?)?', z['i'])
             if m: a9 = '' if not m[2] else '국내' if '내' in m[2] else '해외'; z['i'] = (m[1] + (f' ({a9})' if a9 else '')) if m[1] else f'{a9}에서 산 것' if a9 else '품목이 안 적힌 매입' if z['s'] else '산 것 모두'; n['매입이라고만 적힌 줄'] += 1
-        n['이름이 겹쳐 말을 붙인 매입 줄'] += apart(o.get('buy', []))
+        n['이름이 겹쳐 말을 붙인 매입 줄'] += apart(o.get('buy', [])) + apart((o.get('bq') or {}).get('r', []))
         ch = CH.get(c, {})
         if ch.get('top'): o['top'] = ch['top']
         SU = set(ch.get('subs') or [])   # 종속기업 표에 있는 이름: 고객이지만 자회사라고 적어요
@@ -826,6 +903,8 @@ def main(src):
         k, st = buyago.fill(o, r['biz'], int(y[:4]), sum(p4) if all(z is not None for z in p4) else None); n['앞 해 금액을 붙인 매입 줄'] += k; n['앞 해를 채운 매출 표'] += st
         if any(pt.values()): o['part'] = {k: v for k, v in pt.items() if v}; n['일부만 딱지'] += 1
         for k in ('make', 'buy', 'cust', 'comp', 'deal'): n[k] += bool(o.get(k))
+        fromq(o, int(y[:4]))
+        if RCAP.get(c) and o.get('make'): o['rc'] = [x[0] for x in RCAP[c]]   # 아홉 달 실적을 한 해 능력으로 나눈 가동률 (tools/ratecap.py)
         s = f'(window.PROFACT=window.PROFACT||{{}})["{c}"]=' + json.dumps(o, ensure_ascii=False, separators=(',', ':')); size += len(s.encode()); open(os.path.join(OUT, c + '.js'), 'w', encoding='utf-8').write(s); n['회사'] += 1
     dead = [(c, e['q'][:50]) for c, v in FX.items() if c != '_' for e in v if not FIXED[id(e)]]; n['손으로 고친 줄'] = sum(FIXED.values())
     if dead: print('쓰이지 않은 고침', len(dead), dead[:200])   # 원문이 바뀌었거나 규칙이 이미 고친 줄

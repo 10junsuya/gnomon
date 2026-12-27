@@ -12,19 +12,21 @@ import {factOf, score, packs, closed, to} from './protofact';
 import {ofName, bidSay} from './evline';
 import {useStored, set as store, KR} from './store';
 import {bigAfter} from './bigafter';
+import {alive} from './live';
+import {veil} from './people';
 import {comeOf, marks, saidOf, hurtOf, due, md as mdy, left} from './mktday';
 import {useEvxs, evEvery, K as EVK} from './ProEvh';
 import './proev.css';
 
 /* 관심 기업(w)은 메인과 같은 목록에서 한국 회사만 본다. 보이지 않는 미국 회사는 건드리지 않는다 */
 export function useWatch() { const a = useStored('watch'), b = useStored('today'), v = useMemo(() => ({...b, w: a.filter(c => KR.test(c))}), [a, b]); return [v, f => { const {w, ...r} = f(v); if (w) store('watch', w, v.w); if (Object.keys(r).length) store('today', o => ({...o, ...r})); }]; }
-export function useToday(on) { const [d, set] = useState(window.PROTODAY || null); useEffect(() => { if (!on || d) return; const s = document.createElement('script'); s.src = './today.js'; s.onload = () => set(window.PROTODAY); s.onerror = () => set({bad: 1}); document.head.append(s); }, [on, d]); return d; }
+export function useToday(on) { const [d, set] = useState(veil(window.PROTODAY) || null); useEffect(() => { if (!on || d) return; const s = document.createElement('script'); s.src = './today.js'; s.onload = () => set(veil(window.PROTODAY)); s.onerror = () => set({bad: 1}); document.head.append(s); }, [on, d]); return d; }
 export const PER = [['seen', '지난번 본 뒤'], ['d1', '하루'], ['d7', '일주일'], ['d30', '한 달']];
 export const perOf = (st, W) => st.per || (W.seen ? 'seen' : 'd7');
 const back = (d, n) => { const x = new Date(Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6)) - n * 864e5); return x.toISOString().slice(0, 10).replace(/-/g, ''); };
 const md = d => `${+d.slice(4, 6)}월 ${+d.slice(6)}일`, dot = d => (d ? `${d.slice(0, 4)}.${d.slice(4, 6)}.${d.slice(6)}` : ''), wk = d => '일월화수목금토'[new Date(Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6))).getUTCDay()];
 const dart = no => `https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${no}`, eok = v => (v > 0 && v < 1e8 ? `${Math.round(v / 1e4).toLocaleString('ko-KR')}만` : won(v / 1e8)), OWN = ['fac'];
-const fresh = r => !(r[4] & 14), kind = (r, T) => `${EVT[r[3]] || T.T[r[5]].replace(/ ?\(\d{4}\.\d{2}\)$/, '')}${r[4] & 4 ? ' 철회' : r[4] & 10 ? ' (고침)' : ''}`;
+const fresh = r => !(r[4] & 14), kind = (r, T) => `${r[3] === 'lend' && /^담보/.test(r[6]?.[2] || '') ? '담보 제공' : EVT[r[3]] || T.T[r[5]].replace(/ ?\(\d{4}\.\d{2}\)$/, '')}${r[4] & 4 ? ' 철회' : r[4] & 10 ? ' (고침)' : ''}`;
 const WHY = {off: () => '거둬들인 공시', up: (n) => `금액을 ${n}% 늘려 고침`, dn: n => `금액을 ${-n}% 줄여 고침`, max: n => `이 회사의 같은 공시 가운데 금액이 가장 큼 (읽은 ${n}건)`, first: n => (n >= 5 ? '최근 5년 사이 처음' : `최근 ${n}년 사이 처음`), size: (n, r) => (r[3] === 'red' ? '줄이는 주식이 많음' : `${base(r)}에 견줘 큰 금액`), proc: () => '', delist: () => '', fight: () => '경영권 분쟁', worry: () => '아직 지정이 아니라 우려 단계', ownc: () => '최대주주가 주식을 넘기는 계약', spare: () => ''};
 /* 숫자로 된 까닭이 없을 때: 이 갈래가 왜 위에 오는지 */
 const SORT = {own: '회사의 주인이 바뀌는 일', ownc: '최대주주가 주식을 넘기는 계약', merge: '회사의 모양이 바뀌는 일', split: '회사의 모양이 바뀌는 일', red: '주식 수를 줄이는 일', reorg: '빚을 갚는 일과 이어진 절차', fraud: '횡령이나 배임', end: '맺은 계약이 없어지는 일', law: '법원의 판단이나 다툼', paid: '새 주식이 나오는 일', cb: '주식으로 바뀔 수 있는 빚', bw: '주식으로 바뀔 수 있는 빚', eb: '주식으로 바뀔 수 있는 빚'};
@@ -55,7 +57,7 @@ function Rows({L: L0, T, X, st, put, who, one, top, n = 12, ok, mark}) {
 }
 const saved = readQ, NUMSAY = '작은 글씨는 이 공시를 그 회사의 가장 최근 분기 숫자에 견준 값이에요.';
 /* 다가오는 날: 공시 파일을 받은 회사는 그 줄과 거래소 날짜로, 아직이면 오늘 자료(T.up)로. 정기보고서 내는 날까지. {c, d, w 무슨 날, r 급한 차례, no, x 이름과 상대, a 금액} */
-const ups = (T, P, L) => L.filter(c => P.co[c]).flatMap(c => { const X = evEvery(c), D = due(P.co[c], T.asof), A = X.length ? comeOf(c, X) : [...marks(c).map(x => ({...x, r: 0})), ...T.up.filter(u => u[0] === c).map(u => ({d: u[1], no: u[7], w: u[2] === 'order' ? '계약이 끝나는 날' : '투자가 끝나는 날', r: 4, x: [u[3], u[4]].filter(Boolean).join(', '), amt: u[5]}))]; return [...A.filter(z => left(z.d) <= 180).map(z => ({...z, c, x: z.x ?? (z.k === 'liq' ? `${mdy(z.z)}까지` : z.i ? (z.k === 'merge' && bigAfter(c).find(b => b.no === z.no && b.who) ? `상대 ${bigAfter(c).find(b => b.no === z.no).who}` : [z.i.t, z.i.who && !z.i.t.includes(z.i.who) ? z.i.who : ''].filter(Boolean).join(', ')) : '')})), ...(D ? [{c, d: D[0], w: `${D[1]} 내는 날`, r: 5}] : [])]; }).sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : a.r - b.r));
+const ups = (T, P, L) => L.filter(c => P.co[c]).flatMap(c => { const X = evEvery(c), D = due(P.co[c], T.asof), A = X.length ? comeOf(c, X) : [...marks(c).map(x => ({...x, r: 0})), ...T.up.filter(u => u[0] === c && alive(u[7])).map(u => ({d: u[1], no: u[7], w: u[2] === 'order' ? '계약이 끝나는 날' : '투자가 끝나는 날', r: 4, x: [u[3], u[4]].filter(Boolean).join(', '), amt: u[5]}))]; return [...A.filter(z => left(z.d) <= 180).map(z => ({...z, c, x: z.x ?? (z.k === 'liq' ? `${mdy(z.z)}까지` : z.i ? (z.k === 'merge' && bigAfter(c).find(b => b.no === z.no && b.who) ? `상대 ${bigAfter(c).find(b => b.no === z.no).who}` : [z.i.t, z.i.who && !z.i.t.includes(z.i.who) ? z.i.who : ''].filter(Boolean).join(', ')) : '')})), ...(D ? [{c, d: D[0], w: `${D[1]} 내는 날`, r: 5}] : [])]; }).sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : a.r - b.r));
 /* 오늘의 갈래 → 공시 탭의 갈래. 지난 일을 셀 때 쓴다 */
 const TO = {mgmt: 'mkt', halt: 'mkt', late: 'mkt', bw: 'cb', eb: 'cb', split: 'merge', fac: 'inv', acq: 'ma', disp: 'sell', sell: 'give', ownc: 'own', lend: 'guar', tech: 'con'};
 

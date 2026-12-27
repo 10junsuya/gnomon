@@ -28,3 +28,7 @@
 /* 대본: 비운 자리와 건너뛰기, 문단 끝의 물을 것 */
 .sc .gp { max-width: 640px; margin: 8px 0 0; font-size: 14px; line-height: 1.6; } .sc .gp:first-child { margin-top: 0; } .sc .gp.gs { margin-top: 4px; color: var(--color-ink-2); } .sc .gp b { font-weight: 600; } .sc .gp span { margin-left: 8px; color: var(--color-muted); } .sc .gp + textarea.bl { margin-top: 2px; } .sc .gp + textarea.bl::placeholder { font-size: 14px; }
 .term .sc button.skp, .term .sc button.qn { width: auto; padding: 0; border: 0; background: none; font-size: 14px; color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; } .sc header { flex-wrap: wrap; } .term .sc button.skp { margin-left: auto; } .term .sc button.qn { display: block; margin: 8px 0 0 auto; }
+/* 대본의 먼저 볼 세 줄 */
+.term .sc dl.s3 { display: block; margin: 0; padding: 4px 16px 12px; border-bottom: 1px solid var(--color-rule-2); } .term .sc dl.s3 > div { display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 0 12px; padding: 7px 0; } .term .sc dl.s3 dt { font-size: 14px; line-height: 1.6; color: var(--color-muted); } .term .sc dl.s3 dd { margin: 0; font-size: 15px; line-height: 1.6; text-align: left; font-weight: 400; color: var(--color-ink); word-break: keep-all; text-wrap: pretty; }
+/* 옆 칸의 숫자: 이름이 길면 이름을 꺾고 금액은 한 줄로 둔다 (동구바이오제약) */
+.term .tright .aks tbody th { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; } .term .tright .aks td b { white-space: nowrap; }

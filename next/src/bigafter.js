@@ -3,6 +3,7 @@
 //   capOf(t) → {n, a, pe, ipo, L, s, say} 또는 null: 올해 새 주식을 팔아 받은 돈 (비용을 빼기 전)
 //   SOLID 는 부동산이나 회사를 사는 일, 새로 짓는 일
 // 시험: node tools/test_bigafter.mjs
+import {cashSwap} from './kinev.js';
 import B from './bigafter.json' with {type: 'json'};
 import NF from './newfac.json' with {type: 'json'};   // 새 시설을 짓는 공시. '사기로'라고 하지 않는다 (tools/newfac.py)
 const FAC = new Set(NF);
@@ -14,23 +15,23 @@ const yo = s => s.replace(/했습니다/g, '했어요').replace(/있습니다/g,
 /* '회사 분할, 카카오에이아이 (가칭) (KakaoAI Corp.)' 에서 새 회사 이름 */
 const newco = t => { const n = (t.split(/분할, /)[1] || '').replace(/\([^)]*(?:\([^)]*\)[^)]*)*\)?|㈜|주식회사|…/g, ' ').replace(/\s+/g, ' ').trim(); return n.length > 1 && n.length <= 24 && !/분할|합병|미정/.test(n) ? `회사를 나눠 새 회사 ${eul(n)} 만들기로` : '회사를 나누기로'; };
 function tell(x) {
-  const A = x.a ? won(x.a) : '', by = x.sub ? (x.sub === '자회사' ? '자회사가 ' : `자회사 ${iga(x.sub.replace(/…$/, ''))} `) : '', n = NAME(x.t), P = x.pe >= 10 ? `자기자본의 ${pc(x.pe)}` : x.pq >= 10 ? `3분기 매출의 ${pc(x.pq)}` : '', p = P ? `(${P})` : '', D = md(x.d), gone = x.e && x.e <= ASOF;
+  const A = x.a ? won(x.a) : '', by = x.sub ? (x.sub === '자회사' ? '자회사가 ' : `자회사 ${iga(/…$/.test(x.sub) ? x.sub.replace(/\s*\S*…$/, '').replace(/[\s,]+$/, '') || x.sub.replace(/…$/, '') : x.sub)} `) : '', n = NAME(x.t), P = x.pe >= 10 ? `자기자본의 ${pc(x.pe)}` : x.pq >= 10 ? `3분기 매출의 ${pc(x.pq)}` : '', p = P ? `(${P})` : '', D = md(x.d), gone = x.e && x.e <= ASOF;
   const how = /주주배정/.test(x.t) ? '주주에게 먼저 ' : /일반공모/.test(x.t) ? '널리 사람을 모아 ' : /제3자/.test(x.t) ? '정해 둔 상대에게 ' : '';
   const M = [P, x.e && `기일 ${md(x.e)}`, x.f && `${md(x.f)}에 고쳐 냄`].filter(Boolean);
   let s = ''; switch (x.k) {
     case 'paid': s = `${D}, ${by}새 주식을 ${how}팔아 ${eul(A)} 받기로 했습니다${p}.${x.done ? ` 돈은 ${md(x.done)}에 들어왔습니다.` : x.e && !gone ? ` 돈이 들어오는 날은 ${md(x.e)}입니다.` : ''}`; break;
     case 'cb': s = `${D}, ${by}${/^교환/.test(x.t) ? '교환사채' : /^신주인수권/.test(x.t) ? '신주인수권부사채' : '전환사채'} ${eul(A)} 내기로 했습니다${p}.`; break;
     case 'coco': s = `${D}, ${by}자본으로 쳐 주는 빚(조건부자본증권 따위) ${eul(A)} 내기로 했습니다${p}.`; break;
-    case 'inv': s = /리스|임차/.test(n) ? `${D}, ${by}${eul(n.replace(/ ?(?:리스|임차)$/, '') || n)} 빌리기로 했습니다. 공시에 적은 금액은 ${A}${P ? `, ${P}` : ''}입니다.` : LAND.test(n) && !FAC.has(x.no) && !/증설|신설|신축|증축|시설/.test(n) ? `${D}, ${by}‘${n}’${bat(n) ? '을' : '를'} ${A}에 사기로 했습니다${p}.${x.e && !gone ? ` 끝나는 날은 ${md(x.e)}로 적었습니다.` : ''}` : `${D}, ${by}‘${n}’에 ${eul(A)} 들이기로 했습니다${p}.${FAC.has(x.no) && x.e && !gone ? ` 끝나는 날은 ${md(x.e)}로 적었습니다.` : ''}`; break;
-    case 'ma': s = `${D}, ${by}${/영업/.test(x.t) ? `${n}` : `${n} 지분`}을 ${A}에 사기로 했습니다${p}.`; break;
+    case 'inv': s = /(?<!팰)리스|임차/.test(n) ? `${D}, ${by}${eul(n.replace(/ ?(?:(?<!팰)리스|임차)$/, '') || n)} 빌리기로 했습니다. 공시에 적은 금액은 ${A}${P ? `, ${P}` : ''}입니다.` : LAND.test(n) && !FAC.has(x.no) && !/증설|신설|신축|증축|시설/.test(n) ? `${D}, ${by}‘${n}’${bat(n) ? '을' : '를'} ${A}에 사기로 했습니다${p}.${x.e && !gone ? ` 끝나는 날은 ${md(x.e)}로 적었습니다.` : ''}` : `${D}, ${by}‘${n}’에 ${eul(A)} 들이기로 했습니다${p}.${FAC.has(x.no) && x.e && !gone ? ` 끝나는 날은 ${md(x.e)}로 적었습니다.` : ''}`; break;
+    case 'ma': s = /양수$/.test(n) ? `${D}, ${by}‘${n.replace(/ ?양수$/, '')}’${bat(n.replace(/ ?양수$/, '')) ? '을' : '를'} ${A}에 넘겨받기로 했습니다${p}.` : `${D}, ${by}${/영업/.test(x.t) ? `${n}` : `${n} 지분`}을 ${A}에 사기로 했습니다${p}.`; break;
     case 'sell': s = `${D}, ${by}‘${n.replace(/ ?(?:지분 )?(?:처분|양도|매각)$/, '')}’${bat(n.replace(/ ?(?:지분 )?(?:처분|양도|매각)$/, '')) ? '을' : '를'} ${A}에 팔기로 했습니다${p}.`; break;
-    case 'merge': s = gone && x.e > x.d && x.d < '20260701' ? `${md(x.e)}, ${/분할/.test(x.t) ? '회사를 나누기로' : /교환|이전/.test(x.t) ? '주식을 맞바꾸기로' : `${x.who ? wa(x.who.replace(/\(\*[^)]*\)|…$/g, '')) : '다른 회사와'} 합치기로`} 한 날이 지났습니다. 처음 공시한 날은 ${md(x.d)}입니다.` : `${D}, ${/분할/.test(x.t) ? newco(x.t) : /교환|이전/.test(x.t) ? '주식을 맞바꾸기로' : `${x.who ? `${x.who.replace(/\(\*[^)]*\)|…$/g, '')}${bat(x.who.replace(/\(\*[^)]*\)/g, '')) ? '과' : '와'} ` : '다른 회사와 '}합치기로`} 했습니다${M.length ? `(${M.join(', ')})` : ''}.${/분할|교환|이전/.test(x.t) || x.who ? '' : ' 상대 이름은 공시 원문에 있습니다.'}`; break;
+    case 'merge': s = gone && x.e > x.d && x.d < '20260701' ? `${md(x.e)}, ${/분할/.test(x.t) ? '회사를 나누기로' : cashSwap(x.no) ? '남은 주식을 현금을 주고 모두 가져오기로' : /교환|이전/.test(x.t) ? '주식을 맞바꾸기로' : `${x.who ? wa(x.who.replace(/\(\*[^)]*\)|…$/g, '')) : '다른 회사와'} 합치기로`} 한 날이 지났습니다. 처음 공시한 날은 ${md(x.d)}입니다.` : `${D}, ${/분할/.test(x.t) ? newco(x.t) : /교환|이전/.test(x.t) ? '주식을 맞바꾸기로' : `${x.who ? `${x.who.replace(/\(\*[^)]*\)|…$/g, '')}${bat(x.who.replace(/\(\*[^)]*\)/g, '')) ? '과' : '와'} ` : '다른 회사와 '}합치기로`} 했습니다${M.length ? `(${M.join(', ')})` : ''}.${/분할|교환|이전/.test(x.t) || x.who ? '' : ' 상대 이름은 공시 원문에 있습니다.'}`; break;
     case 'red': s = `${D}, 자본금을 줄이기로 했습니다(감자).`; break;
     case 'guar': s = `${D}, ${by}${/담보/.test(x.t) ? `${x.who ? `${x.who.replace(/…$/, '')}의 ` : '다른 회사의 '}빚에 ${A}어치 담보를 대 주기로 했습니다${p}` : x.g === 'pre' ? `분양받은 사람들의 중도금 대출 ${A}에 보증을 서기로 했습니다${p}` : `${x.who ? `${x.who.replace(/…$/, '')}의 ` : '다른 회사의 '}빚 ${eul(A)} 대신 갚겠다고 약속했습니다${p}`}.`; break;
     case 'lend': s = `${D}, ${by}${x.who ? `${x.who.replace(/…$/, '')}에 ` : ''}${eul(A)} 빌려주기로 했습니다${p}.`; break;
     case 'loan': s = `${D}, ${by}1년 안에 갚을 빚을 ${A} 늘리기로 했습니다${p}.`; break;
     case 'con': s = `${D}, ${by}‘${n}’${/계약$/.test(n) ? '을' : ' 계약을'} ${A}에 맺었습니다${p}.`; break;
-    case 'end': s = `${D}, ${by}‘${n}’${/계약$/.test(n) ? '' : ' 계약'} ${iga(A)} 해지됐습니다${p}.`; break;
+    case 'end': s = `${D}, ${by}‘${n}’${/계약$/.test(n) ? '' : ' 계약'} ${iga(A)} 해지됐다고 공시했습니다${p}.`; break;
     case 'burn': s = `${D}, ${by}자기 주식 ${A}어치를 없애기로 했습니다${p}.`; break;
     case 'buy': s = `${D}, ${by}자기 주식 ${A}어치를 사기로 했습니다${p}.`; break;
     case 'law': s = `${D}, ${x.sub ? (x.sub === '자회사' ? '자회사의 ' : `자회사 ${x.sub.replace(/…$/, '')}의 `) : ''}‘${n.replace(/^(?:소송 제기|판결)[^,]*, ?/, '')}’ ${/^판결/.test(x.t) ? '판결이 났습니다' : '소송이 났습니다'}. 공시에 적힌 금액은 ${A}${P ? `, ${P}` : ''}입니다.`; break;

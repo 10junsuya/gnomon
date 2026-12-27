@@ -17,4 +17,4 @@ python3 -B protoday.py "$SRC" "$W/deal.json.gz" "$W/today.js"
 node test_evline.mjs "$W/evx" | tail -2
 python3 -B proevgate.py "$PUB" "$W" || { echo "지금 자료를 그대로 뒀어요"; exit 1; }
 swap() { [ -e "$W/$1" ] || return 0; rm -rf "$W/old"; [ ! -e "$PUB/$1" ] || mv "$PUB/$1" "$W/old"; mv "$W/$1" "$PUB/$1"; }
-swap evx; swap txd; swap today.js; mv "$W/deal.json.gz" deal.json.gz; python3 -B todaysub.py deal.json.gz; python3 -B evmore.py "$SRC/events-doc-kr"; echo "바꿔 끼웠어요"
+swap evx; swap txd; swap today.js; mv "$W/deal.json.gz" deal.json.gz; python3 -B evlink.py; python3 -B todaysub.py deal.json.gz; python3 -B evbiz.py "$SRC/events-doc-kr" | tail -1; python3 -B evmore.py "$SRC/events-doc-kr"; python3 -B people.py "$SRC/events-doc-kr" | head -1; echo "바꿔 끼웠어요"

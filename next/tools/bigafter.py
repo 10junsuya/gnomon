@@ -4,7 +4,7 @@
              cap: {n 번, a 억 원, pe, ipo 1이면 올해 상장하며 판 것, L: [[들어온 날, 갈래, 억 원]]}}}}
  ev: 7월 1일 뒤에 내거나 고친 공시 가운데 자기자본이나 석 달 매출의 10%가 넘는 것(공급계약은 자기자본의 25%. 멈춤과 처분은 nowbig 이 말한다). 금액이 없어도 합병, 분할, 감자는 넣는다. 끝나거나 거둬들인 것(live.json)과 자기 주식을 파는 것, 이미 1년 넘게 된 공시를 글자만 고친 것은 뺀다
  cap: 분기보고서의 '증자(감자)현황' 표에서 올해 1월 뒤에 새 주식을 팔아 받은 돈을 더한 것(수량 × 발행가, 비용을 빼기 전). 자기자본의 10%가 넘는 곳만
-비율은 앱의 재무 표(prokr)에 있는 3분기 말 자기자본과 3분기 석 달 매출로 셈한다. 공시에 적힌 %와 다를 수 있다.
+자기자본의 %는 공시에 적힌 것(자회사의 공시는 빼고)을 먼저 쓰고, 없으면 앱의 재무 표(prokr)에 있는 3분기 말 자기자본으로 셈한다. 매출의 %는 3분기 석 달 매출로 셈한다.
 쓰는 법: python3 -B tools/bigafter.py <보고서 폴더>  (먼저 tools/live.py)   시험: node tools/test_bigafter.mjs"""
 import collections, glob, gzip, json, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); FROM = '20260701'; Y = '2026'
@@ -43,7 +43,9 @@ def main(src):
             if last < FROM or d0 < str(int(Y) - 1) + '0701' and not (i['ty'] in ('merge', 'ma', 'sell') and e >= FROM): continue
             if i['ty'] == 'con' and i.get('old') == 1: continue   # 처음 낸 때를 모르는 옛 계약의 정정
             if i['ty'] in ('merge', 'red') and not a and (i.get('sub') or re.search('소규모|종료|결과|무증자', i['t'])): continue
-            pe = round(a / eq * 100, 1) if a and eq else None; pq = round(a / rev * 100, 1) if a and rev else None
+            pe = round(a / eq * 100, 1) if a and eq else None
+            if pe and not i.get('sub') and i.get('of') == '자기자본' and (i.get('pct') or 0) >= 1 and .3 < i['pct'] / pe < 3: pe = round(i['pct'], 1)   # 공시에 적은 %가 있으면 그것을 쓴다. 화면마다 다른 %가 나오지 않게 (미원화학 29.9%와 25%)
+            pq = round(a / rev * 100, 1) if a and rev else None
             if not ((pe or 0) >= (25 if i['ty'] == 'con' else 10) or i['ty'] != 'con' and (pq or 0) >= 10 or a and eq is None and rev is None and (i.get('pct') or 0) >= 10 or i['ty'] in ('merge', 'red') and not a): continue
             if i['ty'] == 'law' and (not re.search('제기|판결|신청', i['t']) or re.search('취하', i['t'] + str(i.get('raw') or ''))): continue
             o = dict(k='lend' if i['ty'] == 'guar' and i['t'].startswith('금전') else i['ty'], d=d0, f=fx if fx > d0 else '', no=i['no'], t=i['t'][:70], a=round(a, 1) if a else None, pe=pe, pq=pq, e=e, who=(i.get('who') or '')[:40], sub=i.get('sub', ''), g=i.get('gk', ''))

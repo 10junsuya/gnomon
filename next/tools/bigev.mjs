@@ -80,7 +80,7 @@ for (const t of Object.keys(P.co).filter(c => P.co[c][7])) {
   const hz = !o.c && !o.v && !o.g && CH[t]; if (hz) { for (const k of ['c', 'v']) if (hz[k]) o[k] = [...hz[k], hz.no, hz.s]; if (hz.g) o.g = [...hz.g.slice(0, 5), hz.no, hz.s, hz.g[5]]; }
   if (o.c || o.v) { const nm = P.co[t][0].replace(/(홀딩스|지주|그룹)$/, ''), kin = z => { const n = z[0].replace(/\(주\)|㈜|주식회사|\s/g, ''), k = TC[t]; let i = 0; while (i < Math.min(n.length, nm.length) && n[i] === nm[i]) i++; return k && /자회사|관계기업/.test(k.k) && Math.abs(k.p - z[2]) < .2 || (/^[가-힣]/.test(nm) && i >= 3) || nm.length >= 3 && n.includes(nm); }; if (kin(o.v || o.c)) o.kin = 1; }
   /* 같은 날 같은 금액으로 지분을 사고판 것 */
-  { const m = o.e?.find(e => e.k === 'ma'), s = m && o.e.find(e => e.k === 'sell' && e.d === m.d && Math.abs(e.a - m.a) <= m.a * .01); if (s) s.sw = m.t; }
+  { const m = o.e?.find(e => e.k === 'ma'), s = m && o.e.find(e => e.k === 'sell' && e.d === m.d && Math.abs(e.a - m.a) <= m.a * .01); if (s) { s.sw = m.t; /* 엔켐은 넘기는 쪽에서, 하이브는 자회사에 넘기고 주식을 받는 쪽에서 한 번만 말한다 */ if (s.no === '20261207000320') o.e = o.e.filter(e => e !== m); else if (m.ik) o.e = o.e.filter(e => e !== s); } }
   /* 같은 날 자회사가 회사를 사면서 모회사가 그 계약에 선 보증은 같은 일이라 인수 하나로 말한다(HD현대마린솔루션) */
   if (o.e?.some(e => e.k === 'guar' && e.g === 'deal' && o.e.some(m => m.k === 'ma' && m.d === e.d))) o.e = o.e.filter(e => !(e.k === 'guar' && e.g === 'deal' && o.e.some(m => m.k === 'ma' && m.d === e.d)));
   if (Object.keys(o).length) out[t] = o;

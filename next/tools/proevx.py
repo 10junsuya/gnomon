@@ -51,7 +51,8 @@ def days(a, b):
 
 
 # ── 종류: (이름, 제목 규칙, 알맹이인가) 위에서부터 첫 번째 ───────────────────────────
-KIND = [('end', r'^단일판매공급계약해지'), ('con', r'^단일판매공급계약체결'), ('buy', r'자기주식취득(결정|신탁계약체결)'), ('unbuy', r'자기주식취득신탁계약해지'), ('give', r'자기주식처분결정'), ('burn', r'주식소각결정'),
+MISS = [('reorg', r'^대출원리금연체사실'), ('etc', r'해산사유발생|^자산재평가(결과|실시결정)'), ('mkt', r'^자본잠식50')]   # 전에는 버리던 제목 (tools/evmiss.py 가 이미 만든 자료에 넣는다)
+KIND = MISS + [('end', r'^단일판매공급계약해지'), ('con', r'^단일판매공급계약체결'), ('buy', r'자기주식취득(결정|신탁계약체결)'), ('unbuy', r'자기주식취득신탁계약해지'), ('give', r'자기주식처분결정'), ('burn', r'주식소각결정'),
         ('inv', r'신규시설투자|유형자산(취득|양수)결정'), ('merge', r'합병결정|회사분할|분할합병|주식교환|포괄적교환|포괄적이전'),
         ('sell', r'타법인주식및출자증권(처분|양도)결정|영업양도결정|유형자산(처분|양도)결정'), ('ma', r'타법인주식및출자증권(취득|양수)결정|영업양수결정'),
         ('own', r'^최대주주변경($|\()|최대주주변경을수반하는주식양수도|경영권변경등'), ('pledge', r'최대주주변경을수반하는주식담보'),
@@ -122,7 +123,7 @@ class Form:
             if len(r) > 1: s.r.append(([lab(c) for c in r[:-1]], r))
     def all(s, *path):
         for L, r in s.r:
-            if all(any(l == p or l.startswith(p) for l in L) for p in path) and lab(r[-1]) not in L: yield r[-1]
+            if all(any(l == p or l.startswith(p) and not (p.endswith('목적') and l.startswith(p + '물')) for l in L) for p in path) and lab(r[-1]) not in L: yield r[-1]
     def get(s, *path): return next((v for v in s.all(*path) if not nil(v)), '')
     def any(s, *names): return next((v for n in names for v in [s.get(*(n if isinstance(n, tuple) else (n,)))] if v), '')
     def n(s, *names): return next((v for n in names for q in [s.any(n)] for v in [num(q)] if v), None)
@@ -445,7 +446,7 @@ def heir(j, i, old):
 APIS = {'con': (), 'cb': ('cvbdIsDecsn', 'bdwtIsDecsn', 'exbdIsDecsn'), 'paid': ('piicDecsn', 'pifricDecsn'), 'free': ('fricDecsn',), 'red': ('crDecsn',), 'buy': ('tsstkAqDecsn', 'tsstkAqTrctrCnsDecsn'), 'unbuy': ('tsstkAqTrctrCcDecsn',), 'give': ('tsstkDpDecsn',)}
 NAME = {'con': '공급계약', 'end': '공급계약 해지', 'inv': '시설투자나 유형자산 취득', 'ma': '지분이나 영업 취득', 'sell': '지분이나 자산 처분', 'merge': '합병·분할', 'own': '최대주주 변경', 'pledge': '최대주주 주식 담보', 'coco': '조건부자본증권', 'cbback': '사채 만기 전 취득이나 매도', 'cb': '사채 발행', 'free': '무상증자', 'paid': '유상증자', 'red': '감자', 'refix': '전환가액 조정', 'div': '배당', 'guar': '보증·담보·대여', 'loan': '단기차입금 증가', 'law': '소송', 'stop': '영업정지·생산중단', 'fraud': '횡령·배임', 'reorg': '회생·부도', 'mkt': '시장 조치', 'ceo': '대표이사 변경', 'loss': '손실 발생', 'etc': '그 밖의 경영사항', 'plan': '회사가 밝힌 계획', 'perf': '실적', 'buy': '자기주식 취득', 'unbuy': '자기주식 신탁 해지', 'give': '자기주식 처분', 'burn': '자기주식 소각'}
 isfix = lambda t: bool(re.match(r'^(\[[^\]]*(정정|추가|연장|변경)[^\]]*\])', sq(t)))
-issub = lambda t: '자회사' in t or '종속회사' in t
+issub = lambda t: bool(re.search(r'(?<!투)자회사|종속회사', t))   # '부동산투자회사 금전배당결정'은 리츠 자신의 배당이다
 
 
 NICE = {'단일판매공급계약체결': '공급계약 체결', '단일판매공급계약해지': '공급계약 해지', '현금현물배당결정': '현금·현물 배당 결정', '연결재무제표기준영업(잠정)실적': '연결 잠정 실적', '영업(잠정)실적': '별도 잠정 실적', '타인에대한채무보증결정': '타인에 대한 채무보증 결정', '타인에대한담보제공결정': '타인에 대한 담보 제공 결정', '영업정지': '영업정지',

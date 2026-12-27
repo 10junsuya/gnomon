@@ -12,6 +12,13 @@ def theme(n):
     q = re.sub(r'\([^)]*\)|\s|^[ⅠⅡⅢⅣIVX\d.가-하]+\.', '', n)
     if re.fullmatch(r'(?:순|기타|금융|영업외|그밖의?|기타의?|잡)*(?:수익|비용|손익|이익|손실|원가)|.*(?:합계|소계)', q) and not re.fullmatch(r'잡(?:이익|손실|수익|비용)', q): return '?'
     if '매출채권' in q: return q
+    # 공정가치나 파생이라는 이름이 붙어도 이자, 배당, 판 것, 거래해서 난 것은 값이 바뀐 것이 아니다 (서울도시가스: 공정가치 금융자산의 이자수익 38.9억을 평가이익에 더해 51억이라고 했다)
+    if re.search(r'이자(?!율)', q): return 'got' if re.search(r'수익$|이익$', q) else 'int' if re.search(r'비용|원가', q) else q
+    if '배당' in q: return 'div'
+    if re.search(r'공정가치|파생|선도|선물|스왑|옵션', q) and not re.search('평가', q):
+        if re.search(r'파생|선도|선물|스왑|옵션', q): return 'dsell' if re.search(r'거래(?!일)|처분|정산|결제|청산', q) else 'dmix'
+        if re.search(r'처분|매각|상환', q): return 'fsell'
+        if re.search(r'이익|손실|손익', q): return 'fmix'
     return next((k for k, r in TH if re.search(r, q)), q)
 def one(t, con, B, FT):
     IS = O.isrows(t, con); L = t.split('\n'); T_ = None; out = {}
@@ -39,7 +46,7 @@ def main(FL):
     for c, B in BL.items():
         f = f'{FL}/{c}.txt.gz'
         if not B.get('b') or c not in P or not os.path.exists(f): continue
-        z = one(gzip.open(f, 'rt', errors='replace').read(), P[c][3] == '연결', B, FX.get(c, {})); st['회사'] += 1; st['묶음'] += len(z); st['모두 읽은 묶음'] += sum('ok' in g for g in z.values())
+        z = one(F.SP.sub(lambda m: m[0].replace(' ', ''), gzip.open(f, 'rt', errors='replace').read()), P[c][3] == '연결', B, FX.get(c, {})); st['회사'] += 1; st['묶음'] += len(z); st['모두 읽은 묶음'] += sum('ok' in g for g in z.values())
         if z: out[c] = z
     json.dump(out, open(H + '/inside.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     small = {}
