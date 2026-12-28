@@ -110,7 +110,6 @@ for i in range(n):
     u=B0+8+i*(bw-16)/(n-1); a,b=q(u,34); R(a-1.7,b-16,3.4,16,'k')
 pol('k',(B0-3,31,16),(B0+bw+3,31,16),(B0+bw+3,31,19.4),(B0-3,31,19.4)); 
 xa,ya=q(B0+bw/2,34); R(xa-9,ya-13,18,13,'k'); ln(xa,ya-13,xa,ya)
-box(B0+20,50,24,16,46.5) if 0 else None
 a,b=q(B0+30,52,33); R(a,b-9,26,9,'k'); [ln(a+4+i*4,b-7,a+4+i*4,b-2,'t') for i in range(5)]; a,b=q(B0+bw-50,52,33); C(a,b-6,5,'k'); C(a,b-6,1.6,'t'); R(a-7,b-12,14,12,'l')
 for u,kw in((B0+14,{}),(B0+30,dict(bag=1)),(B0+bw/2-14,dict(arm='fwd')),(B0+bw-46,dict(bag=1,f=-1)),(B0+bw-22,{})): stand(*q(u,12),14,**kw)
 # ---- 땅 밑: 관 세 개
