@@ -174,6 +174,37 @@ def one(s, V, P9=None, deep=None):
         q, w = one(s, V, P9, b3)
         if q and not q.get('ch') and S.neat(q['r']): q['r'] = S.whole(q['r'], b); return q, '읽음'
     return None, why
+TOTL = re.compile(r'^(?:총 ?)?(?:합 ?계|총 ?계|계|단순 ?합계|총 ?매출액?)$'); GROSS = (1.012, 1.6)
+def upper(s, V, P9):
+    """회사끼리 사고판 것을 빼기 전 합계로 적은 올해 표 (디와이파워, LS에코에너지). 그런 표는 회사 매출과 안 맞아 버리고 지난해 표를 보여 줬다. 표가 스스로 적은 합계와 줄의 합이 같고, 원문 비중이 하나도 안 어긋나고, 합계가 회사 매출의 1.01~1.6배일 때만 → k 는 회사 매출의 몇 배인지"""
+    B = body(s); N = nowof(s, B); I = income(s); R = P9 or ((I.get('연결') or I.get('별도') or [None] * 2)[1])
+    if not R: return None
+    b = {t: heads(x, N)[0] for t, x in B.items() if t[:2] in ('2.', '4.')}; C = set()
+    for x in b.values():
+        for l in x.split('\n'):
+            c = [z.strip() for z in l.split('|')]
+            if len(c) < 2 or not any(TOTL.match(sp(z)) or TOTL.match(z) for z in c[:3]): continue
+            for z in c:
+                m = re.fullmatch(r'([\d,]{4,})(?: ?\([\d.]+ ?%\))?', z)
+                if m:
+                    for u in S.U.values():
+                        v = float(m[1].replace(',', '')) * u
+                        if GROSS[0] < v / R < GROSS[1]: C.add(round(v, 4))
+    for T in sorted(C, reverse=True)[:6]:
+        for f in (lambda: S.read(b, str(Y), T), lambda: prosale2.read(b, str(Y), T), lambda: S.third(b, str(Y), T, V, 0)):
+            try: r = f()
+            except (IndexError, ValueError, TypeError, KeyError, ZeroDivisionError): r = None
+            if not r or not r.get('k') or abs(r['k'] - 1) > .0025 or not S.proof(r) or when_ok(b, r, Y) is not True: continue
+            n, bad = pcts(r)
+            if n < 2 or bad or n < .6 * len(r['r']) or any((x[3] or 0) < 0 for x in r['r']): continue
+            q = {'sep': 0, 'k': round(T / R, 4), 't': r['t'], 't1': None, 'r': [[*x[:5], None, x[6]] for x in r['r']], 'pn': n, 'up': 1}
+            for x in q['r']: x[0], x[1], x[2] = map(tidyname, x[:3])
+            for x in q['r']:   # 앞 줄의 묶음이 내려온 짧은 줄: '전자재료 | EMC 등'의 첫 칸이 제 묶음 (삼성SDI)
+                c = str(x[6]).split('|')[0].strip()
+                if re.search('[가-힣]{2}', c) and sp(c) not in sp(' '.join(x[:3])) and not re.search(r'\d{3}', c): x[0] = c
+            S.uncust(q); q['un'] = ungroup(q['r'])
+            if len({(x[0], x[1], x[2]) for x in q['r']}) < len(q['r']) or S.chan(q['r']): continue
+            return q
 def test():
     N = 54
     for c, w in (('제54기 3분기', (0, 'q')), ('2026년 3분기 (제19기)', (0, 'q')), ('2025년 (제18기)', (1, '')), ('제53기', (1, '')), ('전년 동기', (1, 'q')), ('2026년도 (제22기)3분기', (0, 'q')), ('2026년3분기 누적', (0, 'c')), ('당3분기', (0, 'q')), ('3개월', None), ('매출액', None), ('자동차용 커넥터', None), ('2025년 3분기', (1, 'q')), ('2026.09', (0, 'q')), ("'26년 3분기", (0, 'q'))): assert when(c, N) == w, (c, when(c, N))
@@ -194,7 +225,10 @@ def main(src, dst):
             if r: r.pop('un', 0); m = re.search(r'rcpNo=(\d{14})', s[:400]); r['no'] = m and m[1]; O[c] = {**r, **w}
             continue
         s = rd(f); z = P.get('n9', {}).get(c, {}).get('rev'); q = [((C[c][7][P['Q'].index(f'{Y}Q{i}') - C[c][6]]) or [None])[0] if 0 <= P['Q'].index(f'{Y}Q{i}') - C[c][6] < len(C[c][7]) else None for i in (1, 2, 3)]; p9 = z[0] if z else sum(q) if None not in q else None
-        r, why = one(s, V, p9); W[c] = why; n[why] += 1
+        r, why = one(s, V, p9)
+        if not r:
+            r = upper(s, V, p9); why = '빼기 전 합계로 읽음' if r else why
+        W[c] = why; n[why] += 1
         if r: n['묶음을 뗀 줄'] += r.pop('un', 0); n['회사가 적은 비중을 쓴 표'] += S.gross(r)
         D_ = body(s); N_ = nowof(s, D_)
         if r:

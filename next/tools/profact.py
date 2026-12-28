@@ -586,6 +586,25 @@ def only9(M, R, UQ):
         else: M.append({**q, 'cap': {y: x for y, x in q['cap'].items() if y != '2026'}, 'out': {y: x for y, x in q['out'].items() if y != '2026'}, 'rate': {y: x for y, x in q['rate'].items() if y != '2026'}, 'q3': q3, 'n9': 1, 't': '공장 전체' if q['t'] == '모두' else q['t']})
         k += 1
     return k
+def loose9(M, T):
+    """이름으로 못 이은 올해 1~9월 가동률을 수로 이어요. 둘 가운데 하나가 맞을 때만: ① 지난해 줄 [a, b, c]가 올해 줄에 [새 값, a, b]로 한 칸 밀려 있음 ② 이름 칸이 똑같은 줄이 하나뿐이고, 실적 ÷ 능력이 적힌 가동률과 맞고, 지난해 수가 아님"""
+    nv = lambda c: (lambda m: float(m[1].replace(',', '')) if m else None)(re.fullmatch(r'(\d[\d,]*(?:\.\d+)?)\s*(?:%|시간|개|대|EA|톤|천개|kg|H|h|hr)?', re.sub(r'^(\d\d),(\d\d%)$', r'\1.\2', c)))
+    def cut(l): c = [x.strip() for x in l.split('|')]; v = [nv(x) for x in c]; return [re.sub(r'[^0-9a-z가-힣]', '', x.lower()) for x, y in zip(c, v) if y is None and x not in ('', '-')], [y for y in v if y is not None], len(c)
+    T = [(l, *cut(l)) for l in T]; k = 0
+    for r in M:
+        a = r['rate'].get('2025')
+        if a is None or r.get('q3') or not r['q']: continue
+        for q in reversed(r['q']):
+            w, v, n = cut(q)
+            if len(v) < 3 or a not in v: continue
+            A = [(l, x[0], None, None) for l, z, x, m in T if v[0] == a and len(x) == len(v) and x[1:] == v[:-1] and v[0] != v[1] and x[0] <= 300 and re.search('가 ?동|%', l)]
+            if not A:
+                C = [(l, x) for l, z, x, m in T if z == w and m == n and len(x) == len(v) and x != v]
+                if len(C) == 1 and w:
+                    l, x = C[0]; i = next((i for i in range(2, len(x)) if x[i - 2] > 0 and abs(x[i - 1] / x[i - 2] * 100 - x[i]) < .6 and v[i] == a), None)
+                    if i is not None and x[i] <= 300: A = [(l, x[i], x[i - 2], x[i - 1])]
+            if len({z[1] for z in A}) == 1: l, x, c, o = A[0]; r['q3'] = [x, c, o, r['u'], l]; k += 1; break
+    return k
 def now9(M, Z, me):
     """올해 1~9월 가동률을 이름과 단위가 똑같은 줄에만 붙여요. 회사가 가동률을 적은 줄만"""
     f = lambda t: re.sub(r'[^0-9a-z가-힣]', '', re.sub(r'\(?주 ?\d*\)|\(\*?\d*\)|㈜|\(주\)', '', t).lower()); keep = list(HID); R = make([dict(z) for z in Z['p'] if not z.get('old')], 2026, me); HID[:] = keep; D = collections.defaultdict(list); [D[f(r['t'])].append(r) for r in R]; K = collections.Counter(f(r['t']) for r in M); k = 0
@@ -614,6 +633,7 @@ def now9(M, Z, me):
     drop = A if S and 2 * len(S) >= len([r for r in A if r['rate'].get('2025') is not None]) else S
     for r in drop: del r['q3']
     if not drop: k += only9(M, R, UQ)
+    if not drop: k += loose9(M, Z.get('tx') or [])
     return k - len(drop), bool(drop) or not k and any(z.get('old') and z['m'] == 'rate' and any(N_(z['q']) == N_(q) for r in M for q in r['q']) for z in Z['p'])
 def inside(B, me):
     """자회사가 본사나 다른 자회사에서 산 것: 바깥의 매입처가 아니라 따로 적어요 (own). 표에 산 회사로 나온 이름이거나 이 회사 자신"""

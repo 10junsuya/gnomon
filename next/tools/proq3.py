@@ -32,6 +32,9 @@ def main(dst):
         r, T = promake.read('\n'.join(L[a + 1:next((i for i in H if i > a), len(L))]), re.sub(r'.*?([가-힣A-Za-z&]+)\s*$', r'\1', L[1])); p = []
         old = basis(T)
         for z in r: z['q'] = T[z['l']][:300]; z.update({'old': old[z['l']]} if z['l'] in old else {}); p.append(z)
-        if any(z['m'] in ('rate', 'cap') for z in p): O[f[:6]] = {'no': m[1], 'p': p}; n += any(z['m'] == 'rate' for z in p)
+        if any(z['m'] in ('rate', 'cap') for z in p): O[f[:6]] = {'no': m[1], 'p': p, 'tx': [l[:300] for l in T if '|' in l and re.search(r'\d', l)]}   # tx: 이름을 못 이은 줄을 profact.loose9 가 수로 다시 맞춰 볼 때
+        elif re.search(r'가\s*동\s*[률율]', ' '.join(T)): O[f[:6]] = {'no': m[1], 'p': p, 'tx': [l[:300] for l in T if '|' in l and re.search(r'\d', l)]}
+        else: continue
+        n += any(z['m'] == 'rate' for z in p)
     json.dump(O, gzip.open(dst, 'wt', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); print({'분기 생산 표': len(O), '가동률 있는 회사': n})
 if __name__ == '__main__': main(sys.argv[1])

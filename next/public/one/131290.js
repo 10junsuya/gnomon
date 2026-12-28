@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["131290"]={"s":[["반도체 검사장비",70.5],["전자제품 검사장치",22.2],["반도체 검사용역",3.9]],"q":["반도체 검사장비 | Probe Card, Interface Board, Test Socket, OLED Test 장비/장치 제조 | 302,356,801 | 70.5","전자제품 검사장치 | Contact Probe, PCB Test 장치 및 제조 | 95,254,327 | 22.2","반도체 검사용역 | 반도체 Package Test 및 Wafer Test 검사 용역 | 16,868,034 | 3.9"],"t":2,"r":""}

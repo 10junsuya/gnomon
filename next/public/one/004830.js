@@ -1,0 +1,1 @@
+(window.PROONE=window.PROONE||{})["004830"]={"s":[["합성피혁",68.3],["합성수지",7.2]],"q":["제조 | (주)덕성,DUKSUNG(G.Z)CO.,LTD.DUKSUNG VINA CO.,LTD. | 제품 | 합성피혁 | 신발 | Dual Max | 100,081(68.3%)","(주)덕성 | 제품 | 합성수지 | PU-RESIN | BESTHANE | 10,625(7.3%)"],"t":2,"r":"20260318000948"}

@@ -23,12 +23,16 @@ def kinds():
         if a + b > 60: O[os.path.basename(f)[:-3]] = a / (a + b)
     return O
 def main():
+    NM = {co[c][0]: c for c in co if co[c][7]}; DF = {}
+    for l in open(H + '/vsdiff.txt', encoding='utf8'):   # 하는 일이 다른 짝 (손으로 고른 것)
+        if l[0] != '#' and '|' in l: a, b = l.rstrip('\n').split('|'); DF[NM.get(a, a)] = {NM.get(x, x) for x in b.split(',')}
     K = kinds(); drop, fill, near = {}, {}, {}; n = [0, 0]; own = {}
     for t in co:
         if not co[t][7]: continue
         p = PE.get(t) or ['', '']; ai = p[0].split() or (p[4].split() if len(p) > 4 and isinstance(p[4], str) else []); s = size(t); bad = []; far = {}
         for c in ai:
             if c not in co: continue
+            if c in DF.get(t, ()): bad.append(c); n[1] += 1; continue
             z = size(c); r = max(z / s, s / z) if s and z and s > 0 and z > 0 else 1; same = co[c][2] == co[t][2]
             if bool(F2.search(co[t][2])) != bool(F2.search(co[c][2])) and not re.search('지주', co[t][2] + co[c][2]): bad.append(c); n[1] += 1   # 리츠와 주유소
             elif r > (50 if same else 30): bad.append(c); far[c] = (r, same); n[0] += 1
@@ -51,6 +55,7 @@ def main():
             if b not in drop.setdefault(a, []): drop[a].append(b); k9 += 1
             for D9 in (fill, near):
                 if isinstance(D9.get(a), list) and b in D9[a]: D9[a].remove(b)
+    print('하는 일이 다른 짝', sum(c not in co for v in DF.values() for c in v), '개 이름 못 찾음, 뺀 짝', sum(map(len, DF.values())), '모르는 회사', [t for t in DF if t not in co])
     print('모회사와 자회사라 뺀 짝', k9)
     json.dump({'drop': drop, 'fill': fill, 'near': near}, open(H + '/../src/vsmore.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':')); print('크기가 너무 달라 뺀 짝', n[0], ', 장사하는 법이 다른 짝', n[1], ', 손댄 회사', len(drop), ', 업종에서 채운 회사', len(fill), ', 하는 일이 가까운 곳이 있는 회사', len(near))
 if __name__ == '__main__': main()

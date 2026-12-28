@@ -9,6 +9,7 @@
 #   ③ prokr ↔ prioryear   재무 → 앞 해 칸 → 재무. 둘이 서로의 답을 쓰므로 더 바뀌지 않을 때까지(많아야 여섯 번)
 #   ④ prosga  판관비를 견줄 수 없는 때, prointro 회사 소개
 #   ⑤ factall 생산, 매입, 고객, 점유율 (줄마다 원문과 맞추고, 걸린 줄은 감추고, 3%를 넘으면 멈춤)
+#             그 뒤 chainmore 가린 고객의 이름(글로만 적힌 10% 고객은 custsaid.txt), custtab 매출처 표의 고객과 최대주주·같은 그룹, whatis 뜻 모를 이름의 풀이와 하는 일(whathand.txt), vsmore 비교할 회사(하는 일이 다른 짝은 vsdiff.txt)
 #   ⑥ projb   상황 장부, proopw 영업이익이 어디서 움직였나(판관비 항목)
 #   ⑦ askev   질문의 증거 (새 분기 가동률과 부문 포함), probelow 영업이익 아래 줄, askfit 업종 말이 보고서와 맞나, whyq 과징금·손상·금융사 손익·1년 안에 갚을 빚, bigev 이번 분기의 큰 일(evx 와 fact 가 새것이어야 함), segnet AI 질문의 부문 매출을 표와 같은 값으로
 #   ⑧ 시험
@@ -50,7 +51,7 @@ if step 3 "재무와 앞 해"; then
   python3 -B tools/test_unit.py "$FILINGS" | tail -5 || back   # 화면의 3분기 숫자가 원문과 같은 돈, 같은 단위인지 모든 회사
 fi
 if step 4 "판관비, 소개"; then python3 -B tools/prosga.py; python3 -B tools/prointro.py "$BK"; python3 -B tools/test_intro.py; python3 -B tools/ownsay.py "$FILINGS"; EVL=${3:-/tmp/evk/src}/events-kr/list; [ ! -d "$EVL" ] || { python3 -B tools/prostate.py "$FILINGS" "$EVL"; node tools/test_state.mjs; [ ! -d "${EVDOC:-}" ] || { python3 -B tools/nowbig.py "$FILINGS" "$EVDOC" "$(dirname "$EVL")"; python3 -B tools/newco.py "$FILINGS" "$EVDOC"; FILINGS="$FILINGS" node tools/test_newco.mjs; python3 -B tools/livefil.py "$FILINGS"; python3 -B tools/live.py "$(dirname "$EVDOC")"; python3 -B tools/cbleft.py; node tools/test_live.mjs | tail -1; python3 -B tools/bigafter.py "$FILINGS"; python3 -B tools/newfac.py "$EVDOC"; python3 -B tools/setup.py "$EVDOC"; python3 -B tools/kinev.py "$FILINGS" "$EVDOC"; python3 -B tools/evmore.py "$EVDOC" | tail -1; python3 -B tools/people.py "$EVDOC" | head -1; node tools/test_people.mjs | tail -1; node tools/test_bigafter.mjs | tail -1; python3 -B tools/mktdate.py "$(dirname "$EVDOC")"; python3 -B tools/mergedate.py "$(dirname "$EVDOC")"; node tools/test_mktday.mjs | tail -1; node tools/test_nowbig.mjs; }; }; node tools/test_first.mjs | tail -1; fi
-if step 5 "사업보고서의 표"; then bash tools/factall.sh "$BK"; python3 -B tools/chainmore.py "$FILINGS" | tail -1; python3 -B tools/vsmore.py; fi
+if step 5 "사업보고서의 표"; then bash tools/factall.sh "$BK"; python3 -B tools/chainmore.py "$FILINGS" | tail -1; python3 -B tools/custtab.py "$FILINGS" | tail -1; python3 -B tools/whatis.py "$FILINGS" "$BK"; python3 -B tools/vsmore.py; fi
 if step 6 "상황 장부"; then
   cp -r "$PUB/jb" "$W/jb"; JBOUT=$W/jb python3 -B tools/projb/make.py; python3 -B tools/projb/test.py; swap jb; node tools/jbexact.mjs; python3 -B tools/probelow.py "$FILINGS"; python3 -B tools/bigmove.py "$FILINGS" | cut -c1-200; python3 -B tools/bigmove.py --test "$FILINGS" | tail -1 || back; python3 -B tools/fxtab.py "$FILINGS" | tail -1; python3 -B tools/proopw.py "$FILINGS"; node tools/test_opw.mjs | tail -2; node tools/test_nicname.mjs | tail -1; python3 -B tools/proni.py "$FILINGS"; python3 -B tools/inside.py "$FILINGS"; idx "$PUB/jb" src/jbidx.js JBED "tools/projb/make.py 가 만든다. 상황 장부가 있는 회사"
 fi

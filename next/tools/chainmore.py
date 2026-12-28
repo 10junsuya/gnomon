@@ -38,6 +38,23 @@ def names(L, T):
                 G.setdefault(re.sub(r'\s*\(\*\d*\)|\*+$', '', H9[-1]).strip(), re.sub(r'\s+', ' ', l).strip()[:260])
         if len(G) == 1: n, q = next(iter(G.items())); out.append([i, n, q])
     N = [o[1] for o in out]; return [o for o in out if N.count(o[1]) == 1]
+def said(P):
+    """글로만 적힌 10% 고객(custsaid.txt)을 표 꼴로: {no, r: [[이름, 억 원, %, 글]], y}. 적은 숫자와 이름이 보고서의 한 문단에 모두 있을 때만 (인화정공 H사 등 562억)"""
+    Z, O = {}, {}
+    for l in open(H + '/custsaid.txt', encoding='utf8'):
+        c = l.rstrip('\n').split('|')
+        if l[0] != '#' and len(c) == 6: Z.setdefault(c[0], []).append(c)
+    UU = {**U, '억원': 1}; f1 = lambda v, u: round(float(v.replace(',', '')) / UU[u], 4)
+    for t, R in Z.items():
+        f = f'{FI}/{t}.txt.gz'
+        if not os.path.exists(f) or not any(r[3] or r[4] for r in R): continue
+        T = gzip.open(f, 'rt', encoding='utf8', errors='replace').read(); L = T.split('\n'); no = re.search(r'rcpNo=(\d{14})', L[0]); need = [x for r in R for x in (r[3], r[4], r[5]) if x]
+        if '2026.09' not in L[0]: continue
+        q = next((l for l in L if all(x in l for x in need)), None)
+        if not q: print('글에 없음', t, need[:3]); continue
+        i = q.find(need[0]); q = re.sub(r'\s+', ' ', q[max(0, i - 170):i + 230]).strip(); w9 = 1 if len(R) < 2 else 0
+        O[t] = {'no': no[1], 'sd': 1, 'r': [[r[2], f1(r[3], r[1]) if r[3] else None, float(r[4]) if r[4] else None, q] for r in R], 'y': [[i, f1(r[5], r[1]), None, q] for i, r in enumerate(R) if r[5]]}
+    return O
 SAY = re.compile(r'(?:주요|핵심|주된) ?(?:고객사?|거래처|매출처|판매처|납품처)(?:들)?(?:는|은|로는|으로는|로|인)[,:]? ?(?:국내(?:의|외)? ?|해외 ?|글로벌 ?)?([^.|]{3,140}?)(?: ?등| ?이며| ?입니다| ?이고| ?이 있| ?가 있| ?에 )')
 def says(L, real):
     st = [i for i, l in enumerate(L) if l.startswith('=== ')]
@@ -121,5 +138,5 @@ def main():
             w = prochsay.spend(text, P, t).get('rel'); w2 = [] if w else wide(text.split('\n')); w = w or w2 and {'no': re.search(r'rcpNo=(\d{14})', text[:400])[1], 'r': w2}; v = P['co'][t]; R = [v[7][j][K] if 0 <= j < len(v[7]) and v[7][j] else None for j in range(q3 - 2 - v[6], q3 + 1 - v[6])]; rv = sum(R) if None not in R else 0
             z = [r for r in (w or {}).get('r', []) if r[1] >= max(10, rv * .01)]
             if z: rel[t] = {**w, 'r': z}
-    json.dump({'nm': nm, 'rel': rel, 'say': say, 'note': notes(), 'top': (hd := hand(P, K))}, open(H + '/../src/chainmore.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':')); print('이름을 찾은 가린 고객', sum(len(z['r']) for z in nm.values()), '줄', len(nm), '곳, 특수관계자 매입', sum(len(z['r']) for z in rel.values()), '줄', len(rel), '곳, 글에 적힌 큰 고객', len(say), '곳, 손으로 읽은 큰 고객', len(hd), '곳')
+    json.dump({'nm': nm, 'rel': rel, 'say': say, 'note': notes(), 'top': (hd := {**said(P), **hand(P, K)})}, open(H + '/../src/chainmore.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':')); print('이름을 찾은 가린 고객', sum(len(z['r']) for z in nm.values()), '줄', len(nm), '곳, 특수관계자 매입', sum(len(z['r']) for z in rel.values()), '줄', len(rel), '곳, 글에 적힌 큰 고객', len(say), '곳, 손으로 읽은 큰 고객', len(hd), '곳')
 if __name__ == '__main__': main()
