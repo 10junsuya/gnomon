@@ -17,9 +17,9 @@ export function moveSay(m) {
   return `${eun(n)} 작년 말 ${won(m.a)}에서 9월 말 ${ro(won(m.b))} ${neg(m.a) !== neg(m.b) ? '바뀌었어요' : up ? '늘었어요' : '줄었어요'}${tail}.`;
 }
 export function whySay(m) {
-  const r = m.r; if (!r) return ''; const [k, a, v] = r, q = String(a).replace(/^[\d(]+[.)]\s*/, '').trim();
-  if (k === 'cf') return ` 현금흐름표에 올해 1~9월 ‘${q}’ ${abs(v)}이 적혀 있어요.`;
-  if (k === 'eq') return ` 자본변동표에 올해 ‘${q}’ ${abs(v)}이 적혀 있어요.`;
+  const r = m.r; if (!r) return m.sc ? ` 까닭을 적은 문장은 찾지 못했어요. 현금흐름표에 올해 ‘${m.sc[0]}’ ${abs(m.sc[1])}이 적혀 있어, 회사 묶음도 바뀌었어요.` : ''; const [k, a, v] = r, more = ['cf', 'eq'].includes(k) && r[3]?.length ? r[3].map(([n, z]) => `, ‘${n}’ ${k === 'eq' && z * v < 0 ? '−' : ''}${abs(z)}`).join('') : '', q = String(a).replace(/^[\d(]+[.)]\s*/, '').trim();
+  if (k === 'cf') return ` 현금흐름표에 올해 1~9월 ‘${q}’ ${abs(v)}${more}이 적혀 있어요.`;
+  if (k === 'eq') return ` 자본변동표에 올해 ‘${q}’ ${abs(v)}${more}이 적혀 있어요.`;
   if (k === 'eqt') return ` 자본변동표에 올해 ‘${q}’ ${abs(v)}이 자본 안에서 자리만 옮겼다고 적혀 있어요.`;
   if (k === 'oci') return ` 가진 땅이나 건물의 값을 다시 매겨 ‘${q}’ ${abs(v)}이 생겼어요.`;
   if (k === 'swap') return ` 그 사이 ${eun(nm(q))} ${abs(v)} ${v > 0 ? '늘었어요' : '줄었어요'}.`;
@@ -32,9 +32,9 @@ export function whySay(m) {
 }
 /* 무엇을 먼저 보일까: 셈한 폭에 줄의 갈래마다 다른 무게. 이익잉여금이 순이익만큼 움직인 것은 순이익에서 이미 말한다 */
 const heft = m => { const k = m.k.replace(/\s/g, ''); if (m.r?.[0] === 'ni') return 0; if (m.z === 'tax') return 3; if (m.z === 'oci') return /재평가/.test(k) ? 3 : 2; return /관계기업|공동기업|종속기업|대여금|매각예정|투자부동산|영업권|무형자산/.test(k) ? 1.5 : /유형자산|차입|사채|유동성/.test(k) ? 1.2 : /현금|이익잉여금|결손금/.test(k) ? .4 : /자본|잉여금|초과금/.test(k) ? .5 : /매출채권|매입채무|재고/.test(k) ? .7 : .8; };
-export const allMoves = o => (o?.m || []).map((m, i) => ({id: `bm${i}`, m, s: moveSay(m) + (whySay(m) || NOWHY)}));
+export const allMoves = o => (o?.m || []).map(m => (o.sc && m.z === 'bs' && !m.r ? {...m, sc: o.sc} : m)).map((m, i) => ({id: `bm${i}`, m, s: moveSay(m) + (whySay(m) || NOWHY)}));
 export function moves(o, n = 3) {
   const A = allMoves(o).map(x => ({...x, w: x.m.p * heft(x.m)})).filter(x => x.w > 0).sort((a, b) => b.w - a.w), out = [], seen = new Set();
   for (const x of A) { const r = x.m.r, k = r && ['oci', 'eq', 'eqt'].includes(r[0]) ? `${r[1]}`.replace(/\s/g, '') : x.m.z === 'oci' ? x.m.k.replace(/\s/g, '') : ''; if (k && seen.has(k) || seen.has(`~${x.m.k}`) || r?.[0] === 'swap' && seen.has(r[1])) continue; if (r?.[0] === 'swap') seen.add(`~${r[1]}`); if (k) seen.add(k); seen.add(x.m.k); out.push(x); if (out.length >= n) break; }
-  return out;
+  const said = new Set(); /* 같은 까닭 문장을 두 줄에 되풀이하지 않는다 */ return out.map(x => { const m = / 까닭을 적은 문장은 찾지 못했어요\. (현금흐름표에 올해 .*? 회사 묶음도 바뀌었어요\.)/.exec(x.s); if (!m) return x; if (said.has(m[1])) return {...x, s: x.s.replace(m[0], '')}; said.add(m[1]); return x; });
 }

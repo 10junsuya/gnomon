@@ -45,12 +45,17 @@ def nirow(R, u):
     for x in L: W[st(x[0])] += x[3]
     pr = collections.Counter(st(x[0]) for x in L); O = v4[a][3]; T = N[0] - N[1]
     L = [x for x in L if (pr[st(x[0])] < 2 or W[st(x[0])] * x[3] > 0 and abs(W[st(x[0])]) >= abs(x[3]) * .5) and not ((O[0] - O[1]) * x[3] > 0 and abs(O[0] - O[1]) >= abs(x[3]))]
+    top = max((abs(x - y) for i, k, n, (x, y) in v4[a + 1:b] if not re.search('차감|^영업', k)), default=0); L = [x for x in L if abs(x[3]) >= top - .1]   # 부호를 모르거나 묶음인 줄이 더 크게 움직였으면 이 줄이 크다고 하지 않는다
     return [round(N[0], 2), round(N[1], 2), L] if L else None
 KINDS = [('b', '전환사채'), ('b', '신주인수권부'), ('b', '교환사채'), ('a', '당기손익'), ('a', '기타포괄'), ('a', '상각후'), ('a', '단기금융상품'), ('a', '예금|예치'), ('a', '매도가능')]
 def kin(k, n, q):
     """재무상태표의 줄 k 와 현금흐름표의 줄 n 이 같은 것인가. 사채는 종류가 다르면 남(성호전자), 금융자산은 이름이 달라도 금액이 거의 같을 때만"""
     A, B = ({(g, w) for g, w in KINDS if re.search(w, z)} for z in (k, n)); 
     return not A or not B or bool(A & B) or not any(g == 'b' for g, _ in A | B) and .9 <= q <= 1.1
+cur_ = lambda k: bool(re.search('유동|1년 ?안|단기', re.sub('비유동(?!성? ?부분의)|유동성 ?대체', '', k)))
+def bd_(k):
+    """빌린 돈의 종류. 1년 뒤에 갚을 빚이 1년 안에 갚을 빚으로 옮겨 간 것은 종류가 같을 때만 말한다 (한선엔지니어링 전환사채와 차입금은 남)"""
+    b = re.sub(r'\s|\(사채제외\)|사채제외', '', k); return {'사채'} & set(re.findall('사채', b)) | ({'차입'} if re.search('차입|장기부채', b) else set()) if re.search('사채|차입|장기부채', b) else {'차입'}
 def contra(n, up):
     """줄 이름의 끝말이 움직인 쪽과 거꾸로인가: 늘어난 차입금의 까닭으로 '차입금의 상환'을 대지 않는다 (토니모리)"""
     if re.search('증가.{0,3}감소|감소.{0,3}증가|순증', n): return False
@@ -111,18 +116,29 @@ def one(f):
     for x in out:
         k = sq(x['k']); d = x['_']; r = None; ok = lambda v, lo=.5, hi=2.0: v and lo <= abs(v) / abs(d) <= hi
         if x['z'] == 'bs':
-            fam = next((b for a, b in FAM if re.search(a, k)), None)
-            if re.search(r'이익잉여금|결손금', k) and ni and ok(ni[0], .6, 1.6) and (ni[0] > 0) == ((d > 0) if '결손' not in k or x['b'] < 0 or x['a'] < 0 else d < 0): r = ['ni', '', ni[0]]
+            fam = '차입금|차입부채|유동성장기부채|사채' if re.search('차입', k) and re.search('사채(?!제외|포함)', k) else next((b for a, b in FAM if re.search(a, k)), None)
+            if re.search(r'이익잉여금|결손금', k) and ni and ok(ni[0], .85, 1.18) and (ni[0] > 0) == ((d > 0) if '결손' not in k or x['b'] < 0 or x['a'] < 0 else d < 0): r = ['ni', '', ni[0]]
             elif not re.search('자산|부채|금융상품', k) and re.search(r'자본금|잉여금|자본요소|구성요소|기타자본|기타포괄|자본조정|신종자본|자기주식|초과금', k):
                 jc = [q for q, c in enumerate(COLS) if c == k] or [q for q, c in enumerate(COLS) if GR(c) == GR(k)]; val = lambda vv: next((vv[q] for q in jc if q < len(vv) and vv[q] * d > 0), 0) if jc else max((q for q in vv if q * d > 0), key=abs, default=0)
-                z = [(n, val(vv), abs(vv[-1]) < 1 and sum(1 for q in vv if abs(q) > .5) > 1) for n, vv in EQ if not re.fullmatch('자본금|자본잉여금|주식발행초과금|이익잉여금|기타자본(?:항목|구성요소)?|기타포괄손익누계액', sq(n))]; z = [y for y in z if ok(y[1], .6, 1.5)]
-                z = min(z, key=lambda q: abs(abs(q[1]) - abs(d))) if z else None; r = ['eqt' if z[2] else 'eq', re.sub(r'\s+', ' ', z[0]).strip(), z[1]] if z else None
-            elif re.search(r'토지|유형자산', k) and d > 0 and (z := next((y for y in OC if '재평가' in y['k'] and ok(y['b'], .3, 1.5)), None)): r = ['oci', z['k'], z['b']]
+                z = [(n, val(vv), abs(vv[-1]) < 1 and sum(1 for q in vv if abs(q) > .5) > 1) for n, vv in EQ if not re.fullmatch('자본금|자본잉여금|주식발행초과금|이익잉여금|기타자본(?:항목|구성요소)?|기타포괄손익누계액', sq(n))]; z = [y for y in z if not re.search('소계|합계|총계|총액|거래(?:등)?$|변동액?$|^자본의?증가', sq(y[0]))]; y1 = [y for y in z if ok(y[1], .9, 1.1)]
+                # 한 줄이 폭의 거의 전부이거나, 큰 줄 셋까지를 더해 폭이 되는 것만. 아니면 말하지 않는다
+                y1 = min(y1, key=lambda q: abs(abs(q[1]) - abs(d))) if y1 else None; r = ['eqt' if y1[2] else 'eq', re.sub(r'\s+', ' ', y1[0]).strip(), y1[1]] if y1 else None
+                if not r:
+                    sv = lambda vv: next((vv[q] for q in jc if q < len(vv) and abs(vv[q]) > .05), 0); W = [(re.sub(r'\s+', ' ', n).strip(), sv(vv)) for n, vv in EQ if not re.search('소계|합계|총계|총액|거래(?:등)?$|변동액?$', sq(n))] + ([('올해 1~9월 순이익' if ni[0] > 0 else '올해 1~9월 순손실', ni[0])] if ni and re.search('이익잉여금|결손금', k) and con is False else []); W = sorted(((n, v) for n, v in W if abs(v) >= .1 * abs(d)), key=lambda q: -abs(q[1]))
+                    if jc and 2 <= len(W) <= 4 and len({n for n, _ in W}) == len(W) and abs(sum(v for _, v in W) - d) <= .1 * abs(d): W.sort(key=lambda q: q[1] * d < 0); r = ['eq', W[0][0], W[0][1], [[n, round(v, 1)] for n, v in W[1:]]]
+            elif re.search(r'토지|유형자산', k) and d > 0 and (z := next((y for y in OC if '재평가' in y['k'] and ok(y['b'], .7, 1.4)), None)): r = ['oci', z['k'], z['b']]
             if not r and fam:
-                W = [(n, v) for i, n, v in CF if re.search(fam, cq(n)) and ACT.search(cq(n)) and ok(v, .5, 2) and not (re.search('단기|유동성|1년안', k) and re.search('장기', n) and '유동성' not in n or re.search('장기|1년뒤', k) and '유동성' not in k and re.search('단기|유동성', n) or re.search('당기손익', k) and re.search('기타포괄|상각후', n) or re.search('기타포괄', k) and re.search('당기손익|상각후', n)) and not re.search(r'평가|손실|이익|이자|상각|환산|손상|비용|미지급', cq(n))]; up = d > 0; asset = not re.search(r'차입금|차입부채|사채|부채|선수금', k)
-                W = [(n, v) for n, v in W if not re.search('부채' if asset else '자산', n)]; W = [(n, v) for n, v in W if kin(k, n, abs(v) / abs(d))]; W = [(n, v) for n, v in W if not contra(cq(n), up)]; W = [(n, v) for n, v in W if not (re.search('유동성장기|유동성사채', k) and '단기차입' in n)]; W = [(n, v) for n, v in W if (v < 0) == up] if asset else [(n, v) for n, v in W if (v > 0) == up]
-                if W: z = min(W, key=lambda q: abs(abs(q[1]) - abs(d))); r = ['cf', z[0], z[1]]
-            if not r and '미지급' not in k and (m := next((y for y in out if y is not x and '미지급' not in y['k'] and y['z'] == 'bs' and y['_'] * d < 0 and ok(y['_'], .6, 1.5) and re.search(r'차입금|차입부채|사채|유동성', sq(y['k'])) and re.search(r'차입금|차입부채|사채|유동성', k) and (re.search('유동|1년 안', y['k']) is None) != (re.search('유동|1년안', k) is None)), None)): r = ['swap', m['k'], m['_']]
+                asset = not re.search(r'차입금|차입부채|사채|부채|선수금', k); up = d > 0
+                W = [(n, v) for i, n, v in CF if re.search(fam, cq(n)) and ACT.search(cq(n)) and abs(v) > .05 and not (re.search('단기|유동성|1년안', k) and re.search('장기', n) and '유동성' not in n or re.search('장기|1년뒤', k) and '유동성' not in k and re.search('단기|유동성', n) or re.search('당기손익', k) and re.search('기타포괄|상각후', n) or re.search('기타포괄', k) and re.search('당기손익|상각후', n)) and not re.search(r'평가|손실|이익|이자|상각|환산|손상|비용|미지급', cq(n))]
+                W = [(n, v) for n, v in W if not re.search('부채' if asset else '자산', n) and kin(k, n, 1) and not (re.search('유동성장기|유동성사채', k) and '단기차입' in n)]; NU = lambda z: 'n' if '비유동' in z else 'c' if '유동' in z and '유동성' not in z else ''; W = [(n, v) for n, v in W if not (NU(k) and NU(cq(n)) and NU(k) != NU(cq(n)))]
+                KD = {w for g, w in KINDS if re.search(w, k)}; W = [(n, v) for n, v in W if KD & {w for g, w in KINDS if re.search(w, cq(n))}] if KD else [(n, v) for n, v in W if '금융' not in k and '파생' not in k or (lambda z: len(z) > 3 and z in cq(n).replace('비유동', '').replace('유동', ''))(re.sub('비유동|유동|\\(.*?\\)|기타', '', k)) and ('파생' in k) == ('파생' in n)]   # 종류가 적힌 줄은 같은 종류끼리만, 종류를 모르는 금융자산은 이름이 같을 때만
+                sg = -1 if asset else 1; net = sum(v for n, v in W) * sg
+                if re.search('^유형자산|^무형자산', k) and W and not (net * d > 0 and .8 <= net / d <= 1.25):   # 산 돈에서 그동안 상각한 몫을 뺀 값이 폭과 맞는지
+                    dp = max((abs(v) for i, n, v in CF if re.search('감가상각비' if k[0] == '유' else '무형자산.{0,3}상각비', cq(n)) and not re.search('사용권|투자부동산' + ('|무형' if k[0] == '유' else ''), cq(n))), default=0); n2 = net - dp
+                    if dp and n2 * d > 0 and .85 <= n2 / d <= 1.18: net = n2; W.append(('감가상각비' if k[0] == '유' else '무형자산상각비', dp))
+                # 들고 난 돈을 모두 더한 값이 잔액이 움직인 폭과 비슷할 때만 까닭이라고 한다. 갚은 돈만 적으면 새로 빌린 돈이 빠진다 (디에이피 상환 2,102억, 새로 빌린 돈 2,040억)
+                if W and net * d > 0 and .8 <= net / d <= 1.25: W.sort(key=lambda q: -abs(q[1])); W = [q for q in W if abs(q[1]) >= .1 * abs(W[0][1])]; W.sort(key=lambda q: q[1] * sg * d < 0); r = ['cf', W[0][0], W[0][1], *([[[n, round(v, 1)] for n, v in W[1:4]]] if len(W) > 1 else [])] if W[0][1] * sg * d > 0 and len(W) < 5 else None
+            if not r and '미지급' not in k and (m := next((y for y in out if y is not x and '미지급' not in y['k'] and y['z'] == 'bs' and y['_'] * d < 0 and ok(y['_'], .9, 1.12) and re.search(r'차입금|차입부채|사채|유동성', sq(y['k'])) and re.search(r'차입금|차입부채|사채|유동성', k) and cur_(y['k']) != cur_(k) and bd_(y['k']) & bd_(k)), None)): r = ['swap', m['k'], m['_']]
         if x['z'] == 'bs' and re.search(r'^현금', k):
             Z = [next((v for i, n, v in CF if re.search(w, sq(n)) and not re.search(r'^(?:이자|배당|법인세)', sq(n))), None) for w in (r'영업활동', r'투자활동', r'재무활동')]
             if all(z is not None for z in Z) and abs(sum(Z) - d) <= max(abs(d) * .25, 3): r = ['cash', *Z]
@@ -133,10 +149,10 @@ def one(f):
                 if z: r = ['say', re.sub(r'\s+', ' ', re.sub(r'^\(?[①-⑩\d]+[).]?\s*|^\(\*\d*\)\s*', '', z))]; break
         # 이름이 똑같은 줄 하나로는 폭이 안 맞는 빚: 빌린 돈과 갚은 돈을 함께 (넥스틴 차입금의 차입 874억, 상환 373억). 이익잉여금: 재무 표의 1~9월 순이익. 이연법인세부채: 재평가
         if not r and x['z'] == 'bs' and re.search(r'차입금|차입부채', k) and '사채' not in k:
-            short = bool(re.search(r'단기|유동|1년안', k)); W = [(cq(n), v) for i, n, v in CF if re.search('차입금|차입부채', cq(n)) and ACT.search(cq(n)) and not re.search('이자|손익|환산|비용|상각|자산', cq(n))]; W = [(n, v) for n, v in W if not (short and '장기' in n and '유동성' not in n or not short and '장기' in k and re.search('단기', n))]
+            short = bool(re.search(r'단기|유동|1년안', k)); W = [(cq(n), v) for i, n, v in CF if re.search('차입금|차입부채', cq(n)) and ACT.search(cq(n)) and not re.search('이자|손익|환산|비용|상각|자산', cq(n))]; W = [(n, v) for n, v in W if not (short and '장기' in n and '유동성' not in n or not short and '장기' in k and re.search('단기', n) or '유동성' in k and re.search('단기', n))]
             O_ = sum(abs(v) for n, v in W if re.search('상환|감소|유출', n) and not re.search('증가', n)); I_ = sum(abs(v) for n, v in W if not re.search('상환|감소|유출', n) and re.search('차입$|차입에|증가|유입|차입금의차입', n))
-            if (I_ or O_) and (I_ - O_) * d > 0 and .35 <= abs(I_ - O_) / abs(d) <= 3: r = ['net', '', I_, O_]
-        if not r and x['z'] == 'bs' and re.search(r'이익잉여금|결손금', k) and NI9.get(t) is not None and ok(NI9[t], .6, 1.6) and (NI9[t] > 0) == ((d > 0) if '결손' not in k or x['b'] < 0 or x['a'] < 0 else d < 0): r = ['ni', '', NI9[t]]
+            if (I_ or O_) and (I_ - O_) * d > 0 and .8 <= abs(I_ - O_) / abs(d) <= 1.25: r = ['net', '', I_, O_]
+        if not r and x['z'] == 'bs' and re.search(r'이익잉여금|결손금', k) and NI9.get(t) is not None and ok(NI9[t], .85, 1.18) and (NI9[t] > 0) == ((d > 0) if '결손' not in k or x['b'] < 0 or x['a'] < 0 else d < 0): r = ['ni', '', NI9[t]]
         if not r and x['z'] == 'bs' and re.search('이연법인세부채', k) and d > 0 and (z := next((y for y in OC if '재평가' in y['k'] and y['b'] > 0 and .1 <= d / y['b'] <= .45), None)): r = ['dt', '', z['b']]
         if not r and x['z'] == 'bs' and re.search(r'유형자산|무형자산|영업권|투자부동산|사용권자산|관계기업|공동기업', k):   # 그 자산의 주석 표에서 폭의 절반 넘게를 말해 주는 줄 하나
             w = next(q for q in ('투자부동산', '사용권자산', '무형자산', '영업권', '유형자산', '관계기업', '공동기업') if q in k); w = '무형자산|영업권' if w in ('무형자산', '영업권') else w; best = None
@@ -154,7 +170,7 @@ def one(f):
                     N_ = [num(z) for z in c[1:]]; N_ = [z for z in N_ if z]
                     if not N_ or not un: continue
                     vv = N_[-1] * un
-                    if vv * d > 0 and .5 <= abs(vv) / abs(d) <= 1.4 and (len(N_) < 2 or abs(vv) >= .6 * max(abs(z * un) for z in N_)) and (best is None or abs(abs(vv) - abs(d)) < abs(abs(best[1]) - abs(d))): best = (re.sub(r'\s+', ' ', re.sub(r'\((?:주|\*)[^)]*\)|^\(?\d+[).]\s*|,\s*(?:유형|무형)자산.*$', '', c[0])).strip(), vv)
+                    if vv * d > 0 and .8 <= abs(vv) / abs(d) <= 1.25 and (len(N_) < 2 or abs(vv) >= .6 * max(abs(z * un) for z in N_)) and (best is None or abs(abs(vv) - abs(d)) < abs(abs(best[1]) - abs(d))): best = (re.sub(r'\s+', ' ', re.sub(r'\((?:주|\*)[^)]*\)|^\(?\d+[).]\s*|,\s*(?:유형|무형)자산.*$', '', c[0])).strip(), vv)
                 if best: break
             if best: r = ['note', best[0], best[1]]
         if not r and x['z'] == 'bs':
@@ -163,10 +179,11 @@ def one(f):
                 for y in L:
                     if '|' in y or key not in y.replace(' ', ''): continue
                     z = next((z.strip() for z in re.split(r'(?<=다\.)', y) if key in z.replace(' ', '') and re.search(r'증가|감소' if 1 else '', z) and re.search(r'인하여|인해|인한|따라|따른|영향|기인|때문', z) and re.search(r'증가' if d > 0 else r'감소', z) and 20 < len(z) < 150 and not re.search(r'기준서|경우|할 ?수|위험|변동성|가정|예상|전년 ?동기|매출은|판매|공정가치 ?서열|이자율', z)), None)
-                    if z and (re.match(r'(?:\(\*\d*\)|\[?주\d\]?\)?)?\s*당(?:분)?기 중', z) and not re.search('포함|각각', z) or any(abs(float(a.replace(',', '')) * {'억': 1, '백만': .01, '천': 1e-5, '': 1e-8}[w] - abs(d)) <= abs(d) * .1 for a, w in re.findall(r'(\d[\d,]*(?:\.\d+)?)\s?(억|백만|천|)(?=\s?원|\s)', z))): r = ['say', re.sub(r'\s+', ' ', re.sub(r'^(?:\(\*\d*\)|\[?주\d\]?\)?)\s*', '', z))]; break
+                    if z and (re.match(r'(?:\(\*\d*\)|\[?주\d\]?\)?)?\s*당(?:분)?기 중', z) and not re.search('포함|각각', z) or not re.search('전기말.{0,40}당(?:분)?기말.{0,40}(?:증가|감소)', z) and any(abs(float(a.replace(',', '')) * {'억': 1, '백만': .01, '천': 1e-5, '': 1e-8}[w] - abs(d)) <= abs(d) * .1 for a, w in re.findall(r'(\d[\d,]*(?:\.\d+)?)\s?(억|백만|천|)(?=\s?원|\s)', z))): r = ['say', re.sub(r'\s+', ' ', re.sub(r'^(?:\(\*\d*\)|\[?주\d\]?\)?)\s*', '', z))]; break
         if r: x['r'] = [z if not isinstance(z, (int, float)) else round(z, 1) for z in r]
+    sc = next(((n, v) for i, n, v in sorted(CF, key=lambda q: -abs(q[2])) if re.search('연결범위|연결대상|사업결합|합병|종속기업.{0,12}(?:취득|처분)|(?:취득|처분).{0,12}종속기업|지배력|사업(?:의)?양[수도]|중단영업', sq(n)) and not re.search('이익|손실|손익|비용', sq(n)) and abs(v) >= .03 * base), None)
     M = [{'k': x['k'], 'z': x['z'], 'a': None if x['a'] is None else round(x['a'], 1), 'b': round(x['b'], 1), 'p': round(abs(x['_']) / base * 100, 1), 'l': x['l'], **({'r': x['r']} if 'r' in x else {})} for x in out]
-    return t, {'no': no, 'u': '연결' if con else '별도', **W0, 'eq': round(eq, 1), 'm': M}
+    return t, {'no': no, 'u': '연결' if con else '별도', **W0, 'eq': round(eq, 1), **({'sc': [sc[0], round(sc[1], 1)]} if sc else {}), 'm': M}
 PEQ, CFO, CON, NI, NI9 = {}, {}, {}, {}, {}; FINC = set()   # 은행, 보험, 증권: 수익과 비용을 따로 떼어 까닭이라고 하지 않는다
 def peq():
     s = open(H + '/../public/prokr.js', encoding='utf8').read(); P = json.JSONDecoder().raw_decode(s[s.index('{'):])[0]; q = P['Q'].index('2026Q3'); e = P['cols'].index('eq')

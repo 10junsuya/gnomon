@@ -23,23 +23,24 @@ def theme(n):
 def one(t, con, B, FT):
     IS = O.isrows(t, con); L = t.split('\n'); T_ = None; out = {}
     for nm, now, was, lines in B['b']:
-        if nm in ('법인세', '중단영업', '지분법과 관계기업'): continue
+        if nm in ('법인세', '중단영업'): continue
+        out[nm] = {'t': [now, was], 'un': None, 'i': []}   # un: 속을 못 읽은 줄 가운데 가장 큰 금액. None 이면 묶음을 통째로 못 읽음
         V = [(n, IS[re.sub(r'\s', '', n)]) for n in lines if re.sub(r'\s', '', n) in IS]
         if not V or len(V) != len(lines) or len(V) > 6: continue
         sg = next((z for z in itertools.product((1, -1), repeat=len(V)) if all(abs(sum(q * v[1][j] for q, v in zip(z, V)) - (now, was)[j]) <= .05 for j in (0, 1))), None)
         if not sg: continue
-        it, ok = [], 1
+        it, ok, un = [], 1, 0; eq = nm == '지분법과 관계기업'
         for s_, (n, (a, b)) in zip(sg, V):
             if max(abs(a), abs(b)) < .3: continue
             if T_ is None: T_ = F.tabs(L, O)
             hit = O.deep(T_, a, b, L)
             if hit and not O.wrong(hit, s_, L): it += [[q[0], round(s_ * q[1], 2), round(s_ * q[2], 2), n, *q[4:]] for q in hit if max(abs(q[1]), abs(q[2])) >= .05]
-            elif F.isfx(n) or F.CANT.match(re.sub(r'\s', '', n)): it.append([n, round(s_ * a, 2), round(s_ * b, 2), n, f'손익계산서 | {n}'])
-            else: ok = 0
+            elif eq or F.isfx(n) or F.CANT.match(re.sub(r'\s', '', n)): it.append([n, round(s_ * a, 2), round(s_ * b, 2), n, f'손익계산서 | {n}'])
+            else: ok = 0; un = max(un, abs(a), abs(b))
         fx = (FT.get('g') or {}).get(nm)
         if fx: it = [x for x in it if not F.isfx(x[0])] + [['환율', fx[0], fx[1], '', *[q[3] for q in fx[2][:4]]]]
-        elif 'all' not in FT and any(F.isfx(x[0]) for x in it): it = [x for x in it if not F.isfx(x[0])]; ok = 0
-        if it: out[nm] = {'t': [now, was], **({'ok': 1} if ok else {}), 'i': sorted(it, key=lambda x: -max(abs(x[1]), abs(x[1] - x[2])))}
+        elif 'all' not in FT and any(F.isfx(x[0]) for x in it): un = max([un] + [abs(v) for x in it if F.isfx(x[0]) for v in x[1:3]]); it = [x for x in it if not F.isfx(x[0])]; ok = 0
+        out[nm] = {'t': [now, was], 'un': round(un, 2), **({'ok': 1} if ok else {}), 'i': sorted(it, key=lambda x: -max(abs(x[1]), abs(x[1] - x[2])))}
     return out
 def main(FL):
     b = open(H + '/../public/below.js', encoding='utf8').read(); BL = json.JSONDecoder().raw_decode(b[b.index('{', b.index('=')):])[0]['co']; s = open(H + '/../public/prokr.js', encoding='utf8').read(); P = json.JSONDecoder().raw_decode(s[s.index('{'):])[0]['co']; FX = F.load(); out = {}; st = collections.Counter()
@@ -52,6 +53,7 @@ def main(FL):
     small = {}
     for c, v in out.items():
         for g, z in v.items():
+            if g == '지분법과 관계기업': continue
             T, ok = {}, z.get('ok', 0)
             for x in z['i']:
                 k = theme(x[0]); ok = 0 if k == '?' else ok

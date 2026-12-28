@@ -4,7 +4,7 @@ python3 reit9.py <3분기보고서 폴더>. fiscal.py 다음에. 화면은 재�
 import gzip, json, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); import prioryear as Y
 PER = re.compile(r'제 ?\d+ ?기[^\n]*?(20\d\d)\.(\d\d)\.\d\d 부터 (20\d\d)\.(\d\d)\.\d\d 까지')
-ROW = [re.compile(p) for p in (r'(?:영업수익|매출액?|수익\(매출액\))$', r'영업(?:이익|손실|손익)(?:\(손실\))?$', r'(?:당기|반기|분기|당분기|당반기)순(?:이익|손실|손익)(?:\(손실\))?$')]
+ROW = [re.compile(p) for p in (r'(?:영업수익|매출액?|수익\(매출액\))$', r'영업(?:이익|손실|손익)(?:\(손실\))?$', r'(?:연결)?(?:당기|반기|분기|당분기|당반기)순(?:이익|손실|손익)(?:\(손실\))?$')]
 def one(s, con):
     for p in ('24' if con else '42'):
         for m in re.finditer(rf'(?ms)^## {p}-\d+\. [^\n]*손익[^\n]*\n(.*?)(?=^## |\Z)', s):
@@ -25,4 +25,4 @@ if __name__ == '__main__':
         if 'off' not in z or c not in co or not os.path.exists(f): continue
         s = gzip.open(f, 'rt', errors='replace').read(); j = s.find('\n=== ', 5); s = s[:j] if j > 0 else s; r = one(s, co[c][3] == '연결'); m = re.search(r'rcpNo=(\d{14})', s[:400])
         if r and r[0][0].endswith('2026.09'): O[c] = {'no': m and m[1], 'r': r}
-    json.dump(O, open(H + '/../src/reit9.json', 'w'), ensure_ascii=False, separators=(',', ':')); print('적힌 기간 그대로 읽은 회사', len(O)); [print(c, co[c][0], O[c]['r']) for c in O]
+    json.dump(O, open(H + '/../src/reit9.json', 'w'), ensure_ascii=False, separators=(',', ':')); print('적힌 기간 그대로 읽은 회사', len(O)); '--show' in sys.argv and [print(c, co[c][0], O[c]['r']) for c in O]

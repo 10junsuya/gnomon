@@ -32,20 +32,20 @@ NET = [('이자', r'순이자(손익|이익|수익)(\(비용\))?', r'(총 ?)?이
 def fin(t, a, b):
     head = ' '.join(t[a:a + 9]); 
     if not re.search(r'3개월', head): return []
-    R = {}
+    R = {}; CU = {}; cost = lambda q, i: abs(R[q][i]) * (-1 if R[q][i] * CU[q][i] < 0 else 1)   # 석 달 비용이 누적과 부호가 거꾸로면 앞서 적은 비용을 되돌린 것이다 (미래에셋증권 수수료비용 −503.5억)
     for n, v, u, l in rows(t, a, b):
-        if u and len(v) == 4 and v[0] is not None and v[2] is not None and n not in R: R[n] = (v[0] / u, v[2] / u)
+        if u and len(v) == 4 and v[0] is not None and v[2] is not None and n not in R: R[n] = (v[0] / u, v[2] / u); CU[n] = ((v[1] or v[0]), (v[3] or v[2]))
     out = []
     for lab, net, up, dn in NET:
         z = next((n for n in R if net and re.fullmatch(net, n)), None)
         if z and lab == '이자' and any(re.fullmatch(r'투자(서비스)?손익', n) for n in R): continue          # 보험사의 이자는 투자손익 안에 들어 있다
         if z:
             k = -1 if lab.startswith(('떼일', '판관비')) else 1; x = R[z]
-            if k < 0: x = (-abs(x[0]) if '환입' not in z else abs(x[0]), -abs(x[1]))
+            if k < 0: x = (-cost(z, 0) if '환입' not in z else abs(x[0]), -cost(z, 1))
             if abs(x[0]) + abs(x[1]) > 0: out.append([lab, r2(x[0]), r2(x[1]), [z]]); continue
         if up and not (lab == '이자' and any(re.fullmatch(r'투자(서비스)?손익', n) for n in R)):
             p = next((n for n in R if re.fullmatch(up, n)), None); q = next((n for n in R if re.fullmatch(dn, n)), None)
-            if p and q and R[p][0] > 0 and R[q][0] != 0: out.append([lab, r2(R[p][0] - abs(R[q][0])), r2(R[p][1] - abs(R[q][1])), [p, q]])
+            if p and q and R[p][0] > 0 and R[q][0] != 0: out.append([lab, r2(R[p][0] - cost(q, 0)), r2(R[p][1] - cost(q, 1)), [p, q]])
     return out
 import debttab
 from finetab import fine, pay   # 과징금은 개요, 질문, 대본이 같은 표를 쓴다

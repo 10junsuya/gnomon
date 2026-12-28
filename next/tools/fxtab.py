@@ -13,7 +13,7 @@ isfx = lambda n: bool(FX.search(n)) and not OFF.search(n)
 CANT = re.compile(r'(?:.*(?:이자수익|이자비용)$)|^(?:이자|지분법|관계기업|공동기업|배당|종속기업|투자부동산|유형자산|무형자산|영업권|파생|기부금|잡|염가|.*손상차손|.*대손|.*(?:처분|매각|평가)(?:이익|손실|손익))')
 def tabs(L, O):
     CF = O.cashflow(L)
-    return [(q, [r for r in r_ if len(r[2]) == collections.Counter(len(x[2]) for x in r_).most_common(1)[0][0]]) for q, r_ in ((q, O.rows(z)) for q, z in O.blocks(L) if len(z) < 90 and O.nocash(q, z, CF) and re.search('기타|영업외|금융|재무|외환|이자', ' '.join(L[max(0, q - 4):q]) + ' '.join(c[0] + (c[1] if len(c) > 1 else '') for _, c in z))) if 1 < len(r_) < 60 and any(O.ITEM.search(r[1]) for r in r_)]
+    return [(q, [r for r in r_ if len(r[2]) == collections.Counter(len(x[2]) for x in r_).most_common(1)[0][0]]) for q, r_ in ((q, O.rows(z)) for q, z in O.blocks(L) if len(z) < 90 and O.nocash(q, z, CF) and re.search('기타|영업외|금융|재무|외환|이자|관계기업|지분법', ' '.join(L[max(0, q - 4):q]) + ' '.join(c[0] + (c[1] if len(c) > 1 else '') for _, c in z))) if 1 < len(r_) < 60 and any(O.ITEM.search(r[1]) for r in r_)]
 def only(L, a, b):
     """그 줄이 이자 한 가지뿐인가: 주석의 '이자비용' 줄 하나에 이번과 1년 전 값이 모두 적혀 있음"""
     for l in L:

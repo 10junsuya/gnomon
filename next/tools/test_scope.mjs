@@ -1,0 +1,5 @@
+// 묶음이 바뀐 회사(src/scope.js)의 시험, 모든 회사.  node tools/test_scope.mjs
+import fs from 'fs'; globalThis.window = globalThis; const R = f => (0, eval)(fs.readFileSync(new URL('../public/' + f, import.meta.url), 'utf8')); R('prokr.js'); R('below.js'); const {shifted, old4} = await import('../src/scope.js'), P = PROKR, bad = []; let n = 0, a = 0, b = 0; const T = (t, w, c) => { n++; if (!c) bad.push([t, w]); };
+for (const t of Object.keys(P.co)) { const s = shifted(P, t), o = old4(P, t); a += !!s; b += !!o; for (const z of [s, o?.s]) if (z) T(t, `이상한 글 ${z}`, !/undefined|NaN|null|\.\.|  /.test(z) && /요\.$/.test(z)); if (P.was?.[t]?.say && P.was[t].cut >= '2025Q4' && !P.re?.[t]?.q4?.includes('rev')) T(t, '옛 4분기를 견줌', o?.k.includes('rev')); }
+T('267270', 'HD건설기계', shifted(P, '267270') && old4(P, '267270')?.k.includes('rev')); T('066900', '디에이피', shifted(P, '066900') && old4(P, '066900')?.k.includes('rev'));
+console.log('묶음이 바뀐 회사', n, '떨어짐', bad.length, {잔액: a, 옛4분기: b}); bad.slice(0, 20).forEach(x => console.log(...x)); process.exit(bad.length ? 1 : 0);

@@ -1,7 +1,7 @@
 // 순이익을 가장 크게 바꾼 것을 맨 먼저 묻는 질문. 이름과 금액은 개요, 대본과 같은 것(nicname.js)만 쓴다. 뻔한 것(번 돈에 맞게 낸 세금)과 묶음까지만 아는 것은 묻지 않는다
 // 시험: tools/test_ir.mjs (문장마다 상황 장부의 묶음으로 다시 셈한다)
-import {niName, niFrom, easy} from './nicname.js';
-import {tidyI, HEDGE} from './proopw.js';
+import {niName, niFrom, thOf} from './nicname.js';
+import {HEDGE} from './proopw.js';
 const bat = s => { const c = String(s).replace(/\([^)]*\)$|[^가-힣A-Za-z0-9]+$/g, '').trim().at(-1)?.charCodeAt(0); return c >= 0xac00 && c <= 0xd7a3 ? (c - 0xac00) % 28 : 0; }, iga = s => s + (bat(s) ? '이' : '가');
 /* 매출원가율: 1,000억이 넘는 매출과 원가는 억 원에서 끊겨 있어 둘을 나누면 0.1 어긋난다. 더 잘게 적힌 매출총이익으로 셈한다 (재무 탭의 매출총이익률과 더하면 100) */
 export const costOf = q => (q.gp != null && q.rev >= 1000 && q.gp < 1000 && Math.abs(q.rev - q.cogs - q.gp) <= Math.max(2, q.rev * .001) ? 100 - q.gp / q.rev * 100 : q.cogs / q.rev * 100);
@@ -26,8 +26,8 @@ export function niQ({N, q, y, W, item}) {
     return {id: 'nitop', q: `${niFrom(q, y, 1)} ${opw} ${X.da} ${a}`, lead, ev: [['순이익', W(q.ni), W(y.ni), 'ni'], ['영업이익', W(q.op), W(y.op), 'op'], [X.k === 'tax' ? '세금 (이익에 준 몫)' : `${nm} (이익에 준 몫)`, W(X.a), W(X.b)]], n: [NEXT[X.k]], raw: X.raw, k: X.k, d: X.d, small: !big(X.d, q, y)};
   }
   /* 가장 큰 까닭은 아니어도 매출의 8%를 넘는 한 줄 */
-  if (!(q.rev > 0) || !N?.i?.length) return null; const fam = N.i.filter(z => HEDGE.test(z[0])).reduce((s, z) => s + z[1], 0) + (N.fx ? Object.values(N.fx).reduce((s, z) => s + z[0], 0) : 0); const Z = tidyI(N.i, []).filter(z => Math.abs(z[1]) >= Math.max(10, q.rev * .08) && Math.abs(z[1] - z[2]) >= Math.abs(z[1]) * .5 && !/^(?:[IVX]+\. ?)?(?:기타(?!의 ?대손)|그 ?밖|차감|순금융|금융(?:수익|비용|원가|손익)$)|이자/.test(z[0]) && (!HEDGE.test(z[0]) || /환율 이익과 손실$/.test(z[0]) && fam * z[1] > 0 && Math.abs(fam) >= Math.abs(z[1]) * .5) && !(z[1] > 0 ? /손실$|비용$/ : /이익$|수익$/).test(z[0]) && /이익|손실|손익|수익|비용|차익|차손|환입|전입|상각|배상|기부|과징|벌금|평가|처분/.test(z[0]) && !/계$/.test(z[0])).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))[0]; if (!Z) return null;
-  const fx = /환율/.test(Z[0]), n = fx ? `환율로 난 ${Z[1] > 0 ? '이익' : '손실'}` : easy(Z[0], Z[1]); if (X?.raw === Z[0]) return null;
+  if (!(q.rev > 0) || !N?.i?.length) return null; const fam = N.i.filter(z => HEDGE.test(z[0])).reduce((s, z) => s + z[1], 0) + (N.fx ? Object.values(N.fx).reduce((s, z) => s + z[0], 0) : 0); const Z = thOf(N).map(z => [z.t === 'fx' ? '환율 이익과 손실' : z.raw, z.a, z.b, z.n]).filter(z => Math.abs(z[1]) >= Math.max(10, q.rev * .08) && Math.abs(z[1] - z[2]) >= Math.abs(z[1]) * .5 && !/^(?:[IVX]+\. ?)?(?:기타(?!의 ?대손)|그 ?밖|차감|순금융|금융(?:수익|비용|원가|손익)$)|이자/.test(z[0]) && (!HEDGE.test(z[0]) || /환율 이익과 손실$/.test(z[0]) && fam * z[1] > 0 && Math.abs(fam) >= Math.abs(z[1]) * .5) && !(z[1] > 0 ? /손실$|비용$/ : /이익$|수익$/).test(z[0]) && /이익|손실|손익|수익|비용|차익|차손|환입|전입|상각|배상|기부|과징|벌금|평가|처분/.test(z[0]) && !/계$/.test(z[0])).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))[0]; if (!Z) return null;
+  const fx = /환율/.test(Z[0]), n = fx ? `환율로 난 ${Z[1] > 0 ? '이익' : '손실'}` : Z[3]; if (X?.raw === Z[0]) return null;
   return {id: 'nibig', q: `이번 석 달 손익에는 ${iga(`${n} ${W(Math.abs(Z[1]))}`)} 들어 있습니다. 매출의 ${(Math.abs(Z[1]) / q.rev * 100).toFixed(1)}%입니다. ${item(Z[0], Z[1])}`, lead: `${n} ${W(Math.abs(Z[1]))}`, ev: [[n, W(Math.abs(Z[1])), Z[2] ? (Z[2] * Z[1] < 0 ? `${Z[2] > 0 ? '이익' : '손실'} ${W(Math.abs(Z[2]))}` : W(Math.abs(Z[2]))) : ''], ['순이익', W(q.ni), W(y.ni), 'ni']], n: [NEXT.item], raw: Z[0], k: fx ? 'fx' : 'item'};
 }
 /* 까닭의 이름은 모르지만, 영업이익 아래에서 크게 바뀐 것은 셈으로 안다: 순이익이 바뀐 돈에서 영업이익이 바뀐 돈을 뺀 것. 이름을 아는 물음이 하나도 없을 때만 */

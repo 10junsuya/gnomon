@@ -193,6 +193,30 @@ for c, v in co.items():
 print('연결 숫자가 따로 있는 개별 회사', len(sep), '최근 분기', sum(x[-1][0] == Q.index('2026Q3') for x in sep.values()))
 json.dump([[c, co[c][0], q, k, None if o is None else round(o / 1e8, 1), None if n is None else round(n / 1e8, 1), guard.WHY[w]] for c, L in mend.items() if c in co for q, k, o, n, w in L], open(HERE + '/prokr-고친칸.json', 'w'), ensure_ascii=False, indent=0)
 print('고친 칸', sum(len(m) for c, m in mend.items() if c in co), '비운 칸', len(bad), '회사', len({b[0] for b in bad}))
+# 매출원가를 나눠 적지 않은 분기: 매출총이익 칸에 매출이, 판관비 칸에 영업비용이 들어 있다. '원가 0'으로 읽히고 판관비율이 부풀어 비운다 (미트박스 상품매출원가 411억이 든 영업비용 535억)
+one_ = lambda r: r and r[C['cogs']] is None and r[C['rev']] and r[C['rev']] > 1 and r[C['gp']] is not None and abs(r[C['gp']] - r[C['rev']]) <= .02 * r[C['rev']]; n1 = 0
+for c, v in co.items():
+    for i, r in enumerate(v[7]):
+        if not one_(r): continue
+        cut = [k for k in ('gp', 'sga') if r[C[k]] is not None and (k == 'gp' or r[C['op']] is not None and abs(r[C['rev']] - r[C['sga']] - r[C['op']]) <= max(.3, .02 * r[C['rev']]))]; n1 += 1
+        y, q9 = Q[v[6] + i][:4], int(Q[v[6] + i][5])
+        if y == '2026' and q9 < 3 and not one_(v[7][-1]):   # 1~9월 누적은 보고서가 원가를 나눠 적었으므로 비우기 앞의 합을 남긴다 (빅텐츠)
+            cell = lambda z, k: (lambda j: v[7][j][C[k]] if 0 <= j < len(v[7]) and v[7][j] else None)(Q.index(z) - v[6]); tot = lambda y, k: (lambda a: None if None in a else round(sum(a), 3))([cell(f'{y}Q{n}', k) for n in (1, 2, 3)])
+            for k in cut:
+                if tot('2026', k) is not None: n9.setdefault(c, {}).setdefault(k, [tot('2026', k), tot('2025', k)])
+        for k in cut: r[C[k]] = None
+        mark.setdefault(c, []).append([v[6] + i, 32, [], [C[k] for k in cut]]); mark[c].sort(key=lambda x: x[:2])
+    costly = (lambda r: bool(r) and (r[C['rev']] or 0) > 5 and (r[C['cogs']] or 0) > .3 * r[C['rev']])(v[7][-1])   # 총이익 칸은 비었지만 판관비 칸에 영업비용이 통째로 든 분기 (티움바이오 2024년 4분기 66.9억)
+    for i, r in enumerate(v[7]):
+        if costly and i >= len(v[7]) - 9 and r and r[C['cogs']] is None and r[C['gp']] is None and None not in (r[C['rev']], r[C['op']], r[C['sga']]) and r[C['rev']] > 5 and r[C['sga']] > .5 * r[C['rev']] and r[C['rev']] > 0 and abs(r[C['rev']] - r[C['op']] - r[C['sga']]) <= max(.1, .002 * r[C['rev']]):
+            r[C['sga']] = None; n1 += 1; mark.setdefault(c, []).append([v[6] + i, 32, [], [C['sga']]]); mark[c].sort(key=lambda x: x[:2])
+    w = was.get(c)
+    if w and one_(w['v']): w['v'][C['gp']] = w['v'][C['sga']] = None
+    if one_(next((r for r in reversed(v[7]) if r), None)) or any(m[1] == 32 and m[0] == Q.index('2026Q3') for m in mark.get(c, [])): [n9.get(c, {}).pop(k, 0) for k in ('gp', 'sga')]
+for c in list(acct):   # 비운 칸은 채운 칸 목록에서도 뺀다 (한국경제TV 영업비용 226억)
+    acct[c] = [x for x in acct[c] if not (0 <= x[0] - co[c][6] < len(co[c][7])) or co[c][7][x[0] - co[c][6]][x[1]] is not None]
+    if not acct[c]: del acct[c]
+print('원가를 나눠 적지 않아 비운 분기', n1)
 out = {'asof': asof, 'why': guard.WHY, 'mark': mark, 'sep': sep, 'cols': cols, 'names': names, 'Q': Q, 'was': was, 're': redo, 'n9': n9, 'acct': acct, 'cur': {c: x for c, x in L3['cur'].items() if c in co}, **{k: {c: x for c, x in json.load(open(f)).items() if c in co} for k, f in (('ins', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'insrev.json')), ('kind', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'notekind.json')), ('spl', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'split.json')), ('big', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'bigitem.json')), ('owe', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'shortdebt.json'))) if os.path.exists(f)}, 'bas': {c: q for c, q in BAS.items() if c in co}, 'own': [c for c, z in L3['co'].items() if c in co and z['fs'] != z['was']], 'fy': {c: {'m': z['m'], **({'off': z['off']} if 'off' in z else {}), **({'cf': {k: round(z['now'][k][0], 1) for k in ('cfo', 'capex') if z['now'].get(k)}} if z.get('full') else {})} for c, z in FY.items() if c in co}, 'etc': {c: z for c, z in (json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'opcost.json'))) if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'opcost.json')) else {}).items() if c in co}, 'co': co}
 s = 'window.PROKR=' + json.dumps(out, ensure_ascii=False, separators=(',', ':'))
 p = os.path.join(os.path.dirname(__file__), '..', 'public', 'prokr.js'); open(p, 'w').write(s)

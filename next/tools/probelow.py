@@ -120,3 +120,4 @@ if __name__ == '__main__':
         if x: o['o'] = x; T['주석'] += 1
         if 'b' in o or 'o' in o: R[c] = o
     out = 'window.BELOW=' + json.dumps({'q': '2026Q3', 'co': R}, ensure_ascii=False, separators=(',', ':')); open(os.environ.get('BELOWOUT', H + '/../public/below.js'), 'w').write(out); print(T, len(out) // 1000, 'KB')
+    if 'BELOWOUT' not in os.environ: json.dump(sorted(c for c, x in R.items() if any(b[0] == '중단영업' and max(abs(b[1] or 0), abs(b[2] or 0)) >= 1 for b in x.get('b', []))), open(H + '/../src/stopped.json', 'w'))   # 그만두기로 한 사업이 있는 회사 (scope.js)

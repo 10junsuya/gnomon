@@ -9,7 +9,7 @@ const AFT = s => CKF.reduce((a, f) => a.replace(f, ''), s).replace(/ ?돈을 내
 const FROM = '20260701', NOW = '20261224', all = only.length ? only : Object.keys(P.co).filter(c => P.co[c][7]), old = process.env.OUT ? Object.fromEntries(JSON.parse(fs.readFileSync(process.env.OUT, 'utf8')).map(r => [r.t, r])) : null;
 const DEAL = JSON.parse(fs.readFileSync(new URL('./evdeal.json', import.meta.url), 'utf8')), WQ = JSON.parse(fs.readFileSync(new URL('../public/whyq.js', import.meta.url), 'utf8').replace(/^window\.WHYQ=/, '')).co;
 const PAR = JSON.parse(fs.readFileSync(new URL('./parent.json', import.meta.url), 'utf8'));
-const CP = JSON.parse(fs.readFileSync(new URL('./custprev.json', import.meta.url), 'utf8'));
+const C9 = JSON.parse(fs.readFileSync(new URL('./cust9.json', import.meta.url), 'utf8')), CP = JSON.parse(fs.readFileSync(new URL('./custprev.json', import.meta.url), 'utf8'));
 const num = s => +String(s).replace(/,/g, ''), raw = (e, k) => (e.raw || []).find(x => x[0] === k)?.[1] || '';
 const CH = JSON.parse(fs.readFileSync(new URL('./custhand.json', import.meta.url), 'utf8'));
 const DROP = JSON.parse(fs.readFileSync(new URL('../src/asktold.json', import.meta.url))).no;
@@ -61,6 +61,7 @@ for (const t of all) {
   /* 나뉘거나 합쳐진 회사에는 '언제 돌아옵니까' 를 묻지 않는다 */
   if ((P.spl?.[t] || []).some(e => e.eff && !(e.k === 'sell' && P.was?.[t]) && e.d >= '20251001' && e.d <= '20260930' && !(e.a && e.a < x.S('rev') * .03)) && !P.was?.[t]) for (const q of Q) if (/줄어든 매출은 언제|줄어든 자리를 채울/.test(q.q)) bad.push([t, '떼어 낸 회사에 ' + q.q]);
   for (const q of Q.filter(q => q.id === 'b:aid')) { nb++; const e = globalThis.BIGEV.co[t].e.find(e => e.k === 'aid'), has = v => ev.some(z => z.ty === 'guar' && z.amt && Math.abs(z.amt / 1e8 - v) < .02 && z.end > NOW); if (!has(e.l) || !has(e.g) || Math.abs(e.l + e.g - e.a) > .05 || Math.abs(e.a / x.q.eq * 100 - e.p) > .06 || e.tl && (![e.tl, e.tg].every(v => ev.some(z => Math.abs(num(raw(z, '총잔액').replace(/\D/g, '')) / 1e8 - v) < .02)) || Math.abs((e.tl + e.tg) / x.q.eq * 100 - e.tp) > .06)) bad.push([t, 'aid', q.q]); }
+  if (!x.f?.top?.r && C9[t] && !C9[t].yr) x.f = {...(x.f || {}), top: {r: C9[t].r, y: C9[t].y}};   // 표에서 새로 읽은 고객(cust9.json)도 원문 줄과 맞춘다
   /* 손으로 읽은 고객(custhand.json): 원문은 보고서에 있고(만들 때 확인) 여기서는 글의 % 와 금액이 그 줄에 있는지, 보고서가 금액을 안 적었으면 금액을 말하지 않는지 */
   const HC = CH[t] && (globalThis.BIGEV.co[t]?.c?.[6] === CH[t].s || globalThis.BIGEV.co[t]?.g?.[6] === CH[t].s) ? CH[t] : null;
   if (HC) for (const q of Q.filter(q => q.id === 'b:cust')) { nb++; const z = HC.v || HC.c || HC.g, m = monies(q.q), P9 = [...q.q.matchAll(/([\d.]+)%/g)].map(v => +v[1]), src = HC.s.replace(/,/g, ''), want = HC.g ? [HC.g[2], HC.g[5]] : [z[2]]; if (z[1] == null && m.length || z[1] != null && Math.abs(m[0][0] - z[1]) > .6 || want.some(w => !P9.some(p => Math.abs(p - w) < .06))) bad.push([t, '손으로 읽은 고객', q.q]); if (z[1] == null && !HC.g && P9.some(p => !src.includes(String(p)))) bad.push([t, '손으로 읽은 고객의 %', q.q]); }

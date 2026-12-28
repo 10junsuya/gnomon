@@ -2,7 +2,7 @@
 // 여섯 곳은 손으로 확인한 prohev.json, 나머지는 회사마다 public/evx/<코드>.js (tools/proevx.py). 글 변화는 public/txd (tools/prodiff.py)
 import {useState, useEffect, Fragment} from 'react';
 import {get as stored, set as store} from './store';
-import {mgOf, marks, saidOf, payOf} from './mktday';
+import {mgOf, stopEnd, marks, saidOf, payOf} from './mktday';
 import {recOf, isGift, termOf, spanSay} from './evmore';
 import {alive, overOf, leftOf, unkOf, partOf} from './live';
 import H from './prohev.json';
@@ -57,7 +57,7 @@ const fixes = (t, of = all) => of(t).flatMap(i => (i.fix || []).flatMap(([d, no,
 /* 거래소 안내 본문에서 읽은 날(정리매매, 심사, 개선기간)도 한 줄씩 */
 const nextM = t => marks(t).flatMap(x => { const i = evFind(t, x.no) || {no: x.no, ty: 'mkt', t: '거래소 안내'}; return x.k === 'liq' ? [{...i, end: x.d, day: '정리매매 시작'}, {...i, end: x.z, day: '정리매매 끝'}] : [{...i, end: x.d, day: {dec: '거래소가 정할 날', sub: '회사가 낼 날', imp: '개선기간 끝', stop: '매매 멈춤'}[x.k], who: x.w}]; }).filter(i => i.end >= now0(t));
 const MGD = [[/반대한다고/, '반대 알림 끝'], [/사 달라고/, '매수 청구 끝'], [/멈추는/, '매매 멈춤'], [/폐지/, '상장폐지'], [/상장되는/, '새 주식 상장'], [/./, '주주총회']];
-const next = t => [...all(t).filter(i => i.end && i.end >= now0(t) && DAY[i.ty] && !i.off && alive(i.no)).map(i => (partOf(i.no) ? {...i, amt: 0, day: `${DAY[i.ty]}, 일부는 갚음`} : leftOf(i.no) != null ? {...i, amt: leftOf(i.no), day: `${DAY[i.ty]}, 9월 말 남은 금액`} : unkOf(i.no) ? {...i, day: `${DAY[i.ty]}, 처음 낸 금액`} : i)), ...all(t).filter(payOf).map(i => ({...i, end: payOf(i), day: '돈 들어옴'})), ...all(t).filter(i => recOf(i) >= now0(t)).map(i => ({...i, end: recOf(i), day: '배당 기준일'})), ...nextM(t), ...mgOf(t, all(t)).map(x => ({...(evFind(t, x.no) || {no: x.no, ty: 'merge', t: '합병, 주식교환 공시'}), amt: 0, end: x.d, day: MGD.find(([r]) => r.test(x.w))[1], who: x.w}))].sort((a, b) => (a.end < b.end ? -1 : 1));
+const next = t => [...all(t).filter(i => i.end && i.end >= now0(t) && DAY[i.ty] && !i.off && alive(i.no)).map(i => (partOf(i.no) ? {...i, amt: 0, day: `${DAY[i.ty]}, 일부는 갚음`} : leftOf(i.no) != null ? {...i, amt: leftOf(i.no), day: `${DAY[i.ty]}, 9월 말 남은 금액`} : unkOf(i.no) ? {...i, day: `${DAY[i.ty]}, 처음 낸 금액`} : i)), ...all(t).filter(payOf).map(i => ({...i, end: payOf(i), day: '돈 들어옴'})), ...all(t).filter(i => recOf(i) >= now0(t)).map(i => ({...i, end: recOf(i), day: '배당 기준일'})), ...stopEnd(t).map(x => ({...(evFind(t, x.no) || {no: x.no, ty: 'stop', t: '생산중단 공시'}), amt: 0, end: x.d, day: /입찰/.test(x.w) ? '입찰 제한 끝' : /생산/.test(x.w) ? '생산 재개(예정)' : '정지 끝'})), ...nextM(t), ...mgOf(t, all(t)).map(x => ({...(evFind(t, x.no) || {no: x.no, ty: 'merge', t: '합병, 주식교환 공시'}), amt: 0, end: x.d, day: MGD.find(([r]) => r.test(x.w))[1], who: x.w}))].sort((a, b) => (a.end < b.end ? -1 : 1));
 
 /* 개요에서 한 갈래를 눌러 들어오면 그 갈래의 끝나지 않은 계약만 */
 const nextOf = (t, s) => { const g = s.g && evLive(t).find(x => x.k === s.g); return g ? [...g.a].sort((a, b) => (a.end < b.end ? -1 : 1)) : next(t); };

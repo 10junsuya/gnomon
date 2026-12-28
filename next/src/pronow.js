@@ -18,6 +18,8 @@ export const keyNow = x => sp(x[0].split(', ').at(-1)) + '|' + sp(x[1]);
 export function lastOf(z, sold) {
   if (z && sold && !!z.gr !== !!sold.gr) return z.r.map(() => null);   // 한쪽만 회사끼리 사고판 것을 빼기 전 합계로 나눈 비중이면 바탕이 달라 견주지 않는다
   /* ① 묶음, 이름, 갈래가 모두 같은 줄이 양쪽에 하나씩이면 그 줄 ② 이름이 같은 줄이 여럿(제품, 상품)이면 갈래까지 같은 하나 ③ 이름만으로 하나뿐인 줄. 어느 줄인지 모르면 비운다 (대원미디어 방송 두 줄이 모두 7.9%였음) */
-  const fl = x => [sp(x[0]), sp(x[1]), sp(x[2])].join('|'), k3 = x => keyNow(x) + '|' + sp(x[2]), S = sold?.r || [], Z = z?.r || [], by = (L, f) => L.reduce((m, x) => ((m[f(x)] ??= []).push(x), m), {}), A = [fl, k3, keyNow, x => sp(x[1])].map(f => [f, by(S, f), by(Z, f)]);
-  return Z.map(x => { for (const [f, s, n] of A) { const L = s[f(x)]; if (L?.length === 1 && n[f(x)].length === 1) return L[0][4]; if (f !== fl && L && n[f(x)].length === 1) return f === A[3][0] ? null : L.reduce((v, q) => v + q[4], 0); } return null; });
+  const fl = x => [sp(x[0]), sp(x[1]), sp(x[2])].join('|'), k3 = x => keyNow(x) + '|' + sp(x[2]), eff = x => sp(DULL.test(x[1]) && x[0] ? x[0].split(', ').at(-1) : x[1]), grp = x => sp(x[0].split(', ').at(-1)), S = sold?.r || [], Z = z?.r || [], by = (L, f) => L.reduce((m, x) => ((m[f(x)] ??= []).push(x), m), {}), A = [fl, k3, keyNow, eff].map(f => [f, by(S, f), by(Z, f)]);
+  const R = Z.map(x => { for (const [f, s, n] of A) { const L = s[f(x)]; if (f === eff && L?.length === 1 && n[f(x)].length === 1 && DULL.test(L[0][1]) && DULL.test(x[1]) && grp(L[0]) !== grp(x)) return null; if (L?.length === 1 && n[f(x)].length === 1) return L[0][4]; if (f !== fl && L && n[f(x)].length === 1) return f === eff ? null : L.reduce((v, q) => v + q[4], 0); } return null; });
+  /* 줄을 나누는 법이 두 표에서 다르면 이름이 같아도 같은 줄이 아니다: 올해 10% 넘는 줄이 지난해 표에 없고(지난해에는 다른 줄에 합쳐져 있었고), 이름이 같은 줄의 비중이 15%p 넘게 뛰었으면 비운다 (디에이피 PCB 95.2% → 52.9%: 지난해 표에는 자동차용이 PCB 안에 있었다) */
+  const lost = Z.some((x, i) => R[i] == null && x[4] >= 10 && !CUT.test(x[1])); return lost ? R.map((v, i) => (v != null && Math.abs(v - Z[i][4]) >= 15 ? null : v)) : R;
 }

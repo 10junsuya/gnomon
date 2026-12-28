@@ -9,8 +9,10 @@ export const niMoved = (q, y) => { if (!(q?.ni > 0 && y?.ni > 0) || q.op == null
 /* {d 순이익이 바뀐 돈, top: {n 줄 이름, a 이번, b 1년 전, d 바뀐 돈}, op: 영업이익이 까닭이면 1, sub: [항목, 억 원, 기간], rows} 또는 null */
 export function niCause({t, q, y, B, J, Z, big}) {
   if (q?.ni == null || y?.ni == null || q.op == null || y.op == null) return null; const d = q.ni - y.ni; if (Math.abs(d) < 3) return null;
-  const okB = B?.b?.length && Math.abs(B.b.reduce((s, z) => s + z[1], 0) - (q.ni - q.op)) <= Math.max(2, Math.abs(q.ni - q.op) * .02), rows = okB ? B.b.map(z => ({n: z[0], a: z[1], b: z[2] || 0})) : (J?.where || []).filter(z => z.of === 'ni' && z.per === '석달' && z.cur != null && z.prev != null && z.k !== '영업이익' && !/ 가운데 /.test(z.k) && (z.chk?.includes('합계 맞음') || part1(z, d))).map(z => ({n: SAME[flat(z.k)] || (/공정가치.*평가/.test(z.k) ? '투자자산 평가손익' : /공정가치.*처분/.test(z.k) ? `금융자산 처분${/손실/.test(z.k) ? '손실' : '이익'}` : flat(z.k)), a: z.cur, b: z.prev})).filter(z => z.n.length > 1 && !/순이익|영업이익/.test(z.n)).map(z => (z.n.length > 16 ? {...z, long: 1} : z));
-  LONGB = big || null; const all = [...rows.map(z => ({...z, d: z.a - z.b})), {n: '영업이익', a: q.op, b: y.op, d: q.op - y.op, op: 1}].filter(z => z.d * d > 0).sort((a, b) => Math.abs(b.d) - Math.abs(a.d)), top = all[0]; if (!top || top.long || Math.abs(top.d) < Math.abs(d) * .35) return {d, top: null, rows, src: okB ? 'B' : 'J', sub: long(t, d, null)};
+  const okB = B?.b?.length && Math.abs(B.b.reduce((s, z) => s + z[1], 0) - (q.ni - q.op)) <= Math.max(2, Math.abs(q.ni - q.op) * .02), rows = okB ? B.b.map(z => ({n: z[0], a: z[1], b: z[2] || 0})) : (J?.where || []).filter(z => z.of === 'ni' && z.per === '석달' && z.cur != null && z.prev != null && z.k !== '영업이익' && !/ 가운데 /.test(z.k) && z.chk?.includes('합계 맞음')).map(z => ({n: SAME[flat(z.k)] || (/공정가치.*평가/.test(z.k) ? '투자자산 평가손익' : /공정가치.*처분/.test(z.k) ? `금융자산 처분${/손실/.test(z.k) ? '손실' : '이익'}` : flat(z.k)), a: z.cur, b: z.prev})).filter(z => z.n.length > 1 && !/순이익|영업이익/.test(z.n)).map(z => (z.n.length > 16 ? {...z, long: 1} : z));
+  /* 장부에서 옮긴 줄은 영업이익과 다 더해 순이익이 바뀐 금액이 될 때만 '가장 큰 것'을 말한다. 일부만 읽었으면 못 읽은 줄이 더 클 수 있다 */
+  const full = okB || Math.abs(rows.reduce((s, z) => s + z.a - z.b, q.op - y.op) - d) <= Math.max(2, Math.abs(d) * .03);
+  LONGB = big || null; const all = [...rows.map(z => ({...z, d: z.a - z.b})), {n: '영업이익', a: q.op, b: y.op, d: q.op - y.op, op: 1}].filter(z => z.d * d > 0).sort((a, b) => Math.abs(b.d) - Math.abs(a.d)), top = all[0]; if (!full || !top || top.long || Math.abs(top.d) < Math.abs(d) * .35) return {d, top: null, rows, src: okB ? 'B' : 'J', sub: long(t, d, null)};
   const next = all.find(z => !z.op && !z.long) || null, row = top.op ? null : top;
   return {d, top, next, op: !!top.op, rows, src: okB ? 'B' : 'J', sub: row && row.a * d > 0 ? long(t, d, row) : top.op ? null : long(t, d, row)};
 }
@@ -20,8 +22,6 @@ export function whyIn(t, T, x, d, W, mode = 'chg') {
   if (m) return {...m, s: [m.s, m.gone ? '' : fxElse(t, m, W)].filter(Boolean).join(' ')}; if (!x) return null;
   return {n: x[0], v: x[1], per: x[2], s: x[2] === '석 달' ? `이번 순이익에는 ${x[0]} ${W(x[1])}도 들어 있습니다.` : `${x[2] === '한 해' ? '지난 1년' : '올해 1월부터 9월까지의'} 손익에는 ${iga(x[0])} ${W(x[1])} 들어 있습니다.`};
 }
-/* 다 더해 맞춰 보지는 못한 줄('합계 일부'): 비용은 두 해 다 빠진 것, 수익은 두 해 다 더해진 것으로 적혔고 혼자서 변화의 절반을 넘을 때만 */
-const part1 = (z, d) => /합계 일부/.test(z.chk || '') && (/비용$|원가$|손실$|^세금$/.test(z.k) ? z.cur <= 0 && z.prev <= 0 : /수익$|이익$/.test(z.k) && z.cur >= 0 && z.prev >= 0) && (z.cur - z.prev) * d > 0 && Math.abs(z.cur - z.prev) >= Math.abs(d) * .5;
 /* 손익계산서와 주석의 큰 항목(P.big, tools/bigitem.py): 손상처럼 순이익이 움직인 쪽과 같은 것만. 쌓인 값이면 기간을 같이 말한다 */
 let LONGB = null;
 const nice = n => n.replace(/(처분|폐기)(손실|이익)$/, ' $1$2').replace(/손상차손$/, ' 손상').replace(/투자주식|투자(?= )/, '').replace(/환입액?$/, '환입').replace(/및/, ' 및 ').replace(/ +/g, ' ').trim();

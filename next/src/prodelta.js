@@ -16,7 +16,7 @@ import {topEv, NONE as NOEV} from './topev.js';
 export {NOEV};
 export const LQ = '2026Q3';
 export const FIN = /은행|증권|보험|금융|투자·신탁/, NM = {rev: '매출', op: '영업이익', ni: '순이익', inv: '재고자산', ar: '매출채권', cash: '현금성자산', liab: '부채', capex: '설비투자(CAPEX)', cfo: '영업현금흐름', sga: '판관비'};
-const bat = s => { const c = s.replace(/\([^)]*\)$|[^가-힣A-Za-z0-9]+$/g, '').trim().at(-1)?.charCodeAt(0); return c >= 0xac00 && c <= 0xd7a3 ? (c - 0xac00) % 28 : /[lmnr136780]$/i.test(s) ? 1 : 0; };
+const bat = s => { const c = s.replace(/(?:\([^)]*\))+$|[^가-힣A-Za-z0-9]+$/g, '').trim().at(-1)?.charCodeAt(0); return c >= 0xac00 && c <= 0xd7a3 ? (c - 0xac00) % 28 : /[lmnr136780]$/i.test(s) ? 1 : 0; };
 export const iga = s => s + (bat(s) ? '이' : '가'), eun = s => s + (bat(s) ? '은' : '는'), ro = s => { const b = bat(s); return s + (b && b !== 8 ? '으로' : '로'); };
 export const won = v => { if (Math.abs(v) < .05) return '0원'; const a = Math.abs(v), n = Math.round(a), j = Math.floor(n / 1e4), r = n % 1e4; return `${v < 0 && a >= .05 ? '−' : ''}${a < 10 ? a.toFixed(1) : j >= 10 ? `${(a / 1e4).toFixed(1)}조` : j ? `${j}조${r ? ` ${r.toLocaleString('ko-KR')}` : ''}` : n.toLocaleString('ko-KR')}${j && (j >= 10 || !r) ? '' : '억'} 원`; };
 const sg = v => (Math.abs(v) < .05 ? '0원' : `${v > 0 ? '+' : '−'}${won(Math.abs(v))}`), pc = v => `${Math.abs(v) >= 1000 ? Math.round(Math.abs(v)).toLocaleString('ko-KR') : Math.abs(v).toFixed(1)}%`, md = d => `${+d.slice(4, 6)}월 ${+d.slice(6, 8)}일`, qn = q => `${+q[5]}분기`;
