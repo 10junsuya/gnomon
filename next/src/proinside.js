@@ -1,5 +1,6 @@
 // 기타손익과 금융손익의 속(public/inside.js, tools/inside.py). 질문과 대본이 "그 안에서는", "여기에는"이라고 말하는 것은 모두 여기에서 나온다. 여기에 없으면 어디 안에 있다고 말하지 않는다. 시험: tools/test_inside.mjs
 const bat = s => { const c = String(s).replace(/\([^)]*\)$|[^가-힣A-Za-z0-9]+$/g, '').trim().at(-1)?.charCodeAt(0); return c >= 0xac00 && c <= 0xd7a3 ? (c - 0xac00) % 28 : 0; }, iga = s => s + (bat(s) ? '이' : '가'), eul = s => s + (bat(s) ? '을' : '를'), ro = s => { const b = bat(s); return s + (b && b !== 8 ? '으로' : '로'); };
+import {netOf} from './nicname.js';
 /* 갈래의 이름: [손실일 때, 이익일 때] */
 export const NAMES = {fx: ['환율로 난 손실', '환율로 난 이익'], firm: ['환율을 묶어 둔 계약의 평가손실', '환율을 묶어 둔 계약의 평가이익'], retire: ['사채를 갚으며 난 손실', '사채를 갚으며 난 이익'], land: ['투자 부동산의 값이 내린 몫', '투자 부동산의 값이 오른 몫'], stake: ['다른 회사 지분을 판 손실', '다른 회사 지분을 판 이익'], sell: ['땅, 건물, 설비를 판 손실', '땅, 건물, 설비를 판 이익'], imp: ['자산 손상으로 깎은 몫', '손상을 되돌린 몫'], fsell: ['금융자산을 팔아 난 손실', '금융자산을 팔아 난 이익'], val: ['금융상품의 값이 바뀌어 난 손실', '금융상품의 값이 바뀌어 난 이익'], dsell: ['파생상품 거래에서 난 손실', '파생상품 거래에서 난 이익'], dmix: ['파생상품에서 난 손실', '파생상품에서 난 이익'], fmix: ['금융상품에서 난 손실', '금융상품에서 난 이익'], div: [null, '받은 배당'], int: ['낸 이자', null], got: [null, '받은 이자']};
 /* 이름을 그대로 쓰는 항목: 이름의 뜻과 부호가 맞고 짧을 때만 */
@@ -8,7 +9,10 @@ export const groupOf = n => (/금융(?!기타)/.test(n) && !/기타금융|기타
 const at = (t, g) => (globalThis.INSIDE?.q === '2026Q3' ? globalThis.INSIDE.co[t]?.[g] : null) || null;
 /* row: 묶음이나 손익계산서 줄의 이름. d: 이익 쪽이면 +. mode 'now' 이번 석 달에 가장 큰 것, 'chg' 1년 전보다 가장 크게 달라진 것.
    {n 이름, v 억 원, k 갈래, s 문장, gone}. 말로 옮길 수 없거나 묶음의 40%를 못 말해 주면 null */
-export function insideOf(t, row, d, W, mode = 'now') {
+/* 환율, 환율을 묶어 둔 계약, 파생상품이 서로 거꾸로 움직여 반 넘게 지웠으면 한쪽만 말하지 않고 더한 값까지 (HD현대일렉트릭 환율 −1,386억, 파생 +911억) */
+const netAdd = (t, m, W) => { const T = m && !m.gone && netOf(globalThis.PROJB?.[t]?.niw), z = T && T.M.find(z => z[0] === m.k), sg = z && Math.sign(z[2]); if (!z || Math.abs(T.a) >= m.v * .9 && T.a * sg > 0) return ''; const O = [...new Set(T.M.filter(x => x[2] * sg < 0).map(x => (x[0] === 'fx' ? '환율' : x[0] === 'firm' ? '환율을 묶어 둔 계약' : '파생상품')))]; return O.length ? ` 거꾸로 움직인 ${O.join(', ')}까지 더하면 ${Math.abs(T.a) < .05 ? '거의 0원' : `${T.a < 0 ? '손실' : '이익'} ${W(Math.abs(T.a))}`}입니다.` : ''; };
+export function insideOf(t, row, d, W, mode = 'now') { const m = insideOf0(t, row, d, W, mode), a = netAdd(t, m, W); return a ? {...m, s: m.s + a, net: 1} : m; }
+function insideOf0(t, row, d, W, mode) {
   const g = groupOf(row), z = g && at(t, g); if (!z) return null; const [a, b, ok, I] = z, head = row === g ? '그 안에서' : `${eul(g)} 모두 더해 보면`;
   if (mode === 'now') { if (!(a * d > 0)) return null; const x = I.filter(i => i[1] * d > 0).sort((p, q) => Math.abs(q[1]) - Math.abs(p[1]))[0]; if (!x || Math.abs(x[1]) < Math.max(.5, Math.abs(a) * .4)) return null; const n = nameOf(x[0], x[1]); if (!n) return null; const v = Math.abs(x[1]); return {n, v, k: x[0], g, s: ok ? `${head === '그 안에서' ? '그 안에서는' : head} ${iga(n)} ${ro(W(v))} 가장 큽니다.` : `${g === row ? '여기에는' : `${g}에는`} ${n} ${W(v)}도 들어 있습니다.${v > Math.abs(a) * 1.1 ? ` 거꾸로 ${d > 0 ? '깎은' : '더한'} 항목도 있어, 모두 더하면 그보다 작습니다.` : ''}`}; }
   const D = a - b; if (!(D * d > 0) || !ok) return null; const x = I.map(i => [...i, i[1] - i[2]]).filter(i => i[3] * d > 0).sort((p, q) => Math.abs(q[3]) - Math.abs(p[3]))[0]; if (!x || Math.abs(x[3]) < Math.max(1, Math.abs(D) * .4)) return null;

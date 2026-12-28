@@ -3,7 +3,7 @@
 //   etcAsks(종목) → '투자판단 관련 주요경영사항' 가운데 회사의 돈이나 사업이 바뀌는 것 [{no, d, k, say, q, sub}]    termSay(접수번호, 처음 날, 끝 날, 금액, 매출의 %) → 기간과 한 해 몫
 // 회사가 적은 말은 ‘ ’ 안에 글자 그대로 둔다. 시험: node tools/test_told.mjs <묶음 파일>
 import RELSUB from './relsub.json' with {type: 'json'};   // 보증, 담보, 대여의 상대가 자회사인 공시 (tools/relsub.py)
-import {inOf} from './kinev.js'; import {leftOf, partOf} from './live.js';
+import {inOf} from './kinev.js'; import {takeOf} from './evwho.js'; import {leftOf, partOf} from './live.js';
 import BURNK from './burnk.json' with {type: 'json'};   // 산 주식을 없앤다고 적은 공시 (tools/burnk.py)
 import T from './asktold.json' with {type: 'json'};
 import EK from './etcask.json' with {type: 'json'};
@@ -57,7 +57,7 @@ export function moreOf(no, k, had = '') {
   if (/^(cut|end)$/.test(k) && x.c) put(`해지한 까닭은 ${rago(x.c)} 적었습니다.`);
   if (k === 'fight' && x.j) put(`사건 이름은 ‘${x.j}’입니다.`);
   if (k === 'fight' && x.z) put('이 사건은 낸 쪽이 거두어 끝났다고 그 뒤 공시했습니다.');
-  if (/^(guar|lend)$/.test(k)) { const v = extOf(no); if (v === 1 && !/기간을 늘/.test(had)) put(`새로 ${k === 'lend' ? '빌려준 돈이' : '선 보증이나 담보가'} 아니라 있던 것의 기간을 늘린 것입니다.`); if (v === 2) put('있던 것의 기간을 늘린 몫과 새로 더한 몫이 함께 들어 있습니다.'); if (v === 3) put('있던 빚을 새 빚으로 갈아타면서 생긴 약속입니다.'); if (k === 'guar' && x.b && !/다 짓지 못하면/.test(had)) put('약속한 날까지 다 짓지 못하면 떠안는 조건입니다.'); if (/^(?:최대주주|모회사|지배회사)$/.test(x.g || '')) put(`${k === 'lend' ? '빌려 간' : '빚을 진'} 쪽은 이 회사의 ${x.g}입니다.`); }
+  if (/^(guar|lend)$/.test(k)) { const v = extOf(no); if (v === 1 && !/기간을 늘/.test(had)) put(`새로 ${k === 'lend' ? '빌려준 돈이' : '선 보증이나 담보가'} 아니라 있던 것의 기간을 늘린 것입니다.`); if (v === 2) put('있던 것의 기간을 늘린 몫과 새로 더한 몫이 함께 들어 있습니다.'); if (v === 3) put('있던 빚을 새 빚으로 갈아타면서 생긴 약속입니다.'); if (k === 'guar' && x.b && takeOf(no) == null && !/다 짓지 못하면/.test(had)) put('약속한 날까지 다 짓지 못하면 떠안는 조건입니다.'); if (/^(?:최대주주|모회사|지배회사)$/.test(x.g || '')) put(`${k === 'lend' ? '빌려 간' : '빚을 진'} 쪽은 이 회사의 ${x.g}입니다.`); }
   return out;
 }
 const RUN = /단가 ?계약|대선 ?계약|(?<!시)운전|(?<!시운전)경상 ?정비|(?<!제작)위탁(?! ?생산)|콜센터|유지 ?보수|유지 ?관리|운영 ?관리|라이[선센]스, 서비스|독점 ?판매권|브랜드 제품|건강기능식품|헬스케어 ?제품|수출계약|MARKETING AGREEMENT|완제|독점 2차/, RUNZ = /자동 ?연장|연장 ?계약/;
@@ -95,6 +95,7 @@ const factsOf = q => q.split(/(?<=[.?]) /).filter(z => !z.endsWith('?')).join(' 
 /* 질문 하나 */
 function refit0(x, t) {
   const m = /^([ab]):([a-z]+)/.exec(x.id), no = x.docs?.[0]?.[1] || ''; if (!m) return x; const [, s, k] = m, z = told(no) || {}; let F = factsOf(x.q), Q = qsOf(x.q);
+  if (k === 'guar' && takeOf(no) != null && !RELSUB.includes(no)) return takeOf(no) === 2 ? {...x, q: `${F} 공사는 얼마나 됐고, 약속한 날까지 다 지을 수 있습니까?`, n: ['공사가 늦어지면 떠안을 돈은 얼마까지로 봅니까?']} : {...x, q: `${F} 떠안은 빚은 언제까지, 무엇으로 갚습니까? 땅이나 건물을 팔아 돌려받을 몫은 얼마입니까?`, n: ['이 빚의 이자는 한 해에 얼마입니까?']};
   if (s === 'a' && /현물 ?분배|잔여 ?재산 ?분배/.test(`${z.w || ''} ${z.W || ''} ${F}`)) return null;   // 펀드를 끝내며 가진 주식을 나눠 주는 것이라 사고판 돈이 없다 (유진기업)
   if (s === 'a' && /^(ma|inv)$/.test(k) && z.d && z.d < `${ASOF.slice(0, 4)}0101`) return null;   // 몇 해 전에 끝난 취득을 이제 공시한 것(신영와코루 2023년)
   if (/^(guar|lend)$/.test(k) && (z.z || z.x && z.x <= ASOF)) return null;   // 이미 갚았거나 기간이 끝난 보증과 빌려준 돈

@@ -9,6 +9,7 @@ import {Art} from './CoParts';
 import CM from './chainmore.json';   // 가린 고객의 이름, 특수관계자에게서 올해 산 돈 (tools/chainmore.py)
 import CT from './custtab.json';   // 분기보고서의 매출처 표에 이름이 적힌 고객, 고객이 최대주주이거나 같은 그룹인 곳 (tools/custtab.py)
 import OD from './orders.json' with {type: 'json'};   // 수주 상황 표의 큰 계약 (tools/orders.py)
+import RSP from './resplit.json' with {type: 'json'};   // 올해 나누는 기준이 바뀐 회사 (tools/resplit.py)
 import {useEffect, useState} from 'react';
 
 export function useFact(t, on) {
@@ -72,13 +73,15 @@ const upP = (a, b) => (b >= 100 && a >= 0 ? `${a >= b ? '+' : '−'}${pc(Math.ab
 const shareOf = ([, a, t], gr) => { const b = gr ? a.reduce((s, v) => s + Math.max(0, v), 0) : t; return a.map(v => (b > 0 ? v / b * 100 : null)); };
 const wonS = v => (v < 0 ? '−' + won(-v) : v === 0 ? '0' : won(v));
 /* 올해 1~9월 제품별 매출: 3분기보고서의 표. 줄을 더하면 회사의 1~9월 매출과 맞는 것만 (tools/prosaleq.py) */
+/* 나누는 기준이 바뀌어 지난해와 올해의 비중을 그대로 견줄 수 없다는 말 (LG생활건강) */
+const splitNote9 = (t, y, sold) => { const z = RSP[t]; return z ? `올해 매출을 나누는 기준이 바뀌었어요.${z[0] ? ` ${z[0]}` : ''} ${sold ? '이 표는 바뀌기 전 기준이라' : `${y}년 비중은 바뀌기 전 기준이라`} 올해 비중과 그대로 견줄 수 없어요.` : ''; };
 function Now({t, f, Z, on, pick, cut, Rest}) {
   const R = Z.r, kd = R.some(r => r[2]), A = Z.t1 != null, L5 = Z.l?.find(x => x[0] === f.y), L = L5 ? shareOf(L5, Z.gr) : lastOf(Z, f.sold), B = R.reduce((s, r, i) => s + (L[i] != null ? Math.abs(r[4]) : 0), 0) >= 50, n = 3 + kd + A + B, T0 = clearNow(Z) ? topNow(Z) : [], etc = T0.length > 2 && /^기\s?타/.test(T0[0].n) ? T0[0] : null, T = (etc ? T0.slice(1) : T0).slice(0, 2).map(x => ({...x, n: named(t, x.n)})), N = newLine(f); let g0 = '';
   return <section><h2>{Z.ch ? '어디에 팔아 버나' : '무엇을 팔아 버나'} <small>{PER(Z)}, {RP(Z)}</small></h2>{Z.ch > 0 && <p className="fno">{Z.ch === 2 ? '나라와 지역으로' : '파는 곳으로'} 나눈 표예요. 무엇을 팔았는지로 나눈 표는 회사 매출과 맞는 것을 읽지 못했어요.</p>}{T.length > 0 && <p className="fsay">{etc ? `이름을 나눠 적지 않은 ‘기타’가 ${pc(etc.p)}로 가장 커요. 이름이 있는 것에서는 ${T[0].n} ${pc(T[0].p)}, ${T[1].n} ${pc(T[1].p)} 순이에요.` : T[0].p > 100.5 ? `${T[0].n}에서 가장 많이 벌어요.` : T.length > 1 ? `가장 큰 것은 ${T[0].n} ${pc(T[0].p)}, 다음은 ${T[1].n} ${pc(T[1].p)}예요.` : T[0].p > 99.4 ? `매출은 모두 ${T[0].n.replace(/ 외$/, '')}에서 나와요.` : `${T[0].n}에서 매출의 ${pc(T[0].p)}가 나와요.`}{N && ` ${N.n}에서 난 ${pc(N.p)}는 같은 표의 지난해 칸이 비어 있어요.`}</p>}{Z.sep === 1 && <p className="fno">자회사를 뺀 이 회사만의 매출이에요.</p>}{Z.nt === 1 && <p className="fno">재무제표 주석에서 매출을 나눠 적은 표예요.</p>}{Z.up === 1 && <p className="fno">회사끼리 사고판 것을 빼기 전 금액이라, 이 표의 합계는 회사 매출의 {Z.k.toFixed(2)}배예요.</p>}
     <table className="ft b"><thead><tr><th>{Z.ch ? '파는 곳' : '제품이나 서비스'}</th>{kd && <th className="t">갈래</th>}<th>{PERS(Z)} 매출</th><th>비중</th>{A && <th>1년 전</th>}{B && <th>{f.y}년 비중</th>}</tr></thead>
       <tbody>{cut(R, 'w').map((r, i) => { const h = r[0] !== g0 && (r[0] || '그 밖'); g0 = r[0]; return [h && <tr key={'g' + i} className="g"><th colSpan={n}>{h}</th></tr>, <tr key={i} {...pick('w', i)}><th scope="row"><button type="button" className="l2" aria-pressed={on('w', i)}>{named(t, r[1])}</button></th>{kd && <td className="t">{r[2]}</td>}<td>{wonS(r[3])}</td><td>{pc(r[4]).replace('-', '−')}</td>{A && <td>{r[5] == null ? '' : wonS(r[5])}</td>}{B && <td>{L[i] == null ? '' : pc(L[i]).replace('-', '−')}</td>}</tr>]; })}
         {R.length > 1 && <tr className="sum"><th scope="row">모두</th>{kd && <td />}<td>{won(Z.t)}</td><td />{A && <td>{won(Z.t1)}</td>}{B && <td />}</tr>}</tbody></table>
-    <Rest a={R} k="w" />{over1(Z) && <p className="fno">{over1(Z)}</p>}</section>;
+    <Rest a={R} k="w" />{B && RSP[t] && !(L5 && RSP[t][2]) && <p className="fno">{splitNote9(t, f.y)}</p>}{over1(Z) && <p className="fno">{over1(Z)}</p>}</section>;
 }
 const roE = s => (fin(s) ? '은' : '는');
 function Sold({t, f, Z, on, pick, cut, Rest}) {
@@ -87,7 +90,7 @@ function Sold({t, f, Z, on, pick, cut, Rest}) {
     <table className="ft b"><thead><tr><th>{Z.ch ? '파는 곳' : '제품이나 서비스'}</th>{kd && <th className="t">갈래</th>}<th>{Z.gp ? '매출총이익' : '매출'}</th><th>비중</th>{P1 && <><th>{f.y - 1}년{pY && ` ${pY[0]}월부터`}</th>{!pY && <><th>증감</th><th>늘어난 몫</th></>}</>}</tr></thead>
       <tbody>{cut(R, 's').map((r, i) => { const h = r[0] !== g0 && (r[0] || '그 밖'); g0 = r[0]; return [h && <tr key={'g' + i} className="g"><th colSpan={n}>{h}</th></tr>, <tr key={i} {...pick('s', i)}><th scope="row"><button type="button" className="l2" aria-pressed={on('s', i)}>{named(t, r[1])}</button></th>{kd && <td className="t">{r[2]}</td>}<td>{wonS(r[3])}</td><td>{pc(r[4]).replace('-', '−')}</td>{P1 && <><td>{r[5] == null ? '' : wonS(r[5])}</td>{!pY && <><td>{r[5] == null ? '' : upP(r[3], r[5])}</td><td>{upW(r[3], r[5])}</td></>}</>}</tr>]; })}
         {R.length > 1 && <tr className="sum"><th scope="row">모두</th>{kd && <td />}<td>{won(Z.t)}</td><td />{P1 && <><td>{won(Z.t1)}</td>{!pY && <><td>{upP(Z.t, Z.t1)}</td><td>{upW(Z.t, Z.t1)}</td></>}</>}</tr>}</tbody></table>{P1 && pY && <p className="fno">{partSay(f, f.y - 1)}</p>}
-    <Rest a={R} k="s" />{over1(Z) && <p className="fno">{over1(Z)}</p>}{no && !few && <p className="fno">{no}</p>}</section>;
+    <Rest a={R} k="s" />{RSP[t] && !Z.q3 && (f.now || f.nowf) && !(!RSP[t][2] && f.y && lastOf(f.now || f.nowf, Z).some((v, i) => v != null)) && <p className="fno">{splitNote9(t, f.y, 1)}</p>}{over1(Z) && <p className="fno">{over1(Z)}</p>}{no && !few && <p className="fno">{no}</p>}</section>;
 }
 
 /* 표가 풀려 낱말이 붙은 판매 경로 글 */
@@ -101,6 +104,8 @@ function BuyT({f, B, q, k, on, pick, cut, Rest}) {
           {amt && <td>{r.a != null ? won(r.a) : r.a0 != null ? fx0(r.a0, r.u) : ''}</td>}{b1 && <><td>{r.a1 == null ? '' : r.a1 ? won(r.a1) : '0'}</td><td>{r.a1 == null || r.a == null || pB ? '' : upP(r.a, r.a1) || upW(r.a, r.a1)}</td></>}<td>{r.p != null ? pc(r.p) : ''}{r.p != null && r.pb && r.pb !== '전체' && r.pb !== r.g && <small> {inOf(r)}</small>}</td>{sup && <td className="t"><span className="l2">{[...r.s.map(x => x[0]), ...(r.own ? [`${r.own.join(', ')} (같은 그룹 안)`] : [])].join(', ')}</span></td>}</tr>)])}</tbody></table>
       <Rest a={B} k={k} />{b1 && pB && <p className="fno">{partSay(f, f.y - 1)}</p>}{B.some(b => b.bal) && <p className="fno">보고서의 이 표는 {q ? '올해 산 돈이 아니라 9월 말에' : `${f.y}년에 산 돈이 아니라 연말에`} 남은 재고예요. 그래서 산 금액은 비웠어요.</p>}{B.some(b => b.p != null && b.pb && b.pb === b.g) && <p className="fno">비중은 묶음 이름 안에서 차지하는 몫이에요.</p>}{(partOf(F, 'buy') || shareSum(F)) && <p className="fno">{partOf(F, 'buy') || shareSum(F)}</p>}{!sup && q && f.buy?.some(b => b.s.length) ? <p className="fno">이 표에는 매입처 이름이 없어요. {f.y}년 사업보고서의 표에는 있어요.</p> : !sup && <p className="fno">{f.nou ? '회사가 매입처를 밝히지 않는다고 적었어요. 그 문장은 공급망 탭에 있어요.' : f.tu ? `이 표에는 이름이 없지만 보고서의 글에 나와요: ${f.tu.r.slice(0, 5).map(x => x[0]).join(', ')}.` : f.xu ? `이 표에는 이름이 없지만 보고서의 다른 곳에 나와요: ${f.xu.slice(0, 5).map(x => x[0]).join(', ')}.` : '이 표에는 매입처 이름이 없어요.'}</p>}</section>;
 }
+/* 연결에 들지 않는 회사(지분법으로 이익만 가져오는 곳)의 표는 이 회사 것이 아니라서 뺐다 (tools/whosefix.py) */
+export const otSay = f => (f?.ot?.length ? `${f.ot.join(', ')}의 매출, 공장, 재료는 싣지 않았어요. 보고서에는 같이 적혀 있지만, 지분만 갖고 있어 이 회사 매출에 들지 않는 곳이에요.` : '');
 export function FactMid({t, f, sel, setSel, bare, dec = true}) {
   const [more, setMore] = useState({});
   const Y = [f.y, f.y - 1, f.y - 2].map(String), M = f.make || [], B = f.buy || [], N = 14;
@@ -111,8 +116,9 @@ export function FactMid({t, f, sel, setSel, bare, dec = true}) {
   const S = f.sale || [], Z = !S.length ? f.sold : null, any9 = M.some(r => rate0(r, Y[0]) || rate0(r, Y[1]) || r.q3), brief = any9 && !more.f, yUp = a => [...a].reverse(), yR = yUp(yRate), last = t => /^(?:모두|합 ?계|총 ?계)$/.test(t);
   /* 처음에는 가동률만, 해가 왼쪽에서 오른쪽으로 가고 올해가 맨 끝. 능력과 실적은 줄을 누르면 오른쪽에, 단추를 누르면 표에 */ const M9 = M.map((r, i) => [r, i]).filter(([r]) => !brief || r.q3 || yRate.some(y => rate0(r, y))), mShow = more.m || M9.length <= N + 3 ? M9 : M9.slice(0, N), GM = (L => [...L.map(([g, a]) => [g, a.map(([x]) => x)])])(group(mShow.filter(([r]) => !last(r.t)), ([r]) => head(r.t))), GT = mShow.filter(([r]) => last(r.t)).filter(([r]) => !brief || !yRate.some(y => { const v = rate0(r, y)?.[0], a = M9.filter(([x]) => !last(x.t)).map(([x]) => rate0(x, y)?.[0]).filter(x => x != null); return v != null && a.length > 0 && (v > Math.max(...a) + .5 || v < Math.min(...a) - .5); })),   /* 부문은 시간으로, 합계는 물량으로 잰 회사: 합계가 부문들의 범위를 벗어나면 나란히 두지 않는다 */ GN = new Set(GM.map(x => x[0]).filter(Boolean)), G2 = GM.map(([g, a]) => [g, g ? [...(GM.find(x => !x[0])?.[1] || []).filter(([r]) => r.t === g), ...a] : a.filter(([r]) => !GN.has(r.t))]).filter(x => x[1].length), cC = brief ? [] : yUp(yCap), cO = brief ? [] : yUp(yOut), nc = 1 + !brief + cC.length + cO.length + yR.length + q3, G9 = !M.length ? f.way : null;
   const W = f.now || f.nowf || null, D9 = f.div && !(W && clearNow(W)), Q9 = dec ? '1~9월' : '새 분기', QR = dec ? `${f.y + 1}년 3분기보고서` : '가장 새 분기보고서';
-  if (!M.length && !B.length && !f.bq && !S.length && !Z && !G9 && !f.div && !W) return bare ? <p className="fno">사업보고서에서 공장이나 원재료 표는 찾지 못했어요.</p> : <p className="tnone">{f.y ? `이 회사의 ${f.y}년 사업보고서에서 생산, 원재료, 제품별 매출 표를 찾지 못했어요.` : '이 회사는 받아 둔 사업보고서가 없어요.'}</p>;
+  if (!M.length && !B.length && !f.bq && !S.length && !Z && !G9 && !f.div && !W) return f.ot?.length ? <p className={bare ? 'fno' : 'tnone'}>{otSay(f)}</p> : bare ? <p className="fno">사업보고서에서 공장이나 원재료 표는 찾지 못했어요.</p> : <p className="tnone">{f.y ? `이 회사의 ${f.y}년 사업보고서에서 생산, 원재료, 제품별 매출 표를 찾지 못했어요.` : '이 회사는 받아 둔 사업보고서가 없어요.'}</p>;
   return <div className="fx">{doing(t) && <p className="fsay">{doing(t)}</p>}
+    {f.ot?.length > 0 && <p className="fno">{otSay(f)}</p>}
     {W && <Now t={t} f={f} Z={W} on={on} pick={pick} cut={cut} Rest={Rest} />}{!W && !Z && !S.length && !f.div && <p className="fno">제품별 매출 표는 보고서에서 회사 매출과 맞는 것을 읽지 못했어요. 원문에서 확인하세요.</p>}{D9 && !(f.div.full && Z) && <Div V={f.div} on={on} pick={pick} />}{Z && ((T => (Z.k != null && Z.k < .3 ? <details className="fold"><summary>{Z.k >= .01 ? `회사 매출의 ${Math.round(Z.k * 100)}%만 담은 표` : '회사 매출의 1%도 안 되는 표'} 펴 보기 <small>{f.y}년 사업보고서</small></summary>{T}</details> : T))(<Sold t={t} f={f} Z={Z} on={on} pick={pick} cut={cut} Rest={Rest} />))}{D9 && f.div.full && Z && <Div V={f.div} on={on} pick={pick} />}{G9 && <section><h2>판매 경로 <small>{f.y}년 사업보고서</small></h2>{glued(G9) ? <p className="fno">표의 칸이 붙은 채로 실려 있어 옮기지 않았어요. 원문에서 확인하세요. <File f={f} /></p> : G9.map((q, i) => (q.includes(' | ') ? <Quote key={i} q={q} /> : <p key={i} className="fno">{q}</p>))}</section>}
     {S.length > 0 && <section><h2>제품별 매출 <small>{f.y}년 사업보고서</small></h2>
       {S.map((t, k) => <table key={k} className="ft b"><thead><tr><th>제품</th><th>매출</th><th>비중</th></tr></thead><tbody>{t.r.map((r, i) => <tr key={i} title={r[3]}><th scope="row">{r[0]}</th><td>{won(r[1])}</td><td>{pc(r[2])}</td></tr>)}<tr><th scope="row">모두</th><td>{won(t.t)}</td><td /></tr></tbody></table>)}

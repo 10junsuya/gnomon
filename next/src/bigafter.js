@@ -4,18 +4,20 @@
 //   SOLID 는 부동산이나 회사를 사는 일, 새로 짓는 일
 // 시험: node tools/test_bigafter.mjs
 import {cashSwap} from './kinev.js';
+import {whoOf, takeOf} from './evwho.js';
+import {hide} from './people.js';
 import B from './bigafter.json' with {type: 'json'};
 import NF from './newfac.json' with {type: 'json'};   // 새 시설을 짓는 공시. '사기로'라고 하지 않는다 (tools/newfac.py)
 const FAC = new Set(NF);
 export const ASOF = B.asof; const md = d => `${d.slice(0, 4) === ASOF.slice(0, 4) ? '' : `${d.slice(0, 4)}년 `}${+d.slice(4, 6)}월 ${+d.slice(6)}일`;
 const bat = s => { if (/%$/.test(s)) return 0; const c = String(s).replace(/\([^)]*\)$|[^가-힣A-Za-z0-9]+$/g, '').trim(), z = c.at(-1) || '', k = z.charCodeAt(0); return k >= 0xac00 && k <= 0xd7a3 ? (k - 0xac00) % 28 : /[lmnrLMNR]/.test(z) ? 1 : /[013678]/.test(z) ? 1 : 0; }, eul = s => s + (bat(s) ? '을' : '를'), wa = s => s + (bat(s) ? '과' : '와'), iga = s => s + (bat(s) ? '이' : '가');
 export const won = v => { const a = Math.round(v); return (a >= 1e4 ? `${Math.floor(a / 1e4)}조${a % 1e4 ? ` ${(a % 1e4).toLocaleString('ko-KR')}억` : ''}` : v >= 10 ? `${a.toLocaleString('ko-KR')}억` : `${v.toFixed(1)}억`) + ' 원'; }, pc = p => (p >= 1000 ? `${Math.round(p / 100)}배` : `${p >= 10 ? Math.round(p) : +p.toFixed(1)}%`);
-const NAME = t => t.replace(/\(\*[^)]*\)/g, '').replace(/^신규시설투자$/, '새 시설').replace(/ ?\((?=[^)]*[A-Za-z])[^)가-힣]*\)?/g, '').replace(/\(?이하 ?['‘“"(].*$/, '').replace(/ 지분 취?(?:득)?…?$|, (?:제3자배정증자|주주배정증자|사모|공모).*$/, '').replace(/…$/, '').trim(), LAND = /토지|건물|부동산|빌딩|사옥|타워|센터|창고|부지|\d+-\d+|[가-힣]동 \d|공장(?! ?(?:증설|신설|신축))/;
-const yo = s => s.replace(/했습니다/g, '했어요').replace(/있습니다/g, '있어요').replace(/지났습니다/g, '지났어요').replace(/됐습니다/g, '됐어요').replace(/었습니다/g, '었어요').replace(/였습니다/g, '였어요').replace(/냈습니다/g, '냈어요').replace(/받았습니다/g, '받았어요').replace(/팔았습니다/g, '팔았어요').replace(/왔습니다/g, '왔어요').replace(/났습니다/g, '났어요').replace(/팔았고/g, '팔았고').replace(/([^\s]+)입니다/g, (_, w) => w + (/[%배]$/.test(w) && !/배$/.test(w) || !bat(w) ? '예요' : '이에요'));
+const NAME = t => t.replace(/\(\*[^)]*\)/g, '').replace(/^신규시설투자$/, '새 시설').replace(/ ?\((?=[^)]*[A-Za-z])[^)가-힣]*\)?/g, '').replace(/\(?이하 ?['‘“"(].*$/, '').replace(/ 지분 취?(?:득)?…?$|, (?:제3자배정증자|주주배정증자|사모|공모).*$/, '').replace(/…$/, '').replace(/ ?\([^()]*$/, '').trim(), LAND = /토지|건물|부동산|빌딩|사옥|타워|센터|창고|부지|\d+-\d+|[가-힣]동 \d|공장(?! ?(?:증설|신설|신축))/;
+const yo = s => s.replace(/했습니다/g, '했어요').replace(/있습니다/g, '있어요').replace(/지났습니다/g, '지났어요').replace(/됐습니다/g, '됐어요').replace(/었습니다/g, '었어요').replace(/였습니다/g, '였어요').replace(/냈습니다/g, '냈어요').replace(/받았습니다/g, '받았어요').replace(/팔았습니다/g, '팔았어요').replace(/왔습니다/g, '왔어요').replace(/났습니다/g, '났어요').replace(/팔았고/g, '팔았고').replace(/해서입니다/g, '해서예요').replace(/([^\s]+)입니다/g, (_, w) => w + (/[%배]$/.test(w) && !/배$/.test(w) || !bat(w) ? '예요' : '이에요'));
 /* '회사 분할, 카카오에이아이 (가칭) (KakaoAI Corp.)' 에서 새 회사 이름 */
 const newco = t => { const n = (t.split(/분할, /)[1] || '').replace(/\([^)]*(?:\([^)]*\)[^)]*)*\)?|㈜|주식회사|…/g, ' ').replace(/\s+/g, ' ').trim(); return n.length > 1 && n.length <= 24 && !/분할|합병|미정/.test(n) ? `회사를 나눠 새 회사 ${eul(n)} 만들기로` : '회사를 나누기로'; };
 function tell(x) {
-  const A = x.a ? won(x.a) : '', by = x.sub ? (x.sub === '자회사' ? '자회사가 ' : `자회사 ${iga(/…$/.test(x.sub) ? x.sub.replace(/\s*\S*…$/, '').replace(/[\s,]+$/, '') || x.sub.replace(/…$/, '') : x.sub)} `) : '', n = NAME(x.t), P = x.pe >= 10 ? `자기자본의 ${pc(x.pe)}` : x.pq >= 10 ? `3분기 매출의 ${pc(x.pq)}` : '', p = P ? `(${P})` : '', D = md(x.d), gone = x.e && x.e <= ASOF;
+  if (whoOf(x.no)?.unk) x = {...x, pe: 0, pq: 0}; const A = x.a ? won(x.a) : '', by = x.sub ? (x.sub === '자회사' ? '자회사가 ' : `자회사 ${iga(/…$/.test(x.sub) ? x.sub.replace(/\s*\S*…$/, '').replace(/[\s,]+$/, '') || x.sub.replace(/…$/, '') : x.sub)} `) : '', n = NAME(x.t), OW = x.sub ? '이 회사 연결 ' : '', P = x.pe >= 10 ? `${OW}자기자본의 ${pc(x.pe)}` : x.pq >= 10 ? `${x.sub ? '이 회사 3분기 연결' : '3분기'} 매출의 ${pc(x.pq)}` : '', p = P ? `(${P})` : '', D = md(x.d), gone = x.e && x.e <= ASOF;
   const how = /주주배정/.test(x.t) ? '주주에게 먼저 ' : /일반공모/.test(x.t) ? '널리 사람을 모아 ' : /제3자/.test(x.t) ? '정해 둔 상대에게 ' : '';
   const M = [P, x.e && `기일 ${md(x.e)}`, x.f && `${md(x.f)}에 고쳐 냄`].filter(Boolean);
   let s = ''; switch (x.k) {
@@ -27,7 +29,7 @@ function tell(x) {
     case 'sell': s = `${D}, ${by}‘${n.replace(/ ?(?:지분 )?(?:처분|양도|매각)$/, '')}’${bat(n.replace(/ ?(?:지분 )?(?:처분|양도|매각)$/, '')) ? '을' : '를'} ${A}에 팔기로 했습니다${p}.`; break;
     case 'merge': s = gone && x.e > x.d && x.d < '20260701' ? `${md(x.e)}, ${/분할/.test(x.t) ? '회사를 나누기로' : cashSwap(x.no) ? '남은 주식을 현금을 주고 모두 가져오기로' : /교환|이전/.test(x.t) ? '주식을 맞바꾸기로' : `${x.who ? wa(x.who.replace(/\(\*[^)]*\)|…$/g, '')) : '다른 회사와'} 합치기로`} 한 날이 지났습니다. 처음 공시한 날은 ${md(x.d)}입니다.` : `${D}, ${/분할/.test(x.t) ? newco(x.t) : /교환|이전/.test(x.t) ? '주식을 맞바꾸기로' : `${x.who ? `${x.who.replace(/\(\*[^)]*\)|…$/g, '')}${bat(x.who.replace(/\(\*[^)]*\)/g, '')) ? '과' : '와'} ` : '다른 회사와 '}합치기로`} 했습니다${M.length ? `(${M.join(', ')})` : ''}.${/분할|교환|이전/.test(x.t) || x.who ? '' : ' 상대 이름은 공시 원문에 있습니다.'}`; break;
     case 'red': s = `${D}, 자본금을 줄이기로 했습니다(감자).`; break;
-    case 'guar': s = `${D}, ${by}${/담보/.test(x.t) ? `${x.who ? `${x.who.replace(/…$/, '')}의 ` : '다른 회사의 '}빚에 ${A}어치 담보를 대 주기로 했습니다${p}` : x.g === 'pre' ? `분양받은 사람들의 중도금 대출 ${A}에 보증을 서기로 했습니다${p}` : `${x.who ? `${x.who.replace(/…$/, '')}의 ` : '다른 회사의 '}빚 ${eul(A)} 대신 갚겠다고 약속했습니다${p}`}.`; break;
+    case 'guar': s = `${D}, ${by}${/담보/.test(x.t) ? `${x.who ? `${x.who.replace(/…$/, '')}의 ` : '다른 회사의 '}빚에 ${A}어치 담보를 대 주기로 했습니다${p}` : x.g === 'pre' ? `분양받은 사람들의 중도금 대출 ${A}에 보증을 서기로 했습니다${p}` : takeOf(x.no) != null ? `${takeOf(x.no) === 2 ? '맡은 공사를 약속한 날까지 다 짓지 못하면 ' : ''}${x.who ? `${x.who.replace(/…$/, '')}의 ` : '다른 회사의 '}빚 ${eul(A)} 떠안기로 했습니다${p}${takeOf(x.no) === 1 ? '. 맡은 공사를 약속한 날까지 다 짓지 못해서입니다' : ''}` : `${x.who ? `${x.who.replace(/…$/, '')}의 ` : '다른 회사의 '}빚 ${eul(A)} 대신 갚겠다고 약속했습니다${p}`}.`; break;
     case 'lend': s = `${D}, ${by}${x.who ? `${x.who.replace(/…$/, '')}에 ` : ''}${eul(A)} 빌려주기로 했습니다${p}.`; break;
     case 'loan': s = `${D}, ${by}1년 안에 갚을 빚을 ${A} 늘리기로 했습니다${p}.`; break;
     case 'con': s = `${D}, ${by}‘${n}’${/계약$/.test(n) ? '을' : ' 계약을'} ${A}에 맺었습니다${p}.`; break;
@@ -39,7 +41,7 @@ function tell(x) {
   return s + (x.f && x.k !== 'merge' ? ` ${md(x.f)}에 고쳐 낸 공시입니다.` : '');
 }
 const memo = {}; export const SOLID = new Set(['inv', 'ma']);
-export const bigAfter = t => memo[t] ||= (B.co[t]?.ev || []).map(([k, d, f, no, a, pe, pq, e, n = '', who = '', sub = '', g = '', done = '']) => { const x = {k, d, f, no, a, pe, pq, e, t: n, who, sub, g, done}, say = tell(x); return {...x, say, s: yo(say)}; });
+export const bigAfter = t => memo[t] ||= (B.co[t]?.ev || []).filter(z => !whoOf(z[3])?.out).map(/* 연결에 안 드는 회사가 한 일은 이 회사 돈이 아니라 뺀다 (LX홀딩스의 LX인터내셔널 1,440억 담보) */ ([k, d, f, no, a, pe, pq, e, n = '', who = '', sub = '', g = '', done = '']) => { const x = {k, d, f, no, a, pe, pq, e, t: n, who, sub, g, done}, say = hide(no, tell(x)); return {...x, who: who && hide(no, who), say, s: yo(say)}; });
 export function capOf(t) { const c = B.co[t]?.cap; if (!c) return null; const last = c.L.at(-1), say = c.ipo ? `올해 상장하면서 새 주식을 팔${c.n > 1 ? '았고, 올해 판 것을 모두 더해' : '아'} ${eul(won(c.a))} 받았습니다(자기자본의 ${pc(c.pe)}, 비용을 빼기 전).` : `올해 새 주식을 ${c.n > 1 ? `${c.n}번 ` : ''}팔아 ${eul(won(c.a))} 받았습니다(자기자본의 ${pc(c.pe)}, 비용을 빼기 전). ${c.n > 1 ? '마지막은' : '들어온 날은'} ${md(last[0])}입니다.`; return {...c, say, s: yo(say)}; }
 
 /* 합병 공시(접수번호)의 상대 이름을 빠짐없이. 여럿일 때만 돌려준다 (진에어: 에어부산, 에어서울). 질문, 대본, 개요, 재무가 모두 이것을 쓴다 */

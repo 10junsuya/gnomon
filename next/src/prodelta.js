@@ -30,9 +30,9 @@ import {addGloss, addEtc, addWhat, addDo} from './gloss.js';
 /* 비중을 못 적은 첫 줄에: 재무제표 주석의 부문별 1~9월 매출(fact 의 div)이 있으면 부문 비중을 말한다. 합이 회사 매출과 같은 것만 들어 있다 */
 function partSay9(P, t, x, s) {
   const V = globalThis.window?.PROFACT?.[t]?.div; if (/\d%/.test(s.replace(/회사 매출의 \d+%만/, '')) || !V?.r?.length || P.co[t]?.[4] !== '12' || /은행|보험|증권|투자·신탁|금융 서비스/.test(P.co[t]?.[2] || '')) return s;
-  const R = V.r.filter(r => r[1] > 0).sort((a, b) => b[1] - a[1]), S = R.reduce((a, r) => a + r[1], 0); if (R.length < 2 || Math.abs(S / V.t - 1) > .02 || /기타|제품|상품|용역/.test(R[0][0].slice(0, 2)) || R.slice(0, 3).some(r => r[0].length > 24)) return s;
+  const R = V.r.filter(r => r[1] > 0).sort((a, b) => b[1] - a[1]), S = R.reduce((a, r) => a + r[1], 0); if (R.length < 2 || (V.x ? !(S / V.t > 1 && S / V.t < 1.35) : Math.abs(S / V.t - 1) > .02) || /기타|제품|상품|용역/.test(R[0][0].slice(0, 2)) || R.slice(0, 3).some(r => r[0].length > 24)) return s;
   const T = R.filter(r => r[1] / S >= .03).slice(0, 3), left = 100 - T.reduce((a, r) => a + r[1] / S * 100, 0); x.q = [...(x.q || []).slice(0, 2), ...new Set(T.map(r => r[2]))].slice(0, 4);
-  return `${s.replace(/ 표의 합이 회사 전체 매출과 달라서 (?:여기에는 비중을 적지 않았어요|비중은 제품 탭에만 적었어요)\.| 이 표는 회사 매출의 \d+%만 담고 있어서 비중은 제품 탭에만 적었어요\.| 제품별 매출 비중은 사업보고서에서 확실하게 읽지 못해 적지 않았어요\.| 제품별 매출 표는 제품 탭에 있어요\./, '')} 올해 1~9월 매출을 부문으로 나누면 ${T.map(r => `${r[0].replace(/\s*,\s*/g, '·')} ${+(r[1] / S * 100).toFixed(1)}%`).join(', ')}${left >= 1 ? `, 그 밖 ${+left.toFixed(1)}%` : ''}예요.`;
+  return `${s.replace(/ 표의 합이 회사 전체 매출과 달라서 (?:여기에는 비중을 적지 않았어요|비중은 제품 탭에만 적었어요)\.| 이 표는 회사 매출의 \d+%만 담고 있어서 비중은 제품 탭에만 적었어요\.| 제품별 매출 비중은 사업보고서에서 확실하게 읽지 못해 적지 않았어요\.| 제품별 매출 표는 제품 탭에 있어요\./, '')} 올해 1~9월 매출을 부문으로 나누면 ${T.map(r => `${r[0].replace(/\s*,\s*/g, '·')} ${+(r[1] / S * 100).toFixed(1)}%`).join(', ')}${left >= 1 ? `, 그 밖 ${+left.toFixed(1)}%` : ''}예요.${V.x ? ' 부문끼리 사고판 것을 빼기 전 합계로 나눈 비중이에요.' : ''}`;
 }
 export function intro(P, t, o0) {
   const z = (x => (x?.s ? {...x, s: addDo(t, partSay9(P, t, x, addGloss(t, addWhat(t, addEtc(x.now ? globalThis.PROFACT?.[t]?.now : globalThis.PROFACT?.[t]?.sold, x.s)))))} : x))(intro0(P, t, o0)), e = z && splitOf(P, t).find(e => e.d >= '20260101' && e.d <= NOWD && (away(e) || e.k === 'born' || ['in', 'buy'].includes(e.k) && e.eff && (e.rv || e.a))); if (!e) return z;

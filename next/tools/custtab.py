@@ -3,7 +3,7 @@
 {종목: {no, r: [[이름, 상장사 코드, 억 원 또는 null, %, 어느 회사 표인지, 원문 줄, 회사 전체 매출에 견준 비중이면 1]]}}
 주석의 '10% 고객'만 읽던 화면이 놓치던 이름 (모베이스전자의 현대자동차 35.1%, 기아 29.4%). 표 위의 글이나 머리에 매출처·고객이라고 적혀 있고, 올해 1~9월 칸이고, 이름이 상장사이거나 회사 이름 꼴인 줄만. facts 를 다시 만든 뒤에 돌린다"""
 import glob, gzip, json, os, re, sys
-H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); import chainmore as CM  # noqa
+H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); import chainmore as CM, whose as WS  # noqa
 FI = sys.argv[1] if len(sys.argv) > 1 else '/tmp/ai30/g/fil'
 CAP = re.compile(r'매출 ?처|고객사? ?별|고객사|거래처 ?별|주요 ?(?:고객|거래처|납품처|판매처)|납품처|판매처'); NOT = re.compile(r'매입 ?처|매입|구매|외주|원재료|조달|수주|계약 ?(?:금액|잔)|도급 ?금액|취득 ?원가|장부 ?금액|감가 ?상각|특수 ?관계|배당|채권|미수|공사 ?명|발주|경쟁|점유율|신용 ?위험|연구|판매 ?가격|단가')
 BADN = re.compile(r'^(?:기타|합 ?계|소 ?계|총 ?계|계|내수|수출|국내|해외|직수출|한국|미국|중국|일본|유럽|제품|상품)|합계|소계|매출액|^\W*[A-Z]\W*(?:사|社|업체|고객)|고객 ?[A-Z\d]|기준|제 ?\d+ ?기|20\d\d|^주\)?|서비스$|제품$|부문$|사업부?$|품목|(?:용|류|품)$|(?:관급|건설|신축|보수|교체|설치|조성|정비)\S* ?공사$|계약|타워|빌딩|고객|자산|플랫폼$|스토아 상품|시설공사|알라바마')
@@ -98,6 +98,8 @@ def main():
             if n9 in k and z9: k[n9] = z9
             if not z9: k.pop(n9, None)
         if k: RL[t] = k
+        if z and P['co'][t][3] == '연결':   # 자회사를 뺀 표에 적힌 연결 자회사는 이 회사 밖의 고객이 아니다 (하이트진로홀딩스의 하이트진로, LS의 LS전선)
+            KK = WS.kin(text); z = [r for r in z if r[6] or not (lambda v: v and v[0] == 'S' and v[2] >= 4 and not v[3])(KK.get(WS.key(r[0]))) or R[0] and None not in R and r[2] and r[3] and abs(r[2] / r[3] * 100 / sum(R) - 1) < .03]
         if not z: continue
         O[t] = {'no': re.search(r'rcpNo=(\d{14})', text[:400])[1], 'r': z}; new += any(key(r[0]) not in hk for r in z)
     json.dump({'r': O, 'kin': RL}, open(os.environ.get('OUT', H + '/../src/custtab.json'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':')); print('고객이 최대주주', sum(any(z[0] == 'p' for z in k.values()) for k in RL.values()), '곳, 같은 그룹', sum(any(z[0] == 'g' for z in k.values()) for k in RL.values()), '곳');  print('매출처 표에 이름이 있는 회사', len(O), '줄', sum(len(z['r']) for z in O.values()), '화면에 없던 이름이 있는 회사', new)

@@ -3,6 +3,7 @@
 //   nowStops(t) → 개요, 질문, 대본에서 말할 만한 것만 (지금, 곧, 멈춰 둔 것. 끝난 것은 7월 뒤에 매출의 10% 넘게 걸린 것만)
 //   impOf(t)  → {e: 끝나는 날, y: 까닭, s, say, no, q} 또는 null    verdict(접수번호) → '법원이 …했어요' 또는 '', mineLaw(접수번호) → 이 회사가 낸 소송인가    shutAt(t, 이름) → 가동률 줄 옆에 붙일 말 또는 ''
 // 시험: node tools/test_nowbig.mjs
+import {whoOf} from './evwho.js';
 import {courtOf} from './live.js';
 import N from './nowbig.json' with {type: 'json'};
 export const ASOF = N.asof; const day = d => `${d.slice(0, 4)}년 ${+d.slice(4, 6)}월 ${+d.slice(6)}일`, md = d => (d.slice(0, 4) === ASOF.slice(0, 4) ? `${+d.slice(4, 6)}월 ${+d.slice(6)}일` : day(d));
@@ -15,10 +16,13 @@ export const stateNow = (x, now = ASOF) => (x.held ? 'held' : x.re && x.re <= no
 const ye = w => (/%$/.test(w) || !bat(w) ? '예요' : '이에요');
 const yo = t => t.replace(/([^\s]+)입니다/g, (_, w) => w + ye(w)).replace(/못합니다/g, '못해요').replace(/졌습니다/g, '졌어요').replace(/이겼습니다/g, '이겼어요').replace(/끝냅니다/g, '끝내요').replace(/멈춥니다/g, '멈춰요').replace(/끝납니다/g, '끝나요').replace(/이어집니다/g, '이어져요').replace(/습니다/g, '어요');
 const sq = z => z.replace(/[^가-힣A-Za-z0-9]/g, ''), place = x => { const w = x.w.replace(/\s*\((?:주|국내)\)\s*/g, ' ').replace(/^종속회사인\s*/, '').replace(/에 대한 영업정지$/, '').replace(/ 의 /g, '의 ').trim(); return w; };
+/* 걸린 매출이 무엇의 몇 %인지. 자회사 일은 이 회사 최근 1년 연결 매출로 다시 셈한 값(stops 가 cp 를 단다), 연결에 안 드는 회사면 그 회사 매출의 몫이라고 말한다 */
+const part = x => (x.cp ? `이 회사 최근 1년 연결 매출의 ${pc(x.p)}` : x.out ? `공시에 적힌 그 자회사 매출의 ${pc(x.p0)}이고, 이 회사 연결에는 안 드는 곳` : `공시에 적힌 ${x.own ? '그 자회사 ' : ''}매출의 ${pc(x.p)}`);
+const revOf = t => { const K = globalThis.PROKR, c = K?.co?.[t], i = c && K.Q.indexOf('2026Q3') - c[6], j = K?.cols.indexOf('rev'), L = c ? [0, 1, 2, 3].map(n => c[7]?.[i - n]?.[j]) : [null]; return L.every(v => v > 0) ? L.reduce((a, b) => a + b, 0) : 0; };
 function tell(x, st) {
-  const S = x.sub ? `자회사 ${x.sub === '자회사' ? '' : x.sub}`.trim() : '', w = place(x), own = S, at = !S ? w : sq(w.replace(/\([^)]*\)/g, '').replace(/HD/g, '에이치디')).startsWith(sq(x.sub).replace(/HD/g, '에이치디')) ? `자회사 ${w}` : `${S} ${w}`, F = x.f && md(x.f), E = x.e && md(x.e), y = WHY[x.y], cost = x.p == null ? '' : `${x.a ? `여기에 걸린 한 해 매출은 ${won(x.a)}, ` : '여기에 걸린 한 해 매출은 '}공시에 적힌 ${x.own ? '그 자회사 ' : ''}매출의 ${pc(x.p)}입니다.`, A = [];
-  if (x.k === 'bid') { const who = own ? iga(own) : '이 회사가'; if (st === 'held') return [`${who} 나라와 공공기관 입찰에 들어가지 못하게 하는 처분을 받았지만, 법원이 판결이 날 때까지 그 처분을 멈춰 두었습니다.`, courtOf(x.no)?.say, cost && `지면 막힐 곳에서 나온 한 해 매출은 ${x.a ? `${won(x.a)}, ` : ''}공시에 적힌 매출의 ${pc(x.p)}입니다.`].filter(Boolean).join(' ');
-    A.push(st === 'past' ? `${who} ${F}부터 ${x.e ? `${md(x.re || x.e)}까지` : ''} 나라와 공공기관 입찰에 들어가지 못했고, 지금은 끝났습니다.` : `${who} ${F}부터 ${E ? `${E}까지 ` : ''}나라와 공공기관 입찰에 들어가지 못합니다.`); if (cost) A.push(`그쪽에서 나온 한 해 매출은 ${x.a ? `${won(x.a)}, ` : ''}공시에 적힌 매출의 ${pc(x.p)}입니다.`); return A.join(' '); }
+  const S = x.sub ? `자회사 ${x.sub === '자회사' ? '' : x.sub}`.trim() : '', w = place(x), own = S, at = !S ? w : sq(w.replace(/\([^)]*\)/g, '').replace(/HD/g, '에이치디')).startsWith(sq(x.sub).replace(/HD/g, '에이치디')) ? `자회사 ${w}` : `${S} ${w}`, F = x.f && md(x.f), E = x.e && md(x.e), y = WHY[x.y], cost = x.p == null ? '' : `${x.a ? `여기에 걸린 한 해 매출은 ${won(x.a)}, ` : '여기에 걸린 한 해 매출은 '}${part(x)}입니다.`, A = [];
+  if (x.k === 'bid') { const who = own ? iga(own) : '이 회사가'; if (st === 'held') return [`${who} 나라와 공공기관 입찰에 들어가지 못하게 하는 처분을 받았지만, 법원이 판결이 날 때까지 그 처분을 멈춰 두었습니다.`, courtOf(x.no)?.say, cost && `지면 막힐 곳에서 나온 한 해 매출은 ${x.a ? `${won(x.a)}, ` : ''}${part(x)}입니다.`].filter(Boolean).join(' ');
+    A.push(st === 'past' ? `${who} ${F}부터 ${x.e ? `${md(x.re || x.e)}까지` : ''} 나라와 공공기관 입찰에 들어가지 못했고, 지금은 끝났습니다.` : `${who} ${F}부터 ${E ? `${E}까지 ` : ''}나라와 공공기관 입찰에 들어가지 못합니다.`); if (cost) A.push(`그쪽에서 나온 한 해 매출은 ${x.a ? `${won(x.a)}, ` : ''}${part(x)}입니다.`); return A.join(' '); }
   if (x.k === 'deal') { A.push(`${w ? `${w}${bat(w) ? '과' : '와'}의 ` : ''}거래가 ${F}${st === 'next' ? '에 끝납니다' : '부터 끊겼습니다'}.`); if (cost) A.push(cost.replace('여기에 걸린 한 해 매출', '여기에서 나온 한 해 매출')); return A.join(' '); }
   const what = x.k === 'make' ? (/제조업무 ?정지/.test(w) ? '알약 같은 약의 제조' : `${at.replace(/ ?생산$/, '')} 생산`) : '', biz = x.k === 'sell' ? at.replace(/ ?(?:일시 )?영업정지$/, '') : '';
   if (x.k === 'sell' && x.y === 'law' || x.k === 'sell' && x.y === 'acc') { const T = `‘${biz}${/정지|취소/.test(biz) ? '’' : '’ 영업정지'} 처분`; if (st === 'held') return [`${T}을 받았지만, 법원이 판결이 날 때까지 그 처분을 멈춰 두었습니다.`, courtOf(x.no)?.say, cost].filter(Boolean).join(' '); A.push(`${T}${x.f ? `이 ${F}부터 ${E ? `${E}까지` : ''}${st === 'past' ? '였고, 지금은 끝났습니다' : st === 'next' ? ' 이어집니다' : ' 이어지고 있습니다'}` : '을 받았습니다'}.`); if (cost) A.push(cost); return A.join(' ').replace(/ {2,}/g, ' ').replace('까지였고', '까지였고'); }
@@ -28,7 +32,7 @@ function tell(x, st) {
   if (y) A.push(`까닭은 ${/서$/.test(y) ? { raw: '원재료가 모자란 것', move: '생산을 다른 곳으로 옮기거나 합치는 것' }[x.y] : y}입니다.`); if (cost) A.push(cost); return A.join(' ');
 }
 const memo = {};
-export function stops(t) { return memo[t] ||= (N.co[t]?.stop || []).map(x => { const st = stateNow(x), say = tell(x, st), end = x.re || x.e; return {...x, st, say, s: yo(say), short: x.f && end && gap(x.f, end) <= 10 ? 1 : 0}; }).sort((a, b) => 'now next held past'.indexOf(a.st) - 'now next held past'.indexOf(b.st) || (b.p || 0) - (a.p || 0)); }
+export function stops(t) { return memo[t] ||= (N.co[t]?.stop || []).map(x0 => { const w = x0.sub ? whoOf(x0.no) : null, R = x0.sub && x0.a > 0 && x0.p != null ? revOf(t) : 0, x = w?.out && x0.p != null ? {...x0, out: 1, p0: x0.p} : R ? {...x0, p: x0.a / R * 100, cp: 1} : x0; const st = stateNow(x), say = tell(x, st), end = x.re || x.e; return {...x, st, say, s: yo(say), short: x.f && end && gap(x.f, end) <= 10 ? 1 : 0}; }).sort((a, b) => 'now next held past'.indexOf(a.st) - 'now next held past'.indexOf(b.st) || (b.p || 0) - (a.p || 0)); }
 /* 이번 분기 앞에 이미 끝낸 사업과 거래는 '이번에 달라진 것'이 아니다 */
 const stale = x => x.st === 'now' && !x.e && x.f < '20260701' && x.d < '20260701';
 export const nowStops = t => stops(t).filter(x => !x.short && !stale(x) && (x.st === 'past' ? (x.re || x.e) >= '20260701' && x.p >= 10 : true));

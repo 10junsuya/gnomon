@@ -19,7 +19,7 @@ export function niCause({t, q, y, B, J, Z, big}) {
 /* 그 줄(T)의 속. "그 안에서는", "여기에는"은 proinside 의 표에 있는 것만. 없으면 어디 안에 있다고 하지 않고 순이익에 들어 있다고만 말한다. mode 'chg' 는 1년 전보다 달라진 것부터. {n 이름, v 억 원, s 문장, gone, per} */
 export function whyIn(t, T, x, d, W, mode = 'chg') {
   const g = groupOf(T.n), m = g && ((mode === 'chg' ? insideOf(t, T.n, d, W, 'chg') : null) || insideOf(t, T.n, d, W) || (mode === 'now' ? (z => (z?.gone ? null : z))(insideOf(t, T.n, d, W, 'chg')) : null));
-  if (m) return {...m, s: [m.s, m.gone ? '' : fxElse(t, m, W)].filter(Boolean).join(' ')}; if (!x) return null;
+  if (m) return {...m, s: [m.s, m.gone || m.net ? '' : fxElse(t, m, W)].filter(Boolean).join(' ')}; if (!x) return null;
   return {n: x[0], v: x[1], per: x[2], s: x[2] === '석 달' ? `이번 순이익에는 ${x[0]} ${W(x[1])}도 들어 있습니다.` : `${x[2] === '한 해' ? '지난 1년' : '올해 1월부터 9월까지의'} 손익에는 ${iga(x[0])} ${W(x[1])} 들어 있습니다.`};
 }
 /* 손익계산서와 주석의 큰 항목(P.big, tools/bigitem.py): 손상처럼 순이익이 움직인 쪽과 같은 것만. 쌓인 값이면 기간을 같이 말한다 */

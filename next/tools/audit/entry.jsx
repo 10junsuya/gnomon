@@ -3,7 +3,7 @@ export {JbNews, One, Three} from '../../src/ProJb'; export {StateBar} from '../.
 export {table} from '../../src/ProCo'; export {evEvery, missed} from '../../src/ProEvh'; export {big3} from '../../src/prodelta'; export {topEv, sizeOf} from '../../src/topev'; export {comeOf} from '../../src/mktday';
 export {overOf, leftOf} from '../../src/live'; export * as EL from '../../src/evline'; export {askList} from '../../src/ProAsk'; export {script} from '../../src/proscript'; export {jbOf} from '../../src/projb'; export {asAgo} from '../../src/prowas';
 export {niName} from '../../src/nicname';
-export {chainFact} from '../../src/ProFact';
+export {chainFact, FactMid} from '../../src/ProFact';
 export {lastOf} from '../../src/pronow';
 export {drive, cashOf} from '../../src/prodrive';
 export {vsList, vsFill} from '../../src/ProVs';
@@ -12,3 +12,4 @@ export {old4, shifted} from '../../src/scope';
 export {evLine} from '../../src/evline';
 export {termOf} from '../../src/evmore';
 export {VsCmp, VsSide, firstVs} from '../../src/ProVs';
+export {headOf} from '../../src/proaskhead';

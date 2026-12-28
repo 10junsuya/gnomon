@@ -25,7 +25,8 @@ export function headOf(x) {
   const P = cut(x.q), i = P.findIndex(s => s.endsWith('?')); if (i < 0) return {a: x.q, f: '', front: 1}; if (!i) return {a: P[0], f: P.slice(1).join(' '), front: 1};
   const F = P.slice(0, i), f = F.join(' '), a = P[i], more = P.slice(i + 1).join(' '), need = POINT.test(a), auto = /^am:|^ai/.test(x.id), z = LEAD.find(([r]) => r.test(x.id)); let L = '';
   if (x.nm?.[0] && /^(mna|b:buy)/.test(x.id) || x.tt) L = x.tt || x.nm[0]; else if (z) L = z[1](f); else if (need) L = THIS.find(([r]) => r.test(a))?.[1](f) || '';
-  L = L.replace(/\s+/g, ' ').trim(); const amt = X(' (AM)$').exec(L)?.[1]; if (L.length > 46) L = amt && L.length - amt.length <= 46 ? L.slice(0, -amt.length).trim() : ''; if (L && (a.includes(L) || amt && a.includes(amt))) L = '';
+  L = L.replace(/\s+/g, ' ').trim(); if ((L.match(/\(/g) || []).length !== (L.match(/\)/g) || []).length) L = L.replace(/ ?\((?![^()]*\))[^()]*?(?=(?: 등)? (?:가동률|[\d,.]+(?:조|억|만|%))|(?: 등)?$)/, '').replace(/^([^()]*?) ?주?\)/, '$1').replace(/ 등(?= 가동률)/, '').replace(/\s+/g, ' ').trim();   // 잘린 괄호 (LTD 지분, '키트주) 가동률')
+  const amt = X(' (AM)$').exec(L)?.[1]; if (L.length > 46) L = amt && L.length - amt.length <= 46 ? L.slice(0, -amt.length).trim() : ''; if (L && (a.includes(L) || amt && a.includes(amt))) L = '';
   /* 물음에 이미 그 이름이 있고 앞을 가리키지도 않으면 덧붙이지 않는다 */
   if (!need && (auto || L && a.replace(/\s/g, '').includes(L.replace(X(' ?AM$'), '').replace(/ ?[\d.]+%$/, '').replace(/\s/g, '').slice(0, 5)))) L = '';
   if (need && !L && !/^(st:|b:(own|dead|fraud|stay|red|merge|swap|sale)|peer|debt)/.test(x.id)) return {a, f, more, front: 0}; return {a: L ? `${L}, ${a}` : a, f, more, front: 1, lead: L};

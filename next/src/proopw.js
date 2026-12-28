@@ -2,7 +2,7 @@
 //   ① 매출총이익(매출이 늘고 준 몫 + 원가율이 바뀐 몫) − 판매비와관리비 − 따로 적은 비용. 원가를 안 적는 회사는 매출 − 영업비용
 //   영업이익을 나누는 셈은 이 파일의 parts() 하나다. 개요(opWhere), 재무의 '왜 바뀌었나'(prodrive.js 의 op), 질문과 대본이 모두 이것을 쓴다
 //   ② 판매비와관리비(또는 영업비용) 주석에서 크게 움직인 항목 (tools/proopw.py. 항목의 합이 손익계산서와 맞는 표만)
-import {thOf, unOf} from './nicname.js';
+import {thOf, unOf, netOf} from './nicname.js';
 const ok = (...a) => a.every(v => v != null && isFinite(v)), bat = s => { const c = String(s).replace(/(?:\([^)]*\))+$|[^가-힣A-Za-z0-9]+$/g, '').trim().at(-1)?.charCodeAt(0); return c >= 0xac00 && c <= 0xd7a3 ? (c - 0xac00) % 28 : 0; };
 const iga = s => s + (bat(s) ? '이' : '가'), eun = s => s + (bat(s) ? '은' : '는'), eul = s => s + (bat(s) ? '을' : '를'), yeyo = s => s + (bat(s) ? '이에요' : '예요'), ro = s => { const b = bat(s); return s + (b && b !== 8 ? '으로' : '로'); };
 export const won = v => { if (Math.abs(v) < .05) return '0원'; const a = Math.abs(v), n = Math.round(a), j = Math.floor(n / 1e4), r = n % 1e4; return `${v < 0 && a >= .05 ? '−' : ''}${a < 10 ? a.toFixed(1) : j >= 10 ? `${(a / 1e4).toFixed(1)}조` : j ? `${j}조${r ? ` ${r.toLocaleString('ko-KR')}` : ''}` : n.toLocaleString('ko-KR')}${j && (j >= 10 || !r) ? '' : '억'} 원`; };
@@ -54,7 +54,7 @@ export function niWhere(r, y, N) {
   if (one.length) out.push({id: 'niw', N1: 1, T, L, n: N.n, b: Math.abs(one[0].d) > Math.abs(T) * 3 && two.length ? `${w(one[0])} 순이익을 ${won(Math.abs(one[0].d))} ${dn ? '줄였어요' : '늘렸어요'}. 거꾸로 ${w(two[0])} ${won(Math.abs(two[0].d))} ${dn ? '늘렸어요' : '줄였어요'}.` : brief(w(one[0]), one[0].d), s: `순이익이 ${won(Math.abs(T))} ${dn ? '줄어든' : '늘어난'} 것을 셈으로 나누면, ${f(one.slice(0, 3))} ${dn ? '줄었어요' : '늘었어요'}.${two.length ? ` 거꾸로 ${f(two.slice(0, 2))} ${dn ? '늘었어요' : '줄었어요'}.` : ''}`});
   /* 못 읽은 줄(un)보다 작은 항목은 '크게 움직인 항목'이라고 하지 않는다. 갈래마다 이익 줄과 손실 줄을 더한 값이다 (tools/proof.py) */
   const I = unOf(N) >= 1e9 ? [] : thOf(N).filter(x => x.d * T > 0 && Math.abs(x.d) >= Math.max(1, Math.abs(T) * .12, unOf(N)) && !(x.t === 'fx' && N.fx)).slice(0, 3).map(x => [x.t === 'fx' ? `${x.g} 안의 환율 이익과 손실` : x.n, x.a, x.b, 0, ...x.src]); if (I.length) out.push({id: 'nis', I, n: N.n, s: `주석에서 순이익을 ${dn ? '줄인' : '늘린'} 쪽으로 크게 움직인 항목은 ${yeyo(I.map(it).join(', '))}.`});
-  if (N.fx) { const K = Object.keys(N.fx), v = K.map(k => N.fx[k]), a = v.reduce((x, z) => x + z[0], 0), b = v.reduce((x, z) => x + z[1], 0); if (Math.max(...v.map(z => Math.abs(z[0] - z[1])), Math.abs(a - b)) >= Math.max(1, Math.abs(T) * .1)) out.push({id: 'nif', I: K.map(k => [`${k} 안의 환율 이익과 손실`, ...N.fx[k], 0]), n: N.n, s: `환율 때문에 ${K.map(k => `${k}에 ${eg(N.fx[k][0])}`).join(', ')}이 났어요. 더하면 ${eg(a)}이고, 1년 전에는 ${eg(b)}이었어요.`.replace(/0원이/g, '0원이')}); }
+  if (N.fx) { const K = Object.keys(N.fx), v = K.map(k => N.fx[k]), a = v.reduce((x, z) => x + z[0], 0), b = v.reduce((x, z) => x + z[1], 0); if (Math.max(...v.map(z => Math.abs(z[0] - z[1])), Math.abs(a - b)) >= Math.max(1, Math.abs(T) * .1)) out.push({id: 'nif', I: K.map(k => [`${k} 안의 환율 이익과 손실`, ...N.fx[k], 0]), n: N.n, s: `환율 때문에 ${K.map(k => `${k}에 ${eg(N.fx[k][0])}`).join(', ')}이 났어요. 더하면 ${eg(a)}이고, 1년 전에는 ${eg(b)}이었어요.`.replace(/0원이/g, '0원이') + (z => (z && z.M.some(m => m[0] === 'fx') ? ` 거꾸로 움직인 ${z.w.slice(1).join('과 ')}까지 더하면 ${eg(z.a)}이고, 1년 전에는 ${eg(z.b)}이었어요.` : ''))(netOf(N))}); }
   return out;
 }
 /* 화면 줄. J 는 상황 장부(opw 칸). near: 장부의 석 달 숫자가 화면 표와 같은 기준인가 */

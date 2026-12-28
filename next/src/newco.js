@@ -8,6 +8,7 @@
 //   lastYear(t) → 지난해 10~12월에 합친 회사 가운데 매출의 5%가 넘는 곳
 //   kindOf(접수번호) → 그 공시가 'buy' | 'more' | 'new' | ''
 // 시험: node tools/test_newco.mjs
+import {whoOf} from './evwho.js';
 import N from './newco.json' with {type: 'json'};
 export const ASOF = N.asof; const QS = '20260701', QE = '20260930', day = d => (d.slice(6) === '00' ? `${d.slice(0, 4)}년 ${+d.slice(4, 6)}월` : d.slice(0, 4) === ASOF.slice(0, 4) ? `${+d.slice(4, 6)}월 ${+d.slice(6)}일` : `${d.slice(0, 4)}년 ${+d.slice(4, 6)}월 ${+d.slice(6)}일`);
 const bat = s => { if (/%$/.test(String(s).trim())) return 0; const c = String(s).replace(/\([^)]*\)$|[^가-힣A-Za-z0-9]+$/g, '').trim(), z = c.at(-1) || '', k = z.charCodeAt(0); if (k >= 0xac00 && k <= 0xd7a3) return (k - 0xac00) % 28; const w = /[A-Za-z]+$/.exec(c)?.[0] || ''; return w ? (/[aeiou]/i.test(w) && w.length > 3 ? (/l$/i.test(w) ? 8 : /[ckptmngb]$/i.test(w) ? 1 : 0) : /[lr]$/i.test(w) ? 8 : /[mn]$/i.test(w) ? 1 : 0) : /[178]/.test(z) ? 8 : /[036]/.test(z) ? 1 : 0; }, iga = s => s + (bat(s) ? '이' : '가'), eul = s => s + (bat(s) ? '을' : '를'), eun = s => s + (bat(s) ? '은' : '는'), wa = s => s + (bat(s) ? '과' : '와');
@@ -19,7 +20,7 @@ const work = z => { const w = String(z.w || '').replace(/\s*등\.?$/, '').replac
 const tail = z => (z.f || (z.e <= QE ? z.e : '') || '') >= '20260925', zero = z => z.rv === 0 || !(z.rv > 0) && z.tv === 0 || tail(z);
 function tell(z) {
   const st = state(z), n = name(z), who = z.sub ? `자회사 ${iga(z.sub.replace(/^자회사$/, '').replace(/,? ?(?:In?c?|Lt?d?|Co?)?\.?…$/, '')).trim()} ` : '', w = work(z), part = z.p && z.p < 99.95 ? `${n}${w ? `(${w})` : ''} 지분 ${pc(z.p)}` : `${n}${w ? `(${w})` : ''}`, whole = !(z.p && z.p < 99.95) ? (z.p ? '통째로 ' : '') : '', A = [];
-  const R = z.r ? ` 자기자본의 ${pc(z.r)}입니다.` : '';
+  const wo = z.sub ? whoOf(z.no) : null, r9 = wo ? wo.p : z.r, R = r9 ? ` ${z.sub ? '이 회사 연결 ' : ''}자기자본의 ${pc(r9)}입니다.` : '';
   if (z.own) A.push(`${eul(n)} 올해부터 지배하게 돼 연결에 넣었습니다.`);
   else if ((z.b > 0 || z.bn) && z.p) A.push(`${who}${z.bn ? '전부터 지분 일부를' : `이미 ${pc(z.b)}를`} 가진 ${n}${w ? `(${w})` : ''}의 지분을 ${pc(z.p)}까지 ${st === 'plan' ? '늘리기로 했습니다' : '늘렸습니다'}.${z.a && !z.an ? ` ${st === 'plan' ? '드는' : '든'} 돈은 ${won(z.a)}입니다.` : ''}${R}`);
   else A.push(`${who}${z.a && !z.an ? `${eul(part)} ${won(z.a)}에 ${whole}` : `${eul(part)} ${whole}`}${st === 'plan' ? '사기로 했습니다' : '샀습니다'}.${R}`);

@@ -2,10 +2,11 @@
  d 끝난 날(오늘 뒤면 예정) · k spin 인적분할, drop 물적분할, sell 사업을 넘김, buy 사업을 사 옴, in 남의 회사를 합침, kin 자회사를 합침, born 갈라져 나와 생긴 회사, out 연결에서 빠짐 · n 사업 이름 · w 새 회사나 상대, wc 그 종목코드
  na 순자산 · rv 그 사업의 최근 한 해 매출 · keep 남은 사업의 매출 · a 값 (억 원) · eff 1 이면 앞뒤 매출과 이익을 그대로 견줄 수 없음 · m 1 이면 날은 모르고 달만 앎 · sub 자회사가 한 일 · no 접수번호 · q 원문 줄 */
 import {mergeWho} from './bigafter.js';
+import {hide} from './people.js';
 const bat = s => { const c = String(s).replace(/\([^)]*\)$|[^가-힣A-Za-z0-9]+$/g, '').trim().at(-1)?.charCodeAt(0); return c >= 0xac00 && c <= 0xd7a3 ? (c - 0xac00) % 28 : /[lmnr136780]$/i.test(s) ? 1 : 0; }, eul = s => s + (bat(s) ? '을' : '를'), wa = s => s + (bat(s) ? '과' : '와'), ro = s => { const b = bat(s); return s + (b && b !== 8 ? '으로' : '로'); }, iga = s => s + (bat(s) ? '이' : '가');
 export const NOWD = '20261224', QEND = '20260930';
 /* 합치는 회사가 여럿이면 이름을 다 적고, 하나만의 매출(rv)은 전체로 읽히므로 뺀다 */
-export const splitOf = (P, t) => { const L = P?.spl?.[t] || []; return L.some(e => e.k === 'in' && mergeWho(e.no)) ? L.map(e => (e.k === 'in' && mergeWho(e.no) ? {...e, w: mergeWho(e.no), rv: null} : e)) : L; };
+export const splitOf = (P, t) => { const L0 = P?.spl?.[t] || [], L = L0.some(e => e.w && hide(e.no, e.w) !== e.w) ? L0.map(e => (e.w ? {...e, w: hide(e.no, e.w)} : e)) : L0; return L.some(e => e.k === 'in' && mergeWho(e.no)) ? L.map(e => (e.k === 'in' && mergeWho(e.no) ? {...e, w: mergeWho(e.no), rv: null} : e)) : L; };
 /* 회사가 1년 전 매출을 새로 적었으면(중단영업으로 뺐거나 합친 것처럼 다시 적음) 1년 전과는 견줄 수 있다. 최근 1년은 아니다 */
 export const again = (P, t) => { const w = P.was?.[t], j = P.cols?.indexOf('rev'), o = P.co?.[t], old = w && o?.[7]?.[P.Q.indexOf('2025Q3') - o[6]]?.[j]; return !!w && w.v?.[j] != null && old != null && Math.abs(w.v[j] - old) > Math.abs(old) * .01; };
 const real = (P, t, e) => e.eff && !(e.k === 'sell' && P.was?.[t]);

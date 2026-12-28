@@ -18,14 +18,26 @@ const GRP = {'법인세': ['tax', '세금'], '지분법과 관계기업': ['eq',
 const GN2 = {'지분법과 관계기업': '투자한 회사들과 관련한 손익'};
 /* 주석 표로 나눈 갈래(tools/proof.py 의 niw.th). 이익 줄과 손실 줄, 두 묶음에 나뉜 환율을 이미 더한 값이다. 이름이 한 줄에서 왔고 부호가 이름과 맞으면 그 줄의 쉬운 이름, 여럿을 더했으면 갈래의 이름 */
 const TH = {fx: '환율', firm: '환율을 묶어 둔 계약의 값이 바뀌어 생긴', retire: '사채를 갚으며 생긴', land: '투자 부동산의 값이 바뀌어 생긴', stake: '투자한 회사의 지분을 판', sell: '땅과 건물, 설비 같은 자산을 판', imp: '자산의 값을 깎은', fsell: '금융자산을 판', val: '가진 금융상품의 값이 바뀌어 생긴', dsell: '파생상품을 거래해 생긴', dmix: '파생상품에서 생긴', fmix: '금융상품에서 생긴', eq: '투자한 회사들의 실적을 반영한'};
-const named = z => TH[z[0]] || ['int', 'got', 'div'].includes(z[0]) || z[4] === '지분법과 관계기업' || REAL.test(z[1]) && !VAGUE.test(z[1]);
+const named = z => z[0] === 'net' || TH[z[0]] || ['int', 'got', 'div'].includes(z[0]) || z[4] === '지분법과 관계기업' || REAL.test(z[1]) && !VAGUE.test(z[1]);
 /* 말로 옮길 이름이 없는 갈래도 '못 읽은 것'으로 친다 (유라테크 '관계,공동기업투자지분' 14억을 빼고 환율 8억을 꼽았다) */
 export const unOf = N => Math.max(N.un ?? 1e9, ...(N.th || []).filter(z => !named(z)).map(z => Math.abs(z[2] - z[3])));
-export const thOf = N => (N.th || []).filter(named).map(([t, r0, a, b, g, src, mix]) => {
+const DER = /파생|선도|스왑|선물|옵션/, isD = z => ['dsell', 'dmix'].includes(z[0]) || ['val', 'fmix'].includes(z[0]) && derIn(z) >= .5, derIn = z => { const V = (z[5] || []).map(q => [DER.test(q.split(' | ')[0]), q.split(' | ').slice(1).reduce((m, c) => Math.max(m, +c.replace(/[^\d]/g, '') || 0), 0)]), T = V.reduce((s, x) => s + x[1], 0); return T ? V.reduce((s, x) => s + (x[0] ? x[1] : 0), 0) / T : 0; }, NW = z => (z[0] === 'fx' ? '환율' : z[0] === 'firm' ? '환율을 묶어 둔 계약' : '파생상품');
+/* 서로 지우는 손익: 환율, 환율을 묶어 둔 계약(확정계약), 파생상품 가운데 하나가 이익이고 다른 하나가 손실이라 반 넘게 지워지면 한쪽만 말하지 않고 더한 값으로 말한다 (효성중공업 파생상품 평가 +6,544억, 확정계약 평가 −6,509억). 이어져 있다고 보고서가 적은 것은 아니라 '거꾸로 움직였다'고만 한다 */
+export function netOf(N) {
+  const M = (N?.th || []).filter(z => z[0] === 'fx' || z[0] === 'firm' || isD(z)), op = (u, v) => u * v < 0 && Math.abs(u + v) < .5 * Math.max(Math.abs(u), Math.abs(v)), big = z => Math.max(Math.abs(z[2]), Math.abs(z[3]));
+  if (!M.some((x, i) => M.slice(i + 1).some(y => NW(x) !== NW(y) && Math.max(big(x), big(y)) >= 1 && (op(x[2] - x[3], y[2] - y[3]) || op(x[2], y[2]))))) return null;
+  const a = M.reduce((s, z) => s + z[2], 0), b = M.reduce((s, z) => s + z[3], 0), w = ['환율', '환율을 묶어 둔 계약', '파생상품'].filter(k => M.some(z => NW(z) === k));
+  return {M, a, b, w, z: ['net', '환율과 파생상품에서 거꾸로 움직인 것을 더한 손익', a, b, M[0][4], M.flatMap(z => (z[5] || []).slice(0, 2)).slice(0, 6), 1]};
+}
+const nets = N => { const T = netOf(N); return T ? [T.z, ...(N.th || []).filter(z => !T.M.includes(z))] : N.th || []; };
+export const thOf = N => nets(N).filter(named).map(([t, r0, a, b, g, src, mix]) => {
   const raw = t === 'fx' ? '외환차이와 외화환산' : r0, sg = a * b < 0 ? 0 : Math.sign(a || b), rs = /손익|손실과 이익|차손과 환입/.test(r0) ? 0 : /손실|차손|비용|손상/.test(r0) ? -1 : 1, e = sg > 0 ? '이익' : sg < 0 ? '손실' : '손익';
-  const own = !TH[t] && !['int', 'got', 'div'].includes(t) && g === '지분법과 관계기업', n = t === 'fx' ? '환율' : own ? GN2[g] : t === 'eq' ? `${TH.eq} 몫(지분법)` : t === 'int' ? '빚의 이자' : t === 'got' ? '받은 이자' : t === 'div' ? '받은 배당' : t === 'imp' && (mix || rs !== sg) ? (sg > 0 ? '깎았던 자산의 값을 되돌린 이익' : sg < 0 ? '자산의 값을 깎은 손실' : '자산의 값을 깎거나 되돌린 손익') : TH[t] && (mix || rs && rs !== sg) ? `${TH[t]} ${e}` : rs && rs !== sg ? r0.replace(/(?:이익|손실|차익|차손)$/, '손익') : easy(r0, sg);
+  const own = !TH[t] && !['int', 'got', 'div'].includes(t) && g === '지분법과 관계기업', n = t === 'net' ? `${netOf(N).w.join(netOf(N).w.length > 2 ? ', ' : '과 ')}에서 거꾸로 움직인 것을 더한 손익` : t === 'val' && derIn([t, r0, a, b, g, src]) >= .95 ? `파생상품의 값이 바뀌어 생긴 ${e}` : t === 'fx' ? '환율' : own ? GN2[g] : t === 'eq' ? `${TH.eq} 몫(지분법)` : t === 'int' ? '빚의 이자' : t === 'got' ? '받은 이자' : t === 'div' ? '받은 배당' : t === 'imp' && (mix || rs !== sg) ? (sg > 0 ? '깎았던 자산의 값을 되돌린 이익' : sg < 0 ? '자산의 값을 깎은 손실' : '자산의 값을 깎거나 되돌린 손익') : TH[t] && (mix || rs && rs !== sg) ? `${TH[t]} ${e}` : rs && rs !== sg ? r0.replace(/(?:이익|손실|차익|차손)$/, '손익') : easy(r0, sg);
   return {k: t === 'fx' ? 'fx' : t === 'eq' || own ? 'eq' : 'item', t, g, n, raw, a, b, d: a - b, src};
 });
+/* 그 줄이 무엇 때문인지 보고서의 다른 주석에 적힌 것 (tools/niwhy.txt) */
+export const wyOf = (N, raw) => (N?.wy || []).find(z => new RegExp(z[0]).test(String(raw).replace(/\s/g, ''))) || null;
+const da9 = s => s.replace(/이에요\./g, '입니다.').replace(/예요\./g, '입니다.').replace(/했어요\./g, '했습니다.').replace(/있어요\./g, '있습니다.').replace(/없어요\./g, '없습니다.').replace(/커요\./g, '큽니다.');
 export function niName(N, r, y) {
   if (!N?.g?.length || !ok(r?.op, y?.op, r?.ni, y?.ni)) return null; const T = r.ni - y.ni, L = [{g: 'op', n: '영업이익', a: r.op, b: y.op}, ...N.g.map(([g, a, b]) => ({g, n: g, a, b}))].map(x => ({...x, d: x.a - x.b})); if (Math.abs(T) < 1 || Math.abs(T - L.reduce((s, x) => s + x.d, 0)) > Math.max(2, Math.abs(T) * .02)) return null;
   const same = a => a.filter(x => x.d * T > 0).sort((p, q) => Math.abs(q.d) - Math.abs(p.d)), top = same(L)[0], big = x => x && Math.abs(x.d) >= Math.abs(T) * .35; if (!big(top)) return null; let x;
@@ -37,10 +49,19 @@ export function niName(N, r, y) {
   if (k === 'op') s = [`영업이익이 ${up ? '늘어난' : '줄어든'} 것이에요`, `영업이익이 ${up ? '늘어난' : '줄어든'} 것입니다`];
   else if (k === 'tax') { const f = z => (z > 0 ? `${W(z)} 돌려받는 것` : `${W(z)} 내는 것`), g = `세금이${b > 0 ? ` ${W(b)} 돌려받던` : ` ${W(b)} 내던`} 것에서 ${ro(f(a))} 바뀐 것`; s = [`${g}이에요`, `${g}입니다`]; }
   else if (k === 'fx' || !one || k === 'eq' || k === 'stop' || k !== 'grp' && /손익$/.test(n)) s = [`${yeyo(n)}. ${SD(b)}에서 ${ro(SD(a))} ${one && v > .05 && w > .05 ? (v > w ? '늘었어요' : '줄었어요') : '바뀌었어요'}`, `${n}입니다. ${SD(b)}에서 ${ro(SD(a))} ${one && v > .05 && w > .05 ? (v > w ? '늘었습니다' : '줄었습니다') : '바뀌었습니다'}`];
-  else if (k === 'grp') s = [`${n}이에요. 그 속의 어느 줄 때문인지는 보고서의 표만으로 가릴 수 없어요`, `${n}입니다`];
+  else if (k === 'grp' && N.inr) { const [q, a1, b1, per] = N.inr, e = easy(q, a1 || b1), m = /^환율/.test(q) || q === '파생상품' ? `${q} 이익과 손실` : /손실$/.test(e) && a1 - b1 > 0 && a1 > 0 || /이익$/.test(e) && a1 < 0 ? e.replace(/(?:손실|이익)$/, '손익') : e, h = per === '9' ? '1~9월 숫자로 보면 그 속에서는' : '그 속에서는'; s = [`${n}이에요. ${h} ${m}의 몫이 가장 컸어요(${SD(b1)} → ${SD(a1)})`, `${n}입니다. ${h} ${m}의 몫이 가장 컸습니다(${SD(b1)} → ${SD(a1)})`]; }
+  else if (k === 'grp') s = [wyOf(N, raw) ? `${n}이에요` : `${n}이에요. 그 속의 어느 줄 때문인지는 보고서의 표만으로 가릴 수 없어요`, `${n}입니다`];
   else if (none) s = [`${n} ${W(a)}이에요`, `${n} ${W(a)}입니다`]; else s = [`${yeyo(n)}. ${W(b)}에서 ${ro(W(a))} ${v > w ? '늘었어요' : '줄었어요'}`, `${n}입니다. ${W(b)}에서 ${ro(W(a))} ${v > w ? '늘었습니다' : '줄었습니다'}`];
-  const j = /^잡/.test(raw) ? [' 무엇인지는 보고서의 이 표에 안 적혀 있어요.', ' 무엇인지는 보고서의 이 표에 적혀 있지 않습니다.'] : ['', ''], los = r.ni < 0 && y.ni < 0, pre = los ? `손실을 가장 크게 ${up ? '줄인' : '키운'} 것은 ` : `가장 크게 ${up ? '늘린' : '줄인'} 것은 `;
+  const wy = wyOf(N, raw), j = wy ? [` ${wy[1]}`, ` ${da9(wy[1])}`] : /^잡/.test(raw) ? [' 무엇인지는 보고서의 이 표에 안 적혀 있어요.', ' 무엇인지는 보고서의 이 표에 적혀 있지 않습니다.'] : ['', ''], los = r.ni < 0 && y.ni < 0, pre = los ? `손실을 가장 크게 ${up ? '줄인' : '키운'} 것은 ` : `가장 크게 ${up ? '늘린' : '줄인'} 것은 `;
   return {k, n, raw, a, b, d, T, say: `${pre}${s[0]}.${j[0]}`, da: `${los ? '' : '순이익을 '}${pre}${s[1]}.${j[1]}`};
+}
+/* 어쩌다 한 번 있는 손익(회사나 땅을 판 것, 자산의 값을 깎은 것, 소송, 싸게 산 차익)이 이번 석 달에 얼마나 들었나. 있으면 이름과 금액, 주석을 거의 다 읽었는데 없으면 없다고, 못 읽은 몫이 크면 아무 말도 하지 않는다. said 는 같은 묶음에서 이미 한 말 */
+const RARE = /소송|부의 ?영업권|염가매수|채무(?:면제|조정)|보험금|보험차익|위약금|과징금|합의금|손해배상|추징|종속.*처분|지배력/;
+export function rareSay(N, ni, said = '') {
+  if (!N?.th?.length || !ok(ni) || Math.abs(ni) < 3) return ''; const L = (N.th || []).filter(z => ['stake', 'sell', 'imp', 'retire'].includes(z[0]) || RARE.test(z[1])).map(z => [z, thOf({th: [z]})[0]?.n || easy(z[1], z[2])]), stop = (N.g || []).find(g => g[0] === '중단영업'), v = Math.abs(ni), big = L.filter(([z]) => Math.abs(z[2]) >= Math.max(3, v * .1)).sort((a, b) => Math.abs(b[0][2]) - Math.abs(a[0][2]));
+  if (big.length) { /* 이름은 이익인데 값이 손실이면(앞 분기에 적은 것을 줄여 적은 것) 말하지 않는다 (한국유니온제약 채무면제이익 −21억) */ const odd = z => /이익|차익|환입/.test(z[1]) && !/손실|손익/.test(z[1]) && z[2] < 0 || /손실|손상|전입/.test(z[1]) && !/이익|손익|환입/.test(z[1]) && z[2] > 0; const A = big.filter(([z]) => !['stake', 'sell', 'imp', 'retire'].includes(z[0]) ? !odd(z) : true).filter(([z, n]) => !said.includes(n) && !said.includes(z[1].replace(/\([^)]*\)/g, '').trim())).slice(0, 2); return A.length ? `어쩌다 한 번 있는 항목으로는 ${A.map(([z, n]) => `${n.replace(/ ?(?:이익|손실|손익)$/, '').replace(/손상차손$/, '값을 깎은')} ${SD(z[2])}`).join(', ')}이 들어 있어요.` : ''; }
+  /* n1: 기타손익 표의 줄을 모두 더해 맞춘 뒤 그런 항목이 없는 것을 본 곳 (tools/inrow.py) */ if (!N.n1 || stop && Math.abs(stop[1]) >= Math.max(1, v * .05) || unOf(N) > Math.max(1, v * .05) || L.some(([z]) => Math.abs(z[2]) >= Math.max(1, v * .05)) || /한 번에 크게|크게 들어간|비용으로 들어|이 들어 있어요/.test(said)) return '';
+  return '영업이익 아래에 회사나 땅을 판 이익, 자산의 값을 깎은 손실처럼 어쩌다 한 번 있는 큰 항목은 없었어요.';
 }
 /* 순이익이 얼마에서 얼마로 */
 export const niFrom = (r, y, da) => { const a = r.ni, b = y.ni, V = v => (v < 0 ? `순손실 ${W(v)}` : W(v)), g = b > 0 && a > 0 ? a / b - 1 : null, E = da ? ['늘었습니다', '줄었습니다', '바뀌었습니다', '거의 그대로입니다'] : ['늘었어요', '줄었어요', '바뀌었어요', '거의 그대로예요']; if (!ok(a, b)) return ''; if (g != null && Math.abs(g) < .005) return `순이익은 ${W(b) === W(a) ? '' : `${W(b)}에서 `}${ro(W(a))} ${E[3]}.`; if (a < 0 && b < 0) return `순손실은 ${W(a) === W(b) ? `${Math.abs(b).toFixed(1)}억 원` : W(b)}에서 ${ro(W(a) === W(b) ? `${Math.abs(a).toFixed(1)}억 원` : W(a))} ${a < b ? E[0] : E[1]}.`; if (V(a) === V(b)) { const n1 = v => `${Math.abs(v).toFixed(1)}억 원`; return `순이익은 ${n1(b)}에서 ${ro(n1(a))} ${g > 0 ? E[0] : E[1]}.`; } return `순이익은 ${V(b)}에서 ${ro(V(a))} ${g == null ? E[2] : g > 0 ? E[0] : E[1]}.`; };

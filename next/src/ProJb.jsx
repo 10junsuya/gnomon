@@ -7,7 +7,7 @@ import {jbOf, lineOf, srcs, news, apart, reasons, before, jbWon as won} from './
 import {useEvx, useFile, evEvery as evAll} from './ProEvh';
 import {delta, outflow, ev, top4, intro, cut1, LQ, FIN, NOEV} from './prodelta';
 import {firstDay, saidOf} from './mktday';
-import {niName} from './nicname';
+import {niName, rareSay} from './nicname';
 import {rawOf} from './evline';
 import {NOTE} from './ProSumx';
 import {noNum, agoOf, stale4} from './prowas';
@@ -17,6 +17,7 @@ import {insSay, landSay, equitySay, bigSay, oweSay} from './pronote';
 import {cutNow, again, away, splitNote, splitOf, splitSay} from './prosplit';
 import {mixOf} from './newco';
 import {tidy, gist} from './protidy';
+import {easy} from './easyq';
 import {pullAi, addWhy, whyAt} from './proai9';
 import './projb.css';
 
@@ -27,7 +28,9 @@ export function useJb(t) { const [, tick] = useState(0); useEffect(() => { const
 
 /* 까닭을 못 찾았다는 말은 줄 끝에 작은 글씨로 */
 const WHYNO = /\.? 회사가 적은 까닭은 찾지 못했어요\.?$/;
-const Groups = ({G, sel, setSel}) => G.map(g => <div key={g.h}><h3>{g.h}</h3><ul>{g.a.map(x => <li key={x.id}><button type="button" className={x.big ? 'b' : x.dim ? 'd' : ''} aria-pressed={sel === `j:${x.id}`} onClick={() => setSel(`j:${x.id}`)}>{x.who && <><b>{x.who}</b> </>}{x.s.replace(WHYNO, '')}{WHYNO.test(x.s) && <small>회사가 적은 까닭은 찾지 못했어요</small>}</button></li>)}</ul></div>);
+/* 쉬운 말로 옮기니 같아진 두 줄은 한 번만 (이오플로우) */
+const once9 = G => { const S = new Set(); return G.map(g => ({...g, a: g.a.filter(x => { const e = easy(x.s); if (e === x.s) return true; const k = e.replace(/^.*이렇게 설명해요[^.]*\. /, ''); if (S.has(k)) return false; S.add(k); return true; })})).filter(g => g.a.length); };
+const Groups = ({G, sel, setSel}) => once9(G).map(g => <div key={g.h}><h3>{g.h}</h3><ul>{g.a.map(x => <li key={x.id}><button type="button" className={x.big ? 'b' : x.dim ? 'd' : ''} aria-pressed={sel === `j:${x.id}`} onClick={() => setSel(`j:${x.id}`)}>{x.who && <><b>{x.who}</b> </>}{easy(x.s).replace(WHYNO, '')}{WHYNO.test(x.s) && <small>회사가 적은 까닭은 찾지 못했어요</small>}</button></li>)}</ul></div>);
 const T9 = '2026년 7월부터 나온 공시예요. 큰 것부터 네 갈래까지 적었어요.';
 /* 손으로 쓴 글이 이익이나 매출의 까닭을 말하는가 */
 const tells = c => !!c?.inv?.sec?.some(s => s.a && /이익|매출/.test(s.a) && /때문|덕분|영향|늘면서|줄면서|올라서|내려서|회사는/.test(s.a));
@@ -55,17 +58,19 @@ export function Three({t, P, D, c, sel, setSel}) {
   const e = headEv(E), d = firstDay(t, X, P.co[t], v => won(v / 1e8)), R = [s && {h: '이익', a: [{id: to?.id || 'y:gist', s}]}, X && {h: '큰 공시', a: [e || {id: 'y:noev', s: NOEV}]}, d && {h: '다가오는 날', a: [{id: `y:${d.id}`, s: d.s}]}].filter(Boolean);
   return R.length > 0 && <section className="jb top3" aria-label="먼저 볼 세 가지"><Groups G={R} sel={sel} setSel={setSel} /></section>;
 }
+/* 순이익 묶음의 끝에 어쩌다 한 번 있는 손익이 있는지 없는지 한 문장 (nicname.js 의 rareSay). 누르면 그 줄의 원문이 그대로 나온다 */
+const rare9 = (t, D, G, top) => { const i = G.findIndex(g => g.h === '순이익'); if (i < 0) return G; const a = G[i].a, all = G.map(g => g.a.map(x => x.s).join(' ')).join(' ') + ` ${top || ''}`, s = rareSay(globalThis.PROJB?.[t]?.niw, D?.[LQ]?.ni, all); if (!s) return G; const k = Math.max(a.findIndex(x => /niw$/.test(x.id)), 0) || a.length - 1; return G.map((g, j) => (j === i ? {...g, a: a.map((x, m) => (m === k ? {...x, s: `${x.s} ${s}`} : x))} : g)); };
 /* 상황 장부가 있는 회사는 장부로, 없는 회사는 재무와 공시를 셈한 것으로. 어느 회사든 나온다 */
 export function JbNews({t, P, D, c, sel, setSel}) {
   const bm = useFile('bm', 'PROBM', t), BA = bm === 1 && !P.fy?.[t] ? moves(window.PROBM?.[t]) : [], NW = niRow(t, (D?.[LQ]?.ni ?? 0) - (agoOf(D, LQ)?.ni ?? 0)), addN = L => (!NW ? L : L.map(g => (g.h !== '순이익' || g.a.some(x => /주석에서 순이익을/.test(x.s) || x.s.includes(NW.n)) ? g : {...g, a: [g.a[0], {id: 'y:nrow', s: NW.s}, ...g.a.slice(1).map(x => ({...x, s: x.s.replace(/ ?나머지 줄은 보고서의 표에서 확실하게 읽지 못했어요\./, '')}))]}))), BM = BA.length ? [{h: '자산과 빚', a: BA.map(x => ({id: `y:${x.id}`, s: x.s}))}] : [];
   const Z = useNews(t, P, D, c); if (!Z) return <section className="jb"><h2>이번 분기에 달라진 것</h2><p>불러오는 중이에요.</p></section>; const {J, E} = Z, e = headEv(E), [top, nn] = topOf(Z, P, t, D), said = x => /opw$/.test(x.id) && /영업(?:이익|손실)을 가장 크게/.test(top) || nn && (nn.k === 'item' && /nis$/.test(x.id) && new RegExp(`^주석에서 순이익을 [가-힣]+ 쪽으로 크게 움직인 항목은 [^→]*→[^→]*$`).test(x.s) && (x.s.includes(nn.raw) || x.s.includes(nn.n)) || nn.k === 'fx' && /nif$/.test(x.id) || ['item', 'fx'].includes(nn.k) && /niw$/.test(x.id) && Math.abs(Math.max(...x.L.filter(z => z.d * x.T > 0).map(z => Math.abs(z.d))) - Math.abs(nn.d)) <= Math.abs(nn.d) * .05), /* 위의 세 줄이 이미 말한 항목 하나뿐인 줄은 뺀다. 원문은 위 줄을 누르면 나온다 */ G = Z.G.map(g => (g.h === '큰 공시' ? {h: '다른 큰 공시', a: g.a.filter(x => x.id !== e?.id && !/noev$/.test(x.id))} : {...g, a: g.a.filter(x => x.id !== e?.id && !said(x))})).filter(g => g.a.length);
-  if (J) { if (!G.length) return null; return <section className="jb"><h2>이번 분기에 달라진 것 <small>2026년 3분기와 1년 전 3분기, {J.fs} 기준. 줄을 누르면 원문이 나와요</small></h2>{J.fs === '연결' && apart(J, D?.[LQ]) && <p>위 표는 회사만의 별도 숫자이고, 여기는 자회사를 더한 {J.fs} 숫자라 값이 달라요.</p>}<Groups G={[...addN(lean(tidy(G, D?.[LQ], agoOf(D, LQ)), outflow(P, t, D))), ...BM]} sel={sel} setSel={setSel} /></section>; }
+  if (J) { if (!G.length) return null; return <section className="jb"><h2>이번 분기에 달라진 것 <small>2026년 3분기와 1년 전 3분기, {J.fs} 기준. 줄을 누르면 원문이 나와요</small></h2>{J.fs === '연결' && apart(J, D?.[LQ]) && <p>위 표는 회사만의 별도 숫자이고, 여기는 자회사를 더한 {J.fs} 숫자라 값이 달라요.</p>}<Groups G={[...rare9(t, D, addN(lean(tidy(G, D?.[LQ], agoOf(D, LQ)), outflow(P, t, D))), top), ...BM]} sel={sel} setSel={setSel} /></section>; }
   const none = ['rev', 'op', 'ni'].every(k => D?.[LQ]?.[k] == null), why = noNum(P, t) || (D?.[LQ] && none ? '이번 분기의 매출과 이익을 보고서에서 읽지 못해 비웠어요.' : '이 회사의 2026년 3분기 숫자를 아직 받지 못했어요.');   /* 숫자가 없으면 빈 제목만 두지 않고 까닭을 말한다 (신한서부티엔디리츠) */
   /* 결산을 자주 하는 리츠: 보고서에 적힌 기간 그대로 말한다 (롯데리츠 7~9월). src/reit9.json 은 tools/reit9.py */
   const RT = REIT9[t]?.r, per = z => { const [a, b] = z.split('~').map(x => x.split('.')); return `${a[0]}년 ${+a[1]}월부터 ${a[0] === b[0] ? '' : `${b[0]}년 `}${+b[1]}월까지`; }, W = v => (v == null ? '(보고서에서 읽지 못했어요)' : v < 0 ? `${won(-v)} 손실` : won(v));
   if (RT && (!Z.G.length || none)) { const o = E.filter(x => x.id !== e?.id); return <section className="jb"><h2>이번 분기에 달라진 것</h2><p>이 회사는 결산을 1년에 두 번이나 네 번 해요. 그래서 1년 전 같은 때와 견주지 않고 보고서에 적힌 기간 그대로 적었어요.</p><ul>{RT.map(([z, a, b, c]) => <li key={z}><p>{per(z)}: 영업수익 {W(a)}, 영업이익 {W(b)}, 순이익 {W(c)}</p></li>)}</ul>{o.length > 0 && <Groups G={[{h: '다른 큰 공시', a: o}]} sel={sel} setSel={setSel} />}</section>; }
   if (!Z.G.length || none) { const o = E.filter(x => x.id !== e?.id); return <section className="jb"><h2>이번 분기에 달라진 것</h2><p>{why}{/견주지 않아요\.$/.test(why) ? '' : ' 그래서 1년 전과 견주지 않았어요.'}</p>{o.length > 0 && <Groups G={[{h: '다른 큰 공시', a: o}]} sel={sel} setSel={setSel} />}</section>; }
-  return <section className="jb"><h2>이번 분기에 달라진 것 <small>2026년 3분기와 1년 전 3분기, {P.own?.includes(t) ? '이번 보고서의 별도' : P.co[t][3]} 기준. 재무와 공시를 셈한 사실이에요</small></h2><Groups G={[...addN(lean(tidy(G, D?.[LQ], agoOf(D, LQ)), outflow(P, t, D))), ...BM]} sel={sel} setSel={setSel} /></section>;
+  return <section className="jb"><h2>이번 분기에 달라진 것 <small>2026년 3분기와 1년 전 3분기, {P.own?.includes(t) ? '이번 보고서의 별도' : P.co[t][3]} 기준. 재무와 공시를 셈한 사실이에요</small></h2><Groups G={[...rare9(t, D, addN(lean(tidy(G, D?.[LQ], agoOf(D, LQ)), outflow(P, t, D))), top), ...BM]} sel={sel} setSel={setSel} /></section>;
 }
 const nt0 = (G, h, id, s) => { const g = G.find(x => x.h === h); if (g) g.a.splice(1, 0, {id, s}); };
 /* 소개에 적은 나누고 합친 일은 바로 아래 줄에 또 있으므로, 거기 적힐 것이면 소개에서는 짧게 */

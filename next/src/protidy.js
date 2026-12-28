@@ -1,5 +1,5 @@
 // 개요의 되풀이를 줄이고 첫 줄을 만든다. 숫자를 새로 만들지 않는다: 이미 적은 금액을 빼거나, 같은 문장을 한 번만 남기거나, 방향만 말한다. 시험: node tools/test_tidy.mjs
-import {niName, niFrom} from './nicname.js';
+import {niName, niFrom, netOf} from './nicname.js';
 import {fair, hedged} from './proniask.js';
 import {won} from './proopw.js';
 const ok = (...a) => a.every(v => v != null && isFinite(v)), bat = s => { const c = String(s).replace(/(?:\([^)]*\))+$|[^가-힣A-Za-z0-9]+$/g, '').trim().at(-1)?.charCodeAt(0); return c >= 0xac00 && c <= 0xd7a3 ? (c - 0xac00) % 28 : 0; };
@@ -49,6 +49,6 @@ export function gist(r, y, G, mix, W) {
   if (!r || !y) return ''; const R = dir(r.rev, y.rev), O = dir(r.op, y.op), N = dir(r.ni, y.ni), all = G.flatMap(g => g.a), A = [];
   if (R && O) A.push(good(R) && good(O) && R[0] === 'u' && O[0] === 'u' ? `매출과 영업이익이 모두 늘었어요.` : /^dn/.test(R) && /^dn/.test(O) ? `매출과 영업이익이 모두 줄었어요.` : `${MID[R]('매출')}, ${FIN[O]('영업이익')}.`); else if (R) A.push(`${FIN[R]('매출')}.`); else if (O) A.push(`${FIN[O]('영업이익')}.`);
   const ow = all.find(x => /opw$/.test(x.id)), n0 = niName(W, r, y), nn = fair(W, n0); if (N0(r, y)) A.push(niFrom(r, y));
-  if (!A.length) return ''; if (nn) A.push(nn.say); else if (n0) A.push(hedged(W, n0) ? '환율과 파생상품 손익은 서로 메우는 쪽으로 움직여서 하나만 까닭으로 꼽지 않았어요.' : n0.k === 'op' ? '' : both(W, r, y)); if (!A.at(-1)) A.pop(); if ((!nn || nn.k === 'op') && O && O !== 'eq' && !/1$/.test(O)) { const s = ow && opSay({...ow, los: r.op < 0 && y.op < 0}); if (s) { if (nn) A.pop(); A.push(s); } }
+  if (!A.length) return ''; if (nn) A.push(nn.say); else if (n0) A.push(hedged(W, n0) || n0.k !== 'op' && netOf(W) ? '환율과 파생상품 손익은 서로 메우는 쪽으로 움직여서 하나만 까닭으로 꼽지 않았어요.' : n0.k === 'op' ? '' : both(W, r, y)); if (!A.at(-1)) A.pop(); if ((!nn || nn.k === 'op') && O && O !== 'eq' && !/1$/.test(O)) { const s = ow && opSay({...ow, los: r.op < 0 && y.op < 0}); if (s) { if (nn) A.pop(); A.push(s); } }
   if (mix) A.push(`${iga(mix.head)} 섞인 숫자예요.`); return A.join(' ').replace(/에서 (?:순손실 |순이익 )?0원으로/, '에서 거의 0원으로').replace(/ 그 속의 어느 줄 때문인지는 보고서의 표만으로 가릴 수 없어요\./, m => (all.some(x => /^주석에서 순이익을/.test(x.s)) ? '' : m)).replace(/매출은 비슷한 적자고/, '매출은 아직 거의 없고').replace(/매출은 비슷한 적자예요/, '매출은 아직 거의 없어요').replace(/매출(은|이) 적자로 바뀌/, '매출$1 마이너스로 바뀌').replace(/매출은 흑자로 바뀌고/, y.rev < 0 ? '매출은 플러스로 바뀌고' : '1년 전에는 거의 없던 매출이 생기고').replace(/매출은 흑자로 바뀌었어요/, y.rev < 0 ? '매출은 플러스로 바뀌었어요' : '1년 전에는 거의 없던 매출이 생겼어요');
 }
