@@ -31,6 +31,13 @@ def plain(n, x, name):
             if z and '새로 산' in z and re.search('부채|차입|사채|잉여금|자본', name): return None
             return z
     return None
+core = lambda n: re.sub(r'비?유동성?|[단장]기|금융|상품|기타의?|\W', '', n)  # 줄 이름과 같은 말이면 까닭이 아님(지니너스 유동파생상품부채 = 유동파생금융부채)
+KIN = '관계기업|종속기업|공동기업|지분법'
+def which(c, name):
+    """이름 칸이 여럿인 줄에서 무엇의 이름을 부를지: 관계기업은 회사 이름(첫 칸, 뒤 칸은 나라와 하는 일), 청구권과 옵션은 권리 이름(첫 칸), 나머지는 숫자에 가장 가까운 칸"""
+    c = [re.sub(r'(?<=[가-힣]) (?=[가-힣](?: |$|\())', '', z) if re.match(r'[가-힣](?: [가-힣])+(?: |$|\()', z) else z for z in c]  # '상 품'처럼 띄어 쓴 이름. 못 알아보면 앞 칸의 사업부문을 부른다(미래반도체 '전사')
+    T = [z for z in c if re.search('[가-힣A-Za-z]{2}', z)]
+    return '' if not T else T[0] if re.search(KIN, name) or re.search('청구권|옵션', T[0]) else T[-1]
 def tables(L):
     i = 0; u = None
     while i < len(L):
@@ -47,7 +54,7 @@ def tables(L):
 TOT = re.compile(r'총 ?포괄|합 ?계|총계|총액|거래 ?총|자본 ?(?:의)? ?(?:증가|증감|변동)|소유주와의|소 ?계|^기타포괄손익$|^포괄손익$')
 def solve(A, a, b, name, eq=0):
     """A: 표들. a 작년 말, b 9월 말 (억)"""
-    D = b - a; best = None
+    D = b - a; best = alt = None
     for i, T, u in A:
         if not u: continue
         q = lambda x, y: abs(x * u - y) <= max(1.6 * u, 1e-6)
@@ -92,11 +99,15 @@ def solve(A, a, b, name, eq=0):
                     sb = sa = 0; P = []
                     for g in range(h - 1, max(-1, h - 30), -1):
                         r2, v2, f2 = R[g]; kk, mm = k - len(r) + len(r2), m - len(r) + len(r2)
-                        if f2 is None or not (0 < kk < len(v2) and 0 < mm < len(v2)) or v2[kk] is None or v2[mm] is None: break
-                        sb += v2[kk]; sa += v2[mm]; P.append((clean(next((c for c in reversed(r2[:min(kk, mm)]) if re.search('[가-힣A-Za-z]{2}', c)), '')), v2[mm] * u, v2[kk] * u))
+                        if f2 is None or not (0 < kk < len(v2) and 0 < mm < len(v2)) or v2[kk] is None or v2[mm] is None or OP.search(clean(r2[0])): break  # 기초 줄이 있으면 내역표가 아니라 변동표(테라젠이텍스 매각예정: 평가손실을 '줄어든 항목'으로 말하던 것)
+                        sb += v2[kk]; sa += v2[mm]; P.append((clean(which(r2[:min(kk, mm)], name)), v2[mm] * u, v2[kk] * u))
                         if len(P) >= 2 and abs(sb - v[k]) <= 1.1 * len(P) + 1 and abs(sa - v[m]) <= 1.1 * len(P) + 1:
+                            U9 = g - 1  # 더한 줄 바로 위에 기초 줄이 있으면(기초가 0) 역시 변동표(그래피 '사업결합')
+                            if U9 >= 0 and (OP.search(clean(R[U9][0][0])) or R[U9][2] is not None and OP.search(clean(which(R[U9][0], name)))): break
                             X = max(P, key=lambda p: (p[2] - p[1]) * (1 if D > 0 else -1))
-                            if (X[2] - X[1]) * D > 0 and abs(X[2] - X[1]) >= .5 * abs(D) and max(abs(X[1]), abs(X[2])) <= 1.1 * max(abs(a), abs(b)) and not BADN.search(X[0]) and not DROP.search(X[0]) and 2 <= len(X[0]) <= 30 and re.sub(r'\W', '', X[0]) not in re.sub(r'\W', '', name): return ['part', X[0], round(X[1], 2), round(X[2], 2)]
+                            if (X[2] - X[1]) * D > 0 and abs(X[2] - X[1]) >= .5 * abs(D) and max(abs(X[1]), abs(X[2])) <= 1.1 * max(abs(a), abs(b)) and not BADN.search(X[0]) and not DROP.search(X[0]) and 2 <= len(X[0]) <= 30 and re.sub(r'\W', '', X[0]) not in re.sub(r'\W', '', name) and core(X[0]) != core(name) and not (re.fullmatch('(?:일반 ?)?(?:수취)?채권|외상매출금|고객과의 계약에서 생긴 매출채권', X[0]) and re.fullmatch(r'\W*(?:유동 ?|단기)?매출채권', name)):
+                                if re.search(KIN, name) or any(re.fullmatch('(?:합|총|소) ?계|전체', clean(R[y][0][0])) for y in range(g, h)): alt = alt or ['part', X[0], round(X[1], 2), round(X[2], 2)]; break  # 관계기업은 '판 것, 산 것'이 회사 이름보다 까닭에 가까워 변동표를 먼저 본다. 사업부문별 표의 '합계' 묶음도 더 잘게 나눈 표가 뒤에 있으면 그것을(한화갤러리아 '용지')
+                                return ['part', X[0], round(X[1], 2), round(X[2], 2)]
                             break
         if best: break
     if best:
@@ -106,7 +117,7 @@ def solve(A, a, b, name, eq=0):
         if S and abs(S[0][1]) >= .5 * abs(D) and abs(S[0][1]) >= max(abs(x) for _, x in G) - 1e-9:
             Z = [(plain(n, x, name), n, round(x, 2)) for n, x in S[:2]]
             if Z[0][0]: return ['roll', [list(z) for z in Z if z[0] and (z is Z[0] or z[0] != Z[0][0])]]
-    return None
+    return alt
 def main():
     F = next((a for a in sys.argv[1:] if not a.startswith('-') and not a.isdigit()), '/tmp/ai30/g/fil'); cnt = '--count' in sys.argv; n = {'roll': 0, 'part': 0}; none = 0; ex = []
     for p in sorted(glob.glob(BM + '/*.js')):
