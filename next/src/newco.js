@@ -54,3 +54,5 @@ export function mixOf(t, {rev, was} = {}) {
   o.inv = I.length ? `새로 합친 ${inm}의 재고도 들어 있습니다. 합칠 때 그 재고는 ${won(v)}이었습니다.` : `새로 합친 ${n}의 재고가 섞였을 수 있습니다. 얼마인지는 보고서에서 찾지 못했습니다.`; o.iv = I.length ? v : null; o.cost = `새로 합친 ${n}의 매출과 원가가 섞인 숫자입니다.`;
   for (const k of ['rev', 'inv', 'cost']) { o[k + 'Say'] = o[k]; o[k] = yo(o[k]); } return o;
 }
+/* 공시에 처음 적은 금액과, 다 산 뒤 3분기보고서에 적은 값(이전대가)이 5% 넘게 다른 것 (DN오토모티브 Heller 2,533억 → 3,350억). 공시 줄 → 억 원 또는 null */
+const LT = {}; export const laterOf = i => { if (!i?.amt || i.ty !== 'ma') return null; if (!LT.m) { LT.m = new Map(); for (const c of Object.values(N.co)) for (const z of c.in || []) if (z.no && z.k === 'buy' && z.c === 1 && !z.b) LT.m.set(z.no, z); } const z = LT.m.get(i.no) || (i.fix || []).map(f => LT.m.get(f[1])).find(Boolean), v = z && (z.pr || z.a), a = i.amt / 1e8; return v > 0 && Math.abs(v / a - 1) > .05 && v / a < 5 && v / a > .2 ? v : null; };

@@ -148,7 +148,7 @@ def table(R, pre, unit, tp=''):
             for q in (e for q0 in pieces(re.sub(r'(?<=[가-힣A-Za-z)])(?:와|과) (?=[가-힣A-Z(㈜])| 및 |(?<=[가-힣]㈜) (?=[가-힣]{2,}㈜|㈜[가-힣])', ', ', re.sub(r'\(\*+\d*\)(?=\s*\S)', ', ', row[sup[0]]))) for e in (q0.split('/') if re.fullmatch(r'[^/]{5,}/[^/]{5,}', q0) else [q0])):
                 q = clean(q); m = re.match(r'(?:국내|중국|일본|미국|독일|베트남|인도|태국|유럽|대만)(?=[가-힣A-Z(㈜])(.{3,})$', q)
                 if m and KN and KN.why(q)[:2] != 'co' and KN.why(m[1])[:3] == 'co:': q = m[1]   # '중국사조동아원'처럼 나라와 회사가 붙은 것
-                if q and (good(q) == 1 or KN and (KN.why(q)[:3] == 'co:' or KN.why(q) == 'law' and re.fullmatch(r'[가-힣]{2,10}(?:주식회사|㈜|\(주\))|(?:주식회사|㈜|\(주\)) ?[가-힣]{2,10}', q)) or re.fullmatch(r'[가-힣]{2,10}(?:\([가-힣]{2,4}\))? ?[가-힣]{0,12} ?유한(?:책임)?(?:회사|공사)', q)) and (LAW.search(q) or not NOSUP.search(q)) and not OGEN.search(q):
+                if q and (good(q) == 1 or KN and (KN.why(q)[:3] == 'co:' or KN.why(q) == 'law' and re.fullmatch(r'[가-힣]{2,10}(?:주식회사|㈜|\(주\))|(?:주식회사|㈜|\(주\)) ?[가-힣]{2,10}', q)) or re.fullmatch(r'[A-Z][A-Z&]{1,7} ?(?:주식회사|㈜|\(주\))|(?:주식회사|㈜|\(주\)) ?[A-Z][A-Z&]{1,7}', q) or re.fullmatch(r'[가-힣]{2,10}(?:\([가-힣]{2,4}\))? ?[가-힣]{0,12} ?유한(?:책임)?(?:회사|공사)', q)) and (LAW.search(q) or not NOSUP.search(q)) and not OGEN.search(q):
                     w = q.split(' ')
                     if len(w) == 1 and KN and KN.why(q)[:2] != 'co': w = next(([q[:j], q[j:]] for j in range(3, len(q) - 2) if KN.why(q[:j])[:3] == KN.why(q[j:])[:3] == 'co:'), w)   # 줄바꿈이 사라져 붙은 두 이름
                     m = re.fullmatch(r'(.*[a-z]{3})([가-힣]{2,}(?:정밀|산업|상사|전자|화학|금속|물산|공업))', q)
@@ -465,7 +465,7 @@ def main(src, deals, dst):
                         if old and max(old) < int(y[:4]): n['지난해 줄'] += not tidy; continue
                         if re.fullmatch(r'아시아|미주|유럽|중국|북미|미국|내수|수출|한국|인도|일본|베트남|멕시코|브라질|동남아|중동', z['i']): n['지역 이름뿐인 줄'] += not tidy; continue
                         if not z['un']: u = re.search(r'(백만|천|억)? ?원(?=\)|,|$)', z['h'] + ' ' + L[z['l']]); z['un'] = u[0].replace(' ', '') if u and (u[1] or '(원)' in z['h']) else '?'   # 표 위에 단위가 없으면 머리 칸에서
-                        z['s'] = [q for q in (re.sub(r' 매입$', '', q) for q in z['s']) if not BADS.search(q) and not NOSUP.search(re.sub(r'(?<=.........)주식회사$', '', q.replace(' ', ''))) and not ORG.match(q) and norm(q) != norm(x['name']) and K.co.get(norm(q)) != f[:6]]; z['q'] = src_[z['l']][:300]; z['ar'] = around(L, z['l']); z['c'] = [K.co.get(norm(q), '') for q in z['s']]; a.append(z)
+                        z['s'] = [q for q in (re.sub(r' 매입$', '', q) for q in z['s']) if not BADS.search(q) and not NOSUP.search(re.sub(r'(?:(?<=.........)|(?<=[A-Z&]{2}))주식회사$', '', q.replace(' ', ''))) and not ORG.match(q) and norm(q) != norm(x['name']) and K.co.get(norm(q)) != f[:6]]; z['q'] = src_[z['l']][:300]; z['ar'] = around(L, z['l']); z['c'] = [K.co.get(norm(q), '') for q in z['s']]; a.append(z)
             if not a and not tidy: a = again(x['reports'][y]['biz'], K, x['name'], f[:6]); two = bool(a)
             if tidy:   # 나라 이름이 줄줄이 있는 표는 같은 것을 산 나라로 다시 나눈 것이에요
                 cn = collections.Counter(z['tb'] for z in a if LAND.match(z['i']) or z['i'] in ('영국', '프랑스', '대만', '이탈리아', '스위스')); al = collections.Counter(z['tb'] for z in a); a = [z for z in a if cn[z['tb']] * 3 < al[z['tb']]]

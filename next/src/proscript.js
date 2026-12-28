@@ -1,5 +1,6 @@
 // 실적 발표 대본. 소리 내어 읽을 수 있는 문장만 넣는다. 숫자가 든 문장은 공시된 숫자로 채우고, 까닭과 전망은 회사만 아는 것이라 "[… 적어 주세요]"로 비워 둔다.
 // 읽을 수 없는 이름(잘린 이름, 여러 공장을 붙인 이름), 어느 것인지 모를 숫자(같은 이름이 둘), 견준 기준이 없는 숫자는 문장에 넣지 않는다. 시험: tools/test_say.mjs
+import {mateAll} from './mate.js';
 import {rateOf, won, pc} from './ProFact';
 import {buyNow, inNow, impAt, called, who, con, bat as bat0, back, evOf, plant, shifted, SOFT, statesOf, spoken, fitOf, withOp, splitNow, backItem, opItem, outdone, won9, bigBought, manyCon} from './proask';
 import {shifted as movedCo} from './scope';
@@ -224,6 +225,7 @@ const ST = statesOf(t), aud = ST.find(x => x.k === 'audit' && x.live);
   add({id: 'next', who: CEO, h: '앞으로', blank: ask1('다음 분기를 어떻게 보는지를', '숫자를 말하려면 먼저 공시해야 하는지 확인하세요.', '○○ 주문이 이어지고 있고, ○월부터 새 공장이 돌아갑니다')});
   add({id: 'close', who: IR, h: '맺는 말', s: ['이상으로 발표를 마치겠습니다. 이제 질문을 받겠습니다.']});
   /* 다른 분기의 보고서에서 온 문장은 여기서 모두 빠진다. from: 문장마다 자료의 분기('' 는 날짜를 말하는 공시) */
+  if (LQ === '2026Q3') for (const x of out) { const y = mateAll(t, x.s); if (y.length !== x.s.length) x.s = y; }
   for (const x of out) { x.s = x.s.filter(z => !FROM.get(z) || FROM.get(z) === LQ); x.from = x.s.map(z => FROM.get(z) ?? LQ); }
   const L1 = out.filter(x => x.s.length || x.blank).map(x => (x.id === 'state' || !mine || x.id !== 'biz' ? x : {...x, n: []}));
   const L2 = sayAi(t, scriptAid(J, L1), LQ); if (c[4] !== '12') for (const x of L2) { x.s = x.s.map(z => fyFix(P, t, z)); if (x.blank) x.blank = fyFix(P, t, x.blank); }

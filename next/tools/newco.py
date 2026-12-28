@@ -389,6 +389,12 @@ def judge(o):
     if o.get('b') is None and not (not kin and re.search(r'인수|경영권|지배지분|최대주주', o.get('aim') or '') or rel == '-' and not re.search(r'현지|법인|생산 ?거점|공장', o.get('aim') or '')): return 'more' if kin and (p or 0) >= 50 else ''
     if (p or 0) >= 50: return 'buy'
     nt = o.get('nt') or {}; return 'buy' if (p or 0) >= 15 and nt.get('f') and (nt.get('s') is not None or o.get('two') == 'in') and not (b or 0) >= 50 else ''   # 절반이 안 돼도 지배한다고 적은 곳 (태광산업의 애경산업)
+def lone(t, pr):
+    """이전대가 줄에 금액이 하나뿐이고 그것이 pr 인가. 여러 회사를 나란히 적은 표에서는 어느 회사 것인지 모른다 (엔씨 JustPlay 1,411억은 딴 회사의 칸)"""
+    for l in re.findall(r'(?m)^[^\n]*이전 ?대가[^\n]*\|[^\n]*$', t):
+        v = [float(re.sub(r'[^\d.]', '', c)) for c in l.split('|')[1:] if re.fullmatch(r'\s*\(?[\d,]+(?:\.\d+)?\)?\s*', c)]
+        if len(v) == 1 and any(abs(v[0] * u - pr) <= max(.6, pr * .001) for u in (1e-2, 1e-5, 1e-8)): return True
+    return False
 def main(src, dc):
     import multiprocessing as mp
     s = open(H + '/../public/prokr.js', encoding='utf8').read(); P = json.JSONDecoder().raw_decode(s[s.index('{'):])[0]; A = []; asof = ''
@@ -418,6 +424,7 @@ def main(src, dc):
             if k == 'buy' and c1 and (q := o.get('sm')) and not (o.get('y') and o['y'][0] and not .15 < q[2] / o['y'][0] < 6) and not (o.get('y') and o['y'][1] > 1 and q[0] > o['y'][1] * 2.5): z.update(tv=q[0], tn=q[1], tz=q[3])
             if nt.get('f') and o.get('d') and o.get('b') and o['d'] > nt['f'] and (o['d'][:6] > nt['f'][:6]) and tab is not None and o['b'] >= 20 and nt.get('pr'): z['an'] = 1; z['a'], z['r'], z['mo'] = round(nt['pr'], 1), None, [[o['d'], o['a'], o['p'], o['e']]]; z['d'] = z['no'] = None; z['e'] = ''
             if z.get('as') and z.get('a') and z['as'] < z['a'] * .05: z['as'] = None
+            if k == 'buy' and c1 and o.get('a') and nt.get('pr') and not o.get('b') and abs(nt['pr'] / o['a'] - 1) > .05: z['pr'] = round(nt['pr'], 1)   # 공시한 금액과 3분기보고서의 이전대가가 다른 것
             for q in ('s', 'g', 'iv', 'as'):
                 if z.get(q) is not None: z[q] = round(z[q], 2)
             z['y1'] = int(k == 'more' and o.get('two') == 'in')
@@ -484,5 +491,9 @@ def main(src, dc):
     for o in O.values():
         for z in o.get('in', []):
             if z['k'] == 'buy' and z.get('m') and not z.get('iv') and (q := same.get((z['n'], (z.get('no') or '')[:4]))): z['iv'] = q
+    for c, o in O.items():
+        L9 = [z for z in o.get('in', []) if z.get('pr')]
+        if L9:
+            t9 = gzip.open(f'{src}/{c}.txt.gz', 'rt', errors='replace').read(); [z.pop('pr') for z in L9 if not lone(t9, z['pr']) or not .5 < z['pr'] / z['a'] < 2]
     json.dump({'asof': asof, 'co': O}, open(os.environ.get('NEWCO') or H + '/../src/newco.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':')); print(len(O), '곳', dict(n), asof)
 if __name__ == '__main__': main(*sys.argv[1:3])

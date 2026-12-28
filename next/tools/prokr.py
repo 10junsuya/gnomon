@@ -181,6 +181,20 @@ for c, L in (json.load(open(HERE + '/acctfill.json')) if os.path.exists(HERE + '
         if not m: M.append(m := [i, w, [], []]); M.sort(key=lambda m: m[:2])
         m[2].append(C[k]); acct.setdefault(c, []).append([i, C[k], e['nm'], e['t']])
         if e.get('n9'): n9.setdefault(c, {}).setdefault(k, [r1(x * 1e8) for x in e['n9']])
+# 같은 줄의 다른 칸이나 한 해 − 1~9월로 셈할 수 있는데 빈 칸 (colfill.json, 만드는 것 tools/colfill.py). 빈칸에만, 까닭이 있어 비운 칸은 colfill 이 다시 증명한 4분기만
+nf = 0
+for c, L in (json.load(open(HERE + '/colfill.json')) if os.path.exists(HERE + '/colfill.json') and 'NOCOL' not in os.environ else {}).items():
+    if c not in co: continue
+    v = co[c]
+    for e in L:
+        i, k = Q.index(e['q']), e['k']; r = v[7][i - v[6]] if 0 <= i - v[6] < len(v[7]) else None
+        if r is None or r[C[k]] is not None: continue
+        r[C[k]] = r1(e['v'] * 1e8) + 0; nf += 1; bad[:] = [b for b in bad if not (b[0] == c and b[2] == e['q'] and b[3] == k)]
+        for m in mark.get(c, []):
+            if m[0] == i and C[k] in m[3]: m[3].remove(C[k])
+        if not e.get('q4'): acct.setdefault(c, []).append([i, C[k], e['nm'], e['t']])
+        if e.get('n9'): n9.setdefault(c, {}).setdefault(k, [r1(x * 1e8) for x in e['n9']])
+print('같은 줄이나 한 해 − 1~9월로 채운 칸', nf)
 print('두뇌가 읽은 원문 줄로 채운 칸', sum(map(len, acct.values())), '회사', len(acct), dict(collections.Counter(f"{cols[x[1]]} {Q[x[0]]}" for L in acct.values() for x in L)), '안 채움', dict(skip))
 json.dump(bad, open(HERE + '/prokr-비운칸.json', 'w'), ensure_ascii=False, indent=0)
 # 개별 재무제표로 받은 회사 가운데, 같은 분기의 DART 주요 계정(연결이 있으면 연결)이 5% 넘게 다른 곳. 숫자는 섞지 않고 화면에 알리기만 한다: sep[종목코드] = [[분기 번호, 매출, 영업이익, 자산총계]]

@@ -30,7 +30,7 @@ const glance = (x, s) => s.replace(/(습니다|입니다)\.$/, z => (z === '입�
 const newSaid = (x, s) => [...L.nc.bigBuys(x.t), ...L.nc.lastYear(x.t)].some(z => z.say.includes(s)) || (m => !!m && ['revSay', 'invSay', 'costSay'].some(k => m[k].includes(s)))(L.nc.mixOf(x.t, {rev: x.q.rev, was: x.y.rev}));
 const saidState = (t, s) => L.ask.statesOf(t).some(x => (L.delistOf(t, x)?.s || '').includes(s)) || (L.nb.impOf(t)?.say || '').includes(s) || L.ask.statesOf(t).some(x => L.ask.spoken(x).includes(s));
 const OW2 = x => x.J?.opw, nz = s => s.replace(/\([^)]*\)/g, '').trim();
-import {netOk, ADD, bareWy} from './netok.mjs';
+import {netOk, ADD, MATE, mateOk, bareWy} from './netok.mjs';
 import {insideBad, goneOk, inNi, insAny, hasItem, overOk, fxIn} from './insideok.mjs';
 const why3 = x => { const {q, y} = x, g = o => o.rev - o.cogs, T = q.op - y.op, L = [['vol', (q.rev - y.rev) * g(y) / y.rev], ['rate', q.rev * (g(q) / q.rev - g(y) / y.rev)], ['sga', y.sga - q.sga], ...(P.etc?.[x.t]?.[1] || []).map(z => ['etc', z[2] - z[1]])].filter(z => z[1] * T > 0).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])); return L[0] || ['']; };
 const nowOk = (x, n, a, p, sep) => { const z = x.f?.now, c = s => String(s || '').replace(/\s|\([^)]*\)/g, ''); if (!z || !!sep !== !!z.sep) return false; const L = z.r.filter(r => r[3] > 0 && (c(r[1]) === c(n) || c(r[0].split(', ')[0] + r[1]) === c(n))), v = L.reduce((s, r) => s + r[3], 0), q = L.reduce((s, r) => s + r[4], 0); return [[v, q], ...L.map(r => [r[3], r[4]])].some(([v, q]) => is(a, v) && Math.abs(q - parseFloat(p)) <= .06); };
@@ -61,6 +61,7 @@ const R = [
   [`^영업이익과 순이익이 모두 (적자로|흑자로) 돌아섰습니다\\.$`, (x, w) => ['op', 'ni'].every(k => (w[0] === '적') === x.q[k] < 0 && x.q[k] < 0 !== x.y[k] < 0)],
   /* "그 안에서", "여기에는": 앞에서 말한 줄의 속인지 원문 줄로 다시 더한다 (tools/insideok.mjs). 앞 글은 test_inside 가 함께 본다 */
   ['^(그 안에서는 .+ 가장 큽니다|(?:기타손익|금융손익)을 모두 더해 보면 .+|그 안에서 1년 전보다 .+|(?:여기|기타손익|금융손익)에(?:는|도) .+)\\.$', (x, s) => ['기타손익', '금융손익'].some(g => ['', '모르는'].includes(insideBad(x.t, s + '.', g).slice(0, 3)) || / 달라진 것은 [^0-9]+입니다$/.test(s) || / 달라진 것은 땅, 건물, 설비를 판 \\S+입니다$/.test(s))],
+  [`${MATE}${M} (늘려서|줄여서), 둘을 더하면 (.+)\\.$`, (x, g, h, v, w, r) => mateOk(x.t, g, h, v, w, r, is)],
   [`${ADD}${M}입니다\\.$`, (x, n, w, v) => netOk(globalThis.PROJB?.[x.t]?.niw, n, w, v, is)],
   ['^거꾸로 (깎은|더한) 항목도 있어, 모두 더하면 그보다 작습니다\\.$', (x, w) => overOk(x.t, w)],
   ['^1년 전 (.+? 원)에서 이번 석 달 (.+? 원)(?:으로|로) 줄었습니다\\.$', (x, a, b) => insAny(x.t, a, b)],

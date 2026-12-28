@@ -14,6 +14,7 @@ def theme(n):
     if '매출채권' in q: return q
     # 공정가치나 파생이라는 이름이 붙어도 이자, 배당, 판 것, 거래해서 난 것은 값이 바뀐 것이 아니다 (서울도시가스: 공정가치 금융자산의 이자수익 38.9억을 평가이익에 더해 51억이라고 했다)
     if re.search(r'이자(?!율)', q): return 'got' if re.search(r'수익$|이익$', q) else 'int' if re.search(r'비용|원가', q) else q
+    if re.fullmatch(r'잡(?:이익|손실|수익|비용|수입|손익)', q): return '잡'   # 잡손실만 읽고 잡이익을 빼던 것 (한국타이어 331억 이익 → 77억 손실이 아니라 19억 손실 → 63억 손실)
     if '배당' in q: return 'div'
     if re.search(r'공정가치|파생|선도|선물|스왑|옵션', q) and not re.search('평가', q):
         if re.search(r'파생|선도|선물|스왑|옵션', q): return 'dsell' if re.search(r'거래(?!일)|처분|정산|결제|청산', q) else 'dmix'

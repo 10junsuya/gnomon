@@ -12,11 +12,11 @@ FACT = re.compile(r'횟수$|사육 ?관리 ?수$|평균 ?대수|\d시간 ?/ ?월
 SUM = re.compile(r'^[\[<(]?(?:총|소|합|누|중)? ?계[\])>]?(?:\([^()]{1,8}\))?$|^합 ?계|^총 ?합|^총 ?계|^소 ?계|합계$|(?<!염)소계$|^평 ?균$|.{2}(?:\)|부문|사업장|공장|사업부|주식회사|㈜)계$'); YR = re.compile(r'20\d\d|(?:^|\D)\d{2}년|제? ?\d+ ?\(?(?:당|전|전전)?\)? ?기|당 ?기|전 ?기|전전기|당해|당 ?사업|연간|누적')
 UNIT = re.compile(r'단 ?위\s*[:;]?\s*((?:[^()|\]]|\([^()|]*\))*)'); n_ = lambda s: re.sub(r'\s+', ' ', s).strip()
 def val(s):
-    s = s.replace(' ', ''); m = re.fullmatch(r'(?:약)?(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(%|시간|톤|천톤|대|개|천개|백만원|억원|Hrs?|H|일|척|기|(?:천|백만)?M/?H|KL|㎘|kl|EA|ea|PCS|pcs|㎡|㎥|M/T|MT|TON|Ton|ton|kg|KG|Kg|만개|억개|백만개|천대|천매|매|병|본|박스|BOX|SET|set|MWh|GWh|MW|Gcal|천톤|천족|천본|만본|천병|만병|연|CBM|D/M)?(?:\((?:.{0,6}|[\d,.]+(?:시간|H|Hr|hr)?[×xX*][\d,.]+일?(?:[×xX*][\d,.]+.{0,4})?)\))?', s); return float(m[1].replace(',', '')) if m and re.search(r'\d', s) else None
+    s = s.replace(' ', ''); m = re.fullmatch(r'(?:약)?(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(%|시간|톤|천톤|대|개|천개|백만원|억원|Hrs?|H|일|척|기|(?:천|백만)?M/?H|KL|㎘|kl|EA|ea|PCS|pcs|㎡|㎥|M/T|MT|TON|Ton|ton|kg|KG|Kg|만개|억개|백만개|천대|천매|천장|만장|매|병|본|박스|BOX|SET|set|MWh|GWh|MW|Gcal|천톤|천족|천본|만본|천병|만병|연|CBM|D/M)?(?:\((?:.{0,6}|[\d,.]+(?:시간|H|Hr|hr)?[×xX*][\d,.]+일?(?:[×xX*][\d,.]+.{0,4})?)\))?', s); return float(m[1].replace(',', '')) if m and re.search(r'\d', s) else None
 EMP = lambda s: s.strip() in ('-', '', '－', '–', '―', 'N/A', '해당없음', '해당사항없음', '해당사항 없음')
 COMP = re.compile(r'(?:\bCo\.?,? ?|S\.p\.A\.?|C\.V|z o\.? ?o|\bLTD|\bLtd|\bINC|Inc|CORP|Corp|LLC|GmbH|S\.A)\.?\)?$|^PT\.? |법인$|㈜|\(주\)|유한공사$|\(유\)$', re.I)
 TOP = re.compile(r'(?:부 ?문|사업부|사업 ?본부)\s*(?:\([^)]*\))?$')
-CUNIT = re.compile(r'^[\d,.\s]+(천톤|톤|천대|대|천개|개|백만원|억원|척|기|KL|㎘|kl|EA|ea|PCS|pcs|㎡|㎥|M/T|MT|TON|Ton|ton|kg|KG|Kg|만개|억개|백만개|천대|천매|매|병|본|박스|BOX|SET|set|MWh|GWh|MW|Gcal|천톤|천족|천본|만본|천병|만병|연|CBM|D/M)\s*(?:\(.*\))?$')
+CUNIT = re.compile(r'^[\d,.\s]+(천톤|톤|천대|대|천개|개|백만원|억원|척|기|KL|㎘|kl|EA|ea|PCS|pcs|㎡|㎥|M/T|MT|TON|Ton|ton|kg|KG|Kg|만개|억개|백만개|천대|천매|천장|만장|매|병|본|박스|BOX|SET|set|MWh|GWh|MW|Gcal|천톤|천족|천본|만본|천병|만병|연|CBM|D/M)\s*(?:\(.*\))?$')
 NO_NAME = re.compile(r'(?:분기|년간|월수|매출액|연결재무제표에대한|총|연간?|누적|월|일|평균|연평균|실제|최대|최소|이론|설계|표준|기준|당기|당해|전체|합계?|계|주|제품|상품|완제품|품목|수량|금액|단위|별|자체|당사|환산|설비|기계|라인|공장|본사|시간|비율|정상|유효|가능|가동|실|생산|사업|연도|부문|중|대비|율|률|및|의|\d|\W|[A-Z])*', re.I)
 def nameof(c):
     """능력, 실적, 가동률이라는 말을 떼고 남는 물건 이름. 단위나 흔한 말뿐이면 ''"""
@@ -406,7 +406,7 @@ def owner(t, w, R):
     if k not in ('co', 'lab') or not f(n) or any(f(n) in f(q) or len(f(q)) >= .7 * len(f(n)) and f(q) in f(n) for q in t) or any(COMP.search(q) for q in t): return t
     return t if k == 'lab' and not t else [n] + t
 def read(text, me=''):
-    L = [re.sub(r'^\(\s*수 ?량 ?[:;] ?(?=[^()|]{1,24}[,)])', '(단위 : ', l) for l in proscope.glue(text).split('\n')]; out = []; i = 0; pre = []; unit = ''; last = None; ent = ''; S = proscope.Scope(me, L); T_ = set()
+    L = [re.sub(r'^\(\s*수 ?량 ?[:;] ?(?=[^()|]{1,24}[,)])', '(단위 : ', l) for l in proscope.glue(prochk.foot(text)).split('\n')]; out = []; i = 0; pre = []; unit = ''; last = None; ent = ''; S = proscope.Scope(me, L); T_ = set()
     while i < len(L):
         if '|' not in L[i]:
             S.feed(L[i]); m = UNIT.search(L[i]); unit = m[1].strip() if m else unit if len(L[i]) < 5 else ''; pre.append(n_(L[i])); i += 1; continue
@@ -459,7 +459,7 @@ def main(src, dst):
         y = max(ys); a = []; r2 = []
         for t, s in x['reports'][y]['biz'].items():
             if not t.startswith('3.'): continue
-            r2 += prorate2.read(s, x['name'], int(y[:4])); r, L = read(s, x['name']); RW = s.split('\n')
+            r2 += prorate2.read(s, x['name'], int(y[:4])); r, L = read(s, x['name']); RW = prochk.foot(s).split('\n')
             for z in r:
                 w = when(z['y'][0]) if z['y'] else None
                 if w and w > 1900 and w < int(y[:4]): n['지난해 줄'] += 1; continue

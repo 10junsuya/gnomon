@@ -56,3 +56,4 @@ export function SumNews({list, go}) {
   if (!list.length) return null; let g = '';
   return <section className="sw"><h2>주요 변동 <small>2021년부터의 분기와 같은 업종에서 눈에 띄는 자리를 셈으로 골랐어요</small></h2><ul>{list.map((x, i) => { const h = x.g !== g; g = x.g; return <li key={i} className={h ? 'h' : ''}><button type="button" onClick={() => go(...x.go)}><span>{h && x.g}</span><b>{x.s}</b>{x.d && <time>{+x.d.slice(4, 6)}월 {+x.d.slice(6)}일</time>}<em>{x.v}</em></button></li>; })}</ul></section>;
 }
+export {gap, ROWS};   // 새 개요(ProOver2.jsx)

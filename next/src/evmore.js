@@ -6,6 +6,8 @@ export function termOf(i) {
   const z = M.term[i.no]; if (!z || /첫 ?\d|초기|최초 ?\d/.test(z[1])) return null; return {m: z[0], q: z[1], after: /착공/.test(z[1]) ? '착공한 뒤 ' : /상업 ?운전/.test(z[1]) ? '상업운전을 시작한 뒤 ' : /공급 ?개시|개시일/.test(z[1]) ? '공급을 시작한 뒤 ' : ''};
 }
 export const isGift = no => !!M.gift[no];
+/* 단기차입금 증가: 1 빌린 돈이 아니라 빌릴 수 있는 한도, 2 한도가 일부 섞임 */
+export const limOf = no => M.lim?.[no] || 0;
 export const amOf = no => M.am[no] || null;
 export const recOf = i => { if (i.ty !== 'div' || i.off || i.sub) return ''; const m = /(\d{4})[-년.] ?(\d{1,2})[-월.] ?(\d{1,2})/.exec((i.raw || []).find(x => x[0] === '배당 기준일')?.[1] || ''); return m ? m[1] + m[2].padStart(2, '0') + m[3].padStart(2, '0') : ''; };
 /* 달 수를 말로: 240 → 20년, 30 → 2년 6개월, 9 → 9개월 */

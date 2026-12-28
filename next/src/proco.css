@@ -327,3 +327,4 @@
 @media (max-width: 1300px) { .vb:not(.vk) .v0 { width: 148px; } .vb col.vg { width: 84px; } .vb col.vp { width: 84px; } }
 .term .fsay { margin: 0 16px 8px; font-size: 14px; line-height: 1.55; color: var(--color-ink); }
 .tt ~ .tno { margin-left: 16px; margin-right: 16px; } @media (min-width: 1301px) { .term .vb thead button { white-space: normal; line-height: 1.35; } .vb thead th { vertical-align: bottom; } }
+@media (max-width: 1300px) { .term .vb thead th button { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.25; } }

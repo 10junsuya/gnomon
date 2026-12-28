@@ -17,6 +17,11 @@ def stand(t, n, K):
 def size(t):
     v = P['co'][t]; g = lambda i, k: (v[7][i - v[6]] or [None] * 99)[C[k]] if 0 <= i - v[6] < len(v[7]) else None; r = [g(i, 'rev') for i in range(q3 - 3, q3 + 1)]
     return {'eq': g(q3, 'eq'), 'assets': g(q3, 'assets'), 'rev': sum(r) if None not in r else None}
+def bases(t, k):
+    """이 회사 연결의 바탕이 될 수 있는 값들: 지난 결산과 요즘"""
+    v = P['co'][t]; g = lambda i: (v[7][i - v[6]] or [None] * 99)[C[k]] if 0 <= i - v[6] < len(v[7]) else None
+    if k != 'rev': return [x for x in (g(i) for i in (q3 - 3, q3, q3 - 1, q3 - 7)) if x]
+    return [sum(r) for a in (q3, q3 - 3, q3 - 7) for r in [[g(i) for i in range(a - 3, a + 1)]] if None not in r]
 CO = {W.key(v[0]): c for c, v in P['co'].items()}; O = {}; ren = 0; NM = {}; OUTS = {}; NOM = {}
 for f in sorted(glob.glob(PUB + 'evx/*.js')):
     t = os.path.basename(f)[:-3]; s = open(f, encoding='utf8').read(); a = s.index(']=') + 2; E, e = json.JSONDecoder().raw_decode(s[a:]); L = [i for i in E.get('i', []) if i.get('sub')]
@@ -33,7 +38,11 @@ for f in sorted(glob.glob(PUB + 'evx/*.js')):
         if K is None: x = X.quarter(t); K = W.kin(x) if x else {}
         st = OUTS[t, n] = stand(t, n, K); out = st == 'A'
         b = Z[k] if rt else None; O[i['no']] = [n, None if st != 'S' or not b or b <= 0 else float(f"{i['amt'] / 1e8 / b * 100:.3g}"), 1 if out else 0 if st == 'S' else 2]
-        if rt and d and '종속회사' in d[1] and not ow: O[i['no']] = [n, i['pct'], 0, 1]; NOM[i['no']] = n   # '종속회사의 주요경영사항'은 처음부터 이 회사 연결 기준으로 적는다 (온 회사 66건 가운데 54건이 이 회사의 지난 연결 재무와 1% 안)
+        if rt and d and '종속회사' in d[1] and not ow:
+            B9 = [x for x in bases(t, k) if x > 0]; r9 = [i['pct'] / (i['amt'] / 1e8 / x * 100) for x in B9]
+            if r9 and all(x > 1.35 or x < 1 / 1.35 for x in r9): O[i['no']] = [n, float(f"{i['amt'] / 1e8 / (b if b and b > 0 else B9[0]) * 100:.3g}"), 0]; print('종속회사 공시인데 비율이 그 회사 기준', P['co'][t][0], n, i['pct'], O[i['no']][1])   # 삼성전기 베트남 103.4% → 14.7%
+            else: O[i['no']] = [n, i['pct'], 0, 1]
+            NOM[i['no']] = n   # '종속회사의 주요경영사항'은 처음부터 이 회사 연결 기준으로 적는다 (온 회사 66건 가운데 54건이 이 회사의 지난 연결 재무와 1% 안)
     if hit: open(f, 'w', encoding='utf8').write(s[:a] + json.dumps(E, ensure_ascii=False, separators=(',', ':')) + s[a + e:])
 json.dump(O, open(H + '/../src/evwho.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
 s = open(PUB + 'today.js', encoding='utf8').read(); a = s.index('{'); T = json.loads(s[a:s.rindex('}') + 1]); nt = 0; BN = {'자기자본': '연결 자기자본', '자산': '연결 자산', '최근 매출': '연결 매출', '매출': '연결 매출'}

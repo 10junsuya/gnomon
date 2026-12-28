@@ -23,3 +23,10 @@ export function lastOf(z, sold) {
   /* 줄을 나누는 법이 두 표에서 다르면 이름이 같아도 같은 줄이 아니다: 올해 10% 넘는 줄이 지난해 표에 없고(지난해에는 다른 줄에 합쳐져 있었고), 이름이 같은 줄의 비중이 15%p 넘게 뛰었으면 비운다 (디에이피 PCB 95.2% → 52.9%: 지난해 표에는 자동차용이 PCB 안에 있었다) */
   const lost = Z.some((x, i) => R[i] == null && x[4] >= 10 && !CUT.test(x[1])); return lost ? R.map((v, i) => (v != null && Math.abs(v - Z[i][4]) >= 15 ? null : v)) : R;
 }
+/* 올해 표에 나란히 적힌 지난 한 해 칸의 비중. 올해 표에 없는 줄(성과보수 25.7%)을 뺀 채 100으로 다시 나누면 남은 줄이 부푼다. 같은 해 사업보고서 표와 금액이 같은 줄이 있고 그 합계가 더 크면 그 합계로 나눈다 (HB인베스트먼트 관리보수 67.9%가 아니라 50.5%)
+   {L: [줄마다 지난해 비중], gone: [[이름, 비중] 지난해에는 있었는데 올해 표에 없는 줄]} */
+export function lastCol(f, Z) {
+  const c = Z?.l?.find(x => x[0] === f.y); if (!c) return {L: lastOf(Z, f.sold), gone: []}; const [, a, t] = c, S = f.sold, pos = a.reduce((s, v) => s + Math.max(0, v), 0), eq = (u, v) => u > 0 && v > 0 && Math.abs(u / v - 1) < .003, ok = !Z.gr && !Z.up && S?.t > 0 && !S.gr && S.k > .98 && S.k < 1.02 && a.some(v => v >= t * .05 && S.r.some(r => eq(r[3], v))), base = ok && pos < S.t * .985 ? S.t : Z.gr ? pos : t;
+  const out = base === S?.t && ok ? S.r.filter(r => r[4] >= 5 && !a.some(v => eq(v, r[3]))) : [], fit = out.length && Math.abs(pos + S.r.filter(r => !a.some(v => eq(v, r[3]))).reduce((s, r) => s + r[3], 0) - S.t) < S.t * .01;
+  return {L: a.map(v => (base > 0 ? v / base * 100 : null)), gone: fit ? out.map(r => [r[1], r[4]]) : []};
+}

@@ -53,12 +53,26 @@ def read(text, CO, key, me, rev):
             if '.' in c[k] and v <= 100 or '%' in c[k]: p, v = v, None
             else: p = next((pct(x) for x in c[k + 1:k + 2] if pct(x) is not None and ('%' in x or '.' in x or re.search('비율|비중|%', ht))), None)
             if v is not None and (not unit or v < 10): v = None
-            a9 = round(v / unit, 2) if v is not None else None
+            a9 = round(v / unit, 2 if abs(v / unit) >= 1 else 4) if v is not None else None
             if p is None and a9 is None or p is not None and not 0 < p <= 100 or a9 is not None and rev and a9 > rev * 1.02 or key(n) == key(me): continue
             allr = int(bool(a9 and p and rev and abs(a9 / p * 100 / rev - 1) < .03)); out.append([n, CO.get(key(n), ''), a9, p, who, re.sub(r'\s+', ' ', l)[:200], allr, mny])
     S = {}
     for r in out: S.setdefault((key(r[0]), r[4]), r)
     return list(S.values())
+MASK = re.compile(r'^\W*[A-Z]{1,2}\W*(?:사|社|기관|공사|업체|고객사?|은행|그룹|병원|대학교?)$|^(?:고객사?|거래처|매출처) ?[A-Z\d]$')
+def masked(text, rev):
+    """이름을 가린 '주요 매출처' 표('M기관 | 1,767 | 5.35'). 합계 줄이 회사의 1~9월 매출과 같고, 첫 묶음이 올해이고, 금액 ÷ 매출이 적힌 비중과 맞을 때만 (유라클)"""
+    a, b = text.find('## II. '), text.find('## III. '); L = [l.strip() for l in text[a:b].split('\n')] if 0 <= a < b else []
+    for i, j in tables(L):
+        hd = [l for l in L[i:min(j, i + 3)] if not re.search(r'\d,\d{3}', l)]; pre = ' '.join(l for l in L[max(0, i - 3):i] if '|' not in l)
+        if not hd or not CAP.search(pre[-90:] + ' '.join(hd)) or NOT.search(pre[-90:] + ' '.join(hd)): continue
+        Y = [c for l in hd for c in l.split('|') if re.search(r'20\d\d|기', c) and re.search(r'\d', c)]
+        if not Y or not re.search(r'2026|3 ?분기', Y[0]): continue
+        R = [[c.strip() for c in l.split('|')] for l in L[i:j]]; T = next((num(r[1]) for r in R if len(r) > 2 and re.match(r'합 ?계|계$|총', r[0]) and num(r[1])), None); u = next((u for u in CM.U.values() if T and rev and abs(T / u / rev - 1) < .01), None)
+        if not u: continue
+        o = [[r[0], '', round(num(r[1]) / u, 2 if num(r[1]) / u >= 1 else 4), pct(r[2]), '', ' | '.join(r)[:200], 1, 0] for r in R if len(r) > 2 and MASK.match(r[0]) and num(r[1]) and pct(r[2]) and abs(num(r[1]) / T * 100 - pct(r[2])) < .06]
+        if o: return o[:6]
+    return []
 def kin(text, names, key, pn):
     """고객 이름 가운데 최대주주(본인)와 계열회사 상세표에 든 곳 → {이름 열쇠: ['p', 지분 %] 또는 ['g']}"""
     W = {key(n) for n in names if len(key(n)) > 1}; O = {}; L = text.split('\n')
@@ -91,6 +105,7 @@ def main():
         t = os.path.basename(f)[:-3]; g = f'{FI}/{t}.txt.gz'
         if not os.path.exists(g) or t not in P['co']: continue
         text = gzip.open(g, 'rt', encoding='utf8', errors='replace').read(); v = P['co'][t]; R = [v[7][j][K] if 0 <= j < len(v[7]) and v[7][j] else None for j in range(q3 - 2 - v[6], q3 + 1 - v[6])]; z = read(text, CO, key, v[0], sum(R) if None not in R else 0)
+        if not z and None not in R: z = masked(text, sum(R))
         if '2026.09' not in text[:300] or P['co'][t][4] != '12': z = []
         x = open(f, encoding='utf8').read(); d = json.JSONDecoder().raw_decode(x[re.search(r'\]\s*=\s*\{', x).end() - 1:])[0]; had = json.dumps([d.get(k) for k in ('top', 'cust', 'tc', 'kc')], ensure_ascii=False); hk = key(had)
         nm9 = [r[0] for r in (d.get('top') or {}).get('r') or (CMJ['top'].get(t) or {}).get('r') or []] + [r[1] for r in (CMJ['nm'].get(t) or {}).get('r') or []] + [r[1] for r in (d.get('top') or {}).get('nm') or []] + [c[0] for c in d.get('cust') or []] + [c[0] for c in (d.get('tc') or {}).get('r') or []] + [r[0] for r in z]; k = kin(text, nm9, key, key(v[0]))

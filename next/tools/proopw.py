@@ -134,15 +134,17 @@ def deep(T_, a, b, L):
         I = [(r[0], clean(r[1]), r[2][j]) for r in R if j < len(r[2]) and not TOT.match(clean(r[1]))]; A = sum(abs(x[2]) for x in I)
         for u in (1e-8, 1e-5, 1e-2):
             if A * u < .99 * abs(T): continue
-            J = [x for x in I if not same(abs(x[2]) * u, abs(T), 0, u)]
-            if len(J) < 2: continue
-            for lo in range(len(J)):   # 수익과 비용이 한 표에 이어진 것: 연달은 줄의 합
-                s = 0
-                for hi in range(lo, len(J)):
-                    s += J[hi][2] * u
-                    if hi - lo >= 1 and same(s * sig, T, hi - lo + 1, u) and abs(T) > 20 * u:
-                        K = J[lo:hi + 1]; N = [re.sub(r'\s', '', n) for _, n, _ in K]
-                        if len(set(N)) == len(N): return {q: (n, v * u * sig, i) for q, (i, n, v) in zip(N, K)}
+            # 합계 줄을 뺀다. 원 단위까지 같은 줄만 합계로 보고 한 번 더 (신원 외화환산손실 −20.8605억이 합계 20.8641억과 어림으로 같아 빠졌다)
+            J1, J2 = [x for x in I if not same(abs(x[2]) * u, abs(T), 0, u)], [x for x in I if abs(abs(x[2]) * u - abs(T)) > 1.1 * u]
+            for J in (J1, J2)[:1 + (len(J2) > len(J1))]:
+              if len(J) < 2: continue
+              for lo in range(len(J)):   # 수익과 비용이 한 표에 이어진 것: 연달은 줄의 합
+                  s = 0
+                  for hi in range(lo, len(J)):
+                      s += J[hi][2] * u
+                      if hi - lo >= 1 and same(s * sig, T, hi - lo + 1, u) and abs(T) > 20 * u:
+                          K = J[lo:hi + 1]; N = [re.sub(r'\s', '', n) for _, n, _ in K]
+                          if len(set(N)) == len(N): return {q: (n, v * u * sig, i) for q, (i, n, v) in zip(N, K)}
         return None
     for n, (q, R) in enumerate(T_):
         w = len(R[0][2]) if R else 0

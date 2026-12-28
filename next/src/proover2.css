@@ -1,0 +1,42 @@
+/* 새 개요. 값은 모두 앱의 토큰과 .jb .sn .sf 에서 가져온다 (시안 나) */
+.term .g7.g7n > div { grid-template-columns: 178px minmax(0, 1fr); }
+.term .g7 li button { text-wrap: pretty; }
+.term .g7 li button.er { display: grid; grid-template-columns: 68px minmax(0, 1fr) auto; gap: 0 12px; }
+.term .g7 li button.er time { color: var(--color-muted); }
+.term .g7 li button.er b { font-weight: 600; white-space: nowrap; }
+.term .g7 li button.st { display: grid; grid-template-columns: 80px minmax(0, 1fr); }
+.term .g7 li button.st b { font-weight: 600; }
+.term .g7 li > p { margin: 0; padding: 5px 16px 5px 8px; font-size: 14px; line-height: 1.55; color: var(--color-ink-2); }
+.g7.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-bottom: 1px solid var(--color-rule-2); }
+.g7.two.lone { grid-template-columns: minmax(0, 1fr); }
+.g7.two > section + section { border-left: 1px solid var(--color-rule); }
+.term .g7 h2 { margin: 0; padding: var(--space-sm) 16px var(--space-2xs); font-size: 14px; font-weight: 600; }
+.g7 h2 small { margin-left: var(--space-2xs); font-size: 14px; font-weight: 400; color: var(--color-muted); }
+.g7.two table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.g7.two :is(th, td) { height: 32px; padding: 0 8px; border-bottom: 1px solid var(--color-rule); font-size: 14px; font-weight: 400; text-align: right; white-space: nowrap; }
+.g7.two thead th { height: 26px; color: var(--color-muted); border-color: var(--color-rule-2); }
+.g7.two :is(th, td):first-child { padding-left: 16px; text-align: left; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
+.g7.two :is(th, td):last-child { padding-right: 16px; }
+.g7.two tbody th { font-weight: 500; }
+.g7.two tbody th small { margin-left: 8px; font-size: 14px; font-weight: 400; color: var(--color-muted); }
+.g7.two td { color: var(--color-ink-2); }
+.g7.two td.b { font-weight: 600; color: var(--color-ink); }
+.g7.two tbody tr { cursor: pointer; }
+.g7.two tbody tr:last-child > * { border-bottom: 0; }
+.term .g7.two > section > p { margin: 0; padding: 4px 16px 12px; font-size: 14px; line-height: 1.55; word-break: keep-all; text-wrap: pretty; }
+.term .g7.two th button { padding-block: 4px; text-align: left; }
+.g7 tr.on > * { background: var(--color-accent-wash); }
+.sh:has(+ .g7) { border-bottom: 1px solid var(--color-rule-2); }
+.term .g7e > p { margin: 0; padding: 4px 16px 12px; font-size: 14px; line-height: 1.55; color: var(--color-ink-2); }
+@media (hover: hover) { .g7.two tbody tr:hover { background: var(--color-paper-3); } }
+@media (max-width: 1360px) {
+  .term .g7.g7n > div { grid-template-columns: 138px minmax(0, 1fr); }
+  .g7.two tbody th:has(small) { padding-block: 4px; }
+  .g7.two tbody th small { display: block; margin-left: 0; }
+}
+.term .g7x { display: block; padding: 12px 16px; }
+.g7m .skpi { border-top: 0; }
+
+.sh figure { margin: 0; } .sh figure .art { width: 100%; height: 132px; } .sh figcaption { font-size: 14px; color: var(--color-muted); text-align: center; } .sh.nop { display: block; padding: 12px 16px; }
+.whole { padding: 14px 16px 12px; } .whole .s1 { font-size: 14px; line-height: 1.55; margin: 0 0 10px; } .whole .wg { display: grid; grid-template-columns: minmax(0, 470px) minmax(250px, 1fr); gap: 16px; } .whole svg { display: block; width: 100%; } .whole .wl { position: relative; } .whole .wl > div { position: absolute; transform: translateY(-50%); display: grid; grid-template-columns: auto auto; gap: 2px 14px; font-size: 14px; } .whole .wl span { white-space: nowrap; } .whole .wl b { font-weight: 600; font-variant-numeric: tabular-nums; } .whole .wl .on b { color: var(--color-accent); } .whole .wn { font-size: 14px; color: var(--color-muted); margin: 10px 0 0; }
+.figw * { fill: none; stroke: var(--color-ink); stroke-width: .8; stroke-linecap: round; stroke-linejoin: round; } .figw .t { stroke-width: .45; stroke: var(--color-muted); } .figw .k, .figw .p { fill: var(--color-paper); } .figw .b { stroke-width: 1.3; } .figw .f, .figw .f2 { fill: var(--color-ink); stroke: none; } .figw .f2 { opacity: .55; } .figw .a { stroke: var(--color-accent); }

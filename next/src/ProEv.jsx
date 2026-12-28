@@ -1,7 +1,7 @@
 // Pro 공시: 2026년 것(손으로 확인한 사실)과 다른 화면에 붙이는 조각. 6년 표는 ProEvh.jsx
 import DATA from './proev.json';
 import {evLive, evRows, won, useEvx, EvhLeft, EvhTabs, EvhMid, EvhSide, TxtSide, evNow, evEvery, evFind} from './ProEvh';
-import {big3} from './prodelta';
+import {big3, big3Tail} from './prodelta';
 import {ASOF} from './mktday';
 import './projb.css';
 
@@ -14,7 +14,8 @@ export function EvLeft({t, sel, setSel}) { return useEvx(t) ? <EvhLeft t={t} sel
 const Sum = ({c, sel, setSel, now}) => { const one = x => /^\d{14}$/.test(x[4]), KY = {mile: 'recv'}, on = x => (one(x) ? now?.no === x[4] : sel.k === (KY[x[4]] || x[4])); return <section className="evs">{c.sum.map(x => <button key={x[1]} type="button" aria-pressed={!!on(x)} onClick={() => setSel(s => (one(x) ? {...s, k: 'all', y: '2026', w: '', id: x[4]} : {...s, k: s.k === (KY[x[4]] || x[4]) ? 'all' : KY[x[4]] || x[4], y: '2026', w: '', id: null}))}><span>{x[1]}</span><b>{x[2]}<small>원</small></b><small>{x[3]}</small></button>)}</section>; };
 /* 목록 위의 세 줄: 지난 석 달의 큰일. 실적과 해명, 고친 공시는 빼고 개요의 큰 공시와 같은 차례로 고른다 */
 function Big({t, P, D, sel, setSel}) {
-  const L = big3(P, t, D, evEvery(t), ASOF); return <section className="jb top3 ev3"><h2>지난 석 달의 큰일</h2>{L.length ? L.map(x => { const m = /^(\d+월 \d+일), (.*)$/s.exec(x.s), no = x.no && evFind(t, x.no)?.no; return <div key={x.id}><h3>{m ? m[1] : ''}</h3><ul><li><button type="button" disabled={!no} aria-pressed={sel.id === no && !!no} onClick={() => setSel(s => ({...s, k: 'all', y: 'all', w: '', id: no}))}>{m ? m[2] : x.s}</button></li></ul></div>; }) : <p>석 달 사이에는 잠정 실적과 해명, 알림 말고 큰 공시가 없어요.</p>}</section>;
+  const X = evEvery(t), L = big3(P, t, D, X, ASOF), T = big3Tail(P, t, X, ASOF), Row = x => { const m = /^(\d+월 \d+일), (.*)$/s.exec(x.s), no = x.no && evFind(t, x.no)?.no; return <div key={x.id}><h3>{m ? m[1] : ''}</h3><ul><li><button type="button" disabled={!no} aria-pressed={sel.id === no && !!no} onClick={() => setSel(s => ({...s, k: 'all', y: 'all', w: '', id: no}))}>{m ? m[2] : x.s}</button></li></ul></div>; };
+  return <section className="jb top3 ev3"><h2>지난 석 달의 큰일</h2>{L.map(Row)}{!T.some ? <p>석 달 사이에 받아 둔 주요 공시가 없어요.</p> : <p>{L.length ? '' : '석 달 사이에 이 자를 넘는 공시는 없어요. '}{T.rule}{T.b ? ` ${T.but}` : ''}</p>}{T.b && Row(T.b)}</section>;
 }
 export function EvMid({t, P, D, sel, setSel}) {
   const c = DATA[t], on = useEvx(t); if (!on) return <p className="tnone">불러오는 중이에요.</p>; if (on < 0) return <p className="tnone">받아 둔 2021년 뒤 공시 가운데 이 회사의 주요 공시는 없어요.</p>;

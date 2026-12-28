@@ -106,5 +106,6 @@ def income(L):
         if abs(s / tot - 1) < .002: break
         if s > tot * 1.01: return None
     if not tot or not u or len(R) < 4 or abs(sum(x[1] for x in R) / tot - 1) > .002: return None
-    P = [r for r in sorted(R, key=lambda r: -r[1]) if not ETC.search(r[0]) and not re.search(r'손실|평가|손상|전입', r[0])][:5]
-    return {'t': round(tot * u, 1), 'r': [[p[0], round(p[1] * u, 2), p[2].strip()[:260]] for p in P], 'by': 'pl'} if len(P) > 2 else None
+    # 손실도 뺀 척하지 않는다: 증권사에서 가장 큰 비용은 증권 평가와 처분의 손실이다 (코리아에셋투자증권 614억, 52.6%). 이익을 빼기 전 금액이라는 말(gl)을 같이 싣는다
+    P = [r for r in sorted(R, key=lambda r: -r[1]) if not ETC.search(r[0])][:5]; gl = any(re.search(r'손실|차손', p[0]) for p in P) and any(re.search(r'(?:평가|처분|거래|매매)[^|]{0,8}이익|차익', l.split('|')[0]) for l in L[a:a + 60])
+    return {'t': round(tot * u, 1), 'r': [[p[0], round(p[1] * u, 2), p[2].strip()[:260]] for p in P], 'by': 'pl', **({'gl': 1} if gl else {})} if len(P) > 2 else None

@@ -13,8 +13,10 @@ export const srcs = (J, x) => (x?.src || []).map(s => ({...s, c: headOf(s), t: s
 /* 확인된 까닭. 켠 종류만 있고, 회사가 한 말은 금액이 회사 숫자와 맞은 것만 있다. 없으면 null */
 const own = q => q.replace(/^(?:매출액|영업이익) ?: ?[\d,]+(?:백만|천|억)?원(?=제)/, '');
 const told = (J, x) => { const said = x.grade === '회사 말'; return {id: x.id, said, span: x.span || (said ? '이번 석 달' : ''), text: said ? own(x.src[0].q) : `${x.t}. ${x.pro.join(' ')}`, miss: x.miss, src: srcs(J, x)}; };
+/* 까닭이라는 금액의 방향이 이번 석 달의 방향과 거꾸로면 까닭이 아니다: 손실이 줄었는데 손실을 키운 평가손실 39억을 까닭이라고 했다 (에치에프알) */
+const against = (J, z) => { const h = J?.head?.[z.of]; return !!h && h[0] != null && h[1] != null && !!z.amt && (h[0] - h[1]) * z.amt < 0; };
 /* 회사가 적은 말을 먼저 */
-export const reasons = (J, of) => (J?.why || []).filter(z => z.kind === 'cause' && z.of === of && (z.fit == null || z.fit === 1)).map(x => told(J, x)).sort((a, b) => b.said - a.said);
+export const reasons = (J, of) => (J?.why || []).filter(z => z.kind === 'cause' && z.of === of && (z.fit == null || z.fit === 1) && !against(J, z)).map(x => told(J, x)).sort((a, b) => b.said - a.said);
 export const because = (J, of) => reasons(J, of)[0] || null;
 /* 지난해 사업보고서에서 회사가 적은 까닭. 지난해 이야기라고 꼭 같이 적는다 */
 export const before = (J, of) => { const x = (J?.past || []).find(z => z.of === of); return x ? {year: x.q, text: x.src[0].q, src: srcs(J, x)} : null; };

@@ -1,7 +1,7 @@
 // 화면의 우리 말에서 사람 이름을 가린다 (tools/people.py → people.json). 원문 칸은 그대로 둔다
 //   hide(접수번호, 글) → 이름을 '개인', '개인 3명'으로    ceoSay(공시 줄) → 대표이사가 몇 명에서 몇 명으로 바뀌었나 ('함' 말끝), 못 읽으면 ''    ceoWhy(공시 줄) → 이름을 뺀 까닭
 // 시험: node tools/test_people.mjs
-import N from './people.json' with {type: 'json'};
+import N from './people.json' with {type: 'json'}; import {limOf} from './evmore.js';
 const esc = z => z.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), JO = {가: '이', 를: '을', 는: '은', 와: '과', 로: '으로', 랑: '이랑'};
 /* 최대주주가 사람에서 다른 사람으로 바뀐 것: 이름은 말하지 않고 어떻게(증여, 상속, 매매), 지분이 몇 %에서 몇 %로. 둘 다 사람이 아니면 ''. e 는 '해요' 여부 (와이지-원) */
 export function ownMove(i) {
@@ -27,6 +27,6 @@ export function ceoWhy(i) {
 /* 오늘 자료(today.js)의 줄과 다가오는 날에서도 이름을 가린다. 한 번만 바꾼다 */
 export function veil(T) {
   if (!T || T.veiled) return T; T.veiled = 1;
-  for (const r of T.r || []) { const e = r[6]; if (!e) continue; if (r[3] === 'ceo') { const m = /^대표이사 변경\. 바뀌기 전 (.*)$/.exec(e[2] || ''), s = m && ceoSay({raw: [['바뀌기 전', m[1]], ['바뀐 뒤', e[3] || '']]}); e[2] = s || '대표이사 변경'; e[3] = ''; e[4] = ''; } else if (N[r[2]]) { e[2] = hide(r[2], e[2]); e[3] = hide(r[2], e[3]); } }
+  for (const r of T.r || []) { const e = r[6]; if (!e) continue; if (r[3] === 'loan' && limOf(r[2])) e[2] = limOf(r[2]) === 1 ? '빌릴 수 있는 한도를 늘림(빌린 돈이 아님)' : '단기차입금 증가(빌리지 않은 한도도 들어 있음)'; if (r[3] === 'ceo') { const m = /^대표이사 변경\. 바뀌기 전 (.*)$/.exec(e[2] || ''), s = m && ceoSay({raw: [['바뀌기 전', m[1]], ['바뀐 뒤', e[3] || '']]}); e[2] = s || '대표이사 변경'; e[3] = ''; e[4] = ''; } else if (N[r[2]]) { e[2] = hide(r[2], e[2]); e[3] = hide(r[2], e[3]); } }
   return T;
 }

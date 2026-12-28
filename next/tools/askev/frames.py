@@ -184,6 +184,14 @@ def between(c,I,pb,tx,op,ni,d):
     q=f"영업이익 {j(won(op),'과','와')} {net(ni)} 사이에서 가장 큰 줄은 {ro(m['s'])}, {ef(v)}. "+('1년 전에는 거의 없던 줄입니다.' if abs(p)<abs(v)*.02 else f'1년 전에는 {ef(p)}.')
     q+=(f" 그 안에서는 {j(t['s'],'이','가')} {ro(won(abs(t['v'])))} 가장 큽니다. 한 번뿐입니까, 다음 분기에도 이어집니까?" if t else f" {'방향이 바뀐 까닭은 무엇이고' if v*p<0 and abs(p)>=abs(v)*.02 else '무엇이 들어 있고'}, 다음 분기에도 이어집니까?")
     c.add('v:mid','gap','순이익',CFO,1.5+min(abs(v)/max(abs(op),1),2),q,[['영업이익',won(op),won(c.y['op']) if c.y.get('op') is not None else ''],['순이익',won(ni),won(c.y['ni']) if c.y.get('ni') is not None else ''],[m['s']+', 이익에 준 영향',won(v),won(p)]]+([[t['s'],won(t['v']),won(t['p'])]] if t else []),[('되풀이되는 이자나 관계 회사 몫','다음 분기에도 이어져요',[],[]),('자산을 다시 매기거나 판 것','한 번으로 끝날 수 있어요',[t and re.search('손상|처분|평가',t['s']) and f"{j(t['s'],'이','가')} 가장 커요"],[])],[],[m,t,pb])
+def proven(c):
+    """환율, 확정계약, 파생상품을 모두 더한 값 (이번, 1년 전). 속을 다 읽은 회사만"""
+    import json,os
+    p=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../public/jb',c.G['c']+'.js')
+    if not os.path.exists(p): return None
+    s=open(p,encoding='utf8').read(); n=json.JSONDecoder().raw_decode(s,s.index(']=')+2)[0].get('niw') or {}; T=n.get('th') or []
+    F=[z for z in T if z[0] in ('fx','firm','dsell','dmix') or z[0]=='val' and re.search('파생',' '.join(map(str,z[5] or [])))]
+    return (sum(z[2] for z in F),sum(z[3] for z in F)) if F and any(z[0]=='fx' for z in F) and (n.get('un') or 0)<=max(3,abs(sum(z[2] for z in F))*.2) else None
 def f_ni(c):
     op,ni=c.op,c.f.get('ni'); I=c.k('is'); I=[e for e in I if e.get('three')]
     pb=next((e for e in I if re.search('차감 ?전|세전',e['s']) and not re.search('포괄|재분류',e['s'])),None); tx=next((e for e in I if re.search('^법인세',e['s']) and '차감' not in e['s']),None)
@@ -203,7 +211,10 @@ def f_ni(c):
         c.add('v:tax','gap','순이익',CFO,1.6,(f"세금 내기 전 이익은 {won(pb['v'])}인데 법인세비용이 {won(tx['v'])}으로 더 많습니다. " if tx['v']>pb['v'] else f"세금 내기 전 이익 {won(pb['v'])}에서 법인세비용이 {won(tx['v'])}으로 {tx['v']/pb['v']*100:.0f}%를 차지합니다. ")+(f"{l['s']}에서 1~9월에 {won(-l['v'])} 손실이 났는데, 그 손실로는 세금을 줄이지 못한 것입니까, 이번에만 잡힌 세금이 있습니까?" if l else '이번에만 잡힌 세금은 얼마이고, 평소에는 이익의 몇 %입니까?'),[['법인세비용',won(tx['v']),won(tx['p'])],['세금 내기 전 이익',won(pb['v']),won(pb['p'])]],[('이번에만 잡힌 세금','다음 분기에는 평소로 돌아와요',[],[]),('손실이 난 회사가 있어 줄지 않는 세금','손실이 이어지는 동안 계속 높아요',[l and f"{l['s']}에서 손실이 났어요"],[])],[],[tx,pb,l])
     if not(ni<op*.55 or ni>op*1.15): return
     if abs(S-d)>max(abs(d)*.25,20): return between(c,I,pb,tx,op,ni,d)
-    fx=[e for e in X if re.search('^외환|^외화|환산|환율|파생|확정계약|통화',e['s'])]; h=sum(SG(e)*e['v'] for e in fx)
+    fx=[e for e in X if re.search('^순?외환|^순?외화|환산|환율|환차|파생|확정계약|통화',e['s'])]; h=sum(SG(e)*e['v'] for e in fx)
+    # 외환차익만 있고 외환차손이 빠지는 따위를 막는다: 손익계산서의 묶음마다 합이 맞은 갈래의 값(장부 niw.th)과 같을 때만 말한다 (신원 43.6억 손실이 아니라 9.2억 손실)
+    pr=proven(c)
+    if pr is None or abs(pr[0]-h)>max(1,abs(pr[0])*.03): return between(c,I,pb,tx,op,ni,d)
     if h*d<=0 or abs(h)<abs(d)*.35: return between(c,I,pb,tx,op,ni,d)
     pa=sum(SG(e)*e['v'] for e in fx if re.search('평가|환산',e['s'])); re_=h-pa; hdg=any('파생' in e['s'] or '확정계약' in e['s'] for e in fx)
     H=sorted(fx,key=lambda e:-abs(e['v']))[:4]

@@ -6,7 +6,7 @@
 {회사: {no, how(머리나 합계), sep(1이면 별도 매출과 맞는 표), k, t, t1, r: [[묶음, 이름, 유형, 억, 비중, 1년 전 억, 원문]]}}"""
 import collections, gzip, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import prosale as S, prochk, prosale2, prosfix
+import prosale as S, prochk, prosale2, prosfix, saletot
 Y = 2026; sp = lambda s: re.sub(r'\s', '', s or '')
 Q3 = r'3 ?/ ?4 ?분기|(?:제 ?)?3 ?[분쿼] ?기|3 ?Q|Q ?3'; CUM = r'누 ?적|누 ?계|1 ?월? ?[~∼-] ?9 ?월|9 ?개월|(?:20\d\d[.년] ?)?0?1[.월] ?0?1[.일]? ?부?터? ?[~∼-] ?(?:20\d\d[.년] ?)?0?9[.월] ?30[.일]? ?까?지?'
 MON3 = re.compile(r'3 ?개월|7 ?월? ?[~∼-] ?9 ?월|당 ?분기 ?\(3개월\)')
@@ -228,6 +228,9 @@ def main(src, dst):
         r, why = one(s, V, p9)
         if not r:
             r = upper(s, V, p9); why = '빼기 전 합계로 읽음' if r else why
+        if p9 and (not r or not r.get('up') and abs(r['k'] - 1) > .004):   # 합계 줄에서 거꾸로 (saletot.py)
+            B9 = body(s); z9 = saletot.read(B9, p9, when, nowof(s, B9))
+            if z9 and (not r or z9['k'] == 1): r = z9; why = '합계 줄에서 읽음'
         W[c] = why; n[why] += 1
         if r: n['묶음을 뗀 줄'] += r.pop('un', 0); n['회사가 적은 비중을 쓴 표'] += S.gross(r)
         D_ = body(s); N_ = nowof(s, D_)

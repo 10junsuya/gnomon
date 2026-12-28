@@ -98,16 +98,26 @@ def gam(t):
         if not re.search(r'자본 ?준비금|주식발행초과금|감자차익', x) or not re.search(r'재원|비과세|과세 ?(?:대상|소득)|감액 ?배당', x) or re.search(r'하지 ?않은 ?배당|예정인 경우|별도 ?공시|결산배당\(감액배당\)', x): continue
         return 2 if re.search(r'과세 ?대상 ?배당금? ?(?:액|총액)? ?:', t) or re.search(r'중 ?[\d,.]+ ?원[은이을]|총액의 ?\d+ ?%|(?:총액|배당금)[^.]{0,8} 중 |일부는|와 [^.]{0,14}이익잉여금을 재원|과 [^.]{0,24}이익잉여금을 재원', x) else 1
     return 0
+def lim(t, w):
+    """단기차입금 증가: 1 빌린 돈이 아니라 빌릴 수 있는 한도, 2 한도가 일부 섞임, 0 그 밖 (SK증권 4,000억)"""
+    if re.search(r'한도', w) and not re.search(r'보증 ?한도', w): return 1
+    r = 0
+    for x in re.split(r'(?<=[다음임]\.)\s|\n|\||(?<=[다음임]) ?- |- (?=상기)', re.sub(r'당좌 ?차월 ?(?:등 ?)?한도', '', t)):
+        if '한도' not in x or re.search(r'보증 ?한도|차입 ?전|잔액 ?및|반납|해지', x): continue
+        if re.search(r'포함|일부', x) and re.search(r'차입', x): r = r or 2
+        elif re.search(r'실제 ?차입 ?(?:금)?액[이과]? ?(?:아닌|상이)|실제 ?차입[^.]{0,14}(?:아닌|아니)|(?:발행|차입|약정) ?한도(?:\(잔액 기준\))?(?:를|의|에)? ?(?:승인|증가|증액|내부 승인|반영|설정)|차입금액(?:\(원\))?[은는] ?[^.]{0,10}한도|약정에 따른 한도|환산한 한도 ?총액|한도 ?설정 ?금액', x): r = 1
+    return r
 def main(dc):
-    T, G, A, O, S, F, U, N, R, J, asof = {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, ''
+    T, G, A, O, S, F, U, N, R, J, LM, asof = {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, ''
     for f in sorted(os.listdir(PUB)):
         c = f[:-3]; s = open(PUB + f, encoding='utf8').read(); X = json.JSONDecoder().raw_decode(s[s.index(']=') + 2:])[0]; asof = max(asof, X['d']); p = f'{dc}/{c}.json.gz'
-        L = [i for i in X['i'] if i['ty'] in ('con', 'buy', 'etc', 'own', 'law', 'paid', 'guar', 'mkt', 'div')]
+        L = [i for i in X['i'] if i['ty'] in ('loan', 'con', 'buy', 'etc', 'own', 'law', 'paid', 'guar', 'mkt', 'div')]
         if not L or not os.path.exists(p): continue
         D = json.loads(gzip.open(p).read())
         for i in L:
             t = (D.get(i['no']) or ['', '', ''])[2]
             if not t: continue
+            if i['ty'] == 'loan' and (b := lim(t, ' '.join(x[1] for x in i.get('raw') or [] if x[0] in ('차입 목적', '차입 형태')))): LM[i['no']] = b
             if i['ty'] == 'con' and not i.get('end') and (b := term(t)): T[i['no']] = b
             if i['ty'] == 'buy' and (m := re.search(r'취득방법[^\n]{0,60}무상 ?(?:수증|취득|증여)|무상 ?수증[^\n]{0,60}', t)): G[i['no']] = re.sub(r'\s+', ' ', m[0])[:100]
             if i['ty'] == 'etc' and re.search('최대주주의? ?변경을 ?수반하는 ?주식(?: ?및 ?경영권)? ?(?:매매|양수도|양도)', i['t']) and (m := re.search(r'(?:매수인|양수인|매수자) ?\d?\)? ?[:：은] ?([^\n,|]{2,40}?)(?= ?(?:\(|나\.|[-–·②2]|주식 ?수|이하|$|\n| 외|3\)|3\.))', t)): O[i['no']] = [m[1].strip(' -'), '', ''] if len(re.findall('[가-힣A-Za-z]', m[1])) > 1 else ['', '', '']
@@ -119,6 +129,6 @@ def main(dc):
             if i['ty'] == 'guar' and '정정' in D[i['no']][1] and gone(t): U[i['no']] = 1
             if i['ty'] == 'div' and i['d'] >= '20250101' and (b := gam(t)): J[i['no']] = b
             if i['ty'] == 'paid' and pref(t): F[i['no']] = 1
-    json.dump({'asof': asof, 'term': T, 'gift': G, 'am': A, 'own': O, 'suer': S, 'pref': F, 'gone': U, 'say': N, 'ext': R, 'gam': J}, open(H + '/../src/evmore.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
-    print(asof, '기간', len(T), '무상', len(G), '본문 금액', len(A), '새 최대주주', len(O), '소송을 낸 쪽', len(S), '우선주', len(F), '없어진 보증', len(U), '거래소 안내와 답', len(N), '기간을 늘린 보증', len(R), '감액배당', len(J))
+    json.dump({'asof': asof, 'term': T, 'gift': G, 'am': A, 'own': O, 'suer': S, 'pref': F, 'gone': U, 'say': N, 'ext': R, 'gam': J, 'lim': LM}, open(H + '/../src/evmore.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
+    print(asof, '기간', len(T), '무상', len(G), '본문 금액', len(A), '새 최대주주', len(O), '소송을 낸 쪽', len(S), '우선주', len(F), '없어진 보증', len(U), '거래소 안내와 답', len(N), '기간을 늘린 보증', len(R), '감액배당', len(J), '빌릴 한도', len(LM))
 if __name__ == '__main__': main(sys.argv[1].rstrip('/'))

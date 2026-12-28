@@ -5,9 +5,10 @@ python3 tools/mergedate.py <공시 폴더(events-kr, events-doc-kr 이 든 곳)>
 import collections, glob, gzip, json, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); D8 = re.compile(r'(20\d\d)\s*[년.\-/]\s*(\d{1,2})\s*[월.\-/]\s*(\d{1,2})')
 day = lambda s: (lambda m: f'{m[1]}{int(m[2]):02d}{int(m[3]):02d}' if m and 1 <= int(m[2]) <= 12 and 1 <= int(m[3]) <= 31 else '')(D8.search(s or ''))
-KIND = re.compile(r'교환ㆍ이전결정|주식교환|합병결정|분할결정|분할합병결정|영업양[수도]결정|^주요사항보고서\(감자결정|^감자결정')
-WHAT = [('주식교환', r'교환'), ('감자', r'감자'), ('분할합병', r'분할합병'), ('합병', r'합병'), ('분할', r'분할'), ('영업을 사고파는 일', r'영업양')]
-ROW = [(r'반대의사', 1, lambda w: f'{w}에 반대한다고 회사에 알릴 수 있는 마지막 날', 1), (r'주식매수청구', 1, lambda w: f'{w}에 반대한 주주가 주식을 사 달라고 할 수 있는 마지막 날', 1), (r'매매거래정지|매매정지', 0, lambda w: f'주식 매매가 멈추는 날({w})', 0), (r'신주.*상장예정|변경상장', 0, lambda w: f'새 주식이 상장되는 날({w})', 1), (r'주주총회', 0, lambda w: f'{w}을 정하는 주주총회 날' if w[-1] not in '자' else f'{w}를 정하는 주주총회 날', 1)]
+KIND = re.compile(r'교환ㆍ이전결정|주식교환|합병결정|분할결정|분할합병결정|영업양[수도]결정|^주요사항보고서\(감자결정|^감자결정|^주식병합결정|^주식분할결정|^액면분할결정|^주요사항보고서\(유상증자결정|^유상증자결정')
+WHAT = [('유상증자', r'유상증자'), ('주식병합', r'주식병합'), ('액면분할', r'주식분할|액면분할'), ('주식교환', r'교환'), ('감자', r'감자'), ('분할합병', r'분할합병'), ('합병', r'합병'), ('분할', r'분할'), ('영업을 사고파는 일', r'영업양')]
+ROW = [(r'반대의사', 1, lambda w: f'{w}에 반대한다고 회사에 알릴 수 있는 마지막 날', 1), (r'주식매수청구', 1, lambda w: f'{w}에 반대한 주주가 주식을 사 달라고 할 수 있는 마지막 날', 1), (r'매매거래정지|매매정지', 0, lambda w: f'주식 매매가 멈추는 날({w})', 0), (r'신주.*상장예정|변경상장|신주권상장', 0, lambda w: f'새 주식이 상장되는 날({w})', 1), (r'주주총회', 0, lambda w: f'{w}을 정하는 주주총회 날' if w[-1] not in '자' else f'{w}를 정하는 주주총회 날', 1)]
+ROWP = [(r'신주배정기준일', 0, lambda w: '새 주식을 살 권리를 받을 주주를 정하는 날(유상증자)', 1), (r'구주주.*청약|청약(?:예정)?일.*구주주', 1, lambda w: '주주가 새 주식을 사겠다고 신청하는 마지막 날(유상증자)', 1), (r'신주의?상장예정일', 0, lambda w: '새 주식이 상장되는 날(유상증자)', 2)]
 def read(t, b, name=''):
     t = re.sub(r'\s|^\[[^\]]*\]', '', t); w = next((n for n, r in WHAT if re.search(r, t)), None); i = b.rfind('\n-\n'); b = b[i:] if i > 0 and len(b) - i > 1500 else b; o = {}
     if not w: return []
@@ -16,7 +17,7 @@ def read(t, b, name=''):
         if len(c) < 3 or len(c[-1]) > 26: continue
         d = day(l.split(' | ')[-1]); lab = ' '.join(dict.fromkeys(c[:-1]))
         if not d or re.search('종료보고|창립총회|분할보고', lab): continue
-        for k, (r, end, f, u) in enumerate(ROW):
+        for k, (r, end, f, u) in enumerate(ROWP if w == '유상증자' else ROW):
             if re.search(r, lab):
                 e = 1 if '종료일' in lab else 0 if '시작일' in lab else None
                 if e is None or e == end: o[k] = [d, '', f(w), u]
@@ -42,9 +43,11 @@ def main(src):
         try: D = json.load(gzip.open(f'{src}/events-doc-kr/{c}.json.gz'))
         except OSError: continue
         seen, Z = set(), []
+        try: s9 = open(f'{H}/../public/evx/{c}.js', encoding='utf8').read(); NO = {i['no'] for i in json.JSONDecoder().raw_decode(s9[s9.index(']=') + 2:])[0]['i'] if i['ty'] == 'paid' and not i.get('off')}
+        except (OSError, ValueError): NO = set()
         for no, d, t in sorted(L, reverse=True):
             b = re.sub(r'\s|^\[[^\]]*\]', '', t)
-            if b in seen or no not in D: continue
+            if no not in D or ('유상증자' in b and '합병' not in b and no not in NO) or '유상증자' not in b and b in seen: continue
             seen.add(b); Z += [[x[0], x[1], x[2], no, x[3]] for x in read(t, D[no][2], NM.get(c, '')) if x[0] >= asof]
         Z = [z for i, z in enumerate(sorted(Z, key=lambda x: (x[0], -int(x[3])))) if not any(z[0] == y[0] and z[2] == y[2] for y in sorted(Z, key=lambda x: (x[0], -int(x[3])))[:i])]
         if Z: out[c] = sorted(Z); n += len(Z)

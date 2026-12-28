@@ -47,11 +47,15 @@ def past(J, A):
     """앞선 사업보고서에서 회사가 적은 까닭. 금액이 그 해 숫자와 맞은 말만"""
     no = A['doc']['R']['no']; X = [{'q': A['q'][:4], 'of': x['of'], 't': x['t'], 'pro': x['pro'][:2], 'src': [{**z, 'doc': no} for z in x['src'][:2]]} for x in A['why'] if x['grade'] == '회사 말' and x.get('fit') == 1][:3]
     if X: J['past'] = X; J['doc'][no] = A['doc']['R']
+def nopast(x, con):
+    """손익계산서의 머리가 '3개월 | 누적' 한 벌뿐인가. 새로 세운 회사라 1년 전 칸이 없는데 누적을 1년 전으로 읽었다 (삼성에피스홀딩스, 삼양바이오팜, 네오뷰, 한화머시너리앤서비스홀딩스)"""
+    m = re.search(rf"(?ms)^## {'2' if con else '4'}-\d+\. [^\n]*손익계산서[^\n]*\n(.*?)(?=^## |\Z)", x); h = m[1][:1500] if m else ''; i = h.find('3개월'); return i >= 0 and '누적' in h and h[h.rfind('\n', 0, i) + 1:(h + '\n').find('\n', i)].count('3개월') == 1
 def work(a):
     """한 회사. → (코드, 글, 찾기 표지, 금액 수, 뺀 줄, 사업보고서 없이, 못 만든 까닭)"""
     c, tmp = a; p = f'{tmp}/{c}.txt'; no = 0
     try:
         if c not in ledger.P['co']: return c, '', {}, 0, 0, 0, '재무 자료 없음'
+        if nopast(open(p, errors='ignore').read(), ledger.P['co'][c][3] == '연결'): return c, '', {}, 0, 0, 0, '1년 전 칸이 없는 새 회사'
         J, n, b = one(c, p)
         if not J: return c, '', {}, 0, 0, 0, '손익계산서 등식이 안 풀림'
         try: A, *_ = one(c, p, int(ledger.LQ[:4]) - 1); A and past(J, A)

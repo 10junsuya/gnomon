@@ -8,3 +8,6 @@ export const netOk = (N, names, w, v, is) => { const R = netRow(N); return !!R &
 export const ADD = '^거꾸로 움직인 (.+?)까지 더하면 (손실|이익) ';
 /* 다른 주석에서 찾은 까닭(tools/niwhy.txt)과 묶음 속의 가장 큰 줄(tools/inrow.py)의 문장은 만들 때 원문과 맞췄다. 그 문장을 뗀다. 묶음 속의 줄은 자료의 두 값이 문장에 그대로 있는지 본다 */
 export const bareWy = (N, s) => { for (const z of N?.wy || []) s = s.split(/(?<=다\.) /).filter(x => { const k = x.replace(/[^가-힣0-9]/g, '').slice(0, 8); return !z[1].replace(/[^가-힣0-9]/g, '').includes(k); }).join(' '); return s; };
+/* '거꾸로 금융손익은 순이익을 N 늘려서, 둘을 더하면 M 줄인 것입니다': 화면이 쓰는 niw 가 아니라 손익계산서 다리(below.js 의 b)로 다시 센다. '이익을'이면 이번 석 달의 크기, '순이익을'이면 1년 전보다 바뀐 몫 */
+export const MATE = '^거꾸로 (금융|기타)손익은 (이익|순이익)을 ';
+export const mateOk = (t, g, how, v, w, rest, is) => { const b = globalThis.BELOW?.co?.[t]?.b || [], f = k => { const z = b.find(x => x[0] === k + '손익'); return z ? (how === '이익' ? z[1] : z[1] - z[2]) : null; }, a = f(g), c = f(g === '금융' ? '기타' : '금융'); if (a == null || c == null || a * c >= 0 || (w === '늘려서') !== a > 0 || !is(v, Math.abs(a))) return false; const s = a + c, m = /^(.+) (늘린|줄인) 것입니다$/.exec(rest); return m ? (m[2] === '늘린') === s > 0 && is(m[1].replace(/ 원$/, ''), Math.abs(s)) : /^거의 0원입니다$/.test(rest) && Math.abs(s) < .06; };

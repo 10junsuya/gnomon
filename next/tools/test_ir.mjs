@@ -5,7 +5,7 @@ import fs from 'fs'; import path from 'path'; import {fileURLToPath} from 'url';
 globalThis.window = globalThis; globalThis.localStorage = {getItem() { return null; }, setItem() {}}; globalThis.sessionStorage = globalThis.localStorage; globalThis.location = {search: '', hash: '', href: 'http://x/'}; globalThis.document = {head: {append() {}}, createElement() { return {getContext() { return new Proxy({}, {get: () => () => ({width: 0, data: []})}); }, style: {}}; }, querySelector() { return null; }, addEventListener() {}, documentElement: {dataset: {}, classList: {add() {}}}}; globalThis.addEventListener = () => {};
 export const PB = path.join(path.dirname(fileURLToPath(import.meta.url)), '../public/'), run = f => (0, eval)(fs.readFileSync(PB + f, 'utf8')); run('prokr.js'); run('below.js'); run('inside.js'); if (fs.existsSync(PB + 'askfit.js')) run('askfit.js'); for (const z of ['bigev.js', 'whyq.js']) if (fs.existsSync(PB + z)) run(z); export const P = globalThis.PROKR, L = await import(path.resolve(process.argv[2]));
 export const ld = (d, g, c) => { const f = `${d}/${c}.js`; if (!fs.existsSync(PB + f)) return null; run(f); return globalThis[g][c]; };
-import {outOk, borOk, ociOk, taxOk} from './bmok.mjs'; import {netRow, netOk, derShare, ADD, bareWy} from './netok.mjs'; import {crossed} from './dirck.mjs'; const SEEN = {n: 0};
+import {outOk, borOk, ociOk, taxOk} from './bmok.mjs'; import {netRow, netOk, derShare, ADD, MATE, mateOk, bareWy} from './netok.mjs'; import {crossed} from './dirck.mjs'; const SEEN = {n: 0};
 const all = process.argv.length > 3 ? process.argv.slice(3) : Object.keys(P.co).filter(c => P.co[c][7]), Q = '2026Q3', ago = n => { const k = 2026 * 4 + 2 - n; return `${Math.floor(k / 4)}Q${k % 4 + 1}`; };
 const A = '(−?(?:[\\d,]+조(?: [\\d,]+억)?|[\\d,.]+억|[\\d,]+만))(?: 원)?', PC = '(−?[\\d,.]+)%', N = '(\\d+)', num = s => +s.replace(/,/g, '').replace('−', '-');
 /* '3조 6,376억' 을 [값, 반올림 폭] 으로, 억 원 단위 */
@@ -52,6 +52,7 @@ const R = [
   [`^원칙대로 셈하면 ${PC}입니다\\.$`, (x, a) => pc(a, L.KICS[x.t]?.[3])],
   /* "그 안에서", "여기에는": 앞에서 말한 줄의 속인지 원문 줄로 다시 더한다 (tools/insideok.mjs). 앞 글은 test_inside 가 함께 본다 */
   ['^(그 안에서는 .+ 가장 큽니다|(?:기타손익|금융손익)을 모두 더해 보면 .+|그 안에서 1년 전보다 .+|(?:여기|기타손익|금융손익)에(?:는|도) .+)\\.$', (x, s) => ['기타손익', '금융손익'].some(g => ['', '모르는'].includes(insideBad(x.t, s + '.', g).slice(0, 3)) || / 달라진 것은 [^0-9]+입니다$/.test(s) || / 달라진 것은 땅, 건물, 설비를 판 \\S+입니다$/.test(s))],
+  [`${MATE}${A} (늘려서|줄여서), 둘을 더하면 (.+)\\.$`, (x, g, h, v, w, r) => mateOk(x.t, g, h, v, w, r, is)],
   [`${ADD}${A}입니다\\.$`, (x, n, w, v) => netOk(globalThis.PROJB?.[x.t]?.niw, n, w, v, is)],
   ['^거꾸로 (깎은|더한) 항목도 있어, 모두 더하면 그보다 작습니다\\.$', (x, w) => overOk(x.t, w)],
   ['^1년 전 (.+? 원)에서 이번 석 달 (.+? 원)(?:으로|로) 줄었습니다\\.$', (x, a, b) => insAny(x.t, a, b)],

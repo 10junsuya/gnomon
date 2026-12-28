@@ -12,8 +12,9 @@ import {insSay, landSay, equitySay} from './pronote.js';
 import {bigSay, oweSay} from './pronote.js';
 import {splitOf, splitSay, cutNow, away, again, NOWD} from './prosplit.js';
 
-import {topEv, NONE as NOEV} from './topev.js';
-export {NOEV};
+import {topEv, bigAmt, capItem, RULE, NONE, NONEBUT} from './topev.js';
+/* 큰 공시가 없을 때의 말: 자가 무엇인지 말하고, 못 미쳐도 금액이 가장 큰 것은 적는다. 받아 둔 공시가 없으면 없다고 하지 않는다 */
+export const noEv = (P, t, X, from = '20260701') => { if (!X?.length) { const c = capItem(t); return `받아 둔 공시 목록에 이 회사의 주요 공시가 없어요.${c ? ` 다만 보고서를 보면, ${c.s}` : ''}`; } const b = bigAmt(P, t, X, from, []); return NONE + (b ? ` ${NONEBUT} ${b.s}` : ''); };
 export const LQ = '2026Q3';
 export const FIN = /은행|증권|보험|금융|투자·신탁/, NM = {rev: '매출', op: '영업이익', ni: '순이익', inv: '재고자산', ar: '매출채권', cash: '현금성자산', liab: '부채', capex: '설비투자(CAPEX)', cfo: '영업현금흐름', sga: '판관비'};
 const bat = s => { const c = s.replace(/(?:\([^)]*\))+$|[^가-힣A-Za-z0-9]+$/g, '').trim().at(-1)?.charCodeAt(0); return c >= 0xac00 && c <= 0xd7a3 ? (c - 0xac00) % 28 : /[lmnr136780]$/i.test(s) ? 1 : 0; };
@@ -137,7 +138,7 @@ const ow = k === 'op' && !fin ? opWhere(r, y, W, P.etc?.[t]) : [];
   if (!P.ins?.[t] && ok(r.rev, p?.rev) && r.rev > 0 && p.rev > 0) { const g = (r.rev / p.rev - 1) * 100, w = `이번에는 ${Math.abs(g) < .5 ? '거의 그대로예요' : `${pc(g)} ${g > 0 ? '늘었어요' : '줄었어요'}`}`; if (S?.s) B.push({id: 'sea', k: 'rev', s: `3분기 매출은 해마다 2분기보다 ${pc(S.s.pct)}쯤 ${S.s.pct > 0 ? '늘어요' : '줄어요'}. ${w}.`}); else if (S?.n >= 3 && (S.up === 0 || S.up === S.n)) B.push({id: 'sea', k: 'rev', s: `지난 ${S.n}년은 3분기 매출이 모두 2분기보다 ${S.up ? '늘었어요' : '줄었어요'}. ${w}.`}); else B.push({id: 'sea', k: 'rev', s: `2분기와 견주면 매출이 ${Math.abs(g) < .5 ? '거의 그대로예요' : `${pc(g)} ${g > 0 ? '늘었어요' : '줄었어요'}`}.${S?.n >= 3 ? ` 지난 ${S.n}년 3분기는 ${S.up}번 늘고 ${S.n - S.up}번 줄어 뚜렷한 계절은 없어요.` : ''}`}); }
   const I = P.ins?.[t] ? null : indRev(P, t); if (I) B.push({id: 'ind', s: `같은 업종(${P.co[t][2]}) ${I.n}곳 가운데 매출이 늘어난 곳은 ${I.up}곳이에요. 중앙값은 ${I.md >= 0 ? '+' : '−'}${pc(I.md)}, 이 회사는 ${I.me >= 0 ? '+' : '−'}${pc(I.me)}로 증가율이 높은 순서로 ${I.rank}번째예요.`});
   put('계절과 업종', B);
-  const T = ev(P, t, D, X); if (T.length) put('큰 공시', top4(T)); else if (X) out.push({h: '큰 공시', a: [{id: 'noev', dim: 1, s: NOEV}]});
+  const T = ev(P, t, D, X); if (T.length) put('큰 공시', top4(T)); else if (X) out.push({h: '큰 공시', a: [{id: 'noev', dim: 1, s: noEv(P, t, X)}]});
   const C = Object.entries(one?.w || {}).map(([k, s]) => ({id: 'w' + k, dim: 1, s: `지난해 ${NM[k]}을 두고 회사가 사업보고서에 적은 말: “${s}”`, q: s})); put('까닭', C.length ? [...C, {id: 'nw', dim: 1, s: '지난해 이야기예요. 이번 분기의 까닭은 보고서에서 찾지 못했어요.'}] : []);
   if (!C.length) { const z = A.find(x => x.id === 'op') || A.find(x => x.id === 'rev'); if (z) z.s += NOWHY; }
   return out;
@@ -148,7 +149,10 @@ export const cut1 = x => (x.b ? {...x, s: x.b, l: x.s} : x);
 export const top4 = T => T.slice(0, 4);
 /* 큰 공시만 (상황 장부가 있는 회사의 개요에도 쓴다) */
 /* 공시 탭의 '지난 석 달의 큰일': 개요의 큰 공시와 같은 표(topev.js)를 석 달로. 다섯까지 */
-export function big3(P, t, D, X, asof) { const m = +asof.slice(4, 6), from = m > 3 ? `${asof.slice(0, 4)}${String(m - 3).padStart(2, '0')}${asof.slice(6)}` : `${+asof.slice(0, 4) - 1}${m + 9}${asof.slice(6)}`; return topEv(P, t, X, {from}).slice(0, 5); }
+const from3 = asof => { const m = +asof.slice(4, 6); return m > 3 ? `${asof.slice(0, 4)}${String(m - 3).padStart(2, '0')}${asof.slice(6)}` : `${+asof.slice(0, 4) - 1}${m + 9}${asof.slice(6)}`; };
+export function big3(P, t, D, X, asof) { return topEv(P, t, X, {from: from3(asof)}).slice(0, 5); }
+/* 그 아래 한 줄: 자(몇 %)와, 문턱에 못 미쳤지만 위의 것들보다 금액이 큰 것 {say, no, s} */
+export function big3Tail(P, t, X, asof) { const from = from3(asof), all = topEv(P, t, X, {from}), b = bigAmt(P, t, X, from, all); return {n: all.length, some: (X || []).some(i => (i.fix?.at(-1)?.[0] || i.d) >= from), rule: RULE, but: NONEBUT, b}; }
 /* 7월 뒤의 큰 공시: 고르기와 문장은 topev.js 하나 */
 export const ev = (P, t, D, X, from) => topEv(P, t, X, from ? {from} : {});
 

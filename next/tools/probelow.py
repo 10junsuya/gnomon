@@ -75,25 +75,35 @@ def solve(L, op, ni, w):
                 if fit(T): return [(n, t, z) for (n, z), t in zip(L, T) if t], op, ni
     return None
 ONE = re.compile(r'(유형자산|무형자산|투자부동산|영업권|사용권자산|매각예정|종속기업|관계기업|공동기업|사업)[^|]{0,14}(처분|손상|매각|염가)|염가매수|보험금?(차|수)익|소송[^|]{0,8}(손실|비용|전입|충당)|구조조정|희망퇴직|중단영업|재해손실|손해배상|위약금|채무(면제|조정)이익')
+COSTN = re.compile(r'(?:손실|차손|비용|기부금|수수료)$'); SURE = re.compile(r'처분손실|폐기손실|기부금|이자비용|외환차손|외화환산손실|잡손실|수수료|거래손실')
 def ones(t, a, b):
-    """주석의 '3개월 | 누적' 표에서 처분, 손상 같은 줄. {이름: [이번, 지난해, 표 제목]}"""
-    now, ttl, per, col, u, out = {}, '', None, False, None, {}
+    """주석의 '3개월 | 누적' 표에서 처분, 손상 같은 줄. {이름: [이번, 지난해, 표 제목]}. 비용은 +, 되돌린 것은 −.
+    비용을 처음부터 괄호로 적은 표(이니텍 무형자산처분손실 (4.2억) | 누적 (4.5억))는 부호를 바로 한다. 한 표에서 누적까지 마이너스인 처분손실, 이자비용 따위가 있으면 그런 표다. 손상차손만 마이너스라 가릴 수 없으면 그 줄을 버린다"""
+    now, ttl, per, col, u, R, bk = {}, '', None, False, None, [], 0; both = False
     for l in t[a:b]:
-        if l.startswith('## '): ttl = re.sub(r'^## [\d.\-\s]*', '', l).strip(); per = None; col = False; continue
+        if l.startswith('## '): ttl = re.sub(r'^## [\d.\-\s]*', '', l).strip(); per = None; col = False; bk += 1; continue
         m = re.match(r'\s*(당분기|전분기|당기|전기)\s*(\||$)', l)
-        if m: per = 0 if m[1][0] == '당' else 1; col = False; u = unit(l) or u; continue
+        if m: per = 0 if m[1][0] == '당' else 1; col = False; u = unit(l) or u; bk += 1; continue
         if '단위' in l: u = unit(l) or u
-        if re.search(r'3개월\s*\|\s*누적', l): col = True; both = len(re.findall('3개월', l)) == 2; continue
+        if re.search(r'3개월\s*\|\s*누적', l): col = True; both = len(re.findall('3개월', l)) == 2; bk += 1; continue
         if not col or u is None: continue
         r = [x.strip() for x in l.split('|')]; v = [num(x) for x in r]; k = next((j for j, x in enumerate(v) if x is not None), None)
         if not k: col = col and bool(r and r[0]); continue
         n = name(r[k - 1]); z = [x for x in v[k:] if x is not None]
-        if not n or not ONE.search(n) or re.search('누계|매출채권|금융자산|파생|자기주식|잔액|기말|충당부채$', n): continue
-        if both and len(z) == 4: out.setdefault(n, [None, None, ttl])[:2] = [z[0] / u, z[2] / u]
-        elif not both and len(z) == 2 and per is not None:
-            o = out.setdefault(n, [None, None, ttl])
-            if o[per] is None: o[per] = z[0] / u
-    return {n: o for n, o in out.items() if o[0] is not None and o[1] is not None}
+        if not n: continue
+        if both and len(z) == 4: R.append((bk, n, 0, z[0] / u, z[1], ttl)); R.append((bk, n, 1, z[2] / u, z[3], ttl))
+        elif not both and len(z) == 2 and per is not None: R.append((bk, n, per, z[0] / u, z[1], ttl))
+    flip = {k for k, n, p, a3, c9, _ in R if c9 < 0 and SURE.search(n) and not re.search('환입|손익|이익', n)}; out, bad = {}, set()
+    for k, n, p, a3, c9, tt in R:
+        if not ONE.search(n) or re.search('누계|매출채권|금융자산|파생|자기주식|잔액|기말|충당부채$', n): continue
+        if COSTN.search(n) and not re.search('손익|환입', n):
+            if k in flip: a3, c9 = -a3, -c9
+            elif c9 < 0: bad.add(n)
+        elif re.search('환입|이익$', n) and not re.search('손익', n) and a3 < 0 and c9 < 0: bad.add(n)   # 비용 표 안의 환입인지 되돌린 것인지 가릴 수 없다
+        a3 = a3 + 0.0 if abs(a3) > 1e-9 else 0.0
+        o = out.setdefault(n, [None, None, tt])
+        if o[p] is None: o[p] = a3
+    return {n: o for n, o in out.items() if n not in bad and o[0] is not None and o[1] is not None}
 if __name__ == '__main__':
     R, T = {}, dict(회사=0, 아래=0, 주석=0); r1 = lambda v: round(v, 1) if abs(v) < 1000 else round(v)
     for f in sorted((f for d in SRC for f in glob.glob(d + '/*.txt.gz')), key=lambda f: os.path.basename(f)):
@@ -116,6 +126,10 @@ if __name__ == '__main__':
         note = [i for i in H2[:-1] if re.match(rf'## (3|5)\. (연결)?재무제표 주석', t[i])]; a, b = (0, end)
         sec = [i for i in H2[:-1] if re.search(r'\(연결\)$' if lab == '2' else r'\(별도\)$', t[i])] or None
         if sec: a, b = sec[0], next((x for x in H2 if x > sec[-1]), end)
+        else:   # 연결 화면에는 연결 주석만, 별도 화면에는 별도 주석만 (이니텍: 회사만의 종속기업투자주식처분손실 6.2억이 연결 칸에 섞였다)
+            N9 = [i for i in H2[:-1] if re.search(r'재무제표 ?주석', t[i])]; C9 = [i for i in N9 if re.search(r'연결 ?재무제표 ?주석', t[i])]; S9 = [i for i in N9 if i not in C9]
+            if lab == '2': a, b = (next((i for i in H2[:-1] if re.match(r'## 2(?:-\d+)?\. ?연결 ?(?:재무|포괄|손익)', t[i])), C9[0]), next((x for x in H2 if x > C9[0] and re.match(r'## [45]\. ', t[x])), end)) if C9 else (0, 0)
+            elif C9: a, b = (next((i for i in H2[:-1] if i > C9[0] and re.match(r'## 4(?:-\d+)?\. ?(?:재무|포괄|손익)', t[i])), S9[0]), next((x for x in H2 if x > S9[0] and re.match(r'## 6\. ', t[x])), end)) if S9 else (0, 0)
         rv = max(abs(r[I['rev']] or 0), 100); x = ones(t, a, b); x = sorted(((n, r1(z[0]), r1(z[1]), z[2]) for n, z in x.items() if abs(z[0]) >= max(1, rv * .003) or abs(z[1]) >= max(1, rv * .003)), key=lambda z: -max(abs(z[1]), abs(z[2])))[:6]
         if x: o['o'] = x; T['주석'] += 1
         if 'b' in o or 'o' in o: R[c] = o

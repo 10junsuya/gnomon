@@ -2,6 +2,7 @@
 """acctfill.json 으로 채운 칸(prokr.js 의 acct)을 보고서 원문과 다시 맞춘다: 원문에 그 줄이 있나, 단위를 곱한 숫자가 화면의 값과 같나, 재무 표의 셈이 맞나.  python3 tools/test_acctfill.py [보고서 원문 폴더]"""
 import collections, gzip, json, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); FL = sys.argv[1] if len(sys.argv) > 1 else '/tmp/qkr/quarter-kr'; s = open(H + '/../public/prokr.js', encoding='utf8').read(); P = json.loads(s[s.index('{'):]); A = json.load(open(H + '/acctfill.json', encoding='utf8'))
+for c_, L_ in json.load(open(H + '/colfill.json', encoding='utf8')).items(): A[c_] = A.get(c_, []) + [e for e in L_ if not e.get('q4')]
 C, Q = P['cols'], P['Q']; U = {'원': 1e-8, '천 원': 1e-5, '백만 원': 1e-2, '억 원': 1}; st, bad = collections.Counter(), []; near = lambda a, b, f=.051: abs(a - b) <= max(f, .5 if abs(b) >= 1000 else 0)
 for c, L in P.get('acct', {}).items():
     v = P['co'][c]; f = f'{FL}/{c}.txt.gz'; t = gzip.open(f, 'rt', errors='replace').read() if os.path.exists(f) else None

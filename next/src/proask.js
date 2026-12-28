@@ -1,6 +1,7 @@
 // 실적 발표 예상 질문. 어느 회사에나 묻는 말이 아니라, 이 회사의 숫자와 공시에서 어긋난 곳을 골라 묻는다.
 // 숫자는 분기 재무(prokr.js), 영업이익 아래 줄(below.js), 사업보고서에서 읽은 것(fact), 계약과 투자 공시에서만 온다. 까닭은 지어내지 않고 물어보기만 한다.
 // 앞 문장(사실)은 정해진 꼴로만 쓴다. tools/test_ir.mjs 가 그 문장을 글자만 보고 다시 읽어 재무 자료와 맞춰 본다. 새 꼴을 만들면 그 시험에도 넣어야 한다.
+import {mate} from './mate.js';
 import LIQ from './liq.json' with {type: 'json'};
 import {rateOf, won, pc} from './ProFact';
 import {vsPlace, vsNear} from './ProVs';
@@ -446,6 +447,7 @@ export function asks({P, t, D, f, LQ = '2026Q3', A = null, J = null, below = glo
   /* 개요가 크다고 한 공시인데 위의 규칙이 묻지 않은 것 (evtop.js) */
   if (LQ === '2026Q3') for (const z of leftTop(t)) if (!out.some(x => (x.docs || []).some(d => d[1] === z.no))) out.push({id: out.some(x => x.id === `x:${z.ty}`) ? `x:${z.ty}:${z.no}` : `x:${z.ty}`, k: `x:${z.ty}`, sec: 'big', g: '공시', who: ['con', 'end', 'stop', 'inv'].includes(z.ty) ? BIZ : ['cbback', 'loan', 'guar', 'paid', 'cb', 'loss'].includes(z.ty) ? CFO : CEO, w: 2.5, big: 0, tp: [`no${z.no}`], q: `${z.s} ${z.q}`, ev: [['공시', `${z.no.slice(0, 4)}년 ${+z.no.slice(4, 6)}월 ${+z.no.slice(6, 8)}일`, '']], docs: [['공시', z.no]], n: []});
   if (out.some(x => x.id === 'b:stay')) { const i = ST.findIndex(x => x.id === 'st:list'); if (i >= 0 && statesOf(t).some(x => delistOf(t, x))) out.splice(out.findIndex(x => x.id === 'b:stay'), 1); else if (i >= 0) ST.splice(i, 1); }
+  if (LQ === '2026Q3') out.forEach(x => { x.q = mate(t, x.q); });
   out.forEach(x => { x.q = x.q.replace(/1년 전에는 (영업|순)(이익|손실) (?:0|0만) 원이었는데/, '1년 전에는 $1$2이 거의 없었는데').replace(/^영업(이익|손실) (\S+(?: \S+억)? 원), 순(이익|손실) 0만 원으로 .+? 차이가 납니다\./, '영업$1은 $2인데 순$3은 거의 없습니다.').replace(/최근 1년 영업으로 현금 0만 원이 (?:나갔|들어왔)습니다\./, '최근 1년 영업으로 오간 현금은 거의 없습니다.'); });
   const seen = new Set(), last = new Set(), uniq = answered(J, out).sort((a, b) => (b.big || 0) - (a.big || 0) || (b.src && b.docs?.length ? 1.5 : 0) + b.w - (a.src && a.docs?.length ? 1.5 : 0) - a.w || (a.id < b.id ? -1 : 1)).filter(x => { const l = x.q.split(/(?<=[.?]) /).at(-1).replace(/[\d,.]+/g, '#'); if (x.tp?.some(z => seen.has(z))) return false; if (last.has(l)) { if (!/^a:/.test(x.id) || last.has(x.n[0])) return false; [x.q, x.n] = [`${x.q.slice(0, x.q.length - x.q.split(/(?<=[.?]) /).at(-1).length)}${x.n[0]}`, []]; } x.tp?.forEach(z => seen.add(z)); last.add(l); return true; });
   /* 같은 갈래가 줄지어 나오지 않게, 이미 고른 갈래는 무게를 낮추며 하나씩 고른다 */

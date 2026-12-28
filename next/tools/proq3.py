@@ -21,6 +21,21 @@ def basis(T, y=2026):
         i = j
     return O
 FI = os.environ.get('FILINGS', '/tmp/filings-kr')
+def nohead(T, l):
+    """값이 모두 정수이고 %도 없는 줄인데, 그 표의 머리 칸에 가동률이라는 말이 없나"""
+    c = [z.strip() for z in T[l].split('|')]; v = [z for z in c if re.search(r'\d', z) and not re.search('[가-힣A-Za-z]', z)]
+    if '%' in T[l] or not v or any('.' in z for z in v): return False
+    if len(v) == 3 and all(re.fullmatch(r'[\d,]+', z) for z in v):
+        a, b, r = (float(z.replace(',', '')) for z in v)
+        if a > 0 and abs(b / a * 100 - r) <= 1: return False
+    return _head(T, l)
+def _head(T, l):
+    for i in range(l - 1, max(-1, l - 40), -1):
+        c = [z.strip() for z in T[i].split('|')]
+        if max(map(len, c)) > 60: return True
+        if '|' not in T[i]: return not re.search(r'가동 ?[률율]|조업[률율]|%', T[i][-60:])
+        if any(re.search(r'가동 ?[률율]|조업[률율]|비율|%', z) and not re.search(r'\d', z) for z in c): return False
+    return True
 def main(dst):
     O = {}; n = 0
     for f in sorted(os.listdir(FI)):
@@ -31,6 +46,7 @@ def main(dst):
         if a is None: continue
         r, T = promake.read('\n'.join(L[a + 1:next((i for i in H if i > a), len(L))]), re.sub(r'.*?([가-힣A-Za-z&]+)\s*$', r'\1', L[1])); p = []
         old = basis(T)
+        r = [z for z in r if not (z['m'] == 'rate' and z['ok'] < 2 and nohead(T, z['l']))]   # 금형 '9 | 13 | 35'(만든 개수)를 가동률 35%로 읽던 것 (SG&G)
         for z in r: z['q'] = T[z['l']][:300]; z.update({'old': old[z['l']]} if z['l'] in old else {}); p.append(z)
         if any(z['m'] in ('rate', 'cap') for z in p): O[f[:6]] = {'no': m[1], 'p': p, 'tx': [l[:300] for l in T if '|' in l and re.search(r'\d', l)]}   # tx: 이름을 못 이은 줄을 profact.loose9 가 수로 다시 맞춰 볼 때
         elif re.search(r'가\s*동\s*[률율]', ' '.join(T)): O[f[:6]] = {'no': m[1], 'p': p, 'tx': [l[:300] for l in T if '|' in l and re.search(r'\d', l)]}

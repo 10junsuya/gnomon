@@ -17,7 +17,7 @@ def evdoc():
     return e
 class Doc:
     """장 하나의 글. 줄을 찾고 그 줄이 든 표의 제목, 단위, 머리를 줘요"""
-    def __init__(s, text, join=True): s.L = prochk.join(text) if join else text.split('\n'); s.at = collections.defaultdict(list); [s.at[l.strip()[:200]].append(i) for i, l in enumerate(s.L)]
+    def __init__(s, text, join=True): text = prochk.foot(text); s.L = prochk.join(text) if join else text.split('\n'); s.at = collections.defaultdict(list); [s.at[l.strip()[:200]].append(i) for i, l in enumerate(s.L)]
     def find(s, q): return s.at.get(q.strip()[:200], []) or [i for i, l in enumerate(s.L) if q.strip()[:60] and l.strip().startswith(q.strip()[:60])] or (lambda k: [i for i, l in enumerate(s.L) if len(k) > 14 and re.sub(r'\s', '', l[:400]).startswith(k)])(re.sub(r'\s', '', q[:80]))
     def ctx(s, i):
         a = i
