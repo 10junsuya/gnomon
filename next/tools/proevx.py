@@ -191,6 +191,8 @@ def from_doc(ty, title, x):
         d.update(amt=a, t='최대주주 주식 담보' + (f', {corp(me, 30)}' if me else ''), who=(re.sub(r'\s*외( \d+[인곳명])?$', '', who[0]) + (f' 외 {len(who) - 1}곳' if len(who) > 1 else '')) if who else '')
         c, e = F.any('누적담보제공주식총수(주)', ('담보제공내역', '누적담보제공주식총수(주)')), F.any(('공시일현재', '소유주식수(주)')); put('담보로 맡긴 주식', c + '주' if num(c) else ''); put('빌린 돈', won(b) if b else ''); g = F.any(('공시일현재', '지분율(%)')); put('지금 지분율', g + '%' if num(g) is not None else ''); g = F.any(('담보권전부실행시', '지분율(%)')) or next((r[-1] for r in R if len(r) > 2 and lab(r[0]).startswith('담보권전부실행시') and lab(r[1]) == '지분율(%)'), ''); put('담보를 다 잃으면 지분율', g + '%' if num(g) is not None else ''); put('가장 최근 계약한 날', F.any('담보권설정계약체결일'))
         key = me and num(c) and (num(e) is None or num(c) <= num(e) * 1.0001 or len(q) > 1)
+    elif ty == 'own' and '양수도계약해제' in s:   # 맺은 것이 아니라 깨진 것 (케이쓰리아이 2026년 11월 27일). 표의 칸이 체결 공시와 거의 같아 제목으로 먼저 가른다
+        sd = lambda w: next((r[i + 1] for r in R for i, c in enumerate(r[:-1]) if lab(c) == w and lab(r[i + 1]) != w), ''); w = F.any('계약해소사유'); f_ = F.n('양수도대금(원)'); d.update(amt=f_, t='최대주주가 바뀌는 주식 계약 해제', who=corp(sd('양수인'))); put('사유', w, 160); put('파는 쪽', corp(sd('양도인'))); put('사는 쪽', corp(sd('양수인'))); put('계약한 날', F.any('양수도계약체결일')); put('깨진 날', F.any('양수도계약해소일')); key = w or sd('양수인')
     elif ty == 'own' and '양수도' in s:
         sd = lambda w: next((r[i + 1] for r in R for i, c in enumerate(r[:-1]) if lab(c) == w and lab(r[i + 1]) != w), ''); a, b, c, e, f_ = sd('양도인'), sd('양수인'), F.n('양수도주식수(주)'), F.n('1주당가액(원)'), F.n('양수도대금(원)'); ok = None if not (c and e and f_) else abs(c * e / f_ - 1) < .02
         d.update(amt=f_, t='최대주주가 바뀌는 주식 계약', who=corp(b), end=day(F.any('변경예정일자'))); put('파는 쪽', corp(a)); put('사는 쪽', corp(b)); put('주식 수', f'{int(c):,}주' if c else ''); put('바뀔 최대주주', corp(F.any('변경예정최대주주'))); g = F.any('예정소유비율(%)'); put('바뀐 뒤 지분율', g + '%' if num(g) is not None else ''); put('계약한 날', F.any('계약일자')); key = a and b and (c or f_) and not nil(a) and not nil(b)
@@ -491,6 +493,7 @@ def gone(ty, title, why='', fx=()):
     if ty == 'stop': return '철회' if re.search('직권취소', w) else ''   # '처분 취소 소송'은 다투는 중이고 '작업중지 명령 해제'는 다시 일하는 것이다. 거래나 생산을 멈춘 일을 거둬들인 것이 아니다 (영풍, 제이에스링크)
     if ty == 'pledge' and '상환' in w or '가처분' in w: return ''   # 빚을 갚아 담보가 풀린 것, 법원의 가처분이 취소된 것 (대구백화점)
     if ty == 'con': return '해지·취소' if re.search(r'계약(?:의|을|를)?(?:전부|전체)?(?:철회|취소|해지|해제|파기|무산)|합의해[지제]', w) else ''
+    if ty in ('sell', 'ma', 'inv', 'own') and (re.search(r'계약(?:의)?해[제지](?:로|에|합의|통보|$)', w) and not re.search('해제권|해제사유|사유발생|유보|공급계약', w) or any(re.search(r'(?:결정|체결)?계약(?:의)?해제$', sq(q[2])) for q in fx)): return '철회'   # 다 팔거나 사기 전에 계약이 깨진 것 (SK가스, 더바이오메드)
     if ty in ('end', 'guar') and re.search('해[제지]', w) and not re.search('철회|취소', w): return ''   # 갚아서 끝난 보증은 거둬들인 것이 아니다
     return '철회' if re.search('철회|취소|해제(합의|$)|무산', w) or any(re.search('(취소|철회)$', q[2]) for q in fx) else ''
 

@@ -1,5 +1,5 @@
 // 공시에 적힌 일이 지금도 살아 있나. 표는 live.json (tools/live.py). 개요, 오늘, 공시, 질문, 대본이 이것만 읽는다
-//   overOf(접수번호) → 끝났으면 {k, d 끝난 날, no 끝냈다는 공시, why, s '해요' 문장, say '습니다' 문장}, 살아 있으면 null.   k: trust 자기 주식 신탁 해지, con 공급계약 해지, quit 거둬들임, cb 사채를 만기 전에 다 사들임, law 소송이 끝남, held 법원이 처분을 멈춰 둠, void 처분이 없어짐, rid 과징금을 취소하는 판결, clr 보증이 풀림, safe 중대재해가 아님, gone 신청을 거둬들임 (tools/evnow.py), cbq 9월 말 미상환 표에 없는 사채(갚았거나 주식으로 바뀜), trust? 해지 공시는 있는데 어느 신탁인지 모름(앞날로 말하지 않는다. 문장은 빈다)
+//   overOf(접수번호) → 끝났으면 {k, d 끝난 날, no 끝냈다는 공시, why, s '해요' 문장, say '습니다' 문장}, 살아 있으면 null.   k: trust 자기 주식 신탁 해지, con 공급계약 해지, quit 거둬들임, brk 최대주주 계약이 깨짐, pfr 담보가 풀림, cb 사채를 만기 전에 다 사들임, law 소송이 끝남, held 법원이 처분을 멈춰 둠, void 처분이 없어짐, rid 과징금을 취소하는 판결, clr 보증이 풀림, safe 중대재해가 아님, gone 신청을 거둬들임 (tools/evnow.py), cbq 9월 말 미상환 표에 없는 사채(갚았거나 주식으로 바뀜), trust? 해지 공시는 있는데 어느 신탁인지 모름(앞날로 말하지 않는다. 문장은 빈다)
 //   alive(접수번호) → 앞날이나 지금 일로 말해도 되나   lawOf(접수번호) → 소송을 낸 공시의 뒤: {st: drop 거둬들임, fin 끝남, rule 판결은 났고 더 다툴 수 있음, again 다시 다툼, d, no} 또는 null
 //   leftOf(접수번호) → 일부만 남은 사채면 9월 말에 남은 원, 아니면 null   freeOf(종목) → 관리종목에서 풀렸으면 {d 날(모르면 ''), q 원문, s, say}
 //   courtOf(접수번호) → 영업정지, 입찰 제한 처분을 다투는 소송의 판결 {r: lose|win, n 심급, d, q 원문, s, say} 또는 null
@@ -9,10 +9,10 @@ export const ASOF = L.asof; const md = d => `${d.slice(0, 4) === ASOF.slice(0, 4
 const yo = t => t.replace(/했습니다/g, '했어요').replace(/냈습니다/g, '냈어요').replace(/였습니다/g, '였어요').replace(/([^\s]*[았었겠졌])습니다/g, '$1어요').replace(/습니다/g, '어요').replace(/입니다/g, '이에요');
 export const lawOf = no => { const z = L.law[no]; return z ? {st: z[0], d: z[1], no: z[2]} : null; };
 /* 줄 앞에 붙이는 짧은 말 */
-const TAG = {held: '법원이 처분을 멈춰 둠', void: '처분이 없어짐', rid: '취소 판결이 남', clr: '보증이 풀림', safe: '중대재해가 아니었음', gone: '신청을 거둬들임', con: '해지됨', quit: '거둬들임', cb: '회사가 다 되사들임', law: '다툼이 끝남', trust: '신탁을 끝냄'};
+const TAG = {held: '법원이 처분을 멈춰 둠', void: '처분이 없어짐', rid: '취소 판결이 남', clr: '보증이 풀림', safe: '중대재해가 아니었음', gone: '신청을 거둬들임', con: '해지됨', quit: '거둬들임', brk: '계약이 깨짐', pfr: '담보가 풀림', cb: '회사가 다 되사들임', law: '다툼이 끝남', trust: '신탁을 끝냄'};
 export function overOf(no) {
   const z = L.over[no]; if (!z || z[0] === 'part') return null; const [k, d, by, why = '', amt = 0] = z, D = md(d), plan = d > ASOF, full = /완료|소진/.test(why);
-  const say = k === 'trust' ? `${full ? '정한 만큼 다 사서 ' : /만료/.test(why) ? '기간이 끝나 ' : ''}${D}에 신탁을 끝${plan ? '내기로 했습니다' : '냈습니다'}.` : k === 'con' ? `이 계약은 ${D}에 해지됐다고 공시했습니다.` : k === 'quit' ? `이 결정은 ${D}에 거둬들였습니다.` : k === 'cb' ? `이 사채는 ${D}까지 회사가 만기 전에 다 사들였습니다.` : k === 'cbq' ? (why === 'away' ? '3분기보고서에서 이 사채를 찾지 못했습니다. 남아 있는지는 확인하지 못했습니다.' : why === 'paid' ? '이 사채는 9월 말까지 갚거나 주식으로 바뀌어 남아 있지 않습니다.' : '이 사채는 3분기보고서의 9월 말 남은 사채에 없습니다.') : k === 'held' ? `법원이 판결이 날 때까지 이 처분을 멈춰 두었다고 ${D}에 공시했습니다.` : k === 'void' ? `이 처분은 취소돼 없어졌다고 ${D}에 공시했습니다.` : k === 'rid' ? `이 과징금을 취소하는 판결을 받았다고 ${D}에 공시했습니다. 상대가 다시 다투거나 과징금을 다시 매길 수 있다고 적었습니다.` : k === 'clr' ? `이 보증이나 담보는 풀렸다고 ${D}에 공시했습니다.` : k === 'safe' ? `조사한 결과 중대재해가 아니었다고 ${D}에 공시했습니다.` : k === 'gone' ? `낸 쪽이 신청을 거둬들였다고 ${D}에 공시했습니다.` : k === 'law' ? (why === 'drop' ? `이 소송은 낸 쪽이 거둬들였다고 ${D}에 공시했습니다.` : `이 다툼은 법원의 결정이 났다고 ${D}에 공시했습니다.`) : '';
+  const say = k === 'trust' ? `${full ? '정한 만큼 다 사서 ' : /만료/.test(why) ? '기간이 끝나 ' : ''}${D}에 신탁을 끝${plan ? '내기로 했습니다' : '냈습니다'}.` : k === 'con' ? `이 계약은 ${D}에 해지됐다고 공시했습니다.` : k === 'brk' ? `이 계약은 ${D}에 깨졌다고 공시했습니다.` : k === 'pfr' ? `이 담보는 ${D}에 모두 풀렸다고 공시했습니다.` : k === 'quit' ? `이 결정은 ${D}에 거둬들였습니다.` : k === 'cb' ? `이 사채는 ${D}까지 회사가 만기 전에 다 사들였습니다.` : k === 'cbq' ? (why === 'away' ? '3분기보고서에서 이 사채를 찾지 못했습니다. 남아 있는지는 확인하지 못했습니다.' : why === 'paid' ? '이 사채는 9월 말까지 갚거나 주식으로 바뀌어 남아 있지 않습니다.' : '이 사채는 3분기보고서의 9월 말 남은 사채에 없습니다.') : k === 'held' ? `법원이 판결이 날 때까지 이 처분을 멈춰 두었다고 ${D}에 공시했습니다.` : k === 'void' ? `이 처분은 취소돼 없어졌다고 ${D}에 공시했습니다.` : k === 'rid' ? `이 과징금을 취소하는 판결을 받았다고 ${D}에 공시했습니다. 상대가 다시 다투거나 과징금을 다시 매길 수 있다고 적었습니다.` : k === 'clr' ? `이 보증이나 담보는 풀렸다고 ${D}에 공시했습니다.` : k === 'safe' ? `조사한 결과 중대재해가 아니었다고 ${D}에 공시했습니다.` : k === 'gone' ? `낸 쪽이 신청을 거둬들였다고 ${D}에 공시했습니다.` : k === 'law' ? (why === 'drop' ? `이 소송은 낸 쪽이 거둬들였다고 ${D}에 공시했습니다.` : `이 다툼은 법원의 결정이 났다고 ${D}에 공시했습니다.`) : '';
   return {k, d, no: by, why, amt, say, s: yo(say), tag: TAG[k] || ''};
 }
 export const alive = no => !overOf(no);
@@ -32,18 +32,21 @@ const rw = (i, k) => (i?.raw || []).find(x => x[0] === k)?.[1] || '';
 import W9 from './was.json' with {type: 'json'};
 const dn9 = (a, b) => Math.round((Date.UTC(+b.slice(0, 4), +b.slice(4, 6) - 1, +b.slice(6)) - Date.UTC(+a.slice(0, 4), +a.slice(4, 6) - 1, +a.slice(6))) / 864e5), won9 = v => { const a = Math.round(v); return (a >= 1e4 ? `${Math.floor(a / 1e4)}조${a % 1e4 ? ` ${(a % 1e4).toLocaleString('ko-KR')}억` : ''}` : v >= 10 ? `${a.toLocaleString('ko-KR')}억` : `${v.toFixed(1)}억`) + ' 원'; };
 export function wasOf(no) {
-  const z = W9.c[no] || W9.c[W9.k[no]]; if (!z) return null; const [a0, a, d, e0, e, de, k] = z, am = a0 && a && Math.abs(a / a0 - 1) >= .03, en = e0 && e && Math.abs(dn9(e0, e)) >= 28;
-  return am || en ? {no: W9.k[no] || no, ...(am ? {a0, a, d, up: a > a0} : {}), ...(en ? {e0, e, de, late: e > e0} : {}), k} : null;
+  const z = W9.c[no] || W9.c[W9.k[no]]; if (!z) return null; const [a0, a, d, e0, e, de, k, nm = '', fin = 0] = z, am = a0 && a && Math.abs(a / a0 - 1) >= .03, en = fin || e0 && e && Math.abs(dn9(e0, e)) >= 28;
+  return am || en ? {no: W9.k[no] || no, ...(am ? {a0, a, d, up: a > a0} : {}), ...(en ? {e0, e, de, late: e > e0, nm, fin} : {}), k} : null;
 }
 const EN9 = {con: '계약이 끝나는 날', lic: '계약이 끝나는 날', inv: '투자가 끝나는 날', paid: '돈이 들어오는 날', ma: '넘겨받는 날', sell: '넘기는 날', buy: '사기를 끝내는 날', give: '넘기기를 끝내는 날', burn: '없애는 날', guar: '보증이 끝나는 날', loan: '빌린 돈을 갚는 날'}, full9 = d => `${d.slice(0, 4)}년 ${+d.slice(4, 6)}월 ${+d.slice(6)}일`;
+const eul9 = s => s + (s.endsWith(')') ? '를' : '을');
 const ro9 = s => s + (/억 원$|원$/.test(s) ? '으로' : '로');
 /* 앞 문장이 처음 금액으로 말하고 나서 이어 붙이는 말 */
 export function wasSay(no, ty, m = won9) {
   const w = wasOf(no), S = []; if (!w) return S; if (w.a0) S.push(`${w.d ? `${md(w.d)}에 ` : '그 뒤 '}금액이 ${m(w.a0)}에서 ${ro9(m(w.a))} ${w.up ? '늘었다고' : '줄었다고'} 고쳐 공시했습니다.`);
-  if (w.e0 && EN9[ty]) S.push(`${w.de && w.de !== w.d ? `${md(w.de)}에는 ` : ''}${EN9[ty]}${EN9[ty].endsWith('날') ? '도' : ''} ${full9(w.e0)}에서 ${full9(w.e)}로 ${w.late ? '늦췄습니다' : '당겼습니다'}.`.replace('날도', w.a0 ? '날도' : '날을')); return S;
+  const D9 = w.nm || EN9[ty]; if (w.fin) S.push(`${w.de ? `${md(w.de)}에 ` : ''}거래를 마쳤다고 고쳐 공시했습니다.`.replace('거래를', ty === 'inv' && !/넘겨받|잔금|등기/.test(w.nm) ? '투자를' : '거래를'));
+  else if (w.e0 && D9 && w.de && w.e <= w.de) S.push(`${md(w.de)}에는 ${eul9(D9)} ${full9(w.e0)}에서 ${full9(w.e)}로 고쳐 적었습니다.`);
+  else if (w.e0 && D9) S.push(`${w.de && w.de !== w.d ? `${md(w.de)}에는 ` : ''}${D9.endsWith('날') && w.a0 ? `${D9}도` : eul9(D9)} ${full9(w.e0)}에서 ${full9(w.e)}로 ${w.late ? '늦췄습니다' : '당겼습니다'}.`); return S;
 }
 export const wasYo = (no, ty, m) => wasSay(no, ty, m).map(yo);
-export function wasTag(no, ty) { const w = wasOf(no), z = d => `${d.slice(2, 4)}.${d.slice(4, 6)}.${d.slice(6)}`; if (!w) return ''; return [w.a0 && `${w.k ? '고치기 전' : '처음'} ${won9(w.a0).replace(/ 원$/, '')}에서 ${w.up ? '늘어남' : '줄어듦'}${w.d ? ` (${z(w.d)})` : ''}`, w.e0 && EN9[ty] && `${EN9[ty]} ${z(w.e0)}에서 ${z(w.e)}${/[1245789]$/.test(w.e) ? '로' : '으로'} 바뀜`].filter(Boolean).join(', '); }
+export function wasTag(no, ty) { const w = wasOf(no), z = d => `${d.slice(2, 4)}.${d.slice(4, 6)}.${d.slice(6)}`; if (!w) return ''; return [w.a0 && `${w.k ? '고치기 전' : '처음'} ${won9(w.a0).replace(/ 원$/, '')}에서 ${w.up ? '늘어남' : '줄어듦'}${w.d ? ` (${z(w.d)})` : ''}`, w.fin && `${w.de ? `${z(w.de)} ` : ''}마쳤다고 고침`, w.e0 && !w.fin && (w.nm || EN9[ty]) && `${w.nm || EN9[ty]} ${z(w.e0)}에서 ${z(w.e)}${/[1245789]$/.test(w.e) ? '로' : '으로'} 바뀜`].filter(Boolean).join(', '); }
 /* ── 불성실공시법인 ── 표는 evlate.json (tools/evlate.py), 갈래와 뒤에 난 일은 공시 줄. lateOf(X) → 지금 말할 것 하나 {i, st: pre 예고 | set 지정, s, say, dec 정하는 마지막 날} 또는 null. 지정하지 않기로 한 것은 말하지 않는다 */
 import LT9 from './evlate.json' with {type: 'json'};
 export const isLate = i => i?.ty === 'mkt' && /^불성실공시법인 ?지정(?! ?안 ?함)/.test(i.t || '');

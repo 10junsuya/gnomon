@@ -34,7 +34,8 @@ def one(t, con, B, FT):
         for s_, (n, (a, b)) in zip(sg, V):
             if max(abs(a), abs(b)) < .3: continue
             if T_ is None: T_ = F.tabs(L, O)
-            hit = O.deep(T_, a, b, L)
+            z9 = F.straight(L, a, b, 1); hit = [[O.clean(q[0]) or q[0], q[1], q[2], q[3] + 1, L[q[3]][:160], *([L[q[4]][:160]] if q[4] != q[3] else [])] for q in z9 if not O.TOT.match(O.clean(q[0]))] if z9 else O.deep(T_, a, b, L)
+            if hit and any(re.search(r'귀속|총 ?포괄|당기순|분기순|주당', q[0]) for q in hit): hit = None
             if hit and not O.wrong(hit, s_, L): it += [[q[0], round(s_ * q[1], 2), round(s_ * q[2], 2), n, *q[4:]] for q in hit if max(abs(q[1]), abs(q[2])) >= .05]
             elif eq or F.isfx(n) or F.CANT.match(re.sub(r'\s', '', n)): it.append([n, round(s_ * a, 2), round(s_ * b, 2), n, f'손익계산서 | {n}'])
             else: ok = 0; un = max(un, abs(a), abs(b))

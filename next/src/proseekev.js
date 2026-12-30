@@ -4,7 +4,7 @@
 // 지금 상태(해지, 거둬들임, 다 갚음)는 live.js 를 읽기만 한다
 import {overOf} from './live.js';
 const SUBS = {capx: 'fac', land: 'fac', plant: 'fac', spin: 'split', swap: 'split', spinp: 'split', spini: 'split', mgmtw: 'mgmt', delst: 'mgmt', ctrl: 'law', lawpat: 'law', suer: 'law', sued: 'law', both: 'paid'};
-export const EXK = new Set(['con', 'end', 'fac', 'paid', 'cb', 'bw', 'eb', 'buy', 'burn', 'sell', 'own', 'ownc', 'law', 'fine', 'halt', 'mgmt', 'ceo', 'merge', 'split', 'acq', 'disp', 'ppes', 'guar', 'lend', 'coll', 'loan', 'red', 'free', 'cbuy', ...Object.keys(SUBS)]);
+export const EXK = new Set(['con', 'end', 'fac', 'paid', 'cb', 'bw', 'eb', 'buy', 'burn', 'sell', 'own', 'ownc', 'ownx', 'law', 'fine', 'halt', 'mgmt', 'ceo', 'merge', 'split', 'acq', 'disp', 'ppes', 'guar', 'lend', 'coll', 'loan', 'red', 'free', 'cbuy', ...Object.keys(SUBS)]);
 export const PB = {r: '매출', e: '자기자본', a: '자산', s: '주식 수'};
 export const evRows = (E, code, k) => { const o = E.co[code], a = o?.[k] || []; return SUBS[k] ? a.map(i => o[SUBS[k]][i]) : a; };
 /* 상대 이름: (주)와 빈칸을 뺀 이름이 낱말로 서 있어야 한다. 삼성전자를 찾을 때 삼성전자서비스는 아니다 */
@@ -17,7 +17,7 @@ export const pctOf = (r, pb, den) => { if (r[5] === pb && r[4] != null) return [
 const mon = (a, b) => (+b.slice(0, 4) - +a.slice(0, 4)) * 12 + (+b.slice(4, 6) - +a.slice(4, 6)) + (+b.slice(6) - +a.slice(6) + 1) / 30.4;
 const TAG = {con: '해지됨', quit: '거둬들임', cb: '회사가 다 되사들임', law: '다툼이 끝남', trust: '신탁을 끝냄', held: '법원이 멈춰 둠', void: '처분이 없어짐', rid: '취소 판결이 남', clr: '보증이 풀림', gone: '신청을 거둬들임', cbq: '9월 말 남은 사채에 없음'};
 export const stateNow = r => (r[9] ? '거둬들임' : (z => (z && z.say ? TAG[z.k] || z.tag || '' : ''))(overOf(r[1])));
-const gone = r => !!r[9] || overOf(r[1])?.k === 'quit';
+const gone = r => !!r[9] || ['quit', 'brk'].includes(overOf(r[1])?.k);
 /* 공시 한 줄이 조건에 맞나: true, false, null(내용을 못 읽어 모름) */
 export function fits(r, c, den, asof) {
   /* 거둬들인 결정은 한 일로 세지 않는다. 해지된 계약, 다 갚은 사채는 한 일이라 세고 지금 상태를 적는다 */ if (gone(r)) return false; let un = false; const T = v => { if (v == null) un = true; return v !== false; }, le = c.ao === 'le';

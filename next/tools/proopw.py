@@ -31,6 +31,19 @@ def blocks(L):
             if len(cur) < 2 and re.search(r'^\S', l) and len(l) < 40 and not l.startswith('#'): continue   # 표 안의 묶음 이름 줄
             yield a, cur; cur = []
 CASH = re.compile(r'증감$|감소 ?\(증가\)|증가 ?\(감소\)|영업(?:활동)?(?:에서|으로|으로부터)? ?(?:창출|발생)[가-힣]* ?현금|순이익 ?조정|현금의 ?(?:유입|유출)|현금흐름')
+def inis(t, con):
+    """판관비의 속을 주석이 아니라 손익계산서 안에 적은 회사(KCC건설, 매출채권손상차손 되돌림): '판매비와관리비' 바로 아래 줄들의 합이 이번과 1년 전 모두 맞을 때"""
+    p = '2' if con else '4'
+    for x in re.finditer(rf'(?m)^## {p}-\d+\. .*손익계산서.*$', t):
+        L = t[x.end():].split('\n## ', 1)[0].split('\n'); n0 = t[:x.end()].count('\n'); u = re.search(r'단위\s*[:：]?\s*([가-힣]+)', '\n'.join(L)[:600]); sc = Y.U.get(u[1] if u else '원'); R = fxtab.table(L)
+        for i, r in enumerate(R):
+            if not r or sc is None or not SGA.match(Y.name(r[0])) or len(r[1]) < 4: continue
+            g, h = fxtab.run(R, i, 2, 0), fxtab.run(R, i, 0, 0)
+            if not g or not h: continue
+            G = [(n, j) for n, _, j in (g[0] if len(g[0]) >= len(h[0]) else h[0])]; K = [[clean(n), round(R[j][1][0] * sc, 2), round(R[j][1][2] * sc, 2), n0 + j + 1, L[j][:160]] for n, j in G]
+            if len(K) < 3 or any(re.search('영업(?:이익|손실)', k[0]) for k in K): continue
+            K.sort(key=lambda z: -abs(z[1] - z[2])); return {'k': 'sga', 't': [round(abs(r[1][0]) * sc, 2), round(abs(r[1][2]) * sc, 2)], 'i': [z for z in K if abs(z[1] - z[2]) >= .05][:8]}
+    return None
 def cashflow(L):
     """현금흐름표와 그 주석이 차지하는 줄 번호. 그 표의 재고자산의 증감, 감가상각비는 현금을 셈하려고 더하고 뺀 값이라 이익의 까닭이 아니다 (한솔제지, 풍전약품)"""
     on, S = False, set()
@@ -96,7 +109,7 @@ def isrows(t, con):
 def nib(t, con, B, FT=None):
     """영업이익과 순이익 사이. B 는 below.js 의 한 회사(모든 기간에서 셈이 맞은 것만). [[묶음, 이번, 1년 전]] 과, 손익계산서 줄마다 주석 표의 합이 이번과 1년 전 모두 맞을 때 그 속의 항목 [[이름, 순이익에 준 몫 이번, 1년 전, 줄, 글…]]"""
     IS = isrows(t, con)
-    G = [[g[0], g[1], g[2]] for g in B['b']]; items = []; seen = [0, 0]; L = t.split('\n'); T_ = None; CF_ = cashflow(L)
+    G = [[g[0], g[1], g[2]] for g in B['b']]; items = []; seen = [0, 0]; L = t.split('\n'); T_ = None; CF_ = cashflow(L) | fxtab.ban(L)
     for nm, now, was, lines in B['b']:
         V = [(n, IS[re.sub(r'\s', '', n)]) for n in lines if re.sub(r'\s', '', n) in IS]
         if nm in ('법인세',) or not V or len(V) != len(lines) or len(V) > 5: continue
@@ -107,8 +120,9 @@ def nib(t, con, B, FT=None):
             if abs(a - b) < 1: continue
             seen[0] += 1
             if T_ is None: T_ = [(q, [r for r in r_ if len(r[2]) == collections.Counter(len(x[2]) for x in r_).most_common(1)[0][0]]) for q, r_ in ((q, rows(z)) for q, z in blocks(L) if len(z) < 90 and nocash(q, z, CF_) and re.search('기타|영업외|금융|재무|외환|이자', ' '.join(L[max(0, q - 4):q]) + ' '.join(c[0] + (c[1] if len(c) > 1 else '') for _, c in z))) if 1 < len(r_) < 60 and any(ITEM.search(r[1]) for r in r_)]
-            hit = deep(T_, a, b, L)
-            if not hit or wrong(hit, s_, L): lack = 1; continue
+            z9 = fxtab.straight(L, a, b, 1); hit = [[clean(q[0]) or q[0], q[1], q[2], q[3] + 1, L[q[3]][:160], *([L[q[4]][:160]] if q[4] != q[3] else [])] for q in z9 if not TOT.match(clean(q[0]))] if z9 else None   # 합계 줄에 바로 이어진 줄이 먼저. 없을 때만 흩어진 줄을 모은다
+            hit = hit or deep(T_, a, b, L)
+            if not hit or wrong(hit, s_, L) or any(re.search(r'귀속|포괄손익|당기순|분기순|주당', q[0]) for q in hit): lack = 1; continue
             seen[1] += 1; own += [[re.sub(r'^(?:\d+|[가-하])[.)] ?', '', q[0]), round(s_ * q[1], 2), round(s_ * q[2], 2), q[3], *q[4:]] for q in hit]
         z = ((FT or {}).get('g') or {}).get(nm); fd = 0 if z else abs(sum(x[1] - x[2] for x in own if fxtab.isfx(x[0]))); own = [x for x in own if not fxtab.isfx(x[0])]
         # 짝(평가이익과 평가손실)의 한쪽 줄만 읽었으면 그 항목이 얼마나 움직였는지 모른다. 말하지 않기로 한 환율이 더 크게 움직였으면 '크게 움직인 항목'이 아니다 (펄어비스 환율 +78억 → −423억)
@@ -190,7 +204,7 @@ if __name__ == '__main__':
         if ']={' not in s: st['빈 장부'] += 1; continue
         i = s.index(']={') + 2; J, e = json.JSONDecoder().raw_decode(s[i:]); st['장부'] += 1; J.pop('opw', 0); J.pop('niw', 0); p = f'{FL}/{c}.txt.gz'
         if os.path.exists(p) and 'head' in J and J['head'].get('op'):
-            t = gzip.open(p, 'rt', errors='replace').read(); st['영업이익 있음'] += 1; r = read(t, J.get('fs') == '연결')
+            t = gzip.open(p, 'rt', errors='replace').read(); st['영업이익 있음'] += 1; r = read(t, J.get('fs') == '연결') or inis(t, J.get('fs') == '연결')
             if r and r['i']: r['n'] = (re.search(r'rcpNo=(\d{14})', t) or ['', ''])[1]; J['opw'] = r; st[r['k']] += 1
             B = BL.get(c, {}); d = None if not J['head'].get('ni') else J['head']['ni'][0] - J['head']['ni'][1]
             if B.get('b') and d is not None and B.get('p') and abs(d) >= 1:

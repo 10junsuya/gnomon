@@ -2,6 +2,7 @@
 """큰 고객의 두 가지 빠짐을 메운다. factall.sh 뒤, topcust.py 앞에 돌린다 (public/fact/*.js 를 고쳐 쓴다)
 ① '이를 제외하고, 이외에, 다른 고객은' 없다는 말을 '큰 고객이 없다'로 읽던 곳: 바로 앞 문장에서 그 큰 고객과 금액을 읽어 top.r 로 옮긴다. 금액을 못 읽으면 앞 문장까지 붙여 say 로 바꾼다 (없다고 말하지 않는다)
 ② 1년 전 표에는 있는데 올해 칸이 빈 고객: top.gone = [[이름, 1년 전 억, 1년 전 매출의 %, 원문 줄, 한 표면 1]]
+③ 올해 값 바로 옆 칸에 1년 전 값이 적힌 줄(A사 | 147억 | 48.8 | 87억 | 42.6): top.y 에 넣는다. 비율이 있으면 1년 전 매출로 맞춰 보고, 없으면 머리글에 전분기·전반기가 적힌 때만
 python3 -B tools/custwas.py <보고서 폴더> [--dry]"""
 import glob, gzip, json, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); PUB = H + '/../public'; U = {'백만': 1e-2, '천': 1e-5, '억': 1, None: 1e-8, '만': 1e-4}
@@ -95,8 +96,29 @@ def gone(L, r, y, R):
                     for d, l in seen: put(d[0], num(d[ci]) * u2, l, 0) if num(d[ci]) else None
             break
     return sorted(O.values(), key=lambda z: -z[1])[:4]
+def beside(L, T, R, half):
+    out = []; had = {z[0] for z in T.get('y') or []}
+    for i, r in enumerate(T.get('r') or []):
+        if i in had or r[1] is None or '|' not in str(r[3]): continue
+        c = [re.sub(r'(?<=\d) ?%$', '', z) for z in cells(r[3])]; f0 = next((k for k, z in enumerate(c) if k and num(z) is not None), 0)
+        if not f0 or re.fullmatch(r'[-–−]?', c[f0 - 1]) or re.match(r'(?:수익|매출액?|금액)(?:\(|$)', c[0]) or any(num(z) is None for z in c[f0:]): continue   # 빈 칸이나 다른 이름이 낀 줄은 어느 때의 값인지 모른다
+        V = [(k, num(z)) for k, z in enumerate(c) if k >= f0]; hit = [(p, u) for p, (k, v) in enumerate(V) for u in (1e-8, 1e-5, 1e-2, 1) if abs(v * u - r[1]) <= max(.006, u * 1.01) and v > 100 * (u < 1)]
+        if not hit: continue
+        p, u = hit[0]; W = [v for _, v in V]; k = next((k for k, l in enumerate(L) if r[3][:80] in l), None)
+        if k is None: continue
+        H_ = ' '.join(L[max(0, k - 7):k]); pct = lambda q: q < len(W) and 0 < W[q] <= 100 and (W[q] != int(W[q]) or r[2] and abs(W[q] - r[2]) < .11); b = q = None
+        if len(W) - p == 4 and pct(p + 1) and pct(p + 3): b, q = W[p + 2], W[p + 3]
+        elif len(W) - p == 2 and not pct(p + 1): b = W[p + 1]
+        elif len(W) == 4 and re.search('3 ?개월.*누적.*3 ?개월.*누적', H_) and p in (0, 1) and not pct(p + 1): b = W[p + 2]
+        if not b: continue
+        b *= u; ref = R[1] if not half else None
+        if q is not None and ref and abs(b / ref * 100 - q) > max(.4, q * .03): continue   # 한 해 치이거나 다른 때의 값이다
+        if (q is None or not ref) and not re.search(r'전 ?(?:3|반|당)?분기|전 ?반기|전년 ?동', H_): continue
+        if b > r[1] * 60 or ref and b > ref: continue
+        out.append([i, round(b, 4), q if q is not None else round(b / ref * 100, 2) if ref else None, r[3]])
+    return out
 def main(d, dry):
-    s = open(PUB + '/prokr.js', encoding='utf8').read(); P = dec(s[s.index('{'):])[0]; n1 = n2 = n3 = 0
+    s = open(PUB + '/prokr.js', encoding='utf8').read(); P = dec(s[s.index('{'):])[0]; n1 = n2 = n3 = 0; n4 = []
     for f in sorted(glob.glob(PUB + '/fact/*.js')):
         t = os.path.basename(f)[:-3]; x = open(f, encoding='utf8').read(); a = x.index(']=') + 2; F, e = dec(x[a:]); T = F.get('top')
         if not T or not os.path.exists(f'{d}/{t}.txt.gz') or T.get('yr'): continue
@@ -113,6 +135,11 @@ def main(d, dry):
             if g:
                 T['gone'] = g; n2 += 1; n3 += len(g)
                 if dry: print('②', t, P['co'].get(t, ['?'])[0], [(z[0], round(z[1]), z[2]) for z in g], '|', g[0][3][:110])
+        if T.get('r'):
+            L = L or gzip.open(f'{d}/{t}.txt.gz', 'rt', errors='ignore').read().split('\n'); g = beside(L, T, R, T.get('rp') == '반기보고서' or P['co'].get(t, [''] * 5)[4] != '12')
+            if g:
+                T['y'] = sorted((T.get('y') or []) + g, key=lambda z: z[0]); n4.append(t)
+                if dry: print('③', t, P['co'].get(t, ['?'])[0], g[0])
         if not dry and json.dumps(T) != old: open(f, 'w', encoding='utf8').write(x[:a] + json.dumps(F, ensure_ascii=False, separators=(',', ':')) + x[a + e:])
     # 프로그램이 따로 읽은 고객 표(chainmore.json 의 top)도 같은 식으로
     c = H + '/../src/chainmore.json'; CM = json.load(open(c, encoding='utf8'))
@@ -124,5 +151,5 @@ def main(d, dry):
             T['gone'] = g; n2 += 1; n3 += len(g)
             if dry: print('②c', t, P['co'].get(t, ['?'])[0], [(z[0], round(z[1]), z[2]) for z in g], '|', g[0][3][:110])
     if not dry: json.dump(CM, open(c, 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
-    print('없다는 말 앞의 큰 고객을 되찾은 회사', n1, '| 1년 전에는 있던 큰 고객이 올해 칸에 없는 회사', n2, '줄', n3)
+    print('없다는 말 앞의 큰 고객을 되찾은 회사', n1, '| 1년 전에는 있던 큰 고객이 올해 칸에 없는 회사', n2, '줄', n3, '| 옆 칸의 1년 전 값을 넣은 회사', len(n4))
 if __name__ == '__main__': main(sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith('-') else '/tmp/qkr/all', '--dry' in sys.argv)

@@ -83,7 +83,12 @@ MIX = re.compile(r'손상차손(?:및|과|\(|,|/)+환입')   # '손상차손및�
 def one(x):
     x = re.split(r'\n(?==== )', x)[0]   # 한 파일 뒤에 붙은 다른 보고서(2025년 사업보고서)는 읽지 않는다 (NAVER 4,241억, 412억)
     T = tables(x); con = any(t[2] and re.search('손익계산서|재무상태표', t[1]) for t in T) or '연결재무제표 주석' in x
-    q2, y2, side = {}, {}, [0, 0]; T = [t for t in T if (t[2] if con else not t[2]) and not re.search(r'요약|배당|주식|감사|계열|부문', t[1])]; q, y, L, none = {}, {}, [], 0
+    q2, y2, side = {}, {}, [0, 0]; T = [t for t in T if (t[2] if con else not t[2]) and not re.search(r'요약|배당|주식|감사|계열|부문', t[1])]; q, y, L, none = {}, {}, [], 0; ago = {}
+    for st, h, _, u, head, R, pre in T:   # 1년 전 같은 석 달 (따로 적힌 전분기 표)
+        o = order(head)
+        if o is None or not (re.search(r'전분기|전기|전반기', pre[-60:]) and not re.search(r'당분기|당기|당반기', pre[-60:]) or re.match(r'\s*전(?:분기|기)\b', head) and '당' not in head): continue
+        for n, v, k in R:
+            if len(v) in (2, 4) and v[o] is not None: ago.setdefault(sq(n), abs(v[o]) * u)
     for st, h, _, u, head, R, pre in T:
         if re.search(r'전분기|전기|전반기', pre[-60:]) and not re.search(r'당분기|당기|당반기', pre[-60:]) or re.match(r'\s*전(?:분기|기)\b', head) and '당' not in head: continue
         o = order(head)
@@ -92,6 +97,7 @@ def one(x):
             if S and any(k in S and re.search('잡이익|잡수익|기타(?:의)?(?:영업외)?(?:수익|이익)', sq(n)) for n, v, k in R): side[0] = 1
             if S and any(k in S and re.search('잡손실|기부금|기타(?:의)?(?:영업외)?(?:비용|손실)', sq(n)) for n, v, k in R): side[1] = 1
             for n, v, k in R:
+                if len(v) == 4 and v[o + 2 if o < 2 else o] is not None and v[o] is not None and sq(n) not in ago and v[o + 2] != v[o]: ago[sq(n)] = abs(v[o + 2]) * u
                 if rare2(n) and len(v) in (2, 4) and v[o] is not None and n not in q2: q2[n] = [v[o] * u, (v[1 - o] or 0) * u]; L.append(k)
                 if rare(n) and not MIX.search(sq(n)) and len(v) in (2, 4) and v[o] is not None and n not in q: q[n] = [round(sign(n) * v[o] * u, 3), round(sign(n) * (v[1 - o] or 0) * u, 3), k in S]; L.append(k)
         elif any(re.search('감가상각비', sq(r[0])) for r in R) and any(re.search('이자(?:비용|수익)', sq(r[0])) for r in R) and len(R) >= 6 and not re.search('성격', h + pre) and all(len(r[1]) in (1, 2) for r in R if any(z is not None for z in r[1])) and (len(R[0][1]) == 2 or re.search('당분기|당기|현금흐름표', head + pre + h)):
@@ -109,6 +115,15 @@ def one(x):
         y[n] = [round(v, 3)]; k = next((k for k in q2 if sq(k) == sq(n)), None)
         if k and abs(abs(q2[k][1]) - abs(v)) <= max(.02, abs(v) * .01) and abs(v) >= .02: g = 1 if q2[k][1] * v > 0 else -1; q[n] = [round(g * q2[k][0], 3), round(v, 3), True]
     o = {}
+    # 1년 전 같은 석 달에도 비슷하게(절반에서 두 배) 난 것은 한 번뿐인 돈이 아니다 (웅진 상조 해약이익 58억, 1년 전 56억)
+    same = {n: ago[sq(n)] for n, v in q.items() if abs(v[0]) >= .5 and .5 <= ago.get(sq(n), 0) / abs(v[0]) <= 2}
+    kin = {re.sub(r'이익|손실', '', sq(n)) for n in same}; same.update({n: ago.get(sq(n), 0) for n in q if n not in same and ago.get(sq(n), 0) >= .5 and re.sub(r'이익|손실', '', sq(n)) in kin})
+    if same: o['s'] = [[n, q[n][0], round(b, 3)] for n, b in same.items()]; y = {n: v for n, v in y.items() if sq(n) not in {sq(z) for z in same}}; q = {n: v for n, v in q.items() if n not in same}
+    # 글로 적은 매각 이익: '…에 매각하였습니다. 총 매각이익은 274,089백만원이며' (GC녹십자 Curevo)
+    for m in re.finditer(r'(?:매각|처분)(?:을 완료)?하(?:였|고|여)[^.|\n]{0,60}[.,]?[^.|\n]{0,40}?총 ?(?:매각|처분) ?(이익|손실)[은이] ?([\d,]+) ?(백만|천)? ?원', x):
+        a = x.rfind('\n', 0, m.start()) + 1; l = x[a:x.find('\n', m.end())]; v = float(m[2].replace(',', '')) * {'백만': 1e-2, '천': 1e-5, None: 1e-8}[m[3]]
+        if '전기' in l[:m.end() - a] and '당' not in l[:m.end() - a] or v < 5: continue
+        o.setdefault('t', []).append([m[1], round(v, 2), x[:a].count('\n') + 1, re.sub(r'\s+', ' ', l)[:260]]); break
     if side == [1, 1] and not any(max(abs(v[0]), abs(v[1])) >= .5 for v in q.values()) and not any(abs(v[0]) >= .5 for v in q2.values()): o['m'] = 1
     if any(max(abs(v[0]), abs(v[1])) >= .5 for v in q.values()): o['q'] = [[n, v[0], v[1]] for n, v in q.items() if max(abs(v[0]), abs(v[1])) >= .5]
     if any(abs(v[0]) >= .5 for v in y.values()): o['y'] = [[n, v[0]] for n, v in y.items() if abs(v[0]) >= .5]

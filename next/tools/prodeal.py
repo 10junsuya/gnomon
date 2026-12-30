@@ -89,7 +89,9 @@ def read(code, no, date, title, x):
     if d['amt'] is None: d['bad'] = '금액을 숨김' if (hold or sq(a) in EMPTY or a is None) else '금액 모양이 다름: ' + str(a)[:40]
     elif not d['base'] or d['pct'] is None: d['bad'] = '검산할 값이 없음'
     else:
-        q = d['amt'] / d['base'] * 100; ok = abs(q - d['pct']) <= max(.06, d['pct'] * .006)
+        q = d['amt'] / d['base'] * 100; ok = abs(q - d['pct']) <= max(.06, d['pct'] * .006) or int(q) == d['pct'] or int(q * 10) / 10 == d['pct']   # 30.8%를 '30'이나 '30.8'로 내려 적은 것 (AP위성)
+        if not ok and 1 / 12 < q / max(d['pct'], .01) < 12:   # 비율 칸이 어긋나도 확정 계약금액과 총액이 같으면 금액은 맞다
+            g = lambda w: next((money(l.split('|')[-1]) for l in reversed(x.split('\n')) if re.search(w, sq(l.rsplit('|', 1)[0])) and re.search(r'\d', l.rsplit('|', 1)[-1])), None); ok = d['amt'] == g(r'확정계약금액') == g(r'계약금액총액')
         if not ok: d['bad'] = f'검산이 안 맞음: 셈 {q:.2f}% / 적힌 값 {d["pct"]}%'
     if not d['name']: d['bad'] = d.get('bad') or '이름이 없음'
     return {k: v for k, v in d.items() if v not in ('', None, False) or k in ('amt',)}

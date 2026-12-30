@@ -12,7 +12,7 @@ SP = re.compile(r'(?m)(?<![가-힣])(?:[가-힣] ){2,}[가-힣](?![가-힣])')  
 isfx = lambda n: bool(FX.search(n)) and not OFF.search(n)
 CANT = re.compile(r'(?:.*(?:이자수익|이자비용)$)|^(?:이자|지분법|관계기업|공동기업|배당|종속기업|투자부동산|유형자산|무형자산|영업권|파생|기부금|잡|염가|.*손상차손|.*대손|.*(?:처분|매각|평가)(?:이익|손실|손익))')
 def tabs(L, O):
-    CF = O.cashflow(L)
+    CF = O.cashflow(L) | ban(L)
     return [(q, [r for r in r_ if len(r[2]) == collections.Counter(len(x[2]) for x in r_).most_common(1)[0][0]]) for q, r_ in ((q, O.rows(z)) for q, z in O.blocks(L) if len(z) < 90 and O.nocash(q, z, CF) and re.search('기타|영업외|금융|재무|외환|이자|관계기업|지분법', ' '.join(L[max(0, q - 4):q]) + ' '.join(c[0] + (c[1] if len(c) > 1 else '') for _, c in z))) if 1 < len(r_) < 60 and any(O.ITEM.search(r[1]) for r in r_)]
 def only(L, a, b):
     """그 줄이 이자 한 가지뿐인가: 주석의 '이자비용' 줄 하나에 이번과 1년 전 값이 모두 적혀 있음"""
@@ -30,6 +30,66 @@ def kinds(L, O):
         c = [z.strip() for z in l.split('|')]; n = next((z for z in c[:3] if FX.search(z)), '')
         if n and len(n) < 30 and isfx(n) and any(Y.num(z) for z in c[1:] if z): out.add(KIND(n))
     return out - {None}
+NUMC = re.compile(r'^[(\-−△▲]?\s*[\d,]+(?:\.\d+)?\s*\)?$|^[-−–]$|^$')
+def table(L):
+    """[(줄 번호, 이름, 오른쪽 숫자 칸들)] 숫자 칸이 없으면 이름만"""
+    R = []
+    for i, l in enumerate(L):
+        if '|' not in l: R.append(None); continue
+        c = [z.strip() for z in l.split('|')]; k = len(c)
+        while k > 1 and NUMC.match(c[k - 1]): k -= 1
+        n = next((z for z in c[:k][::-1] if z), ''); R.append((n, [Y.num(z) or 0 for z in c[k:]]) if n and k < len(c) else None)
+    return R
+def run(R, i, p, up):
+    """i 줄이 합계이고, 바로 아래(또는 위)로 이어진 줄들의 같은 칸을 더하면 꼭 그 값인가 → [(이름, 값)]"""
+    T, out, s = R[i][1][p], [], 0
+    for q in range(1, 31):
+        j = i - q if up else i + q
+        if not 0 <= j < len(R): break
+        r = R[j]
+        if r is None:
+            if q == 1: continue
+            break
+        if len(r[1]) <= p: break
+        out.append((r[0], r[1][p], j)); s += r[1][p]
+        if len(out) > 1 and any(z[1] for z in out) and abs(s - T) <= 2 + .5 * len(out) * (abs(T) < 1e7) and (q > 2 or abs(T) > 5): return out, j
+    return None
+KEEP = {}
+def ban(L):
+    """손익의 속이 아닌 줄: 재무상태표, 자본변동표, 현금흐름표와 손익계산서에서 순이익 아래(기타포괄손익, 총포괄손익, 귀속, 주당) (태경케미컬: 기타포괄의 투자금융자산평가손익을 순이익 까닭으로 말함)"""
+    if BAN.get('k') == id(L): return BAN['s']
+    out, on = set(), 0
+    for i, l in enumerate(L):
+        if l.startswith('## '): on = 2 if re.search(r'손익계산서', l) and not re.search('이익잉여금', l) else 1 if re.search(r'재무상태표|자본변동표|현금흐름표', l) and re.match(r'## \d', l) else 0; continue
+        if on == 2 and re.match(r'(?:[\dIVXⅠ-Ⅻ]+[.)]?\s*)?(?:연결)?(?:총)?(?:당기|분기|반기|당분기|기타포괄|계속영업)?\s*(?:순이익|순손익|순손실|포괄손익|포괄이익|포괄손실|포괄)', l.split('|')[0].strip()) and '차감전' not in l.split('|')[0] and '계속영업' not in l.split('|')[0]: on = 1
+        if on == 1: out.add(i)
+    BAN.update(k=id(L), s=out, L=L); return out
+BAN = {}
+def straight(L, a, b, all_=0):
+    """합계 줄에 붙은 줄들만으로 이번(a)과 1년 전(b)이 모두 맞는 자리 → [(이름, 이번, 1년 전)]. 멀리 떨어진 줄을 모아 우연히 맞춘 것이 아니다 (솔루스첨단소재)"""
+    if KEEP.get('k') != id(L):
+        R = table(L); fx_ = [i for i, r in enumerate(R) if r and isfx(r[0])]; near_ = sorted({j for i in fx_ for j in range(max(0, i - 31), min(len(R), i + 32)) if R[j] and len(R[j][0]) <= 40 and re.search(r'금융|기타|영업외|합 ?계|^계$|소계|손익', R[j][0])}); B_ = ban(L); R = [None if i in B_ else r for i, r in enumerate(R)]; near_ = [i for i in near_ if R[i]]; KEEP.update(k=id(L), R=R, I=near_, L=L, A=[i for i, r in enumerate(R) if r and len(r[0]) <= 40 and re.search(r'금융|기타|영업외|합 ?계|^계$|소계|손익', r[0])])
+    R = KEEP['R']; near = lambda v, x, u: abs(abs(v) * u - abs(x)) <= max(.0051, u * 1.01) and abs(v) >= 1
+    for i in KEEP['A' if all_ else 'I']:
+        r = R[i]
+        for u in (1e-8, 1e-5, 1e-2):
+            for p, v in enumerate(r[1]):
+                if not near(v, a, u): continue
+                for up in (0, 1):
+                    h = run(R, i, p, up)
+                    if not h or not all_ and not any(isfx(z[0]) for z in h[0]): continue
+                    sg = 1 if v * a >= 0 else -1
+                    for p2, v2 in enumerate(r[1]):   # 한 줄에 이번과 1년 전이 나란히
+                        if p2 != p and near(v2, b, u) and (g := run(R, i, p2, up)) and len(g[0]) >= len(h[0]): return [(g[0][k][0], (h[0][k][1] if k < len(h[0]) else 0) * u * sg, g[0][k][1] * u * sg, g[0][k][2], g[0][k][2]) for k in range(len(g[0]))]
+                    e = max(i, h[1])
+                    for i2 in range(e + 1, min(len(R), e + 45)):   # 이번 표 바로 뒤의 1년 전 표
+                        r2 = R[i2]
+                        if not r2 or r2[0] != r[0] or len(r2[1]) <= p or not near(r2[1][p], b, u): continue
+                        if (g := run(R, i2, p, up)):
+                            W = list(g[0]); O_ = []
+                            for n, x, j in h[0]: m = next((z for z in W if z[0] == n), None); m and W.remove(m); O_.append((n, x * u * sg, (m[1] if m else 0) * u * sg, j, m[2] if m else j))
+                            return O_ + [(n, 0, y * u * sg, j, j) for n, y, j in W]
+    return None
 def one(t, con, B, O):
     IS = O.isrows(t, con); L = t.split('\n'); T_ = None; g, no = {}, []
     for nm, now, was, lines in B['b']:
@@ -38,14 +98,17 @@ def one(t, con, B, O):
         if not V or len(V) != len(lines) or len(V) > 6: no.append(nm); continue
         sg = next((z for z in itertools.product((1, -1), repeat=len(V)) if all(abs(sum(q * v[1][j] for q, v in zip(z, V)) - (now, was)[j]) <= .05 for j in (0, 1))), None)
         if not sg: no.append(nm); continue
-        got, left = [], 0
+        got, left, sure = [], 0, 0
         for s_, (n, (a, b)) in zip(sg, V):
             if isfx(n): got.append([n, round(s_ * a, 2), round(s_ * b, 2), n]); continue
             if max(abs(a), abs(b)) < .3 or CANT.match(re.sub(r'\s', '', n)): continue
+            if (z := straight(L, a, b)): got += [[q[0], round(s_ * q[1], 2), round(s_ * q[2], 2), q[0]] for q in z if isfx(q[0])]; sure += 1; continue
             if T_ is None: T_ = tabs(L, O)
             hit = O.deep(T_, a, b, L)
             if not hit and only(L, a, b): continue
             if not hit or O.wrong(hit, s_, L): left += max(abs(a), abs(b)); continue
+            cost, inc = bool(re.search('비용|원가|손실', n)) and not re.search('수익|이익|손익', n), bool(re.search('수익|이익', n)) and not re.search('비용|원가|손실|손익', n); BOTH = r'손익|손실.?[(,/]?이익|이익.?[(,/]?손실|차손익'
+            if any(isfx(q[0]) and not re.search(BOTH, q[0]) and re.search('차익|이익|수익' if cost else '차손|손실|비용|원가', re.sub(r'외화환산이익|외화환산손실', lambda m: m[0][-2:], q[0])) for q in hit) and (cost or inc): left += 1e9; continue   # 비용 줄에 이익이, 수익 줄에 손실이 들었으면 남의 표를 모은 것
             got += [[q[0], round(s_ * q[1], 2), round(s_ * q[2], 2), q[4], *q[5:]] for q in hit if isfx(q[0])]
         fx = max([abs(sum(x[j] for x in got)) for j in (1, 2)], default=0)
         if left > max(1, .05 * fx): no.append(nm); continue   # 속을 모르는 줄이 1억 원이나 환율 몫의 5%보다 작으면 그 안의 환율도 그보다 작다

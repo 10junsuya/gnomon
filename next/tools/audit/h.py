@@ -64,7 +64,7 @@ K = sect('H2a 10%를 넘는 올해 공시가 큰일에 없고 더 있다는 말�
 MON = ('con', 'inv', 'ma', 'sell', 'paid', 'cb', 'coco', 'loan', 'guar', 'loss', 'cbback', 'give')
 OV = src('live')['over']; gone = lambda i: i.get('off') or OV.get(i['no'], ['part'])[0] not in ('part', 'held', 'rid', 'trust', 'trust?')
 def shown(i, L):
-    a = won(i['amt']) if i.get('amt') else None; k = sq(i['t'])[:10]; return any((a and a in l) or (re.search(r'올해 \d+건', l) and k and k in sq(l)) or (k and k in sq(l) and l[:8].replace('.', '') in (i['d'][2:], born(i)[2:], last(i)[2:])) for l in L)
+    a = won(i['amt']) if i.get('amt') else None; k = sq(re.sub(r' ?제\d+회', '', i['t']) if i['ty'] == 'coco' else i['t'])[:7 if i['ty'] == 'coco' else 10]; return any((a and a in l) or (re.search(r'올해 \d+건', l) and k and k in sq(l)) or (k and k in sq(l) and l[:8].replace('.', '') in (i['d'][2:], born(i)[2:], last(i)[2:])) for l in L)
 def pct(t, i):
     e, r = size(t); b = r if i['ty'] in ('con', 'end') else e; c = (i.get('amt') or 0) / 1e8 / b * 100 if b else 0; q = i.get('pct') or 0; return max(c, q if not i.get('sub') and q < 5000 and re.search('자기자본|매출|자산', i.get('of') or '') else 0)
 for o in T:
@@ -75,6 +75,7 @@ for o in T:
         p = pct(t, i)
         if p >= 10: A.append((round(p, 1), i))
     amt9 = {(i.get('amt'), i['d']) for i in EVX[t] if i['ty'] == 'ma'}; A = [(p, i) for p, i in A if not (i.get('sub') and i['ty'] in ('paid', 'cb') and (i['amt'], i['d']) in amt9)]   # 자회사의 증자를 모회사가 모두 받은 것은 한 일
+    rd9 = lambda i: (re.search(r'제(\d+)회', i['t']) or [0, ''])[1]; co9 = {(i.get('amt'), rd9(i)) for i in EVX[t] if i['ty'] == 'coco'}; A = [(p, i) for p, i in A if not (i['ty'] == 'cb' and (i['amt'], rd9(i)) in co9)]   # 한 사채를 두 양식으로 알린 것 (JW신약 제10회)
     miss = [(p, i) for p, i in A if not shown(i, L) and not (i['ty'] == 'loan' and any('단기 차입' in l and '올해' in l for l in L)) and not (i['ty'] == 'cb' and any('전환사채, 사모, 올해' in l for l in L))]
     if miss and not more: p, i = max(miss, key=lambda z: z[0]); add(K, t, o['n'], p, i['ty'], won(i['amt']), i['t'][:40], i['no'])
     for z in o.get('ye') or []:

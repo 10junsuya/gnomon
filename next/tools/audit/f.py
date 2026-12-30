@@ -127,7 +127,7 @@ def fact(t): return js('fact', t)
 K = sect('F4a 올해 표에 없는 줄을 빼고 100으로 다시 나눈 지난해 비중')
 for o in T:
     f = fact(o['t']); Z, S = f.get('now') or {}, f.get('sold') or {}
-    if not o.get('sr') or not S.get('t') or not (.98 < (S.get('k') or 0) < 1.02) or Z.get('up') or Z.get('gr') or S.get('gr'): continue
+    if not o.get('sr') or not S.get('t') or not (.98 < (S.get('k') or 0) < 1.02) or Z.get('up') or Z.get('gr') or S.get('gr') or (Z.get('lt') or {}).get(str(f.get('y'))): continue   # 표가 스스로 적은 지난해 합계로 나눈 것(lasttot.py)은 바탕이 옳다
     c = next((x for x in Z.get('l') or [] if str(x[0]) == str(f.get('y'))), None)
     if not c: continue
     for (n, a, b), v in zip(o['sr'], c[1]):

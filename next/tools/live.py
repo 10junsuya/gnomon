@@ -3,7 +3,7 @@
 {asof, left: {접수번호: 9월 말에 남은 사채(원). 0 이면 일부 갚았다고 적었고 남은 금액은 모름}, free: {종목: [관리종목에서 풀린 날, 원문]}, court: {접수번호: [lose|win, 심급, 날, 원문]} 영업정지와 입찰 제한 처분을 다투는 소송, over: {접수번호: [갈래, 끝난 날, 끝냈다는 공시의 접수번호, 까닭]}, law: {소송을 낸 공시의 접수번호: [결과, 날, 결과 공시의 접수번호]}}
  over 의 갈래: trust 자기주식 신탁이 해지됨   trust? 해지 공시는 있는데 어느 신탁인지 못 가림(앞날로 말하지 않는다)   part 신탁의 일부만 해지(살아 있다)   con 공급계약 해지   quit 증자, 사채, 인수, 합병, 투자를 거둬들임
               cbq 3분기보고서의 미상환 표에 없음(tools/livefil.json. 까닭 paid 는 발행실적 표에 '상환', none 은 미상환 사채가 없다고 적음, bs0 은 작년 말에 있던 사채가 9월 말 재무상태표에 없음, away 는 만기일이 보고서 어디에도 없음, gone 은 표에 다른 회차만 있거나 기말 칸이 비었음, zero 는 미상환 금액 칸이 비었음)
-              cb 그 회차의 사채를 만기 전에 다 사들임   law 소송이 끝남(취하, 확정, 신청 사건의 결정)
+              brk 최대주주가 바뀌는 주식 계약이 깨짐   pfr 맡긴 담보가 모두 풀림   cb 그 회차의 사채를 만기 전에 다 사들임   law 소송이 끝남(취하, 확정, 신청 사건의 결정)
  law 의 결과: drop 낸 쪽이 거둬들임   fin 확정되거나 신청 사건의 결정이 남   rule 판결은 났고 다음 심급으로 갈 수 있음(살아 있을 수 있다)   again 판결 뒤 다시 다툼(항소, 항고. 살아 있다)
 신탁은 해지 공시의 '해지 전 계약기간'의 끝나는 날과 금액으로, 소송은 사건번호로 잇는다. 없으면 이름과 상대가 같을 때만. 못 이으면 적지 않는다.
 먼저 python3 -B tools/livefil.py <보고서 폴더> 로 livefil.json 을 만든다
@@ -41,7 +41,7 @@ def subk(t):
 WH = lambda t: re.sub(r'LLC|INC|CORPORATION|CORP|CO|LTD|LIMITED|주식회사|구', '', sq(t).upper())
 DOCM = []
 def one(a):
-    c, X, dc, det = a; I = X['i']; O = {}; W = {}; un = []; D = V.docs(dc, c) if any(i['ty'] in ('unbuy', 'law', 'end') or re.search('철회', i['t']) for i in I) else {}; body = lambda n: D.get(n, ['', '', ''])[2]
+    c, X, dc, det = a; I = X['i']; O = {}; W = {}; un = []; D = V.docs(dc, c) if any(i['ty'] in ('unbuy', 'law', 'end', 'own', 'pledge') or re.search('철회', i['t']) for i in I) else {}; body = lambda n: D.get(n, ['', '', ''])[2]
     put = lambda i, v: [O.setdefault(n, v) for n in dict.fromkeys([i['no'], i.get('no0') or i['no']])]
     # 1) 자기주식 신탁
     T = [i for i in I if i['ty'] == 'buy' and '신탁' in i['t'] and not i.get('off')]; loose = []
@@ -90,6 +90,19 @@ def one(a):
         A = [i for i in L if {i['d'], *[h[0] for h in i.get('fix', []) if h], str(i.get('old') or '')} & said]; L = A if A else [i for i in L if (i.get('end') or '') > u['d'] or i['d'] >= str(int(u['d']) - 10000) and not i.get('end')]
         if len(L0) > 1 and len({(sq(i['t']), i.get('who')) for i in L0}) == 1 and L0[0].get('who'): A = L = L0   # 한 합병을 두 번 낸 것 (파라택시스코리아)
         if len(L) == 1 or no_ and L or A: [put(i, ['quit', u['d'], u['no'], '']) for i in (L if no_ or A else L[:1])]
+    # 3b) 깨진 최대주주 계약: 해제 공시 앞에 맺은 것 가운데 계약한 날이나 사는 쪽이 같은 것
+    rw_ = lambda i, k: next((z[1] for z in i.get('raw', []) if len(z) > 1 and z[0] == k), ''); dg = lambda s: re.sub(r'\D', '', s or '')[:8]
+    for u in (i for i in I if i['ty'] == 'own' and re.search('계약 해제$', i['t']) and not i.get('off')):
+        L = [i for i in I if i['ty'] == 'own' and re.search('주식 계약$', i['t']) and not i.get('off') and i['d'] <= u['d'] and i['no'] not in O]; a = dg(rw_(u, '계약한 날'))
+        M = [i for i in L if a and a in (dg(rw_(i, '계약한 날')), i['d'])] or [i for i in L if i.get('who') and u.get('who') and alike(i['who'], u['who'], .7)] or (L if len(L) == 1 and V.days(L[0]['d'], u['d']) < 400 else [])
+        for i in M: put(i, ['brk', dg(rw_(u, '깨진 날')) or u['d'], u['no'], rw_(u, '사유')])
+    # 3c) 풀린 담보: '담보제공 계약 해제' 공시의 '해소 후 담보제공 주식 총수'가 0
+    for no, v in D.items():
+        if '담보제공계약해제' not in V.sq(v[1]): continue
+        m = re.search(r'담보제공 주식 총수\(주\) \|[^\n]*?([\d,]+) \| ([\d,]+|-)(?=\n|$| \|)', v[2]); d_ = V.day((re.search(r'담보계약 해소일 \|[^\n]*', v[2]) or [''])[0]) or v[0].replace('-', '')[:8]
+        if not m or re.sub(r'\D', '', m[2]).strip('0'): continue
+        for i in I:
+            if i['ty'] == 'pledge' and not i.get('off') and max([i['d']] + [h[0] for h in i.get('fix', []) if h]) <= max(d_, no[:8]) and i['no'] < no and i['d'] <= d_ and i['no'] not in O: put(i, ['pfr', d_, no, ''])
     # 4) 만기 전에 다 사들인 사채
     G = collections.defaultdict(list); rd = lambda t: (re.search(r'제?\s?(\d{1,3})\s?(?:회|차)', t) or [None, None])[1]
     for u in I:

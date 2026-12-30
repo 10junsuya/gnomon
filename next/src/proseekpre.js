@@ -10,6 +10,7 @@ const amtOf = m => (m[1] ? small(m[1]) * 1e4 + (m[2] ? small(m[2]) : 0) : m[3] ?
 const PCT = '(\\d+(?:\\.\\d+)?) ?(?:%|퍼센트|퍼(?![가-힣])|프로(?![가-힣]))';
 /* 공시 이름. 위에서부터 */
 const EVN = [
+  [['ownx'], '(?:최대 ?주주|대주주|경영권|주인)[가-힣 ]{0,16}(?:계약|매각|양수도|인수)(?:이|을|를|가)? ?(?:깨진|깨졌|깨져|해제|해지|파기|무산|취소|엎어진|엎어졌|틀어진|틀어졌|불발)(?:된|되|됐|한|했|당한)?'],
   [['end'], '(?:(?:공급|판매|수주|납품|공사) ?)?계약(?:이|을|를)? ?(?:해지|파기|취소)(?! ?(?:안|되지|하지) ?(?:된|않은|않고|한))|해지(?:된|당한|한) (?:공급 ?)?계약'],
   [['ownc'], '(?:최대 ?주주|경영권)(?:가|이|를|을)? ?(?:바뀌는|변경되는|변경을 수반하는|넘어가는|넘기는|넘긴|파는|판) ?(?:주식 ?)?(?:양수도 ?)?계약|경영권 ?(?:매각|양도|양수도|이전) ?(?:계약)?'],
   [['ctrl'], '경영권 ?(?:분쟁|다툼)(?: ?소송)?'], [['fine'], '과징금|벌금'],
@@ -71,8 +72,8 @@ export function evClause(seg, E, NOW, force) {
   /* 상대: 공시 자료에 그 이름이 상대로 적힌 곳이 있을 때만 */
   const known = w => !NO.test(w) && w.length > 1 && known9(E, hit.k, w), take = m => { let w = m[1]?.trim(); if (w && !known(w) && /[이으]$/.test(w)) w = w.slice(0, -1); if (!w || !known(w)) return false; c.who = w; };
   const W = {con: [`상대(?:방|회사)?(?:이|가|는|은) ?${NAME}인`, `${NAME}(?:을|를) ?(?:상대로|상대방으로|고객으로)(?: ?한)?`, `${NAME}(?:와|과|이랑|랑|하고|에게|한테|에게서|한테서|으로부터|로부터|에서)(?:의)?(?= )(?: ?(?:맺은|체결한))?`, `${NAME}(?:에)(?= (?:납품|공급|파는|판매|제품|장비|부품|배터리|${MARK}))(?: (?:납품|공급|판매)하(?:는|기로 ?한))?`, `${NAME}(?:이|가) ?발주한`, `${NAME} ?(?:향|向)`], own: [`${NAME}(?:으로|로)(?= ?${MARK}| ?(?:최대|대주주))`, `(?:새 ?)?(?:최대 ?)?주주(?:이|가) ?${NAME}(?:인|으로|로)`], merge: [`${NAME}(?:와|과|이랑|랑|하고|을|를)(?= )`], law: [`${NAME}(?:이|가) ?(?:건|낸|제기한)`, `${NAME}(?:와|과|이랑|랑|하고)(?:의)?(?= )`]};
-  for (const p of (['end', 'plant', 'land'].includes(hit.k[0]) ? hit.k[0] === 'end' ? W.con : [] : hit.k[0] === 'ownc' ? W.own : ['sued', 'ctrl'].includes(hit.k[0]) ? W.law : W[hit.k[0]] || [])) if (cut(rx(p), take)) { fresh++; break; }
-  if (!fresh && !(force || ['mgmtw', 'ownc'].includes(hit.k[0]) || hit.k[0] === 'delst' && /공시|안내/.test(seg))) return null;
+  for (const p of (['end', 'plant', 'land'].includes(hit.k[0]) ? hit.k[0] === 'end' ? W.con : [] : ['ownc', 'ownx'].includes(hit.k[0]) ? W.own : ['sued', 'ctrl'].includes(hit.k[0]) ? W.law : W[hit.k[0]] || [])) if (cut(rx(p), take)) { fresh++; break; }
+  if (!fresh && !(force || ['mgmtw', 'ownc', 'ownx'].includes(hit.k[0]) || hit.k[0] === 'delst' && /공시|안내/.test(seg))) return null;
   /* 남은 말: 공시 이름 뒤의 하는 말을 먹고, 앞뒤를 잇는 꼴은 남긴다 */
   return {c, put: tag => { s = s.replace(/ {2,}/g, ' '); const i = s.indexOf(MARK), t = rx(`^${TAIL}`).exec(s.slice(i + 1))[0], z = t.trim(), end = /(?:했|됐|렸|냈|았|었|뀌었|꿨)?(?:고|으며|며|으면서|면서|지만|는데|은데)$/.exec(z)?.[0]; return (s.slice(0, i) + ' ' + tag + (end ? ` 공시했${/고$/.test(end) ? '고' : /지만$/.test(end) ? '지만' : /데$/.test(end) ? '는데' : '고'} ` : z ? ' 공시한 ' : ' 공시 ') + s.slice(i + 1 + t.length)).replace(/ {2,}/g, ' ').trim(); }};
 }

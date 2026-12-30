@@ -24,6 +24,7 @@ def kinds(i, me=''):
     if y == 'paid' and not wd: return ['paid', 'both'] if t.startswith('유무상') else ['paid'] if re.match('유상 ?증자|일반공모|주주배정|제3자', t) else []
     if y == 'cb' and not wd: return ['cb'] if t.startswith('전환') else ['bw'] if t.startswith('신주인수권') else ['eb'] if t.startswith('교환') else []
     if y in ('buy', 'burn'): return [] if wd else [y]
+    if y == 'own' and re.search('계약 해제$', t): return ['ownx']
     if y == 'own' and not wd: return ['own'] if re.match('최대주주 변경(?!을)', t) else ['ownc'] if re.search('최대주주|경영권', t) else []
     if y == 'ceo': return ['ceo'] if t.startswith('대표이사') else []
     if y == 'law':
@@ -108,6 +109,10 @@ def rows(L, me='', X={}):
         r = [d, i['no'], (i['sub'] if i.get('sub') not in (None, '자회사', 1) else 1) if i.get('sub') else 0, round(amt / 1e8, 2) if amt else None, p if of else None, of if p is not None else None, i.get('s'), i.get('end'), i.get('who') or cause(i), 1 if i.get('off') else None]
         while r[-1] is None: r.pop()
         for k in K: O[k][i['no']] = r
+    for z in dead:      # 깨졌다는 공시도 찾을 수 있게 따로
+        if z['ty'] == 'own': O['ownx'][z['no']] = [z['d'], z['no'], 0, round(z['amt'] / 1e8, 2) if z.get('amt') else None, None, None, None, None, z.get('who')]
+    for r in O.get('ownx', {}).values():
+        while r[-1] is None: r.pop()
     return {k: sorted(v.values(), reverse=True) for k, v in O.items()}, lost
 def test():
     I = lambda ty, t, **k: {'ty': ty, 't': t, 'd': '20260301', 'no': '20260301000001', **k}
@@ -117,7 +122,7 @@ def test():
     o, l = rows([a, b]); assert [r[1:4] for r in o['con']] == [['20260401000001', 0, 7.0]] and o['con'][0][0] == '20260301', o
     o, l = rows([{**b, 'old': 1, 'u': 1}]); assert not o and l['con'] == 1
     o, l = rows([{**b, 'old': 1}]); assert o['con'][0][0] == '20260401'; o, l = rows([a, {**b, 'old': 1}]); assert len(o['con']) == 1 and o['con'][0][3] == 7.0 and o['con'][0][0] == '20260301', o; 
-    k = I('own', '최대주주가 바뀌는 주식 계약', who='나'); o, l = rows([dict(k), {**k, 'no': '20260501000001', 'd': '20260501'}], '', {'20260501000001': 'x'}); assert len(o['ownc']) == 1 and o['ownc'][0][9] == 1, o; print('규칙 시험 통과')
+    assert kinds(I('own', '최대주주가 바뀌는 주식 계약 해제'), '') == ['ownx']; k = I('own', '최대주주가 바뀌는 주식 계약', who='나'); o, l = rows([dict(k), {**k, 'no': '20260501000001', 'd': '20260501'}], '', {'20260501000001': 'x'}); assert len(o['ownc']) == 1 and o['ownc'][0][9] == 1 and len(o['ownx']) == 1, o; print('규칙 시험 통과')
 def main(kr=''):
     J = H + '/evcancel.json'; X = titles(kr) if kr else json.load(open(J, encoding='utf-8'))
     if kr:

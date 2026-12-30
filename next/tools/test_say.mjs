@@ -1,6 +1,7 @@
 // 대본의 문장이 "그 줄이 그 말을 하나" 시험. 나온 글만 보고 문장마다 재무 자료, 공시, 분기보고서에서 읽은 줄로 다시 맞춘다. 모르는 꼴의 문장, 잘린 이름, 같은 이름 두 번, 130% 넘는 가동률, 견준 기준이 없는 가격은 틀림으로 친다.
 // node tools/test_say.mjs 묶은파일 [회사코드 ...]
 const file = process.argv[2], only = process.argv.slice(3); process.argv = [process.argv[0], process.argv[1], file, '000000']; const {readFileSync} = await import('fs'), {costRate, ctxOf, L, P, ld, nwOk, PB} = await import('./test_ir.mjs');
+import MA25 from '../src/ma25.json' with {type: 'json'};
 import {outOk, borOk, ociOk, taxOk} from './bmok.mjs'; const RJ = f => JSON.parse(readFileSync(new URL(`../src/${f}.json`, import.meta.url), 'utf8')), LIQ9 = RJ('liq'), NROW9 = RJ('nirow');
 import {crossed} from './dirck.mjs'; const C9 = JSON.parse(readFileSync(new URL('./cust9.json', import.meta.url), 'utf8')), CH = JSON.parse(readFileSync(new URL('./custhand.json', import.meta.url), 'utf8'));   // 손으로 읽은 고객
 const SPAN9 = JSON.parse((await import('fs')).readFileSync(new URL('../src/evmore.json', import.meta.url), 'utf8')).span || {};   // 이름이나 본문에 '총 4년간'이라고 적은 계약
@@ -72,6 +73,8 @@ const R = [
   [`^환율로 난 (손실|이익)은 모두 ${M}으로, 금융손익에 ${M}, 기타손익에 ${M}입니다\\.$`, (x, w, a, b, c) => fxIn(x.t, w, a, null) && fxIn(x.t, w, b, '금융손익') && fxIn(x.t, w, c, '기타손익')],
   [`^이번 순이익에는 (.+?) ${M}도 들어 있습니다\\.$`, (x, n, a) => inNi(P, x.t, n, a)],
   [`^1년 전에는 (.+?) ${M}이 있었지만, 이번에는 거의 없습니다\\.$`, (x, n, a) => goneOk(x.t, n, a)],
+  [`^(1년 전에는|이번에는) 같은 항목이 비용 ${M}(?:이었습니다|입니다)\\.$`, (x, w, a) => !!OW2(x)?.i.some(z => { const v = w[0] === '1' ? z[2] : z[1], o = w[0] === '1' ? z[1] : z[2]; return o < 0 && is(a, v); })],
+  [`^지난해 (\\d+)월에 (.+)[을를] 사들여서, 1년 전 숫자에는 (산 뒤의 몫만 들어 있습니다|이 회사가 들어 있지 않습니다)\\.$`, (x, m, n, w) => !!MA25[x.t]?.some(z => +z[1].slice(4, 6) === +m && nz(z[0]).includes(nz(n).slice(0, 5)) && (z[1] > '20250930') === w.startsWith('이 회사'))],
   [`^(1년 전에는|이번에는) (.+)[이가] ${M} 되돌아와 이익이 그만큼 (컸습니다|커졌습니다)\\.$`, (x, w, n, a) => !!OW2(x)?.i.some(z => { const v = w[0] === '1' ? z[2] : z[1]; return nz(z[0]).startsWith(n) && v < 0 && is(a, -v); })],
   [`^(?:영업비용|판매비와 관리비) 가운데서는 (.+)[이가] ${M}에서 ${M}(?:으로|로) (늘었습니다|줄었습니다)\\.$`, (x, n, a, b, w) => !!OW2(x)?.i.some(z => nz(z[0]).startsWith(n) && is(a, z[2]) && is(b, z[1]) && (w[0] === '늘') === z[1] > z[2]) || (x.A?.e || []).some(e => e[1] && nz(e[1]).startsWith(nz(n)) && is(a, e[3]) && is(b, e[2]) && (w[0] === '늘') === e[2] > e[3]) || !!(globalThis.ASKFIT?.co?.[x.t]?.i && is(a, globalThis.ASKFIT.co[x.t].i[2]) && is(b, globalThis.ASKFIT.co[x.t].i[1]))],
   [`^1년 전보다 순이익이 (늘어난|줄어든) 것은 주로 영업이익이 ${M} (늘었기|줄었기) 때문입니다\\.$`, (x, w, a, v) => w[0] === v[0] && is(a, Math.abs(x.q.op - x.y.op)) && (w === '늘어난') === x.q.ni > x.y.ni],

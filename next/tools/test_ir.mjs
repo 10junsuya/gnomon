@@ -27,6 +27,7 @@ const page = (t, s) => { const k = L.NIP[t]; if (!k) return false; let c = ''; t
 const invOk = (x, n, a, b, same) => { const L = (x.A?.e || []).filter(e => e[0] === 'inv' && !/합 ?계|재고자산$|총계/.test(e[1])), d = e => e[2] - e[3], z = L.find(e => e[1].replace(/\s*\([^)]*\)/g, '').trim() === n && is(a, e[3]) && is(b, e[2])); return !!z && L.every(e => d(e) <= d(z) + .06); };
 const nowOk = (x, n, a, p, sep) => { const z = x.f?.now, c = s => String(s || '').replace(/\s|\([^)]*\)/g, ''); if (!z || !!sep !== !!z.sep) return false; const L = z.r.filter(r => r[3] > 0 && (c(r[1]) === c(n) || c(r[0].split(', ')[0] + r[1]) === c(n))), v = L.reduce((s, r) => s + r[3], 0), q = L.reduce((s, r) => s + r[4], 0); return [[v, q], ...L.map(r => [r[3], r[4]])].some(([v, q]) => is(a, v) && Math.abs(q - parseFloat(p)) <= .06); };
 import {leftTop} from '../src/evtop.js'; const LTS = new Map(), ltOk = (x, s) => { if (!LTS.has(x.t)) LTS.set(x.t, leftTop(x.t).flatMap(z => [z.s, ...z.s.split(/(?<=[.]) /)]).map(z => z.trim())); return LTS.get(x.t).includes(s.trim()); };
+import MA25 from '../src/ma25.json' with {type: 'json'};
 import {wasForms, first9} from './was_test.mjs';
 const STK = JSON.parse(fs.readFileSync(new URL('../src/stake.json', import.meta.url), 'utf8'));
 const badOk = (x, s) => { const o = globalThis.PROJB?.[x.t]?.opw?.i.find(z => /대손|기대신용|채권.*손상|손실충당금/.test(z[0])), n = globalThis.PROJB?.[x.t]?.niw?.i.find(z => /대손|기대신용|채권.*손상|손실충당금/.test(z[0])), V = [...s.matchAll(new RegExp(A, 'g'))].map(m => m[1]); if (!o || !n) return false; const [b, a] = /^둘을/.test(s) ? [o[2] - n[2], o[1] - n[1]] : [o[2], o[1]]; return V.length === 2 && is(V[0], Math.abs(b)) && is(V[1], Math.abs(a)) && (/거의 그대로/.test(s) || /늘었습니다/.test(s) === a > b); };
@@ -72,6 +73,8 @@ const R = [
   ['^1년 전 (.+? 원)에서 이번 석 달 (.+? 원)(?:으로|로) 줄었습니다\\.$', (x, a, b) => insAny(x.t, a, b)],
   [`^이번 순이익에는 (.+?) ${A}도 들어 있습니다\\.$`, (x, n, a) => inNi(P, x.t, n, a)],
   [`^1년 전에는 (.+?) ${A}이 있었지만, 이번에는 거의 없습니다\\.$`, (x, n, a) => goneOk(x.t, n, a)],
+  [`^(1년 전에는|이번에는) 같은 항목이 비용 ${A}(?:이었습니다|입니다)\\.$`, (x, w, a) => { const i = w[0] === '1' ? 2 : 1; return !!globalThis.PROJB?.[x.t]?.opw?.i.some(z => z[3 - i] < 0 && is(a, z[i])); }],
+  [`^지난해 (\\d+)월에 (.+)[을를] 사들여서, 1년 전 숫자에는 (산 뒤의 몫만 들어 있습니다|이 회사가 들어 있지 않습니다)\\.$`, (x, m, n, w) => !!MA25[x.t]?.some(z => +z[1].slice(4, 6) === +m && (z[1] > '20250930') === w.startsWith('이 회사'))],
   [`^(1년 전에는|이번에는) (.+?) ${A}[이가] 되돌아와 이익이 그만큼 (컸습니다|커졌습니다)\\.$`, (x, w, n, a) => { const i = w[0] === '1' ? 2 : 1, d = x.q.op - x.y.op; return (i === 2) === d < 0 && !!globalThis.PROJB?.[x.t]?.opw?.i.some(z => z[0].startsWith(n.slice(0, 4)) && z[i] < 0 && is(a, -z[i])); }],
   [`^영업(이익|손실)은 ${A}인데 순(이익|손실)은 거의 없습니다\\.$`, (x, k, a, w) => is(a, Math.abs(x.q.op)) && (k === '손실') === x.q.op < 0 && Math.abs(x.q.ni) < .01],
   ['^최근 1년 영업으로 오간 현금은 거의 없습니다\\.$', x => Math.abs(x.S('cfo')) < .01],

@@ -40,7 +40,8 @@ def main(dc, show=0):
         if not d: continue
         h = re.split(r'\n1\. 담보제공자', d[2])[0]
         if re.search(r'정정사유[^\n]*(?:해지|해제|상환|종료(?!일)|소멸)', h): continue
-        r = read(d[2])
+        r = read(d[2]); F = [(k, v) for k, v in json.loads(gzip.open(p).read()).items() if '담보제공계약해제' in re.sub(r'\s', '', v[1]) and k > i['no']]
+        if F: continue   # 뒤에 담보를 풀거나 줄여 최대주주가 바뀔 까닭이 없어졌다고 알렸다 (2026-12-30: 19곳)
         if not r.get('h') or r.get('z') is None or r['z'] > r['h'] or not r.get('n'): continue
         O[t] = {'no': i['no'], 'd': i['old'] if len(str(i.get('old') or '')) == 8 else i['d'], 'l': max(last(i), i['d']), **r}; show and print(t, O[t])
     json.dump({'asof': asof, 'co': O}, open(H + '/../src/pledge.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':')); print('최대주주 주식 담보', len(O), '곳, 끝나는 날이 앞에 있는 곳', sum(any(e[0] >= asof for e in r['e']) for r in O.values()))

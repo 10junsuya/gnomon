@@ -118,5 +118,17 @@ def main():
             KK = WS.kin(text); z = [r for r in z if r[6] or not (lambda v: v and v[0] == 'S' and v[2] >= 4 and not v[3])(KK.get(WS.key(r[0]))) or R[0] and None not in R and r[2] and r[3] and abs(r[2] / r[3] * 100 / sum(R) - 1) < .03]
         if not z: continue
         O[t] = {'no': re.search(r'rcpNo=(\d{14})', text[:400])[1], 'r': z}; new += any(key(r[0]) not in hk for r in z)
+    # 글로만 적은 주요 매출처('주요 매출처는 애터미㈜를 비롯하여', 콜마비앤에이치). 화면의 다른 자료에 그 이름이 없을 때만
+    SAID = re.compile(r'주요 ?(?:매출 ?처|고객사?|거래처|판매처|납품처)(?:는|은|로는|로)[ :]*((?:당사의 )?[^.|\n]{2,70}?)(?:를|을) ?비롯[^.\n]{0,60}'); CS = json.load(open(H + '/../src/chainmore.json', encoding='utf8')); nsaid = 0
+    for f in sorted(glob.glob(FI + '/*.txt.gz')):
+        c = os.path.basename(f)[:-7]; x = gzip.open(f, 'rt', errors='replace').read().split('\n== ')[0]; p = H + f'/../public/fact/{c}.js'
+        if '비롯' not in x: continue
+        fx = open(p, encoding='utf8').read() if os.path.exists(p) else ''; hadt = re.sub(r'\s', '', fx + json.dumps(O.get(c, {}).get('r', []), ensure_ascii=False)); L = []
+        for m in SAID.finditer(x):
+            for n in re.split(r', | 및 |와 (?=[A-Z가-힣])', re.sub(r'^.{0,24}(?:사|업체|회사)인 ', '', m[1].strip())):
+                n = re.sub(r' ?등.*$', '', n).strip(); b = re.sub(r'㈜|\(주\)|주식회사|\s', '', n)
+                if re.search(r'㈜|\(주\)|주식회사', n) and 2 <= len(b) <= 20 and b not in hadt and b not in [z[2] for z in L]: L.append([n, re.sub(r'\s+', ' ', m[0]).strip()[:140], b])
+        if L: O.setdefault(c, {'no': (re.search(r'rcpNo=(\d{14})', x) or ['', ''])[1], 'r': []})['s'] = [z[:2] for z in L[:4]]; nsaid += 1
+    print('글로만 적은 매출처', nsaid, '곳')
     json.dump({'r': O, 'kin': RL}, open(os.environ.get('OUT', H + '/../src/custtab.json'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':')); print('고객이 최대주주', sum(any(z[0] == 'p' for z in k.values()) for k in RL.values()), '곳, 같은 그룹', sum(any(z[0] == 'g' for z in k.values()) for k in RL.values()), '곳');  print('매출처 표에 이름이 있는 회사', len(O), '줄', sum(len(z['r']) for z in O.values()), '화면에 없던 이름이 있는 회사', new)
 if __name__ == '__main__': main()

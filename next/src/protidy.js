@@ -1,5 +1,5 @@
 // 개요의 되풀이를 줄이고 첫 줄을 만든다. 숫자를 새로 만들지 않는다: 이미 적은 금액을 빼거나, 같은 문장을 한 번만 남기거나, 방향만 말한다. 시험: node tools/test_tidy.mjs
-import {niName, niFrom, netOf} from './nicname.js';
+import {niName, niFrom, netOf, backSga} from './nicname.js';
 import {fair, hedged} from './proniask.js';
 import {HEDGE} from './proopw.js';
 import {won} from './proopw.js';
@@ -40,7 +40,7 @@ const good = d => /^(?:up|blk|los-)/.test(d), poor = d => /^(?:dn|red|los\+)/.te
 const top = x => { if (!x?.L?.length || !ok(x.T) || Math.abs(x.T) < 1) return null; const z = x.L.filter(q => ok(q.d) && q.d < 0 === x.T < 0).sort((a, b) => Math.abs(b.d) - Math.abs(a.d))[0]; return z && Math.abs(z.d) >= Math.abs(x.T) * .35 ? z : null; };
 const NAME = {vol: '매출', rev: '매출', rate: '원가율(매출에서 원가가 차지하는 몫)', cogs: '매출원가', sga: '판관비', cost: '영업비용', op: '영업이익'};
 /* 영업이익을 가장 크게 바꾼 것 하나와 그 금액 */
-const opSay = x => { const z = top(x); if (!z || x.L.some(q => q.k === 'cost') || z.k === 'crate') return '';   /* 매출과 비용만 아는 적자 회사는 매출 전체를 까닭이라고 하지 않는다 */ const w = (NAME[z.k] || z.n || '').replace(/\(매출에서.*\)$/, ''); if (!w || w.length > 34) return ''; const los = x.los, up = z.a > z.b, adj = z.mix ? '' : /rate$/.test(z.k) ? (up ? '오른 ' : '내린 ') : up ? '늘어난 ' : '줄어든 '; return `${los ? '영업손실' : '영업이익'}을 가장 크게 ${los ? (x.T > 0 ? '줄인' : '키운') : x.T > 0 ? '늘린' : '줄인'} 것은 ${adj}${yeyo(w)}(${won(Math.abs(z.d))}).`; };
+const opSay = x => { const z = top(x); if (!z || x.L.some(q => q.k === 'cost') || z.k === 'crate') return '';   /* 매출과 비용만 아는 적자 회사는 매출 전체를 까닭이라고 하지 않는다 */ const w = (NAME[z.k] || z.n || '').replace(/\(매출에서.*\)$/, ''); if (!w || w.length > 34) return ''; const los = x.los, up = z.a > z.b, adj = z.mix ? '' : /rate$/.test(z.k) ? (up ? '오른 ' : '내린 ') : up ? '늘어난 ' : '줄어든 '; return `${los ? '영업손실' : '영업이익'}을 가장 크게 ${los ? (x.T > 0 ? '줄인' : '키운') : x.T > 0 ? '늘린' : '줄인'} 것은 ${adj}${yeyo(w)}(${won(Math.abs(z.d))}).${z.k === 'sga' && x.W ? backSga(x.W, up) : ''}`; };
 /* r 이번, y 1년 전, G 줄 묶음(opw 의 L 을 쓴다), mix 새로 합친 회사, N 상황 장부의 niw (순이익을 바꾼 것의 이름은 nicname.js) */
 const N0 = (r, y) => ok(r.ni, y.ni) && Math.abs(r.ni - y.ni) >= .1;
 /* 늘린 것과 줄인 것이 서로 크게 지웠으면 양쪽에서 가장 큰 묶음을 하나씩 */

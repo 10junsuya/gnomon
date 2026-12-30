@@ -44,6 +44,11 @@ function badSay(N, raw, a, b) {
   if (!BAD.test(raw) || !(a <= .05 && b <= .05)) return ['', '']; const z = (opwOf(N)?.i || []).find(x => BAD.test(x[0])), p = z?.[1], q = z?.[2]; if (!ok(p, q) || Math.abs(p - q) < Math.max(1, Math.abs(a - b) * .1)) return ['', '']; const A = p - a, B = q - b, same = Math.abs(A - B) < Math.max(1, Math.abs(B) * .03), up = A > B;
   const f = (x, y, e) => `판매비와 관리비에 따로 든 못 받을 돈의 비용(대손)은 ${SG9(q)}에서 ${ro(SG9(p))} ${p > q ? x : y}${e} 둘을 더하면 ${W(B)}에서 ${ro(W(A))} `; if (!(A > 0 && B > 0)) return ['', '']; return [` ${f('늘었어요', '줄었어요', '.')}${same ? '거의 그대로예요' : up ? '늘었어요' : '줄었어요'}.`, ` ${f('늘었습니다', '줄었습니다', '.')}${same ? '거의 그대로입니다' : up ? '늘었습니다' : '줄었습니다'}.`];
 }
+/* 판관비가 움직인 몫의 3할 넘게가 못 받을 돈의 비용이 되돌아온 것(또는 1년 전에 되돌아왔던 것)이면 '판관비가 줄었다'로 끝내지 않는다 (KCC건설 143억 비용 → 142억 되돌림) */
+export function backSga(o, up) {
+  const z = o?.k === 'sga' && o.i.find(x => BAD.test(x[0]) && !/기타의 ?대손/.test(x[0]) && Math.min(x[1], x[2]) < -.95 && (x[1] - x[2]) * (o.t[0] - o.t[1]) > 0 && Math.abs(x[1] - x[2]) >= Math.abs(o.t[0] - o.t[1]) * .3); if (!z || (z[1] > z[2]) !== up) return '';
+  const w = v => (Math.abs(v) < .05 ? '0원' : v < 0 ? `되돌아온 이익 ${W(v)}` : `비용 ${W(v)}`); return ` 그 가운데 ${W(z[1] - z[2])}은 못 받을까 봐 잡아 두는 비용(대손)이 1년 전 ${w(z[2])}에서 이번 ${ro(w(z[1]))} 바뀐 몫이에요.`;
+}
 const SG9 = v => (v < 0 ? `되돌린 이익 ${W(v)}` : W(v));
 export function niName(N, r, y) {
   if (!N?.g?.length || !ok(r?.op, y?.op, r?.ni, y?.ni)) return null; const T = r.ni - y.ni, L = [{g: 'op', n: '영업이익', a: r.op, b: y.op}, ...N.g.map(([g, a, b]) => ({g, n: g, a, b}))].map(x => ({...x, d: x.a - x.b})); if (Math.abs(T) < 1 || Math.abs(T - L.reduce((s, x) => s + x.d, 0)) > Math.max(2, Math.abs(T) * .02)) return null;
