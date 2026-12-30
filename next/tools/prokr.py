@@ -195,6 +195,17 @@ for c, L in (json.load(open(HERE + '/colfill.json')) if os.path.exists(HERE + '/
         if not e.get('q4'): acct.setdefault(c, []).append([i, C[k], e['nm'], e['t']])
         if e.get('n9'): n9.setdefault(c, {}).setdefault(k, [r1(x * 1e8) for x in e['n9']])
 print('같은 줄이나 한 해 − 1~9월로 채운 칸', nf)
+# 판관비를 판매비, 관리비, 연구개발비로 나눠 적은 회사: 매출 − 원가 − 영업이익 (sgasum.json, 만드는 것 tools/sgasum.py). 한 줄만 읽어 작게 든 칸도 바꾼다
+ns = 0
+for c, L in (json.load(open(HERE + '/sgasum.json')) if os.path.exists(HERE + '/sgasum.json') and 'NOSGA' not in os.environ else {}).items():
+    v = co.get(c); k = C['sga']
+    for q, x in (L.items() if v else ()):
+        i = Q.index(q); r = v[7][i - v[6]] if 0 <= i - v[6] < len(v[7]) else None
+        if r is None or None in (r[C['rev']], r[C['op']]) or r[C['cogs']] is None or r[k] is not None and abs(r[k] - x) <= max(.15, .0015 * abs(x)): continue
+        r[k] = x; ns += 1; bad[:] = [b for b in bad if not (b[0] == c and b[2] == q and b[3] == 'sga')]
+        for m in mark.get(c, []):
+            if m[0] == i and k in m[3]: m[3].remove(k)
+print('나눠 적은 판관비를 더해 채운 칸', ns)
 print('두뇌가 읽은 원문 줄로 채운 칸', sum(map(len, acct.values())), '회사', len(acct), dict(collections.Counter(f"{cols[x[1]]} {Q[x[0]]}" for L in acct.values() for x in L)), '안 채움', dict(skip))
 json.dump(bad, open(HERE + '/prokr-비운칸.json', 'w'), ensure_ascii=False, indent=0)
 # 개별 재무제표로 받은 회사 가운데, 같은 분기의 DART 주요 계정(연결이 있으면 연결)이 5% 넘게 다른 곳. 숫자는 섞지 않고 화면에 알리기만 한다: sep[종목코드] = [[분기 번호, 매출, 영업이익, 자산총계]]

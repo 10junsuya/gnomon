@@ -26,6 +26,8 @@ def main():
     NM = {co[c][0]: c for c in co if co[c][7]}; DF = {}
     for l in open(H + '/vsdiff.txt', encoding='utf8'):   # 하는 일이 다른 짝 (손으로 고른 것)
         if l[0] != '#' and '|' in l: a, b = l.rstrip('\n').split('|'); DF[NM.get(a, a)] = {NM.get(x, x) for x in b.split(',')}
+    W9 = json.load(open(H + '/vsweight.json', encoding='utf8')) if os.path.exists(H + '/vsweight.json') else {}; FW = W9.get('fin', {})
+    for a, L9 in W9.get('bad', {}).items(): DF.setdefault(a, set()).update(x[0] for x in L9)   # 매출의 10%가 안 되는 사업으로 고른 짝 (tools/vsweight.py)
     K = kinds(); drop, fill, near = {}, {}, {}; n = [0, 0]; own = {}
     for t in co:
         if not co[t][7]: continue
@@ -35,18 +37,20 @@ def main():
             if c in DF.get(t, ()): bad.append(c); n[1] += 1; continue
             z = size(c); r = max(z / s, s / z) if s and z and s > 0 and z > 0 else 1; same = co[c][2] == co[t][2]
             if bool(F2.search(co[t][2])) != bool(F2.search(co[c][2])) and not re.search('지주', co[t][2] + co[c][2]): bad.append(c); n[1] += 1   # 리츠와 주유소
-            elif r > (50 if same else 30): bad.append(c); far[c] = (r, same); n[0] += 1
+            elif r > (50 if same else 30 if p[0] else 10): bad.append(c); far[c] = (r, same); n[0] += 1
             elif t in K and c in K and not same and '도매·상사' in (co[t][2], co[c][2]) and (K[t] >= .8 and K[c] <= .2 or K[t] <= .2 and K[c] >= .8): bad.append(c); n[1] += 1
         if ai and all(c in bad for c in ai if c in co): bad = [c for c in bad if not (c in far and far[c][1] and far[c][0] <= 100)]   # 하나도 안 남으면 같은 업종은 100배까지 둔다
         if bad: drop[t] = bad
         if [c for c in ai if c in co and c not in bad] or t in ONLY: continue
-        nr = [c for c in (p[1].split() if len(p) > 1 and not (len(p) > 3 and p[3]) else []) if c in co and co[c][7] and c not in bad and size(c) and s and s > 0 and max(size(c) / s, s / size(c)) <= 100][:4]
-        if nr and t not in NONEAR: near[t] = nr
+        nr = [c for c in (p[1].split() if len(p) > 1 and not (len(p) > 3 and p[3]) else []) if c in co and co[c][7] and c not in bad and c not in DF.get(t, ()) and size(c) and s and s > 0 and max(size(c) / s, s / size(c)) <= 100][:4]
+        if nr and t not in NONEAR and t not in FW: near[t] = nr
         L = [c for c in co if c != t and co[c][2] == co[t][2] and co[c][7] and size(c) and size(c) > 0 and c not in bad and not (t in K and c in K and abs(K[t] - K[c]) > .6)]
+        if t in FW: s = g(t, 'rev'); size9 = lambda c: g(c, 'rev'); L = [c for c in co if c != t and co[c][7] and (c in FW or co[c][2] == '증권' and c not in ('204620', '377300')) and (size9(c) or 0) > 0 and c not in bad]   # 금융이 매출의 절반을 넘는 곳은 그런 곳과 증권사 가운데서
         hold = lambda c: bool(re.search('홀딩스|지주$', co[c][0]))
-        if co[t][2] == '지주·투자': L = [c for c in L if hold(c) == hold(t)] or L
+        if co[t][2] == '지주·투자' and t not in FW: L = [c for c in L if hold(c) == hold(t)] or L
         if not s or s <= 0: continue
-        L = sorted((c for c in L if .1 <= size(c) / s <= 10), key=lambda c: (abs(math.log(size(c) / s)), c))[:4]
+        sz = size9 if t in FW else size; L = sorted((c for c in L if .1 <= sz(c) / s <= 10), key=lambda c: (abs(math.log(sz(c) / s)), c))[:4]
+        if t in FW and len(L) < 2: L = sorted((c for c in co if c != t and co[c][7] and (c in FW or co[c][2] == '증권') and (size9(c) or 0) > 0 and c not in bad), key=lambda c: abs(math.log(size9(c) / s)))[:6]
         if len(L) >= 2: fill[t] = L
     # 제 모회사나 제 자회사와는 견주지 않는다: 매일홀딩스의 숫자에는 매일유업이 이미 들어 있다 (tools/parent.json)
     PA = {c: v[0] for c, v in json.load(open(H + '/parent.json')).items()}; k9 = 0

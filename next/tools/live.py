@@ -86,7 +86,9 @@ def one(a):
         x = body(u['no']); said = {f'{a}{int(b):02d}{int(d):02d}' for a, b, d in D8.findall(x)} if x else set()
         L = [i for i in I if i['ty'] in ks and i is not u and not i.get('off') and '철회' not in i['t'] and i['d'] <= u['d'] and i['d'] >= str(int(u['d']) - 20000) and i['no'] not in O and (i.get('sub') or '') == (u.get('sub') or '')]
         if no_: L = [i for i in L if no_ & set(re.findall(r'제?\s?(\d{1,3})\s?회', i['t']))]
+        L0 = L
         A = [i for i in L if {i['d'], *[h[0] for h in i.get('fix', []) if h], str(i.get('old') or '')} & said]; L = A if A else [i for i in L if (i.get('end') or '') > u['d'] or i['d'] >= str(int(u['d']) - 10000) and not i.get('end')]
+        if len(L0) > 1 and len({(sq(i['t']), i.get('who')) for i in L0}) == 1 and L0[0].get('who'): A = L = L0   # 한 합병을 두 번 낸 것 (파라택시스코리아)
         if len(L) == 1 or no_ and L or A: [put(i, ['quit', u['d'], u['no'], '']) for i in (L if no_ or A else L[:1])]
     # 4) 만기 전에 다 사들인 사채
     G = collections.defaultdict(list); rd = lambda t: (re.search(r'제?\s?(\d{1,3})\s?(?:회|차)', t) or [None, None])[1]

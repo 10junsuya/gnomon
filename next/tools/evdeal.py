@@ -31,7 +31,7 @@ for f in sorted(glob.glob(H + '/../public/evx/*.js')):
     t = os.path.basename(f)[:-3]; m = re.search(r'\]=(\{.*\});?\s*$', open(f).read(), re.S)
     L = [e for e in json.loads(m[1])['i'] if e['ty'] in ('ma', 'sell') and e['d'] >= '20260701' and (e.get('pct') or 0) >= 10 and not e.get('off')] if m else []
     if not L: continue
-    n['공시'] += len(L); r = subprocess.run(['git', '-C', G, 'show', f'HEAD:events-doc-kr/{t}.json.gz'], capture_output=True); D = json.loads(gzip.decompress(r.stdout)) if r.returncode == 0 else {}
+    n['공시'] += len(L); F9 = f'{G}/events-doc-kr/{t}.json.gz'; D = json.load(gzip.open(F9)) if os.path.exists(F9) else (lambda r: json.loads(gzip.decompress(r.stdout)) if r.returncode == 0 else {})(subprocess.run(['git', '-C', G, 'show', f'HEAD:events-doc-kr/{t}.json.gz'], capture_output=True))   # 풀어 둔 폴더가 있으면 그것부터
     for e in L:
         raw = dict((z[0], z[1]) for z in e.get('raw', [])); how = raw.get('취득 방법', ''); s = (D.get(e['no']) or ['', '', ''])[2]; o = {}
         if s: n['원문'] += 1

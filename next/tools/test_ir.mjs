@@ -1,6 +1,7 @@
 // 예상 질문과 대본의 앞 문장이 "그 숫자가 그 말을 하나" 시험. 만든 코드의 셈을 믿지 않고, 화면에 나온 글만 보고 문장마다 재무 자료에서 다시 셈해 맞춘다.
 // 아는 꼴이 아닌 문장이 나오면 그것도 틀림으로 친다. 새 문장을 만들면 여기에 맞추는 법을 같이 넣어야 한다.
 // node tools/test_ir.mjs 묶은파일 [회사코드 ...]   묶은파일이 내보낼 것: table, asAgo, askList, script, jbOf, vsNear, vsPlace
+const ASOF_ = JSON.parse((await import('fs')).readFileSync(new URL('../src/live.json', import.meta.url), 'utf8')).asof;
 import fs from 'fs'; import path from 'path'; import {fileURLToPath} from 'url'; const LIQ = JSON.parse(fs.readFileSync(new URL('../src/liq.json', import.meta.url), 'utf8'));
 globalThis.window = globalThis; globalThis.localStorage = {getItem() { return null; }, setItem() {}}; globalThis.sessionStorage = globalThis.localStorage; globalThis.location = {search: '', hash: '', href: 'http://x/'}; globalThis.document = {head: {append() {}}, createElement() { return {getContext() { return new Proxy({}, {get: () => () => ({width: 0, data: []})}); }, style: {}}; }, querySelector() { return null; }, addEventListener() {}, documentElement: {dataset: {}, classList: {add() {}}}}; globalThis.addEventListener = () => {};
 export const PB = path.join(path.dirname(fileURLToPath(import.meta.url)), '../public/'), run = f => (0, eval)(fs.readFileSync(PB + f, 'utf8')); run('prokr.js'); run('below.js'); run('inside.js'); if (fs.existsSync(PB + 'askfit.js')) run('askfit.js'); for (const z of ['bigev.js', 'whyq.js']) if (fs.existsSync(PB + z)) run(z); export const P = globalThis.PROKR, L = await import(path.resolve(process.argv[2]));
@@ -139,7 +140,7 @@ const R = [
   [`^받을 돈은 ${A} (늘어|줄었지만) (?:${A}입니다|매출이 더 빨리 줄었습니다)\\.$`, (x, a, w, b) => is(a, Math.abs(x.q.ar - x.y.ar)) && dir(w, x.q.ar - x.y.ar) && (b ? is(b, x.q.ar) : x.q.rev / x.y.rev < x.q.ar / x.y.ar)],
   [`^최근 1년 설비투자는 ${A}(?:으로|로) 그 앞 1년 ${A}(보다 크게 늘었습니다|의 절반도 되지 않습니다)\\.$`, (x, a, b, w) => is(a, x.S('capex')) && is(b, x.S('capex', 4)) && (w[0] === '보' ? x.S('capex') > x.S('capex', 4) * 1.5 : x.S('capex') < x.S('capex', 4) / 2)],
   [`^같은 기간 영업으로 번 현금 ${A}보다 많습니다\\.$`, (x, a) => is(a, x.S('cfo')) && x.S('capex') > x.S('cfo')],
-  ['^큰 투자로 공시한 것은 찾지 못했습니다\\.$', x => !x.f?.deal?.some(d => d.k === 'inv' && !d.sub && d.live && d.a > 0) && !evxOf(x.t).some(e => e.ty === 'inv' && !e.sub && !e.off && e.amt > 0 && e.end > '20261224')],
+  ['^큰 투자로 공시한 것은 찾지 못했습니다\\.$', x => !x.f?.deal?.some(d => d.k === 'inv' && !d.sub && d.live && d.a > 0) && !evxOf(x.t).some(e => e.ty === 'inv' && !e.sub && !e.off && e.amt > 0 && e.end > ASOF_)],
   [`^공시한 투자 가운데 가장 큰 것은 (.+), ${A}입니다\\.$`, (x, n, a) => { const d = x.deals('inv').sort((p, q) => q.a - p.a)[0]; return !!d && is(a, d.a / 1e8) && x.nameOk(n, d.n); }],
   [`^최근 1년에 번 현금보다 ${A}[이가] 더 나갔고 가진 현금(과 단기 금융상품)?은 ${A}입니다\\.$`, (x, a, m, b) => is(a, -(x.S('cfo') - x.S('capex'))) && is(b, x.hold = m ? x.Z.c[0] : x.q.cash)],
   [`^이 속도면 (한 분기 남짓|${N}개 분기) 쓸 돈입니다\\.$`, (x, w, n) => { const m = x.hold / ((x.S('capex') - x.S('cfo')) / 4); return n ? +n === Math.floor(m) : m < 1.5; }],
@@ -175,7 +176,7 @@ const R = [
   [`^(\\d{4})년 (\\d+)월에 (.+) ${A}어치[가이] 해지됐다고 공시했습니다\\.$`, (x, y, m, n, a) => x.deals('end').some(d => is(a, d.a / 1e8) && d.d.startsWith(y + m.padStart(2, '0')) && x.nameOk(n, d.n))],
   [`^계약할 때 매출의 ${PC}였던 (.+)[이가] (\\d{4})년 (\\d+)월에 끝납니다\\.$`, (x, p, n, y, m) => x.deals('con').some(d => (x.endAt = d.e, true) && pc(p, d.p) && d.e.startsWith(y + m.padStart(2, '0')) && x.nameOk(n.replace(d.sub ? `${d.sub}의 ` : '', ''), d.n))],
   [`^같은 고객과 맺은 (?:더 뒤에 끝나는 계약 ${N}건 가운데 가장 큰 )?(.+)[은는] (\\d{4})년 (\\d+)월까지입니다\\.$`, (x, k, n, y, m) => x.deals('con').some(d => d.e?.startsWith(y + m.padStart(2, '0')) && x.nameOk(n, d.n) && (!k || x.deals('con').filter(z => z.w === d.w).length >= +k))],
-  ['^뒤를 이을 큰 계약은 아직 공시에서 찾지 못했습니다\\.$', x => { const e = evxOf(x.t).filter(e => e.ty === 'con' && !e.off && e.end), cut = x.deals('con').filter(d => d.p >= 8 && d.e?.length === 8 && d.e >= '20261224' && d.e <= '20270713').map(d => d.e).sort()[0]; return !e.some(z => z.end > x.endAt) && !!cut; }],
+  ['^뒤를 이을 큰 계약은 아직 공시에서 찾지 못했습니다\\.$', x => { const e = evxOf(x.t).filter(e => e.ty === 'con' && !e.off && e.end), cut = x.deals('con').filter(d => d.p >= 8 && d.e?.length === 8 && d.e >= ASOF_ && d.e <= '20270713').map(d => d.e).sort()[0]; return !e.some(z => z.end > x.endAt) && !!cut; }],
   [`^(\\d{4})년 (\\d+)월에 (?:(.+?)[와과] )?(.+?) ${A}어치[를을] 맺었다고 공시했습니다\\.$`, (x, y, m, w, n, a) => x.deals('con').some(d => is(a, d.a / 1e8) && d.d.startsWith(y + m.padStart(2, '0')) && x.nameOk(n.slice(-Math.max(8, Math.min(squash(d.n || '').length, 60))), d.n) || is(a, d.a / 1e8) && x.nameOk(n.replace(d.sub ? `${d.sub}의 ` : '', ''), d.n))],
   [`^최근 매출의 ${PC}입니다\\.$`, (x, a) => x.deals('con').some(d => pc(a, d.p))],
 ].map(([r, f]) => [new RegExp(r), f]);

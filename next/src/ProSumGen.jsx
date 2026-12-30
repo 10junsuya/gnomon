@@ -7,8 +7,9 @@ import {SumSide} from './ProSum';
 import {JbNews, One, Three} from './ProJb';
 import {evEvery} from './ProEvh';
 import {fx0, partOf, FactSide, FactChainSide, File, Quote, rateOf, n0, won, pc, chainPick} from './ProFact';
+import {ASOF as ASOF_} from './live';
 
-const NOW = '20261224', ms = d => Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6)), day = d => `${d.slice(0, 4)}.${d.slice(4, 6)}.${d.slice(6)}`;
+const NOW = ASOF_, ms = d => Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6)), day = d => `${d.slice(0, 4)}.${d.slice(4, 6)}.${d.slice(6)}`;
 const WHO = {org: '바깥 기관 조사', own: '회사가 추정', calc: '공시된 매출로 셈', none: '출처 안 적힘'};
 const yl = h => { const m = h.match(/20(\d\d)|['’](\d\d)|(\d\d)년|(\d\d)\.\d/), g = h.match(/제? ?(\d+) ?\(?(?:당|전|전전)?\)? ?기/); const q = /([1-3]) ?분기/.exec(h), w = q ? ` ${q[1]}분기` : ''; return m ? `${m[1] || m[2] || m[3] || m[4]}년${w}` : g ? `${g[1]}기${w}` : ''; };
 

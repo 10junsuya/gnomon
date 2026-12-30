@@ -6,7 +6,7 @@ H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(1,H+'/..')
 import promake, segtab
 MISS=[]   # 부문 표인데 이름과 칸의 짝을 확인하지 못해 읽지 않은 줄 (시험용)
 _s=open(H+'/../../public/prokr.js',encoding='utf8').read(); PK=json.loads(_s[_s.index('{'):_s.rindex('}')+1]); COL=PK['cols']; Q=PK['Q']
-DEAL=json.load(gzip.open(H+'/../deal.json.gz')); NOW='20261224'
+DEAL=json.load(gzip.open(H+'/../deal.json.gz')); NOW=json.load(open(os.path.dirname(os.path.abspath(__file__)) + '/../../src/live.json'))['asof']
 RQ={c:z.get('q3',{}) for c,z in json.load(open(H+'/../prior-year.json')).items()}   # 이번 보고서 손익계산서의 [석 달, 1~9월, 1년 전 석 달, 1년 전 1~9월]
 def fin(c,q):
     z=PK['co'].get(c,['']*6+[0,None]); r=z[7] or []; i=Q.index(q)-(z[6] or 0)

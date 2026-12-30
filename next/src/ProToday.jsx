@@ -12,7 +12,7 @@ import {factOf, score, packs, closed, to} from './protofact';
 import {ofName, bidSay} from './evline';
 import {useStored, set as store, KR} from './store';
 import {bigAfter} from './bigafter';
-import {alive} from './live';
+import {alive, overOf} from './live';
 import {veil} from './people';
 import {comeOf, marks, saidOf, hurtOf, due, md as mdy, left} from './mktday';
 import {useEvxs, evEvery, K as EVK} from './ProEvh';
@@ -45,7 +45,7 @@ const subOf = (T, r) => (r[4] & 1 ? `자회사${T.sub?.[r[2] + r[0]] ? ` ${T.sub
 const once = s => { const i = (s || '').indexOf('. '); if (i < 2) return s || ''; const a = s.slice(0, i), b = s.slice(i + 2); return b.startsWith(a) ? b : s; };   // '단기차입금 증가. 단기차입금 증가'
 const plain = s => s.replace(/기한이익 ?상실 ?가능 ?(?:사유|일)?/g, '빚을 기한 전에 갚으라고 할 수 있는 일(기한이익상실)').replace(/당연 기한이익 상실에 따른 사유 발생/g, '빚을 바로 갚아야 하는 일이 생김(기한이익상실)').replace(/기한이익의 ?상실/g, '빚을 기한 전에 갚아야 하는 일(기한이익상실)');
 const short = s => plain(once(s)).replace(/\)가 (?=발생|생)/g, ')이 ').replace(/[ ,]*[가-힣 ]*[\d,.]+…$/, '…').replace(/(\d{1,3}(?:,\d{3}){2,}) ?원/g, (m, n) => `${eok(+n.replace(/,/g, ''))} 원`);
-const What = ({r, T}) => { const e = r[6], sd = saidOf(r[2]) || noteOf(r[2]); if (sd) return <span>{subOf(T, r) && <><em className="sub1">{subOf(T, r)}</em> </>}{sd}</span>; if (!e) { const n = T.T[r[5]], z = x => (x || '').replace(/[^가-힣]|결정|공시|발생/g, ''), same = z(n) === z(EVT[r[3]]); return r[3] === 'x' || r[3] === 'rep' ? subOf(T, r) : [subOf(T, r), same ? '' : n, r[4] & 2 ? '고친 내용은 원문에서' : ''].filter(Boolean).join(', '); } const h = change(e); return <span>{r[4] & 1 ? <><em className="sub1">{subOf(T, r)}</em> </> : ''}{h ? <><b>{r[3] === 'con' ? `${closed(r) || '바뀐 계약'}, ${h}` : h}</b> </> : ''}{r[3] === 'stop' && bidSay(e[2]) ? `거래중단. ${bidSay(e[2])}` : hurtOf(r[2]) ? `중대재해, ${hurtOf(r[2])}` : short(e[2])}{e[3] && !String(e[2]).includes(e[3]) ? `, ${e[3]}` : ''}</span>; };
+const What = ({r, T}) => { const e = r[6], sd = saidOf(r[2]) || noteOf(r[2]); if (sd) return <span>{subOf(T, r) && <><em className="sub1">{subOf(T, r)}</em> </>}{sd}</span>; if (!e) { const n = T.T[r[5]], z = x => (x || '').replace(/[^가-힣]|결정|공시|발생/g, ''), same = z(n) === z(EVT[r[3]]); return r[3] === 'x' || r[3] === 'rep' ? subOf(T, r) : [subOf(T, r), same ? '' : n, r[4] & 2 ? '고친 내용은 원문에서' : ''].filter(Boolean).join(', '); } const h = change(e); return <span>{r[4] & 1 ? <><em className="sub1">{subOf(T, r)}</em> </> : ''}{h ? <><b>{r[3] === 'con' ? `${closed(r) || '바뀐 계약'}, ${h}` : h}</b> </> : ''}{['held', 'void', 'rid', 'clr', 'safe', 'gone'].includes(overOf(r[2])?.k) && <><b>{overOf(r[2]).tag}</b> </>}{r[3] === 'stop' && bidSay(e[2]) ? `거래중단. ${overOf(r[2])?.k === 'held' ? '받은 처분은 ' : ''}${bidSay(e[2])}` : hurtOf(r[2]) ? `중대재해, ${hurtOf(r[2])}` : short(e[2])}{e[3] && !String(e[2]).includes(e[3]) ? `, ${e[3]}` : ''}</span>; };
 const base = r => r[6]?.[9] ?? (OWN.includes(r[3]) ? '자기자본' : '매출');
 const whose = r => (r[4] & 1 && /증자 전 주식|발행주식|주식 총수/.test(base(r)) ? '그 자회사의 ' : '');   // 자회사가 새로 찍는 주식의 비율은 상장한 이 회사의 주식이 아니라 그 자회사의 주식이 기준이다 (쏘카)
 /* 한 해를 넘는 계약은 기간을 같이 적는다: 여러 해 치 금액을 한 해 매출에 견준 비율이라 그냥 두면 커 보인다 (S-Oil 28조, 83%는 5년치) */

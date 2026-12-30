@@ -213,7 +213,7 @@ def from_doc(ty, title, x):
     elif ty == 'plan' and '제고계획' in s: d['t'] = '기업가치 제고 계획'; put('내용', F.any('주요내용'), 220); put('정한 날', F.any('결정일자')); key = F.any('주요내용')
     elif ty == 'plan' and '장래사업' in s: d['t'] = '회사가 밝힌 계획, ' + tidy(F.any('장래계획사항'), 60); put('목적', F.any(('주요내용및추진일정', '목적')), 140); put('내용', F.any(('주요내용및추진일정', '세부내용')), 200); put('쓸 돈', F.any(('주요내용및추진일정', '예상투자금액')), 80); key = F.any('장래계획사항')
     elif ty == 'red':
-        g = F.any(('감자비율', '보통주식(%)')); d.update(t='감자', end=day(F.any('감자기준일'))); 
+        g = F.any(('감자비율', '보통주식(%)')); d.update(t='감자', end=day(F.any(('감자일정', '신주상장예정일'), '신주상장예정일', '신주권상장예정일', '신주의상장예정일'))); 
         if num(g): d['pct'], d['of'] = num(g), '보통주'
         put('방법', F.any('감자방법'), 120); put('사유', F.any('감자사유'), 120); put('감자 기준일', F.any('감자기준일')); key = F.any('감자방법') or num(g)
     elif ty == 'free':
@@ -497,7 +497,8 @@ def gone(ty, title, why='', fx=()):
 
 # 대표이사 16건, 주식배당 9건, 회사가 밝힌 계획 14건, 단기차입 3건은 원문과 모두 맞아 켰다 (2026-12-26). 주식배당은 비율 × 주식 수까지 원문 칸 그대로다
 # 원문과 견준 표본이 모자라 아직 켜지 않은 종류. 원문을 읽어도 '원문 보기'로 두고, 전자공시가 칸으로 준 자료(from_det)만 쓴다. 표본 20건을 읽어 틀림이 없으면 여기서 지운다
-HOLD = ('free', 'red')
+# 감자 22건(무작위)과 무상증자 5건(전부)을 원문 칸과 맞춰 틀림이 없어 켰다 (2026-12-30)
+HOLD = ()
 def company(L, doc, det, per=None):
     """L: 목록 줄 [종목, 날, 번호, 제목], doc: 번호 → [날, 제목, 글], det: 번호 → (주소, 칸)"""
     out, drop, st = [], 0, collections.Counter()
@@ -514,15 +515,22 @@ def company(L, doc, det, per=None):
         rs, _, why, first = split(x) if len(x) > 100 else ([], [], '', [])
         i = dict(d=d, no=no, ty=ty, **(r or {'u': 1})); i['t'] = i.get('t') or plain(title); i['b'] = re.sub(r'\(.*', '', base(title)); fx = isfix(title); i['off'] = gone(ty, title, why, fixes(rs) if fx else ())
         if fx and not i['off'] and (q := proevx2.quit_(ty, title, x)): i['off'] = '철회'; why = why or tidy(q, 60)
+        if fx and not i['off'] and not r and ty in ('red', 'merge', 'paid', 'ma', 'sell') and len(x) > 100 and '부결' in x.split('## 주요사항보고서')[0][:4000]: i['off'] = '부결'   # 주주총회에서 부결돼 칸이 모두 '-'가 된 것 (광명전기 감자)
         if issub(title): i.setdefault('sub', '자회사')
         if fx:
             first = [z for z in first if z < d or z == d]; bd = i.get('bd'); same = [j for j in out if j['ty'] == ty and j['b'] == i['b'] and bool(j.get('sub')) == bool(i.get('sub'))]
-            seen = lambda j: [j['d']] + [h[0] for h in j.get('fix', [])]
+            seen = lambda j: [j['d'], j['no'][:8], j.get('no0', j['no'])[:8]] + [y for h in j.get('fix', []) for y in (h[0], h[1][:8])]   # 저녁에 낸 공시는 목록의 날이 이튿날이고, 고친 공시는 접수한 날을 적는다 (엘앤에프 제13회 12월 1일과 2일)
+            hoe = lambda z: (re.search(r'제\s?(\d{1,3})\s?회', z.get('t') or '') or [0, ''])[1]
+            if ty in ('cb', 'cbback') and hoe(i) and not any('회차' in q[0] for q in fixes(rs)): same = [j for j in same if hoe(j) in ('', hoe(i))]   # 회차가 다르면 다른 사채. 회차를 잘못 적어 고친 것은 잇는다 (넥스틸 1회 → 7회)
             c = [j for j in same if set(first) & set(seen(j))] if first else [j for j in same if bd and -1 <= days(bd, j['d']) <= 5] if bd else []
             if i.get('who') and not any('상대' in f[0] or '채무자' in f[0] for f in fixes(rs)): c = [j for j in c if not j.get('who') or alike(j['who'], i['who']) or (ty in ('con', 'inv') and pure(j['t']) == pure(i['t']))]   # 정정표에 상대가 바뀌었다는 말이 없으면 상대가 같아야 한다
             b0, _, e_ = before(fixes(rs)); near = lambda x, y: abs(x - y) <= max(2, abs(y) * 1e-6)
             if b0:                                                               # 정정표의 '정정 전 금액'이 앞판의 금액과 달라야 할 까닭이 없다: 맞는 것이 있으면 그것만, 다 다르면 잇지 않는다
                 hit = [j for j in c if j.get('amt') and near(j['amt'], b0)]; c = hit or [j for j in c if not j.get('amt')]
+            near9 = lambda j: bool(i.get('amt') and j.get('amt') and abs(i['amt'] / j['amt'] - 1) <= .35 or i.get('pct') and i.get('pct') == j.get('pct') or i.get('u') and not j.get('u') and any(z and abs(z / (j.get('amt') or 1) - 1) < 1e-5 for z in olds(rs)[0]) or i.get('amt') and j.get('u'))
+            if not c and ty in ('paid', 'cb', 'red', 'free', 'burn', 'buy', 'merge'):   # 처음 것과 못 이은 앞의 정정(old 가 같음), 이사회 날을 적은 것(하루이틀 앞), 같은 날 고친 것. 금액이나 비율이 맞을 때만 (리가켐바이오 6월 25일과 26일, 엑셀세라퓨틱스)
+                c = [j for j in same if near9(j) and j['d'] <= d and (first and (str(j.get('old')) in first or any(0 <= days(z, j.get('no0', j['no'])[:8]) <= 3 for z in first)) or not first and j['d'] == d)]
+                if len(c) > 1: k9 = lambda j: (round(abs((i.get('amt') or 0) / (j.get('amt') or 1e18) - 1), 2), abs((i.get('pct') or 0) - (j.get('pct') or 0)) > .5); m9 = min(map(k9, c)); c = [max((j for j in c if k9(j) == m9), key=lambda j: j['no'])]   # 가장 가까운 것 가운데 마지막 것
             old = olds(rs)
             if ty in ('con', 'inv', 'ma', 'sell') and rs:
                 c = [j for j in c if heir(j, i, old)]; tie = lambda j: not e_ or not j.get('end') or j['end'] == e_
@@ -531,8 +539,9 @@ def company(L, doc, det, per=None):
                     c = [j for j in same if j.get('amt') and pure(j['t']) == pure(i['t']) and tie(j) and (j['amt'] in old[0] or near(j['amt'], i['amt'])) and (not j.get('s') or not i.get('s') or j['s'] == i['s'])]
             if e_ and len(c) > 1: c = [j for j in c if j.get('end') == e_] or c
             if len(c) > 1 or (c and ty in ('con', 'inv')):
-                nk = lambda s: re.sub(r'[^가-힣a-z0-9]', '', (s or '').lower()); sc = lambda j: 4 * (nk(j['t']) == nk(i['t'])) + 2 * (j.get('end') == i.get('end')) + 2 * (bool(i.get('amt')) and j.get('amt') == i.get('amt')) + 2 * (nk(j.get('who')) == nk(i.get('who'))) + (j.get('s') == i.get('s'))
-                q = sorted(c, key=sc, reverse=True); c = q[:1] if len(q) == 1 or sc(q[0]) > sc(q[1]) else []
+                nk = lambda s: re.sub(r'[^가-힣a-z0-9]', '', (s or '').lower()); sc = lambda j: 4 * (nk(j['t']) == nk(i['t'])) + 2 * (j.get('end') == i.get('end')) + 2 * (bool(i.get('amt')) and j.get('amt') == i.get('amt')) + 2 * (nk(j.get('who')) == nk(i.get('who'))) + (j.get('s') == i.get('s')) + 2 * (ty in ('paid', 'cb') and bool(j.get('amt')) and j['amt'] in old[0]) + 3 * (ty in ('red', 'paid') and bool(i.get('pct')) and abs((j.get('pct') or 0) / i['pct'] - 1) < .02)
+                q = sorted(c, key=lambda j: (sc(j), j['no']), reverse=True); tie9 = [j for j in q if sc(j) == sc(q[0])]
+                c = q[:1] if len(tie9) == 1 or ty in ('paid', 'cb', 'red') and i.get('amt') and len({(j.get('amt'), j.get('pct')) for j in tie9}) == 1 and tie9[0].get('amt') == i['amt'] else []   # 앞의 정정이 따로 남아 똑같은 줄이 여럿이면 마지막 것에 (애드바이오텍)
             st['고친 공시'] += 1
             if c:
                 j = c[0]; st['이음'] += 1; keep = {k: j[k] for k in ('d', 'old') if k in j}; h = j.get('fix', []) + [[d, no, fixes(rs), why]]
@@ -554,6 +563,7 @@ def company(L, doc, det, per=None):
     for i in out:
         st['공시'] += 1; st['읽음' if not i.get('u') else '원문 보기'] += 1; st['검산 맞음'] += i.get('ok') is True; st['검산 틀려 버림'] += bool(i.get('bad'))
         i['amt'] = int(i['amt']) if i.get('amt') else 0
+        if re.match(r'\s*1\)', i.get('who') or ''): i['who'] = re.sub(r'(^|,)\s*\d+\)\s*', lambda m: (m[1] and ', '), i['who']).strip()   # '1) 허경, 2) 허웅'
         for k in ('ok', 'src', 'bd', 'b', 'bad', 's'): i.pop(k, 0) if k != 's' or i['ty'] not in ('con', 'inv', 'guar') else 0
         for h in i.get('fix') or []:   # 빈 칸은 싣지 않는다
             while len(h) > 2 and not h[-1]: h.pop()

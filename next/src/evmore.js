@@ -1,7 +1,10 @@
 // 공시 표의 칸에는 없고 본문에만 있는 것 (tools/evmore.py). termOf(i) 계약 기간을 달로, isGift(no) 돈을 내지 않고 받는 자기 주식, amOf(no) 본문에 적힌 금액(크기를 가르는 데만), recOf(i) 앞으로 올 배당 기준일
 import M from './evmore.json' with {type: 'json'};
 const D = d => Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6));
+/* 계약 기간 칸보다 짧게 일한다고 이름이나 본문에 적은 계약의 달 수와 첫 해 (엘앤에프 LFP 2028~2031년, 총 4년간) */
+export const realOf = no => { const z = M.span?.[no]; return z ? {m: z[0], y: z[1], q: z[2]} : null; };
 export function termOf(i) {
+  const r = realOf(i.no); if (r) return {m: r.m, q: r.q, e: i.end, after: r.y ? `${r.y}년부터 ` : ''};
   const s = i.s || i.d, e = i.end; if (e && s && e > s && +e.slice(0, 4) < 2090) { const m = (D(e) - D(s)) / 864e5 / 30.44; return m > .5 ? {m, e} : null; }
   const z = M.term[i.no]; if (!z || /첫 ?\d|초기|최초 ?\d/.test(z[1])) return null; return {m: z[0], q: z[1], after: /착공/.test(z[1]) ? '착공한 뒤 ' : /상업 ?운전/.test(z[1]) ? '상업운전을 시작한 뒤 ' : /공급 ?개시|개시일/.test(z[1]) ? '공급을 시작한 뒤 ' : ''};
 }

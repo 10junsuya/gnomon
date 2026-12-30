@@ -27,6 +27,6 @@ for f in sorted(glob.glob(H + '/../public/evx/*.js')):
     C = [e for e in L if e['ty'] == 'con' and e['d'] >= '20260701' and not e.get('off') and not e.get('sub') and (e.get('pct') or 0) >= 10 and e.get('amt') and not any(OVER.get(n) and OVER[n][0] != 'part' for n in (e['no'], e.get('no0')) if n)]
     K = {}
     for e in C: K.setdefault((sq(e['t']), sq(e.get('who')), e['amt'], e['d']), e)
-    if len(K) > 1: many[os.path.basename(f)[:-3]] = [len(K), round(sum(e['amt'] for e in K.values()) / 1e8, 2)]
+    if len(K) > 1: many[os.path.basename(f)[:-3]] = [len(K), round(sum(e['amt'] for e in K.values()) / 1e8, 3)]
 out = {'fix': out, 'many': many}
 json.dump(out, open(H + '/../src/dealfix.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':')); print('고쳐진 계약과 투자', len(out['fix']), n, '큰 계약이 여럿인 곳', len(many))

@@ -10,7 +10,7 @@ export function opWhy(q, y) {
   /* 적은 줄을 더하면 적은 합계가 되게: 반올림 차이는 가장 큰 줄에 */
   const p = 10 ** d, z = R.map(x => Math.round(x[1] * p) / p), all = Math.round(T * p) / p, i = R.reduce((m, x, j) => (Math.abs(x[1]) > Math.abs(R[m][1]) ? j : m), 0); z[i] = Math.round((z[i] + all - z.reduce((a, b) => a + b, 0)) * p) / p;
   const lose = v => (v < 0 ? '적자' : ''), top = R[i][0];
-  return {T, z, r: R.map((x, j) => [x[0], sg(z[j], d)]), all: sg(all, d), say: all === 0 ? '영업이익이 1년 전과 같아요.' : `영업이익이 1년 전 ${abs(y.op, d)}억 원${lose(y.op) && ' ' + lose(y.op)}에서 ${abs(q.op, d)}억 원${lose(q.op) && ' ' + lose(q.op)}로 ${abs(all, d)}억 원 ${all > 0 ? '늘었어요' : '줄었어요'}.${Math.sign(z[i]) === Math.sign(all) ? ` 가장 크게 움직인 것은 ${top}이에요.` : ''}`.replace('억 원로', '억 원으로')};
+  return {T, z, r: R.map((x, j) => [x[0], sg(z[j], d)]), all: sg(all, d), say: all === 0 ? '영업이익이 1년 전과 같아요.' : `영업이익이 1년 전 ${abs(y.op, d)}억 원${lose(y.op) && ' ' + lose(y.op)}에서 ${abs(q.op, d)}억 원${lose(q.op) && ' ' + lose(q.op)}로 ${abs(all, d)}억 원 ${q.op < 0 && y.op < 0 ? (all > 0 ? '덜 잃었어요' : '더 잃었어요') : all > 0 ? '늘었어요' : '줄었어요'}.${Math.sign(z[i]) === Math.sign(all) ? ` 가장 크게 움직인 것은 ${top}이에요.` : ''}`.replace('억 원로', '억 원으로')};
 }
 /* 지난 분기와 내 4분기를 한 표로. 금액은 모두 억 원, 내 숫자는 4분기만 떼어 낸 값. 빈칸은 빈칸으로 둔다 */
 export function mineSheet(D, o, rows, MQ) {

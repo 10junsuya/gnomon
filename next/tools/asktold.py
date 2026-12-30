@@ -26,7 +26,7 @@ def read(ti, t):
             if date(last): o['d'] = date(last)
         if k == '자금조달의목적':
             for n, s in USE:
-                if mid.startswith(n) and num(last) > 0: o.setdefault('u', {})[s] = round(num(last) / 1e8, 1)
+                if mid.startswith(n) and num(last) > 0: o.setdefault('u', {})[s] = round(num(last) / 1e8, 3)
         if k == '신주의종류와수' and num(last) > 0: o.setdefault('_n', {})[mid[:2]] = num(last)
         if k == '증자전발행주식총수(주)' and num(last) > 0: o.setdefault('_b', {})[mid[:2]] = num(last)
         if k == '사채의이율' and mid.startswith('표면') and re.search(r'\d', last): o['r'] = num(last)

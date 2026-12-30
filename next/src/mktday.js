@@ -17,7 +17,7 @@ const DAY = {burn: ['자기 주식을 없애는 날', 1], paid: ['새 주식 값
 const LAND = /토지|건물|부동산|사옥|공장|빌딩|대지|부지|오피스|호텔|물류 ?센터|유형자산|아파트|상가|타워|골프장|리조트|센터$/, SHIP = /선박|(?:호|척)$|항공기|탱커|벌크/;
 export const soldWhat = i => (/지분|주식(?!회사)|출자증권/.test(i.t) ? '지분' : /필지|번지/.test(i.t) ? '땅이나 건물' : /지위 ?이전|자산 ?양도/.test(i.t) ? '자산' : /사업|영업/.test(i.t) ? '사업' : LAND.test(i.t) ? '땅이나 건물' : SHIP.test(i.t) ? '배나 비행기' : /양도$|처분$/.test(i.t) ? '자산' : '지분');
 export const gotWhat = i => (/지분|주식(?!회사)|출자증권/.test(i.t) ? '지분' : /필지|번지/.test(i.t) ? '땅이나 건물' : /사업|영업/.test(i.t) ? '사업' : LAND.test(i.t) ? '땅이나 건물' : '지분');
-const dname = i => (isGift(i.no) ? '자기 주식을 돈 없이 받기로 한 마지막 날' : i.ty === 'sell' ? `${eul0(soldWhat(i))} 넘기는 날` : i.ty === 'ma' ? `${eul0(gotWhat(i))} 넘겨받는 날` : DAY[i.ty][0]);
+const dname = i => (i.ty === 'guar' && /^금전/.test(i.t) ? '빌려준 돈을 돌려받기로 한 날' : isGift(i.no) ? '자기 주식을 돈 없이 받기로 한 마지막 날' : i.ty === 'sell' ? `${eul0(soldWhat(i))} 넘기는 날` : i.ty === 'ma' ? `${eul0(gotWhat(i))} 넘겨받는 날` : DAY[i.ty][0]);
 const eul0 = s => s + ((s.charCodeAt(s.length - 1) - 0xac00) % 28 ? '을' : '를');
 /* 최대주주가 맡긴 담보가 끝나는 날들. 같은 날은 한 줄로 */
 export const plDays = t => { const r = plOf(t); return r && alive(r.no) ? [...new Map(r.up.map(e => [e[0], e])).keys()].map(d => ({k: 'pledge', d, no: r.no, r: 1, amt: 0, w: '최대주주가 이 회사 주식을 담보로 맡긴 기간이 끝나는 날', q: r.b >= .5 && r.up.length === 1 && r.k === 1 ? r.b : 0})) : []; };

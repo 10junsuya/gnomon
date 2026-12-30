@@ -17,6 +17,12 @@ def term(t):
         if not 2 <= n <= 480 or not NEAR.search(z) or re.search(r'최근 ?\d|유예|하자|보증 ?기간|담보|연장(?! ?가능)|갱신|이내|평균|유보|비밀|통지', z[40:]): continue
         if b is None or n > b[0]: b = [n, re.sub(r'\s+', ' ', z).strip()[:140]]
     return b
+def real(t, x, s, e):
+    """계약 기간 칸보다 짧게 일한다고 적은 것: 이름의 '(2028~2031년도)'나 본문의 '총 4년간'. [달 수, 첫 해 또는 '', 원문] (엘앤에프 LFP: 칸은 2026년 11월부터, 공급은 2028년부터 네 해)"""
+    m = re.search(r'(20[2-4]\d)\s*년?도?\s*[~∼–-]\s*(20[2-4]\d)\s*년', t or ''); box = (int(e[:4]) - int(s[:4])) * 12 + int(e[4:6]) - int(s[4:6]) + 1; y = f'{m[1]}' if m else ''; n = (int(m[2]) - int(m[1]) + 1) * 12 if m else 0; q = m[0] if m else ''
+    k = re.search(r'(?:계약|공급|금액)[^.]{0,30}총\s*(\d{1,2})\s*년\s*(?:간|동안)[^.\n]{0,60}', x)
+    if k and not re.search('최근|연장|유예|하자|보증', k[0]): n = n if n and n != int(k[1]) * 12 and n < box else int(k[1]) * 12; q = q or k[0][:80]
+    return [n, y, re.sub(r'\s+', ' ', q)] if 12 <= n <= box - 6 else None
 WON = re.compile(r'(?:(\d[\d,.]*)\s*조\s*)?(?:(\d[\d,.]*)\s*억\s*)?(?:원|\(원\))|(\d{1,3}(?:,\d{3}){3,})\s*원?')
 KEY = re.compile(r'(?:공사 ?예정 ?금액|낙찰 ?금액|공사 ?금액|계약 ?금액|출자 ?금액|투자 ?금액|발행 ?금액|전자등록 ?총액|거래 ?금액|매매 ?대금|금액)[^.]{0,30}')
 def money(t):
@@ -62,7 +68,8 @@ def mark(title, t):
     k = re.search(r'20(\d\d)\. ?(\d{1,2})\. ?(\d{1,2})\.? ?현재 동사 보통주권의 (상장시가총액|시가총액|종가|주가)[이가] ?([\d,]+억? ?원)[에을] ?미달하는 상태가 (\d+)일 ?\(매매거래일 ?기준\) ?간 ?계속', x); j = re.search(r'상태가 (\d+)일 ?\(매매거래일 ?기준\) ?간 ?계속되는 경우', x)
     if k: return f"{'주가가' if k[4] in ('종가', '주가') else '시가총액이'} {k[5].replace('억원', '억 원')}에 못 미친 날이 {mdk(*k.group(1, 2, 3))}까지 {k[6]}거래일 이어졌어요" + (f'. {j[1]}거래일이 되면 관리종목이 돼요' if j else '')
     a = re.search(D + r'[^가-힣]{0,3}자로 (종가|시가총액)가? ?이? ?([\d,.]+억? ?원) 미달', x) or re.search(D + r'자로 (종가|시가총액)[^.]{0,6}([\d,.]+억? ?원) 미(?:달|만)', x); b = re.search(D + r'\(정규장 종료후\) 현재', x); c = re.search(r'경과일수 ?: ?(\d+)일', x); d = re.search(r'이상 ?연속 ?충족일수 ?: ?(\d+)일 ?\(해제요건 ?: ?연속하여 (\d+)일', x)
-    if a and b and c and d and '우선주' not in title: return f"{mdk(*a.group(1, 2, 3))} 관리종목이 된 뒤 {mdk(*b.group(1, 2, 3))}까지 {c[1]}거래일이 지났어요. {'주가' if a[4] == '종가' else '시가총액'}가 {a[5].replace('억원', '억 원')}을 이어서 넘긴 날은 {d[1]}일이에요. {d[2]}일을 이어서 넘겨야 관리종목에서 벗어나고, 못 넘기면 상장폐지가 될 수 있어요".replace('시가총액가', '시가총액이')
+    ten = re.search(r'미만인 일수가 (\d+)일 ?연속', x)
+    if a and b and c and d and '우선주' not in title: return (f"{mdk(*a.group(1, 2, 3))} 관리종목이 된 뒤 {mdk(*b.group(1, 2, 3))}까지 {c[1]}거래일이 지났어요. {'주가' if a[4] == '종가' else '시가총액'}가 {a[5].replace('억원', '억 원')}을 이어서 넘긴 날은 {d[1]}일이에요. {d[2]}일을 이어서 넘겨야 관리종목에서 벗어나고, 못 넘기면 상장폐지가 될 수 있어요" + (f". 기준에 못 미친 날이 {ten[1]}일 이어져도 상장폐지가 될 수 있어요" if ten else '')).replace('시가총액가', '시가총액이')
     return ''
 def answer(t):
     """주가가 크게 움직인 까닭을 물은 데 대한 답: 규정을 옮긴 앞머리를 빼고, 검토 중이라고 적은 일만"""
@@ -108,7 +115,7 @@ def lim(t, w):
         elif re.search(r'실제 ?차입 ?(?:금)?액[이과]? ?(?:아닌|상이)|실제 ?차입[^.]{0,14}(?:아닌|아니)|(?:발행|차입|약정) ?한도(?:\(잔액 기준\))?(?:를|의|에)? ?(?:승인|증가|증액|내부 승인|반영|설정)|차입금액(?:\(원\))?[은는] ?[^.]{0,10}한도|약정에 따른 한도|환산한 한도 ?총액|한도 ?설정 ?금액', x): r = 1
     return r
 def main(dc):
-    T, G, A, O, S, F, U, N, R, J, LM, asof = {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, ''
+    SP = {}; T, G, A, O, S, F, U, N, R, J, LM, asof = {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, ''
     for f in sorted(os.listdir(PUB)):
         c = f[:-3]; s = open(PUB + f, encoding='utf8').read(); X = json.JSONDecoder().raw_decode(s[s.index(']=') + 2:])[0]; asof = max(asof, X['d']); p = f'{dc}/{c}.json.gz'
         L = [i for i in X['i'] if i['ty'] in ('loan', 'con', 'buy', 'etc', 'own', 'law', 'paid', 'guar', 'mkt', 'div')]
@@ -119,6 +126,7 @@ def main(dc):
             if not t: continue
             if i['ty'] == 'loan' and (b := lim(t, ' '.join(x[1] for x in i.get('raw') or [] if x[0] in ('차입 목적', '차입 형태')))): LM[i['no']] = b
             if i['ty'] == 'con' and not i.get('end') and (b := term(t)): T[i['no']] = b
+            if i['ty'] == 'con' and re.fullmatch(r'20\d{6}', i.get('end') or '') and (b := real(i['t'], t, i.get('s') or i['d'], i['end'])): SP[i['no']] = b
             if i['ty'] == 'buy' and (m := re.search(r'취득방법[^\n]{0,60}무상 ?(?:수증|취득|증여)|무상 ?수증[^\n]{0,60}', t)): G[i['no']] = re.sub(r'\s+', ' ', m[0])[:100]
             if i['ty'] == 'etc' and re.search('최대주주의? ?변경을 ?수반하는 ?주식(?: ?및 ?경영권)? ?(?:매매|양수도|양도)', i['t']) and (m := re.search(r'(?:매수인|양수인|매수자) ?\d?\)? ?[:：은] ?([^\n,|]{2,40}?)(?= ?(?:\(|나\.|[-–·②2]|주식 ?수|이하|$|\n| 외|3\)|3\.))', t)): O[i['no']] = [m[1].strip(' -'), '', ''] if len(re.findall('[가-힣A-Za-z]', m[1])) > 1 else ['', '', '']
             if i['ty'] == 'etc' and (b := money(t)): A[i['no']] = b[:1]
@@ -129,6 +137,6 @@ def main(dc):
             if i['ty'] == 'guar' and '정정' in D[i['no']][1] and gone(t): U[i['no']] = 1
             if i['ty'] == 'div' and i['d'] >= '20250101' and (b := gam(t)): J[i['no']] = b
             if i['ty'] == 'paid' and pref(t): F[i['no']] = 1
-    json.dump({'asof': asof, 'term': T, 'gift': G, 'am': A, 'own': O, 'suer': S, 'pref': F, 'gone': U, 'say': N, 'ext': R, 'gam': J, 'lim': LM}, open(H + '/../src/evmore.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
+    json.dump({'asof': asof, 'term': T, 'gift': G, 'am': A, 'own': O, 'suer': S, 'pref': F, 'gone': U, 'say': N, 'ext': R, 'gam': J, 'lim': LM, 'span': SP}, open(H + '/../src/evmore.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     print(asof, '기간', len(T), '무상', len(G), '본문 금액', len(A), '새 최대주주', len(O), '소송을 낸 쪽', len(S), '우선주', len(F), '없어진 보증', len(U), '거래소 안내와 답', len(N), '기간을 늘린 보증', len(R), '감액배당', len(J), '빌릴 한도', len(LM))
 if __name__ == '__main__': main(sys.argv[1].rstrip('/'))

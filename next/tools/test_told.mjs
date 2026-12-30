@@ -1,5 +1,6 @@
 // 공시와 보고서에 이미 적힌 답을 묻지 않나, 옮긴 말이 원문에 글자 그대로 있나, 한 해 몫의 셈이 맞나.
 // node tools/test_told.mjs <묶음 파일> [events-doc-kr 폴더] [3분기보고서 폴더]    폴더를 주면 원문과도 맞춘다
+const ASOF_ = JSON.parse((await import('fs')).readFileSync(new URL('../src/live.json', import.meta.url), 'utf8')).asof;
 import fs from 'fs'; import zlib from 'zlib';
 const [, , file, DOC, REP] = process.argv; process.argv = [process.argv[0], process.argv[1], file, '000000']; const {ctxOf, L, P, ld} = await import('./test_ir.mjs'); process.exitCode = 0;
 const T = JSON.parse(fs.readFileSync(new URL('../src/asktold.json', import.meta.url), 'utf8')), RC = JSON.parse(fs.readFileSync(new URL('../src/ratecap.json', import.meta.url), 'utf8')), {LAWK, FRAUDK, LENDK} = L.told, flat = s => String(s).replace(/\s+/g, ' ');
@@ -23,7 +24,7 @@ for (const t of Object.keys(P.co).filter(c => P.co[c][7])) {
     /* 답이 공시에 있는데 묻나 */
     if (/^[ab]:(ma|inv|buy)/.test(z.id) && (told.w || told.W) && /(사는|산) 까닭은/.test(ask)) bad.push([t, z.id, '목적이 있는데 까닭을 물음', z.q]);
     if (/^[ab]:(paid|cb|fund)/.test(z.id) && told.u && /어디에 쓰고/.test(ask)) bad.push([t, z.id, '쓸 곳이 있는데 물음', z.q]);
-    if (/^b:sale/.test(z.id) && told.d > '20261224' && /언제 마무리/.test(ask)) bad.push([t, z.id, '날이 있는데 물음', z.q]);
+    if (/^b:sale/.test(z.id) && told.d > ASOF_ && /언제 마무리/.test(ask)) bad.push([t, z.id, '날이 있는데 물음', z.q]);
     if (/^a:(ma|inv)/.test(z.id) && told.d && told.d < '20260101') bad.push([t, z.id, '몇 해 전에 끝난 취득', z.q]);
     /* 옮긴 말이 그 공시에 글자 그대로 있나 */
     if (D && /공시에는 (목적|까닭|바뀐 까닭|고친 까닭)을 ‘|돈을 마련하는 법은 ‘|해지한 까닭은 ‘/.test(z.q)) { const k = /^v:(?:late|amt|slow)(\d+)/.exec(z.id)?.[1], src = flat(k ? Object.entries(D).filter(([a]) => a.endsWith(k)).map(([, d]) => d[2]).join(' ') : D[no]?.[2] || ''); for (const m of z.q.matchAll(/(?:까닭을|목적을|법은|까닭은) ‘([^’]+)’/g)) { ns++; if (src && !src.includes(m[1])) bad.push([t, z.id, '공시에 없는 말', m[1]]); } }

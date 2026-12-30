@@ -469,10 +469,11 @@ def split_only():
 def main(src, repo):
     sq = lambda t: re.sub(r'\(.*?\)|[\s·ㆍ,.]', '', t); G = lambda *a: subprocess.run(['git', '-C', repo, *a], capture_output=True, check=True).stdout
     E = collections.defaultdict(lambda: collections.defaultdict(list)); un = collections.Counter(); last = ''; R = [(k, re.compile(p)) for k, p in EV]; seen = set()
-    for f in G('ls-tree', '-r', '--name-only', 'origin/data-events-kr').decode().split():
+    fold = os.path.isdir(repo + '/events-kr/list')   # 풀어 둔 공시 폴더면 git 없이 읽는다
+    for f in (sorted('list/' + z for z in os.listdir(repo + '/events-kr/list')) if fold else G('ls-tree', '-r', '--name-only', 'origin/data-events-kr').decode().split()):
         m = re.search(r'list/([A-Z])-(\d{6})', f)
         if not m or m[2] < FROM[:6]: continue
-        for c, d, no, t, *_ in json.loads(gzip.decompress(G('show', f'origin/data-events-kr:{f}'))):
+        for c, d, no, t, *_ in (json.load(gzip.open(f'{repo}/events-kr/{f}')) if fold else json.loads(gzip.decompress(G('show', f'origin/data-events-kr:{f}')))):
             if d < FROM or no in seen: continue
             seen.add(no); last = max(last, d)
             if re.match(r'\s*\[(?!첨부추가)', t) or '철회' in t: continue

@@ -229,6 +229,7 @@ const ST = statesOf(t), aud = ST.find(x => x.k === 'audit' && x.live);
   for (const x of out) { x.s = x.s.filter(z => !FROM.get(z) || FROM.get(z) === LQ); x.from = x.s.map(z => FROM.get(z) ?? LQ); }
   const L1 = out.filter(x => x.s.length || x.blank).map(x => (x.id === 'state' || !mine || x.id !== 'biz' ? x : {...x, n: []}));
   const L2 = sayAi(t, scriptAid(J, L1), LQ); if (c[4] !== '12') for (const x of L2) { x.s = x.s.map(z => fyFix(P, t, z)); if (x.blank) x.blank = fyFix(P, t, x.blank); }
+  for (const z of L2) if (Array.isArray(z.s)) z.s = z.s.map(w => (typeof w === 'string' ? w.replace(/ ?\([^()’]*…(?=’)/g, '') : w));   // 잘린 이름의 끝을 떼어 소리 내어 읽을 수 있게
   return Object.assign(L2, {key: `${t}|${LQ}`, docs: mine ? null : (n => (/^\d{14}$/.test(n || '') ? [['분기보고서 (2026.09)', n]] : null))((globalThis.PROJB?.[t]?.q === '2026Q3' && globalThis.PROJB[t].niw?.n) || globalThis.BELOW?.co?.[t]?.no || whyq(t)?.n || (globalThis.WHYAI9?.[t]?.q === '2026Q3' && globalThis.WHYAI9[t].no))});
 }
 const PL = /^(공장|모두|전체|합 ?계|계|평균|제조)$/, NOTP = /지붕|태양광|갤러리|파운드리서울|호텔|골프|전시|병원|학원|물류|운송/;

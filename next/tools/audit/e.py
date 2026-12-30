@@ -57,15 +57,15 @@ K = 'E3 원재료 금액의 단위가 원문 표와 다름, 가동률 칸에 생
 # E4 고친 공시: 10% 넘는 일의 금액이 20%, 끝나는 날이 90일 넘게 석 달 안에 바뀌었는데 큰일에 없음. 여러 번 고친 계약을 마지막 날짜 하나로 적음
 import datetime
 def dd(x): return datetime.date(int(x[:4]), int(x[4:6]), int(x[6:]))
-K, K2 = 'E4a 크게 고친 공시가 큰일에 없음', 'E4b 여러 번 고친 계약을 한 날짜로'; sect(K); sect(K2)
+K, K2 = 'E4a 크게 고친 공시가 큰일에 없음', 'E4b 여러 번 고친 계약을 한 날짜로'; sect(K); sect(K2); OV9 = {k for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../src/live.json')))['over'].items() if v[0] == 'con'}   # 해지된 계약은 해지 공시가 큰일에 있다
 for o in T:
     seen = {x[0] for x in o['b3'] + o['top']}; X = js('evx', o['t']).get('i', []); LV = {x[0]: x[-1] for x in o['b3'] + o['top']}
     for i in X:
-        L = [f for f in i.get('fix') or [] if '20260925' <= f[0] <= '20261224']; z = WH.get(i['no']); p = (z[1] or 0) if z and i.get('sub') else i.get('pct') or 0
+        L = [f for f in i.get('fix') or [] if (lambda a: f'{int(a[:4]) - (int(a[4:6]) <= 3)}{(int(a[4:6]) - 4) % 12 + 1:02d}{a[6:]}')((json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../src/live.json')))['asof'])) <= f[0] <= json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../src/live.json')))['asof']]; z = WH.get(i['no']); p = (z[1] or 0) if z and i.get('sub') else i.get('pct') or 0
         if i.get('ty') == 'con' and i['no'] in LV and '계약 금액이' in LV[i['no']]:
             A = [f[0] for f in i.get('fix') or [] if f[0] >= '20260701' and any('금액' in r[0] and '매출' not in r[0] and re.sub(r'\D', '', str(r[1])) != re.sub(r'\D', '', str(r[2])) and len(re.sub(r'\D', '', str(r[1]))) > 7 for r in f[2] or [])] if all(len(f) > 2 for f in i.get('fix') or []) else []
             if len(set(A)) > 1 and '번 고쳐' not in LV[i['no']] and '공시를 고쳤어요' not in LV[i['no']]: add(K2, o['t'], o['n'], i['no'], A, LV[i['no']][:160])
-        if not L or i.get('off') or i.get('u') or p < 10 or i['no'] in seen or i['ty'] in ('ceo', 'etc', 'mkt', 'perf', 'plan') or i.get('end') and i['end'] <= '20261224' and i['ty'] in ('guar', 'loan', 'lend', 'pledge'): continue
+        if not L or i.get('off') or i.get('u') or p < 10 or i['no'] in OV9 or i['no'] in seen or i['ty'] in ('ceo', 'etc', 'mkt', 'perf', 'plan') or i.get('end') and i['end'] <= json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../src/live.json')))['asof'] and i['ty'] in ('guar', 'loan', 'lend', 'pledge'): continue
         R = [r for f in L for r in (f[2] if len(f) > 2 and isinstance(f[2], list) else [])]; n1 = lambda x: (lambda m: int(m[0].replace(',', '')) if m else 0)(re.search(r'\d[\d,]*', str(x))); d9 = lambda x: (lambda m: datetime.date(int(m[-1][0]), min(12, max(1, int(m[-1][1]))), min(28, max(1, int(m[-1][2])))) if m else None)(re.findall(r'(20\d\d)\D{1,3}(\d{1,2})\D{1,3}(\d{1,2})', str(x)))
         A = [(n1(r[1]), n1(r[2])) for r in R if re.search('금액|총액', r[0]) and not re.search('매출|자기자본|자산|발행가|주가|전환가|행사가|잔액', re.sub(r'금액 ?(?:총액)? ?(?:\(원\))? ?매출액 ?대비', '', r[0]))]; A = [x for x in A if min(x) > 1e8]; big = bool(A) and i.get('amt') and A[-1][1] == i['amt'] and abs(A[-1][1] / A[0][0] - 1) >= .2
         E = [(d9(r[1]), d9(r[2])) for r in R if re.search('종료일|기일', r[0])]; E = [x for x in E if None not in x]; far = i['ty'] not in ('cb', 'paid') and bool(E) and abs((E[-1][1] - E[0][0]).days) >= 93

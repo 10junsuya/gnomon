@@ -5,6 +5,7 @@ import {won} from './ProFact';
 import {back} from './proask';
 import {off} from './proaiamt';
 import {SL, choose, need, core, cleanWhy, GAP, whyNot, mend} from './proaigate';
+import {ASOF as ASOF_} from './live.js';
 const ADDR = '';   // 준수 님이 서버를 올리기로 하면 여기에 주소를 적는다
 export const aiUrl = () => globalThis.GNOMON_AI_URL || ADDR;
 const W = v => `${v < 0 ? '−' : ''}${won(Math.abs(v))} 원`, P1 = v => `${v < 0 ? '−' : ''}${Math.abs(v).toFixed(1)}%`, ym = d => (String(d || '').length >= 6 ? `${d.slice(0, 4)}년 ${+d.slice(4, 6)}월` : null), FIN = /은행|보험|증권|금융|신탁/;
@@ -44,7 +45,7 @@ export function book({P, t, D, f, A, LQ, X, flat = false}) {
   for (const [k, [h, lim]] of Object.entries(LAB)) { let Z = of(k).filter(e => !LOOSE.test(e[1].trim())); if (/^(seg|geo)/.test(k)) { const s = Z.reduce((x, e) => x + Math.abs(e[2]), 0); Z = Z.filter(e => Math.max(Math.abs(e[2]), Math.abs(e[3] || 0)) >= s * .03); } const top = Math.max(0, ...Z.map(e => Math.abs(e[2]))); [...Z].sort((x, y) => (k === 'rate' ? Math.abs(y[2] - (y[3] ?? y[2])) - Math.abs(x[2] - (x[3] ?? x[2])) : Math.abs(y[2]) - Math.abs(x[2]))).slice(0, lim).forEach(e => { if (k === 'asp') { const w = e[2] > 0 ? '올랐음' : '내렸음', i = add('ㄴ', h, e[1], {d: P1(Math.abs(e[2]))}, w); L.dir[i] = e[2] > 0 ? '늘어남' : '줄어듦'; } else if (k === 'back') e[2] && add('ㄴ', h, e[1], {v: W(e[2])}); else put('ㄴ', h + (e[5] && k !== 'mix' ? ` (${e[5]}, 1년 전과 견줌)` : ''), e[1], e[2], e[3], e[4], e[4] === '억' ? top * .02 : 0); }); }
   of('acq').slice(0, 2).forEach(e => add('ㄴ', '인수', e[1], {v: e[2] ? W(e[2]) : null, s: ym(e[5])}));
   (f?.cust || []).filter(c => c[0] && !/고객|기타/.test(c[0]) && c[2]?.length).slice(0, 4).forEach(c => { const x = c[2].find(z => z[1] != null && z[3] === '전체' && !z[4]); add('ㄴ', `고객 (${f.y}년, 지난 사업보고서)`, c[0].slice(0, 50), {r: x ? P1(x[1]) : null}); });
-  const now = '20261224', far = e => (!e ? '' : +e.slice(0, 4) - 2026 < 1 ? '1년 안에 끝남' : +e.slice(0, 4) - 2026 < 3 ? '한두 해 뒤 끝남' : '세 해 넘게 이어짐');
+  const now = ASOF_, far = e => (!e ? '' : +e.slice(0, 4) - 2026 < 1 ? '1년 안에 끝남' : +e.slice(0, 4) - 2026 < 3 ? '한두 해 뒤 끝남' : '세 해 넘게 이어짐');
   for (const [k, h, lim] of [['con', '공급계약 공시', 5], ['inv', '시설투자 공시', 3]]) { const Z = (f?.deal || []).filter(d => d.k === k && d.live && !d.sub && d.d >= '20251224' && d.n).sort((x, y) => (y.a || 0) - (x.a || 0)), Y = [...Z.slice(0, lim - 2), ...Z.slice(lim - 2).sort((x, y) => (x.d < y.d ? 1 : -1)).slice(0, 2)]; Y.forEach(d => add('ㄴ', h, d.n.replace(/[|\n]/g, ' ').slice(0, 60), {v: d.a ? W(d.a / 1e8) : null, s: ym(d.d), t: d.e && d.e > now ? ym(d.e) : null, r: d.p ? P1(d.p) : null}, '', [d.p > 20 ? '회사 크기에 견줘 매우 큼' : d.p > 5 ? '꽤 큼' : d.p ? '작은 편' : '', d.e > now ? far(d.e) : ''].filter(Boolean).join(', '), undefined, d.w && !/유보|비공개/.test(d.w) ? `, 상대 ${d.w.replace(/[|\n]/g, ' ').slice(0, 40)}` : '')); }
   (X?.fw?.[t] || []).forEach(([k, w, s]) => text('ㄷ', `${k}, ${w}`, s));
   const T = X?.tp?.find(([r]) => new RegExp(r).test(ind))?.[1] || []; T.forEach(([s, k, r]) => { const re = new RegExp(r), e = Object.keys(L.rows).filter(i => re.test(L.rows[i].split(' | ').slice(1, 3).join(' '))).sort((x, y) => 'ㄷㄴㄱ'.indexOf(L.grp[x]) - 'ㄷㄴㄱ'.indexOf(L.grp[y])); if (e.length) L.tp.push([s, k, e.slice(0, 5)]); });

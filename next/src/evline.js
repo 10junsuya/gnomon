@@ -6,6 +6,7 @@ import {subRate, takeOf} from './evwho.js';
 import {laterOf} from './newco.js';
 import {termOf, isGift, spanSay, factOf, gamSay, isExt, limOf} from './evmore.js';
 import {overOf} from './live.js';
+import {ASOF as ASOF_} from './live.js';
 const bat = s => { const c = String(s).replace(/\([^)]*\)$|[^가-힣A-Za-z0-9]+$/g, '').trim().at(-1)?.charCodeAt(0); return c >= 0xac00 && c <= 0xd7a3 ? (c - 0xac00) % 28 : /[lmnr136780]$/i.test(s) ? 1 : 0; };
 const iga = s => s + (bat(s) ? '이' : '가'), ro = s => s + ((n => n && n !== 8)(bat(s)) && !/%$/.test(s) ? '으로' : '로'), eul = s => s + (bat(s) ? '을' : '를'), wa = s => s + (bat(s) ? '과' : '와');
 export const money = v => { const e = Math.round(v / 1e8), j = Math.floor(e / 1e4), r = e % 1e4; return v < 1e6 ? `${Math.round(v).toLocaleString('ko-KR')}원` : v < 1e8 ? `${Math.round(v / 1e4).toLocaleString('ko-KR')}만 원` : `${j ? `${j.toLocaleString('ko-KR')}조` : ''}${j && r ? ' ' : ''}${r || !j ? `${r.toLocaleString('ko-KR')}억` : ''} 원`; };
@@ -36,7 +37,7 @@ export const guess = i => { const w = i.ty === 'mkt' && !i.off ? WHYT.find(([k])
 /* 쓸 곳은 큰 돈부터. 표의 줄 순서대로 적으면 가장 큰 것이 뒤로 밀려 잘린다 (비트맥스 다른 회사 주식 317억) */
 const uses = s => { const A = String(s).split(/원,? */).map(z => /^\s*(.+?)\s+([\d,]+)$/.exec(z)).filter(Boolean).map(m => [m[1], +m[2].replace(/,/g, '')]); return A.length > 1 ? A.sort((a, b) => b[1] - a[1]).map(([n, v]) => `${n} ${money(v)}`).join(', ') : String(s).replace(/ ?[\d,]+원/g, ''); };
 /* 적어 둔 날이 지난 일은 '사기로 함'으로 끝내지 않는다. 끝났다고 적은 공시가 있으면 끝났다고, 없으면 날이 지났다고만 (블루콤, 엠아이텍) */
-const DONE = /완료|종결|취득 ?금액 ?확정|거래 ?종료/, ASOF9 = '20261224';
+const DONE = /완료|종결|취득 ?금액 ?확정|거래 ?종료/, ASOF9 = ASOF_;
 const past = (i, s) => { if (!['ma', 'sell', 'buy'].includes(i.ty) || !(String(i.end || '').length === 8 && i.end <= ASOF9) || overOf(i.no)) return s; const f = (i.fix || []).filter(z => z[0] >= i.end).map(z => String(z[3] || '')).find(z => DONE.test(z)), tail = f ? `했고, ${day(i.fix.at(-1)[0])} 공시에 마쳤다고 적음` : `했고, 적어 둔 날(${day(i.end)})은 지남`; return s.replace(/(사기로|팔기로|넘겨받기로|넘기기로) 함(?!께)/, `$1 ${tail}`); };
 export const evLine = i => (i ? hide(i.no, past(i, line0(i))) : '');
 function line0(i) {
@@ -77,7 +78,7 @@ function line0(i) {
     case 'loan': if (/한도/.test(r('차입 형태')) || limOf(i.no) === 1) return say(join([A && `짧게 빌릴 수 있는 한도 ${eul(A)} 정하거나 늘림`, P]) + goal(r('차입 목적'))); return say(join([A && `짧게 빌린 돈이 ${A} 늘어남`, P]) + goal(r('차입 목적')));
     case 'law': if (r('법원이 한 일')) return say(join([r('법원이 한 일'), A && r('적힌 금액에 든 것') && `공시에 적힌 ${A}은 ${eul(r('적힌 금액에 든 것'))} 더한 금액`])); return say(/^벌금/.test(i.t) && i.fre ? join([`${W ? `${W}에서 ` : ''}${A ? `${A}을 ` : ''}매겼다가 내지 않아도 된다고 고쳐 알림(면제)`]) : /^벌금/.test(i.t) ? join([`${W ? `${iga(W)} ` : ''}${A ? `${eul(A)} 물림` : '벌금이나 과징금을 물림'}`, P]) : join([W && `소송을 낸 쪽 ${W}`, A && (/^판결/.test(i.t) ? `판결 금액 ${A}` : `청구 금액 ${A}`), P]) + goal(cut(any('판결 내용', '청구 내용'), 70)));
     case 'own': if (!/주식 계약/.test(i.t) && ownMove(i)) { const m = ownMove(i); return say(join(['최대주주가 한 사람에서 다른 사람으로 바뀜', m.how, m.x && m.y && (m.same ? `함께 세는 사람까지 더한 지분은 ${m.x}% 그대로` : `함께 세는 사람까지 더한 지분은 ${m.x}%에서 ${m.y}%로`)]) + (m.how ? '' : goal(r('사유')))); } return /주식 계약/.test(i.t) ? say(join([r('파는 쪽') && r('사는 쪽') && `${iga(r('파는 쪽'))} ${r('사는 쪽')}에 ${A ? `${A}어치 ` : ''}주식을 넘기기로 함`, r('바뀐 뒤 지분율') && `새 최대주주 지분율 ${r('바뀐 뒤 지분율')}`])) : say(join([r('바뀌기 전') && r('바뀐 뒤') && `${r('바뀌기 전')}에서 ${ro(r('바뀐 뒤'))}`, !r('바뀐 뒤') && r('바뀌기 전') && `앞 최대주주 ${r('바뀌기 전')}`]) + goal(r('사유')));
-    case 'pledge': return say(join([r('담보로 맡긴 주식') && `최대주주가 주식 ${eul(r('담보로 맡긴 주식'))} 담보로 맡김`, i.who && `맡은 곳 ${i.who}`, r('빌린 돈') && `빌린 돈 ${money(+r('빌린 돈').replace(/\D/g, ''))}`, r('담보를 다 잃으면 지분율') && `다 잃으면 지분율 ${r('담보를 다 잃으면 지분율')}`]));
+    case 'pledge': return say(join([r('담보로 맡긴 주식') && `최대주주가 주식 ${eul(r('담보로 맡긴 주식'))} 담보로 맡김`, i.who && !/^\(?주 ?\d*\)?$/.test(i.who.trim()) && `맡은 곳 ${i.who.replace(/ ?\(주 ?\d+\)/g, '')}`, r('빌린 돈') && `빌린 돈 ${money(+r('빌린 돈').replace(/\D/g, ''))}`, r('담보를 다 잃으면 지분율') && `다 잃으면 지분율 ${r('담보를 다 잃으면 지분율')}`]));
     case 'stop': if (/^거래중단/.test(i.t) && bidSay(`${r('내용')} ${r('사유')}`)) return say(join([bidSay('입찰참가자격'), A && `관련 매출 ${A}`, P])); return say(/중대재해/.test(i.t) ? join([r('다치거나 숨진 사람'), cut(r('무슨 일'), 80)]) : join([A && `관련 매출 ${A}`, P, r('중단한 날') && `${day(r('중단한 날').replace(/\D/g, '').slice(0, 8))}부터`, i.end && /중단|정지/.test(i.t) && `다시 여는 날로 적은 날 ${day(i.end)}`]) + goal(cut(any('내용', '무슨 정지') || r('사유'), 80)) + (any('내용', '무슨 정지') && r('사유') ? goal(`까닭: ${cut(r('사유'), 80)}`) : ''));
     case 'ceo': return say((ceoSay(i) || (r('사유') ? '' : '대표이사가 바뀜')) + goal(ceoWhy(i)));
     case 'perf': return say(join([...['매출', '영업이익', '순이익'].map(k => r(k) && `${k} ${r(k)}`), r('이달')]) + (r('까닭') ? goal(cut(r('까닭'), 60)) : ''));

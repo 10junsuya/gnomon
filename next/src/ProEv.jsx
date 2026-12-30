@@ -3,11 +3,12 @@ import DATA from './proev.json';
 import {evLive, evRows, won, useEvx, EvhLeft, EvhTabs, EvhMid, EvhSide, TxtSide, evNow, evEvery, evFind} from './ProEvh';
 import {big3, big3Tail} from './prodelta';
 import {ASOF} from './mktday';
+import {ASOF as ASOF_} from './live';
 import './projb.css';
 
 export const hasEv = () => true, evItems = t => DATA[t]?.items || [];
 export const firstEv = {v: 'list', k: 'all', y: '2026', w: '', g: '', by: 'd', up: false, fk: 'all', id: null, noise: false};
-const D = d => `${+d.slice(4, 6)}월 ${+d.slice(6)}일`, NOW = '20261223';
+const D = d => `${+d.slice(4, 6)}월 ${+d.slice(6)}일`, NOW = ASOF_;
 
 export function EvLeft({t, sel, setSel}) { return useEvx(t) ? <EvhLeft t={t} sel={sel} setSel={setSel} noise={DATA[t]?.noise.length} /> : null; }
 /* 목록 위의 세 칸: 2026년에 가장 큰 것. 누르면 그 건이나 그 갈래 */

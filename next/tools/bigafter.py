@@ -23,7 +23,7 @@ def capital(L):
         m = re.match(r'(20\d\d)\s*[년.\-/]\s*(\d{1,2})\s*[월.\-/]\s*(\d{1,2})', c[0])
         if not m or m[1] != Y or not re.search('유상증자', c[1]): continue
         q, p = num(c[3]), num(c[5])
-        if q and p: out.append([f'{m[1]}{int(m[2]):02d}{int(m[3]):02d}', re.sub(r'\s', '', (re.search(r'\(([^)]*)\)?', c[1]) or [0, ''])[1]), round(q * p / 1e8, 1)])
+        if q and p: out.append([f'{m[1]}{int(m[2]):02d}{int(m[3]):02d}', re.sub(r'\s', '', (re.search(r'\(([^)]*)\)?', c[1]) or [0, ''])[1]), round(q * p / 1e8, 6)])
     seen = []; [seen.append(z) for z in out if z not in seen]
     ipo = any(re.match(r'기업 ?공개|(?:코스닥|유가증권|코스피)[^|]{0,8}상장', l) and re.search(Y + r'\s*[년.\-/]', l) and re.search(r'공모자금|운영|시설|기타|자금', l) for l in L if l.count('|') > 4) and any('일반공모' in z[1] for z in seen)
     return seen, ipo
@@ -48,7 +48,7 @@ def main(src):
             pq = round(a / rev * 100, 1) if a and rev else None
             if not ((pe or 0) >= (25 if i['ty'] == 'con' else 10) or i['ty'] != 'con' and (pq or 0) >= 10 or a and eq is None and rev is None and (i.get('pct') or 0) >= 10 or i['ty'] in ('merge', 'red') and not a): continue
             if i['ty'] == 'law' and (not re.search('제기|판결|신청', i['t']) or re.search('취하', i['t'] + str(i.get('raw') or ''))): continue
-            o = dict(k='lend' if i['ty'] == 'guar' and i['t'].startswith('금전') else i['ty'], d=d0, f=fx if fx > d0 else '', no=i['no'], t=i['t'][:70], a=round(a, 1) if a else None, pe=pe, pq=pq, e=e, who=(i.get('who') or '')[:40], sub=i.get('sub', ''), g=i.get('gk', ''))
+            o = dict(k='lend' if i['ty'] == 'guar' and i['t'].startswith('금전') else i['ty'], d=d0, f=fx if fx > d0 else '', no=i['no'], t=i['t'][:70], a=round(a, 6) if a else None, pe=pe, pq=pq, e=e, who=(i.get('who') or '')[:40], sub=i.get('sub', ''), g=i.get('gk', ''))
             if o['k'] == 'merge':   # 여러 회사를 합치면 방식 칸에 다 적혀 있다 (진에어: 에어부산과 에어서울)
                 m = ' '.join(str(z[1]) for z in i.get('raw', []) if len(z) > 1 and '방식' in z[0]); w = re.search(r'소멸(?:될 ?|되는 ?)?회사[^:：]{0,14}[:：]\s*([^※:：]{2,120}?)\s*(?:※|[-ㆍ·]\s*(?:존속|합병)|$)', m)
                 L = [z for z in (re.sub(r'\([^)]*\)|㈜|주식회사|\s', '', z) for z in re.split(r',|，| 및 | 과 | 와 ', re.sub(r'\((?:주|유)\)', '', w[1]) if w else '')) if z]
@@ -61,7 +61,7 @@ def main(src):
         U = {}
         for o in sorted(E, key=lambda o: (max(o['d'], o['f']), o['no'])): U[o['k'], re.sub(r'\W', '', o['t'])[:24], o['a'], o['sub']] = o
         if any(o['k'] == 'merge' and (o['who'] or ',' in o['t']) for o in U.values()): U = {k: o for k, o in U.items() if not (o['k'] == 'merge' and not o['who'] and ',' not in o['t'])}   # 이름 없는 '회사 합병 결정'은 이름을 읽은 합병을 고친 것이다 (카카오, 알테오젠)
-        E = sorted(U.values(), key=lambda o: -max(o['pe'] or 0, (o['pq'] or 0) / 4)); S = round(sum(z[2] for z in cap), 1); out = {}
+        E = sorted(U.values(), key=lambda o: -max(o['pe'] or 0, (o['pq'] or 0) / 4)); S = round(sum(z[2] for z in cap), 6); out = {}
         if E: out['ev'] = [[o[k] or '' for k in ('k', 'd', 'f', 'no', 'a', 'pe', 'pq', 'e')] + [o['t'][:46], o['who'][:40], o['sub'], o['g'], o.get('done', '')] for o in E[:8]]; [z.pop() for z in out['ev'] for _ in range(5) if not z[-1]]
         if S and eq and S >= eq * .1: out['cap'] = {k: v_ for k, v_ in dict(n=len(cap), a=S, pe=round(S / eq * 100, 1), ipo=int(ipo), L=cap[-6:]).items() if v_}; n['증자 합'] += 1; n['상장'] += ipo
         if out: O[c] = out

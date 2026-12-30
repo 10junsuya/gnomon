@@ -1,12 +1,14 @@
 // 이번 분기의 큰 일을 질문 맨 위와 대본 앞쪽이 빠짐없이 말하나. 뽑는 코드(tools/bigev.mjs)를 믿지 않고, 공시 줄(public/evx)과 재무 표를 여기서 따로 훑어 '꼭 말해야 할 일' 을 만든 뒤 나온 글에 있는지 본다.
 // 그리고 큰 일의 문장마다 날짜, 금액, 비율, 이름이 그 접수번호의 공시 줄에 있는지 맞춘다.
 // node tools/test_big.mjs 묶은파일 [회사코드 …]      앞서 뽑아 둔 글로 세기: OUT=dump.json node tools/test_big.mjs 묶은파일
+const ASOF_ = JSON.parse((await import('fs')).readFileSync(new URL('../src/live.json', import.meta.url), 'utf8')).asof;
+const OVER9 = JSON.parse((await import('fs')).readFileSync(new URL('../src/live.json', import.meta.url), 'utf8')).over, QUIT9 = no => OVER9[no]?.[0] === 'quit';   // 거둬들인 합병은 물을 일이 아니다
 import fs from 'fs';
 const file = process.argv[2], only = process.argv.slice(3); process.argv = [process.argv[0], process.argv[1], file, '000000']; const {ctxOf, L, P, ld, evxOf} = await import('./test_ir.mjs');
 /* 공시의 쓸 곳, 새 주식의 몫, 한 해 몫, 경영사항의 제목은 test_told 가 원문과 따로 맞춘다 */
 const CKF = Object.values(JSON.parse(fs.readFileSync(new URL('../src/cashk.json', import.meta.url), 'utf8'))).map(z => z[1]).concat(Object.values(JSON.parse(fs.readFileSync(new URL('../src/lendk.json', import.meta.url), 'utf8'))).filter(Boolean).flatMap(z => [z[0], z[1]]).flatMap(z => z.split(/(?<=[다요]\.) /))).concat(Object.values(JSON.parse(fs.readFileSync(new URL('../src/lawk.json', import.meta.url), 'utf8'))).flatMap(z => [z[1], z[4]]).flatMap(z => (z || '').split(/(?<=[다요]\.) /))).filter(Boolean);   // 하나씩 읽고 적은 사실. 근거 글자는 test_told.mjs 가 공시와 맞춘다
 const AFT = s => CKF.reduce((a, f) => a.replace(f, ''), s).replace(/ ?돈을 내기로 한 날은 [^.]*입니다\./g, '').replace(/ ?새로 나오는 주식은 그 자회사가 지금 낸 주식의 [\d.,]+%입니다\./g, '').replace(/ ?쓸 곳은 (?:모두 \S[^.]*|(?:[^.]|\.\d)*? 원)으로 적었습니다\./g, '').replace(/ ?고르게 나누면 한 해 (?:[^.]|\.\d)*입니다\./g, '').replace(/ ?이자는 한 해 [\d.]+%로 적었습니다\./g, '').replace(/ ?보고서에는 이 소송에서 물어 줄 돈으로 .*?맡겼습니다\.| ?9월 말 장부에 소송에 대비해 쌓아 둔 돈은 [^.]*입니다\.| ?11월 26일에 나온 1심에서는 .*?쌓여 있습니다\.| ?8월 26일에 항소했다고 공시했습니다\./g, '').replace(/ ?(?:\d{4}년 )?\d+월 \d+일, (?:자회사 (?:(?!의 일로).)*의 일로 )?‘[^’]*(?:’[^’을를]*)*’[을를] 공시했습니다\./g, '').replace(/ ?(?:공시에는|해지한 까닭은|돈을 마련하는 법은) (?:[^.‘]*)‘[^’]*’(?:이)?라고 적었습니다\./g, '').replace(/ ?보고서에 적힌 (?:혐의 )?금액은 (?:[^.]|\.\d)*입니다\.| ?보고서에는 받아야 할 돈 [^.]*적혀 있습니다\.| ?보고서에는 9월 22일에 [^.]*적혀 있습니다\.| ?최대주주가 바뀌는 날은 [^.]*로 적었습니다\./g, '');
-const FROM = '20260701', NOW = '20261224', all = only.length ? only : Object.keys(P.co).filter(c => P.co[c][7]), old = process.env.OUT ? Object.fromEntries(JSON.parse(fs.readFileSync(process.env.OUT, 'utf8')).map(r => [r.t, r])) : null;
+const FROM = '20260701', NOW = ASOF_, all = only.length ? only : Object.keys(P.co).filter(c => P.co[c][7]), old = process.env.OUT ? Object.fromEntries(JSON.parse(fs.readFileSync(process.env.OUT, 'utf8')).map(r => [r.t, r])) : null;
 const DEAL = JSON.parse(fs.readFileSync(new URL('./evdeal.json', import.meta.url), 'utf8')), WQ = JSON.parse(fs.readFileSync(new URL('../public/whyq.js', import.meta.url), 'utf8').replace(/^window\.WHYQ=/, '')).co;
 const PAR = JSON.parse(fs.readFileSync(new URL('./parent.json', import.meta.url), 'utf8'));
 const C9 = JSON.parse(fs.readFileSync(new URL('./cust9.json', import.meta.url), 'utf8')), CP = JSON.parse(fs.readFileSync(new URL('./custprev.json', import.meta.url), 'utf8'));
@@ -23,7 +25,7 @@ export function must(t, x) {
   const own = hit(e => e.t === '최대주주 변경' && raw(e, '바뀐 뒤') && raw(e, '바뀌기 전').replace(/ ?外.*| ?외 .*|\s*[\d.]+%.*/g, '') !== raw(e, '바뀐 뒤').replace(/ ?外.*| ?외 .*|\s*[\d.]+%.*/g, '')); if (own) put('최대주주', /최대주주/, own);
   const guar = hit(e => e.ty === 'guar' && /^채무보증/.test(e.t) && e.pct >= 10 && (!e.end || e.end > NOW)); if (guar && !(globalThis.BIGEV.co[t]?.e || []).some(m => m.k === 'ma' && m.d === guar.d)) put('채무보증', /보증/, guar);   // 같은 날 인수와 한 일이면 인수로 말한다
   const fund = hit(e => ['paid', 'cb'].includes(e.ty) && e.amt > 0 && (e.pct >= 10 || eq > 0 && e.amt / 1e8 >= eq * .1)); if (fund) put('유상증자·사채', /유상증자|사채/, fund);
-  const mg = hit(e => /^합병(?!으로)/.test(e.t) && !/철회/.test(e.t) && !/자회사|종속/.test(raw(e, '상대와의 관계')) && !/: ?0\.0{3}/.test(raw(e, '합병 비율'))); if (mg) put('합병', /합치기로|합병|합칠|합쳤/, mg); const sp = hit(e => /^회사 분할/.test(e.t)); if (sp) put('분할', /나누기로|분할|떼어|나눌/, sp);
+  const mg = hit(e => /^합병(?!으로)/.test(e.t) && !/철회/.test(e.t) && !/자회사|종속/.test(raw(e, '상대와의 관계')) && !/: ?0\.0{3}/.test(raw(e, '합병 비율'))); if (mg && !QUIT9(mg.no)) put('합병', /합치기로|합병|합칠|합쳤/, mg); const sp = hit(e => /^회사 분할/.test(e.t)); if (sp) put('분할', /나누기로|분할|떼어|나눌/, sp);
   if (evxOf(t).some(e => e.ty === 'stop' && /중대재해/.test(e.t) && !e.sub && !e.off && e.d >= '20260925')) put('중대재해', /중대재해/, null);
   const cut = hit(e => e.ty === 'end' && e.pct >= 10); if (cut) put('계약 해지', /해지/, cut); const st = hit(e => /^영업정지/.test(e.t) && e.pct >= 10); if (st) put('영업정지', L.nb.nowStops(t).some(z => z.no === st.no || z.d >= FROM) ? /영업정지|그만둔다|멈춰|멈춥|끝냈|끝냅|끊겼|처분/ : /영업정지|그만둔다/, st);
   const fr = E.find(e => /^횡령·배임 (혐의 발생|사실 확인)/.test(e.t) && !(e.u && e.old)); if (fr && !(fr.amt > 0 && fr.amt < 1e8)) put('횡령·배임', /횡령|배임/, fr);

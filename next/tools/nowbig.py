@@ -42,7 +42,7 @@ def stop(i, doc, name):
     if k in ('bid', 'sell') and not e and not held and f and y in ('', 'law') and not END.search(c + ' ' + q) and f < '20260101': return None   # 언제까지인지 모르는 옛 처분
     if re.search(r'해산|설립 ?목적 ?달성', body): return None   # 할 일을 마친 특수목적법인
     part = y == 'strike' and not e and len(days(fr)) > 1; e = max(days(fr)) if part else e   # 부분 파업: 멈춘 날이 하나씩 적힌다 (현대자동차)
-    o = dict(part=int(part), k=k, w=tidy(re.sub(rf'^(?:\(주\)|㈜|주식회사)?\s*{re.escape(name)}\s*(?:\(주\)|㈜|\s)\s*(?=\S)', '', w), 60), t=tidy(c, 90), y=y, q=tidy(q, 110), a=round(a / 1e8, 1) if a else None, p=p, b=b, f=f, e=e, end=int(k in ('make', 'sell') and not e and y not in ('acc', 'strike', 'safe', 'fix', 'hack', 'raw', 'law', 'fire') and bool(END.search(c + ' ' + q))), held=int(held), sub=i.get('sub', ''), no=i['no'], d=(i.get('fix') or [[i['d']]])[-1][0], m=tidy(m, 90))
+    o = dict(part=int(part), k=k, w=tidy(re.sub(rf'^(?:\(주\)|㈜|주식회사)?\s*{re.escape(name)}\s*(?:\(주\)|㈜|\s)\s*(?=\S)', '', w), 60), t=tidy(c, 90), y=y, q=tidy(q, 110), a=round(a / 1e8, 3) if a else None, p=p, b=b, f=f, e=e, end=int(k in ('make', 'sell') and not e and y not in ('acc', 'strike', 'safe', 'fix', 'hack', 'raw', 'law', 'fire') and bool(END.search(c + ' ' + q))), held=int(held), sub=i.get('sub', ''), no=i['no'], d=(i.get('fix') or [[i['d']]])[-1][0], m=tidy(m, 90))
     return o
 def stops(I, docs, name, L, rev):
     G = collections.OrderedDict(); lo = '20250101'
@@ -97,7 +97,7 @@ def verdict(x, name):
     s = re.sub(r'(?:소송|신청|항소|조정|중재)(?:총)?비용(?:및조정비용)?.*?(?:부담한다|부담하라)', '', s); s = s.split('주문]')[-1]; t = sq(' '.join(x.split('\n')[:3])); n = re.sub(r'\W|주식회사', '', name); a = re.sub(r'\W|주식회사', '', re.split(r'피고|채무자|피신청인', who)[0]); mine = int(len(n) > 1 and (a.startswith(n) or a.startswith('원고' + n)))
     if not s: return None
     plain = re.sub(r'\W|주식회사', '', w); m = re.search(rf'피고{re.escape(n)}은?는?원고[^.]{{0,14}}?에게((?:\d+조)?(?:\d+억)?(?:\d+만)?\d*)원', plain) if len(n) > 1 else None; owe = None
-    if m: q = re.fullmatch(r'(?:(\d+)조)?(?:(\d+)억)?(?:(\d+)만)?(\d*)', m[1]); owe = round((int(q[1] or 0) * 1e12 + int(q[2] or 0) * 1e8 + int(q[3] or 0) * 1e4 + int(q[4] or 0)) / 1e8, 1) or None
+    if m: q = re.fullmatch(r'(?:(\d+)조)?(?:(\d+)억)?(?:(\d+)만)?(\d*)', m[1]); owe = round((int(q[1] or 0) * 1e12 + int(q[2] or 0) * 1e8 + int(q[3] or 0) * 1e4 + int(q[4] or 0)) / 1e8, 3) or None
     if '압류한다' in s and '추심' in s: return ['seize', int(bool(re.search(rf'채권자(?:주식회사)?{re.escape(n)}', re.sub(r'\W|주식회사', '', w))) or mine)]
     if '합의금' in s and re.search('소취하|dismissal', s): return ['settle', mine]
     if re.search('화해권고|조정을갈음|조정에갈음', sq(x[:900]) + s) or re.search(r'지급한다|지급하되', s) and re.search(r'(?:청구|신청)를?을?(?:모두|각)?포기한다', s): return ['back', mine] if re.fullmatch(r'\D{0,3}\d?\.?원고들?은피고들?에대한이사건청구를각?포기한다\.?\d?\.?', s) else ['settle', mine]

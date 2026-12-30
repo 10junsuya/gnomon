@@ -6,3 +6,4 @@ const div = (a, b) => (a == null || !(b > 0) ? null : a / b * 100), table = (P, 
 export const X = {P: rd('prokr.js'), F: rd('find.js'), W: Object.assign(rd('findw.js'), {pr: rd('findp.js'), tx: rd('findt.js')}), table};
 /* 갚을 빚과 바로 쓸 돈(owe.js), 지금 상태. 앱은 ProCo.jsx 와 ProSeek.jsx 가 같은 것을 붙인다 */
 { const {stateMap} = await import('../src/proseekst.js'), {stateOf} = await import('../src/prostate.js'); X.P.dt = rd('owe.js').co; X.F.st = stateMap(X.P, stateOf); }
+/* 셈한 지표(facd.js)와 공시 자세히(finde.js). proseek.js 의 tie 가 처음 쓸 때 붙인다 */ for (const [k, f] of [['fd', 'facd.js'], ['ex', 'finde.js']]) if (fs.existsSync(`${here}../public/${f}`)) X.F[k] = rd(f);

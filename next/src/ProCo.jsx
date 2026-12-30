@@ -253,7 +253,7 @@ const spotId = JSON.stringify([t, tab, {num: [k, over, mode, all, per, nj], prod
           </div> : (hasEv(t) ? <EvShort t={t} open={openEv} /> : <p className="tnone">이 회사의 공시를 아직 받지 못했어요.</p>)}
         </aside>
       </div>
-      <footer className="tfoot">{P && !P.co[t0] ? <span role="status">종목 {t0}은 자료에 없어서 삼성전기를 열었어요</span> : isT ? <span>회사와 산업을 원문까지 읽는 자리예요. 주문 기능은 없어요</span> : <><span>백스페이스로 뒤로</span><span>화살표로 칸 이동</span><span>숫자를 누르면 산식과 원문</span></>}<Wrong /><span className="r">금융감독원 전자공시, {String((tab === 'day' && TD?.asof?.replace(/(....)(..)(..)/, '$1-$2-$3')) || P.asof).slice(0, 10)} 기준</span></footer><AcctHost />
+      <footer className="tfoot">{P && !P.co[t0] ? <span role="status">종목 {t0}은 자료에 없어서 삼성전기를 열었어요</span> : isT ? <span>회사와 산업을 원문까지 읽는 자리예요. 주문 기능은 없어요</span> : <><span>백스페이스로 뒤로</span><span>화살표로 칸 이동</span><span>숫자를 누르면 산식과 원문</span></>}<Wrong /><span className="r">금융감독원 전자공시, {tab === 'day' && TD?.asof ? TD.asof.replace(/(....)(..)(..)/, '$1-$2-$3') : `재무 ${String(P.asof).slice(0, 10)}${window.PROEVX?.[t0]?.d ? `, 공시 ${window.PROEVX[t0].d.replace(/(....)(..)(..)/, '$1-$2-$3')}` : ''}`} 기준</span></footer><AcctHost />
     </div>);
 }
 export {item as itemOf};   // 화면 밖에서 개요를 그려 보는 시험(tools/audit/g.mjs)

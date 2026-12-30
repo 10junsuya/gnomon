@@ -255,7 +255,7 @@ def last(name, ev, L, D):
         n = re.sub(r' (?:외 ?)?(?:지분|영업|주식|사업) ?(?:취득|양수).*$', '', i['t']).strip(); K = keys(n) - self_; x = D.get(i['no'], ['', '', ''])[2]; F = form(x, i) if x else {}
         raw = dict(r[:2] for r in i.get('raw', []) if len(r) > 1); pp = F.get('p') if F.get('p') is not None else num(re.sub('%', '', raw.get('거래 뒤 지분율', '')) or '')
         if not K or not re.search(r'지분|주식', i['t'][len(n):]) or (pp or 0) < 50 or (F.get('b') or 0) >= 50 or re.search(r'종속|자회사|계열', sq(F.get('rel') or '')) or SPC.search(n) or re.search(r'신규 ?설립|법인 ?설립|설립 ?자본|설립 ?출자', (raw.get('취득 목적') or '') + F.get('T', '')[:300]): continue
-        G.append(dict(n=short(n), K=K, p=pp, a=round(i['amt'] / 1e8, 1) if i.get('amt') else None, e=e, no=i['no'], z='', y=F.get('y')))
+        G.append(dict(n=short(n), K=K, p=pp, a=round(i['amt'] / 1e8, 3) if i.get('amt') else None, e=e, no=i['no'], z='', y=F.get('y')))
     PD = re.compile(r"(?:" + str(int(YR) - 1) + r"|'" + str(int(YR) - 1)[2:] + r")\s*[년.\-/]\s*(1[0-2])\s*[월.\-/]\s*(\d{1,2})")
     for i in C:
         for z in re.split(r'(?<=[가-힣])\.\s*', L[i]):
@@ -319,7 +319,7 @@ def one(a):
         if not K or re.search(r'지분 취득$', n) or not re.search(r'지분|주식', i['t'][len(n):]): continue
         x = D.get(i['no'], ['', '', ''])[2]; F = form(x, i) if x else {'T': '', 'rel': ''}; raw = dict(r[:2] for r in i.get('raw', []) if len(r) > 1)
         pp = F.get('p') if F.get('p') is not None else num(re.sub('%', '', raw.get('거래 뒤 지분율', '')) or ''); aim = raw.get('취득 목적') or raw.get('목적') or ''; goal = aim + ' ' + F['T']
-        o = dict(n=short(n), K=K, p=pp, b=F.get('b'), bn=F.get('bn'), half=F.get('half'), a=round(i['amt'] / 1e8, 1) if i.get('amt') else None, r=i.get('pct') if i.get('of') == '자기자본' else None, d=d0, e=e, no=i['no'], sub=i.get('sub', ''), w=raw.get('하는 일') or raw.get('대상 회사가 하는 일') or '', y=F.get('y'), rel=F['rel'], goal=goal[:400], aim=aim, spc=bool(SPC.search(n)))
+        o = dict(n=short(n), K=K, p=pp, b=F.get('b'), bn=F.get('bn'), half=F.get('half'), a=round(i['amt'] / 1e8, 3) if i.get('amt') else None, r=i.get('pct') if i.get('of') == '자기자본' else None, d=d0, e=e, no=i['no'], sub=i.get('sub', ''), w=raw.get('하는 일') or raw.get('대상 회사가 하는 일') or '', y=F.get('y'), rel=F['rel'], goal=goal[:400], aim=aim, spc=bool(SPC.search(n)))
         G.append(o)
     for o in G:
         for h in hand(c, o['K']): o['K'] |= {k for k in keys(h.get('also', '')) if k}

@@ -92,7 +92,7 @@ def main():
     for c, L in out.items():
         for e in L:
             f = f'{H}/../public/near/{c}.js'
-            if e['k'] not in ('spin', 'sell', 'out') or not e['eff'] or not e.get('n') or e['d'] > '20261224' or not os.path.exists(f): continue
+            if e['k'] not in ('spin', 'sell', 'out') or not e['eff'] or not e.get('n') or e['d'] > json.load(open(os.path.dirname(os.path.abspath(__file__)) + '/../src/live.json'))['asof'] or not os.path.exists(f): continue
             z = js(f); W = [w for w in re.split(r'[ ,·()]+', e['n']) if len(w) >= 2 and not re.fullmatch('사업|부문|가운데|등|공장|디스플레이|소재|제조|솔루션', w)]
             x = [r[0] for r in json.JSONDecoder().raw_decode(z[z.index(']=') + 2:])[0] if any(k[0] in 'psr' and any(w in str(v) for w in W for v in k[1:] if isinstance(v, str)) for k in (r[1] or [])) and not any(k[0] in 'ps' and not any(w in str(v) for w in W for v in k[1:] if isinstance(v, str)) for k in (r[1] or []))]
             if x: e['x'] = x

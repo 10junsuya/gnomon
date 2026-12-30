@@ -2,6 +2,7 @@
 // node tools/bigev.mjs [묶음 파일]   (tools/irtest 묶음이 있어야 한다. evx 나 fact 를 고친 뒤 다시 돌린다)
 // {q, co: {종목: {e: [사건], l: 가장 뒤에 끝나는 계약의 날, ls: [빌리는 투자의 접수번호], c: [큰 고객 이름, 1~9월 매출, 몫, 1년 전 매출, 1년 전 몫, 접수번호, 원문]}}}
 // 사건 {k, d 날짜, no 접수번호, a 억 원, p %, w 상대, s 자회사, n 몇 건, …}. k 갈래: law 소송, verd 판결, fight 경영권 소송, ban 만들거나 팔지 말라는 요구, fraud 횡령·배임, own 최대주주 변경, sale 최대주주가 바뀌는 계약, merge 합병, split 분할, swap 주식교환, cut 큰 계약 해지, stop 영업·생산·거래 중단, fund 유상증자와 전환사채, unfund 거둬들인 것, guar 채무보증, red 감자, con 큰 계약, ma 큰 인수, sell 큰 매각
+const ASOF_ = JSON.parse((await import('fs')).readFileSync(new URL('../src/live.json', import.meta.url), 'utf8')).asof;
 import fs from 'fs'; import path from 'path';
 const F = path.resolve(process.argv[2] || `${process.env.IROUT || '/tmp/irtest'}/entry.js`); process.argv = [process.argv[0], process.argv[1], F, '000000']; const CUST9 = JSON.parse(fs.readFileSync(new URL('./cust9.json', import.meta.url), 'utf8')); const {ctxOf, P, L} = await import('./test_ir.mjs');
 /* 사고판 회사: r 관계(own 자회사, kin 같은 그룹), y 재무의 해, ni 순이익, eq 자본, au 감사의견, rh cv nw pr pd 는 evdeal.py 의 뜻 그대로 */
@@ -20,8 +21,8 @@ const stopAt = e => { const z = e.u ? '' : e.t.replace(/^[^,]*,? ?/, '').replace
 const J0 = f => { try { return JSON.parse(fs.readFileSync(new URL(`./${f}.json`, import.meta.url), 'utf8')); } catch { return {}; } }, GK = J0('guar'), PA = J0('parent');   // 보증의 갈래(tools/guar.py), 최대주주가 상장회사인 곳(tools/parent.py)
 const TC = (() => { try { return JSON.parse(fs.readFileSync(new URL('./topcust.json', import.meta.url), 'utf8')); } catch { return {}; } })();
 const WQ = (() => { try { return JSON.parse(fs.readFileSync(new URL('../public/whyq.js', import.meta.url), 'utf8').replace(/^window\.WHYQ=/, '')).co; } catch { return {}; } })();
-export const FROM = '20260701', NOW = '20261224', evx = t => { try { return JSON.parse(/\]=(\{.*\});?\s*$/s.exec(fs.readFileSync(new URL(`../public/evx/${t}.js`, import.meta.url), 'utf8'))[1]).i; } catch { return []; } };
-const flat = s => String(s || '').replace(/\(주\)|㈜|주식회사|[\s().,·]/g, '').toLowerCase(), r2 = v => (v == null ? undefined : +(+v).toFixed(2)), raw = (e, k) => (e.raw || []).find(x => x[0] === k)?.[1] || '';
+export const FROM = '20260701', NOW = ASOF_, evx = t => { try { return JSON.parse(/\]=(\{.*\});?\s*$/s.exec(fs.readFileSync(new URL(`../public/evx/${t}.js`, import.meta.url), 'utf8'))[1]).i; } catch { return []; } };
+const flat = s => String(s || '').replace(/\(주\)|㈜|주식회사|[\s().,·]/g, '').toLowerCase(), r2 = v => (v == null ? undefined : +(+v).toFixed(3)), raw = (e, k) => (e.raw || []).find(x => x[0] === k)?.[1] || '';
 /* 소리 내어 읽을 이름: 가린 이름, 잘린 이름, 여럿을 늘어놓은 이름은 쓰지 않는다 */
 const nameOf = s => { const z = String(s || '').replace(/\(주\)|㈜|주식회사|\(유\)|유한회사/g, ' ').replace(/\s*\([^)]*\)?/g, ' ').replace(/^\s*1\.\s*/, '').replace(/\s+/g, ' ').trim(); return !z || z.length > 30 || /[○*□…]|[가-힣][0OXo]{1,3}(\s|$)|[0OXo]{2}|^\d|\d\. |비공개|미공개|^-+$|원고|채권자|신청인|[;:]/.test(z) ? '' : z; };
 const holder = s => { const z = s.replace(/\s*[\d.]+%.*$/, '').replace(/\(주\)|㈜|주식회사/g, '').replace(/\s*外\s*/g, ' 외 ').replace(/\s*외 ?(\d+)(명|인|개사)?$/, ' 외 $1명').replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim(); return z.length > 30 || /[○*…]|[가-힣][0OXo]{1,3}(\s|$)|[0OXo]{2}/.test(z) ? '' : z; };

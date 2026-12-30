@@ -3,7 +3,7 @@
 python3 -B tools/audit/f.py <dump.gz>   걸린 것은 OUT/f.json"""
 import collections, gzip, json, os, re, subprocess, sys
 import base as B
-F = B.Fin(); P = F.P; N = B.N; sys.path.insert(0, N + '/tools'); T = [json.loads(l) for l in gzip.open(sys.argv[1], 'rt')]; HIT = collections.OrderedDict(); ASOF = '20261224'; FROM = '20260924'
+F = B.Fin(); P = F.P; N = B.N; sys.path.insert(0, N + '/tools'); T = [json.loads(l) for l in gzip.open(sys.argv[1], 'rt')]; HIT = collections.OrderedDict(); ASOF = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../src/live.json')))['asof']; FROM = (lambda a: f'{int(a[:4]) - (int(a[4:6]) <= 3)}{(int(a[4:6]) - 4) % 12 + 1:02d}{a[6:]}')(ASOF)
 def js(d, t):
     try: s = open(f"{os.environ.get('OLD_' + d.upper()) or N + '/public/' + d}/{t}.js", encoding='utf8').read(); return json.JSONDecoder().raw_decode(s, s.index(']=') + 2)[0]
     except (OSError, ValueError): return {}
@@ -17,7 +17,7 @@ EA, PL, MG, EM = src('evamt')['no'], src('pledge')['co'], src('mergedate')['co']
 K = sect('F1a 100억 넘는 공시가 석 달 안에 있는데 큰 공시가 없다고만 함')
 for o in T:
     if o.get('b3t') and o['b3t'][0] == 0 and not o['b3t'][2]:
-        L = [i for i in EVX[o['t']] if i['d'] >= FROM and not i.get('old') and not i.get('off') and not i.get('u') and i.get('ty') in ('con', 'inv', 'ma', 'sell', 'paid', 'cb', 'loan', 'guar', 'burn', 'buy', 'give', 'merge', 'cbback', 'coco') and ((i.get('amt') or 0) >= 1e10 or EA.get(i['no'], [0])[0] >= 100)]
+        L = [i for i in EVX[o['t']] if i['d'] >= FROM and i['no'] not in src('live')['over'] and not i.get('old') and not i.get('off') and not i.get('u') and i.get('ty') in ('con', 'inv', 'ma', 'sell', 'paid', 'cb', 'loan', 'guar', 'burn', 'buy', 'give', 'merge', 'cbback', 'coco') and ((i.get('amt') or 0) >= 1e10 or EA.get(i['no'], [0])[0] >= 100)]
         if L: add(K, o['t'], o['n'], [[i['no'], i['ty'], round((i.get('amt') or 0) / 1e8), i['t'][:30]] for i in L[:3]])
 K = sect('F1b 본문에 이름 붙은 금액이 100억 넘는데 큰일의 문장에 금액이 없음')
 for o in T:

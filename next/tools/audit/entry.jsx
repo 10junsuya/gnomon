@@ -14,3 +14,5 @@ export {termOf} from '../../src/evmore';
 export {VsCmp, VsSide, firstVs} from '../../src/ProVs';
 export {headOf} from '../../src/proaskhead';
 export {Over2, Over2Side, ProdMore} from '../../src/ProOver2'; export * as O2 from '../../src/over2'; export {hardOf, yearAll} from '../../src/over2'; export {itemOf} from '../../src/ProCo';
+export {yearEv, yearMore, daysOf, pctOf, born} from '../../src/over2';
+export {follow} from '../../src/proafter';

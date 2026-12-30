@@ -1,4 +1,5 @@
 // Pro 회사 화면: 사업보고서에서 읽은 생산과 매입 (제품 탭), 사 오는 곳과 파는 곳 (거래 상대 탭). 자료는 tools/profact.py
+import {realOf} from './evmore';
 import {nine, reOf, wasOf} from './prowas';
 import {cutNow} from './prosplit';
 import {topNow, clearNow, lastOf, lastCol, CUT} from './pronow';
@@ -176,7 +177,7 @@ const rev9 = (x, T) => { if (!x?.P || !T?.r || T.sep || T.m || T.yr || x.P.co[x.
 /* '하이호금속외 | 491억': 금액이 이름 하나의 것이 아니라 '외, 등'까지 합친 것 */
 const andMore = (q, n) => { const k = s => s.replace(/㈜|\(주\)|주식회사|\s/g, ''), a = k(n); return a.length > 1 && q.split(/ ?\| ?/).some(c => { const z = k(c); return z.endsWith(a.slice(-3)) ? false : z.includes(a.slice(0, 6)) && /(?:외|등|外|等)\d*(?:개?(?:사|社|곳))?\.?$/.test(z); }) ? 1 : 0; };
 /* 계약이 몇 년짜리인지: 시작한 날(없으면 계약한 날)부터 끝나는 날까지. 두 해 반이 넘으면 한 해 몫을 같이 말한다 */
-const perYear = (d, S) => { const a = S?.get(d[4]) || d[2], e = d[3]; if (!d[1] || a?.length !== 8 || e?.length !== 8) return ''; const t = z => Date.UTC(+z.slice(0, 4), +z.slice(4, 6) - 1, +z.slice(6)), y = (t(e) - t(a)) / 31556952e3; return y < 2.5 ? '' : `, ${y >= 9.95 || Math.abs(y - Math.round(y)) < .08 ? Math.round(y) : y.toFixed(1)}년 동안, 똑같이 나누면 한 해 ${won(d[1] / 1e8 / y)}`; };
+const perYear = (d, S) => { const a = S?.get(d[4]) || d[2], e = d[3]; if (!d[1] || a?.length !== 8 || e?.length !== 8) return ''; const t = z => Date.UTC(+z.slice(0, 4), +z.slice(4, 6) - 1, +z.slice(6)), r = realOf(d[4]), y = r ? r.m / 12 : (t(e) - t(a)) / 31556952e3; return y < 2.5 ? '' : `, ${r?.y ? `${r.y}년부터 ` : ''}${y >= 9.95 || Math.abs(y - Math.round(y)) < .08 ? Math.round(y) : y.toFixed(1)}년 동안, 똑같이 나누면 한 해 ${won(d[1] / 1e8 / y)}`; };
 /* 공동사업자의 사람 이름, 이름이 아니라 공시를 미룬다는 말 */
 const who9 = n => n.replace(/\s*\((?:공동 ?사업자|대표자?|대표 ?이사)\s*:[^)]*\)?/g, '').trim(), HUSH = /비밀 ?유지|공시 ?유보|유보 ?기간/;
 export function chainFact(f, x) {

@@ -7,7 +7,7 @@ python3 debttab.py <보고서 원문 폴더> [-v],  python3 debttab.py --test"""
 import collections, gzip, json, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); import prioryear as Y
 PATH = H + '/debttab.json'; load = lambda: json.load(open(PATH, encoding='utf8')) if os.path.exists(PATH) else {}
-SKIP = re.compile('은행|증권|보험|금융|리츠|신탁')
+SKIP = re.compile('은행|증권|보험|금융|신탁')   # 리츠는 재무상태표에 유동부채가 있어 읽는다 (신한알파리츠 1조 586억)
 nm = lambda s: re.sub(r'\((?:주|주석|\*)[^)]*\)|\s|^\W*(?:(?:[IVX]+|\d+|[가-하]|[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ]+)\s*[.)])?\W*|[.:,]+$', '', re.sub(r'^\s*\(\d+\)|[（]', lambda m: '(' if m[0] == '（' else '', s).replace('）', ')'))
 NOT = re.compile(r'리스(?!크)|파생|매입채무|미지급|우선주|계약부채|충당|비금융|보증(?!사채)|예수|선수|이연|확정계약|차입원료|공사채무|초과청구|입회금|할부|전환권(?!조정)|조기상환권|거래일손익')
 DEBT = re.compile(r'차입|사채|기업어음|유동성?장기(?:성)?(?:부채|채무)|유동장기부채|유동화채무|전환권조정|상환할증금|신주인수권조정|할인발행차금|장기부채의유동성')
