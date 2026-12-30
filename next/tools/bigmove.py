@@ -83,6 +83,7 @@ def one(f):
     CN = collections.Counter(sq(n) for i, n, v in B); SC = {}; KN = [sq(n) for i, n, v in B]; mk = [(q, m[1]) for q, k in enumerate(KN) if (m := re.fullmatch(r'(비?유동)(?:자산|부채)(?:합계|총계|계)?', k))]
     qa, ql = next((q for q, k in enumerate(KN) if re.fullmatch('자산총계|자산의총계|자산총액', k)), None), next((q for q, k in enumerate(KN) if re.fullmatch('유동부채(?:합계|총계|계)?', k)), None)
     top = qa is not None and ql is not None and all(re.search('부채|자본', KN[q]) and re.fullmatch('부채|자본|부채와자본|자본과부채|자본및부채|부채및자본', KN[q]) for q in range(qa + 1, ql)); qd = next((q for q, k in enumerate(KN) if re.fullmatch('부채총계|부채의총계|부채총액|부채합계', k)), None)   # 묶음 이름이 속보다 앞에 적힌 표
+    def secof(q): z = [w for w in mk if (w[0] < q if top else w[0] > q)]; return '' if qd is not None and q > qd else (z[-1] if top else z[0])[1] if z and (qa is None or ql is None or (q < qa) == (z[-1 if top else 0][0] < qa)) else ''
     for q, (i, n, v) in enumerate(B):
         k = KN[q]; a, b = v[1], v[0]; z = [w for w in mk if (w[0] < q if top else w[0] > q)]; sec = (z[-1] if top else z[0])[1] if z and (qa is None or ql is None or (q < qa) == (z[-1 if top else 0][0] < qa)) else ''
         if qd is not None and q > qd: sec = ''
@@ -181,8 +182,21 @@ def one(f):
                     z = next((z.strip() for z in re.split(r'(?<=다\.)', y) if key in z.replace(' ', '') and re.search(r'증가|감소' if 1 else '', z) and re.search(r'인하여|인해|인한|따라|따른|영향|기인|때문', z) and re.search(r'증가' if d > 0 else r'감소', z) and 20 < len(z) < 150 and not re.search(r'기준서|경우|할 ?수|위험|변동성|가정|예상|전년 ?동기|매출은|판매|공정가치 ?서열|이자율', z)), None)
                     if z and (re.match(r'(?:\(\*\d*\)|\[?주\d\]?\)?)?\s*당(?:분)?기 중', z) and not re.search('포함|각각', z) or not re.search('전기말.{0,40}당(?:분)?기말.{0,40}(?:증가|감소)', z) and any(abs(float(a.replace(',', '')) * {'억': 1, '백만': .01, '천': 1e-5, '': 1e-8}[w] - abs(d)) <= abs(d) * .1 for a, w in re.findall(r'(\d[\d,]*(?:\.\d+)?)\s?(억|백만|천|)(?=\s?원|\s)', z))): r = ['say', re.sub(r'\s+', ' ', re.sub(r'^(?:\(\*\d*\)|\[?주\d\]?\)?)\s*', '', z))]; break
         if r: x['r'] = [z if not isinstance(z, (int, float)) else round(z, 1) for z in r]
+    # 한쪽 칸이 빈 줄의 짝: 비유동의 전환사채가 0이 되고 유동의 유동성전환사채로 옮긴 것 (제노코). 이름의 속이 같고 유동·비유동만 다른 줄 하나
+    core = lambda k: re.sub(r'^(?:1년이내(?:만기도래|상환)?|비유동성|유동성|비유동|유동|단기|장기)+|\((?:1년|비?유동|총액|순액).*?\)|[,\s]|순액$|총액$|\(\*?\d*\)$', '', re.sub(r'\((?:주석?|\*)[\d,.\s]*\)', '', sq(k))); FIN = re.compile('사채|차입|금융|파생|리스|대여금|매각예정|충당|보증금|미수금|채권|예금|상품')
+    for x in out:
+        if x['z'] != 'bs' or not (abs(x['b']) < .05) ^ (abs(x['a']) < .05) or not FIN.search(x['k']): continue
+        me = next((q for q, (i, n, v) in enumerate(B) if i == x['l']), None); side = lambda q: (lambda k, z: 'c' if re.search('유동성|^유동|^단기|1년이내', k) and '비유동' not in k else 'n' if re.search('비유동|^장기', k) else z)(KN[q], {'유동': 'c', '비유동': 'n'}.get(secof(q), '')); debt = lambda q: bool(re.search('사채|차입|부채|채무|충당', KN[q]))
+        c0 = core(KN[me]) if me is not None else ''
+        if len(c0) < 2: continue
+        T_ = [(q, i, n, v) for q, (i, n, v) in enumerate(B) if q != me and core(n) == c0 and (side(q) or side(me)) and side(q) != side(me) and debt(q) == debt(me) and ('단기차입' in KN[q]) + ('단기차입' in KN[me]) == 0]
+        if len(T_) == 1 and max(abs(T_[0][3][0]), abs(T_[0][3][1])) > .05: q, i, n, v = T_[0]; x['tw'] = [clean(n), round(v[1], 1), round(v[0], 1), side(q) or ('n' if side(me) == 'c' else 'c')]
+    for x in out:   # 주식으로 바뀐 사채: 자본변동표의 '전환사채의 전환' 줄 합계
+        if x['z'] == 'bs' and 'r' not in x and re.search('전환사채|신주인수권부사채|교환사채', x['k']) and x['_'] < 0:
+            z = [(re.sub(r'\s+', ' ', n).strip(), vv[-1]) for n, vv in EQ if re.search('전환|교환|신주인수권', n) and re.search('사채', n) and not re.search('발행|상환|취득|재매입|전환권(?!.*행사)', n) and vv[-1] > .05]
+            if len(z) == 1 and z[0][1] <= abs(x['_']) * 1.5: x['r'] = ['conv', z[0][0], round(z[0][1], 1)]
     sc = next(((n, v) for i, n, v in sorted(CF, key=lambda q: -abs(q[2])) if re.search('연결범위|연결대상|사업결합|합병|종속기업.{0,12}(?:취득|처분)|(?:취득|처분).{0,12}종속기업|지배력|사업(?:의)?양[수도]|중단영업', sq(n)) and not re.search('이익|손실|손익|비용', sq(n)) and abs(v) >= .03 * base), None)
-    M = [{'k': x['k'], 'z': x['z'], 'a': None if x['a'] is None else round(x['a'], 1), 'b': round(x['b'], 1), 'p': round(abs(x['_']) / base * 100, 1), 'l': x['l'], **({'r': x['r']} if 'r' in x else {})} for x in out]
+    M = [{'k': x['k'], 'z': x['z'], 'a': None if x['a'] is None else round(x['a'], 1), 'b': round(x['b'], 1), 'p': round(abs(x['_']) / base * 100, 1), 'l': x['l'], **({'r': x['r']} if 'r' in x else {}), **({'tw': x['tw']} if 'tw' in x else {})} for x in out]
     return t, {'no': no, 'u': '연결' if con else '별도', **W0, 'eq': round(eq, 1), **({'sc': [sc[0], round(sc[1], 1)]} if sc else {}), 'm': M}
 PEQ, CFO, CON, NI, NI9 = {}, {}, {}, {}, {}; FINC = set()   # 은행, 보험, 증권: 수익과 비용을 따로 떼어 까닭이라고 하지 않는다
 def peq():

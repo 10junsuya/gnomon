@@ -23,6 +23,11 @@ def real(t, x, s, e):
     k = re.search(r'(?:계약|공급|금액)[^.]{0,30}총\s*(\d{1,2})\s*년\s*(?:간|동안)[^.\n]{0,60}', x)
     if k and not re.search('최근|연장|유예|하자|보증', k[0]): n = n if n and n != int(k[1]) * 12 and n < box else int(k[1]) * 12; q = q or k[0][:80]
     return [n, y, re.sub(r'\s+', ' ', q)] if 12 <= n <= box - 6 else None
+def renew(t):
+    """새로 딴 계약이 아니라 있던 계약이 저절로 한 해 더 이어진 것 (CJ씨푸드 1,711억). 조항만 적은 것과 앞으로의 계획은 세지 않는다"""
+    for m in re.finditer(r'자동 ?(?:으로 ?)?(?:연장|갱신)(?:에 ?따|되어|된|하는 ?건|됨|함)', t):
+        if not re.search(r'경우|없으면|않으면|않는 ?한|통보|의사 ?표시|가능|조항|단위로', t[max(0, m.start() - 70):m.start()][-70:]) and not re.search(r'된다|될 ?수', t[m.start():m.end() + 6]): return 1
+    return 0
 WON = re.compile(r'(?:(\d[\d,.]*)\s*조\s*)?(?:(\d[\d,.]*)\s*억\s*)?(?:원|\(원\))|(\d{1,3}(?:,\d{3}){3,})\s*원?')
 KEY = re.compile(r'(?:공사 ?예정 ?금액|낙찰 ?금액|공사 ?금액|계약 ?금액|출자 ?금액|투자 ?금액|발행 ?금액|전자등록 ?총액|거래 ?금액|매매 ?대금|금액)[^.]{0,30}')
 def money(t):
@@ -115,7 +120,7 @@ def lim(t, w):
         elif re.search(r'실제 ?차입 ?(?:금)?액[이과]? ?(?:아닌|상이)|실제 ?차입[^.]{0,14}(?:아닌|아니)|(?:발행|차입|약정) ?한도(?:\(잔액 기준\))?(?:를|의|에)? ?(?:승인|증가|증액|내부 승인|반영|설정)|차입금액(?:\(원\))?[은는] ?[^.]{0,10}한도|약정에 따른 한도|환산한 한도 ?총액|한도 ?설정 ?금액', x): r = 1
     return r
 def main(dc):
-    SP = {}; T, G, A, O, S, F, U, N, R, J, LM, asof = {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, ''
+    SP = {}; RN = {}; T, G, A, O, S, F, U, N, R, J, LM, asof = {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, ''
     for f in sorted(os.listdir(PUB)):
         c = f[:-3]; s = open(PUB + f, encoding='utf8').read(); X = json.JSONDecoder().raw_decode(s[s.index(']=') + 2:])[0]; asof = max(asof, X['d']); p = f'{dc}/{c}.json.gz'
         L = [i for i in X['i'] if i['ty'] in ('loan', 'con', 'buy', 'etc', 'own', 'law', 'paid', 'guar', 'mkt', 'div')]
@@ -137,6 +142,7 @@ def main(dc):
             if i['ty'] == 'guar' and '정정' in D[i['no']][1] and gone(t): U[i['no']] = 1
             if i['ty'] == 'div' and i['d'] >= '20250101' and (b := gam(t)): J[i['no']] = b
             if i['ty'] == 'paid' and pref(t): F[i['no']] = 1
-    json.dump({'asof': asof, 'term': T, 'gift': G, 'am': A, 'own': O, 'suer': S, 'pref': F, 'gone': U, 'say': N, 'ext': R, 'gam': J, 'lim': LM, 'span': SP}, open(H + '/../src/evmore.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
+            if i['ty'] == 'con' and i['no'] >= '20250101' and renew(t): RN[i['no']] = 1
+    json.dump({'asof': asof, 'term': T, 'gift': G, 'am': A, 'own': O, 'suer': S, 'pref': F, 'gone': U, 'say': N, 'ext': R, 'gam': J, 'lim': LM, 'span': SP, 'ren': RN}, open(H + '/../src/evmore.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     print(asof, '기간', len(T), '무상', len(G), '본문 금액', len(A), '새 최대주주', len(O), '소송을 낸 쪽', len(S), '우선주', len(F), '없어진 보증', len(U), '거래소 안내와 답', len(N), '기간을 늘린 보증', len(R), '감액배당', len(J), '빌릴 한도', len(LM))
 if __name__ == '__main__': main(sys.argv[1].rstrip('/'))

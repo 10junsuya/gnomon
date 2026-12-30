@@ -3,7 +3,7 @@
 //   k 갈래: reorg 회생, dish 부도, miss 원리금 미지급, broke 파산 신청, list 상장폐지 심사, audit 감사인 의견, bank 채권단 관리, halt 거래정지(코스피는 보고서에 회사가 적은 말로), blind 코스피라 거래정지를 알 수 없음, mgmt 관리종목 사유, gc 계속기업 불확실성, warn 관리종목 우려
 //   live 1 이면 지금도 그런 것, 0 이면 끝난 것(종결). t 짧은 이름, s 화면 문장(~해요), say 대본 문장(~습니다), d 날짜, no 접수번호, q 원문 줄이나 공시 제목
 // 대본과 질문은 grave(t) 를 쓴다: 첫머리에서 꼭 말해야 하는 것(회생, 부도, 미지급, 파산, 상장폐지 심사, 의견거절과 한정, 거래정지)만, 끝난 회생도 최근 1년이면 들어 있다.
-import {freeOf} from './live.js';
+import {freeOf, by90} from './live.js';
 import S from './prostate.json' with {type: 'json'};
 import {liqOf, saidOf} from './mktday.js';
 import {factOf} from './evmore.js';
@@ -46,6 +46,7 @@ export function stateOf(t) {
   if (c.blind) { const v = c.list; L.push({k: 'blind', live: true, t: '거래정지는 못 봄', say: '코스피는 거래정지를 아직 못 봅니다. 거래소가 까닭 있는 거래정지를 공시 목록에 따로 싣지 않고, 이 회사의 3분기보고서에서도 찾지 못했습니다.', s: '코스피는 거래정지를 아직 못 봐요. 지금 거래되는지는 거래소에서 확인하세요.', d: v[1], no: v[2], q: v[6]}); }
   /* 주식 병합은 다른 처지가 있거나 앞뒤 넉 달일 때만 */ const m = s => +s.slice(0, 4) * 365 + +s.slice(4, 6) * 30.4 + +s.slice(6), E9 = c.cons && (L.some(x => x.live) || Math.abs(m(c.cons[6]) - m(S.asof)) <= 122) ? [one('cons', c.cons)].map(x => { if (!joined) return x; const a = `${day(c.warn[1])} 거래소가 주가가 1,000원에 못 미쳐 관리종목이 될 수 있다고 `; return {...x, was: c.warn[1], say: `${a}알렸습니다. 그 뒤 회사가 ${x.say} 우려가 풀렸다고 알리는 공시는 찾지 못했습니다.`, s: `${a}알렸어요. 그 뒤 회사가 ${x.s} 우려가 풀렸다고 알리는 공시는 찾지 못했어요.`}; }) : [];
   /* 관리종목 우려: 며칠째인지까지 (거래소 안내의 규정 풀이 뒤에 있는 이 회사 이야기) */ L = L.map(x => (x.k === 'warn' && factOf(x.no) ? {...x, s: `${x.s.replace(/ ?\([^)]*\)\.?$/, '')} ${factOf(x.no)}.`} : x));
+  { const z = by90(t), i = z ? L.findIndex(x => x.live && ['list', 'mgmt', 'warn'].includes(x.k)) : -1; if (i >= 0) { const x = L[i]; L[i] = {...x, say: `${x.say} ${z}`, s: `${x.s} ${yo(z).replace(/피합니다|피해요/, '피해요')}`}; } }
   return [...L.filter(x => x.live), ...E9, ...L.filter(x => !x.live)];
 }
 export const grave = t => stateOf(t).filter(x => ['reorg', 'dish', 'miss', 'broke', 'list', 'audit', 'halt', 'bank'].includes(x.k) && (x.live || x.k === 'reorg'));

@@ -5,7 +5,7 @@ import {mergeWho} from './bigafter';
 import {hide} from './people.js';
 import {won} from './ProFact';
 import {nowStops, verdict} from './nowbig';
-import {ASOF as ASOF_} from './live.js';
+import {ASOF as ASOF_, wasOf, wasSay} from './live.js';
 const bat = s => { const z = String(s).replace(/\([^)]*\)$|[^가-힣A-Za-z0-9]+$/g, '').trim(), c = z.at(-1)?.charCodeAt(0); return c >= 0xac00 && c <= 0xd7a3 ? (c - 0xac00) % 28 : /[lmnr136780]$/i.test(z) ? 1 : 0; };
 const eul = s => s + (bat(s) ? '을' : '를'), iga = s => s + (bat(s) ? '이' : '가'), wa = s => s + (bat(s) ? '과' : '와'), ro = s => s + (bat(s) && bat(s) !== 8 ? '으로' : '로');
 const day = d => `${d.slice(0, 4) === '2026' ? '' : `${d.slice(0, 4)}년 `}${+d.slice(4, 6)}월 ${+d.slice(6)}일`, ym = d => `${d.slice(0, 4)}년 ${+d.slice(4, 6)}월`, P = v => `${(+v).toFixed(1)}%`, CFO = '재무 책임자', CEO = '대표', BIZ = '사업 책임자';
@@ -30,7 +30,13 @@ const STOP = {fix: ['정기 보수', '보수는 언제 끝나고, 이번 분기�
 const VSAY = v => v && `${v.replace(/\((각하|기각)\)$/, '').replace('낸 쪽', '소송을 낸 쪽').replace(/어요$/, '습니다').replace(/예요$/, '입니다')}.`;
 /* 사람 이름은 말하지 않는다 (people.js). 사람에서 사람으로 바뀐 것은 '한 사람에서 다른 사람으로' */
 const veilE = e => { if (!e.no) return e; const w = e.w && hide(e.no, e.w), f = e.f && hide(e.no, e.f); return w === e.w && f === e.f ? e : {...e, w, f}; }, isMan = s => /^개인/.test(String(s || '').trim()), turn = (e, f, w) => (isMan(e.f) && isMan(e.w) ? '한 사람에서 다른 사람으로 ' : f && w ? `${isMan(e.f) ? '개인' : f}에서 ${isMan(e.w) ? '개인으로' : ro(w)} ` : w ? `${isMan(e.w) ? '개인으로' : ro(w)} ` : '');
+/* 고쳐서 금액이 바뀐 것은 처음 금액으로 말하고, 바뀐 날과 지금 금액을 바로 이어 말한다 (live.js wasOf) */
 export function tell(e0, m = v => `${won(v)} 원`, called = s => s) {
+  const o = tell0(e0, m, called), w = o && ['con', 'fund', 'ma', 'sell', 'guar'].includes(e0.k) ? wasOf(e0.no) : null; if (!w || w.a0 && !(Math.abs(e0.a - w.a) <= w.a * .01)) return o; const f = [...o.f], S = wasSay(e0.no, TY9[e0.k] || e0.k, m); if (!S.length || !f.length) return o;
+  if (w.a0 && !w.k) { const z = f[0].replace(m(e0.a), m(w.a0)); if (z === f[0]) return o; f[0] = z; } return {...o, f: [f[0], ...S, ...f.slice(1)]};
+}
+const TY9 = {fund: 'paid'};
+function tell0(e0, m, called) {
   const e = veilE(e0);
   const D = day(e.d), S = e.s ? `자회사 ${called(e.s)}` : '', A = e.a > 0 ? m(e.a) : '', w = e.w ? called(e.w) : '', eq = e.p ? `${e.s ? '이 회사 연결 ' : ''}자기자본의 ${P(e.p)}입니다.` : '', o = (h, wt, who, f, q) => ({h, w: wt, who, f: f.filter(Boolean), q});
   switch (e.k) {

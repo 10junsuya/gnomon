@@ -24,6 +24,8 @@ import {SaveWarn, Carry} from './ProKeep';
 import {fyFix} from './profycal';
 import {whyOf} from './proai9';
 import {bmAsks} from './bigcash';
+import {stakeAsk} from './stake';
+import {monthFix} from './dealfix';
 import './proask.css';
 
 const KEY = 'gnomon-ask', OLD = 'q:old', Q3 = '2026Q3'; let NOTE = {}, PUT = null;
@@ -46,11 +48,11 @@ const fold = (L, first = []) => { const seen = new Map(), out = [], said = new S
   let F = P.filter(q => !q.endsWith('?')); const n0 = F.length; while (!x.pg && !x.txt && F.length > 1 && said.has(F[0]) && !(/^(그|최근 |이 |이는|같은|여기|앞|회사는|공급은|매출은|영업이익은|원가는)/.test(F[1]) && !(!/부문|사업/.test(F[0]) && /^(그런데 |매출은|영업이익은)/.test(F[1])))) F = F.slice(1); if (F.length < n0) F[0] = F[0].replace(/^그런데 /, '').replace(/^(매출은|영업이익은) (?=[\d,조 .]+억? ?원(?:에서|이었|이던|보다))/, '$1 1년 전 '); P.filter(q => !q.endsWith('?')).forEach(q => said.add(q)); const c = {...x, ...(F.length < n0 ? {q: [...F, ...P.slice(n0)].join(' ')} : {})}; if (head.length > 20) seen.set(head, c); out.push(c); } return out; };
 const BANKQ = /은행|증권|보험/;   // 금융회사에는 제품이나 고객을 묻지 않는다
 export function askList({P, t, D, f, C, LQ}) {
-  const A = evOf(t, LQ), text = NOTE[`${t}|${LQ}`]?.[OLD] ?? NOTE[`${t}|${Q3}`]?.[OLD] ?? '', p = text ? again({text, P, t, D, f, A: LQ === '2026Q3' ? A : null, X: window.PROASKT?.[t], LQ}) : [], a = asks({P, t, D, f, LQ, A, J: jbOf(t, LQ)}), s = (C?.inv?.sec || []).filter(x => x.a).map((x, i) => ({id: `s${i}`, sec: 'page', q: x.h, a: x.a, i}));
+  const A = evOf(t, LQ), text = NOTE[`${t}|${LQ}`]?.[OLD] ?? NOTE[`${t}|${Q3}`]?.[OLD] ?? '', p = text ? again({text, P, t, D, f, A: LQ === '2026Q3' ? A : null, X: window.PROASKT?.[t], LQ}) : [], a = asks({P, t, D, f, LQ, A, J: jbOf(t, LQ)}), s = (C?.inv?.sec || []).filter(x => x.a).map((x, i) => ({id: `s${i}`, sec: 'page', q: monthFix(t, x.h), a: monthFix(t, x.a, 1), i}));
   const ctx = {P, t, D, f, A, LQ}, ai = aiList(ctx, `${t}|${LQ}`), r = LQ === Q3 ? ready(t, D[LQ], D, P) : [], held = s.map(x => x.q).join('\n'), st = a.filter(x => x.sec === 'state'), a1 = a.filter(x => x.sec !== 'state' && x.sec !== 'big' && !PAGE.some(([k, re]) => x.k === k && re.test(held))), own = apart(a1, r), near = vsNear(P, t, 1).n, u = usual([...(r.length ? own : a), ...r], words(near, f, D[LQ], t), t).map(x => ({...x, sec: 'usual'}));
   /* 노몬이 답을 써 둔 일을 AI 도 물었으면 한 질문으로: 질문에 답을 붙이고 아래 묶음에서는 뺀다 */
   /* 큰 일을 AI 가 이미 물었으면 그 질문을 맨 위로 올리고, 아니면 규칙이 뽑은 것을 맨 위에 둔다 */
-  const up = new Set(), BG = a.filter(x => x.sec === 'big').map(x => { const z = r.find(y => !up.has(y) && asked(x, y)); if (!z) return x; up.add(z); return x.id === 'b:fine' && !/과징금[^.]{0,20}억/.test(z.q) ? x : {...z, sec: 'big'}; }), BM = LQ === Q3 && P.co[t][4] === '12' && !P.fy?.[t] ? bmAsks(t, P.co[t][2], v => `${won(v)} 원`, [...BG, ...r].flatMap(x => won9(x.q))) : [];
+  const up = new Set(), BG = a.filter(x => x.sec === 'big').map(x => { const z = r.find(y => !up.has(y) && asked(x, y)); if (!z) return x; up.add(z); return x.id === 'b:fine' && !/과징금[^.]{0,20}억/.test(z.q) ? x : {...z, sec: 'big'}; }), BM = LQ === Q3 && P.co[t][4] === '12' && !P.fy?.[t] ? [...bmAsks(t, P.co[t][2], v => `${won(v)} 원`, [...BG, ...r].flatMap(x => won9(x.q))), ...[LQ === Q3 && stakeAsk(t, v => `${won(v)} 원`)].filter(Boolean)] : [];
   const met = new Set(), R = fold(r.filter(x => !up.has(x)), BG).map(x => { const z = x.pg && s.find(y => y.q === x.pg && !met.has(y)); if (!z) return x; met.add(z); return {...x, a: z.a, i: z.i}; }), S = s.filter(x => !met.has(x));
   const old4 = x => LQ === Q3 && (stale4(P, t, x.q) || x.ev?.some(e => stale4(P, t, e[0])));   // 표가 비운 최근 1년 값을 말하는 질문은 뺀다
   return Object.assign([...st, ...fold([...BG.slice(0, 2), ...BM, ...BG.slice(2)]).filter(x => !SAME.test(x.q)), ...p, ...[...ai, ...R, ...own, ...S].filter(x => !old4(x) && !SAME.test(x.q)), ...u].map(x => (LQ === Q3 && x.sec !== 'page' && D[LQ] ? cashFix(x, t, D[LQ]) : x)).map(x => follow(x, t)).map(x => (BANKQ.test(P.co[t][2]) && /늘어난 매출은 어느 제품이나 고객에서/.test(x.q) ? {...x, q: x.q.replace('늘어난 매출은 어느 제품이나 고객에서', '늘어난 영업수익은 어느 사업에서')} : x)).map(x => (P.co[t][4] === '12' || x.sec === 'page' ? x : {...x, q: fyFix(P, t, x.q)})), {old: text, read: ASKED.has(t), hid: r.length > 0 && a1.some(x => x.sec === 'gap'), key: `${t}|${LQ}`, ctx});

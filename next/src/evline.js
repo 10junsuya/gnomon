@@ -4,7 +4,7 @@ import {hide, ceoSay, ceoWhy, ownMove} from './people.js';
 import {saidOf} from './mktday.js';
 import {subRate, takeOf} from './evwho.js';
 import {laterOf} from './newco.js';
-import {termOf, isGift, spanSay, factOf, gamSay, isExt, limOf} from './evmore.js';
+import {termOf, isGift, isRen, spanSay, factOf, gamSay, isExt, limOf} from './evmore.js';
 import {overOf} from './live.js';
 import {ASOF as ASOF_} from './live.js';
 const bat = s => { const c = String(s).replace(/\([^)]*\)$|[^가-힣A-Za-z0-9]+$/g, '').trim().at(-1)?.charCodeAt(0); return c >= 0xac00 && c <= 0xd7a3 ? (c - 0xac00) % 28 : /[lmnr136780]$/i.test(s) ? 1 : 0; };
@@ -57,7 +57,7 @@ function line0(i) {
       if (/^금전/.test(i.t) && isExt(i.no)) return say(join([A && `${W ? `${W}에 ` : ''}빌려준 ${A}의 갚을 날을 늦추기로 함`, P, i.end && `${ym(i.end)}까지`]) + goal(r('대여 목적')));
       if (/^금전/.test(i.t)) return say(join([A && `${W ? `${W}에 ` : ''}${eul(A)} 빌려주기로 함`, P, i.end && `${ym(i.end)}까지`]) + goal(r('대여 목적')));
       return say(join([A && `${takeOf(i.no) === 2 ? '맡은 공사를 제때 다 짓지 못하면 ' : ''}${W ? `${W}의 ` : ''}빚 ${eul(A)} 떠안기로 함`, P]));
-    case 'con': { const T = termOf(i), y = T ? T.m / 12 : 0, long = y >= 1.95 && i.amt > 0; return say(join([`${W ? `${wa(W)} ` : ''}${A ? `${A}짜리 계약` : '맺은 계약'}${long ? `(기간 ${T.after || ''}${spanSay(T.m)}, 고르게 나누면 한 해 ${money(i.amt / y)})` : ''}`, P, !i.amt && i.fl && `금액은 공개하지 않음(최근 매출의 ${i.fl}% 이상)`, i.end && `${ym(i.end)}까지`]) + (!long && T && !i.end ? `. 기간은 ${T.after || ''}${spanSay(T.m)}` : '')); }
+    case 'con': { const T = termOf(i), y = T ? T.m / 12 : 0, long = y >= 1.95 && i.amt > 0; return say(join([`${W ? `${wa(W)} ` : ''}${A ? `${A}짜리 계약` : '맺은 계약'}${long ? `(기간 ${T.after || ''}${spanSay(T.m)}, 고르게 나누면 한 해 ${money(i.amt / y)})` : ''}`, isRen(i.no) && '있던 계약이 자동으로 이어진 것', P, !i.amt && i.fl && `금액은 공개하지 않음(최근 매출의 ${i.fl}% 이상)`, i.end && `${ym(i.end)}까지`]) + (!long && T && !i.end ? `. 기간은 ${T.after || ''}${spanSay(T.m)}` : '')); }
     case 'end': return say(join([`${W ? `${wa(W)} 맺은 ` : ''}${A ? `${A}짜리 ` : ''}계약이 끊김`, P]) + goal(r('해지 사유')));
     case 'inv': if (i.rent === 1) return say(join([A ? `${eul(A)} 내고 빌리기로 함 (시설투자로 공시)` : '빌리기로 함 (시설투자로 공시)', P, i.end && `${ym(i.end)}까지`]) + goal(r('투자 목적'))); if (i.rent === 2 && A) return say(join([`${eul(A)} 들이는 투자, 빌리는 값도 들어 있음`, P, i.end && `${ym(i.end)}까지`]) + goal(r('투자 목적')));
     case 'inv': return say(join([A && (/시설투자/.test(i.b || '') || r('투자 목적') || r('투자 구분') ? `${eul(A)} 들이는 투자` : `${W ? `${W}에게서 ` : ''}${A}에 사기로 함`), P, i.end && `${ym(i.end)}까지`]) + goal(any('투자 목적', '취득 목적', '목적')));

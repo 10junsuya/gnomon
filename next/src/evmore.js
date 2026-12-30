@@ -1,5 +1,6 @@
 // 공시 표의 칸에는 없고 본문에만 있는 것 (tools/evmore.py). termOf(i) 계약 기간을 달로, isGift(no) 돈을 내지 않고 받는 자기 주식, amOf(no) 본문에 적힌 금액(크기를 가르는 데만), recOf(i) 앞으로 올 배당 기준일
 import M from './evmore.json' with {type: 'json'};
+import RUM from './rumor.json' with {type: 'json'};
 const D = d => Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6));
 /* 계약 기간 칸보다 짧게 일한다고 이름이나 본문에 적은 계약의 달 수와 첫 해 (엘앤에프 LFP 2028~2031년, 총 4년간) */
 export const realOf = no => { const z = M.span?.[no]; return z ? {m: z[0], y: z[1], q: z[2]} : null; };
@@ -8,6 +9,10 @@ export function termOf(i) {
   const s = i.s || i.d, e = i.end; if (e && s && e > s && +e.slice(0, 4) < 2090) { const m = (D(e) - D(s)) / 864e5 / 30.44; return m > .5 ? {m, e} : null; }
   const z = M.term[i.no]; if (!z || /첫 ?\d|초기|최초 ?\d/.test(z[1])) return null; return {m: z[0], q: z[1], after: /착공/.test(z[1]) ? '착공한 뒤 ' : /상업 ?운전/.test(z[1]) ? '상업운전을 시작한 뒤 ' : /공급 ?개시|개시일/.test(z[1]) ? '공급을 시작한 뒤 ' : ''};
 }
+/* 소문이나 보도에 대한 답 가운데 인수, 매각이 어디까지 왔는지 적은 문장 (tools/rumor.py) → {s 회사가 적은 말, w 무게} */
+export const rumOf = no => { const z = RUM[no]; return z ? {s: z[0], w: z[1] ? 9 : 3} : null; };
+/* 새로 딴 것이 아니라 있던 계약이 저절로 이어진 것 */
+export const isRen = no => !!M.ren?.[no];
 export const isGift = no => !!M.gift[no];
 /* 단기차입금 증가: 1 빌린 돈이 아니라 빌릴 수 있는 한도, 2 한도가 일부 섞임 */
 export const limOf = no => M.lim?.[no] || 0;

@@ -26,3 +26,43 @@ export const leftDay = no => (L.lq?.[no] ? md(L.lq[no]) : '9월 말');   // 남�
 /* 주식을 줄이거나 합치느라 지금 거래가 멈춰 있으면 멈춘 날 (비츠로시스 12월 16일). X 는 그 회사의 공시 줄 */
 export function haltOf(X) { const i = (X || []).find(i => i.ty === 'mkt' && /거래 ?정지/.test(i.t) && /자본감소|감자|병합/.test(i.t) && !/해제/.test(i.t) && !i.nx && !i.off && /상장일 전일|변경상장/.test(rw(i, '풀리는 때')) && rw(i, '멈춘 때').slice(0, 10).replace(/-/g, '') <= ASOF && i.d >= `${ASOF.slice(0, 4)}0101`), d = i && rw(i, '멈춘 때').slice(0, 10).split('-'); return d ? `${+d[1]}월 ${+d[2]}일` : ''; }
 const rw = (i, k) => (i?.raw || []).find(x => x[0] === k)?.[1] || '';
+/* ── 고쳐 낸 공시의 처음 값 ── 표는 was.json (tools/was.py). 개요, 오늘, 공시, 질문, 대본이 이것만 읽는다 (한국정보공학 348억 → 258억, 화승코퍼레이션 370억 → 479억)
+   wasOf(접수번호) → {a0 처음 억, a 지금 억, d 금액이 바뀐 날, up, k 1 이면 처음이 아니라 고치기 바로 앞 금액, e0 처음 끝나는 날, e 지금, de 그날이 바뀐 날} 또는 null. 금액은 3%, 날은 4주 넘게 바뀐 것만
+   wasSay(접수번호, 갈래, 금액을 적는 법) → '습니다' 문장들 (금액, 끝나는 날), wasTag → 줄에 붙이는 짧은 말 */
+import W9 from './was.json' with {type: 'json'};
+const dn9 = (a, b) => Math.round((Date.UTC(+b.slice(0, 4), +b.slice(4, 6) - 1, +b.slice(6)) - Date.UTC(+a.slice(0, 4), +a.slice(4, 6) - 1, +a.slice(6))) / 864e5), won9 = v => { const a = Math.round(v); return (a >= 1e4 ? `${Math.floor(a / 1e4)}조${a % 1e4 ? ` ${(a % 1e4).toLocaleString('ko-KR')}억` : ''}` : v >= 10 ? `${a.toLocaleString('ko-KR')}억` : `${v.toFixed(1)}억`) + ' 원'; };
+export function wasOf(no) {
+  const z = W9.c[no] || W9.c[W9.k[no]]; if (!z) return null; const [a0, a, d, e0, e, de, k] = z, am = a0 && a && Math.abs(a / a0 - 1) >= .03, en = e0 && e && Math.abs(dn9(e0, e)) >= 28;
+  return am || en ? {no: W9.k[no] || no, ...(am ? {a0, a, d, up: a > a0} : {}), ...(en ? {e0, e, de, late: e > e0} : {}), k} : null;
+}
+const EN9 = {con: '계약이 끝나는 날', lic: '계약이 끝나는 날', inv: '투자가 끝나는 날', paid: '돈이 들어오는 날', ma: '넘겨받는 날', sell: '넘기는 날', buy: '사기를 끝내는 날', give: '넘기기를 끝내는 날', burn: '없애는 날', guar: '보증이 끝나는 날', loan: '빌린 돈을 갚는 날'}, full9 = d => `${d.slice(0, 4)}년 ${+d.slice(4, 6)}월 ${+d.slice(6)}일`;
+const ro9 = s => s + (/억 원$|원$/.test(s) ? '으로' : '로');
+/* 앞 문장이 처음 금액으로 말하고 나서 이어 붙이는 말 */
+export function wasSay(no, ty, m = won9) {
+  const w = wasOf(no), S = []; if (!w) return S; if (w.a0) S.push(`${w.d ? `${md(w.d)}에 ` : '그 뒤 '}금액이 ${m(w.a0)}에서 ${ro9(m(w.a))} ${w.up ? '늘었다고' : '줄었다고'} 고쳐 공시했습니다.`);
+  if (w.e0 && EN9[ty]) S.push(`${w.de && w.de !== w.d ? `${md(w.de)}에는 ` : ''}${EN9[ty]}${EN9[ty].endsWith('날') ? '도' : ''} ${full9(w.e0)}에서 ${full9(w.e)}로 ${w.late ? '늦췄습니다' : '당겼습니다'}.`.replace('날도', w.a0 ? '날도' : '날을')); return S;
+}
+export const wasYo = (no, ty, m) => wasSay(no, ty, m).map(yo);
+export function wasTag(no, ty) { const w = wasOf(no), z = d => `${d.slice(2, 4)}.${d.slice(4, 6)}.${d.slice(6)}`; if (!w) return ''; return [w.a0 && `${w.k ? '고치기 전' : '처음'} ${won9(w.a0).replace(/ 원$/, '')}에서 ${w.up ? '늘어남' : '줄어듦'}${w.d ? ` (${z(w.d)})` : ''}`, w.e0 && EN9[ty] && `${EN9[ty]} ${z(w.e0)}에서 ${z(w.e)}${/[1245789]$/.test(w.e) ? '로' : '으로'} 바뀜`].filter(Boolean).join(', '); }
+/* ── 불성실공시법인 ── 표는 evlate.json (tools/evlate.py), 갈래와 뒤에 난 일은 공시 줄. lateOf(X) → 지금 말할 것 하나 {i, st: pre 예고 | set 지정, s, say, dec 정하는 마지막 날} 또는 null. 지정하지 않기로 한 것은 말하지 않는다 */
+import LT9 from './evlate.json' with {type: 'json'};
+export const isLate = i => i?.ty === 'mkt' && /^불성실공시법인 ?지정(?! ?안 ?함)/.test(i.t || '');
+/* 다가올 날 [날, 접수번호, 알린 날, 무슨 날] */
+export const lateUp = t => [...(LT9.up[t] || []).map(z => [...z.slice(0, 3), '불성실공시법인으로 지정할지 정하는 마지막 날']), ...(LT9.d90[t] ? [[...LT9.d90[t].slice(0, 3), '관리종목이 된 뒤 90거래일째(거래일로 센 날)']] : [])].filter(z => z[0] >= ASOF);
+/* 주가가 1,000원에 못 미쳐 관리종목이 된 곳이 언제까지 무엇을 채워야 하는지 (랩지노믹스) */
+export const by90 = t => { const z = LT9.d90[t]; return z && z[0] >= ASOF ? `${z[5] ? `${md(z[5])}에 관리종목이 된 뒤 ` : '관리종목이 된 뒤 '}90거래일 안에 종가가 ${z[3]}거래일 이어서 1,000원을 넘어야 상장폐지 사유를 피합니다. 거래일로 세면 90거래일째는 ${md(z[0])}입니다. ${md(z[2])} 안내에는 이어서 넘긴 날이 ${z[4]}거래일이라고 적혀 있습니다.` : ''; };
+const yo2 = t => yo(t.replace(/([가-힣])([’”)]*)입니다/g, (_, c, q) => `${c}${q}${(c.charCodeAt(0) - 0xac00) % 28 ? '이에요' : '예요'}`).replace(/정합니다/g, '정해요'));
+const kind9 = s => ({공시번복: '앞서 낸 공시를 뒤집은 것', 공시불이행: '알려야 할 일을 제때 알리지 않은 것', 공시변경: '앞서 낸 공시의 내용을 크게 바꾼 것'}[s] || '');
+export function lateSay(i) {
+  if (!isLate(i)) return ''; const z = LT9.no[i.no], pre = /예고/.test(i.t), k = kind9((z?.[1] || (i.raw || []).find(x => x[0] === '어긴 것')?.[1] || /\((공시번복|공시불이행|공시변경)[^)]*\)/.exec(i.t)?.[1] || '').trim()), w = (z?.[2] || (i.raw || []).find(x => x[0] === '내용')?.[1] || '').replace(/[‘’…]/g, '').trim();
+  const c = [w && w.length <= 90 && `어긴 것은 ‘${w}’입니다${k ? `(${k})` : ''}`, !(w && w.length <= 90) && k && `까닭은 ${k}입니다`, '무엇을 어겼는지는 공시 본문을 받아 두지 않아 확인하지 못했습니다'].filter(Boolean)[0];
+  if (pre) return `거래소가 이 회사를 불성실공시법인으로 지정하겠다고 예고했습니다.${c ? ` ${c}.` : ''}${z?.[3] ? z[3] >= ASOF ? ` 지정할지는 ${md(z[3])}까지 정합니다.` : ` 지정할지를 ${md(z[3])}까지 정한다고 적었는데, 어떻게 정했는지는 공시에서 찾지 못했습니다.` : ''}`;
+  const n = v => `${+v.toFixed(1)}점`; return `거래소가 이 회사를 불성실공시법인으로 지정했습니다.${c ? ` ${c}.` : ''}${z && z[4] != null ? ` 벌점은 ${z[4] ? n(z[4]) : '없'}${z[4] ? (z[5] > z[4] ? `, 최근 1년을 더하면 ${n(z[5])}` : '') : ''}${z[6] ? `${z[4] ? '이고' : '고'} 제재금은 ${z[6] >= 1e8 ? won9(z[6] / 1e8) : `${Math.round(z[6] / 1e4).toLocaleString('ko-KR')}만 원`}입니다.` : z[4] ? '입니다.' : '습니다.'}` : ''}`;
+}
+export const lateYo = i => yo2(lateSay(i));
+/* 개요 줄의 작은 글: 까닭, 벌점, 정하는 날 */
+export const lateWhy = i => { const z = LT9.no[i.no], d8 = d => `${d.slice(2, 4)}.${d.slice(4, 6)}.${d.slice(6)}`, w = (z?.[2] || (i.raw || []).find(x => x[0] === '내용')?.[1] || '').replace(/[…‘’]/g, '').trim(), k = kind9((z?.[1] || /\((공시번복|공시불이행|공시변경)[^)]*\)/.exec(i.t)?.[1] || '').trim()); return [w && w.length <= 60 ? w : k, z?.[4] ? `벌점 ${+z[4].toFixed(1)}점` : '', z?.[3] >= ASOF ? `${d8(z[3])}까지 정함` : ''].filter(Boolean).join(', '); };
+export function lateOf(X) {
+  const L = (X || []).filter(i => isLate(i) && !i.off && !i.sub && i.d >= `${+ASOF.slice(0, 4) - 1}${ASOF.slice(4)}`).sort((a, b) => (a.d + a.no < b.d + b.no ? 1 : -1)), i = L.find(i => !/예고/.test(i.t) || !i.nx); if (!i) return null; const say = lateSay(i);
+  return {i, st: /예고/.test(i.t) ? 'pre' : 'set', say, s: yo2(say), dec: LT9.no[i.no]?.[3] || '', p: LT9.no[i.no]?.[5] || LT9.no[i.no]?.[4] || 0};
+}

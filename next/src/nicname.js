@@ -38,6 +38,13 @@ export const thOf = N => nets(N).filter(named).map(([t, r0, a, b, g, src, mix]) 
 /* 그 줄이 무엇 때문인지 보고서의 다른 주석에 적힌 것 (tools/niwhy.txt) */
 export const wyOf = (N, raw) => (N?.wy || []).find(z => new RegExp(z[0]).test(String(raw).replace(/\s/g, ''))) || null;
 const da9 = s => s.replace(/이에요\./g, '입니다.').replace(/예요\./g, '입니다.').replace(/했어요\./g, '했습니다.').replace(/있어요\./g, '있습니다.').replace(/없어요\./g, '없습니다.').replace(/커요\./g, '큽니다.');
+/* 못 받을 돈에 쓴 비용(대손)은 판매비와 관리비와 영업이익 아래에 나뉘어 적힌다. 아래 것만 말하면 방향이 거꾸로 읽힐 수 있어, 판매비와 관리비에 든 것과 더한 값을 바로 이어 말한다 (HL D&I: 아래 175억→34억, 위 67억→222억) */
+const BAD = /대손|기대신용|채권.*손상|손실충당금/, opwOf = N => Object.values(globalThis.PROJB || {}).find(z => z?.niw === N)?.opw;
+function badSay(N, raw, a, b) {
+  if (!BAD.test(raw) || !(a <= .05 && b <= .05)) return ['', '']; const z = (opwOf(N)?.i || []).find(x => BAD.test(x[0])), p = z?.[1], q = z?.[2]; if (!ok(p, q) || Math.abs(p - q) < Math.max(1, Math.abs(a - b) * .1)) return ['', '']; const A = p - a, B = q - b, same = Math.abs(A - B) < Math.max(1, Math.abs(B) * .03), up = A > B;
+  const f = (x, y, e) => `판매비와 관리비에 따로 든 못 받을 돈의 비용(대손)은 ${SG9(q)}에서 ${ro(SG9(p))} ${p > q ? x : y}${e} 둘을 더하면 ${W(B)}에서 ${ro(W(A))} `; if (!(A > 0 && B > 0)) return ['', '']; return [` ${f('늘었어요', '줄었어요', '.')}${same ? '거의 그대로예요' : up ? '늘었어요' : '줄었어요'}.`, ` ${f('늘었습니다', '줄었습니다', '.')}${same ? '거의 그대로입니다' : up ? '늘었습니다' : '줄었습니다'}.`];
+}
+const SG9 = v => (v < 0 ? `되돌린 이익 ${W(v)}` : W(v));
 export function niName(N, r, y) {
   if (!N?.g?.length || !ok(r?.op, y?.op, r?.ni, y?.ni)) return null; const T = r.ni - y.ni, L = [{g: 'op', n: '영업이익', a: r.op, b: y.op}, ...N.g.map(([g, a, b]) => ({g, n: g, a, b}))].map(x => ({...x, d: x.a - x.b})); if (Math.abs(T) < 1 || Math.abs(T - L.reduce((s, x) => s + x.d, 0)) > Math.max(2, Math.abs(T) * .02)) return null;
   const same = a => a.filter(x => x.d * T > 0).sort((p, q) => Math.abs(q.d) - Math.abs(p.d)), top = same(L)[0], big = x => x && Math.abs(x.d) >= Math.abs(T) * .35; if (!big(top)) return null; let x;
@@ -52,8 +59,8 @@ export function niName(N, r, y) {
   else if (k === 'grp' && N.inr) { const [q, a1, b1, per] = N.inr, e = easy(q, a1 || b1), m = /^환율/.test(q) || q === '파생상품' ? `${q} 이익과 손실` : /손실$/.test(e) && a1 - b1 > 0 && a1 > 0 || /이익$/.test(e) && a1 < 0 ? e.replace(/(?:손실|이익)$/, '손익') : e, h = per === '9' ? '1~9월 숫자로 보면 그 속에서는' : '그 속에서는'; s = [`${n}이에요. ${h} ${m}의 몫이 가장 컸어요(${SD(b1)} → ${SD(a1)})`, `${n}입니다. ${h} ${m}의 몫이 가장 컸습니다(${SD(b1)} → ${SD(a1)})`]; }
   else if (k === 'grp') s = [wyOf(N, raw) ? `${n}이에요` : `${n}이에요. 그 속의 어느 줄 때문인지는 보고서의 표만으로 가릴 수 없어요`, `${n}입니다`];
   else if (none) s = [`${n} ${W(a)}이에요`, `${n} ${W(a)}입니다`]; else s = [`${yeyo(n)}. ${W(b)}에서 ${ro(W(a))} ${v > w ? '늘었어요' : '줄었어요'}`, `${n}입니다. ${W(b)}에서 ${ro(W(a))} ${v > w ? '늘었습니다' : '줄었습니다'}`];
-  const wy = wyOf(N, raw), j = wy ? [` ${wy[1]}`, ` ${da9(wy[1])}`] : /^잡/.test(raw) ? [' 무엇인지는 보고서의 이 표에 안 적혀 있어요.', ' 무엇인지는 보고서의 이 표에 적혀 있지 않습니다.'] : ['', ''], los = r.ni < 0 && y.ni < 0, pre = los ? `손실을 가장 크게 ${up ? '줄인' : '키운'} 것은 ` : `가장 크게 ${up ? '늘린' : '줄인'} 것은 `;
-  return {k, n, raw, a, b, d, T, say: `${pre}${s[0]}.${j[0]}`, da: `${los ? '' : '순이익을 '}${pre}${s[1]}.${j[1]}`};
+  const wy = wyOf(N, raw), j = wy ? [` ${wy[1]}`, ` ${da9(wy[1])}`] : /^잡/.test(raw) ? [' 무엇인지는 보고서의 이 표에 안 적혀 있어요.', ' 무엇인지는 보고서의 이 표에 적혀 있지 않습니다.'] : ['', ''], bd = k === 'item' ? badSay(N, raw, a, b) : ['', ''], los = r.ni < 0 && y.ni < 0, pre = los ? `손실을 가장 크게 ${up ? '줄인' : '키운'} 것은 ` : `가장 크게 ${up ? '늘린' : '줄인'} 것은 `;
+  return {k, n, raw, a, b, d, T, say: `${pre}${s[0]}.${j[0]}${bd[0]}`, da: `${los ? '' : '순이익을 '}${pre}${s[1]}.${j[1]}${bd[1]}`};
 }
 /* 어쩌다 한 번 있는 손익(회사나 땅을 판 것, 자산의 값을 깎은 것, 소송, 싸게 산 차익)이 이번 석 달에 얼마나 들었나. 있으면 이름과 금액, 주석을 거의 다 읽었는데 없으면 없다고, 못 읽은 몫이 크면 아무 말도 하지 않는다. said 는 같은 묶음에서 이미 한 말 */
 const RARE = /소송|부의 ?영업권|염가매수|채무(?:면제|조정)|보험금|보험차익|위약금|과징금|합의금|손해배상|추징|종속.*처분|지배력/;

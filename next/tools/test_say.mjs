@@ -35,7 +35,9 @@ import {netOk, ADD, MATE, mateOk, bareWy} from './netok.mjs';
 import {insideBad, goneOk, inNi, insAny, hasItem, overOk, fxIn} from './insideok.mjs';
 const why3 = x => { const {q, y} = x, g = o => o.rev - o.cogs, T = q.op - y.op, L = [['vol', (q.rev - y.rev) * g(y) / y.rev], ['rate', q.rev * (g(q) / q.rev - g(y) / y.rev)], ['sga', y.sga - q.sga], ...(P.etc?.[x.t]?.[1] || []).map(z => ['etc', z[2] - z[1]])].filter(z => z[1] * T > 0).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])); return L[0] || ['']; };
 const nowOk = (x, n, a, p, sep) => { const z = x.f?.now, c = s => String(s || '').replace(/\s|\([^)]*\)/g, ''); if (!z || !!sep !== !!z.sep) return false; const L = z.r.filter(r => r[3] > 0 && (c(r[1]) === c(n) || c(r[0].split(', ')[0] + r[1]) === c(n))), v = L.reduce((s, r) => s + r[3], 0), q = L.reduce((s, r) => s + r[4], 0); return [[v, q], ...L.map(r => [r[3], r[4]])].some(([v, q]) => is(a, v) && Math.abs(q - parseFloat(p)) <= .06); };
+import {wasForms, first9} from './was_test.mjs';
 const R = [
+  ...wasForms(M, is),
   /* 재무제표에서 크게 움직인 줄 (tools/bmok.mjs) */
   ['^(올해 1월부터 9월까지 .+ 데 .+을 썼습니다\\. 9월 말 자기자본의 .+입니다\\.)$', (x, s) => outOk(ld('bm', 'PROBM', x.t), s, is)],
   [`^같은 기간에 빚으로 새로 마련한 돈은 ${M}입니다\\.$`, (x, a) => borOk(ld('bm', 'PROBM', x.t), a, is)],
@@ -125,14 +127,14 @@ const R = [
   [`^앞 분기보다 (?:재고가 ${M})?(?:, )?(?:매출채권이 ${M})? 늘었습니다\\.$`, (x, a, b) => (a || b) && (!a || is(a, x.q.inv - x.d0.inv) && x.q.inv > x.d0.inv) && (!b || is(b, x.q.ar - x.d0.ar) && x.q.ar > x.d0.ar) && x.q.cfo < 0],
   [`^분기 말에 가진 현금은 ${M}(?:, 부채비율은 ${PC})?입니다\\.$`, (x, a, b) => is(a, x.q.cash) && (!b || pc(b, x.q.liab / x.q.eq * 100))], [`^부채비율은 ${PC}입니다\\.$`, (x, b) => pc(b, x.q.liab / x.q.eq * 100)],
   [`^10월 이후 공급계약 (\\d+)건, 모두 ${M}어치를 공시했습니다\\.$`, (x, n, a) => { const z = [...new Map(x.deals('con').filter(d => d.d > '20260930' && !d.fix && d.a > 0).map(d => [d.no, d])).values()]; return z.length === +n && is(a, z.reduce((s, d) => s + d.a, 0) / 1e8); }],
-  [`^(?:가장 큰 것은|10월 이후 새로 공시한 공급계약은) (\\d+)월에 .*맺은 (.+?)(?:으로|로), 금액은 ${M}입니다\\.$`, (x, m, n, a) => (x.con = x.deals('con').filter(d => d.d > '20260930' && +d.d.slice(4, 6) === +m && is(a, d.a / 1e8))).length > 0],
+  [`^(?:가장 큰 것은|10월 이후 새로 공시한 공급계약은) (\\d+)월에 .*맺은 (.+?)(?:으로|로), 금액은 ${M}입니다\\.$`, (x, m, n, a) => (x.con = x.deals('con').filter(d => d.d > '20260930' && +d.d.slice(4, 6) === +m && (is(a, d.a / 1e8) || first9(x.t, is, a)))).length > 0],
   [`^계약 기간은 (\\d{4})년 (\\d+)월까지입니다\\.$`, (x, y, m) => x.con?.some(d => d.e?.startsWith(y + m.padStart(2, '0')))],
   [`^(?:한편 )?(\\d+)월에는 (.+) ${M}어치가 해지됐다고 공시했습니다\\.$`, (x, m, n, a) => x.deals('end').some(d => +d.d.slice(4, 6) === +m && is(a, d.a / 1e8))],
   [/^올해 1월부터 9월까지 (?:(.+) )?가동률은 ([\d.]+)%로, 지난해 ([\d.]+)%(?:와 비슷합니다|보다 (높아졌습니다|낮아졌습니다))\.$/, (x, n, a, b, w) => x.A?.r?.some(r => pc(a, r[1]) && pc(b, r[2]) && (w ? dir(w, r[1] - r[2]) : Math.abs(r[1] - r[2]) < 2))],
   [/^올해 1월부터 9월까지 (?:(.+) )?가동률은 (.+)입니다\.$/, (x, h, s) => { x.rt = [...s.matchAll(/(?:^|, )(.*?)([\d.]+)%(?=, |$)/g)].map(m => [m[1].trim(), m[2]]); return x.rt.length > 0 && x.rt.every(([, a]) => num(a) <= 130 && x.A?.r?.some(r => pc(a, r[1]))) && new Set(x.rt.map(r => r[0])).size === x.rt.length; }],
   [/^(.+?)[은는] 지난해 ([\d.]+)%보다 (높아졌습니다|낮아졌습니다)\.$/, (x, n, b, w) => { const z = x.rt?.find(r => (r[0] || '공장') === n); return !!z && x.A.r.some(r => pc(z[1], r[1]) && pc(b, r[2]) && dir(w, r[1] - r[2])); }],
   [`^(?:(\\d{4})년 )?(\\d+)월에는 (?:.+에 투자하기로|(?:.+ )?\\S*투자를) 공시했습니다\\.$`, (x, y, m) => (x.iv = one(x, y, m)).length > 0],
-  [`^금액은 ${M}(?:입니다|이고, (\\d{4})년 (\\d+)월에 마칠 예정입니다)\\.$`, (x, a, y, m) => x.iv?.some(d => is(a, d.a / 1e8) && (!y || d.e.startsWith(y + m.padStart(2, '0'))))],
+  [`^금액은 ${M}(?:입니다|이고, (\\d{4})년 (\\d+)월에 마칠 예정입니다)\\.$`, (x, a, y, m) => x.iv?.some(d => (is(a, d.a / 1e8) || first9(x.t, is, a)) && (!y || d.e.startsWith(y + m.padStart(2, '0'))))],
   [/^사업별로 말씀드리겠습니다\.$/, () => true], [/^사업별로는 (올해 1월부터 9월까지|3분기 석 달)의 숫자를 말씀드리겠습니다\.$/, (x, w) => { x.per = w[0] === '올' ? '1~9월' : '3분기'; return true; }],
   [`^(.+?)[은는] 매출이 1년 전 ${M}에서 ${M}(?:으로|로) 크게 늘었(?:습니다|고, 영업(이익|손실)은 ${M}입니다)\\.$`, (x, n, b, a) => x.A.e.some(e => e[0] === 'seg_rev' && e[5] === x.per && is(a, e[2]) && is(b, e[3]) && e[2] / e[3] > 10)],
   [`^(.+?)[은는] 매출이 ${M}(?:으로|로) (?:${T('1년 전')}었|1년 전과 비슷했)(?:습니다|고, 영업(이익|손실)은 ${M}입니다)\\.$`, (x, n, a, m, w1, p, w, k, o) => x.A.e.some(e => e[0] === 'seg_rev' && e[5] === x.per && is(a, e[2]) && (w1 || w ? tail(e[2], e[3], m, w1, p, w) : Math.abs(e[2] / e[3] - 1) < .0051) && (!k || x.A.e.some(z => z[0] === 'seg_op' && z[1] === e[1] && z[5] === e[5] && is(o, z[2]) && neg(k) === z[2] < 0))) && !/^\d/.test(n)],

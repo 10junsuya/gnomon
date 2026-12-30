@@ -12,7 +12,7 @@ import {insSay, landSay, equitySay} from './pronote.js';
 import {bigSay, oweSay} from './pronote.js';
 import {splitOf, splitSay, cutNow, away, again, NOWD} from './prosplit.js';
 
-import {topEv, bigAmt, capItem, RULE, NONE, NONEBUT} from './topev.js';
+import {topEv, sizeOf, bigAmt, capItem, RULE, NONE, NONEBUT} from './topev.js';
 /* 큰 공시가 없을 때의 말: 자가 무엇인지 말하고, 못 미쳐도 금액이 가장 큰 것은 적는다. 받아 둔 공시가 없으면 없다고 하지 않는다 */
 export const noEv = (P, t, X, from = '20260701') => { if (!X?.length) { const c = capItem(t); return `받아 둔 공시 목록에 이 회사의 주요 공시가 없어요.${c ? ` 다만 보고서를 보면, ${c.s}` : ''}`; } const b = bigAmt(P, t, X, from, []); return NONE + (b ? ` ${NONEBUT} ${b.s}` : ''); };
 export const LQ = '2026Q3';
@@ -148,9 +148,12 @@ export const cut1 = x => (x.b ? {...x, s: x.b, l: x.s} : x);
 /* 네 갈래까지 적고, 남은 갈래는 이름만 알려 준다 */
 export const top4 = T => T.slice(0, 4);
 /* 큰 공시만 (상황 장부가 있는 회사의 개요에도 쓴다) */
-/* 공시 탭의 '지난 석 달의 큰일': 개요의 큰 공시와 같은 표(topev.js)를 석 달로. 다섯까지 */
+/* 공시 탭의 '지난 석 달의 큰일': 개요의 큰 공시와 같은 표(topev.js)를 석 달로. 화면은 다섯을 먼저 보이고 몇 건이 더 있는지 적는다.
+   차례는 상장, 존속, 합병, 최대주주에 걸린 일이 먼저이고 그다음은 자(매출이나 자기자본)에 견준 크기 그대로 (HL D&I 고양은평선 13.7%가 6.1%짜리에 밀리지 않게) */
 const from3 = asof => { const m = +asof.slice(4, 6); return m > 3 ? `${asof.slice(0, 4)}${String(m - 3).padStart(2, '0')}${asof.slice(6)}` : `${+asof.slice(0, 4) - 1}${m + 9}${asof.slice(6)}`; };
-export function big3(P, t, D, X, asof) { return topEv(P, t, X, {from: from3(asof)}).slice(0, 5); }
+const HARD3 = new Set(['mkt', 'reorg', 'own', 'fraud', 'merge', 'red']), size3 = (P, t, x) => { const i = x.i, Z = i && sizeOf(P, t), con = i && ['con', 'end', 'lic'].includes(i.ty), b = Z && (con ? Z.rev : Z.eq); return x.chg ? Math.max(x.w, Z?.rev ? Math.abs(x.chg[1] - x.chg[0]) / Z.rev * 100 : 0) : i?.amt && b && !HARD3.has(x.ty) && !x.fx && !x.rid ? i.amt / 1e8 / b * 100 * (i.sub ? .8 : 1) : x.w; };
+export function big3All(P, t, X, asof) { return topEv(P, t, X, {from: from3(asof)}).map(x => [x, HARD3.has(x.ty) && !x.sub && x.w >= 40 ? 1e6 + x.w : size3(P, t, x)]).sort((a, b) => b[1] - a[1]).map(z => z[0]); }
+export function big3(P, t, D, X, asof) { return big3All(P, t, X, asof).slice(0, 5); }
 /* 그 아래 한 줄: 자(몇 %)와, 문턱에 못 미쳤지만 위의 것들보다 금액이 큰 것 {say, no, s} */
 export function big3Tail(P, t, X, asof) { const from = from3(asof), all = topEv(P, t, X, {from}), b = bigAmt(P, t, X, from, all); return {n: all.length, some: (X || []).some(i => (i.fix?.at(-1)?.[0] || i.d) >= from), rule: RULE, but: NONEBUT, b}; }
 /* 7월 뒤의 큰 공시: 고르기와 문장은 topev.js 하나 */

@@ -41,5 +41,9 @@ def main(rp):
             q9 = next((m['q3'] for m in F.get('make') or [] if m.get('q3') and m['q3'][0] is not None and abs(m['q3'][0] - now) < .06 and m['q3'][1] and m['q3'][2]), None)
             if q9 and abs(q9[2] / q9[1] * 100 - now) > 1.5: hit = None   # 능력 칸은 한 해 치지만 가동률은 아홉 달 치 능력으로 셈해 적은 회사 (제이씨케미칼 103,700 ÷ 165,000 = 62.8%인데 83.8%)
             if hit and hit[0] >= hit[1] * .93 and hit[0] <= hit[1] * 1.07: O.setdefault(t, []).append([now, was, hit[0], hit[1], re.sub(r'\s+', ' ', L[i])[:120]])
-    json.dump(O, open(H + '/../src/ratecap.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':')); print('생산능력을 견준 줄', seen, '한 해 치 그대로인 회사', len(O), '줄', sum(map(len, O.values())))
+    json.dump(O, open(H + '/../src/ratecap.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':')); import glob
+    for f in glob.glob(H + '/../public/fact/*.js'):   # 제품 탭의 '한 해 치 능력으로 나눈 값' 말 (f.rc). factall 이 먼저 돌아 옛 표를 쓰던 것
+        z = open(f, encoding='utf8').read(); a = z.index(']=') + 2; F, e = json.JSONDecoder().raw_decode(z[a:]); t = os.path.basename(f)[:-3]; new = [x[0] for x in O[t]] if t in O and F.get('make') else None
+        if new != F.get('rc'): F.pop('rc', None); new and F.update(rc=new); open(f, 'w', encoding='utf8').write(z[:a] + json.dumps(F, ensure_ascii=False, separators=(',', ':')) + z[a + e:])
+    print('생산능력을 견준 줄', seen, '한 해 치 그대로인 회사', len(O), '줄', sum(map(len, O.values())))
 if __name__ == '__main__': main(sys.argv[1].rstrip('/'))

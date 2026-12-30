@@ -4,12 +4,12 @@
 import M from './mktdate.json' with {type: 'json'}; import {recOf, isGift} from './evmore.js';
 import MG from './mergedate.json' with {type: 'json'};
 import {stops} from './nowbig.js';
-import {alive, leftOf, partOf, unkOf} from './live.js'; import {plOf} from './pledge.js';
+import {alive, leftOf, partOf, unkOf, lateUp} from './live.js'; import {plOf} from './pledge.js';
 export const ASOF = M.asof; export const saidOf = no => M.no[no] || '', hurtOf = no => M.hurt?.[no] || '';
 export const md = (d, b = ASOF) => `${d.slice(0, 4) === b.slice(0, 4) ? '' : `${d.slice(0, 4)}년 `}${+d.slice(4, 6)}월 ${+d.slice(6, 8)}일`;
 const ms = d => Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6, 8)); export const left = d => Math.round((ms(d) - ms(ASOF)) / 864e5);
 export const LAW = ['liq', 'dec', 'sub', 'imp', 'stop'];
-export const marks = t => (M.up[t] || []).map(([k, a, z, no, w, d]) => ({k, d: a, z, no, w: k === 'liq' ? '정리매매' : w, on: d, s: k === 'liq' ? `정리매매가 ${md(a)}부터 ${md(z, a)}까지예요.` : `${md(a)}, ${w}${/기$/.test(w) ? '예요' : '이에요'}.`}));
+export const marks = t => [...(M.up[t] || []), ...lateUp(t).map(z => ['dec', z[0], '', z[1], z[3], z[2]])].sort((a, b) => (a[1] < b[1] ? -1 : 1)).map(([k, a, z, no, w, d]) => ({k, d: a, z, no, w: k === 'liq' ? '정리매매' : w, on: d, s: k === 'liq' ? `정리매매가 ${md(a)}부터 ${md(z, a)}까지예요.` : `${md(a)}, ${w}${/기$/.test(w) ? '예요' : '이에요'}.`}));
 export const liqOf = t => marks(t).find(x => x.k === 'liq') || null;
 /* 공시 줄에서: 이 갈래의 끝나는 날이 무슨 날인가. [무슨 날, 급한 차례] */
 const DAY = {burn: ['자기 주식을 없애는 날', 1], paid: ['새 주식 값이 들어오는 날', 1], cb: ['사채 만기', 5], raise: ['돈이 들어오는 날', 2], merge: ['합치거나 나누는 날', 1], free: ['새 주식이 상장되는 날', 1], red: ['새 주식이 상장되는 날', 1], ma: ['지분을 넘겨받는 날', 2], sell: ['지분을 넘기는 날', 2], cbback: ['되사거나 되판 사채 값을 주고받는 날', 3], div: ['배당금을 주는 날', 2], buy: ['자기 주식 사기가 끝나는 날', 3], give: ['자기 주식 넘기기가 끝나는 날', 3], inv: ['투자가 끝나는 날', 4], con: ['계약이 끝나는 날', 4], guar: ['보증이 끝나는 날', 6]};
@@ -31,7 +31,9 @@ export const stopEnd = t => stops(t).filter(x => ['now', 'next'].includes(x.st) 
 export function comeOf(t, X) { return [...stopEnd(t), ...plDays(t), ...mgOf(t, X), ...(X || []).filter(i => recOf(i) >= ASOF).map(i => ({k: 'rec', d: recOf(i), no: i.no, w: '배당 기준일(이날 주주로 적혀 있어야 배당을 받는 날)', r: 2, i, amt: 0})), ...(X || []).filter(payOf).map(i => ({k: 'pay', d: payOf(i), no: i.no, w: `${i.sub ? `자회사${i.sub === '자회사' ? '' : ` ${i.sub}`}의 ` : ''}사채 돈이 들어오는 날`, r: i.sub ? 2 : 1, i, amt: i.amt || 0})), ...marks(t).map(x => ({...x, r: x.k === 'liq' || x.k === 'stop' ? 0 : 1})), ...(X || []).filter(i => i.end && i.end >= ASOF && DAY[i.ty] && !i.off && alive(i.no)).map(i => ({k: i.ty, d: i.end, no: i.no, w: i.sub ? `자회사${i.sub === '자회사' ? '' : ` ${i.sub}`}의 ${dname(i)}` : dname(i) + (unkOf(i.no) ? ' (처음 낸 금액)' : ''), r: DAY[i.ty][1] + (i.sub ? 1 : 0), i, amt: partOf(i.no) ? 0 : leftOf(i.no) ?? (i.amt || 0), left: leftOf(i.no) != null}))].sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : a.r - b.r)); }
 /* 보고서 내는 날: 사업보고서는 결산 뒤 90일, 분기와 반기보고서는 45일. o 는 prokr 의 회사 줄 */
 import FD from './filed.json' with {type: 'json'};   // 마감 전에 이미 낸 보고서 (tools/filed.py)
-export const due = (o, asof = ASOF, t = '') => { const fm = +o[4] || 12, y = +asof.slice(0, 4), out = []; for (let i = -4; i < 6; i++) { const e = new Date(Date.UTC(y, fm + i * 3, 0)), z = ((i % 4) + 4) % 4, x = new Date(+e + (z ? 45 : 90) * 864e5); while ([0, 6].includes(x.getUTCDay())) x.setUTCDate(x.getUTCDate() + 1); const d = x.toISOString().slice(0, 10).replace(/-/g, ''); if (d > asof && !(FD[t] && e.toISOString().slice(0, 7).replace('-', '') <= FD[t])) out.push([d, ['사업보고서', '1분기보고서', '반기보고서', '3분기보고서'][z]]); } return out[0]; };
+/* 올해 결산 달을 바꾼 곳(공시 목록의 '결산기변경안내'와 3분기보고서 본문): 바꾼 달로 셈한다. 판타지오 6월 → 12월, 메이슨캐피탈 3월 → 12월 */
+const NEWFM = {'032800': 12, '021880': 12};
+export const due = (o, asof = ASOF, t = '') => { const fm = NEWFM[t] || +o[4] || 12, y = +asof.slice(0, 4), out = []; for (let i = -4; i < 6; i++) { const e = new Date(Date.UTC(y, fm + i * 3, 0)), z = ((i % 4) + 4) % 4, x = new Date(+e + (z ? 45 : 90) * 864e5); while ([0, 6].includes(x.getUTCDay())) x.setUTCDate(x.getUTCDate() + 1); const d = x.toISOString().slice(0, 10).replace(/-/g, ''); if (d > asof && !(FD[t] && e.toISOString().slice(0, 7).replace('-', '') <= FD[t])) out.push([d, ['사업보고서', '1분기보고서', '반기보고서', '3분기보고서'][z]]); } return out[0]; };
 /* 넉 달 안의 것 가운데 급한 갈래에서 가장 이른 날. 계약과 투자가 끝나는 날은 다른 것이 없을 때만 */
 export function firstDay(t, X, co, won = v => v) {
   /* 급한 갈래(거래소, 주주총회, 증자, 담보)에서 가장 이른 날. 그보다 이른 다른 날이 있으면 그것도 한 문장으로. 급한 것이 없으면 계약, 투자, 보증이 끝나는 날이라도 보고서 내는 날보다 이르면 그날을 적는다 */

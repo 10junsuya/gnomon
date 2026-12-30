@@ -43,6 +43,10 @@ def stop(i, doc, name):
     if re.search(r'해산|설립 ?목적 ?달성', body): return None   # 할 일을 마친 특수목적법인
     part = y == 'strike' and not e and len(days(fr)) > 1; e = max(days(fr)) if part else e   # 부분 파업: 멈춘 날이 하나씩 적힌다 (현대자동차)
     o = dict(part=int(part), k=k, w=tidy(re.sub(rf'^(?:\(주\)|㈜|주식회사)?\s*{re.escape(name)}\s*(?:\(주\)|㈜|\s)\s*(?=\S)', '', w), 60), t=tidy(c, 90), y=y, q=tidy(q, 110), a=round(a / 1e8, 3) if a else None, p=p, b=b, f=f, e=e, end=int(k in ('make', 'sell') and not e and y not in ('acc', 'strike', 'safe', 'fix', 'hack', 'raw', 'law', 'fire') and bool(END.search(c + ' ' + q))), held=int(held), sub=i.get('sub', ''), no=i['no'], d=(i.get('fix') or [[i['d']]])[-1][0], m=tidy(m, 90))
+    for h in i.get('fix') or []:   # 다시 여는 날을 고친 것: 앞에 적은 날과 고친 날 (한화오션 12월 29일 → 정하지 못함)
+        for r in (h[2] if len(h) > 2 and h[2] else []):
+            z = (days(r[1]) or [''])[0] if re.search('재개', r[0]) and len(r) > 2 else ''
+            if z and z != ((days(r[2]) or [''])[0]): o['e0'], o['ed'] = z, h[0]
     return o
 def stops(I, docs, name, L, rev):
     G = collections.OrderedDict(); lo = '20250101'
@@ -55,6 +59,8 @@ def stops(I, docs, name, L, rev):
         o = stop(i, d, name)
         if not o or o['d'] < lo or not (o['f'] or o['held']): continue
         if o.get('void'): G = collections.OrderedDict((k, v) for k, v in G.items() if not (v['k'] == o['k'] and v['sub'] == o['sub'])); continue
+        un = [j for j in I if j['ty'] == 'stop' and j.get('u') and j.get('old') and j['d'] > o['d'] and sq(j['t']) == '생산중단' and not j.get('sub') and o['k'] == 'make' and not o['sub'] and j['d'] <= f"{int(o['d'][:6]) + (89 if o['d'][4:6] == '12' else 1)}{o['d'][6:]}"]
+        if un: o['un'] = max(j['d'] for j in un)   # 그 뒤에 또 고쳤는데 본문이 없는 것
         key = ('bid', o['sub']) if o['k'] == 'bid' else (o['k'], o['sub'], re.sub(r'\W|주식회사|주\b', '', o['w'])[:14] or o['t'][:14]); G[key] = o
     out = [o for o in G.values()]; re_ = [r for r in L if re.match(r'생산재개|영업재개', sq(r[3]))]; op = [o for o in out if o['k'] == 'make' and o['f'] and not o['sub']]
     for r in re_:   # 다시 열었다는 공시: 그때 멈춰 있던 곳이 하나일 때만 짝을 짓는다

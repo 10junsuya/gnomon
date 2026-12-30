@@ -6,7 +6,7 @@ import glob, gzip, json, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); import chainmore as CM, whose as WS  # noqa
 FI = sys.argv[1] if len(sys.argv) > 1 else '/tmp/ai30/g/fil'
 CAP = re.compile(r'매출 ?처|고객사? ?별|고객사|거래처 ?별|주요 ?(?:고객|거래처|납품처|판매처)|납품처|판매처'); NOT = re.compile(r'매입 ?처|매입|구매|외주|원재료|조달|수주|계약 ?(?:금액|잔)|도급 ?금액|취득 ?원가|장부 ?금액|감가 ?상각|특수 ?관계|배당|채권|미수|공사 ?명|발주|경쟁|점유율|신용 ?위험|연구|판매 ?가격|단가')
-BADN = re.compile(r'^(?:기타|합 ?계|소 ?계|총 ?계|계|내수|수출|국내|해외|직수출|한국|미국|중국|일본|유럽|제품|상품)|합계|소계|매출액|^\W*[A-Z]\W*(?:사|社|업체|고객)|고객 ?[A-Z\d]|기준|제 ?\d+ ?기|20\d\d|^주\)?|서비스$|제품$|부문$|사업부?$|품목|(?:용|류|품)$|(?:관급|건설|신축|보수|교체|설치|조성|정비)\S* ?공사$|계약|타워|빌딩|고객|자산|플랫폼$|스토아 상품|시설공사|알라바마')
+BADN = re.compile(r'^(?:기타|합 ?계|소 ?계|총 ?계|계|내수|수출|국내|해외|직수출|(?:한국|미국|중국|일본|유럽)(?![가-힣]{2})|제품|상품)|합계|소계|매출액|^\W*[A-Z]\W*(?:사|社|업체|고객)|고객 ?[A-Z\d]|기준|제 ?\d+ ?기|20\d\d|^주\)?|서비스$|제품$|부문$|사업부?$|품목|(?:용|류|품)$|(?:관급|건설|신축|보수|교체|설치|조성|정비)\S* ?공사$|계약|타워|빌딩|고객|자산|플랫폼$|스토아 상품|시설공사|알라바마')
 Y1 = re.compile(r'2026|제 ?\d+ ?\(?당?\)? ?기 ?\(?(?:당 ?)?3 ?분기|당 ?(?:3 ?)?분?기|3 ?분기|누적'); Y0 = re.compile(r'20(?:1\d|2[0-5])|전 ?(?:분)?기')
 num = lambda c: (lambda m: float(m[1].replace(',', '')) if m else None)(re.fullmatch(r'\(?([\d,]*\d(?:\.\d+)?)\)?', c.strip()))
 pct = lambda c: (lambda m: float(m[1]) if m else None)(re.fullmatch(r'\(?(\d{1,3}(?:\.\d+)?) ?%?\)?', c.strip()))
@@ -40,16 +40,17 @@ def read(text, CO, key, me, rev):
         who = re.sub(r'^\W*[\d①-⑳가-하]*[.)]?\s*', '', next((l for l in reversed(pre) if l and '단위' not in l), ''))[-30:].strip(); who = who if 2 <= len(who) <= 18 and not re.search(r'매출|고객|거래처|현황|니다|기준', who) else ''
         HW = [(a, len(r)) for r in hd[:3] if not any(re.search(r'\d,\d{3}', x) for x in r) for a, x in enumerate(r) if len(x) < 24 and re.search(CAP.pattern + r'|거래처|매 출 처|^고객|업체명|발주처', x) and not re.search(r'비중|비율|금액|매출액', x)][:1]; gen = re.match(r'구 ?분$|회사|업체|거래|상호|기관', hd[0][0])
         if not HW and not gen: continue
+        rank = bool(HW) and re.fullmatch(r'(?:No|순 ?위|순 ?번|번 ?호)\.?', hd[0][0], re.I) and not re.search('상품명|제품명|품목', ht)   # 순위를 매겨 이름을 늘어놓은 표(프럼파스트: 1 | 그린씨엠 | 6.5%)는 법인 표시가 없어도 이름이다
         for l in L[i:j]:
-            c = [x.strip() for x in l.split('|')]; k = next((k for k, x in enumerate(c) if num(x) is not None and (k > 0)), None)
+            c = [x.strip() for x in l.split('|')]; k = next((k for k, x in enumerate(c) if (num(x) is not None or rank and pct(x) is not None and '%' in x) and (k > 0)), None)
             if k is None or k > 4 or re.search('자산|부채|차입', l): continue
-            N = [re.sub(r'\s*(?:\(\*?\d*\)|\[?주 ?\d+\)?\]?|\*+|등|외)$', '', x).strip() for x in c[:k]]; N = [x for x in N if x and x != '-' and 2 <= len(x) <= 40 and not BADN.search(x) and (key(x) in CO and len(key(x)) > 1 or CM.REAL.search(x)) and not re.search(r'[,·/]|및 ', re.sub(r'Co\., ?Ltd', '', x))]
+            N = [re.sub(r'\s*(?:\(\*?\d*\)|\[?주 ?\d+\)?\]?|\*+|등|외)$', '', x).strip() for x in c[:k]]; N = [x for x in N if x and x != '-' and 2 <= len(x) <= 40 and not BADN.search(x) and (key(x) in CO and len(key(x)) > 1 or CM.REAL.search(x) or rank and not re.search(r'\(수\)|^거래처|대리점|백화점|온라인|도매|소매|병원|약국|업체|직영|유통점|마트$|^\W*\d', x) and re.search(r'[가-힣]{2}|[A-Za-z]{3}', x)) and not re.search(r'[,·/]|및 ', re.sub(r'Co\., ?Ltd', '', x))]
             if len(N) != 1: continue
             n = N[0]; at = next(a for a, x in enumerate(c[:k]) if n in x); mny = int(bool(re.search(r'\s?(?:등|외)(?: ?\d+ ?개?(?:사|社|곳))?$', c[at])))
             if '' in c[at + 1:k]: continue   # 올해 칸이 비어 있고 지난해 숫자만 있는 줄 (스튜디오쏠쏠의 채널에이)
             if any(x == '-' for x in c[at + 1:k]) or len(re.findall(r'\(주\)|㈜|주식회사', n)) > 1 or n.count('(') != n.count(')'): continue   # 올해 칸이 '-'인 줄, 두 회사가 붙은 이름
             if HW and at not in (HW[0][0], HW[0][0] - (HW[0][1] - len(c))) or not HW and (at or re.fullmatch(r'[A-Z][A-Z &.]+', n) and key(n) not in CO): continue   # 매출처 칸에 있는 이름만
-            v = num(c[k]); p = None
+            v = num(c[k]); v = pct(c[k]) if v is None else v; p = None
             if '.' in c[k] and v <= 100 or '%' in c[k]: p, v = v, None
             else: p = next((pct(x) for x in c[k + 1:k + 2] if pct(x) is not None and ('%' in x or '.' in x or re.search('비율|비중|%', ht))), None)
             if v is not None and (not unit or v < 10): v = None

@@ -79,7 +79,9 @@ def adds(R, need):
                 if c >= 5 and abs(V[i]) > 0 and abs(s - V[i]) <= max(2, abs(V[i]) * 1e-6) and min(i, k) <= D <= max(i, k): return all(min(i, k) <= z <= max(i, k) for z in need)
                 k += step
     return False
+MIX = re.compile(r'손상차손(?:및|과|\(|,|/)+환입')   # '손상차손및환입': 이름만으로는 손실인지 되돌린 것인지 모른다. 현금흐름표의 더하고 빼는 부호로만 정한다 (NAVER)
 def one(x):
+    x = re.split(r'\n(?==== )', x)[0]   # 한 파일 뒤에 붙은 다른 보고서(2025년 사업보고서)는 읽지 않는다 (NAVER 4,241억, 412억)
     T = tables(x); con = any(t[2] and re.search('손익계산서|재무상태표', t[1]) for t in T) or '연결재무제표 주석' in x
     q2, y2, side = {}, {}, [0, 0]; T = [t for t in T if (t[2] if con else not t[2]) and not re.search(r'요약|배당|주식|감사|계열|부문', t[1])]; q, y, L, none = {}, {}, [], 0
     for st, h, _, u, head, R, pre in T:
@@ -91,14 +93,14 @@ def one(x):
             if S and any(k in S and re.search('잡손실|기부금|기타(?:의)?(?:영업외)?(?:비용|손실)', sq(n)) for n, v, k in R): side[1] = 1
             for n, v, k in R:
                 if rare2(n) and len(v) in (2, 4) and v[o] is not None and n not in q2: q2[n] = [v[o] * u, (v[1 - o] or 0) * u]; L.append(k)
-                if rare(n) and len(v) in (2, 4) and v[o] is not None and n not in q: q[n] = [round(sign(n) * v[o] * u, 3), round(sign(n) * (v[1 - o] or 0) * u, 3), k in S]; L.append(k)
+                if rare(n) and not MIX.search(sq(n)) and len(v) in (2, 4) and v[o] is not None and n not in q: q[n] = [round(sign(n) * v[o] * u, 3), round(sign(n) * (v[1 - o] or 0) * u, 3), k in S]; L.append(k)
         elif any(re.search('감가상각비', sq(r[0])) for r in R) and any(re.search('이자(?:비용|수익)', sq(r[0])) for r in R) and len(R) >= 6 and not re.search('성격', h + pre) and all(len(r[1]) in (1, 2) for r in R if any(z is not None for z in r[1])) and (len(R[0][1]) == 2 or re.search('당분기|당기|현금흐름표', head + pre + h)):
             if none or y: continue
             hit = [(i, r) for i, r in enumerate(R) if (rare(r[0]) or rare2(r[0])) and r[1] and r[1][0]]
             for _, (n, v, k) in hit:
                 if rare2(n): y2[n] = -v[0] * u; L.append(k)
             for _, (n, v, k) in hit:
-                if not rare2(n): y[n] = [round(sign(n) * abs(v[0]) * u, 3)]; L.append(k)
+                if not rare2(n): y[n] = [round((-v[0] if MIX.search(sq(n)) else sign(n) * abs(v[0])) * u, 3)]; L.append(k)
             if all(abs(r[1][0] * u) < .5 for _, r in hit) and adds(R, [i for i, _ in hit]): none = 1; L.append(st)
     # 석 달 값은 증명된 것만: 누적이 현금흐름표의 같은 줄과 같거나, 표를 더하면 합계와 맞을 때. 현금흐름표와 다르면 버린다(여러 표 가운데 다른 것을 읽었을 수 있다)
     Y9 = {sq(n): v[0] for n, v in y.items()}; q = {n: v for n, v in q.items() if (abs(abs(Y9[sq(n)]) - abs(v[1])) <= max(.02, abs(v[1]) * .01) if sq(n) in Y9 else v[2])}

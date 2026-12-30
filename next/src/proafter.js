@@ -1,8 +1,8 @@
 // 7월 뒤 큰일(bigafter.js)과 올해 새 주식으로 받은 돈을 질문과 대본에 붙이는 자리, 그리고 질문마다 하나씩 이어서 물을 말. 사실 문장은 bigafter.js 의 say 를 글자 그대로 쓴다. 여기서 새로 셈하지 않는다
 // 시험: node tools/test_after.mjs <묶음 파일>
 import {stateOf} from './prostate';
-import {bigAfter, capOf, SOLID} from './bigafter';
-import {alive, haltOf} from './live';
+import {bigAfter, capOf, SOLID, won as wonA} from './bigafter';
+import {alive, haltOf, wasOf, ASOF as ASOF9} from './live';
 import {inOf} from './kinev.js';
 import INK from './inkin.json' with {type: 'json'};   // 그룹 안에서만 오간 돈 (tools/inkin.py)
 const INKIN = {has: no => INK9.has(no) || !!inOf(no) && inOf(no) !== 'own'}, INK9 = new Set(INK);   // 공시 화면이 쓰는 표(kinev.js)와 같이
@@ -24,6 +24,8 @@ const ASK = {
   inv: x => (/(?<!팰)리스|임차/.test(x.t) ? '돈은 언제 나가고, 해마다 드는 비용은 얼마나 늘어납니까?' : land(x) ? '사는 까닭은 무엇이고, 돈은 어디에서 마련합니까?' : '돈은 어디에서 마련하고, 다 되면 매출은 얼마나 늘어납니까?'), ma: () => '사는 까닭은 무엇이고, 돈은 어디에서 마련합니까?', sell: () => '받은 돈은 어디에 쓰고, 팔고 나면 줄어드는 매출과 이익은 얼마입니까?',
   paid: x => (x.sub ? '이 돈은 어디에 쓰고, 이 회사가 넣는 몫은 얼마입니까?' : '이 돈은 어디에 쓰고, 지금 주주의 몫은 얼마나 줄어듭니까?'), cb: () => '이 돈은 어디에 쓰고, 주식으로 바뀌면 지금 주주의 몫은 얼마나 줄어듭니까?', coco: () => '한 해 이자는 얼마이고, 언제 갚을 생각입니까?', red: () => '자본금을 줄이는 까닭은 무엇이고, 그다음에 새로 돈을 모을 계획이 있습니까?',
   end: () => '해지로 빠지는 매출은 얼마이고, 무엇으로 채웁니까?', con: () => '이 매출은 언제부터 얼마씩 잡히고, 이익률은 지금 하는 일보다 높습니까?', law: () => '졌을 때 낼 돈을 얼마나 쌓아 두었습니까?', lend: () => '빌려주는 까닭은 무엇이고, 언제 돌려받습니까?', guar: x => (x.g === 'pre' ? '분양이 덜 되면 대신 갚을 돈은 얼마까지입니까?' : '그 회사가 못 갚으면 대신 낼 돈은 어디에서 마련합니까?'), loan: () => '이 돈은 어디에 쓰고, 무엇으로 갚습니까?', burn: () => '앞으로도 주식을 사서 없앨 계획이 있습니까?', buy: () => '산 주식은 없앱니까, 들고 갑니까?'};
+/* 고쳐서 금액이 바뀐 것은 바뀐 까닭부터 묻는다 */
+const WASQ = x => { const w = wasOf(x.no); if (!w?.a0) return ''; const over = x.e && x.e <= ASOF9; return x.k === 'con' ? (w.up ? '금액이 늘어난 까닭은 무엇이고, 늘어난 몫은 언제 매출로 잡힙니까?' : `금액이 줄어든 까닭은 무엇이고, ${over ? '이 계약에서 모두 얼마가 매출로 잡혔습니까?' : '지금까지 얼마가 매출로 잡혔습니까?'}`) : x.k === 'inv' ? (w.up ? '금액이 늘어난 까닭은 무엇이고, 늘어난 돈은 어디에서 마련합니까?' : '금액이 줄어든 까닭은 무엇이고, 줄인 만큼 덜 짓는 것입니까?') : ['paid', 'cb'].includes(x.k) && !w.up ? '모으려던 돈이 줄었는데, 무엇을 줄이고 모자라는 돈은 어디에서 마련합니까?' : ''; };
 const NEXT = {inv: '계획대로 안 되면 멈출 수 있는 돈은 얼마입니까?', ma: '이 회사의 매출과 이익은 언제부터 더해집니까?', sell: '더 팔 것이 남아 있습니까?', paid: '이 돈으로 언제까지 버틸 수 있습니까?', cb: '주식으로 바꿔 줄 값은 앞으로 더 내려갈 수 있습니까?', coco: '갚지 않으면 이자는 얼마나 오릅니까?', red: '주주총회는 언제입니까?', end: '이 계약에 이미 들인 돈은 얼마입니까?', con: '돈은 언제 받습니까?', law: '판결은 언제쯤 나옵니까?', lend: '담보를 받아 두었습니까?', guar: '그 회사는 지금 이익을 내고 있습니까?', loan: '이자는 한 해 얼마나 늘어납니까?', burn: '없애고 나면 남는 자기 주식은 얼마입니까?', buy: '더 살 돈이 남아 있습니까?'};
 const WHAT = {inv: '투자', ma: '지분 취득', sell: '매각', paid: '유상증자', cb: '사채', coco: '자본으로 쳐 주는 빚', red: '감자', end: '해지된 계약', con: '계약', law: '소송', lend: '빌려주는 돈', guar: '보증', loan: '늘린 단기 빚', burn: '자기 주식 소각', buy: '자기 주식 취득'};
 const amtIn = s => /((?:[\d,]+조)?(?: ?[\d,.]+억)?) 원/.exec(s)?.[1]?.trim();
@@ -33,7 +35,7 @@ export function afterOf(t, told, near = [], bought = []) {
     .sort((a, b) => (SOLID.has(b.k) - SOLID.has(a.k)) || (b.pe || b.pq / 4 || 0) - (a.pe || a.pq / 4 || 0)).filter((x, i, L) => L.findIndex(z => z.say.split('. ')[0] === x.say.split('. ')[0] || z.k === 'red' && x.k === 'red') === i).slice(0, 4);
 }
 /* 같은 갈래가 둘이면 둘째는 이어서 물을 말로 묻는다 */
-export const afterAsks = L => { const used = new Set(); return L.map(x => { const a0 = ASK[x.k](x), two = used.has(a0), ask = two ? NEXT[x.k] : a0; used.add(a0); const am = amtIn(x.say), n = /‘(.{2,26}?)’/.exec(x.say)?.[1] || (x.k === 'ma' ? /(?:^|, )(?:자회사 .{1,40}?[이가] )?((?:[^,]|, ?(?=(?:INC|LTD|LLC|CO|CORP|PTE)\b)){2,44}?) 지분을/i.exec(x.say)?.[1] : ''); return {id: `a:${x.k}:${x.no}`, k: `a:${x.k}`, sec: 'big', big: ORDER[x.k] + Math.min(.09, (x.pe || 0) / 1000), w: ORDER[x.k], g: '큰 일', tp: ['no' + x.no, ...(x.k === 'inv' ? ['iv' + x.no] : [])], tt: `${n ? `${n}${x.k === 'ma' ? ' 지분' : ''}` : WHAT[x.k]}${am ? ` ${am} 원` : ''}`, q: `${x.say} ${ask}`, ev: [[WHAT[x.k], am ? `${am} 원` : '', '']], docs: [['공시', x.no]], src: [[0, 0, x.t]], n: [two ? a0 : NEXT[x.k]]}; }); };
+export const afterAsks = L => { const used = new Set(); return L.map(x => { const a0 = WASQ(x) || ASK[x.k](x), two = used.has(a0), ask = two ? NEXT[x.k] : a0; used.add(a0); const w9 = wasOf(x.no), am = amtIn(w9?.a0 ? wonA(x.a) : x.say), n = /‘(.{2,26}?)’/.exec(x.say)?.[1] || (x.k === 'ma' ? /(?:^|, )(?:자회사 .{1,40}?[이가] )?((?:[^,]|, ?(?=(?:INC|LTD|LLC|CO|CORP|PTE)\b)){2,44}?) 지분을/i.exec(x.say)?.[1] : ''); return {id: `a:${x.k}:${x.no}`, k: `a:${x.k}`, sec: 'big', big: ORDER[x.k] + Math.min(.09, (x.pe || 0) / 1000), w: ORDER[x.k], g: '큰 일', tp: ['no' + x.no, ...(x.k === 'inv' ? ['iv' + x.no] : [])], tt: `${n ? `${n}${x.k === 'ma' ? ' 지분' : ''}` : WHAT[x.k]}${am ? ` ${am} 원` : ''}`, q: `${x.say} ${ask}`, ev: [[WHAT[x.k], am ? `${am} 원` : '', '']], docs: [['공시', x.no]], src: [[0, 0, x.t]], n: [two ? a0 : NEXT[x.k]]}; }); };
 /* 올해 새 주식으로 받은 돈. 같은 증자를 위에서 이미 말했으면 뺀다 */
 export function capAsk(t, said) {
   const c = capOf(t); if (!c || !c.ipo && said.some(s => /유상증자|새 주식/.test(s))) return null;

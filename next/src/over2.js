@@ -19,10 +19,13 @@ import {equitySay} from './pronote';
 import {rareSay, easy} from './nicname';
 import {agoOf, fySay, fyOf, noNum, wasOf} from './prowas';
 import {won, evFind} from './ProEvh';
-import {overOf, haltOf} from './live';
+import {stakeOf} from './stake';
+import {KICS} from './prokics';
+import LD9 from './longdebt.json' with {type: 'json'};
+import {overOf, haltOf, wasTag, isLate, lateOf, lateWhy} from './live';
 import {eaOf} from './pledge';
 import O9 from './once9.json' with {type: 'json'};   // tools/once9.py: 주석의 석 달 칸과 현금흐름표의 조정 줄
-import {isExt} from './evmore';
+import {isExt, isRen, rumOf} from './evmore';
 import {hide, ceoSay} from './people';
 import {verdict} from './nowbig';
 import {stateOf} from './prostate';
@@ -60,11 +63,18 @@ export function goods(P, t, f) {
 const LOAN = /차입금|차입부채|사채/, NEARB = /유동성|단기|^유동|1년/;
 /* 지난 결산 말이 달력의 어느 분기 칸인가, 이번 분기 말은 몇 월인가 (결산 달이 3으로 나누어떨어지지 않으면 분기가 한두 달 어긋난다) */
 const endOf = m => { const q = Math.ceil(m / 3); return q < 3 ? `2026Q${q}` : q === 3 ? '2025Q3' : YE; }, monOf = m => 9 - (m % 3 ? 3 - m % 3 : 0);
+/* 그 안에 든 사채의 이름과 금액: 긴 빚에서 1년 안에 갚을 빚으로 자리를 옮긴 전환사채가 없어진 것처럼 읽히지 않게 (제노코 44억) */
+const bond9 = (L, all) => { const A = (L || []).filter(z => /사채/.test(z[0]) && !/차입/.test(z[0]) && z[1] >= .5).sort((a, b) => b[1] - a[1]); return A.slice(0, 2).map(z => `${z[0].replace(/^유동성?|^비유동성?|의?(?:유동|비유동)성?(?:대체)?부분$|\(.*$/g, '') || '사채'} ${Math.abs(z[1] - all) < .1 ? '' : z[1] >= 1e4 ? `${Math.floor(Math.round(z[1]) / 1e4)}조 ${(Math.round(z[1]) % 1e4).toLocaleString('ko-KR')}억` : z[1] >= 10 ? `${Math.round(z[1]).toLocaleString('ko-KR')}억` : `${+z[1].toFixed(1)}억`}`.trim()).join(', '); };
 export function owes(P, t, D, bm) {
   const r = D?.[LQ]; if (!r) return null; const fm = +P.co[t][4] || 12, dec = fm === 12, dt0 = P.dt?.[t], fin = finOf(P, t), y = D[endOf(fm)], new9 = !y && dt0 && !dt0[2] && !dt0[3], dt = new9 ? dt0.map((v, i) => (i === 2 || i === 3 ? null : v)) : dt0, out = [], put = (id, tx, b, a, u) => { if (a != null) out.push({id, t: tx, b: b ?? null, a, u}); };
-  if (dt) { const nm = dt[7] && !/차입금과 사채/.test(dt[7]) ? `1년 안에 갚을 ${dt[7]}` : '1년 안에 갚을 빚'; put('n:due', nm, dt[3], dt[1]); if (dt[8] && out[0]) out[0].least = 1; }
-  if (!fin && dec) { const L = allMoves(bm).filter(x => x.m.z === 'bs' && LOAN.test(x.m.k.replace(/\s/g, '')) && !(NEARB.test(x.m.k.replace(/\s/g, '')) && !/비유동/.test(x.m.k)) && x.m.a >= 0 && x.m.b >= 0 && !(dt && Math.abs(x.m.b - dt[1]) < 1)).sort((a, b) => b.m.p - a.m.p)[0]; if (L) put(`j:y:${L.id}`, L.m.k.replace(/^\d+[.)]\s*|^[ⅠⅡⅢⅣⅤ가-하]\.\s*/, '').replace(/,? ?총액$/, ''), L.m.a, L.m.b); }
+  if (dt) { const nm = dt[7] && !/차입금과 사채/.test(dt[7]) ? `1년 안에 갚을 ${dt[7]}` : '1년 안에 갚을 빚'; put('n:due', nm, dt[3], dt[1]); if (dt[8] && out[0]) out[0].least = 1; if (out[0] && !fin) out[0].g = bond9(dt[5], dt[1]); }
+  const L = fin || !dec ? null : allMoves(bm).filter(x => x.m.z === 'bs' && LOAN.test(x.m.k.replace(/\s/g, '')) && !(NEARB.test(x.m.k.replace(/\s/g, '')) && !/비유동/.test(x.m.k)) && x.m.a >= 0 && x.m.b >= 0 && !(dt && Math.abs(x.m.b - dt[1]) < 1)).sort((a, b) => b.m.p - a.m.p)[0], ld = fin ? null : LD9[t];
+  /* 1년 넘게 남은 빚은 재무상태표의 비유동부채에서 모두 더한 것(tools/longdebt.py). 못 읽은 곳만 앞처럼 크게 움직인 줄로 (그리티 375억, 한세실업 1,119억) */
+  if (ld && (ld[0] > .5 || ld[1] > .5)) { put(L ? `j:y:${L.id}` : 'n:liab', '1년 넘게 남은 빚', new9 ? null : ld[1], ld[0]); out.at(-1).g = bond9(ld[2], ld[0]); if (ld[3]) out.at(-1).least = 1; }
+  else if (!ld && L) put(`j:y:${L.id}`, L.m.k.replace(/^\d+[.)]\s*|^[ⅠⅡⅢⅣⅤ가-하]\.\s*/, '').replace(/,? ?총액$/, ''), L.m.a, L.m.b);
   if (dt) put('n:rdy', '바로 쓸 돈', dt[2], dt[0]);
+  for (const z of stakeOf(t).slice(0, 1)) if (!(z.n.length > 30)) { put('n:assets', `${z.n} 지분 ${z.h}%`, new9 ? null : z.b || null, z.a); if (out.at(-1)) out.at(-1).g = `자기자본의 ${Math.round(z.p)}%`; }
+  { const k = KICS[t], p1 = v => `${(+v).toFixed(1)}%`; if (k) { put('n:liab', k[4] ? '지급여력비율, 경과조치 적용 후' : '지급여력비율', k[1], k[0], 'pct'); out.at(-1).g = [k[4] ? `적용 전 ${p1(k[4])}` : '', k[6] ? '잠정치' : ''].filter(Boolean).join(', '); } }
   if (!dt) { if (fin) put('n:assets', '자산총계', y?.assets, r.assets); put('n:liab', '부채총계', y?.liab, r.liab); if (fin) put('n:eq', '자본총계', y?.eq, r.eq); else put('n:cash', '현금성자산', y?.cash, r.cash); }
   if (!fin) { if (r.debt != null) put('n:debt', '부채비율', y?.debt, r.debt, 'pct'); else if (r.eq != null) put('n:eq', '자본총계', y?.eq, r.eq); }
   return out.length ? {h: fin ? '자산과 빚' : '빚과 현금', was: dec ? '작년 말' : '지난 결산 말', now: `${monOf(fm)}월 말`, r: out, two: out.some(x => x.b != null)} : null;
@@ -106,7 +116,7 @@ const side9 = v => (v < 0 ? '손실' : '이익'), amt9 = v => `${Math.abs(v) < 1
 const RARE9 = /처분|손상|환입|소송|배상|보험차익|재해|염가|채무(?:면제|조정)|위약|매각|과징금|퇴직/, NOT9 = /중단 ?영업|감가상각|주당|포괄|현금/;
 export function onceRows(rows, grp) { const stop = (grp || []).find(g => g[0] === '중단영업'); return [...(stop && Math.max(Math.abs(stop[1]), Math.abs(stop[2])) >= .5 ? [['중단영업손익', stop[1], stop[2]]] : []), ...(rows || []).filter(r => RARE9.test(r[0].replace(/\s/g, '')) && !NOT9.test(r[0].replace(/\s/g, '')) && !/(?:매각|처분|매입|취득)(?:대금|금액|가액)?$/.test(r[0].replace(/\s|\([^)]*\)/g, '')))]; }   // '유형자산매각'만 적은 줄은 특수관계자에게 판 값이지 이익이 아니다 (삼익THK)
 /* 주석의 이름과 값(이익 +, 손실 −)을 한 마디로 */
-const w9 = ([n, v]) => { const minus = /손실|손상|차손|전입|비용|배상(?!.*수익)|과징금|벌금|퇴직금/.test(n) && !/환입/.test(n), e = easy(n, v); return v === 0 ? '' : minus && v > 0 || !minus && v < 0 ? `앞서 잡은 ${e} 되돌림 ${amt9(v)}` : `${e} ${amt9(v)}`; };
+const w9 = ([n0, v]) => { const n = /손상차손(?:및|과|\(|,|\/)+환입/.test(n0.replace(/\s/g, '')) ? n0.replace(/\s/g, '').replace(/손상차손.*$/, v < 0 ? '손상차손' : '손상차손환입') : n0, minus = /손실|손상|차손|전입|비용|배상(?!.*수익)|과징금|벌금|퇴직금/.test(n) && !/환입/.test(n), e = easy(n, v); return v === 0 ? '' : minus && v > 0 || !minus && v < 0 ? `앞서 잡은 ${e} 되돌림 ${amt9(v)}` : `${e} ${amt9(v)}`; };
 const top9 = L => { const seen = []; return [...L].sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).filter(r => Math.abs(r[1]) >= .5 && !seen.some(v => Math.abs(v - Math.abs(r[1])) < .06) && seen.push(Math.abs(r[1]))); };
 function noteOnce(t, ni, fm) {
   const z = O9[t]; if (!z) return null; const q = top9((z.q || []).map(r => [r[0], r[1]])), y = top9([...(z.y || []), ...(z.q || []).filter(r => !(z.y || []).some(k => k[0].replace(/\s/g, '') === r[0].replace(/\s/g, ''))).map(r => [r[0], r[2]])]), per = fm === 12 ? '1~9월' : '이번 사업연도에 9월까지', more = L => (L.length > 2 ? ` 이 밖에 ${L.length - 2}가지가 더 있어요.` : ''), say = L => L.slice(0, 2).map(w9).join(', ');
@@ -128,13 +138,13 @@ export const FROM = '20260101';
 const raw = (i, k) => (i?.raw || []).find(x => x[0] === k)?.[1] || '', short = (s, n) => { if (s.length <= n) return s; let c = s.slice(0, n - 1).replace(/\s\S{0,6}$/, '').trim(); if (c.split('(').length > c.split(')').length) c = c.slice(0, c.lastIndexOf('(')).trim() || c; return `${c}…`; }, d2 = d => `${d.slice(2, 4)}.${d.slice(4, 6)}${d.slice(6) === '00' || d.length < 8 ? '' : `.${d.slice(6)}`}`;
 export {d2};
 /* 끝났거나 없어진 일은 뒤로. 과징금 취소 판결(rid)은 그 자체가 올해 일이라 그대로 둔다. 올해 맺어 올해 끝난 계약도 올해 일이다 */
-const done = x => { const o = overOf(x.no); return x.off || o?.k === 'quit' ? .15 : x.i && ['buy', 'loan', 'guar'].includes(x.ty) && x.i.end && x.i.end <= ASOF ? .4 : o && !['rid', 'held'].includes(o.k) ? .3 : 1; };
+const done = x => { const o = overOf(x.no); return x.off || o?.k === 'quit' ? (['paid', 'cb', 'merge', 'ma'].includes(x.ty) && !x.sub ? .5 : .15) : x.i && ['buy', 'loan', 'guar'].includes(x.ty) && x.i.end && x.i.end <= ASOF ? .4 : o && !['rid', 'held'].includes(o.k) ? .3 : 1; };
 const who9 = i => String(i.who || '').replace(/\((?:주|유)\)|㈜|주식회사 ?/g, '').replace(/\s+/g, ' ').trim();
 const goal = (i, x) => { if (x?.same) return ''; const s = num0(raw(i, '투자 목적') || raw(i, '차입 목적') || raw(i, '목적') || raw(i, '사유')).replace(/\s+/g, ' ').replace(/^[-·*\d.)\s]+|[.\s]+$/g, '').split(/ [-·] /)[0]; return s.length > 3 && s.length <= 60 && !/[:\[]|당사|^(?:해당|없음|기타)/.test(s) ? hide(i.no, s) : ''; };
 function tail(x) {
-  const i = x.i; if (!i) return ''; const by = i.sub ? `자회사${i.sub === '자회사' ? '' : ` ${i.sub.replace(/[,\s]*…$/, '')}`}의 일` : '', R = x.same ? `더하면 ${['con', 'end'].includes(i.ty) ? '최근 한 해 매출' : '자기자본'}의 ${x.p9 >= 10 ? Math.round(x.p9) : +x.p9.toFixed(1)}%` : rateOf(i), w = short(who9(i), 34), own = raw(i, '거래 뒤 지분율'), now = overOf(x.no)?.tag || '', J = (...a) => [x.off ? '거둬들임' : now, x.old9 || '', by, ...a].filter(Boolean).join(', ');
+  const i = x.i; if (!i) return ''; const by = i.sub ? `자회사${i.sub === '자회사' ? '' : ` ${i.sub.replace(/[,\s]*…$/, '')}`}의 일` : '', R = x.same ? `더하면 ${['con', 'end'].includes(i.ty) ? '최근 한 해 매출' : '자기자본'}의 ${x.p9 >= 10 ? Math.round(x.p9) : +x.p9.toFixed(1)}%` : rateOf(i), w = short(who9(i), 34), own = raw(i, '거래 뒤 지분율'), now = overOf(x.no)?.tag || '', J = (...a) => [x.off ? '거둬들임' : now, x.old9 || '', by, !x.off && !x.chg && !x.same ? wasTag(x.no, i.ty) : '', ...a].filter(Boolean).join(', ');
   switch (i.ty) {
-    case 'con': case 'end': return J(w && `상대 ${w}`, !i.sub && R); case 'guar': return J(w && (/^금전/.test(i.t) ? `${w}에 빌려줌` : !['site', 'pre', 'deal', 'lease', 'ship'].includes(i.gk) && /^채무보증|^담보|인수/.test(i.t) ? `${w}의 빚` : w), !i.sub && R);
+    case 'con': case 'end': return J(isRen(x.no) && '있던 계약이 자동으로 이어짐', w && `상대 ${w}`, !i.sub && R); case 'guar': return J(w && (/^금전/.test(i.t) ? `${w}에 빌려줌` : !['site', 'pre', 'deal', 'lease', 'ship'].includes(i.gk) && /^채무보증|^담보|인수/.test(i.t) ? `${w}의 빚` : w), !i.sub && R);
     case 'ma': case 'sell': return J(own && `거래 뒤 지분율 ${own}`, !own && !i.sub && R); case 'inv': case 'loan': case 'buy': case 'unbuy': case 'give': case 'burn': case 'paid': case 'cb': case 'coco': case 'cbback': case 'loss': return J(!i.sub && R, goal(i, x));
     case 'div': { const o = raw(i, '한 주에 (보통주)'); return J(o && `보통주 한 주에 ${o.replace(/ ?원$/, '')}원`, i.end && `${+i.end.slice(4, 6)}월 ${+i.end.slice(6)}일에 지급`); }
     case 'law': { const v = verdict(i.no); return overOf(x.no)?.k === 'rid' ? [by, `취소 판결이 났음. 앞서 매겨진 과징금 ${won(x.rid || i.a0 || i.amt)}${x.p9 >= .1 ? `, 자기자본의 ${x.p9 >= 10 ? Math.round(x.p9) : +x.p9.toFixed(1)}%` : ''}`].filter(Boolean).join(', ') : J(v ? short(v, 60) : !i.sub && R); }   // 소송을 낸 사람의 이름은 적지 않는다. 원문은 누르면 옆 칸에
@@ -144,6 +154,7 @@ function tail(x) {
     case 'etc': if (/^주식 ?병합/.test(i.t)) return J(raw(i, '주식 수').replace(' → ', '를 ').replace(/주$/, '주로 줄임'), i.end && `새 주식 상장 ${d2(i.end)}`, x.halt && `${x.halt}부터 거래가 멈춰 있음`); break;
     case 'stop': if (['held', 'void'].includes(overOf(x.no)?.k)) return J(R && `걸린 것은 ${R}`); if (/^중대재해/.test(i.t)) return J(raw(i, '다치거나 숨진 사람')); break;
   }
+  if (isLate(i)) return J(lateWhy(i)); if (rumOf(i.no)) return J(short(rumOf(i.no).s, 150));
   const e0 = evLine(i), pre = `자회사${i.sub === '자회사' ? '' : ` ${i.sub}`}의 일. `, e = i.sub && e0.startsWith(pre) ? e0.slice(pre.length) : e0; return J(/당사/.test(e) ? '' : short(saidOf(i.no) || e, /안내였어요|이어서 넘겨야/.test(e) ? 170 : 70));
 }
 /* '기타 시장 안내 (관리종목지정우려종목) (주가 1,000원 미달)'처럼 괄호가 이어진 제목: 괄호를 풀어 쉼표로 잇는다. 붙여 쓴 말은 띄운다 */
@@ -166,7 +177,7 @@ export function pctOf(P, t, i, a0) {
 export const BIG = 10;
 const MONEY = new Set([...LOWK, 'lic']), LESS = i => (i.ty === 'guar' && isExt(i.no) || i.ty === 'loan' && /만기 ?연장|기간 ?연장|대환|차환/.test(raw(i, '차입 목적')) ? .5 : i.ty === 'div' ? .5 : 1);
 export function yearAll(P, t, X) {
-  const now9 = stateOf(t).some(z => z.live), past = x => (now9 ? 1 : x.ty === 'mkt' ? .02 : x.ty === 'reorg' && !x.sub ? .3 : 1);   /* 지금은 풀린 거래소 조치와 끝난 회생은 뒤로 */
+  const now9 = stateOf(t).some(z => z.live), past = x => (now9 || isLate(x.i) ? 1 : x.ty === 'mkt' ? .02 : x.ty === 'reorg' && !x.sub ? .3 : 1);   /* 지금은 풀린 거래소 조치와 끝난 회생은 뒤로 */
   const A = topEv(P, t, X || [], {from: FROM, min: .3}).filter(x => x.d >= FROM && !(x.ty === 'div' && x.sub) && x.ty !== 'perf').map(x => ({...x, i: x.i || (x.no && evFind(t, x.no)) || null})), c = capItem(t);
   if (c?.ipo && !A.some(x => x.ty === 'paid')) A.push({...c, no: '', d: '', i: null, cap: 1});
   /* 위의 셈이 뺀 것도 금액이 있으면 넣는다. 이미 끝난 자기 주식 신탁 같은 것은 done 이 뒤로 보낸다 */
@@ -184,7 +195,7 @@ export function yearAll(P, t, X) {
     const w = m && p ? Math.min(p, 290) * (i ? LESS(i) : 1) + p / 1e6 : x.ty === 'red' && x.sub ? 6 : x.ty === 'red' && p ? Math.max(p * 1.2, p < 5 ? 0 : 20) : x.ty === 'div' ? x.w * .5 : m ? Math.min(x.w || .05, 9) : x.w;
     x.w9 = Math.max(x.ty === 'mkt' && /미진행/.test(i?.t || '') ? w * .1 : w, x.low ? .05 : 0) * done(x) * past(x); if (x.w9 > 0) L.push(x);
   }
-  L.sort((a, b) => b.w9 - a.w9); const fam = x => (x.ty === 'reorg' || x.ty === 'mkt' || /^자산재평가/.test(x.i?.t || '') ? /자산재평가|회생|파산|미지급|부도|상장폐지|실질심사|관리종목|거래 ?정지|채권은행/.exec(x.i?.t || x.s)?.[0].replace(' ', '') || '' : ''), newest = {}, seen = new Set(); for (const x of L) { const f = fam(x); if (f && !(newest[f]?.d >= x.d)) newest[f] = x; }
+  L.sort((a, b) => b.w9 - a.w9); const fam = x => (isLate(x.i) ? '불성실' : x.ty === 'reorg' || x.ty === 'mkt' || /^자산재평가/.test(x.i?.t || '') ? /자산재평가|회생|파산|미지급|부도|상장폐지|실질심사|관리종목|거래 ?정지|채권은행/.exec(x.i?.t || x.s)?.[0].replace(' ', '') || '' : ''), newest = {}, seen = new Set(); for (const x of L) { const f = fam(x); if (f && !(newest[f]?.d >= x.d)) newest[f] = x; }
   const cut1 = x => (x.ty === 'red' || /^주식 ?병합/.test(x.i?.t || '')) && !x.sub, red = L.some(cut1), hz = red && haltOf(X); if (hz) { const x = L.find(cut1); x.halt = hz; }
   const own = L.some(x => x.ty === 'own' && /^최대주주 변경$/.test(x.i?.t || ''));
   /* 갈래, 제목, 상대가 같은 것이 여럿이면 한 줄로 모아 몇 건인지 적는다. 크기는 더한 값으로 (메리츠금융지주 신탁 7,000억 두 번) */
@@ -193,14 +204,15 @@ export function yearAll(P, t, X) {
   for (const h of G.values()) if (h.same) { h.sum = [h, ...h.same].reduce((s, z) => s + z.i.amt, 0); h.p9 = [h, ...h.same].reduce((s, z) => s + z.p9, 0); if (h.p9 >= BIG) h.w9 = Math.max(h.w9, Math.min(h.p9, 290) * LESS(h.i) * done(h)); }
   for (let k = L.length - 1; k >= 0; k--) if (L[k].dup) L.splice(k, 1);
   L.sort((a, b) => b.w9 - a.w9);
-  return L.filter(x => { const f = fam(x); if (f && newest[f] !== x) return false;
+  const pin = R => { const z = lateOf(X), k = z && (z.i.d >= '20260701' || z.p >= 10) ? R.findIndex(x => x.no === z.i.no) : -1; if (k > 2) R.splice(2, 0, R.splice(k, 1)[0]); return R; };   // 불성실공시는 상장에 걸린 일이라 셋 안에 (판타지오)
+  return pin(L.filter(x => { const f = fam(x); if (f && newest[f] !== x) return false;
     if (red && x.ty === 'mkt' && /거래 ?정지/.test(x.i?.t || '') && /자본감소|감자|병합/.test(x.i?.t || '')) return false;   // 감자하느라 멈춘 것은 감자와 한 일
     if (own && x.ty === 'own' && !/^최대주주 변경$/.test(x.i?.t || '')) return false;
-    const h = ['cb', 'cbback'].includes(x.ty) && /제?\d+회/.exec(x.i?.t || '')?.[0], k = x.ty === 'merge' && x.i ? `merge|${x.i.t}` : x.i?.amt && (x.i.sub || ['ma', 'paid', 'cb', 'coco'].includes(x.ty)) ? `${h || ''}${x.i.amt}|${x.d}` : `${x.ty}|${x.i?.amt || ''}|${x.d}|${x.i?.t || x.id}`; if (seen.has(k)) return false; seen.add(k); return true; });
+    const h = ['cb', 'cbback'].includes(x.ty) && /제?\d+회/.exec(x.i?.t || '')?.[0], k = x.ty === 'merge' && x.i ? `merge|${x.i.t}` : x.i?.amt && (x.i.sub || ['ma', 'paid', 'cb', 'coco'].includes(x.ty)) ? `${h || ''}${x.i.amt}|${x.d}` : `${x.ty}|${x.i?.amt || ''}|${x.d}|${x.i?.t || x.id}`; if (seen.has(k)) return false; seen.add(k); return true; }));
 }
 /* 셋. 크기 차례로 고르고, 보일 때는 새것이 위. 셋 밖에 10%를 넘는 것이 몇 건 더 있는지는 yearMore */
 const line = x => ({id: `e:${x.id}`, no: x.no, d: x.d ? d2(x.d) : '올해', t: x.cap ? '상장하며 새 주식을 팔아 받은 돈' : (x.same ? title(x).replace(x.same.every(z => z.i.t === x.i.t) ? /$^/ : / ?제?\d+회(?=[,\s]|$)/, '').trim() + `, 올해 ${x.same.length + 1}건` : title(x)), s: x.cap ? '' : x.chg ? [x.old9, `금액이 ${won(x.chg[0] * 1e8)}에서 ${won(x.chg[1] * 1e8)}으로 바뀜`].filter(Boolean).join(', ') : tail(x), a: x.cap ? capAmt(x) : x.rid ? '' : amount(x), x});
-const big9 = x => !x.off && (x.p9 >= BIG || !MONEY.has(x.ty) && x.w9 >= 60);
+const big9 = x => (!x.off || x.p9 >= BIG) && (x.p9 >= BIG || !MONEY.has(x.ty) && x.w9 >= 60);
 export const yearEv = (P, t, X, n = 3) => yearAll(P, t, X).slice(0, n).sort((a, b) => ((a.d || '0') < (b.d || '0') ? 1 : -1)).map(line);
 export const yearMore = (P, t, X, n = 3) => yearAll(P, t, X).slice(n).filter(big9).length;
 const capAmt = x => /([\d,.조 ]+억) 원/.exec(x.s)?.[1]?.trim() || '';
@@ -209,6 +221,7 @@ const capAmt = x => /([\d,.조 ]+억) 원/.exec(x.s)?.[1]?.trim() || '';
 export function daysOf(P, t, X) {
   const f = firstDay(t, X, P.co[t], v => won(v)), L = comeOf(t, X), e = due(P.co[t], ASOF, t), out = [], put = z => z && !out.some(o => o.d === z.d && o.t === z.t) && out.length < 2 && out.push(z), S = sizeOf(P, t);
   const cell = x => { const i = x.i, T = i && ['ma', 'sell', 'merge', 'con', 'inv', 'cb', 'guar'].includes(i.ty) ? short(i.t, 40) : ''; return {id: `d:${x.no}`, no: x.no, d: x.d, t: x.k === 'liq' && x.d <= ASOF ? '정리매매가 끝나는 날' : x.k === 'liq' ? '정리매매가 시작되는 날' : x.w, s: T, a: x.amt ? won(x.amt) : '', x}; };
+  { const l9 = L.find(z => z.k === 'dec' && /불성실|90거래일째/.test(z.w)); if (l9) put(cell(l9)); }   // 상장에 걸린 날은 늘 (판타지오 1월 15일, 랩지노믹스 1월 19일)
   if (f && f.id !== 'due') { const N = L.filter(x => left(x.d) <= 120), x = N.find(z => z.no === f.no && f.id === `day${z.no}` && (z.r <= 3 || true)); const x2 = N.filter(z => z.no === f.no).find(z => f.s.includes(z.w)) || x; if (x2) { const b = N[0]; if (b && b.d < x2.d) put(cell(b)); put(cell(x2)); } }
   if (e) put({id: 'j:y:due', no: '', d: e[0], t: `${e[1]}를 내야 하는 마지막 날`, s: '', a: ''});
   const big = L.filter(x => ['inv', 'con'].includes(x.k) && !x.i?.sub && x.amt && (x.k === 'inv' ? S.eq && x.amt / 1e8 / S.eq >= .1 : S.rev && x.amt / 1e8 / S.rev >= .1)).sort((a, b) => b.amt - a.amt)[0]; if (big) put(cell(big));

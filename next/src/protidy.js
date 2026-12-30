@@ -1,6 +1,7 @@
 // 개요의 되풀이를 줄이고 첫 줄을 만든다. 숫자를 새로 만들지 않는다: 이미 적은 금액을 빼거나, 같은 문장을 한 번만 남기거나, 방향만 말한다. 시험: node tools/test_tidy.mjs
 import {niName, niFrom, netOf} from './nicname.js';
 import {fair, hedged} from './proniask.js';
+import {HEDGE} from './proopw.js';
 import {won} from './proopw.js';
 const ok = (...a) => a.every(v => v != null && isFinite(v)), bat = s => { const c = String(s).replace(/(?:\([^)]*\))+$|[^가-힣A-Za-z0-9]+$/g, '').trim().at(-1)?.charCodeAt(0); return c >= 0xac00 && c <= 0xd7a3 ? (c - 0xac00) % 28 : 0; };
 const eun = s => s + (bat(s) ? '은' : '는'), iga = s => s + (bat(s) ? '이' : '가'), yeyo = s => s + (bat(s) ? '이에요' : '예요'), sq = s => String(s).replace(/[^가-힣A-Za-z0-9.%−]/g, '');
@@ -44,11 +45,18 @@ const opSay = x => { const z = top(x); if (!z || x.L.some(q => q.k === 'cost') |
 const N0 = (r, y) => ok(r.ni, y.ni) && Math.abs(r.ni - y.ni) >= .1;
 /* 늘린 것과 줄인 것이 서로 크게 지웠으면 양쪽에서 가장 큰 묶음을 하나씩 */
 const GRN = {'영업이익': '영업이익', '금융손익': '금융손익', '기타손익': '기타손익', '법인세': '세금', '지분법과 관계기업': '지분법 이익', '중단영업': '그만두기로 한 사업'};
-const both = (W, r, y) => { const L = [['영업이익', r.op, y.op], ...(W?.g || [])].map(([n, a, b]) => ({n: GRN[n] || n, d: a - b})), up = L.filter(x => x.d > 0).sort((a, b) => b.d - a.d)[0], dn = L.filter(x => x.d < 0).sort((a, b) => a.d - b.d)[0]; return !(up && dn) ? '' : r.ni < y.ni ? `순이익을 가장 크게 줄인 것은 ${dn.n}(${won(-dn.d)}), 가장 크게 늘린 것은 ${up.n}(${won(up.d)})이에요.` : `순이익을 가장 크게 늘린 것은 ${up.n}(${won(up.d)}), 가장 크게 줄인 것은 ${dn.n}(${won(-dn.d)})이에요.`; };
+const both = (W, r, y) => { const L = [['영업이익', r.op, y.op], ...(W?.g || [])].map(([n, a, b]) => ({n: GRN[n] || n, d: a - b})), up = L.filter(x => x.d > 0).sort((a, b) => b.d - a.d)[0], dn = L.filter(x => x.d < 0).sort((a, b) => a.d - b.d)[0]; return !(up && dn) ? '' : r.ni < y.ni ? `순이익을 가장 크게 줄인 것은 ${dn.n}(${won(-dn.d)}), 늘린 것은 ${up.n}(${won(up.d)})이에요.` : `순이익을 가장 크게 늘린 것은 ${up.n}(${won(up.d)}), 줄인 것은 ${dn.n}(${won(-dn.d)})이에요.`; };
+/* 환율과 파생상품이 서로 메우는 회사: 하나를 떼어 까닭이라고 하지 않고, 재무 탭과 같은 자리에서 가장 크게 움직인 묶음과 두 손익이 거꾸로 움직인 것을 함께 말한다 (LIG디펜스앤에어로스페이스: 기타손익 66억 → 1,063억 손실) */
+const SDW = v => (Math.abs(v) < .05 ? '0원' : `${wn(v)} ${v < 0 ? '손실' : '이익'}`), HGEN = '환율과 파생상품 손익은 서로 메우는 쪽으로 움직여서 하나만 까닭으로 꼽지 않았어요.';
+export function hedgeSay(W, r, y) {
+  const T = r.ni - y.ni, L = [['영업이익', r.op, y.op], ...(W?.g || [])].map(([n, a, b]) => ({n: GRN[n] || n, a, b, d: a - b})), g0 = L.filter(x => x.d * T > 0).sort((p, q) => Math.abs(q.d) - Math.abs(p.d))[0]; if (!g0 || Math.abs(g0.d) < Math.abs(T) * .35) return HGEN;
+  const los = r.ni < 0 && y.ni < 0, H = (W?.th || []).filter(z => z[0] === 'fx' || HEDGE.test(z[1])), leg = f => H.filter(f).reduce((s, z) => [s[0] + z[2], s[1] + z[3]], [0, 0]), F = leg(z => z[0] === 'fx'), D = leg(z => z[0] !== 'fx'), pr = Math.abs(F[0] - F[1]) >= 1 && Math.abs(D[0] - D[1]) >= 1 && (F[0] - F[1]) * (D[0] - D[1]) < 0;
+  return `${los ? `손실을 가장 크게 ${T > 0 ? '줄인' : '키운'}` : `가장 크게 ${T > 0 ? '늘린' : '줄인'}`} 것은 ${yeyo(g0.n)}(${g0.n === '세금' ? `${wn(g0.b)} → ${wn(g0.a)}` : `${g0.a * g0.b > 0 ? wn(g0.b) : SDW(g0.b)} → ${SDW(g0.a)}`}). ${pr ? '환율과 파생상품은 거꾸로 움직였어요.' : '환율과 파생상품 손익은 서로 메우는 쪽으로 움직였어요.'}`;
+}
 export function gist(r, y, G, mix, W) {
   if (!r || !y) return ''; const R = dir(r.rev, y.rev), O = dir(r.op, y.op), N = dir(r.ni, y.ni), all = G.flatMap(g => g.a), A = [];
   if (R && O) A.push(good(R) && good(O) && R[0] === 'u' && O[0] === 'u' ? `매출과 영업이익이 모두 늘었어요.` : /^dn/.test(R) && /^dn/.test(O) ? `매출과 영업이익이 모두 줄었어요.` : `${MID[R]('매출')}, ${FIN[O]('영업이익')}.`); else if (R) A.push(`${FIN[R]('매출')}.`); else if (O) A.push(`${FIN[O]('영업이익')}.`);
   const ow = all.find(x => /opw$/.test(x.id)), n0 = niName(W, r, y), nn = fair(W, n0); if (N0(r, y)) A.push(niFrom(r, y));
-  if (!A.length) return ''; if (nn) A.push(nn.say); else if (n0) A.push(hedged(W, n0) || n0.k !== 'op' && netOf(W) ? '환율과 파생상품 손익은 서로 메우는 쪽으로 움직여서 하나만 까닭으로 꼽지 않았어요.' : n0.k === 'op' ? '' : both(W, r, y)); if (!A.at(-1)) A.pop(); if ((!nn || nn.k === 'op') && O && O !== 'eq' && !/1$/.test(O)) { const s = ow && opSay({...ow, los: r.op < 0 && y.op < 0}); if (s) { if (nn) A.pop(); A.push(s); } }
+  if (!A.length) return ''; if (nn) A.push(nn.say); else if (n0) A.push(hedged(W, n0) || n0.k !== 'op' && netOf(W) ? hedgeSay(W, r, y) : n0.k === 'op' ? '' : both(W, r, y)); if (!A.at(-1)) A.pop(); if ((!nn || nn.k === 'op') && O && O !== 'eq' && !/1$/.test(O)) { const s = ow && opSay({...ow, los: r.op < 0 && y.op < 0}); if (s) { if (nn) A.pop(); A.push(s); } }
   if (mix) A.push(`${iga(mix.head)} 섞인 숫자예요.`); return A.join(' ').replace(/에서 (?:순손실 |순이익 )?0원으로/, '에서 거의 0원으로').replace(/ 그 속의 어느 줄 때문인지는 보고서의 표만으로 가릴 수 없어요\./, m => (all.some(x => /^주석에서 순이익을/.test(x.s)) ? '' : m)).replace(/매출은 비슷한 적자고/, '매출은 아직 거의 없고').replace(/매출은 비슷한 적자예요/, '매출은 아직 거의 없어요').replace(/매출(은|이) 적자로 바뀌/, '매출$1 마이너스로 바뀌').replace(/매출은 흑자로 바뀌고/, y.rev < 0 ? '매출은 플러스로 바뀌고' : '1년 전에는 거의 없던 매출이 생기고').replace(/매출은 흑자로 바뀌었어요/, y.rev < 0 ? '매출은 플러스로 바뀌었어요' : '1년 전에는 거의 없던 매출이 생겼어요');
 }
