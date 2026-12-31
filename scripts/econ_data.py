@@ -80,8 +80,13 @@ def fill():
     G = "&geo=EA&geo=EA20&geo=EA21&sinceTimePeriod=2015-01&format=JSON"
     eu("hicp1", "prc_hicp_manr?coicop=CP00&unit=RCH_A" + G); eu("hicp2", "prc_hicp_minr?coicop18=TOTAL&unit=RCH_A" + G); eu("unert", "une_rt_m?s_adj=SA&age=TOTAL&unit=PC_ACT&sex=T" + G)
     return {"f": O}
+def h10():
+    O = {}
+    for c, p in {"TWD": "ta", "DKK": "dn", "NOK": "no", "CNY": "ch", "CAD": "ca", "CHF": "sz", "GBP": "uk", "JPY": "ja", "EUR": "eu", "KRW": "ko", "INR": "in", "BRL": "bz"}.items():
+        t = get(f"https://www.federalreserve.gov/releases/h10/hist/dat00_{p}.htm").decode("latin-1"); r = re.findall(r"(\d{1,2}-[A-Z]{3}-\d{2})\s*</t[hd]>\s*<td[^>]*>\s*([\d.]+|ND)", t, re.I); r = [x for x in r if x[1] != "ND"]; O[c] = r[-260:]
+    return {"r": O}
 os.makedirs(OUT, exist_ok=True)
-for k, f in (("wb", wb), ("cot", cot), ("eia", eia), ("ctry", ctry), ("oecd", oecd), ("fill", fill)):
+for k, f in (("wb", wb), ("cot", cot), ("eia", eia), ("ctry", ctry), ("oecd", oecd), ("fill", fill), ("h10", h10)):
     try: d = f(); json.dump({"at": time.strftime("%Y-%m-%d"), **d} if k != "cot" else {"at": time.strftime("%Y-%m-%d"), "m": d}, open(f"{OUT}/{k}.json", "w"), ensure_ascii=False, separators=(",", ":")); print(k, "ok", os.path.getsize(f"{OUT}/{k}.json"))
     except Exception as e: err[k] = f"{type(e).__name__}: {e}"; print(k, err[k])
-json.dump({"at": time.strftime("%Y-%m-%d %H:%M"), "err": err}, open(f"{OUT}/state.json", "w"), ensure_ascii=False); sys.exit(1 if len(err) == 6 else 0)
+json.dump({"at": time.strftime("%Y-%m-%d %H:%M"), "err": err}, open(f"{OUT}/state.json", "w"), ensure_ascii=False); sys.exit(1 if len(err) == 7 else 0)
