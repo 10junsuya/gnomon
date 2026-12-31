@@ -1,0 +1,38 @@
+name: 한국 증권신고서 고친 기록 모으기 (OpenDART)
+
+# 금융감독원 요구로 고친 증권신고서의 정정 전과 후를 data-kr-corrections 가지에 쌓아요. AI 를 쓰지 않아요.
+on:
+  workflow_dispatch:
+  push:
+    branches: [kr-corrections]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kr-corrections
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: 받기
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          KR_CALLS: "60"
+        run: |
+          mkdir -p /tmp/prev; git clone -q --depth 1 --branch data-kr-corrections "https://github.com/${{ github.repository }}.git" /tmp/pr 2>/dev/null && mv /tmp/pr/corrections/* /tmp/prev/ || true
+          python -u scripts/kr_corrections.py
+      - name: 저장
+        run: |
+          cd /tmp/out; ls -la corrections
+          find corrections -size +95M -print -exec false {} + || { echo "100MB 넘는 파일이 있어요"; exit 1; }
+          git init -q -b data-kr-corrections && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "증권신고서 고친 기록 $(date -u +%F' '%H:%M)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data-kr-corrections
