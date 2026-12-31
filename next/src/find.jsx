@@ -27,6 +27,6 @@ export default function Find({label, big, placeholder}) {
     <div className={'combo' + (big ? '' : ' topf')}>
       {label ? <label className="find">{label}{input}</label> : input}
       {hits.length > 0 && <ul className="opts" role="listbox" id={id}>{hits.map((c, k) => <li key={c[0]} id={id + k} role="option" aria-selected={k === i} onMouseEnter={() => setI(k)} onMouseDown={e => { e.preventDefault(); go(c); }}><b>{c[1]}</b><span>{c[0]}</span></li>)}</ul>}
-      {s && !hits.length && <p className="opts nohit" role="status">'{q}'에 맞는 회사가 없어요</p>}
+      {s && !hits.length && <p className="opts nohit" role="status">‘{q}’에 맞는 회사가 없어요</p>}
     </div>);
 }

@@ -3,7 +3,7 @@ import {CoA} from './find';
 import {useState} from 'react';
 import P from './proj.json';
 import Hairline from './Hairline';
-const FIG = {sgus: ['campus', '건물 여덟 동이 두 줄로 선 데이터센터 단지 그림', '데이터센터 단지. 건물에 마우스를 올리면 솟아올라요']};
+const FIG = {sgus: ['campus', '건물 여덟 동이 두 줄로 선 데이터센터 단지 그림', '데이터센터 단지']};
 
 const Q = new URLSearchParams(location.search);
 const INDS = [...new Map(P.map(p => [p.ind, p.indn])).entries()];
@@ -18,7 +18,7 @@ function List() {
   const regions = [...new Set(P.map(p => p.r))];
   return (
     <main className="page proj">
-      <header className="mhd"><h1>프로젝트</h1><p className="lead">나라와 회사가 벌이는 큰 사업 {P.length}건이에요. 누가 무엇을 맡았는지와 지금 어디까지 왔는지를 보여 줘요.</p></header>
+      <header className="mhd"><h1>프로젝트</h1><p className="lead">나라와 회사가 벌이는 큰 사업 {P.length}건이에요. 누가 무엇을 맡았고 어디까지 왔는지 볼 수 있어요.</p></header>
       <div className="tabs" role="tablist" aria-label="산업 고르기">
         <button role="tab" aria-selected={!ind} onClick={() => setInd('')}>전체<span>{P.length}</span></button>
         {INDS.map(([k, n]) => <button key={k} role="tab" aria-selected={k === ind} onClick={() => setInd(k)}>{n}<span>{P.filter(p => p.ind === k).length}</span></button>)}
@@ -30,14 +30,14 @@ function List() {
           <label className="check"><input type="checkbox" checked={w} onChange={e => setW(e.target.checked)} />계획이 바뀐 것만</label>
           <span className="count" role="status">{rows.length}건</span>
         </div>
-        <div className="tblwrap"><table className="tbl">
+        <div className="tblwrap"><table className="tbl ptbl">
           <thead><tr><th>프로젝트</th>{!ind && <th>산업</th>}<th>나라</th><th>지금 상태</th><th>시작</th><th>참여 회사</th></tr></thead>
           <tbody>{rows.map(p => { const cs = cos(p); return (
             <tr key={p.id}>
               <th scope="row"><a href={'?s=proj&id=' + p.id}>{p.n}</a>{p.kind !== '국가' && <span className="chip">{p.kind}</span>}</th>
-              {!ind && <td>{p.indn}</td>}<td>{p.r}</td>
-              <td className="wrap">{p.w ? <span className="warn">{head(p)}</span> : head(p)}</td><td className="fig">{p.d}</td>
-              <td className="mut wrap">{cs.slice(0, 4).map(c => c[0]).join(', ')}{cs.length > 4 ? ` 외 ${cs.length - 4}곳` : ''}</td>
+              {!ind && <td className="meta">{p.indn}</td>}<td className="meta">{p.r}</td>
+              <td className="wrap st">{p.w ? <span className="warn">{head(p)}</span> : head(p)}</td><td className="fig meta">{p.d}</td>
+              <td className="mut wrap who">{cs.slice(0, 4).map(c => c[0]).join(', ')}{cs.length > 4 ? ` 외 ${cs.length - 4}곳` : ''}</td>
             </tr>); })}</tbody>
         </table></div>
         {!rows.length && <div className="empty"><p>조건에 맞는 프로젝트가 없어요.</p><button type="button" className="btn sm" onClick={() => { setR(''); setKind(''); setW(false); }}>거르기 풀기</button></div>}
@@ -66,9 +66,9 @@ function Detail({p}) {
             <h2 id="st">계획 단계</h2>
             <ol className="gens steps" style={{gridTemplateColumns: `repeat(${p.steps.length}, minmax(0, 1fr))`}}>{p.steps.map((s, i) => (
               <li key={i} className={s[2] === 'now' ? 'now' : s[2] === 'done' ? '' : 'plan'}><span>{s[0]}</span><b>{s[1]}</b>{s[3] && <small>{s[3]}</small>}</li>))}</ol>
-            <p className="key"><span>{p.steps.length}단계 중 {done}단계 끝남</span>{now && <span>지금: {now[1]}</span>}<span>흐린 칸은 아직 오지 않은 단계예요</span></p>
+            <p className="key"><span>{p.steps.length}단계 중 {done}단계 끝남</span>{now && <span>지금: {now[1]}</span>}</p>
           </section>}
-          <section><h2>어떤 사업인가</h2>{String(p.about || '').split('\n').map((t, i) => <p key={i} className="para">{t}</p>)}</section>
+          <section><h2>어떤 사업인가</h2>{String(p.about || '').split('\n').map((t, i) => <p key={i} className="para">{t.replace(/·/g, '\u2060·')}</p>)}</section>
           {sites.length > 0 && <section>
             <div className="bhd"><h2>부지별 현황</h2><span>{sites.length}곳</span></div>
             <div className="tblwrap"><table className="tbl">

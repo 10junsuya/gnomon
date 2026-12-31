@@ -3,17 +3,13 @@ import {useEffect, useState} from 'react';
 import Hairline from './Hairline';
 import {useWatch} from './watch';
 import {coHref} from './find';
+import {load} from './colive';
 import {Art, Gens, Plate} from './CoParts';
 import Overview from './Overview';
 import {prevYear} from './metrics';
 
 const PARAM = new URLSearchParams(location.search);
 const TABS = ['개요', '제품', '실적', '거래 상대', '비교'];
-const load = t => new Promise((ok, no) => {
-  if (window.NOMON?.[t]) return ok(window.NOMON[t]);
-  const s = document.createElement('script'); s.src = `co/${encodeURIComponent(t)}.js`;
-  s.onload = () => (window.NOMON?.[t] ? ok(window.NOMON[t]) : no()); s.onerror = no; document.head.append(s);
-});
 
 /* 1억 단위. 통화는 공시에 적힌 그대로. 음수는 괄호 */
 const CUR = {USD: '달러', CAD: '캐나다달러', EUR: '유로', JPY: '엔', TWD: '대만달러', CNY: '위안', KRW: '원', GBP: '파운드'};
@@ -125,13 +121,13 @@ export default function Company() {
     <main className="page co">
       <header className="chd">
         <div>
-          <a className="crumb" href="?">알레프 / {c.cat}</a>
+          <a className="crumb" href={`?s=home&g=${encodeURIComponent(c.cat)}`}>{c.cat}의 다른 회사</a><br />
           <h1>{c.n}</h1>
           <p className="chips"><span className="chip">{c.priv ? '비상장' : t}</span>{c.mkt && <span className="chip">{c.mkt}</span>}</p>
           <p className="colead">{c.one}</p>
-          <div className="acts"><button type="button" className="btn pri" aria-pressed={on} onClick={() => toggle(t)}>{on ? '관심 회사에서 빼기' : '관심 회사에 추가'}</button><a className="btn" href="?s=pro&p=folder">작업 폴더에 담기</a></div>
+          <div className="acts"><button type="button" className="btn pri" aria-pressed={on} onClick={() => toggle(t)}>{on ? '관심 회사에서 빼기' : '관심 회사에 추가'}</button>{/^\d{6}$/.test(t) && <a className="btn" href={`?s=pro&p=co#t=${t}`}>Desk에서 자세히 보기</a>}</div>
         </div>
-        {t === 'NVDA' ? <figure className="fig-hero"><Hairline name="rack" label="서버를 층층이 쌓은 AI 서버 랙 그림" /><figcaption>AI 서버 랙. 서버에 마우스를 올리면 빠져나와요</figcaption></figure>
+        {t === 'NVDA' ? <figure className="fig-hero"><Hairline name="rack" label="서버를 층층이 쌓은 AI 서버 랙 그림" /><figcaption>AI 서버 랙</figcaption></figure>
           : hero && <figure className="fig-hero flat"><Art c={c} k={hero.art} /><figcaption>{hero.name}</figcaption></figure>}
       </header>
       <div className="tabs" role="tablist" aria-label="회사 정보">{TABS.map(n => <button type="button" key={n} role="tab" aria-selected={tab === n} onClick={() => setTab(n)}>{n}{cnt[n] ? <span>{cnt[n]}</span> : null}</button>)}</div>

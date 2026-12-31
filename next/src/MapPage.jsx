@@ -8,7 +8,7 @@ const FORM = {dc: 'stack', cloud: 'stack', semi: 'pipe', ev: 'pipe', bio: 'pipe'
 const PIPE = {robot: ['brain', 'body', 'use']};
 const HOW = {
   stack: '위층이 아래층의 것을 사서 쓰는 산업이라 층으로 쌓았어요. 위가 쓰는 쪽, 아래가 대는 쪽이에요.',
-  pipe: '만드는 순서가 정해진 산업이라 왼쪽에서 오른쪽으로 이었어요.',
+  pipe: '만드는 순서가 정해진 산업이라 그 순서대로 이었어요.',
   lanes: '갈래가 여러 개인 산업이라 갈래마다 한 줄씩, 칸으로 나눴어요.',
   orbit: '높이가 곧 사업 영역인 산업이라 위로 갈수록 지구에서 먼 순서로 놓았어요.',
 };
@@ -45,7 +45,7 @@ export default function MapPage() {
     <main className="page map">
       <header className="mhd">
         <h1>산업 지도</h1>
-        <p className="lead">산업을 하나 고르면 그 산업의 층과 회사, 회사 사이 거래를 보여 줘요.</p>
+        <p className="lead">산업마다 어떤 회사가 어느 자리에 있고 서로 무엇을 사고파는지 볼 수 있어요.</p>
       </header>
       <div className="tabs" role="tablist" aria-label="산업 고르기">
         {data.industries.map(([k, n]) => <button key={k} role="tab" aria-selected={k === ind} onClick={() => pick(k)}>{n}<span>{Object.keys(data[k].co).length}</span></button>)}
@@ -95,7 +95,7 @@ export default function MapPage() {
                 <Groups gs={r.g} />
               </div>))}
           </div>}
-          <p className="key"><span><b />한국 회사</span><span>회사를 누르면 거래하는 상대만 남고, 오른쪽에 근거가 나와요</span></p>
+          <p className="key"><span><b />한국 회사</span></p>
         </section>
         <aside className="rail mrail" aria-live="polite">
           {sel ? <>
@@ -111,7 +111,7 @@ export default function MapPage() {
             <h3>가장 최근 관계</h3>
             <ul className="rels">{recent.map((r, i) => <Rel key={i} r={r} />)}</ul>
           </>}
-          <p className="note">공정 흐름, 국가, 이익 풀처럼 다른 기준으로 보려면 <a href="?s=pro">GNOMON Desk</a>의 지형도를 여세요.</p>
+          <p className="note">공정 흐름, 국가, 이익 풀처럼 다른 기준으로 보려면 <a className="lk" href="?s=pro&p=co&v=day">GNOMON Desk</a>의 지형도를 여세요.</p>
         </aside>
       </div>}
     </main>

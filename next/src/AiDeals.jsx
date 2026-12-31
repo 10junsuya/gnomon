@@ -87,7 +87,7 @@ export function AiGrid({sel, setSel}) {
     <section className="band ai aimap" aria-labelledby="mt">
       <div className="bhd in"><div><h2 id="mt">AI 산업</h2><p>회사 {Object.keys(M.co).length}곳, 확인한 거래 {M.e.length}건</p></div>
         <div className="aiv" role="group" aria-label="거래 종류">{VIEWS.map((x, i) => <button key={x[0]} type="button" aria-pressed={i === v} onClick={() => { setV(i); setPair(''); }}>{x[0]} {M.e.filter(x[1]).length}</button>)}</div></div>
-      <p className="hint">{VIEWS[v][3]} 칸이나 이름을 누르면 아래에 내용과 출처가 나와요.</p>
+      <p className="hint">{VIEWS[v][3]}</p>
       <Stack sel={sel} onPick={co} />
       <table className="aimx">
         <thead><tr><th>층</th><th>{VIEWS[v][2]}</th>{cols.map(n => <th key={n} scope="col"><Name n={n} /></th>)}{rest && <th scope="col">그 밖</th>}</tr></thead>

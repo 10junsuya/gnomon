@@ -1,4 +1,4 @@
-import {useState, lazy, Suspense} from 'react';
+import {useEffect, useState, lazy, Suspense} from 'react';
 const Company = lazy(() => import('./Company'));
 const Versus = lazy(() => import('./Versus'));
 const Projects = lazy(() => import('./Projects'));
@@ -24,18 +24,18 @@ const ProSave = lazy(() => import('./ProSave'));
 import LIST from './coindex.json';
 import {pro} from './pro';
 import {AiHome} from './AiDeals';
-import Find, {CoA} from './find';
+import Find, {CoA, coHref} from './find';
 import MapPage from './MapPage';
 
 const S = new URLSearchParams(location.search).get('s') || 'home';
 
 function Top({on}) {
-  const nav = ['산업 지도', '회사', '프로젝트', '관심 회사', '발표 캘린더', '지표', '국제 정세'];
+  const nav = [['산업 지도', 'map'], ['회사', 'home'], ['프로젝트', 'proj'], ['관심 회사', 'watch'], ['발표 캘린더', 'cal'], ['지표', 'ind']];   // 국제 정세는 화면이 이어지면 넣는다
   return (
     <header className="top">
-      <a className="wordmark" href="?" aria-label="노몬 처음 화면">GNOMON</a>
-      <nav aria-label="주 메뉴">{nav.map(n => <a key={n} href={n === '산업 지도' ? '?s=map' : n === '프로젝트' ? '?s=proj' : n === '회사' ? '?s=home' : n === '관심 회사' ? '?s=watch' : n === '발표 캘린더' ? '?s=cal' : n === '지표' ? '?s=ind' : '#'} aria-current={n === on ? 'page' : undefined}>{n}</a>)}</nav>
-      <Find placeholder="회사 이름이나 기호" />
+      <a className="wordmark" href="?" aria-label="GNOMON 처음 화면">GNOMON</a>
+      <nav aria-label="주 메뉴">{nav.map(([n, s]) => <a key={n} href={'?s=' + s} aria-current={n === on ? 'page' : undefined}>{n}</a>)}</nav>
+      {S !== 'home' && <Find placeholder="회사 찾기" />}
       <a className="btn sm" href="?s=pro&p=co&v=day">GNOMON Desk</a>
     </header>
   );
@@ -43,25 +43,28 @@ function Top({on}) {
 
 const GROUPS = [...LIST.reduce((m, c) => m.set(c[2], [...(m.get(c[2]) || []), c]), new Map())].map(([g, l]) => [g, l.map(c => [c[1], c[0]]).sort((a, b) => a[0].localeCompare(b[0], 'ko'))]);
 function Home() {
-  const top = [...GROUPS].sort((a, b) => b[1].length - a[1].length).slice(0, 10);
+  const ask = new URLSearchParams(location.search).get('g'), by = [...GROUPS].sort((a, b) => b[1].length - a[1].length);
+  const [open, setOpen] = useState(ask || ''), [all, setAll] = useState(by.findIndex(g => g[0] === ask) > 9), top = all ? by : by.slice(0, 10);
+  useEffect(() => { if (ask) document.querySelector('.inds tr.on')?.scrollIntoView({block: 'center'}); }, []);
   return (
     <main className="page home">
       <header className="hhd">
         <div>
           <h1>회사와 산업을 한눈에</h1>
-          <p className="lead">회사 {LIST.length}곳을 산업 {GROUPS.length}개로 묶었어요. 누구에게서 사고 누구에게 파는지까지 이어 보여 줘요.</p>
+          <p className="lead">회사 {LIST.length}곳을 산업 {GROUPS.length}개로 묶었어요. 누구에게서 사고 누구에게 파는지도 볼 수 있어요.</p>
         </div>
         <Find big label="회사 찾기" placeholder="엔비디아, 005930, 반도체 장비" />
       </header>
       <div className="wide">
         <AiHome />
-        <div className="bhd"><h2>모든 산업</h2><span>회사가 많은 순서로 {top.length}개, 전체 {GROUPS.length}개</span></div>
-        <div className="tblwrap"><table className="tbl">
+        <div className="bhd"><h2>모든 산업</h2><span>회사가 많은 순서</span></div>
+        <div className="tblwrap"><table className="tbl inds">
           <thead><tr><th>산업</th><th className="num">회사</th><th>들어 있는 회사</th></tr></thead>
           <tbody>{top.map(([n, items]) => (
-            <tr key={n}><th scope="row"><a href="#">{n}</a></th><td className="num fig">{items.length}</td>
-              <td className="mut wrap">{items.slice(0, 6).map(i => i[0]).join(', ')}{items.length > 6 ? ` 외 ${items.length - 6}곳` : ''}</td></tr>))}</tbody>
+            <tr key={n} className={open === n ? 'on' : ''}><th scope="row"><button type="button" aria-expanded={open === n} onClick={() => setOpen(open === n ? '' : n)}>{n}</button></th><td className="num fig">{items.length}</td>
+              <td className="mut wrap">{open === n ? <ul className="all">{items.map(i => <li key={i[1]}><a href={coHref(i[1])}>{i[0]}</a></li>)}</ul> : <>{items.slice(0, 6).map((i, k) => <span key={i[1]}>{k > 0 && ', '}<a href={coHref(i[1])}>{i[0]}</a></span>)}{items.length > 6 ? ` 외\u00a0${items.length - 6}곳` : ''}</>}</td></tr>))}</tbody>
         </table></div>
+        {!all && <p className="more"><button type="button" className="btn" onClick={() => setAll(true)}>나머지 산업 {GROUPS.length - 10}개 보기</button></p>}
       </div>
     </main>
   );
@@ -115,10 +118,13 @@ function Pro() {
   );
 }
 
+const TITLE = {map: '산업 지도', proj: '프로젝트', watch: '관심 회사', cal: '발표 캘린더', ind: '지표', vs: '회사 비교'};
+if (S === 'pro') document.title = 'GNOMON Desk';
+if (TITLE[S]) document.title = `${TITLE[S]}: 노몬`;
 export default function App() {
   return (
     <div className="app">
-      <Top on={S === 'map' ? '산업 지도' : S === 'co' || S === 'vs' ? '회사' : S === 'proj' ? '프로젝트' : S === 'watch' ? '관심 회사' : S === 'cal' ? '발표 캘린더' : S === 'ind' ? '지표' : ''} />
+      <Top on={S === 'map' ? '산업 지도' : S === 'co' || S === 'vs' || S === 'home' ? '회사' : S === 'proj' ? '프로젝트' : S === 'watch' ? '관심 회사' : S === 'cal' ? '발표 캘린더' : S === 'ind' ? '지표' : ''} />
       {S === 'home' ? <Home /> : S === 'map' ? <MapPage /> : S === 'ind' ? <Suspense fallback={null}><Indicators /></Suspense> : S === 'cal' ? <Suspense fallback={null}><Calendar /></Suspense> : S === 'watch' ? <Suspense fallback={null}><Watch /></Suspense> : S === 'proj' ? <Suspense fallback={null}><Projects /></Suspense> : S === 'vs' ? <Suspense fallback={null}><Versus /></Suspense> : S === 'parts' ? <Suspense fallback={null}><Parts /></Suspense> : S === 'co' ? <Suspense fallback={null}><Company /></Suspense> : PP === 'grid' ? <Suspense fallback={null}><ProGrid /></Suspense> : PP === 'vu' ? <Suspense fallback={null}><ProVu /></Suspense> : PP === 'board' ? <Suspense fallback={null}><ProBoard /></Suspense> : PP === 'me' ? <Suspense fallback={null}><ProMe /></Suspense> : PP === 'folder' ? <Suspense fallback={null}><ProFolder /></Suspense> : PP === 'rel' ? <Suspense fallback={null}><ProRel /></Suspense> : PP === 'news' ? <Suspense fallback={null}><ProNews /></Suspense> : PP === 'src' ? <Suspense fallback={null}><ProSrc /></Suspense> : PP === 'map' ? <Suspense fallback={null}><ProMap /></Suspense> : PP === 'call' ? <Suspense fallback={null}><ProCallPage /></Suspense> : PP === 'cal' ? <Suspense fallback={null}><ProCalPage /></Suspense> : PP === 'find' ? <Suspense fallback={null}><ProFind /></Suspense> : PP === 'out' ? <Suspense fallback={null}><ProOut /></Suspense> : <Pro />}
     </div>
   );
