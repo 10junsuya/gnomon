@@ -7,11 +7,11 @@
 - 글: 첫 문서(HTML)를 글로 바꾸고 표 칸은 ' | '. 너무 긴 것은 CUT 글자에서 자름.
 - AI 를 쓰지 않아요. SEC 규칙대로 1초에 10번보다 적게(sec_text.get 이 0.15초 쉼) 불러요. MINUTES 가 다 되면 저장하고 멈춰요.
 """
-import gzip, json, os, re, shutil, sys, time
+import gzip, html, json, os, re, shutil, signal, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from sec_text import get, text_of
+from sec_text import get
 
 SRC = os.environ.get("US_SRC", "/tmp/us")            # data-us 가지
 PREV = os.environ.get("US_PREV", "/tmp/prev")        # data-us-text 가지(있으면)
@@ -22,12 +22,26 @@ CUT = 60000
 FORMS = {"8-K", "8-K/A"}
 
 
+TAGBR = re.compile(r"(?i)</?(?:p|div|tr|table|br|h[1-6]|li|ul|ol|hr)\b[^>]*>")
+
+
 def clean(raw):
-    s = re.sub(rb"(?i)</t[dh]>", b" | ", raw)
-    s = text_of(s)
-    s = re.sub(r"(\|\s*)+\|", "|", s)
-    s = "\n".join(l.strip(" |") for l in s.split("\n"))
-    return re.sub(r"\n\s*\n+", "\n", s).strip()
+    """HTML → 글. 줄마다 따로 정리해요(12-31: 빈 칸이 아주 긴 표에서 여러 줄에 걸친 정규식이 몇 시간씩 맴돌아 하나도 저장하지 못했음)."""
+    s = raw.decode("utf-8", "replace")
+    s = re.sub(r"(?is)<(script|style|ix:header)\b.*?</\1>", " ", s)
+    s = re.sub(r"(?i)</t[dh]>", " | ", s)
+    s = re.sub(r"<[^>]+>", "", TAGBR.sub("\n", s))
+    out = []
+    for l in html.unescape(s).replace("\xa0", " ").replace("\u200b", "").split("\n"):
+        c = [" ".join(x.split()) for x in l.split("|")]
+        l = " | ".join(x for x in c if x)
+        if l:
+            out.append(l)
+    return "\n".join(out)
+
+
+def late(*_):
+    raise TimeoutError("한 공시에 너무 오래 걸림")
 
 
 def todo():
@@ -65,16 +79,18 @@ def main():
     left = [r for r in rows if r[2] not in done]
     print("8-K 전체", len(rows), "받은 것", len(done), "남은 것", len(left), flush=True)
     F = [gzip.open(os.path.join(OUT, "text-%02d.jsonl.gz" % k), "at", encoding="utf-8") for k in range(SHARDS)]
-    n = bad = 0
+    n = bad = 0; signal.signal(signal.SIGALRM, late)
     for filed, cik, acc, form, items, doc in left:
         if time.time() - t0 > MINUTES * 60:
             break
         url = "https://www.sec.gov/Archives/edgar/data/%d/%s/%s" % (cik, acc.replace("-", ""), doc)
+        signal.alarm(120)                        # 하나가 2분을 넘으면 건너뜀(다음 번에 다시)
         try:
             raw = get(url)
             s = clean(raw)[:CUT] if raw else ""
         except Exception:
-            bad += 1; continue
+            bad += 1; signal.alarm(0); continue
+        signal.alarm(0)
         F[cik % SHARDS].write(json.dumps({"cik": cik, "acc": acc, "form": form, "filed": filed, "items": items, "doc": doc, "text": s}, ensure_ascii=False) + "\n")
         n += 1
         if n % 2000 == 0:
@@ -88,6 +104,8 @@ def main():
 
 def selftest():
     assert clean(b"<table><tr><td>Revenue</td><td>$ 10</td></tr></table><p>Item 1.01 Entry</p>").count("Revenue") == 1
+    t = time.time(); assert clean((b"<tr>" + b"<td>&nbsp;</td>" * 6 + b"</tr>\n") * 20000) == "" and time.time() - t < 10
+    assert clean(b"<tr><td>Net sales</td><td>$</td><td>1,234</td></tr>") == "Net sales | $ | 1,234"
     print("selftest ok")
 
 
