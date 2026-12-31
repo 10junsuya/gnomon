@@ -1,0 +1,44 @@
+name: SEC 회계 제재문과 검사역 안내서
+
+# 미국 정부 글이에요. 사람 이름은 가려요. AI 를 쓰지 않아요.
+on:
+  workflow_dispatch:
+  push:
+    branches: [sec-cases]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sec-cases
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get install -y -q poppler-utils
+      - name: 시험
+        run: python scripts/sec_aaer.py --selftest
+      - name: 앞에 받은 것
+        run: |
+          git clone -q --depth 1 --branch data-sec-cases "https://github.com/${{ github.repository }}.git" /tmp/prevrepo 2>/dev/null && mv /tmp/prevrepo/cases /tmp/prev || mkdir -p /tmp/prev
+      - name: 받기
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+          US_MINUTES: "200"
+        run: python -u scripts/sec_aaer.py
+      - name: data-sec-cases 가지에 저장
+        run: |
+          cd /tmp/out; ls -la cases
+          find cases -size +95M -print -exec false {} + || { echo "100MB 넘는 파일이 있어요"; exit 1; }
+          git init -q -b data-sec-cases
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "SEC 제재문 $(date -u +%F' '%H:%M)"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" data-sec-cases
