@@ -34,8 +34,27 @@ def ctry():
         for r in d[1] or []:
             if r["value"] is not None: O[k]["r"].setdefault(r["countryiso3code"], []).append([r["date"], round(r["value"], 4)])
     return {"c": O}
+def oecd():
+    import csv, io
+    A = "USA+EA20+DEU+FRA+ITA+GBR+JPN+CHN+IND+KOR+CAN+BRA+MEX+AUS+TUR+IDN+CHE"
+    O, log = {}, []
+    for f, st in (("M", "2015-01"), ("Q", "2015-Q1")):
+        u = f"https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_KEI@DF_KEI,4.0/{A}.{f}.....?startPeriod={st}&dimensionAtObservation=AllDimensions&format=csvfilewithlabels"
+        t = get(u)
+        t = t.decode("utf-8-sig") if isinstance(t, bytes) else t
+        n = 0
+        for r in csv.DictReader(io.StringIO(t)):
+            n += 1
+            k = "|".join(r.get(c, "") for c in ("FREQ", "MEASURE", "UNIT_MEASURE", "ACTIVITY", "ADJUSTMENT", "TRANSFORMATION"))
+            x = O.setdefault(k, {"n": " / ".join(r.get(c, "") for c in ("Measure", "Unit of measure", "Economic activity", "Adjustment", "Transformation")), "r": {}})
+            try: x["r"].setdefault(r["REF_AREA"], []).append([r["TIME_PERIOD"], round(float(r["OBS_VALUE"]), 4)])
+            except ValueError: pass
+        log.append([f, n, len(t)])
+    for x in O.values():
+        for a in x["r"].values(): a.sort()
+    return {"log": log, "k": O}
 os.makedirs(OUT, exist_ok=True)
-for k, f in (("wb", wb), ("cot", cot), ("eia", eia), ("ctry", ctry)):
+for k, f in (("wb", wb), ("cot", cot), ("eia", eia), ("ctry", ctry), ("oecd", oecd)):
     try: d = f(); json.dump({"at": time.strftime("%Y-%m-%d"), **d} if k != "cot" else {"at": time.strftime("%Y-%m-%d"), "m": d}, open(f"{OUT}/{k}.json", "w"), ensure_ascii=False, separators=(",", ":")); print(k, "ok", os.path.getsize(f"{OUT}/{k}.json"))
     except Exception as e: err[k] = f"{type(e).__name__}: {e}"; print(k, err[k])
-json.dump({"at": time.strftime("%Y-%m-%d %H:%M"), "err": err}, open(f"{OUT}/state.json", "w"), ensure_ascii=False); sys.exit(1 if len(err) == 4 else 0)
+json.dump({"at": time.strftime("%Y-%m-%d %H:%M"), "err": err}, open(f"{OUT}/state.json", "w"), ensure_ascii=False); sys.exit(1 if len(err) == 5 else 0)
