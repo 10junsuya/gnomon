@@ -682,7 +682,7 @@ th:has(> .sr) { position: relative; }
 
 /* 2026-12-25 심사에서 나온 것: 좁은 화면 메뉴, 본문으로, 좁은 표 */
 .skip { position: absolute; left: var(--space-md); top: -60px; z-index: var(--z-dropdown); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); border-radius: var(--radius-input); } .skip:focus { top: var(--space-2xs); }
-.top { position: relative; } .menub, .mnav { display: none; }
+.top { position: relative; } .menub, .top .mnav { display: none; }
 .opts .oh { color: var(--color-muted); font-size: var(--text-sm); cursor: default; } .opts li span { font-size: var(--text-sm); }
 .nph { padding: var(--space-md) var(--space-lg) 0; }
 .vst td.nov { color: var(--color-graphite-muted); font-weight: 400; font-size: var(--text-sm); }

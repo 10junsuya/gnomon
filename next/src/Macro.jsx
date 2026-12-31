@@ -2,6 +2,7 @@
 import {useState} from 'react';
 import M from './macro.json';
 import NEXT from '../../data/events_next.json';
+import {coHref, tickOf} from './find';
 import {DATES, NOW, WHAT} from './when';
 
 const TODAY = NOW;
@@ -18,7 +19,7 @@ function Ev({e}) {
     <li>
       <span className={'chip t-' + e.type}>{TYPE[e.type]}</span>
       <div>
-        <b>{e.k ? <a className="lk" href={'?s=ind&k=' + e.k}>{e.title}</a> : e.title}</b>
+        <b>{e.k ? <a className="lk" href={'?s=ind&k=' + e.k}>{e.title}</a> : tickOf(e.t) ? <a className="lk" href={coHref(tickOf(e.t))}>{e.title}</a> : e.title}</b>
         <p className="mut">{e.when}{e.q ? ` · ${e.q}` : ''}</p>
         {(e.sum || e.what) && <p className="para">{e.sum || e.what}</p>}
         {e.watch && !e.done && <p className="watch"><span>볼 것</span>{e.watch.join(' / ')}</p>}
