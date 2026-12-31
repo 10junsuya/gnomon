@@ -1,0 +1,54 @@
+name: 미국 상장사 전부 (SEC 공시 목록 + 재무제표)
+
+# 노몬에 미국 상장사 약 6,000~7,000곳을 모두 넣으려고(2026-12-31), SEC 공개 자료에서
+# (1) 거래소 상장 신고자 전부와 최근 4년 공시 목록, (2) 최근 20분기 재무제표 숫자와 회사가 적은 줄 이름을 받아
+# 공개 저장소 data-us 가지에 둬요 (SEC 공개 자료, 개인 정보 없음). AI 를 쓰지 않아요. 숫자를 만들지 않아요.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/us_filings.py, .github/workflows/us-all.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: us-all
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 시험
+        run: |
+          python scripts/us_filings.py --selftest
+          python scripts/sec_fs.py --selftest
+      - name: 공시 목록
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+          US_OUT: /tmp/out/us
+        run: python -u scripts/us_filings.py
+      - name: 재무제표 (작은 회사까지 전부)
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+          SEC_OUT: /tmp/out/us/fs
+          SEC_ALL: "1"
+          SEC_N: "20000"
+          SEC_SHARDS: "16"
+        run: python -u scripts/sec_fs.py
+      - name: data-us 가지에 저장
+        run: |
+          cd /tmp/out
+          du -sh us us/fs; ls -la us us/fs
+          find us -size +95M -print -exec false {} + || { echo "100MB 넘는 파일이 있어요"; exit 1; }
+          git init -q -b data-us
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "미국 상장사 전부 $(date -u +%F)"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" data-us
