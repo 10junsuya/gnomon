@@ -1,0 +1,46 @@
+name: 미국 상장사 8-K 원문 모으기 (SEC, 이어 받기)
+
+# data-us 가지의 공시 목록에서 8-K 원문 글을 새것부터 받아 data-us-text 가지에 쌓아요. 한 번에 다섯 시간, 받은 데까지 저장하고 다음에 이어요.
+# SEC 공개 자료라 공개 저장소에 둬도 괜찮아요. AI 를 쓰지 않아요.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "11 */6 * * *"   # 여섯 시간마다 (다 받으면 끄면 돼요)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: us-text
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 시험
+        run: python scripts/us_text.py --selftest
+      - name: 목록과 앞에 받은 것 가져오기
+        run: |
+          git clone -q --depth 1 --branch data-us "https://github.com/${{ github.repository }}.git" /tmp/usrepo && mv /tmp/usrepo/us /tmp/us
+          git clone -q --depth 1 --branch data-us-text "https://github.com/${{ github.repository }}.git" /tmp/prevrepo 2>/dev/null && mv /tmp/prevrepo/text /tmp/prev || mkdir -p /tmp/prev
+      - name: 받기
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+          US_MINUTES: "300"
+        run: python -u scripts/us_text.py
+      - name: data-us-text 가지에 저장
+        run: |
+          cd /tmp/out
+          du -sh text; ls -la text | head -20
+          find text -size +95M -print -exec false {} + || { echo "100MB 넘는 파일이 있어요 (조각을 늘려야 해요)"; exit 1; }
+          git init -q -b data-us-text
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "미국 8-K 원문 $(date -u +%F' '%H:%M)"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" data-us-text
