@@ -31,6 +31,8 @@ UA = {"User-Agent": "Gnomon research " + (CONTACT or "+https://github.com/10juns
 OUT = os.environ.get("SEC_OUT", "sec")
 WORK = os.environ.get("SEC_WORK", "/tmp/secwork")
 N_DOMESTIC = int(os.environ.get("SEC_N", "1500"))
+ALL = os.environ.get("SEC_ALL", "") == "1"        # 1 이면 작은 회사까지 거래소 상장 신고자 전부(2026-12-31, 미국 전체)
+SHARDS = int(os.environ.get("SEC_SHARDS", "1"))   # fin 을 cik 로 나눠 담음 (GitHub 파일 100MB 한도)
 QUARTERS = os.environ.get("SEC_QUARTERS", "")          # 비면 최근 5년(20분기)
 FORMS = {"10-K", "10-Q", "20-F", "40-F"}
 STMTS = {"BS", "IS", "CF", "CI"}                         # 재무상태표 · 손익 · 현금흐름 · 포괄손익
@@ -81,7 +83,7 @@ def one_quarter(qname, z, labels, floats, info):
     for ix, r in rows(z, "sub.txt"):
         form = r[ix["form"]]
         afs = r[ix["afs"]] if "afs" in ix else ""
-        if form not in FORMS or not afs.startswith(("1-", "2-")):
+        if form not in FORMS or not (ALL or afs.startswith(("1-", "2-"))):
             continue
         cik = int(r[ix["cik"]])
         if r[ix["sic"]] == "6770":
@@ -182,7 +184,7 @@ def main():
     for c, v in frame_floats().items():      # 데이터 묶음 num 에는 표지(dei) 값이 없을 수 있어서
         floats.setdefault(c, v)
     # 회사 고르기
-    dom = [c for c, i in info.items() if i["form"] in ("10-K", "10-Q") and c in tk and c in floats]
+    dom = [c for c, i in info.items() if i["form"] in ("10-K", "10-Q") and c in tk and (ALL or c in floats)]
     assets = {}                              # 단위 실수(천 배로 적은 표지 값)를 잡으려고 최근 자산총계
     for q in done:
         with gzip.open(os.path.join(WORK, q + ".jsonl.gz"), "rt", encoding="utf-8") as g:
@@ -193,6 +195,9 @@ def main():
                         assets[d["cik"]] = max(assets.get(d["cik"], 0), v)
     pf, fixed = {}, 0
     for c in dom:
+        if c not in floats:
+            pf[c] = 0.0
+            continue
         v = max(floats[c])[1]
         a = assets.get(c)
         if a and v > 300 * a and v / 1000 < 300 * a:
@@ -202,7 +207,7 @@ def main():
     print("표지 값 천 배 실수 고침", fixed, flush=True)
     dom.sort(key=lambda c: -pf[c])
     pick = dom[:N_DOMESTIC]
-    fx = [c for c, i in info.items() if i["form"] in ("20-F", "40-F") and i["afs"].startswith("1-") and c in tk]
+    fx = [c for c, i in info.items() if i["form"] in ("20-F", "40-F") and (ALL or i["afs"].startswith("1-")) and c in tk]
     sel = set(pick) | set(fx)
     comp = []
     for c in pick + sorted(fx, key=lambda c: info[c]["name"]):
@@ -219,13 +224,16 @@ def main():
                 f.write(json.dumps([c, s, pl, tag, std, n], ensure_ascii=False) + "\n")
                 nl += 1
     nf = 0
-    with gzip.open(os.path.join(OUT, "fin.jsonl.gz"), "wt", encoding="utf-8") as f:
-        for q in done:
-            with gzip.open(os.path.join(WORK, q + ".jsonl.gz"), "rt", encoding="utf-8") as g:
-                for line in g:
-                    if json.loads(line)["cik"] in sel:
-                        f.write(line)
-                        nf += 1
+    F = [gzip.open(os.path.join(OUT, "fin.jsonl.gz" if SHARDS == 1 else "fin-%02d.jsonl.gz" % k), "wt", encoding="utf-8") for k in range(SHARDS)]
+    for q in done:
+        with gzip.open(os.path.join(WORK, q + ".jsonl.gz"), "rt", encoding="utf-8") as g:
+            for line in g:
+                c = json.loads(line)["cik"]
+                if c in sel:
+                    F[c % SHARDS].write(line)
+                    nf += 1
+    for f in F:
+        f.close()
     print("분기", len(done), done[0] if done else "", "~", done[-1] if done else "")
     print("회사: 미국", len(pick), "외국", len(fx), "| 줄 이름 짝", nl, "| 공시", nf)
 

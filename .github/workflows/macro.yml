@@ -13,7 +13,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: data-writer
+  group: macro
   cancel-in-progress: false
 
 jobs:

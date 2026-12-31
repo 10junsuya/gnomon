@@ -221,8 +221,24 @@ def main():
         except OSError:
             continue
         for t, e in more.items():
-            if t in extra["co"] and t not in quarterly["co"]:
-                quarterly["co"][t] = {k: v for k, v in e.items() if k != "from"}
+            if (t in extra["co"] or e.get("old")) and t not in quarterly["co"]:
+                quarterly["co"][t] = {k: v for k, v in e.items() if k not in ("from", "old")}
+    # 공시에 있지만 SEC 항목 이름이 달라 빠진 값: 빈칸만 채우고, 이미 있는 값은 덮지 않아요
+    for t, e in json.loads(read("data", "quarterly_hand.json")).get("fill", {}).items():
+        x = quarterly["co"].get(t)
+        if not x:
+            continue
+        rows = {r[0]: r for r in x["q"]}
+        for q, v in e["rows"].items():
+            if q in rows:
+                for i, w in enumerate(v):
+                    if w is not None and rows[q][i + 1] is None:
+                        rows[q][i + 1] = w
+            else:
+                rows[q] = [q] + v + [0]
+        x["q"] = [rows[q] for q in sorted(rows)]
+        if e.get("note") and not x.get("note"):
+            x["note"] = e["note"]
     fix_kr_net_income(quarterly["co"], kidx)
     tickers = set(slim["co"])
     # Pro 회사 화면과 비교에 쓰는 재무 항목: 화면에 있는 회사의 모든 분기

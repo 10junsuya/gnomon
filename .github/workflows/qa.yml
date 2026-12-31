@@ -7,7 +7,7 @@ on:
     paths: ["next/**", "qa/**", ".github/workflows/qa.yml"]
   workflow_dispatch:
   schedule:
-    - cron: "17 23 * * 5"   # 매주 토요일 08:17 (한국 시간)
+    - cron: "37 6 * * *"   # 매일 한국 15:37. 그날 받은 숫자로 앱을 새로 만들어 모든 화면을 열어 본다
 
 permissions:
   contents: read

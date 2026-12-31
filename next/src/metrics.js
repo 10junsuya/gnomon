@@ -40,7 +40,7 @@ export function now(rows, k) {
   return null;
 }
 export const series = (rows, k, n = 20) => rows.map((r, i) => [r[0], value(rows, i, k)]).filter(x => x[1] != null).slice(-n);
-const CUR = {USD: '달러', CAD: '캐나다달러', EUR: '유로', JPY: '엔', TWD: '대만달러', CNY: '위안', KRW: '원', GBP: '파운드'};
+const CUR = {USD: '달러', CAD: '캐나다달러', EUR: '유로', JPY: '엔', TWD: '대만달러', CNY: '위안', KRW: '원', GBP: '파운드', NOK: '크로네', SEK: '크로나', DKK: '크로네', CHF: '프랑'};
 const num = (a, d) => a.toLocaleString('ko-KR', {minimumFractionDigits: d, maximumFractionDigits: d});
 export function money(v, cur) {   // 조 · 억 · 만으로, 앞자리 셋쯤만
   const a = Math.abs(v), s = v < 0 ? '−' : '', u = CUR[cur] || cur;

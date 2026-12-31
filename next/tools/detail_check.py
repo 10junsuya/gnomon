@@ -3,7 +3,7 @@
 import json, os, pathlib, re, sys, tempfile
 H = pathlib.Path(__file__).parent; key = sys.argv[1] if len(sys.argv) > 1 else ''
 import subprocess; T = tempfile.mktemp(); subprocess.run([sys.executable, str(H/'pages.py')], check=True, stdout=subprocess.DEVNULL, env={**os.environ, 'PAGES_OUT': T})   # 여럿이 같이 돌려도 안 부딪히게
-O = json.loads(open(T).read()); co = {}
+O = json.loads(open(T).read()); os.remove(T); co = {}
 for f in sorted((H/'pages').glob('*.txt')):
     for l in f.read_text().splitlines():
         if l.startswith('='): co[l[1:].split('|')[0].strip()] = f.stem

@@ -3,7 +3,7 @@ const Company = lazy(() => import('./Company'));
 const Versus = lazy(() => import('./Versus'));
 const Projects = lazy(() => import('./Projects'));
 const Watch = lazy(() => import('./Watch'));
-const Indicators = lazy(() => import('./Macro').then(m => ({default: m.Indicators})));
+const Indicators = lazy(() => import('./Ind').then(m => ({default: m.IndPage})));
 const Calendar = lazy(() => import('./Macro').then(m => ({default: m.Calendar})));
 const ProGrid = lazy(() => import('./ProMore').then(m => ({default: m.ProGrid})));
 const ProVu = lazy(() => import('./ProMore').then(m => ({default: m.ProVu})));
@@ -24,19 +24,24 @@ const ProSave = lazy(() => import('./ProSave'));
 import LIST from './coindex.json';
 import {pro} from './pro';
 import {AiHome} from './AiDeals';
+import {HomeInd} from './Ind';
 import Find, {CoA, coHref} from './find';
 import MapPage from './MapPage';
 
 const S = new URLSearchParams(location.search).get('s') || 'home';
 
 function Top({on}) {
-  const nav = [['산업 지도', 'map'], ['회사', 'home'], ['프로젝트', 'proj'], ['관심 회사', 'watch'], ['발표 캘린더', 'cal'], ['지표', 'ind']];   // 국제 정세는 화면이 이어지면 넣는다
+  const nav = [['산업 지도', 'map'], ['회사', 'home'], ['프로젝트', 'proj'], ['관심 회사', 'watch'], ['발표 캘린더', 'cal'], ['지표', 'ind']], [open, setOpen] = useState(false);
+  const links = nav.map(([n, k]) => <a key={k} href={'?s=' + k} aria-current={n === on ? 'page' : undefined}>{n}</a>);
   return (
     <header className="top">
       <a className="wordmark" href="?" aria-label="GNOMON 처음 화면">GNOMON</a>
-      <nav aria-label="주 메뉴">{nav.map(([n, s]) => <a key={n} href={'?s=' + s} aria-current={n === on ? 'page' : undefined}>{n}</a>)}</nav>
+      <a className="skip" href="#main" onClick={e => { e.preventDefault(); const m = document.querySelector('main'); if (m) { m.tabIndex = -1; m.focus(); m.scrollIntoView(); } }}>본문으로</a>
+      <nav className="wide-nav" aria-label="주 메뉴">{links}</nav>
       {S !== 'home' && <Find placeholder="회사 찾기" />}
-      <a className="btn sm" href="?s=pro&p=co&v=day">GNOMON Desk</a>
+      <a className="btn sm prow" href="?s=pro&p=co&v=day">GNOMON Desk</a>
+      <button type="button" className="btn sm menub" aria-expanded={open} aria-controls="mnav" onClick={() => setOpen(!open)}>{open ? '닫기' : '메뉴'}</button>
+      <nav className="mnav" id="mnav" aria-label="주 메뉴" hidden={!open}>{links}<a href="?s=pro&p=co&v=day">GNOMON Desk</a></nav>
     </header>
   );
 }
@@ -56,6 +61,7 @@ function Home() {
         <Find big label="회사 찾기" placeholder="엔비디아, 005930, 반도체 장비" />
       </header>
       <div className="wide">
+        <HomeInd />
         <AiHome />
         <div className="bhd"><h2>모든 산업</h2><span>회사가 많은 순서</span></div>
         <div className="tblwrap"><table className="tbl inds">
@@ -118,10 +124,10 @@ function Pro() {
   );
 }
 
-const TITLE = {map: '산업 지도', proj: '프로젝트', watch: '관심 회사', cal: '발표 캘린더', ind: '지표', vs: '회사 비교'};
+const TITLE = {map: '산업 지도', proj: '프로젝트', watch: '관심 회사', cal: '발표 캘린더', ind: '지표', vs: '회사 비교', pro: 'GNOMON Desk'};
 if (S === 'pro') document.title = 'GNOMON Desk';
-if (TITLE[S]) document.title = `${TITLE[S]}: 노몬`;
 export default function App() {
+  useState(() => { if (TITLE[S]) document.title = `${TITLE[S]}: 노몬`; });
   return (
     <div className="app">
       <Top on={S === 'map' ? '산업 지도' : S === 'co' || S === 'vs' || S === 'home' ? '회사' : S === 'proj' ? '프로젝트' : S === 'watch' ? '관심 회사' : S === 'cal' ? '발표 캘린더' : S === 'ind' ? '지표' : ''} />

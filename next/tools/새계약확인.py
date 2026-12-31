@@ -4,7 +4,7 @@ import glob, gzip, json, re, subprocess, sys
 repo, since, only = sys.argv[1], (sys.argv[2:3] or ['20261001'])[0], set(sys.argv[3:])
 T = __file__.rsplit('/', 1)[0] + '/'; txt = {}
 for f in glob.glob(T + 'pages/*.txt') + glob.glob(T + 'invest/*.txt'):
-    for m in re.finditer(r'(?ms)^=(\d{6})\b.*?(?=^=|\Z)', open(f).read()): txt[m[1]] = txt.get(m[1], '') + m[0]
+    for m in re.finditer(r'(?ms)^=(\d[0-9A-Z]{5})\b.*?(?=^=|\Z)', open(f).read()): txt[m[1]] = txt.get(m[1], '') + m[0]
 get = lambda p, s: (re.search(p, s) or [None, ''])[1].strip()
 n = 0
 for c in sorted(only or txt):

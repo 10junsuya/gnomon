@@ -28,7 +28,7 @@ function Num({f, children}) {
 
 /* 지난 분기 막대. 강조는 마지막 하나, 글자는 처음 · 마지막 · 가장 높은 때와 낮은 때만 */
 export function Bars({ser, unit, label, wide}) {
-  const W = wide ? 760 : 390, H = wide ? 210 : 176, B = 24, T = 20, v = ser.map(s => s[1]), hi = Math.max(0, ...v), lo = Math.min(0, ...v), y = n => T + (hi - n) / (hi - lo || 1) * (H - T - B - (lo < 0 ? 14 : 0));
+  const W = Math.min(wide ? 760 : 390, innerWidth - 80), H = wide ? 210 : 176, B = 24, T = 20, v = ser.map(s => s[1]), hi = Math.max(0, ...v), lo = Math.min(0, ...v), y = n => T + (hi - n) / (hi - lo || 1) * (H - T - B - (lo < 0 ? 14 : 0));
   const step = Math.min(44, W / v.length), bw = Math.max(3, Math.min(24, step - 3)), x0 = 0, end = v.length - 1, top = v.indexOf(hi), low = v.indexOf(Math.min(...v)), mark = new Set([end]);
   const far = (a, b) => Math.abs(a - b) * step > 42; if (top >= 0 && far(top, end)) mark.add(top); if (far(low, end) && (low === top || far(low, top))) mark.add(low);
   const X = i => x0 + i * step + (step - bw) / 2, span = v.length * step, short = k => `${k.slice(2, 4)}년 ${k.slice(5)}분기`;
@@ -103,13 +103,14 @@ const Table = ({b}) => <div className="tblwrap"><table className="tbl wraps"><th
 const pairs = b => b.reduce((a, x) => { const l = a.at(-1); if (x.k === 'chart' && l?.k === 'chart') a[a.length - 1] = [l, {...x, half: 1}]; else a.push(x); return a; }, []).map(x => Array.isArray(x) ? [{...x[0], half: 1}, x[1]] : x);
 
 function Block({c, b, go}) {
-  const won = /^\d{6}$/.test(c.t), sec = c.intro?.sec || [];
+  const won = /^\d[0-9A-Z]{5}$/.test(c.t), sec = c.intro?.sec || [];
   if (b.k === 'rows') return <Facts r={b.r} />;
   if (b.k === 'days') return <ul className="feed">{b.r.map(([d, k, x], i) => <li key={i}><time>{d}</time><b>{k}</b><span>{x}</span></li>)}</ul>;
   if (b.k === 'table') return <Table b={b} />;
   if (b.k === 'nums') return <Nums c={c} ks={b.r} />;
   if (b.k === 'chart') return <Chart c={c} b={b} />;
   if (b.k === 'bars' || b.k === 'steps') return <HBars b={b} steps={b.k === 'steps'} />;
+  if (b.k === '그림') return c.fig?.[b.f] ? <div className="cofig" dangerouslySetInnerHTML={{__html: c.fig[b.f]}} /> : null;   // 우리가 미리 그려 둔 그림 (tools/figs)
   if (b.k === 'note') return <p className="note">{b.t}</p>;
   if (b.k === 'intro') { const s = sec.find(x => x.h === b.h); return s ? <IntroSec s={s} /> : null; }
   if (b.k === '제품') return <Goods c={c} go={go} />;
@@ -145,13 +146,13 @@ export default function Overview({c, go}) {
   const shut = () => { setF(null); from.current?.focus({preventScroll: true}); };
   /* 옆 칸은 스크롤을 따라와요. 화면보다 길면 끝이 보이는 데서 멈춰요 */
   const stick = useCallback(el => { if (!el) return; const o = new ResizeObserver(() => el.style.setProperty('--rt', `${Math.min(0, innerHeight - el.offsetHeight)}px`)); o.observe(el); o.observe(document.documentElement); return () => o.disconnect(); }, []);
-  const riv = c.peers.slice(0, 4), rail = L.rail.length ? L.rail.map(([h, r]) => [h, r.map(([n, t, d]) => [n, t, d, /^\d{6}$/.test(t) ? 1 : 0])]) : [[c.lab[0], c.up.slice(0, 5)], [c.lab[1], c.down.slice(0, 5)]];
+  const riv = c.peers.slice(0, 4), rail = L.rail.length ? L.rail.map(([h, r]) => [h, r.map(([n, t, d]) => [n, t, d, /^\d[0-9A-Z]{5}$/.test(t) ? 1 : 0])]) : [[c.lab[0], c.up.slice(0, 5)], [c.lab[1], c.down.slice(0, 5)]];
   if (!rail.some(([h]) => /겨루/.test(h)) && riv.length && !L.sec.some(s => s.b.some(b => b.k === '경쟁'))) { const near = riv.filter(r => /^같은 분야/.test(r[2])), foe = riv.filter(r => !near.includes(r)); if (foe.length) rail.push(['겨루는 곳', foe]); if (near.length) rail.push(['같은 분야의 회사', near]); }
   const qs = [...new Set(top.map(x => x.q).filter(Boolean))];
   return (
     <Ctx.Provider value={{open, cur: f?.k}}>
       {top.length > 0 && <div className="kpis" style={{'--n': top.length}}>{top.map(x => <button type="button" key={x.k} className="kp" aria-expanded={f?.k === x.k} aria-controls="numpanel" onClick={e => open(x, e.currentTarget)}><span>{x.t}</span><b>{x.now}</b><small>{was(x) || x.nq || '1년 전 숫자 없음'}</small></button>)}</div>}
-      {top.length > 0 && <p className="note kn">{qs.length ? `${quarter(qs.sort().at(-1))} 숫자예요. 분기는 달력 기준으로 맞췄어요. ` : ''}{c.q?.rs ? `1년 전 값은 회사가 올해 기준으로 다시 적은 값이에요. ` : ''}숫자를 누르면 지난 분기와 겨루는 회사, 원문이 열려요.</p>}
+      {top.length > 0 && <p className="note kn">{c.priv ? '비상장 회사라 매출과 이익을 공개하지 않아요. 정부 기록과 거래하는 회사의 자료에서 확인한 숫자예요. 숫자를 누르면 뜻과 원문이 열려요.' : <>{qs.length ? `${quarter(qs.sort().at(-1))} 숫자예요. 분기는 달력 기준으로 맞췄어요. ` : ''}{c.q?.rs ? `1년 전 값은 회사가 올해 기준으로 다시 적은 값이에요. ` : ''}숫자를 누르면 지난 분기와 겨루는 회사, 원문이 열려요.</>}</p>}
       <div className="cols">
         <div className="mainc ov">
           {!c.inv && c.intro && <p className="colead">{c.intro.sum}</p>}

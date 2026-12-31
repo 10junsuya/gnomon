@@ -144,7 +144,11 @@ def main():
             miss[code] = "%s: 종목코드의 실제 이름이 '%s'라서 건너뜀 (목록 확인 필요)" % (want, real)
             continue
         try:
-            rows, fs = one_company(corp, 2015, this_year)
+            had = (old.get("co", {}).get(code) or {}).get("q") or []
+            first = this_year - 1 if had and had[0][0] <= "%dQ4" % (this_year - 2) else 2015   # 앞서 받은 회사는 작년과 올해만 다시 받아요
+            rows, fs = one_company(corp, first, this_year)
+            if rows and first > 2015:
+                rows = [r for r in had if r[0] < "%dQ1" % first] + rows
         except Exception as e:
             fail += 1
             miss[code] = "%s: %s" % (real, e)
@@ -155,7 +159,7 @@ def main():
             miss[code] = "%s: 받은 숫자가 없음" % real
             continue
         co[code] = {"name": real, "cur": "KRW", "fs": fs, "q": rows}
-        print("%s %-12s %3d분기  %s ~ %s  (%s)" % (code, real, len(rows), rows[0][0], rows[-1][0], fs))
+        print("%s %-12s %3d분기  %s ~ %s  (%s)" % (code, real, len(rows), rows[0][0], rows[-1][0], fs), flush=True)
     print("\n받음 %d곳 · 못 받음 %d곳" % (len(co), len(miss)))
     for c, why in miss.items():
         print("  - %s %s" % (c, why))
