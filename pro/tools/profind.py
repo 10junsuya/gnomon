@@ -1,0 +1,230 @@
+#!/usr/bin/env python3
+"""회사 찾기가 쓰는 자료 → public/find.js (공시 사건, 가동률과 고객 비중과 계약), public/findw.js (사업 내용의 말과 그 문장)
+python3 profind.py <보고서 폴더> <공시 목록이 있는 git 폴더>
+공시 목록은 제목만 본다. 고친 공시([기재정정] 등)와 거둬들인 것은 새 사건으로 세지 않는다. 24개월치만 넣는다."""
+import sys, os, re, json, gzip, subprocess, collections
+H = os.path.dirname(os.path.abspath(__file__)); PUB = H + '/../public/'; FROM = '20241223'
+EV = [('cb', '전환사채권발행결정'), ('bw', '신주인수권부사채권발행결정'), ('eb', '교환사채권발행결정'), ('paid', '^유상증자결정'), ('both', '유무상증자결정'), ('free', '^무상증자결정'),
+      ('buy', '자기주식취득결정|자기주식취득신탁계약체결결정'), ('burn', '주식소각결정'), ('sell', '자기주식처분결정'), ('red', '^감자결정'), ('merge', '회사합병결정'), ('split', '회사분할결정|회사분할합병결정|주식교환|주식의포괄적'),
+      ('acq', '타법인주식및출자증권취득결정|타법인주식및출자증권양수결정|영업양수결정'), ('disp', '타법인주식및출자증권처분결정|타법인주식및출자증권양도결정|영업양도결정'), ('fac', '신규시설투자|유형자산취득결정|유형자산양수결정'), ('con', '단일판매공급계약체결'), ('end', '단일판매공급계약해지'),
+      ('law', '소송등의제기|소송등의판결|소송등의신청|소송제기|경영권분쟁소송'), ('stop', '영업정지|생산중단|거래처와의거래중단'), ('own', '최대주주변경(?!을수반|수반)'), ('fraud', '횡령|배임'), ('mgmt', '관리종목지정|상장폐지(?!승인)|상장적격성실질심사|불성실공시법인지정(?!예고)'), ('reorg', '회생절차|파산신청|부도발생'),
+      ('guar', '타인에대한채무보증결정'), ('div', '현금현물배당결정|현금배당결정'), ('ceo', '대표이사.*변경'), ('refix', '전환가액의조정'), ('halt', '주권매매거래정지(?!해제|기간)'), ('loan', '단기차입금증가'), ('tech', '기술이전|기술도입'), ('perf', '매출액또는손익구조')]
+# 말 묶음: 회사마다 다르게 쓰는 말을 하나로. 첫 말이 이름
+W = '''이차전지|2차전지|이차 전지|2차 전지|리튬이온전지|리튬이온 배터리
+양극재|양극활물질|양극 활물질
+음극재|음극활물질|실리콘 음극
+분리막
+전해액|전해질
+동박|전지박|일렉포일
+전고체|전고체 배터리|고체전해질
+배터리 재활용|폐배터리|블랙매스
+ESS|에너지저장장치|에너지 저장장치
+HBM|고대역폭메모리|고대역폭 메모리
+D램|DRAM
+낸드|NAND
+파운드리
+반도체 설계|팹리스|Fabless
+반도체 장비|반도체 제조용 장비|반도체 제조장비|반도체 검사장비
+프로브카드|프로브 카드|Probe Card
+테스트 소켓|테스트소켓|Test Socket
+유리기판|글라스 기판|Glass Core|TGV
+반도체 기판|패키지기판|패키지 기판|FC-BGA|FCBGA
+인쇄회로기판|PCB
+CXL
+온디바이스 AI|온디바이스|On-device
+NPU|AI 반도체
+포토레지스트|감광액|Photoresist
+특수가스
+쿼츠|석영유리
+실리콘카바이드|SiC|탄화규소
+질화갈륨|GaN
+OLED
+마이크로 LED|마이크로LED|Micro LED
+카메라모듈|카메라 모듈
+폴더블|UTG|힌지
+MLCC|적층세라믹
+데이터센터|데이터 센터|IDC
+액침냉각|액침 냉각|수랭식|수냉식
+변압기
+초고압 케이블|초고압케이블|해저케이블|해저 케이블
+전력기기|배전반|차단기|개폐기
+전기차 충전|전기차 충전기|충전인프라
+전기차|EV용|BEV
+자율주행|ADAS
+라이다|LiDAR
+수소|수소연료전지|연료전지
+태양광
+풍력
+원자력|원전|SMR
+핵융합
+LNG
+LNG 운반선|LNG운반선|LNG선
+선박엔진|선박용 엔진|선박 엔진
+조선기자재|조선 기자재
+방위산업|방산
+미사일|유도무기|유도탄
+무인기|드론|UAV
+위성|인공위성
+우주발사체|발사체
+항공기 부품|항공기부품|항공 부품
+로봇
+협동로봇
+휴머노이드
+감속기
+스마트팩토리|스마트 팩토리|공장 자동화
+머신비전|비전검사|비전 검사
+3D 프린팅|3D프린팅|3D 프린터
+인공지능|AI 솔루션|생성형 AI|딥러닝
+클라우드
+사이버보안|정보보안|보안 솔루션
+블록체인|가상자산|암호화폐
+간편결제|전자결제|PG
+핀테크
+메타버스|가상현실|VR
+모바일게임|모바일 게임
+웹툰|웹소설
+드라마 제작|드라마제작|영상콘텐츠
+음반|K-POP|K-Pop|케이팝
+공연
+비만치료제|비만 치료제|GLP-1
+항암제|항암
+항체약물접합체|ADC
+세포치료제|세포 치료제|CAR-T|줄기세포
+유전자치료제|유전자 치료제|mRNA|RNA
+바이오시밀러
+위탁개발생산|CDMO|CMO
+보툴리눔|보툴리눔 톡신|보톡스
+필러
+임플란트
+미용의료기기|미용 의료기기|피부미용|HIFU
+체외진단|체외 진단|진단키트
+혈당측정|혈당 측정|CGM
+의료 AI|의료AI|영상판독
+디지털 치료|디지털치료|디지털 헬스
+백신
+건강기능식품
+화장품
+화장품 ODM
+마스크팩
+라면
+김|조미김
+커피
+주류|소주|맥주
+사료
+비료
+종자
+담배
+대체육|식물성 단백
+의류 OEM|의류 수출
+스포츠웨어|아웃도어
+신발
+면세점|면세
+편의점
+홈쇼핑|T커머스
+온라인몰|이커머스|e-커머스|전자상거래
+렌탈|렌털
+여행
+카지노
+항공화물|항공 화물
+컨테이너선|컨테이너 운송
+벌크선|벌크
+택배
+물류센터|풀필먼트
+시멘트
+레미콘
+건설장비|건설기계|굴삭기|굴착기
+철근
+강관
+스테인리스
+알루미늄
+구리|전기동
+희토류|영구자석
+리튬|수산화리튬
+니켈
+석유화학
+윤활유|윤활기유
+폐기물|폐기물 처리
+탄소섬유
+아라미드
+수처리|수처리막|멤브레인
+탄소포집|CCUS|CCS
+바이오디젤|바이오연료|지속가능항공유|SAF
+플라스틱 재활용|재활용 플라스틱|생분해
+타이어
+와이어링 하네스|와이어링하네스|와이어하네스
+공조|히트펌프|칠러
+엘리베이터|승강기
+철도차량|전동차|고속철
+스마트미터|AMI|원격검침
+5G|기지국|중계기
+광통신|광트랜시버|광모듈
+저궤도 위성|저궤도|위성통신
+CCTV|영상보안|영상 보안
+전자담배
+골프
+반려동물|펫푸드|동물용의약품
+교육|이러닝|에듀테크
+부동산신탁|리츠
+자산운용'''.split('\n')
+W = [w.split('|') for w in W]
+def rx(p): return re.escape(p) if not re.fullmatch(r'[A-Za-z0-9\-/]+', p) else r'(?<![A-Za-z0-9])' + re.escape(p) + r'(?![A-Za-z0-9])'
+ONE = {'화장품 ODM': r'화장품[^|\n]{0,24}(?:ODM|OEM)|(?:ODM|OEM)[^|\n]{0,16}화장품', '김': r'조미김|마른김|김스낵|재래김|돌김', 'IDC': r'(?<![A-Za-z])IDC(?![A-Za-z])', '교육': r'교육사업|교육 사업|학원|학습지|교육서비스|교육 서비스', '위성': r'위성체|인공위성|위성시스템|위성 시스템|위성통신|초소형위성|초소형 위성', '공연': r'공연사업|공연기획|공연 기획|콘서트', '골프': r'골프장|골프클럽|골프용품|스크린골프|골프웨어|골프공', '신발': r'신발', '여행': r'여행사업|여행상품|여행 상품|패키지여행|여행알선', '구리': r'전기동|구리', '벌크': r'벌크선|벌크화물|벌크 화물', 'VR': r'(?<![A-Za-z])VR(?![A-Za-z])', '수소': r'수소연료|수소전기|수소충전|수소 충전|수소탱크|수소저장|수소 저장|수소차|수소생산|수소 생산|액화수소|수전해|그린수소', '백신': r'백신(?!\s?(?:프로그램|소프트))', '니켈': r'니켈'}
+AMT = re.compile(r'\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)? ?%|\| *\d+\.\d+ *(?:\||$)'); CHAN = re.compile(r'판매 ?경로|판매 ?조직|대리점|직판|→|매출처|채널|할인점')
+def main(src, repo):
+    sq = lambda t: re.sub(r'\(.*?\)|[\s·ㆍ,.]', '', t); G = lambda *a: subprocess.run(['git', '-C', repo, *a], capture_output=True, check=True).stdout
+    E = collections.defaultdict(lambda: collections.defaultdict(list)); un = collections.Counter(); last = ''; R = [(k, re.compile(p)) for k, p in EV]; seen = set()
+    for f in G('ls-tree', '-r', '--name-only', 'origin/data-events-kr').decode().split():
+        m = re.search(r'list/([A-Z])-(\d{6})', f)
+        if not m or m[2] < FROM[:6]: continue
+        for c, d, no, t, *_ in json.loads(gzip.decompress(G('show', f'origin/data-events-kr:{f}'))):
+            if d < FROM or no in seen: continue
+            seen.add(no); last = max(last, d)
+            if re.match(r'\s*\[(?!첨부추가)', t) or '철회' in t: continue
+            sub = int('자회사' in t or '종속회사' in t); z = sq(t); z = re.sub(r'^주요사항보고서', '', z) or sq(t.replace('주요사항보고서', '').strip('() '))
+            if t.startswith('주요사항보고서'): z = re.sub(r'[\s()·ㆍ]', '', t.replace('주요사항보고서', ''))
+            k = next((k for k, p in R if p.search(z)), None)
+            if k: E[c][k].append([d, no] + ([1] if sub else []))
+            elif not re.search('기업설명회|소유주식|주주총회|감사보고서|주주명부|기준가|안내공시|보고서|풍문|주식명의|추가상장|변경상장', z): un[z[:24]] += 1
+    for c in E:
+        for k in E[c]: E[c][k].sort(reverse=True); E[c][k] = E[c][k][:12]
+    F = {}
+    for f in os.listdir(PUB + 'fact'):
+        t = open(PUB + 'fact/' + f, encoding='utf-8').read(); o = json.loads(t[t.index(']=') + 2:]); x = {}; y = str(o['y']); big = {}
+        for r in o.get('make') or []: big[r['u']] = max(big.get(r['u'], 0), r['cap'].get(y) or r['out'].get(y) or 0)
+        for r in o.get('make') or []:
+            v = r['cap'].get(y) or r['out'].get(y) or 0
+            if r.get('s') or v and v < big[r['u']] * .15: continue
+            def rt(q): return r['rate'].get(q) if r['rate'].get(q) is not None else (r['out'][q] / r['cap'][q] * 100 if r['out'].get(q) is not None and r['cap'].get(q) else None)
+            a, b = rt(y), rt(str(o['y'] - 1))
+            if a is not None and 1 <= a <= 160: x['rate'] = [round(a, 1), round(b, 1) if b is not None and 1 <= b <= 160 else None, r['t'].split(' > ')[-1][:24]]; break
+        p = [(q[1], e[0]) for e in o.get('cust') or [] for q in e[2] if q[1] is not None and 0 < q[1] <= 100]
+        if p: x['cust'] = [round(max(p)[0], 1), max(p)[1]]
+        L = [d for d in o.get('deal') or [] if d['live'] and d['a']]
+        for k, kk in (('con', 'ord'), ('inv', 'inv')):
+            s = [d['a'] for d in L if d['k'] == k]
+            if s: x[kk] = [round(sum(s) / 1e8), len(s)]
+        if x: F[f[:-3]] = x
+    out = {'asof': last, 'ev': E, 'f': F}; s = 'window.PROFIND=' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';'; open(PUB + 'find.js', 'w', encoding='utf-8').write(s)
+    print('사건', len(E), {k: sum(k in v for v in E.values()) for k, _ in EV}, f'{len(s) / 1e6:.1f}MB', last); print('못 넣은 제목', un.most_common(25)); print('사실', {k: sum(k in v for v in F.values()) for k in ('rate', 'cust', 'ord', 'inv')})
+    P = [re.compile('|'.join(ONE.get(p) or rx(p) for p in w)) for w in W]; ALL = re.compile('|'.join(f'(?:{p.pattern})' for p in P)); IX = [{} for _ in W]
+    for f in sorted(os.listdir(src)):
+        c = f[:6]; x = json.load(gzip.open(os.path.join(src, f), 'rt', encoding='utf-8')); ys = [k for k, r in x['reports'].items() if r.get('biz')]
+        if not ys: continue
+        r = x['reports'][max(ys)]; B = [(k[:1], t) for k, t in r['biz'].items() if k[:1] in '1234']; full = '\n'.join(t for _, t in B)
+        if not ALL.search(full): continue
+        BD = {}
+        for k_, t_ in B: BD.setdefault(k_, t_)
+        B = list(BD.items())
+        for i, p in enumerate(P):
+            hit = [(k, m) for k, t in B for m in p.finditer(t)]
+            if not hit: continue
+            pr = [h for h in hit if h[0] in '24']; top = []
+            for h in pr:   # 제품이나 매출 표에서 금액이나 비중이 같이 적힌 줄
+                t = BD[h[0]]; a = t.rfind('\n', 0, h[1].start()) + 1; b = t.find('\n', h[1].end()); ln = t[a:b if b > 0 else len(t)]
+                if ln.count(' | ') >= 2 and len(ln) < 420 and AMT.search(ln) and not CHAN.search(ln): top.append(h)
+            k, m = (top or pr or hit)[0]; t = BD[k]; a = max(t.rfind('\n', 0, m.start()), t.rfind('. ', 0, m.start()) + 1, t.rfind('다.', 0, m.start()) + 1); b = min([z for z in (t.find('\n', m.end()), t.find('다.', m.end()) + 2 if t.find('다.', m.end()) > 0 else -1) if z > 0] or [len(t)])
+            q = re.sub(r'\s+', ' ', t[a + 1:b]).strip(' .'); j = q.find(m[0])
+            if len(q) > 130: s0 = max(0, j - 50); q = ('… ' if s0 else '') + q[s0:s0 + 125].strip() + ' …'
+            IX[i][c] = [3 if top or len(pr) >= 8 else 2 if pr else 1, len(hit), q]
+    s = 'window.PROFINDW=' + json.dumps({'w': W, 'x': IX}, ensure_ascii=False, separators=(',', ':')) + ';'; open(PUB + 'findw.js', 'w', encoding='utf-8').write(s); print('말', len(W), f'{len(s.encode()) / 1e6:.1f}MB'); print([(w[0], sum(v[0] == 3 for v in x.values()), len(x)) for w, x in zip(W, IX)])
+if __name__ == '__main__': main(sys.argv[1], sys.argv[2])
