@@ -25,7 +25,7 @@ jobs:
       - name: 받기
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
-          KR_CALLS: "60"
+          KR_CALLS: "6000"
         run: |
           mkdir -p /tmp/prev; git clone -q --depth 1 --branch data-kr-corrections "https://github.com/${{ github.repository }}.git" /tmp/pr 2>/dev/null && mv /tmp/pr/corrections/* /tmp/prev/ || true
           python -u scripts/kr_corrections.py
