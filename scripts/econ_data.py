@@ -36,7 +36,7 @@ def ctry():
     return {"c": O}
 def oecd():
     import csv, io
-    A = "USA+EA20+DEU+FRA+ITA+GBR+JPN+CHN+IND+KOR+CAN+BRA+MEX+AUS+TUR+IDN+CHE"
+    A = "USA+EA20+EA21+EA+DEU+FRA+ITA+GBR+JPN+CHN+IND+KOR+CAN+BRA+MEX+AUS+TUR+IDN+CHE"
     O, log = {}, []
     for f, st in (("M", "2015-01"), ("Q", "2015-Q1")):
         u = f"https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_KEI@DF_KEI,4.0/{A}.{f}.....?startPeriod={st}&dimensionAtObservation=AllDimensions&format=csvfilewithlabels"
@@ -53,8 +53,35 @@ def oecd():
     for x in O.values():
         for a in x["r"].values(): a.sort()
     return {"log": log, "k": O}
+def fill():
+    import csv, io
+    O = {}
+    def oe(n, u):
+        try:
+            t = get(u).decode("utf-8-sig"); R = {}
+            for r in csv.DictReader(io.StringIO(t)):
+                R.setdefault("|".join([r["REF_AREA"]] + [r.get(c, "") for c in ("METHODOLOGY", "MEASURE", "UNIT_MEASURE", "ADJUSTMENT", "TRANSFORMATION", "AGE", "SEX")]), []).append([r["TIME_PERIOD"], r["OBS_VALUE"]])
+            for v in R.values(): v.sort()
+            O[n] = R
+        except Exception as e: O[n] = f"{type(e).__name__}: {e}"
+    P = "https://sdmx.oecd.org/public/rest/data/"; Q = "?startPeriod=2015-01&dimensionAtObservation=AllDimensions&format=csvfilewithlabels"
+    oe("cpi", P + "OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/JPN+EA20+EA21+EA+EU27_2020.M..CPI.PA._T..GY" + Q)
+    oe("une", P + "OECD.SDD.TPS,DSD_LFS@DF_IALFS_UNE_M,1.0/EA20+EA21+EA+EU27_2020+DEU+IND+CHN+BRA.UNE_LF_M...Y._T.Y_GE15..M" + Q)
+    def eu(n, u):
+        try:
+            d = json.loads(get("https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/" + u)); dims, size = d["id"], d["size"]; lab = [sorted(d["dimension"][k]["category"]["index"], key=d["dimension"][k]["category"]["index"].get) for k in dims]; R = {}
+            for i, v in d["value"].items():
+                i = int(i); c = []
+                for z in reversed(size): c.append(i % z); i //= z
+                c = [lab[j][q] for j, q in enumerate(reversed(c))]; g = c[dims.index("geo")]; R.setdefault(g, []).append([c[dims.index("time")], v])
+            for v in R.values(): v.sort()
+            O[n] = {"up": d.get("updated"), "r": R}
+        except Exception as e: O[n] = f"{type(e).__name__}: {e}"
+    G = "&geo=EA&geo=EA20&geo=EA21&sinceTimePeriod=2015-01&format=JSON"
+    eu("hicp1", "prc_hicp_manr?coicop=CP00&unit=RCH_A" + G); eu("hicp2", "prc_hicp_minr?coicop18=TOTAL&unit=RCH_A" + G); eu("unert", "une_rt_m?s_adj=SA&age=TOTAL&unit=PC_ACT&sex=T" + G)
+    return {"f": O}
 os.makedirs(OUT, exist_ok=True)
-for k, f in (("wb", wb), ("cot", cot), ("eia", eia), ("ctry", ctry), ("oecd", oecd)):
+for k, f in (("wb", wb), ("cot", cot), ("eia", eia), ("ctry", ctry), ("oecd", oecd), ("fill", fill)):
     try: d = f(); json.dump({"at": time.strftime("%Y-%m-%d"), **d} if k != "cot" else {"at": time.strftime("%Y-%m-%d"), "m": d}, open(f"{OUT}/{k}.json", "w"), ensure_ascii=False, separators=(",", ":")); print(k, "ok", os.path.getsize(f"{OUT}/{k}.json"))
     except Exception as e: err[k] = f"{type(e).__name__}: {e}"; print(k, err[k])
-json.dump({"at": time.strftime("%Y-%m-%d %H:%M"), "err": err}, open(f"{OUT}/state.json", "w"), ensure_ascii=False); sys.exit(1 if len(err) == 5 else 0)
+json.dump({"at": time.strftime("%Y-%m-%d %H:%M"), "err": err}, open(f"{OUT}/state.json", "w"), ensure_ascii=False); sys.exit(1 if len(err) == 6 else 0)
