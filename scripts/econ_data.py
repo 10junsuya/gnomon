@@ -1,0 +1,33 @@
+#!/usr/bin/env python3
+"""원자재 화면에 쓸 공식 자료를 받아요: 세계은행 원자재 값(달 평균, CC BY 4.0), CFTC 큰손 포지션(매주, 미국 정부), EIA 원유 재고(매주, 미국 정부). AI 를 쓰지 않아요."""
+import csv, io, json, os, re, sys, time, urllib.parse, urllib.request
+
+OUT = os.environ.get("ECON_OUT", "/tmp/out/econ"); err = {}
+def get(u, t=90):
+    for k in range(3):
+        try: return urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (Gnomon; +https://github.com/10junsuya/gnomon)"}), timeout=t).read()
+        except Exception:
+            if k == 2: raise
+            time.sleep(3)
+def wb():
+    import openpyxl
+    p = get("https://www.worldbank.org/en/research/commodity-markets").decode("utf-8", "replace"); u = re.search(r'https://[^"\s]+CMO-Historical-Data-Monthly\.xlsx', p)[0]
+    b = openpyxl.load_workbook(io.BytesIO(get(u)), read_only=True, data_only=True); R = list(b["Monthly Prices"].iter_rows(values_only=True)); print(b.sheetnames)
+    h = next(i for i, r in enumerate(R) if r[1] and "Crude oil, average" in str(r[1])); S = {}
+    for j, n in enumerate(R[h]):
+        if j and n: S[str(n).strip()] = {"unit": str(R[h + 1][j] or "").strip("()"), "s": [[str(r[0]).replace("M", "-"), round(float(r[j]), 4)] for r in R[h + 2:] if r[0] and re.match(r"\d{4}M\d\d", str(r[0])) and isinstance(r[j], (int, float))]}
+    D = [[str(c)[:600] for c in r if c] for r in b["Description"].iter_rows(values_only=True)] if "Description" in b.sheetnames else []
+    return {"url": u, "s": S, "desc": [d for d in D if d][:140]}
+def cot():
+    base = "https://publicreporting.cftc.gov/resource/72hh-3qpy.json?"; O = {}
+    for k, c in {"copper": "085692", "wti": "067651", "gold": "088691", "silver": "084691", "gas": "023651", "corn": "002602", "soy": "005602", "wheat": "001602", "coffee": "083731", "sugar": "080732", "cocoa": "073732", "cotton": "033661"}.items():
+        q = urllib.parse.urlencode({"cftc_contract_market_code": c, "$order": "report_date_as_yyyy_mm_dd DESC", "$limit": "270"}); r = json.loads(get(base + q))
+        O[k] = {"name": r[0]["market_and_exchange_names"], "s": [[x["report_date_as_yyyy_mm_dd"][:10], int(x["open_interest_all"]), int(x["m_money_positions_long_all"]), int(x["m_money_positions_short_all"])] for x in r][::-1]}
+    return O
+def eia():
+    t = get("https://ir.eia.gov/wpsr/table1.csv").decode("latin-1"); return {"url": "https://www.eia.gov/petroleum/supply/weekly/", "rows": [r for r in csv.reader(io.StringIO(t))][:40]}
+os.makedirs(OUT, exist_ok=True)
+for k, f in (("wb", wb), ("cot", cot), ("eia", eia)):
+    try: d = f(); json.dump({"at": time.strftime("%Y-%m-%d"), **d} if k != "cot" else {"at": time.strftime("%Y-%m-%d"), "m": d}, open(f"{OUT}/{k}.json", "w"), ensure_ascii=False, separators=(",", ":")); print(k, "ok", os.path.getsize(f"{OUT}/{k}.json"))
+    except Exception as e: err[k] = f"{type(e).__name__}: {e}"; print(k, err[k])
+json.dump({"at": time.strftime("%Y-%m-%d %H:%M"), "err": err}, open(f"{OUT}/state.json", "w"), ensure_ascii=False); sys.exit(1 if len(err) == 3 else 0)
