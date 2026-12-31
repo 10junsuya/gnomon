@@ -1,0 +1,44 @@
+name: SEC 질문 편지 모으기 (이어 받기)
+
+# SEC 직원이 회사에 보낸 공개 편지(UPLOAD) 본문을 data-us-letters 가지에 쌓아요. 미국 정부 글이에요. AI 를 쓰지 않아요.
+on:
+  workflow_dispatch:
+  push:
+    branches: [sec-letters]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: us-letters
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get install -y -q poppler-utils
+      - name: 시험
+        run: python scripts/us_letters.py --selftest
+      - name: 앞에 받은 것
+        run: |
+          git clone -q --depth 1 --branch data-us-letters "https://github.com/${{ github.repository }}.git" /tmp/prevrepo 2>/dev/null && mv /tmp/prevrepo/letters /tmp/prev || mkdir -p /tmp/prev
+      - name: 받기
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+          US_MINUTES: "310"
+        run: python -u scripts/us_letters.py
+      - name: data-us-letters 가지에 저장
+        run: |
+          cd /tmp/out; ls -la letters
+          find letters -size +95M -print -exec false {} + || { echo "100MB 넘는 파일이 있어요"; exit 1; }
+          git init -q -b data-us-letters
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "SEC 질문 편지 $(date -u +%F' '%H:%M)"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" data-us-letters
