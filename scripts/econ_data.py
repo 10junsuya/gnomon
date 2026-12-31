@@ -26,8 +26,16 @@ def cot():
     return O
 def eia():
     t = get("https://ir.eia.gov/wpsr/table1.csv").decode("latin-1"); return {"url": "https://www.eia.gov/petroleum/supply/weekly/", "rows": [r for r in csv.reader(io.StringIO(t))][:40]}
+def ctry():
+    I = {"gdp": "NY.GDP.MKTP.CD", "grow": "NY.GDP.MKTP.KD.ZG", "cpi": "FP.CPI.TOTL.ZG", "job": "SL.UEM.TOTL.ZS", "cur": "BN.CAB.XOKA.GD.ZS", "debt": "GC.DOD.TOTL.GD.ZS", "trade": "NE.TRD.GNFS.ZS", "pop": "SP.POP.TOTL"}; O = {}
+    for k, i in I.items():
+        d = json.loads(get(f"https://api.worldbank.org/v2/country/USA;CHN;EMU;DEU;JPN;GBR;IND;FRA;ITA;CAN;BRA;ESP;KOR;AUS;MEX;IDN;TUR;SAU;CHE;NLD;TWN;VNM;CHL;PER/indicator/{i}?format=json&per_page=2000&date=2015:2026"))
+        O[k] = {"meta": d[0].get("lastupdated"), "r": {}}
+        for r in d[1] or []:
+            if r["value"] is not None: O[k]["r"].setdefault(r["countryiso3code"], []).append([r["date"], round(r["value"], 4)])
+    return {"c": O}
 os.makedirs(OUT, exist_ok=True)
-for k, f in (("wb", wb), ("cot", cot), ("eia", eia)):
+for k, f in (("wb", wb), ("cot", cot), ("eia", eia), ("ctry", ctry)):
     try: d = f(); json.dump({"at": time.strftime("%Y-%m-%d"), **d} if k != "cot" else {"at": time.strftime("%Y-%m-%d"), "m": d}, open(f"{OUT}/{k}.json", "w"), ensure_ascii=False, separators=(",", ":")); print(k, "ok", os.path.getsize(f"{OUT}/{k}.json"))
     except Exception as e: err[k] = f"{type(e).__name__}: {e}"; print(k, err[k])
-json.dump({"at": time.strftime("%Y-%m-%d %H:%M"), "err": err}, open(f"{OUT}/state.json", "w"), ensure_ascii=False); sys.exit(1 if len(err) == 3 else 0)
+json.dump({"at": time.strftime("%Y-%m-%d %H:%M"), "err": err}, open(f"{OUT}/state.json", "w"), ensure_ascii=False); sys.exit(1 if len(err) == 4 else 0)
