@@ -31,7 +31,7 @@ jobs:
       - name: 받기
         env:
           SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
-          US_MINUTES: "310"
+          US_MINUTES: "3"
         run: python -u scripts/us_letters.py
       - name: data-us-letters 가지에 저장
         run: |
