@@ -1,0 +1,1 @@
+(window.PROFACT=window.PROFACT||{})["058630"]={"y":2025,"r":"20260316000001","d":"20260316","deal":[{"k":"con","n":"\"열혈강호 온라인1\" 서비스 계약 연장의 건","w":"Beijing Hulian Jingwei Technology Development co., Ltd.","a":14557000000,"d":"20260112","s":"20260302","e":"20290301","no":"20260112900487","p":17.45,"live":1,"fix":0,"sub":""}]}

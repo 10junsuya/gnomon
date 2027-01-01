@@ -1,0 +1,1 @@
+(window.PROFACT=window.PROFACT||{})["092730"]={"y":2025,"r":"20260316001522","d":"20260316","buy":[{"g":"화장품","k":"","i":"COCOA BUTTER, IDEALIFT MBAL, Phytosterols, Emalex GM-15 등","use":"각종 화장품 원료","p":100.0,"ok":1,"q":"화장품 | COCOA BUTTER, IDEALIFT MBAL, Phytosterols, Emalex GM-15 등 | 각종 화장품 원료 | 11,487,620 | 100%","s":[],"a":114.8762}]}
