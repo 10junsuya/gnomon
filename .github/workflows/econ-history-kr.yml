@@ -1,0 +1,19 @@
+name: 경제 지표 받기
+on:
+  push:
+    branches: [econ-history-kr]
+permissions:
+  contents: write
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - env: { ONLYKR: "1", ECOS_API_KEY: "${{ secrets.ECOS_API_KEY }}" }
+        run: pip install -q xlrd --break-system-packages && python3 -u ec.py
+      - name: 저장
+        run: |
+          cd /tmp/out; git init -q -b data-econ-history-kr && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "경제 지표 $(date -u +%F)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data-econ-history-kr
